@@ -1,9 +1,9 @@
 {
-  "order": "Direct request · weapons first · single sample",
+  "order": "Direct request · bow correction and resolution comparison",
   "status": "PROPOSED",
   "title": "Velnio Nešti · Weapons & rites",
-  "plate": "02 / 12",
-  "revision": 1,
+  "plate": "02 and 08 / 12",
+  "revision": 2,
   "base": "ef93a512b0502f7709219d9154c3ecb80af498a8",
   "references": [
     "MonoGame/Game/Assets/Oak/02-Herkus.png",
@@ -44,7 +44,30 @@
       "prompt": null,
       "method": "Original pixel drawing on an integer grid",
       "notes": "New pixel drawing. The grip at 9,24 matches the existing hammer cell.",
-      "sha256": "3d645a828b6b20cbb11aef4e6073e781da086516e3c7e127da187f5687f259c9"
+      "sha256": "3d645a828b6b20cbb11aef4e6073e781da086516e3c7e127da187f5687f259c9",
+      "palette": [
+        "#150F11",
+        "#292028",
+        "#313338",
+        "#433035",
+        "#4B5257",
+        "#502C22",
+        "#674234",
+        "#70443A",
+        "#711C1E",
+        "#757A7B",
+        "#8A4C29",
+        "#9A6950",
+        "#A5AFAB",
+        "#AC633C",
+        "#BB7640",
+        "#BF3527",
+        "#D6D4BB",
+        "#E1A559",
+        "#E58844",
+        "#F5C780",
+        "#FFF0C8"
+      ]
     },
     {
       "file": "Sprites/hammer-poses.png",
@@ -57,7 +80,31 @@
       "prompt": null,
       "method": "Original pixel drawing on an integer grid",
       "notes": "Unbroken silhouettes for motion and placement reference.",
-      "sha256": "299cb3b31ab87ecdf624f0af4c5852d6b212ffe4933d422bbd2ecd7ae1a8fca5"
+      "sha256": "299cb3b31ab87ecdf624f0af4c5852d6b212ffe4933d422bbd2ecd7ae1a8fca5",
+      "palette": [
+        "#150F11",
+        "#292028",
+        "#313338",
+        "#433035",
+        "#4B5257",
+        "#502C22",
+        "#674234",
+        "#70443A",
+        "#711C1E",
+        "#757A7B",
+        "#8A4C29",
+        "#9A6950",
+        "#A5AFAB",
+        "#AC633C",
+        "#BB7640",
+        "#BF3527",
+        "#D6D4BB",
+        "#E1A559",
+        "#E58844",
+        "#F5C780",
+        "#F6633B",
+        "#FFF0C8"
+      ]
     },
     {
       "file": "Sprites/hammer-held.png",
@@ -70,7 +117,31 @@
       "prompt": null,
       "method": "Original pixel drawing on an integer grid",
       "notes": "A small transparent opening reveals the fist of the Playtest 02 body. Recheck fingers with every new body.",
-      "sha256": "6b3991d83b66048598d06fcb127e496194e2e0747e2087b9486963b93bc61ccc"
+      "sha256": "6b3991d83b66048598d06fcb127e496194e2e0747e2087b9486963b93bc61ccc",
+      "palette": [
+        "#150F11",
+        "#292028",
+        "#313338",
+        "#433035",
+        "#4B5257",
+        "#502C22",
+        "#674234",
+        "#70443A",
+        "#711C1E",
+        "#757A7B",
+        "#8A4C29",
+        "#9A6950",
+        "#A5AFAB",
+        "#AC633C",
+        "#BB7640",
+        "#BF3527",
+        "#D6D4BB",
+        "#E1A559",
+        "#E58844",
+        "#F5C780",
+        "#F6633B",
+        "#FFF0C8"
+      ]
     },
     {
       "file": "Smiths-Hammer.png",
@@ -86,6 +157,164 @@
       "sha256": "899f6ee7b83ae05d7206db48d9f059d613732bdf71c9dbf2f12be90f596ed8c1"
     },
     {
+      "file": "Sprites/hammer-64.png",
+      "subject": "Hammer Blow",
+      "view": "64 × 64 inventory proposal",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": null,
+      "method": "Original pixel drawing on an integer grid",
+      "notes": "The shape and grip follow the earlier 32 × 32 hammer. The full detail uses a separate drawing.",
+      "sha256": "efb50872b989a10f88734fc6e8482114888f6973f18a8bd168b1ad5f313ab226",
+      "palette": [
+        "#150F11",
+        "#292028",
+        "#313338",
+        "#351C1A",
+        "#352325",
+        "#383038",
+        "#433035",
+        "#46201A",
+        "#4B5257",
+        "#502C22",
+        "#594444",
+        "#66686B",
+        "#674234",
+        "#70443A",
+        "#711C1E",
+        "#757A7B",
+        "#898C8B",
+        "#8A4C29",
+        "#8D5636",
+        "#9A6950",
+        "#A5AFAB",
+        "#AC633C",
+        "#BB7640",
+        "#BF3527",
+        "#D08949",
+        "#D6D4BB",
+        "#E1A559",
+        "#E58844",
+        "#EEE7C5",
+        "#F1BF7A",
+        "#F26139",
+        "#F5C780",
+        "#F6D295",
+        "#FDA34D",
+        "#FFF0C8"
+      ]
+    },
+    {
+      "file": "Art/ash-bow.png",
+      "subject": "Austėja’s ash bow",
+      "view": "Right-facing at rest",
+      "size": [
+        887,
+        1774
+      ],
+      "prompt": "Create a single highly detailed artbook cutout on a transparent background. A historical Baltic crafts study, one elegant traditional wooden archery bow resting upright, at rest with its straight linen cord. No arrow. No figures. No scenes. Tall portrait canvas. This is a material and silhouette reference drawing. Side elevation. The straight taut linen cord running vertically on the LEFT between the two tips of the wood, and the wooden arc on the RIGHT. The shape reads like a tall slender uppercase D. At the middle of the right-hand curved side there is a dark brown wrapped leather grip with two bands of moss-green flax at its ends. There should be clearly visible transparent air between the straight vertical cord and this grip. Graceful smooth continuous sweep to the limbs, dark honey-coloured ash wood, tapered ends bound in green twine. Keep it very simple. Realistic Eastern European hand-inked graphic novel drawing with engraved lines, natural knots and flaws in the ash grain, fine iron black stroke contour, rich sepia shadow, thin flax-gold edge lighting, leather patina and fine worn crosshatched textures. Really draw the wood grain. The silhouette is legible even as a tiny thumbnail. Visible cream linen cord. Show the complete object to both tips with a slim empty margin top and bottom. Only this object. No text, no decorations, no cast shadow, no typography or background.",
+      "method": "Generated standalone illustration",
+      "notes": "A single bow, cord on the left, shaft curved to the right. The string runs behind the grip. No arrow in this resting view.",
+      "sha256": "315809b50c7c77d526fbe094908308529cd0653645d7bce14d20ddbc4ad37ec0"
+    },
+    {
+      "file": "Sprites/ash-bow-32.png",
+      "subject": "Hunting Bow",
+      "view": "Right-facing inventory icon",
+      "size": [
+        32,
+        32
+      ],
+      "prompt": null,
+      "method": "Original pixel drawing on an integer grid",
+      "notes": "Nocked. The string sits to the left of the grip. Arrowhead to the right.",
+      "sha256": "043f0a41872a368443694c6f9bdbca3d7f77dc29e29027e7b2c1369e55e50d6c",
+      "palette": [
+        "#150F11",
+        "#313338",
+        "#333822",
+        "#352325",
+        "#433035",
+        "#4B5257",
+        "#667638",
+        "#674234",
+        "#757A7B",
+        "#8A4C29",
+        "#9A6950",
+        "#9DA954",
+        "#A5AFAB",
+        "#A7AAB0",
+        "#BB7640",
+        "#BF3527",
+        "#D08949",
+        "#D6D4BB",
+        "#D8C6AD",
+        "#E1A559",
+        "#EEE7C5",
+        "#F1BF7A",
+        "#F5C780",
+        "#FFF0C8"
+      ]
+    },
+    {
+      "file": "Sprites/ash-bow-64.png",
+      "subject": "Hunting Bow",
+      "view": "Right-facing inventory proposal",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": null,
+      "method": "Original pixel drawing on an integer grid",
+      "notes": "Nocked, with finely shaded binding and fletching. Mirror the complete drawing when facing left.",
+      "sha256": "e2f789c8b27f8b2eeb5fdf3d2f8033b1dd0ff901bc923c8a26b2565454cc727a",
+      "palette": [
+        "#150F11",
+        "#313338",
+        "#333822",
+        "#351C1A",
+        "#352325",
+        "#4B5257",
+        "#502C22",
+        "#667638",
+        "#674234",
+        "#711C1E",
+        "#757A7B",
+        "#8A4C29",
+        "#8D5636",
+        "#9A6950",
+        "#9DA954",
+        "#A5AFAB",
+        "#A85E38",
+        "#BB7640",
+        "#BF3527",
+        "#D6D4BB",
+        "#D8C6AD",
+        "#DBE899",
+        "#E1A559",
+        "#EEE7C5",
+        "#F1BF7A",
+        "#F5C780",
+        "#F6D295",
+        "#FFF0C8"
+      ]
+    },
+    {
+      "file": "Facing-and-scale.png",
+      "subject": "Ash bow and smith’s hammer",
+      "view": "Orientation and native pixel grids",
+      "size": [
+        2400,
+        1570
+      ],
+      "prompt": null,
+      "method": "Typeset reference sheet assembled from the listed artwork",
+      "notes": "The enlarged sprites occupy equal space. Native examples are at 1× in the original PNG.",
+      "sha256": "25a8db444738b70e5f3eb601f13f66f2704b90e98d9ac1fa8bc4fce340cf8d6f"
+    },
+    {
       "file": "Weapons-and-rites.png",
       "subject": "Ten starter objects and two shared items",
       "view": "Arsenal index",
@@ -95,8 +324,8 @@
       ],
       "prompt": null,
       "method": "Typeset reference sheet assembled from the listed artwork",
-      "notes": "Only the hammer has a new design. The other objects show earlier art. The bow inset is a direction diagram. The handling notes are proposals.",
-      "sha256": "a82fb781dca92a214fd13f277a3e3971d8b12596c0e4e5b5113252c1d90b4527"
+      "notes": "Replaces the old reversed bow painting with a new right-facing study. The small bow icon shows the same direction with an arrow. Remaining objects except the hammer retain earlier illustrations.",
+      "sha256": "3bfe95857e3427097df0b3c2189aafadac7987767034c809fea3f7aa8744697b"
     }
   ],
   "placement": {
@@ -219,9 +448,64 @@
       "bodySource": "actors.png, all ten rows. Use the ordinary hammer pose, including for the singer.",
       "sampling": "Nearest neighbour. Match hand and grip at equal scale. For a left-facing pose mirror both layers, or use the reflected grip with the reflected hand. The angles are baked into these strips. Do not apply the original extra hammer rotation or scale to them.",
       "use": "The 32 × 32 icon preserves the old grip. The new strips are proposed art. They require a new renderer binding to use in play. The game has not been changed."
+    },
+    "highDetailIcon": {
+      "size": [
+        64,
+        64
+      ],
+      "grip": [
+        18,
+        48
+      ],
+      "purpose": "Inventory comparison only. The five-pose strips stay at the original scale."
     }
   },
-  "palette": [
+  "bow": {
+    "id": "bow",
+    "purpose": "Facing and inventory reference only. The live renderer draws this skill separately. These icons are not pose frames.",
+    "orientation": "The archer is on the string side. Arrow nock, string and grip are mirrored together.",
+    "icons": [
+      {
+        "size": [
+          32,
+          32
+        ],
+        "nock": [
+          9,
+          15
+        ],
+        "shaftAtGrip": [
+          17,
+          15
+        ],
+        "tip": [
+          30,
+          15
+        ]
+      },
+      {
+        "size": [
+          64,
+          64
+        ],
+        "nock": [
+          18,
+          31
+        ],
+        "shaftAtGrip": [
+          36,
+          31
+        ],
+        "tip": [
+          63,
+          31
+        ]
+      }
+    ],
+    "coordinates": "Zero-based sample pixel indices from the top left. When mirrored use width minus one minus x."
+  },
+  "hammerStudyPalette": [
     "#150F11",
     "#292028",
     "#433035",

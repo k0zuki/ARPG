@@ -79,7 +79,7 @@ public sealed partial class CrossingGame
             if (on) Diamond(new(r.Center.X, r.Y), 5, Gold, 2);
         }
         if (examples) Wrap("Use left and right to change builds.", 1015, 527, 180, 1, Sand, 23);
-        Button(new(51, 623, 231, 53), "T    GROVE   " + (memory.Points > memory.Learned.Count ? $"{memory.Points - memory.Learned.Count} FREE" : $"{memory.Amber} AMBER"));
+        Button(new(51, 623, 231, 53), "T    GROVE   " + (memory.Points > memory.Learned.Count ? $"{memory.Points - memory.Learned.Count} FREE" : FormattableString.Invariant($"{memory.Amber:N0} AMBER")));
         Button(new(291, 623, 219, 53), examples ? "B    HEROES" : "B    BUILD TRIALS");
         Button(new(520, 623, 309, 53), span switch { 0 => "TAB    SPLIT OAK   ·   15 MIN", 1 => "TAB    FOUR FIGHTS   ·   16 MIN", _ => "TAB    SPLIT OAK   ·   4 MIN" });
         Button(new(850, 619, 378, 62), "ENTER     INTO THE FOREST", true);
@@ -116,7 +116,7 @@ public sealed partial class CrossingGame
         batch.Draw(Picture("grove"), new Rectangle(0, 0, 1280, 720), Color.White * .24f);
         Text("The sacred grove", 42, 48, 4, Paper);
         Label("One tree for all heroes", 42, 82, Gold);
-        Label($"{memory.Amber} amber", 850, 52, Gold);
+        Label(FormattableString.Invariant($"{memory.Amber:N0} amber"), 850, 52, Gold);
         Label(free > 0 ? $"{free} paid steps free" : $"{list.Count} of {web.Points} steps", 850, 78, Fog);
         Button(new(1050, 38, 190, 49), "ESC   RETURN");
         bool Own(string k) => k == memory.Gate || list.Contains(k);
@@ -156,8 +156,9 @@ public sealed partial class CrossingGame
             list.Contains(step) ? Grove.Connected(memory.Gate, [.. list.Where(k => k != step)]) ? "Enter to give it back" : "Other steps hang on this one" :
             n.Kind == "Keystone" && Grove.Keystones(list) >= web.Keystones ? $"{web.Keystones} keystones are the limit" :
             list.Count + road.Count > web.Points ? $"{road.Count} steps away. {web.Points} are the limit" :
-            cost > memory.Amber ? (road.Count == 1 ? "" : $"{road.Count} steps away. ") + $"Costs {cost} amber" :
-            (road.Count == 1 ? "Enter to learn" : $"Enter to learn {road.Count} steps") + (cost > 0 ? $" for {cost} amber" : "");
+            cost > memory.Amber ? (road.Count == 1 ? "" : $"{road.Count} steps away. ") + FormattableString.Invariant($"Costs {cost:N0} amber") :
+            cost == 0 ? road.Count == 1 ? "Enter to learn" : $"Enter to learn {road.Count} steps" :
+            (road.Count == 1 ? "Enter to learn for " : $"Learn {road.Count} steps for ") + FormattableString.Invariant($"{cost:N0} amber");
         Text(hint, 874, 415, 1, Gold);
         var spec = memory.Spec[pick] < 0 ? null : People[Chosen.Id].Masteries[memory.Spec[pick]];
         var god = Plan.Blessings[memory.Patron];

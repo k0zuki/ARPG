@@ -45,8 +45,8 @@ So a locked hero would hide only two things: starting with that weapon, and that
 
 - **During the run nothing changes in how amber is used,** except that new offers within the same choice become dearer: free, 5, 10, 20. Spending is then a decision.
 - **At the end you keep what is left,** also when you lose. Losing it would punish exactly the player who needs the tree.
-- **Each step costs a little more than the one before it.** As a starting guess: 20 amber for the first and 5 more for each one after. The whole tree of 40 steps costs 4,700. That may be about ten good runs, against seven or eight before. Both are estimates.
-- **Points already earned stay.** Each of them counts as a step already paid for, spent or not. Nobody loses anything, and the old save is still read.
+- **Each step costs more than the one before it, and the last ones cost a lot (50).** The first guess, about ten good runs for the whole tree, was far too cheap for the director. Now 50 amber for the first step and 2,970 for the last, 49,020 for all 40. With about 500 amber from a good run, that is 5 steps after the first good run, 10 after about 4, 20 after about 18, 30 after about 48 and all 40 after about 100.
+- **Points already earned stay.** Each of them counts as a step already paid for, spent or not. Nobody loses anything, and the old save is still read. They count as the first and cheapest steps, so they never skip the expensive end. Playtest 02 gave at most 18 points, worth about 14 good runs. The other 22 steps then still cost about 42,000 amber, or 84 good runs.
 - Taking steps back stays free, so trying another build never costs amber.
 - The limit of 40 steps stays. Amber beyond that has no use yet. Later it could pay for things in the village.
 
@@ -69,3 +69,5 @@ Amber first. Heroes later. **Heroes should not be bought with amber:** a feat is
 First thoughts on 25 December 2026. On heroes: "maybe, but that would mean locking all their weapons away". On amber: "we use amber for skill tree unlocks maybe".
 
 Later the same day: "lock in amber for skills, hero unlock can be triggered by completing levels maybe or achievements later". So amber is decided. For heroes he names two ways to earn them, **completing levels** or **achievements**, and neither is chosen. The feats above are one kind of achievement. While there is only one place to fight, "completing levels" could mean surviving the 15 minutes, and later finishing a part of the campaign.
+
+On the first prices: "no no, that's way too cheap for the skills, why would we want to fill the skilltree in 10 runs? that defuses the objective of long term gaming". Decision 50.

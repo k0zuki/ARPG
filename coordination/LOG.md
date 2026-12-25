@@ -2,6 +2,13 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-25 · Claude · The tree becomes a long-term goal
+
+- The director found the first prices far too cheap (50). Now 50 amber for the first step, 1,040 for the twentieth, 2,970 for the last, 49,020 in all. That is about 100 good runs, if a good run brings home 500 amber. The 500 is a guess: the automated player now prints the amber of each run, so that it can be measured.
+- Points from playtest 02, at most 18, count as the first and cheapest steps. They never skip the expensive end.
+- Large sums are written as 12,400 and fit on the screen up to 999,999. The saved file holds up to two thousand million.
+- **Checked, without running the game:** prices and text widths by calculation. **Not built, run or played.**
+
 ## 2026-12-25 · Claude · Amber pays for the lasting tree
 
 - The director: "lock in amber for skills" (49). All amber left after a run comes home, also from a lost or abandoned one. The first step costs 20, each further one 5 more. Points from levels are gone.

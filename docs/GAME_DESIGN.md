@@ -488,7 +488,7 @@ Arrows spend bees. Hot wax bursts, poison spreads, and every third genuine poiso
 | PROPOSED | Rest | 30% maximum HP | End an intermediate road fight and continue. |
 | PROPOSED | Linen dressing | One reward choice for 15 HP | Conditional after the first room, once per fight, at up to 65% HP, eligible even levels 14–28. |
 | PROPOSED | Profile | All amber left at the end of a run | Also after a lost or abandoned run. Closing the game during a run loses it. Build trials bring none. |
-| PROPOSED | Grove | The first step costs 20 amber, each further one 5 more: 20, 25, 30 and so on. All 40 cost 4,700. One tree for all heroes | Paying with amber is APPROVED (49), the prices are not. Up to 40 steps and three keystones. A step can be given back when nothing hangs on it. It stays paid for and can be placed elsewhere for free. Clearing the tree lets you begin at another gate. Points from older builds count as steps paid for. |
+| PROPOSED | Grove | 50 + 12 × (steps already paid for)^1.5 amber, rounded to tens: 50, 60, 80, 110, 150 and so on. One tree for all heroes | Paying with amber is APPROVED (49), the prices are not. Up to 40 steps and three keystones. A step can be given back when nothing hangs on it. It stays paid for and can be placed elsewhere for free. Clearing the tree lets you begin at another gate. Points from older builds count as steps paid for. |
 | PROPOSED | Mastery | Requires one step paid for in the grove | Choose one of three per hero or none. No separate spend in the test. |
 | PROPOSED | Death | Run progression lost | A chosen rescue can intervene. Earned grove progress and profile choices persist locally. |
 
@@ -538,7 +538,20 @@ The current menu offers one bargain or no patron. The text below describes the t
 
 One web of 150 steps on one screen (decisions 44 to 46, [the plan and a picture](../design/ideas/C-003-one-connected-tree.md)). All heroes share one tree, and nothing in it depends on a hero. The player begins at one of six gates on the rim, one in each region. Another gate can be chosen while no step is learned. A step can be learned when it touches a learned step or the chosen gate. It can be given back when nothing else hangs on it. Choosing a distant step learns the shortest road to it.
 
-At most 40 steps and 3 keystones, paid for with amber (49). The prices are `price` and `priceGrowth` in `tree.json`. 98 steps always help. The other 52 need a certain weapon, support or effect, and the screen names it. The shortest road to a keystone never leads through such a step. A keystone in the region of the chosen gate is 6 steps away, the farthest 14.
+At most 40 steps and 3 keystones, paid for with amber (49). The tree is a long-term goal (50). The prices are `price`, `priceGrowth` and `pricePower` in `tree.json`.
+
+| Status | Step | It costs | All steps so far | Good runs, estimated |
+|---|---|---|---|---|
+| PROPOSED | 1 | 50 | 50 | Part of the first |
+| PROPOSED | 5 | 150 | 450 | 1 |
+| PROPOSED | 10 | 370 | 1,820 | 4 |
+| PROPOSED | 20 | 1,040 | 9,050 | 18 |
+| PROPOSED | 30 | 1,920 | 24,160 | 48 |
+| PROPOSED | 40 | 2,970 | 49,020 | 98 |
+
+A good run is a full 15-minute fight that brings home about 500 amber. That number is a guess until runs are measured. If it turns out differently, the prices change with it, so that the whole tree stays near 100 good runs.
+
+98 steps always help. The other 52 need a certain weapon, support or effect, and the screen names it. The shortest road to a keystone never leads through such a step. A keystone in the region of the chosen gate is 6 steps away, the farthest 14.
 
 **Weapons added later fit in by themselves (46).** A step never asks for one weapon. It asks for a kind, which each weapon states in `rules.json`: *wave* sings or drums, *melee*, *impact*, *minion* sends out a swarm. Or it asks for what a weapon or support brings, such as *curse*, *mark*, *push*, *impale*, *burn*, *hearth* (a standing fire) or *puddle*. The examples below and in the game are taken from that data. A few steps depend on one support, such as Overcharge, and that support fits every weapon that meets its own needs.
 

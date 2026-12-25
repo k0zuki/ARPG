@@ -142,7 +142,7 @@ public sealed partial class CrossingGame
         Wrap(lost ? s.Source : rest ? "Carry your build forward. Recover 30% of max HP and gain 12% of base weapon power." : "The boatman counts his passengers twice. For once, the numbers agree.", 640, 351, 664, 2, Sand, 28, 1);
         Label($"Level {s.Level}    /    {s.Kills} slain    /    {s.Hits} hits taken    /    {s.ArmourBreaks} breaks", 640, 437, Paper, 1);
         Text($"{s.Collected} XP collected     ·     {s.Amber} amber left     ·     {s.Broken} caches broken     ·     {s.Leached} HP stolen", 640, 463, 0, Fog, 1);
-        Text(s.Showcase ? "Build trial    ·    No amber for the grove" : rest ? "The road continues." : $"+{earned} amber for the grove    ·    {memory.Amber} in all", 640, 489, 1, Gold, 1);
+        Text(s.Showcase ? "Build trial    ·    No amber for the grove" : rest ? "The road continues." : FormattableString.Invariant($"+{earned:N0} amber for the grove    ·    {memory.Amber:N0} in all"), 640, 489, 1, Gold, 1);
         Button(new(444, 546, 392, 59), rest ? "ENTER    CONTINUE" : "ENTER    NEW SEED", true);
         Label(rest ? "Tab   Return to heroes" : "R    Retry seed    /    Tab    Heroes", 640, 650, Sand, 1);
     }

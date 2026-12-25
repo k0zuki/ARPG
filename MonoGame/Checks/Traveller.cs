@@ -55,7 +55,7 @@ static class Traveller
                 var danger = r.Mobs.Any(e => e.Wind > r.Tick && e.Wind - r.Tick <= 10 && (Dist(e.P, r.P) < 2.5f || Dist(e.Aim, r.P) < 1.6f));
                 r.Advance(dir, danger);
             }
-            Console.WriteLine($"{r.Hero.Id}  t={r.Tick / 60}  HP {r.Hp}  L{r.Level}  first {r.FirstChoice / 60f:F1}  {r.Kills}/{r.Spawned}  hit {r.Hits}/{r.Attacks}  peak {r.Peak}  loot {r.Broken} steal {r.Leached}  {string.Join("/", r.Slots.Select(s => s.Id))}");
+            Console.WriteLine($"{r.Hero.Id}  t={r.Tick / 60}  HP {r.Hp}  L{r.Level}  first {r.FirstChoice / 60f:F1}  {r.Kills}/{r.Spawned}  hit {r.Hits}/{r.Attacks}  peak {r.Peak}  loot {r.Broken} amber {r.Amber} steal {r.Leached}  {string.Join("/", r.Slots.Select(s => s.Id))}");
         }
     }
 }

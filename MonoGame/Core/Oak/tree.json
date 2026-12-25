@@ -1,8 +1,9 @@
 {
   "points": 40,
   "keystones": 3,
-  "price": 20,
-  "priceGrowth": 5,
+  "price": 50,
+  "priceGrowth": 12,
+  "pricePower": 1.5,
   "regions": [
     {"name": "Song", "x": 245, "y": 253},
     {"name": "Forge", "x": 479, "y": 203},

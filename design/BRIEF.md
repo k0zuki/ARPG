@@ -8,7 +8,7 @@
 
 **When may Claude build and check it on GitHub?** On 25 December you said "not yet". Say so in chat when you want it. Until then there is no new version to play, and playtest 02 stays the newest.
 
-Nothing else for now. Amber now pays for the tree (49). Earning heroes is [parked for later](ideas/C-006-heroes-to-earn-and-amber-to-keep.md), by completing levels or through achievements, as you said.
+Nothing else for now. Amber now pays for the tree (49), and filling it takes about 100 good runs by estimate (50). Earning heroes is [parked for later](ideas/C-006-heroes-to-earn-and-amber-to-keep.md), by completing levels or through achievements, as you said.
 
 ChatGPT has not seen these ideas yet, because its scheduled task is not set up.
 

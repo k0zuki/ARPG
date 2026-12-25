@@ -62,7 +62,7 @@ public sealed partial class CrossingGame
             case 4: Sim(4, 6810); break;
             case 5: Sim(1, 8300, true, 0); break;
             case 6: pausedOak = true; break;
-            case 7: oak = null; grove = true; memory.Points = 24; memory.Amber = 260; memory.Gate = "gate-song"; memory.Learned = [.. Grove.Road("gate-song", [], "08")]; pick = 0; step = "14"; break;
+            case 7: oak = null; grove = true; memory.Points = 24; memory.Amber = 12400; memory.Gate = "gate-song"; memory.Learned = [.. Grove.Road("gate-song", [], "08")]; pick = 0; step = "14"; break;
             case 8: grove = false; memory = new(); Sim(6, 14400, false); break;
             case 9: Sim(0, 14400, false); break;
             case 10: Sim(8, 12197); overview = true; break;

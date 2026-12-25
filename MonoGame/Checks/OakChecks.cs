@@ -151,7 +151,8 @@ static class OakChecks
         Check(web.Nodes.Where(n => n.Stats != null).All(n => n.Stats!.Keys.All(stats.Contains)), "tree stats");
         Check(web.Nodes.Where(n => n.Kind == "Small").All(n => n.Stats != null && n.Needs == null), "small steps always help");
         Check(web.Nodes.Where(n => n.Needs != null).All(n => n.Needs!.All(g => g.All(e => Grove.Sources(e).Any())) && Grove.Wants(n).Length > 3), "a step that nothing can wake");
-        Check(Grove.Cost(0, 1) == web.Price && Grove.Cost(0, 2) == 2 * web.Price + web.PriceGrowth && Grove.Cost(5, 3) == 0, "price of steps");
+        Check(Grove.Cost(0, 1) == web.Price && Grove.Cost(5, 3) == 0 && Grove.Cost(0, 10) == Grove.Cost(0, 4) + Grove.Cost(4, 10), "price of steps");
+        Check(Enumerable.Range(1, web.Points - 1).All(k => Grove.Price(k) > Grove.Price(k - 1)) && Grove.Cost(0, web.Points) is > 40000 and < 60000, "the whole tree is a long-term goal");
         int farthest = 0;
         Check(Grove.Gates.Length == 6 && !B.Heroes.Any(h => Grove.Steps.ContainsKey(h.Id)), "the tree knows no heroes");
         foreach (string gate in Grove.Gates)

@@ -1,0 +1,171 @@
+using System.Text.Json;
+using System.Numerics;
+
+namespace Skuodas;
+public record PathStep(string Skill, int Level, string Link, int LinkLevel, Dictionary<int, string> More);
+public record Fighter(string Id, string Name, int Hp, int Armour, Dictionary<string, int> Resist, string Starter, PathStep[] Path,
+    string Faction, string Role, int Mass, int Amber, Strike Attack);
+public record Strike(string Name, string Type, int Raw, double Period, double Tell, int FrontReductionPct, int SecondRaw, double Delay,
+    int Heal, int Targets, int Charges, int SlowPct, double SlowSeconds, int EchoRaw, double[] EchoAt, double MarkSeconds, bool Sickness, int Life, int Patches);
+public record Art(string Id, string Name, int Raw, double Period, string Type, int Stagger, string Effect);
+public record Link(string Id, string Name, string Effect, string Cost, string Family, string Group, string[] Fit, string[] Needs, string[] Gives);
+public record Trait(string Id, string Name, string Effect, string Kind, string Branch, string[] Parents);
+public record Form(string Id, string[] Tags, string[] Facts);
+public record Persona(string Id, string Passive, Trait[] Masteries);
+public record KitSlot(string Skill, string[] Links);
+public record Example(string Name, string Demo, string Risk, string Hero, int Choice, string God, string[] Nodes, KitSlot[] Slots);
+public record Planner(Form[] Skills, Persona[] Heroes, Trait[] Nodes, Trait[] Blessings, Example[] Builds, string[] Branches);
+public record Stage(string Name, double Hp, double Hit, double Teutonic, string Boss);
+public record Gates(int NightStart, int NightEnd, double NightShare, double PlagueChance, int PlagueEarliestSeconds);
+public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct);
+public record Constants(int ArmourK, int MinResistPct, int MaxResistPct, double HitGrace, int LevelHeal, int RestHealPct, int RemedyHP,
+    int RemedyAtPct, int[] RemedyLevels, int FirstCost, int CostStep, int DayFirePct, int NightSpiritPct, int RainColdLightningPct, int DaySeconds);
+public record Book(Fighter[] Heroes, Fighter[] Enemies, Art[] Skills, Link[] Supports, Schedule Trial, Constants Rules);
+public record Region(int Width, int Height, string[] Tiles, float[][] Sprites, float[][] Boxes, float[][] Fires, float[][] Rims, JsonElement[][] Sites);
+public record Role(string Id, string Cue, string Answer);
+public record Guide(Role[] Roles);
+public static class Data
+{
+    public static T Read<T>(string name)
+    {
+        using var s = typeof(Data).Assembly.GetManifestResourceStream("Oak." + name + ".json")!;
+        return JsonSerializer.Deserialize<T>(s, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
+    }
+    public static readonly Book B = Read<Book>("balance");
+    public static readonly Planner Plan = Read<Planner>("rules");
+    public static readonly Region Map = Read<Region>("scene");
+    public static readonly Dictionary<string, Role> Roles = Read<Guide>("roster").Roles.ToDictionary(x => x.Id);
+    public static readonly Dictionary<string, Art> Arts = B.Skills.ToDictionary(x => x.Id);
+    public static readonly Dictionary<string, Form> Forms = Plan.Skills.ToDictionary(x => x.Id);
+    public static readonly Dictionary<string, Link> Links = B.Supports.ToDictionary(x => x.Id);
+    public static readonly Dictionary<string, Trait> Talents = Plan.Nodes.ToDictionary(x => x.Id);
+    public static readonly Dictionary<string, Persona> People = Plan.Heroes.ToDictionary(x => x.Id);
+    public static readonly Dictionary<string, Fighter> Ranks = B.Enemies.ToDictionary(x => x.Id);
+    public static Constants R => B.Rules;
+    public static Schedule T => B.Trial;
+    public static int Round(double n) => (int)Math.Floor(n + .500000001);
+    public static int Frames(double s) => Round(s * 60);
+    public static Vector2 Pos(int site) => new(Map.Sites[site][1].GetSingle(), Map.Sites[site][2].GetSingle());
+    public static string Site(int site) => Map.Sites[site][0].GetString()!;
+    public static string Clock(int t) => $"{t / 3600}:{t / 60 % 60:00}";
+    public static int Packet(double raw, string type, Fighter target, int? armour = null, double power = 1, double bonus = 0, int guard = 0, bool shock = false, int curses = 0)
+    {
+        if (raw <= 0) return 0;
+        double defence = type == "physical" ? R.ArmourK / (R.ArmourK + (double)Math.Max(0, armour ?? target.Armour)) :
+            1 - Math.Clamp(target.Resist[type], R.MinResistPct, R.MaxResistPct) / 100d;
+        return Math.Max(1, Round(raw * power * (1 + bonus / 100) * defence * (1 - guard / 100d) * (shock ? 1.1 : 1) * (1 + .1 * Math.Clamp(curses, 0, 3))));
+    }
+    public static Vector2 Unit(Vector2 v) => v.LengthSquared() < .00001f ? Vector2.UnitX : Vector2.Normalize(v);
+    public static Vector2 Dir(float a) => new(MathF.Cos(a), MathF.Sin(a));
+    public static float Angle(Vector2 v) => MathF.Atan2(v.Y, v.X);
+    public static float Dist(Vector2 a, Vector2 b) => Vector2.Distance(a, b);
+    public static float Segment(Vector2 p, Vector2 a, Vector2 b)
+    {
+        var v = b - a; return Dist(p, a + v * Math.Clamp(Vector2.Dot(p - a, v) / Math.Max(.0001f, v.LengthSquared()), 0, 1));
+    }
+}
+
+// One navigation field per run. All ranks share it. Solid edges block the dash as well.
+public sealed class Terrain
+{
+    public static int W => Data.Map.Width;
+    public static int H => Data.Map.Height;
+    public static int I(float p) => (int)MathF.Floor(p + .5f);
+    public static char Tile(int x, int y) => x < 0 || y < 0 || x >= W || y >= H ? '1' : Data.Map.Tiles[y][x];
+    public static bool Water(Vector2 p) => Tile(I(p.X), I(p.Y)) == '3';
+    public static bool Block(int x, int y) => Tile(x, y) is '1' or '2' or '5';
+    public static bool Free(Vector2 p, float r = .45f)
+    {
+        for (int y = I(p.Y - r); y <= I(p.Y + r); y++) for (int x = I(p.X - r); x <= I(p.X + r); x++)
+            {
+                if (!Block(x, y)) continue;
+                var dx = Math.Max(0, Math.Abs(p.X - x) - .5f); var dy = Math.Max(0, Math.Abs(p.Y - y) - .5f);
+                if (dx * dx + dy * dy <= r * r + .000001f) return false;
+            }
+        return true;
+    }
+    public static Vector2 Slide(Vector2 p, Vector2 d, float r = .45f)
+    {
+        var n = Math.Max(1, (int)Math.Ceiling(d.Length() / .18f)); d /= n;
+        for (int i = 0; i < n; i++)
+        {
+            if (Free(p + d, r)) p += d;
+            else
+            {
+                if (Free(p + new Vector2(d.X, 0), r)) p.X += d.X;
+                if (Free(p + new Vector2(0, d.Y), r)) p.Y += d.Y;
+            }
+        }
+        return p;
+    }
+    public static bool Sight(Vector2 a, Vector2 b, float radius = .025f)
+    {
+        int steps = (int)Math.Ceiling(Data.Dist(a, b) * 4);
+        for (int i = 1; i < steps; i++) if (!Free(Vector2.Lerp(a, b, (float)i / steps), radius)) return false;
+        return true;
+    }
+    readonly int[] cost = new int[W * H], queue = new int[W * H];
+    static readonly int[] directions = [-1, 1, -W, W];
+    int last = -1;
+    public int Fill(Vector2 target)
+    {
+        var k = I(target.X) + I(target.Y) * W;
+        if (last == k) return Count;
+        last = k; Array.Fill(cost, int.MaxValue); cost[k] = 0; queue[0] = k; Count = 1;
+        for (int i = 0; i < Count; i++)
+        {
+            int a = queue[i];
+            foreach (int d in directions)
+            {
+                int j = a + d; if (cost[j] != int.MaxValue || Block(j % W, j / W)) continue;
+                cost[j] = cost[a] + 1; queue[Count++] = j;
+            }
+        }
+        return Count;
+    }
+    public int Count { get; private set; }
+    public Vector2 Towards(Vector2 p, Vector2 goal)
+    {
+        if (Data.Dist(p, goal) < 14 && Sight(p, goal, .37f)) return goal;
+        int x = I(p.X), y = I(p.Y), v = cost[x + y * W]; Vector2 best = new(x, y);
+        for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++)
+            {
+                var n = cost[x + i + (y + j) * W];
+                if (n < v && !Block(x + i, y) && !Block(x, y + j) && Sight(p, new(x + i, y + j), .36f))
+                {
+                    best = new(x + i, y + j); v = n;
+                }
+            }
+        return best;
+    }
+    public static Vector2 Camera(Vector2 p) => Vector2.Clamp(p - new Vector2(0, 19 / 16f), new(20, 11.25f), new(W - 20, H - 11.25f));
+    public Vector2 Reachable(Vector2 wanted)
+    {
+        float score = float.MaxValue; Vector2 best = default;
+        for (int i = 0; i < Count; i++)
+        {
+            var k = queue[i]; Vector2 v = new(k % W, k / W);
+            var d = Vector2.DistanceSquared(v, wanted);
+            if (d < score) { score = d; best = v; }
+        }
+        return best;
+    }
+    public Vector2 Spawn(Vector2 center, float angle, float radius)
+    {
+        var view = Camera(center); var dir = Data.Dir(angle);
+        float edge = Math.Min(23 / Math.Abs(dir.X), 16 / Math.Abs(dir.Y));
+        Vector2 ideal = view + dir * (edge + Math.Max(0, radius - 20)), best = default;
+        float score = float.MaxValue;
+        for (int i = 0; i < Count; i++)
+        {
+            int k = queue[i]; if (cost[k] > 68 && score < float.MaxValue) break;
+            Vector2 v = new(k % W, k / W);
+            var delta = Vector2.Abs(view - v);
+            if (delta.X < 22.8f && delta.Y < 16 || Vector2.DistanceSquared(v, center) < 225) continue;
+            float s = Vector2.DistanceSquared(ideal, v) + cost[k] * 1.8f;
+            if (s < score) { score = s; best = v; }
+        }
+        return best;
+    }
+}
+

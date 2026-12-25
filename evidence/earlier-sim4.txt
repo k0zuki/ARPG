@@ -1,0 +1,72 @@
+  Crossing.Core -> MonoGame/Core/bin/Release/net8.0/Crossing.Core.dll
+  Crossing.Checks -> MonoGame/Checks/bin/Release/net8.0/Crossing.Checks.dll
+  VelnioNesti -> MonoGame/Game/bin/Release/net8.0/VelnioNesti.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.21
+PASS  First blow uses old armour, then stuns and breaks
+PASS  One positive to zero transition launches three shards
+PASS  Echoes cannot repeat and aftershock never rebreaks mail
+PASS  Crowd cap preserves the hammer aftershock before trimming debris
+PASS  Rain precedes arcs, one charge per target per cast
+PASS  Third cast discharges exactly once per surviving target
+PASS  A dry bystander is not struck by Conduction
+PASS  Hammer supports cannot slow the song
+PASS  Six tiles of movement releases one banked slam
+PASS  Concentric fronts cannot release the deposit
+PASS  No early second call
+PASS  Second call begins exactly three seconds later
+PASS  Swarm supports cannot slow the altar
+PASS  Bee cannot be sold and also expire
+PASS  Two fires and several hits pay only one real kill
+PASS  Generation and child limits
+PASS  Rewards stop the combat clock and input
+PASS  Level gain and diagonal normalization
+PASS  Death ends the run
+PASS  Restart begins with clean state
+Iron: 5400 Won HP 72 L10 kills 240 metric 112 peak 48 dropped 12 | p95 55.28 us
+PASS  Signature mechanic and amber gained in Iron
+PASS  Full trial can be won with live enemies
+PASS  Bounded combat in Iron
+PASS  Bounded combat in Iron
+PASS  Seeded repeat for Iron
+Storm: 5264 Lost HP 0 L10 kills 185 metric 90 peak 3 dropped 0 | p95 37.91 us
+PASS  Signature mechanic and amber gained in Storm
+PASS  Bounded combat in Storm
+PASS  Bounded combat in Storm
+PASS  Seeded repeat for Storm
+Song: 5400 Won HP 92 L10 kills 272 metric 15 peak 1 dropped 0 | p95 2.93 us
+PASS  Signature mechanic and amber gained in Song
+PASS  Bounded combat in Song
+PASS  Bounded combat in Song
+PASS  Seeded repeat for Song
+Wax: 5400 Won HP 68 L10 kills 245 metric 114 peak 9 dropped 0 | p95 12.83 us
+PASS  Signature mechanic and amber gained in Wax
+PASS  Bounded combat in Wax
+PASS  Bounded combat in Wax
+PASS  Seeded repeat for Wax
+PASS  90 s win clock
+38 checks passed.
+PASS  528 damage fixtures and 14,689 walkable tiles
+PASS  order-independent links, conversion, live break, shield, rain, night, Nightmare dodge and narrow build
+PASS  12 skills cast, all 42 supports reachable
+PASS  ten planner paths through level 19, hit immunity and non-lethal Sickness
+singer  t=108  HP 0  L9  first 9.9  161/173  hit 13/40  peak 16
+smith  t=49  HP 0  L5  first 17.1  46/59  hit 17/51  peak 14
+boatman  t=83  HP 0  L7  first 9.3  101/116  hit 14/48  peak 18
+priest  t=40  HP 0  L4  first 12.4  35/46  hit 16/52  peak 14
+keeper  t=50  HP 0  L4  first 10.0  48/59  hit 16/35  peak 14
+rider  t=43  HP 0  L4  first 15.1  39/48  hit 16/43  peak 12
+seer  t=25  HP 0  L2  first 19.2  13/24  hit 13/50  peak 14
+hunt  t=34  HP 0  L3  first 14.6  27/37  hit 12/27  peak 13
+witch  t=40  HP 0  L4  first 20.2  35/46  hit 13/47  peak 12
+farmer  t=48  HP 0  L5  first 10.1  44/59  hit 14/51  peak 15
+PASS  replayed movement and draft, identical outcome
+PASS  all 8 planner builds run with valid links
+PASS  Split Oak  t=240  L20  spawned 601  kills 580  peak 37  immunity enabled
+PASS  Alder Ford  t=240  L31  spawned 1324  kills 1288  peak 42  immunity enabled
+PASS  Western road  t=240  L39  spawned 2049  kills 1993  peak 42  immunity enabled
+PASS  Watch platform  t=240  L46  spawned 2777  kills 2705  peak 42  immunity enabled

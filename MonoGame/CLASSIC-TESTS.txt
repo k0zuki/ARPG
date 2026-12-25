@@ -1,0 +1,62 @@
+The Last Crossing | MonoGame desktop trial
+Debian x64, .NET 8 Release. Simulation results use scripted movement and seed 1259.
+Each p95 is the time to advance one simulation tick, excluding the renderer.
+The input test uses injected keyboard states, offscreen OpenGL and null audio.
+The Windows version was cross-published on Linux. It has not been run on Windows.
+
+PASS  First blow uses old armour, then stuns and breaks
+PASS  One positive to zero transition launches three shards
+PASS  Echoes cannot repeat and aftershock never rebreaks mail
+PASS  Crowd cap preserves the hammer aftershock before trimming debris
+PASS  Rain precedes arcs, one charge per target per cast
+PASS  Third cast discharges exactly once per surviving target
+PASS  A dry bystander is not struck by Conduction
+PASS  Hammer supports cannot slow the song
+PASS  Six tiles of movement releases one banked slam
+PASS  Concentric fronts cannot release the deposit
+PASS  No early second call
+PASS  Second call begins exactly three seconds later
+PASS  Swarm supports cannot slow the altar
+PASS  Bee cannot be sold and also expire
+PASS  Two fires and several hits pay only one real kill
+PASS  Generation and child limits
+PASS  Rewards stop the combat clock and input
+PASS  Level gain and diagonal normalization
+PASS  Death ends the run
+PASS  Restart begins with clean state
+Iron: 5400 Won HP 72 L10 kills 240 metric 112 peak 48 dropped 12 | p95 36.38 us
+PASS  Signature mechanic and amber gained in Iron
+PASS  Full trial can be won with live enemies
+PASS  Bounded combat in Iron
+PASS  Bounded combat in Iron
+PASS  Seeded repeat for Iron
+Storm: 5264 Lost HP 0 L10 kills 185 metric 90 peak 3 dropped 0 | p95 78.96 us
+PASS  Signature mechanic and amber gained in Storm
+PASS  Bounded combat in Storm
+PASS  Bounded combat in Storm
+PASS  Seeded repeat for Storm
+Song: 5400 Won HP 92 L10 kills 272 metric 15 peak 1 dropped 0 | p95 3.52 us
+PASS  Signature mechanic and amber gained in Song
+PASS  Bounded combat in Song
+PASS  Bounded combat in Song
+PASS  Seeded repeat for Song
+Wax: 5400 Won HP 68 L10 kills 245 metric 114 peak 9 dropped 0 | p95 11.31 us
+PASS  Signature mechanic and amber gained in Wax
+PASS  Bounded combat in Wax
+PASS  Bounded combat in Wax
+PASS  Seeded repeat for Wax
+PASS  90 s win clock
+38 checks passed.
+PASS  Select and launch the first kit
+PASS  Dash on the first frame of Space
+PASS  Held pause key and movement leave the world frozen
+PASS  Resume advances by one step
+PASS  Focus loss pauses combat
+PASS  Retry resets the hero
+PASS  Number keys choose a reward
+PASS  Return to cards from pause
+PASS  Holding sound and rain toggles only once
+PASS  Switch to the fourth kit
+PASS  Retry after defeat
+Input checks passed.
+All 9 rendered frames match between the development and published Linux builds.

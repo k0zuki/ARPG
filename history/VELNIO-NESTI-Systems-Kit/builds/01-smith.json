@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "build": {
+    "hero": "smith",
+    "choice": 2,
+    "god": "thunderer",
+    "slots": [
+      {
+        "skill": "hammer",
+        "links": [
+          "heavy",
+          "fracture",
+          "shards",
+          "echo",
+          "after"
+        ]
+      },
+      {
+        "skill": "bow",
+        "links": [
+          "pierce",
+          "mark"
+        ]
+      }
+    ],
+    "nodes": [
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18"
+    ]
+  }
+}

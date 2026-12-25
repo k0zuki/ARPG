@@ -1,0 +1,137 @@
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Skuodas;
+using static Skuodas.Data;
+using Vec = System.Numerics.Vector2;
+namespace Velnio;
+
+public sealed partial class CrossingGame
+{
+    void Meter(int x, int y, int w, int h, float ratio, Color col)
+    {
+        Box(x, y, w, h, Ink); Box(x + 2, y + 2, Round((w - 4) * Math.Clamp(ratio, 0, 1)), h - 4, col); Border(new(x, y, w, h), Bronze);
+    }
+    void DisplayRun(Run s)
+    {
+        foreach (var f in s.Fx) if (f.Text != "")
+            {
+                var at = Screen(f.P) * 2; float age = (s.Tick - f.Start) / (float)f.Life;
+                int x = (int)at.X, y = (int)at.Y - 70 - (int)(age * 42); float fade = Math.Min(1, 3 - 3 * age);
+                int face = f.Id == "number" ? 0 : 2;
+                Text(f.Text, x + 1, y + 2, face, Ink * fade, 1); Text(f.Text, x, y, face, (f.Id == "hurt" ? Warn : f.Id == "heal" ? Green : Paper) * fade, 1);
+            }
+        Box(19, 17, 313, 80, Ink * .9f); Box(19, 17, 3, 80, Gold);
+        Text(s.Hero.Name, 34, 36, Width(s.Hero.Name, 2) > 190 ? 0 : 2, Paper);
+        Text($"{s.Hp} / {s.MaxHp}", 317, 36, 0, Paper, 2);
+        Meter(34, 54, 283, 14, s.Hp / (float)s.MaxHp, Red);
+        Text("LV " + s.Level, 34, 81, 0, Gold);
+        Meter(91, 76, 151, 10, s.Amber / (float)s.Need, Gold); Text($"{s.Amber} / {s.Need}", 317, 81, 0, Sand, 2);
+        Box(532, 14, 216, 72, Ink * .87f);
+        Text(Clock(Math.Max(0, s.TimeLeft) + 59), 640, 39, 3, Paper, 1);
+        Label(Site(s.SiteIndex), 640, 68, Gold, 1);
+        Box(977, 17, 284, 80, Ink * .88f); Box(1258, 17, 3, 80, Bronze);
+        string sky = s.Night ? "Night" : s.Hour >= 17 ? "Dusk" : s.Hour < 8 ? "Dawn" : "Day";
+        Label($"{(int)s.Hour:00}:{(int)(s.Hour % 1 * 60):00}    {sky}   /   " + (s.Rain ? "Rain" : "Clear"), 1118, 36, Ice, 1);
+        string bonus = (s.Sun > 0 ? $"Fire +{s.Sky("fire"):0.#}%   " : "") + (s.Sun < 1 ? $"Spirit +{s.Sky("spirit"):0.#}%" : "");
+        Text(bonus.Trim(), 1118, 60, 0, Paper, 1);
+        Text(s.Rain ? "Cold and lightning +10%" : $"{s.Kills} slain   ·   Patrol {s.WaveIndex} / {T.Arrivals.Length}", 1118, 82, 0, Sand, 1);
+        string status = s.Quarry != null ? "Giltinė    " + Clock(s.RescueUntil - s.Tick) : s.Sick > s.Tick ? "Sickness" : s.Nightmare > s.Tick ? "Nightmare" : s.Slow > s.Tick ? "Slowed" : s.Shield > 0 ? "Shield  +" + s.Shield :
+            s.Is("rider") && s.Momentum >= (s.Mastery == 0 ? 4 : 6) ? "Thrust primed" : s.Is("priest") ? "Auka   " + s.Auka : s.Is("seer") ? "Omen   " + s.Primary % 5 + " / 5" : s.God == "earth" && !s.OfferedBread ? "E   Eat bread" : "";
+        if (status != "") { Box(20, 101, 222, 31, Ink * .83f); Label(status, 34, 117, Gold); }
+        for (int i = 0; i < s.Slots.Count; i++)
+        {
+            int x = 22 + 64 * i; var slot = s.Slots[i];
+            Box(x, 640, 56, 59, Ink * .9f); Border(new(x, 640, 56, 59), Bronze); TileIcon(slot.Id, x + 6, 641, 44);
+            for (int j = 0; j < slot.Links.Count; j++) Diamond(new(x + 8 + j * 10, 685), 3, Gold);
+            Meter(x + 3, 691, 50, 6, 1 - (slot.Due - s.Tick) / (float)Frames(s.Interval(slot)), Green);
+        }
+        int cx = 33 + 64 * s.Slots.Count;
+        Box(cx, 654, 170, 44, Ink * .88f);
+        Text(s.Dash > s.Tick ? $"Dash    {(s.Dash - s.Tick) / 60f:0.0} s" : "Space    Break Away", cx + 85, 670, 0, s.Dash > s.Tick ? Sand : Paper, 1);
+        Meter(cx + 10, 684, 150, 8, 1 - (s.Dash - s.Tick) / (s.Is("smith", 1) ? 540f : 420f), Teal);
+        if (s.Tick < 480)
+        {
+            Box(453, 658, 374, 39, Ink * .83f); Label("Hold out until the ferryman calls", 640, 678, Paper, 1);
+        }
+        if (!overview)
+        {
+            Box(972, 656, 288, 40, Ink * .84f); Text("Tab   Map    ·    V   Edges    ·    P   Build", 1116, 676, 0, Sand, 1);
+        }
+        else MapPanel(s);
+        if (pausedOak) PauseOak(s); else if (s.Mode == State.Draft) Draft(s); else if (s.Mode != State.Fight) Debrief(s);
+    }
+    void MapPanel(Run s)
+    {
+        var r = new Rectangle(820, 390, 430, 290);
+        Box(813, 383, 444, 304, Ink * .93f); batch.Draw(mapTexture, r, Color.White * .92f); Border(r, Bronze);
+        Vec Marker(Vec p) => new(r.Left + 2.15f * (p.X + .5f), r.Top + 2.15f * (p.Y + .5f));
+        for (int j = 0; j < Map.Sites.Length; j++) Diamond(Marker(Pos(j)), 5, Gold);
+        foreach (var e in s.Mobs) Dot(Marker(e.P), Red, 4);
+        Diamond(Marker(s.P), 8, Paper, 3);
+    }
+    void Draft(Run s)
+    {
+        Box(0, 0, 1280, 720, Ink * .84f);
+        Label($"Level {s.Level}    /    {s.Hp} health    /    {s.Kills} slain", 640, 106, Gold, 1);
+        Text(s.Options[0].Kind == "skill" ? "Choose another skill" : "Choose a gift", 640, 159, 4, Paper, 1);
+        for (int j = 0; j < s.Options.Count; j++)
+        {
+            var o = s.Options[j]; var r = ChoiceCard(j); Panel(r, j == roll);
+            int x = r.X + 25;
+            Label((j + 1) + "    /    " + (o.Kind == "link" ? "Link to " + s.Slots[o.Slot].Skill.Name : o.Kind == "skill" ? "New skill" : "Provision"), x, r.Y + 32, Gold);
+            if (o.Id.Length > 0) TileIcon(o.Id, x, r.Y + 58, 53);
+            Text(o.Name, x + 67, r.Y + 83, Width(o.Name, 3) > 240 ? 2 : 3, Paper);
+            Box(x, r.Y + 126, r.Width - 50, 1, Bronze);
+            Wrap(o.Detail, x, r.Y + 157, 316, 1, Paper, 24);
+            Wrap(o.Cost, x, r.Y + 254, 318, 0, Gold, 19);
+        }
+        if (!s.Shuffled && !(s.Level == 3 && s.Options[0].Kind == "skill")) Button(new(493, 578, 294, 49), "R    REDRAW ONCE");
+        Label("1 – 3    Choose    /    Arrows and Enter    /    Tab    End run", 640, 666, Sand, 1);
+    }
+    void PauseOak(Run s)
+    {
+        Box(0, 0, 1280, 720, Ink * .95f);
+        Text(s.Hero.Name, 61, 58, 4, Paper); Label("Paused   /   " + s.Stage.Name + "    ·    " + Clock(s.Tick), 1216, 58, Gold, 2);
+        Text($"{s.Hp} / {s.MaxHp} HP     ·     {s.Hero.Armour} armour     ·     " + string.Join("     ", s.Hero.Resist.Select(k => k.Key + " " + k.Value + "%")), 64, 116, 1, Sand);
+        var links = AllLinks();
+        for (int j = 0; j < s.Slots.Count; j++)
+        {
+            var a = s.Slots[j]; int x = 61 + j * 293;
+            Panel(new(x, 155, 278, 297)); TileIcon(a.Id, x + 9, 171, 47);
+            Text((j + 1) + "   " + a.Skill.Name, x + 62, 186, 2, Paper);
+            Text($"{a.Skill.Raw * s.Power(a):0.#}  ·  {s.Interval(a):0.##} s", x + 62, 213, 0, Gold);
+            for (int i = 0; i < a.Links.Count; i++)
+            {
+                string id = a.Links[i]; int y = 255 + i * 39;
+                if (links[swap].id == id) Box(x + 5, y - 17, 268, 34, new Color(72, 64, 43));
+                TileIcon(id, x + 15, y - 13, 27); Text(Links[id].Name, x + 53, y, 1, Paper);
+            }
+        }
+        if (links.Length > 0)
+        {
+            var v = links[swap]; var item = Links[v.id];
+            Text(item.Name, 64, 488, 3, Paper);
+            Wrap(item.Effect + " " + item.Cost, 64, 528, 1085, 1, Sand, 23);
+            var targets = Enumerable.Range(0, s.Slots.Count).Where(i => s.MoveLink(v.slot, v.index, i, false)).Select(i => (i + 1).ToString()).ToArray();
+            Text("Arrows   Inspect    ·    " + (targets.Length == 0 ? "No other compatible slot" : "Move with " + string.Join(" / ", targets)) +
+                (s.God == "devil" && v.slot == 0 && v.index is 1 or 2 ? "   ·   Moving costs 5 maximum HP" : ""), 64, 590, 0, Gold);
+        }
+        else Wrap(s.Slots[0].Skill.Effect, 64, 510, 900, 2, Sand, 26);
+        Label($"Seed {s.Seed}   ·   {s.Kills} slain   ·   {s.Hits} hits taken", 64, 650, Fog);
+        Text("Esc   Resume    ·    R   Retry seed    ·    Tab   Heroes", 1216, 650, 1, Paper, 2);
+    }
+    void Debrief(Run s)
+    {
+        Box(0, 0, 1280, 720, Ink * .85f);
+        bool rest = s.Mode == State.Rest, lost = s.Mode == State.Lost;
+        Label(Upper(s.Stage.Name) + "   /   " + Clock(s.Tick) + "   /   SEED " + s.Seed, 640, 113, Gold, 1);
+        Text(lost ? "The river takes its due" : rest ? "A moment by the fire" : "The ferryman calls", 640, 187, 4, Paper, 1);
+        Rule(360, 248, 560);
+        Text(lost ? s.Result : rest ? "Next   /   " + T.Phases[s.Room + 1].Name : s.Hero.Name + " survived the crossing", 640, 295, 3, lost ? Warn : Green, 1);
+        Wrap(lost ? s.Source : rest ? "Carry your build forward. Recover 30% of max HP and gain 12% of base weapon power." : "The boatman counts his passengers twice. For once, the numbers agree.", 640, 351, 664, 2, Sand, 28, 1);
+        Label($"Level {s.Level}    /    {s.Kills} slain    /    {s.Hits} hits taken    /    {s.ArmourBreaks} breaks", 640, 437, Paper, 1);
+        Text(s.Showcase ? "Build trial    ·    No grove rewards" : rest ? "The road continues." : "Grove points earned    +" + earned, 640, 489, 1, Gold, 1);
+        Button(new(444, 546, 392, 59), rest ? "ENTER    CONTINUE" : "ENTER    NEW SEED", true);
+        Label(rest ? "Tab   Return to heroes" : "R    Retry seed    /    Tab    Heroes", 640, 650, Sand, 1);
+    }
+}

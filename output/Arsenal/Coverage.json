@@ -1,0 +1,146 @@
+{
+  "scope": "Default owner, choice 1, one active, no talents or patron, unordered unique compatible supports, all dependencies live. Counts by number of links start at zero. Counts are plans, not different pictures.",
+  "stats": {
+    "skills": 12,
+    "supports": 42,
+    "examplePlans": 21,
+    "isolatedPairs": 504,
+    "livePairs": 166,
+    "legalCombinations": 291147,
+    "activeCombinations": 66690
+  },
+  "skills": [
+    {
+      "id": "song",
+      "counts": [
+        1,
+        15,
+        105,
+        456,
+        1377,
+        3069
+      ]
+    },
+    {
+      "id": "hammer",
+      "counts": [
+        1,
+        17,
+        134,
+        660,
+        2305,
+        6130
+      ]
+    },
+    {
+      "id": "sweep",
+      "counts": [
+        1,
+        18,
+        151,
+        791,
+        2923,
+        8152
+      ]
+    },
+    {
+      "id": "altar",
+      "counts": [
+        1,
+        9,
+        36,
+        85,
+        132,
+        141
+      ]
+    },
+    {
+      "id": "swarm",
+      "counts": [
+        1,
+        11,
+        56,
+        176,
+        384,
+        619
+      ]
+    },
+    {
+      "id": "spear",
+      "counts": [
+        1,
+        12,
+        64,
+        208,
+        471,
+        795
+      ]
+    },
+    {
+      "id": "omen",
+      "counts": [
+        1,
+        12,
+        66,
+        221,
+        504,
+        828
+      ]
+    },
+    {
+      "id": "bow",
+      "counts": [
+        1,
+        15,
+        92,
+        312,
+        673,
+        997
+      ]
+    },
+    {
+      "id": "eye",
+      "counts": [
+        1,
+        6,
+        16,
+        25,
+        25,
+        16
+      ]
+    },
+    {
+      "id": "fork",
+      "counts": [
+        1,
+        12,
+        64,
+        208,
+        471,
+        795
+      ]
+    },
+    {
+      "id": "jar",
+      "counts": [
+        1,
+        21,
+        197,
+        1108,
+        4226,
+        11706
+      ]
+    },
+    {
+      "id": "drum",
+      "counts": [
+        1,
+        18,
+        155,
+        852,
+        3364,
+        10171
+      ]
+    }
+  ]
+}

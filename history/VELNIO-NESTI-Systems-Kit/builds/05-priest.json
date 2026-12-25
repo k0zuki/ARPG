@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "build": {
+    "hero": "priest",
+    "choice": 0,
+    "god": "death",
+    "slots": [
+      {
+        "skill": "altar",
+        "links": [
+          "focus"
+        ]
+      },
+      {
+        "skill": "swarm",
+        "links": [
+          "tithe",
+          "wax",
+          "after",
+          "heavy",
+          "fracture"
+        ]
+      },
+      {
+        "skill": "eye",
+        "links": [
+          "plague"
+        ]
+      }
+    ],
+    "nodes": [
+      "40",
+      "45",
+      "46",
+      "47",
+      "48",
+      "10",
+      "11",
+      "12",
+      "13",
+      "50",
+      "49"
+    ]
+  }
+}

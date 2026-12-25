@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "build": {
+    "hero": "witch",
+    "choice": 0,
+    "god": "devil",
+    "slots": [
+      {
+        "skill": "eye",
+        "links": [
+          "plague",
+          "wake"
+        ]
+      },
+      {
+        "skill": "swarm",
+        "links": [
+          "wax",
+          "heir"
+        ]
+      },
+      {
+        "skill": "bow",
+        "links": [
+          "bleed",
+          "blood"
+        ]
+      }
+    ],
+    "nodes": [
+      "50",
+      "55",
+      "56",
+      "57",
+      "58",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "49"
+    ]
+  }
+}

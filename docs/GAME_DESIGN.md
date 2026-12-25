@@ -1,0 +1,753 @@
+# VELNIO NEŠTI · Game design
+
+**APPROVED** identifies a choice requested or accepted by the creator. **PROPOSED** covers experiments, existing mechanics on trial and ideas from the original production brief. **UNDECIDED** marks unresolved choices. Each paragraph or table row inherits the status of its heading where no closer label appears. Quantities describe the stated version only.
+
+[Decisions](DECISIONS.md) · [Unresolved choices](OPEN_QUESTIONS.md) · [Art](ART_DIRECTION.md) · [Complete documents and files](EXPORT.md)
+
+## 1 · World and reason to fight
+
+**APPROVED** · A medieval Lithuanian roguelite with dark comedy and Baltic paganism. People can be funny in the middle of disaster. The disaster stays frightening. Most gameplay text is in English. Names retain Lithuanian spelling.
+
+**PROPOSED** · Žemaitija, 1259. The Livonian advance has left the roads to the afterlife crowded. The dead walk home. The ferryman still expects payment. At the ford Vaidilutė pauses over a drowned man. From under the water, a woman finishes her line. The first fight draws a patrol away from a funeral party while the boatman crosses. The characters’ work, bodies, tools and habits carry the humour. In the return-trip scene a dead knight has a minnow left in his purse. The ferryman puts it back into the water and steadies the boat.
+
+**PROPOSED** · Skuodas and later Durbe provide historical grounding. The military split into two tactical factions, village, rites and divine personalities are fiction. The multipart singing tradition of northeastern Lithuania is an intentional borrowing into the Samogitian story. The script, historical references, event choices and original Lithuanian lines survive in the [complete brief](../reference/VELNIO-NESTI-Codex.md) and [full design pass](../output/VELNIO-NESTI-Design.md).
+
+## 2 · Playable structure and win conditions · PROPOSED
+
+Pick a character, inspect their starter and optional mastery, choose a patron or walk unbound. Start in control of the character. Movement aims attacks by changing enemy spacing, lines of sight, the position of a delayed repeat and the angle of collisions. Dodge after the warning commits. Risk crossing a pack to claim a weapon or leave its drop for later. Gather acorns. The action stops during a draft or build adjustment. A run ends on death or when the last survival timer expires. The game records the seed, its outcome and build history locally.
+
+| Status | Mode | Opening | Win or transition | Loss or cost |
+|---|---|---|---|---|
+| PROPOSED | Split Oak | One hero, starter weapon, optional profile choices | Alive after 240 s. Killing the standard bearer is optional. | Zero HP without a rescue ends the run. |
+| PROPOSED | Four fights | Oak, ford, western road, platform | Four 240 s fights. Rest between fights restores 30% maximum HP. Each cleared fight adds 12% of base weapon power. | Dying before the fourth timer ends loses the attempt. Loose drops and active effects clear at transitions. |
+| PROPOSED | Build trials | Eight prebuilt combinations, B at selection | Use the selected survival duration. Prebuilt gear is retained. | No grove points. Carriers do not add weapons. |
+| PROPOSED | The Last Crossing | C at selection, separate legacy rules and four test loadouts | Hold the ford for 90 s. | See the full [legacy rules](../MonoGame/CLASSIC.md). |
+| PROPOSED | Campaign | Branching world proposal | Final win condition and ending undecided. | Persistent and lost resources beyond the test are undecided. |
+
+### Input · PROPOSED
+
+The active game uses 60 simulation steps per second. The controls below apply to the Skuodas mode. The browser studies and the original crossing use different controls.
+
+| Status | Where | Input | Effect |
+|---|---|---|---|
+| PROPOSED | Title | Left or right, A or D, digits 1–9 and 0, or click | Choose a character. Enter, Space or start button begins. |
+| PROPOSED | Title | Tab | Switch between one fight and the four-fight road. |
+| PROPOSED | Title | B | Choose a prepared build. Left or right changes the example. Escape leaves this view. |
+| PROPOSED | Title | C | Open the original crossing. Tab from its loadout screen returns. |
+| PROPOSED | Title or grove | G or patron button | Inspect all five options. Arrows browse. Enter, 1–5 or click chooses. Escape cancels. |
+| PROPOSED | Title | T | Open the grove. |
+| PROPOSED | Grove | Up or down, left or right, Enter, X, H | Select a branch and node. Learn or refund. X clears allocations. H cycles mastery after the first point. Click once to focus a different node, again to buy or refund it. |
+| PROPOSED | Title | J | Inspect the field guide. Vertical changes faction, horizontal changes rank. Tab opens the arsenal. Horizontal selects the skill, vertical selects its support. |
+| PROPOSED | Combat | WASD, arrows, left stick | Move at normalised speed. Attacks acquire targets automatically. |
+| PROPOSED | Combat | Space | Break Away in facing direction. Five tiles over 12 ticks, normally available every 7 s, with 17 ticks of protection. Terrain stops the dash. |
+| PROPOSED | Combat | E | Eat Žemyna’s bread if still available. |
+| PROPOSED | Combat | Hold Tab or V | Map or boundary inspection. Combat continues. |
+| PROPOSED | Combat | P, Escape or focus loss | Pause. Inspect weapons and current traits. Arrow keys select a link, digits 1–4 move it when legal. |
+| PROPOSED | Draft | 1–3, click, arrows and Enter | Choose one reward. R redraws. Tab banks earned grove points and exits. |
+| PROPOSED | Pause | R or Tab | Restart the same seed or return to selection. |
+| PROPOSED | Rest or results | Enter, R, Tab | Enter continues at rest or starts a fresh attempt at the result. R retries a result seed. Tab returns to selection. |
+| PROPOSED | General | F, F11, M, Q | Toggle lightning flashes, fullscreen or sound. Q exits at selection. |
+| PROPOSED | Gamepad | Left stick, D-pad, A, B, X, Y, Start | Movement, browse, confirm or dash, back, patron screen, Tab function, pause. Complete gamepad parity undecided. |
+
+## 3 · The playable cast · PROPOSED
+
+Trial values come from [balance.json](../MonoGame/Core/Oak/balance.json), [Loot.cs](../MonoGame/Core/Oak/Loot.cs) and [rules.json](../MonoGame/Core/Oak/rules.json). HP and armour are points. Resistances and the three rate columns are percentages. Walk multiplies a six-tile-per-second baseline. Speed multiplies attack frequency. Area scales eligible radii and thrust widths. Reach is the ordinary pickup radius in tiles. The starting profile has no lifesteal. Recruitment prices are undecided.
+
+| Status | Hero | ID | Starter | HP | Armour | Fire | Cold | Lightning | Spirit | Poison | Walk | Speed | Area | Reach | Cost |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| PROPOSED | Vaidilutė | singer | Sutartinė | 100 | 9 | 10 | 5 | 0 | 22 | 5 | 100 | 100 | 104 | 3.2 | undecided |
+| PROPOSED | Herkus the Smith | smith | Hammer Blow | 111 | 20 | 22 | 0 | -5 | 0 | 5 | 96 | 103 | 113 | 2.7 | undecided |
+| PROPOSED | Ferryman Skirgaila | boatman | Boat Pole Sweep | 108 | 15 | 0 | 20 | 5 | 12 | 0 | 105 | 97 | 108 | 3.2 | undecided |
+| PROPOSED | Krivis | priest | Aukuras | 107 | 12 | 25 | 0 | 0 | 15 | 5 | 95 | 98 | 112 | 3.9 | undecided |
+| PROPOSED | Beekeeper Birutė | keeper | Angry Swarm | 108 | 15 | 5 | 0 | 5 | 5 | 25 | 103 | 107 | 96 | 3.7 | undecided |
+| PROPOSED | Vingaudas the Guardian | rider | Spear Thrust | 108 | 22 | 5 | 10 | -10 | 0 | 0 | 99 | 108 | 106 | 2.9 | undecided |
+| PROPOSED | Seer Rimgaila | seer | Omens | 105 | 10 | 0 | 10 | 10 | 20 | 10 | 100 | 103 | 102 | 4.2 | undecided |
+| PROPOSED | The Huntress Austėja | hunt | Hunting Bow | 102 | 12 | 0 | 12 | 5 | 5 | 15 | 110 | 110 | 92 | 3.1 | undecided |
+| PROPOSED | Ragana | witch | Evil Eye | 103 | 9 | 0 | 10 | 0 | 20 | 22 | 106 | 105 | 98 | 3.6 | undecided |
+| PROPOSED | Butautas of the Village | farmer | Pitchfork | 113 | 9 | 5 | 5 | 0 | 5 | 12 | 102 | 101 | 100 | 4.5 | undecided |
+
+| Status | Hero | Passive as written in the planner |
+|---|---|---|
+| PROPOSED | Vaidilutė | Learn one part on each level. The third voice marks, the fourth interrupts, the fifth curses, the sixth sings on death and the seventh bursts curses. |
+| PROPOSED | Herkus the Smith | Heavy work adds 15 stagger to melee. On first armour break per cast gain a 10 HP shield for 2 s. No stacking. |
+| PROPOSED | Ferryman Skirgaila | Add 1 mass to pushed enemies for collision damage. Travel 10% slower on dry ground. |
+| PROPOSED | Krivis | Real enemy deaths within 4 tiles of your altar give Auka once. The fire grants five escalating miracles. |
+| PROPOSED | Beekeeper Birutė | One extra bee per distinct active damage-over-time type on the chosen target, up to three. Respect cap. Your own non-bee hits lose 15%. |
+| PROPOSED | Vingaudas the Guardian | Every 6 tiles walked primes a double stagger thrust. Standing still for 1 s clears momentum. |
+| PROPOSED | Seer Rimgaila | Every fifth primary cast repeats its mark or curse application on one neighbour. The next cast count is visible. |
+| PROPOSED | The Huntress Austėja | Mark the nearest new foe every 3 s. Arrows against marked targets also bleed. |
+| PROPOSED | Ragana | First cursed enemy death per cast transfers its longest damage-over-time effect to a fresh target. |
+| PROPOSED | Butautas of the Village | Each empty active slot gives the pitchfork one extra side target, capped at three. |
+
+### Masteries · PROPOSED
+
+One choice per hero or none. The first grove point opens mastery selection. The following descriptions preserve the planner’s terms. Implementation details and any discrepancies can be traced through the hero ID in the combat code.
+
+| Status | Hero | Mastery ID | Mastery | Effect and tradeoff |
+|---|---|---|---|---|
+| PROPOSED | Vaidilutė | singer_a | The Soloist | Calls deal 60% more. Answers cause crossings but no direct damage. |
+| PROPOSED | Vaidilutė | singer_b | The Weaver | Crossings mark a second foe within 4 tiles. Marks last only 2 s. |
+| PROPOSED | Vaidilutė | singer_c | The Mourner | Each first cursed kill per phrase calls a second short pulse. Bow marks lose their bonus. |
+| PROPOSED | Herkus the Smith | smith_a | Hammermaster | Aftershocks deal 80% instead of 60%. Primary melee hits lose 10%. |
+| PROPOSED | Herkus the Smith | smith_b | Ironclad | Shield doubles. Break Away cooldown rises 2 s. |
+| PROPOSED | Herkus the Smith | smith_c | Forgemaster | Armour breaks grant one extra shard if shards exist. Fragments travel half as far. |
+| PROPOSED | Ferryman Skirgaila | boatman_a | Tollkeeper | First collision each second heals 1 HP. Lose one tile of push. |
+| PROPOSED | Ferryman Skirgaila | boatman_b | Pilot | Pushed enemies leave wet tracks for 2 s. Lose the mass bonus. |
+| PROPOSED | Ferryman Skirgaila | boatman_c | Ballast | No dry penalty. Break Away goes only 3 tiles. |
+| PROPOSED | Krivis | priest_a | The Keeper | Fires last 2 s longer. Only one can be lit. |
+| PROPOSED | Krivis | priest_b | The Guest | Double Auka from elites. Ordinary enemies pay only every second death. |
+| PROPOSED | Krivis | priest_c | The Wick | Carry a radius 2 altar. Take 1 HP per second while lit, stopping at 1. |
+| PROPOSED | Beekeeper Birutė | keeper_a | The Queen | One bee with sixfold sting power replaces the colony. No extra bees. |
+| PROPOSED | Beekeeper Birutė | keeper_b | The Tenant | Bees hatch at the nearest fire with +2 s life. Without a fire, lose 1 s. |
+| PROPOSED | Beekeeper Birutė | keeper_c | The Smoker | Bee poison lasts twice as long. Stings lose half their direct damage. |
+| PROPOSED | Vingaudas the Guardian | rider_a | Lancer | Prime after 4 tiles. Lose one target per thrust. |
+| PROPOSED | Vingaudas the Guardian | rider_b | Banner Thief | Primed thrusts push 4 tiles instead of doubling stagger. |
+| PROPOSED | Vingaudas the Guardian | rider_c | The Fence | Impales pin for 1 s. Each holds only half damage. |
+| PROPOSED | Seer Rimgaila | seer_a | Bad News | Omens predicts two additional foes. Its own hit deals no damage. |
+| PROPOSED | Seer Rimgaila | seer_b | Forethought | Delay the bonus hit by 2 s to double it. Dead targets waste it. |
+| PROPOSED | Seer Rimgaila | seer_c | The Witness | Every fifth cast marks the highest-health enemy instead of the neighbour. |
+| PROPOSED | The Huntress Austėja | hunt_a | Long Watch | Arrows pass through one unmarked foe without hitting it. Interval +20%. |
+| PROPOSED | The Huntress Austėja | hunt_b | The Snare | Consuming a mark pins for 2 s. Lose its bonus damage. |
+| PROPOSED | The Huntress Austėja | hunt_c | The Pack | Marked kills mark two more foes once per cast. Marks last only 2 s. |
+| PROPOSED | Ragana | witch_a | The Aunt | Transferred afflictions affect two targets at half duration. |
+| PROPOSED | Ragana | witch_b | The Guest | First curse on a foe also marks it. Curse duration halves. |
+| PROPOSED | Ragana | witch_c | The Widow | Hexes hit 50% harder against isolated targets and 15% softer in crowds. |
+| PROPOSED | Butautas of the Village | farmer_a | Field Hand | Empty slots instead add 1 tile of pitchfork reach each. |
+| PROPOSED | Butautas of the Village | farmer_b | The Landlord | Triple pitchfork centre damage against pinned targets instead of double. No side hits. |
+| PROPOSED | Butautas of the Village | farmer_c | Bad Harvest | Each empty active slot adds 10% bleed damage instead of another target. |
+
+## 4 · Factions and hostile units · PROPOSED
+
+The two Orders share nine ranks with different livery and statistics. The historical Livonian Order was a branch of the Teutonic Order. The two formations here are a tactical fiction. The [full bestiary](../output/Bestiary/Enemy-design.md) and [roster](../Enemies/roster.json) preserve the earlier behaviours.
+
+| Status | Faction | Activity | Visual vocabulary | Intended behaviour | Field line |
+|---|---|---|---|---|---|
+| PROPOSED | Livonian Order | Day and night | Madder wool, a split pennant and a rust-red shoulder tab. | Loose patrols split around cover. A short pennant dip calls the wings back together. Cut across the formation before it closes. | One man blocks the track. Two others have already left it. |
+| PROPOSED | Teutonic Crusaders | Day and night | Chalk linen, black crosses, square standards and iron-grey mantles. | A slower line advances by ranks. Shields brace, spears reach through, bolts follow. Turn the formation and the back rank is exposed. | The front rank stops. The men behind it keep counting. |
+| PROPOSED | Night Spirits | 20:00 – 05:00 | A trailing hem, a pale winding sheet, a sack and the yellow collar of a grass snake. | Only darkness admits new spirits. At dawn they finish their current warning, release their snares and withdraw. A storm during daylight cannot summon them. | The dead remember the way home. Most nights they have the road to themselves. |
+| PROPOSED | Deities of Plague | Very rare · Any hour | Smoked amber, soiled flax, tarnished bronze and a few slow flies. | One companion may enter instead of a patrol. Leave her path or interrupt the rite. Her sickness touches both armies as well as the player. | One keeps the linen. The other brings enough grain for a village that no longer exists. |
+
+### Defence, pursuit and loot · PROPOSED
+
+Base values precede stage scaling. Every resistance is a percentage. Pace is in tiles per second and reach is in tiles. The old enemy field called amber supplies acorn XP in this build. No purchasing or recruitment cost is defined for hostile units.
+
+| Status | Unit ID | Name | HP | Armour | Fire | Cold | Lightning | Spirit | Poison | Mass | Pace | Reach | Acorn XP | Cost |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| PROPOSED | livonian.levy | Footman / Levy | 72 | 5 | 0 | 0 | 0 | 0 | 0 | 1 | 4.18 | 2.25 | 1 | undecided |
+| PROPOSED | livonian.spear | Spearman | 103 | 15 | 0 | 5 | 0 | 0 | 0 | 1 | 3.85 | 4.2 | 1 | undecided |
+| PROPOSED | livonian.bow | Crossbowman | 69 | 5 | 0 | 5 | 0 | 0 | 0 | 1 | 3.7 | 13 | 1 | undecided |
+| PROPOSED | livonian.shield | Shield Bearer | 142 | 30 | 5 | 5 | -10 | 0 | 5 | 2 | 3.12 | 2.25 | 2 | undecided |
+| PROPOSED | livonian.knight | Brother Knight | 210 | 40 | 10 | 5 | -10 | 5 | 10 | 2 | 4.5 | 4 | 3 | undecided |
+| PROPOSED | livonian.banner | Standard Bearer | 275 | 25 | 5 | 10 | -5 | 10 | 0 | 2 | 3.4 | 2.5 | 4 | undecided |
+| PROPOSED | livonian.priest | Priest | 96 | 5 | 10 | 0 | 5 | 20 | 0 | 1 | 3.7 | 9 | 2 | undecided |
+| PROPOSED | livonian.marshal | Marshal | 385 | 35 | 10 | 10 | -10 | 10 | 10 | 3 | 3.7 | 5.5 | 6 | undecided |
+| PROPOSED | livonian.master | Master of Livonia | 860 | 40 | 10 | 15 | -10 | 15 | 15 | 3 | 3.7 | 4 | 10 | undecided |
+| PROPOSED | teutonic.levy | Footman / Levy | 84 | 10 | 5 | 5 | 0 | 0 | 0 | 1 | 4.05 | 2.25 | 1 | undecided |
+| PROPOSED | teutonic.spear | Spearman | 118 | 22 | 5 | 5 | -5 | 0 | 5 | 1 | 3.85 | 4.2 | 2 | undecided |
+| PROPOSED | teutonic.bow | Crossbowman | 80 | 10 | 0 | 5 | 0 | 5 | 0 | 1 | 3.7 | 13 | 1 | undecided |
+| PROPOSED | teutonic.shield | Shield Bearer | 168 | 40 | 10 | 5 | -10 | 5 | 5 | 2 | 3.12 | 2.25 | 2 | undecided |
+| PROPOSED | teutonic.knight | Brother Knight | 248 | 50 | 10 | 10 | -15 | 5 | 10 | 2 | 4.5 | 4 | 3 | undecided |
+| PROPOSED | teutonic.banner | Standard Bearer | 315 | 30 | 5 | 10 | -5 | 10 | 5 | 2 | 3.4 | 2.5 | 4 | undecided |
+| PROPOSED | teutonic.priest | Priest | 110 | 8 | 10 | 5 | 0 | 25 | 5 | 1 | 3.7 | 9 | 2 | undecided |
+| PROPOSED | teutonic.marshal | Marshal | 445 | 45 | 10 | 15 | -10 | 10 | 10 | 3 | 3.7 | 5.5 | 6 | undecided |
+| PROPOSED | teutonic.master | Grand Master | 990 | 50 | 15 | 15 | -15 | 15 | 15 | 3 | 3.7 | 4 | 10 | undecided |
+| PROPOSED | night.wraith | Wraith | 110 | 8 | -15 | 25 | 0 | 20 | 25 | 1 | 3.3 | 8 | 2 | undecided |
+| PROPOSED | night.vele | Vėlė | 81 | 0 | -10 | 25 | 5 | 15 | 20 | 1 | 4.1 | 3.1 | 1 | undecided |
+| PROPOSED | night.kaukas | Kaukas | 76 | 10 | 0 | 10 | 0 | 5 | 15 | 1 | 4.95 | 5 | 1 | undecided |
+| PROPOSED | night.zaltys | Žaltys | 94 | 12 | 5 | -15 | 0 | 10 | 25 | 1 | 5.2 | 5 | 2 | undecided |
+| PROPOSED | plague.sheet | The Sheet Keeper | 320 | 10 | -15 | 10 | 5 | 20 | 45 | 2 | 2.9 | 10 | 5 | undecided |
+| PROPOSED | plague.grain | The Grain Widow | 290 | 15 | -10 | 5 | 0 | 15 | 40 | 2 | 2.9 | 10 | 5 | undecided |
+
+### Attack parameters · PROPOSED
+
+Damage is raw before mitigation. Columns for cooldown, wind-up and additional time values use seconds. Lock is the number of simulation ticks remaining when tracking stops for attacks that track. A dash in the last column means no additional field exists in the source attack.
+
+| Status | Unit ID | Attack | Type | Raw | Period | Tell | Lock | Additional data |
+|---|---|---|---|---|---|---|---|---|
+| PROPOSED | livonian.levy | Hatchet | physical | 10 | 2.4 | 0.55 | 24 | — |
+| PROPOSED | livonian.spear | Thrust | physical | 14 | 3.2 | 0.8 | 23 | — |
+| PROPOSED | livonian.bow | Bolt | physical | 12 | 4.7 | 1.1 | 23 | — |
+| PROPOSED | livonian.shield | Bash | physical | 11 | 3.6 | 0.7 | 24 | frontReductionPct 25 |
+| PROPOSED | livonian.knight | Sword cut | physical | 21 | 4.2 | 0.9 | 23 | — |
+| PROPOSED | livonian.banner | Staff strike | physical | 13 | 5.2 | 1.25 | 27 | — |
+| PROPOSED | livonian.priest | Rebuke | spirit | 11 | 6.4 | 1.6 | 23 | heal 25, targets 1, charges 1 |
+| PROPOSED | livonian.marshal | Mace | physical | 23 | 5.5 | 1.35 | 27 | — |
+| PROPOSED | livonian.master | Sword sweep | physical | 28 | 6.2 | 1.8 | 27 | — |
+| PROPOSED | teutonic.levy | Hatchet | physical | 11 | 2.7 | 0.55 | 24 | — |
+| PROPOSED | teutonic.spear | Thrust | physical | 15 | 3.5 | 0.8 | 23 | — |
+| PROPOSED | teutonic.bow | Bolt | physical | 14 | 5.1 | 1.1 | 23 | — |
+| PROPOSED | teutonic.shield | Bash | physical | 12 | 3.9 | 0.7 | 24 | frontReductionPct 35 |
+| PROPOSED | teutonic.knight | Sword cut | physical | 15 | 4.9 | 0.9 | 23 | secondRaw 12, delay 0.9 |
+| PROPOSED | teutonic.banner | Staff strike | physical | 15 | 5.6 | 1.25 | 27 | — |
+| PROPOSED | teutonic.priest | Rebuke | spirit | 13 | 7.2 | 1.6 | 23 | heal 16, targets 3, charges 1 |
+| PROPOSED | teutonic.marshal | Mace | physical | 25 | 5.9 | 1.35 | 27 | — |
+| PROPOSED | teutonic.master | Sword sweep | physical | 30 | 6.7 | 1.8 | 27 | — |
+| PROPOSED | night.wraith | Reach | spirit | 12 | 6 | 1 | 27 | echoRaw 7, echoType spirit, echoAt [1.1, 3.1], markSeconds 4 |
+| PROPOSED | night.vele | Drifting hem | cold | 9 | 4.2 | 1.2 | 27 | slowPct 20, slowSeconds 2 |
+| PROPOSED | night.kaukas | Bound | physical | 11 | 3.4 | 0.75 | 27 | slowPct 15, slowSeconds 1.5 |
+| PROPOSED | night.zaltys | Lunge | physical | 14 | 4.1 | 0.85 | 27 | slowPct 25, slowSeconds 1.5 |
+| PROPOSED | plague.sheet | Linen strip | poison | 10 | 6.5 | 1.55 | 27 | sickness True, patches 1, life 4 |
+| PROPOSED | plague.grain | Seed patch | poison | 9 | 7.1 | 1.4 | 27 | sickness True, patches 3, life 5 |
+
+| Status | Role | Visual or audio cue from field guide | Intended response |
+|---|---|---|---|
+| PROPOSED | Footman / Levy | The elbow goes back before a short hatchet cut. | Pass the axe shoulder while the swing is committed. |
+| PROPOSED | Spearman | The spear drops to hip height and the rear heel plants. | Step across the point. The shaft cannot turn once level. |
+| PROPOSED | Crossbowman | A winding click, then a short pale line locks onto the ground. | Move after the aim settles. A trunk stops the bolt. Close in during reload. |
+| PROPOSED | Shield Bearer | A rim strikes earth. The painted face of the shield squares up. | Circle, push him sideways or let an area pulse reach the rear. A shield never protects the whole formation. |
+| PROPOSED | Brother Knight | A still visor and a raised sword precede the step. | Walk through the inside turn. Stagger the knight before the blade drops. |
+| PROPOSED | Standard Bearer | The cloth lifts and a wooden ferrule taps twice. | Displace the bearer. A rally moves existing soldiers and can never create reinforcements. |
+| PROPOSED | Priest | A red book opens. A thread of pale light runs to the wounded. | Break sight or interrupt the prayer. Neither the priest nor his allies can restore the dead. |
+| PROPOSED | Marshal | An iron mace rises, holds and points down a single lane. | Slip through the lane the order empties. Stagger cancels the command. |
+| PROPOSED | Grand Master | A planted sword and an audible call announce the next order. | Break a flank during the order. The recovery after the sweep opens a stagger window. No endless summons. |
+| PROPOSED | Wraith | The hood turns. A thin hollow ring closes around your last footfall. | Keep moving or interrupt the reach. The echoes cannot apply Nightmare themselves. |
+| PROPOSED | Vėlė | She unfolds her arms. A pale seam of linen lifts out of the mud. | Cross at the gap or walk around the far end. She leaves at dawn. |
+| PROPOSED | Kaukas | The sack twitches twice. A short crescent marks the landing. | Bait the jump away from your escape route. It returns to its sack and leaves your amber alone. |
+| PROPOSED | Žaltys | Two yellow marks rise, then the coil tightens into a narrow S. | Leave its patch of ground to end pursuit. Passing wide lets you spare the guardian. |
+| PROPOSED | The Sheet Keeper | Two ends of a burial sheet draw taut. Flies settle along a straight seam. | Go around the loose end or stagger her as the sheet rises. Lure a pursuing rank across it. |
+| PROPOSED | The Grain Widow | A basket tips. Black seeds strike the ground in three loose clusters. | Wait for the first patch to fade, or interrupt her before the basket turns. |
+
+| Status | Trial variation | Numbers | Action |
+|---|---|---|---|
+| PROPOSED | Ordinary levy | 76% raw multiplier, up to 4 levy wind-ups at a time | Livonians fan around the approach. The axe commits before the cut. |
+| PROPOSED | Weapon carrier | Levy HP ×2.45 before rounding. Split Oak HP 176 Livonian or 206 Teutonic. Pace 5.2, full levy hit. | Larger silhouette with sword and gold marker. Elite drops and a weapon while slots remain. |
+| PROPOSED | Spear | 1.24× approach speed at 4–7 tiles | The spear turns into the thrust lane. |
+| PROPOSED | Crossbow | Livonian pair at ±0.095 radians and 18 tiles/s. Teutonic single at 21.6 tiles/s. | Two lanes or one quick shot. Ground blocks bolts. |
+| PROPOSED | Shield | 1.55 tiles of shove, 2.3 Teutonic | Shoves on an unprotected hit. Turns to screen a nearby crossbowman. Guard applies to eligible frontal direct hits. |
+| PROPOSED | Knight and marshal | Forward step up to 1.9 and 4.2 tiles respectively | Close distance after the committed attack. Teutonic knights have a second cut. |
+| PROPOSED | Banner | First rally after 2.5 s, then every 5 s, radius 7 | A raised standard redirects nearby allies toward the player for 105 ticks. |
+| PROPOSED | Priest | One healing charge. See individual attack rows. | Visible threads mark injured allies within sight. Otherwise uses rebuke. |
+| PROPOSED | Command | 10-tile command radius, 135 ticks of orders, 1.32× ordered movement | Banner, marshal or master can order allies on release. The master has a broad sweep and boss stun rules. |
+| PROPOSED | Night visitors | 20:00–05:00. Eligible patrol replacement probability 25%. | Wraith echoes, vėlė hem, kaukas bound and žaltys lunge. These units leave at dawn in the test. |
+| PROPOSED | Plague visitors | 3% roll per fight. At most one visit, first eligible patrol from 45 s. | The Sheet Keeper lays a strip. The Grain Widow plants sequential patches. Sickness applies on contact. |
+
+## 5 · Combat, skills and supports · PROPOSED
+
+**Hit order.** Select a target, snapshot the cast origin and modifiers, resolve conversion and delivery, apply the packet to the enemy’s current defences, then process follow-up damage, control, status, death rewards and queued death effects. Each front tracks its victims. Cast-local flags constrain repeats, secondary discharge and death pulses. The [action scheduler](../MonoGame/Core/Oak/Actions.cs), [damage resolver](../MonoGame/Core/Oak/Damage.cs) and [loadout resolver](../MonoGame/Core/Oak/Build.cs) are preserved in full.
+
+**Damage.** Physical defence multiplies by 100 / (100 + nonnegative armour). Other types multiply by 1 minus their resistance as a fraction, clamped to −25% through 60%. Multiply raw damage by power, weather, defence, remaining frontal guard, shock and curse modifiers. Round once to the nearest point, with halves up and a minimum of one for positive raw damage. Nonpositive raw damage deals zero. Incoming damage applies stage scaling, defensive traits and shields. A damaging contact opens a 0.7 s grace interval. The original [528 packet fixtures](../MonoGame/Core/Oak/fixtures.json) isolate neutral hits.
+
+**Targeting.** Melee favours a nearby visible enemy. A spear can follow the direction of movement. Bow and swarm prefer a mark. Eye and Omens favour high HP. Jar, fire and sweep seek clusters. The shared navigation field and local separation guide pursuit. A bright warning is committed to its direction. Stepping across it is often safer than retreating along it.
+
+| Status | Condition | Trial value | Interaction |
+|---|---|---|---|
+| PROPOSED | Wet | 3 s base | Allows conduction. Wet and burn cancel each other in steam. |
+| PROPOSED | Burn | 12 fire per second for 3 s | Refresh duration on reapplication. |
+| PROPOSED | Poison | 4 per stack per second, 4 s base, five stacks | Stacks expire separately. Five slow movement. |
+| PROPOSED | Bleed | 10 physical per second for 3 s | Double when moving before other adjustments. |
+| PROPOSED | Impale | 30 physical per stored point, three base maximum | Another primary cast releases the stored damage. |
+| PROPOSED | Mark | 4 s base, +50% bow hit | The bow consumes the mark. Masteries alter the result. |
+| PROPOSED | Omen | 30 spirit, four-second opportunity | The next qualifying hit consumes the prediction. |
+| PROPOSED | Shock | +10% incoming, 3 s base | Lightning applies the condition. |
+| PROPOSED | Curse | +10% per stack, three stacks, 6 s base | Cursed deaths and song can trigger additional effects. |
+| PROPOSED | Stagger | 100 threshold, 1.2 s normal stun | Starts decaying after a second. Bosses receive 2 s stun then 4 s immunity. |
+| PROPOSED | Collision | 40 physical per mass and 60 stagger at terrain | Shoving bodies together can damage both. |
+| PROPOSED | Nightmare | 4 s mark, echoes at 1.1 and 3.1 s | Positions sampled at 0 and 2 s, warning before impact. |
+| PROPOSED | Slow | 25% cap, 2 s protection on expiry | Stronger values can replace weaker ones. Dash distance stays fixed. |
+| PROPOSED | Sickness | 6 s, healing ×0.7, 1% maximum HP at 2, 4, 6 s | Sickness ticks leave at least one HP. |
+
+### Active skills · PROPOSED
+
+The numbers are base damage packets with a nominal weapon power of one. Period is in seconds before attack speed and link adjustments. A hero starts with their own active. Additional actives cost a slot and require a weapon drop in a normal run. The older design’s percentage coefficients remain in the full systems manuscript.
+
+| Status | Skill | ID | Form | Starting facts | Raw | Type | Period | Stagger | Action |
+|---|---|---|---|---|---|---|---|---|---|
+| PROPOSED | Sutartinė | song | wave, area | spirit, crossing | 60 | spirit | 3 | 0 | Travel at 4 tiles/s to 7.5 tiles before area modifiers. From level 2 the answer starts at the new position after 1 s. Crossing two voices staggers. |
+| PROPOSED | Hammer Blow | hammer | melee, area, impact | physical | 120 | physical | 2 | 45 | Slam a 100° arc 3 tiles toward the nearest foe. Add 45 stagger. A collision, heavy blow or second skill can complete the stun. |
+| PROPOSED | Boat Pole Sweep | sweep | melee, area, impact | physical, push, stun | 85 | physical | 1.6 | 0 | Face the densest pack within 4 tiles. Sweep 160°, shove 3 tiles. A wall or body collision inflicts 40 physical per mass and 60 stagger. |
+| PROPOSED | Aukuras | altar | zone, area | fire, burn | 32 | fire | 4 | 0 | Set a fire under the nearest pack for 5 s. Radius 3, hit once per second and burn. Two fires maximum. Overlap refreshes burn. |
+| PROPOSED | Angry Swarm | swarm | minion | physical, poison | 20 | physical | 3 | 0 | Send three bees after the nearest marked foe, otherwise the nearest. Each stings once per second for 4 s and poisons. Six living bees per skill. |
+| PROPOSED | Spear Thrust | spear | melee, impact, line | physical, impale | 95 | physical | 1.3 | 35 | Thrust 5 tiles through three enemies in your last movement direction. Add 35 stagger and one impale each. Aim at nearest if stationary. |
+| PROPOSED | Omens | omen | hex, area | spirit, curse, mark | 58 | spirit | 2.7 | 0 | Mark and curse the strongest foe within 10 tiles and two neighbours. Their next direct hit taken within 4 s deals 30 extra spirit damage once. |
+| PROPOSED | Hunting Bow | bow | projectile, line | physical | 90 | physical | 1.9 | 0 | Shoot the closest marked foe within 15 tiles, otherwise the nearest. Consume a mark for 50% more damage. Stops at the first body. |
+| PROPOSED | Evil Eye | eye | hex | spirit, curse, poison | 76 | spirit | 1.8 | 0 | Curse and poison the highest-health enemy within 9 tiles. If it dies cursed, pass one curse to two nearby foes once. |
+| PROPOSED | Pitchfork | fork | melee, line, impact | physical, push, stun | 65 | physical | 1.1 | 0 | Jab a 3-tile line at the nearest enemy. The outer tines push one neighbour each by 2 tiles. The centre hit doubles against pinned foes. |
+| PROPOSED | Rain Jar | jar | projectile, area, zone | physical, wet | 35 | physical | 3.2 | 0 | Throw at a group within 10 tiles. Shatter on impact, leaving a radius 3 puddle for 4 s. The splash wets before damage. |
+| PROPOSED | Wake Drum | drum | wave, area, impact | spirit, crossing, stun | 45 | spirit | 3 | 36 | Two fronts a second apart can cross at level 1. Each adds 36 stagger before other effects. |
+
+### Vaidilutė · PROPOSED
+
+A front can hit a given foe once. Two different primary voices arriving within 18 ticks score a crossing, or 21 ticks with Near Harmony. The crossing interrupts a normal enemy for half a second before talent and link changes. A boss takes stagger instead. The player’s motion determines the two centres. No rhythm input is required.
+
+The call uses full wave power, the answer 72% and returning or supporting fronts 65% of their own specified multiplier. Each front loses nine percentage points of damage per target after its first four, down to 36%. Crossing rewards are separate. The following song labels originate in the early scene design. The trial effects describe the current implementation.
+
+| Status | Level | Voice | Trial behaviour |
+|---|---|---|---|
+| PROPOSED | 1 | Pradžia | Call. |
+| PROPOSED | 2 | Atgarsis | Answer after a second at the new position. |
+| PROPOSED | 3 | Rauda | Song fronts apply a mark. |
+| PROPOSED | 4 | Šauksmas | The first target on the call can lose a wind-up. |
+| PROPOSED | 5 | Užkalbėjimas | Apply a curse on contact. |
+| PROPOSED | 6 | Vėlių balsai | A first eligible cursed death can pulse for 45 spirit or 90 with the alternate mastery. |
+| PROPOSED | 7 | Sutartinė | At three stacks deal 50 additional spirit to that target and clear the curse. |
+
+### Krivis · PROPOSED
+
+A real enemy death within four tiles of a ritual fire can award Auka once. A mastery changes elite and ordinary awards. The counter persists across rooms.
+
+| Status | Auka threshold | Effect | Additional cost |
+|---|---|---|---|
+| PROPOSED | 10 | Heal 10 HP | None |
+| PROPOSED | 25 | 200 lightning on a nearby target | None |
+| PROPOSED | 50 | Up to two spirit hits of 120 | None |
+| PROPOSED | 100 | Each altar deals a 64 fire packet in its area | None |
+| PROPOSED | 200 | 500 fire in a nine-tile radius | 20% current HP, minimum one HP remaining |
+
+### All support links · PROPOSED
+
+Four active slots, five support slots per active, one copy per support across the character. A support accepts a matching form or a wildcard. Unprefixed requirements apply to the host skill. A plus prefix means any valid source in the build. Exclusive groups apply on a single skill. Conversion changes physical eligibility. The resolver adds granted facts until no more can be established. A proposed move must keep every existing link legal. A draft can offer at most two supports alongside run traits or treatment. The compatibility CSV records the older planner’s neutral test and cannot predict every live keystone or character case.
+
+#### Flight · PROPOSED
+
+| Status | Support | ID | Fits | Requires | Grants | Exclusive group | Effect | Cost or tradeoff |
+|---|---|---|---|---|---|---|---|---|
+| PROPOSED | Fork | split | projectile | — | — | path | Split on the first hit into two 55% shots at fresh targets. | The original shot ends there. |
+| PROPOSED | Pierce | pierce | projectile | — | — | path | Pass through three more bodies. | Lose 15% damage per body crossed. |
+| PROPOSED | Chain | chain | projectile | — | — | path | Bounce twice to new foes within 5 tiles. | Each jump retains 70% of the previous hit. |
+| PROPOSED | Orbit | orbit | projectile | — | — | path | Circle the caster at radius 3 for 2 s, hitting each target once. | Lose straight flight. |
+| PROPOSED | Homing | homing | projectile, minion | — | — | — | Seek marked enemies first and bend toward them each tick. | 20% slower flight or pursuit. |
+| PROPOSED | Volley | volley | projectile | — | — | — | Launch two extra shots at ±18°. One direct hit per target per volley. | Each shot deals 60%. |
+| PROPOSED | Barbed Return | return | projectile | — | — | path | Retrace flight once after expiry. Return hits for 50% and pins for 1 s. | Outward shots deal 15% less. |
+
+#### Impact · PROPOSED
+
+| Status | Support | ID | Fits | Requires | Grants | Exclusive group | Effect | Cost or tradeoff |
+|---|---|---|---|---|---|---|---|---|
+| PROPOSED | Aftershock | after | impact | — | aftershock | — | Repeat the footprint at its original location after 0.6 s for 60% damage and stagger. | 10% longer interval. |
+| PROPOSED | Heavy Impact | heavy | impact | — | stun | — | Add 60 stagger to the initial blow. Reaching 100 stuns immediately. | 25% longer interval. |
+| PROPOSED | Fracture | fracture | impact | +stun | break | — | Against a stunned target, remove its remaining armour after damage. A positive-to-zero change counts once. | 10% less hit damage. |
+| PROPOSED | Shrapnel | shards | * | break | fragment | — | On breaking armour fire three physical shards at nearby foes, each at 35% power. | Lose 15% direct damage. |
+| PROPOSED | Echo | echo | * | fragment | — | — | Repeat each secondary projectile once after 0.25 s at 60% of its power. | Original fragments deal 15% less. |
+| PROPOSED | Battering Ram | ram | impact | — | push, stun | — | Push 3 extra tiles. Body and wall impacts add 60 stagger and 40 physical per mass once. | 20% less direct damage. |
+| PROPOSED | Iron Tines | skewer | melee, projectile | physical | impale | — | Lodge an extra impale on hit. The next other direct hit rips it free. | 10% less direct damage. |
+
+#### Storm · PROPOSED
+
+| Status | Support | ID | Fits | Requires | Grants | Exclusive group | Effect | Cost or tradeoff |
+|---|---|---|---|---|---|---|---|---|
+| PROPOSED | Raincaller | rain | area | — | wet | — | Before the primary hit, wet its footprint for 3 s. The original delivery still hits. | 15% less hit damage. |
+| PROPOSED | Perkūnas’ Favour | bolt | * | physical | lightning, shock | element | Convert all base physical damage to lightning. Lightning hits shock. | Lose physical-only effects. |
+| PROPOSED | Conduction | conduct | * | lightning, +wet | — | — | On first wet hit per cast, jump to up to three other wet targets within 5 tiles of the last. Each arc hits for 45% and shocks. | 15% less hit damage. |
+| PROPOSED | Overcharge | charge | * | lightning | charge | — | On shocking grant one charge per target per cast, up to three. Includes arcs. | Shock expires 1 s sooner. |
+| PROPOSED | Discharge | release | * | charge | — | — | At three charges consume them and burst for 150% lightning in radius 3. Cannot charge. | 10% longer interval. |
+| PROPOSED | Winter Debt | frost | * | physical | cold | element | Convert base physical to cold. Freeze wet infantry for 1 s. | Lose physical-only effects. |
+| PROPOSED | Perkūnija | thunder | wave | — | shock | — | Every third primary front calls one 100% lightning strike on the first enemy hit. It shocks. | Each front deals 15% less. |
+
+#### Chorus · PROPOSED
+
+| Status | Support | ID | Fits | Requires | Grants | Exclusive group | Effect | Cost or tradeoff |
+|---|---|---|---|---|---|---|---|---|
+| PROPOSED | Aidas | aidas | wave | — | — | — | Return the first front at half power. May mark again. Return cannot cross. | Outgoing call deals 20% less. |
+| PROPOSED | Darnumas | darna | wave | crossing | — | — | A crossing refunds both damage penalties as bonus damage and adds one full hit. | Unpaired hits deal 20% less. |
+| PROPOSED | Ilgesys | slow | wave, area | — | — | — | Slow those hit by 30% for 1 s. | Lose 2 tiles of reach or 25% zone radius. |
+| PROPOSED | Disonansas | confuse | wave | crossing | — | — | A crossing turns the next infantry attack against a neighbour within 2 s. | Replaces the normal crossing stagger. |
+| PROPOSED | Vėlių choras | choir | wave | — | — | — | A stationary shade repeats the call from the previous origin at 45% power. One shade. No extra crossing. | First cast leaves only the anchor. |
+| PROPOSED | Tyla | silence | wave, area | — | — | — | Bank every third primary cast. Add 160% of it to the next primary hit per target. | The banked cast deals no damage and is lost at scene end. |
+| PROPOSED | Buried Bell | toll | impact | aftershock, +crossing | — | — | Hold one aftershock. The next crossing anywhere releases it under that enemy at 140% of stored power. | Expires after 4 s. A new deposit replaces the old one. |
+
+#### Hearth · PROPOSED
+
+| Status | Support | ID | Fits | Requires | Grants | Exclusive group | Effect | Cost or tradeoff |
+|---|---|---|---|---|---|---|---|---|
+| PROPOSED | Open Ground | widen | area | — | — | width | Gain 45% radius or arc reach. | 25% less damage. |
+| PROPOSED | Narrow Gate | focus | area | — | — | width | Gain 50% hit damage. | 35% smaller radius or reach. |
+| PROPOSED | Brood Comb | hive | minion | — | — | — | Two additional bees per cast. Raise the skill cap by two. | Each sting deals 20% less. |
+| PROPOSED | Burning Wax | wax | minion | — | burn | — | Stings burn. Each bee leaves one 60% fire burst on expiry or sacrifice. | Bees live 1 s less. |
+| PROPOSED | Living Tithe | tithe | minion | — | sacrifice | — | Every 2 s consume the oldest bee for an 80% spirit burst at its position. | Costs one real bee. No amber or offering. |
+| PROPOSED | Inheritance | heir | minion | +curse | — | — | On cursed enemy death, redirect the nearest bee to its killer’s next target with +2 s life and 50% extra sting damage. | Each bee can inherit once. Base life falls by 1 s. |
+| PROPOSED | Walking Coals | coals | zone, area | — | burn | — | Ignite an enemy on the first hit and leave a radius 2 fire patch for 2 s, once per cast. | Fire patches deal 25% per second. Direct hits lose 15%. |
+
+#### Debt · PROPOSED
+
+| Status | Support | ID | Fits | Requires | Grants | Exclusive group | Effect | Cost or tradeoff |
+|---|---|---|---|---|---|---|---|---|
+| PROPOSED | Blood Price | blood | * | — | — | — | Gain 40% hit damage when paid. | Spend 3% maximum HP on cast. At or below cost skip both cost and bonus. |
+| PROPOSED | Serration | bleed | melee, projectile | physical | bleed | — | Apply bleed. A moving victim takes twice its normal bleed damage. | 15% less hit damage. |
+| PROPOSED | Black Honey | plague | hex, minion | — | poison | — | Apply two poison stacks per hit. At five stacks slow by 40%. | 20% less direct damage. |
+| PROPOSED | Last Word | wake | * | +curse | — | — | On killing a cursed foe, deal a 70% spirit pulse around the corpse once per cast. | 10% less direct damage. |
+| PROPOSED | Red Thread | mark | * | — | mark | — | Mark the first two targets per primary cast for the bow or seeking attacks. | 10% less hit damage. |
+| PROPOSED | Flint | crit | * | — | fragment | — | Every fourth primary cast that connects is a critical for 150% and fires two 30% physical shards from its first target. | Other casts deal 10% less. |
+| PROPOSED | Hasty Hands | haste | projectile, melee, hex, minion | — | — | — | Shorten the interval by 30%. | 25% less hit damage. Summon caps still apply. |
+
+### Eight playable examples · PROPOSED
+
+The example loadouts use the listed character, mastery, patron, node IDs and sockets. They demonstrate interactions. They do not promise any particular draft or drop order.
+
+#### The bailiff’s hailstorm · PROPOSED
+
+Herkus the Smith · Forgemaster · Perkūnas · Nodes 10, 11, 12, 13, 14, 15, 16, 17, 18.
+
+| Status | Host | Socket order |
+|---|---|---|
+| PROPOSED | Hammer Blow | Heavy Impact, Fracture, Shrapnel, Echo, Aftershock |
+| PROPOSED | Hunting Bow | Pierce, Red Thread |
+
+First stun an armoured man. Breaking mail fires four shards with Forgemaster. Penny Mint adds two more on first contact. Echo repeats each once. The hammer’s delayed footprint catches his friends. Unarmoured enemies pay no dividends. Let the bow handle runners.
+
+#### A spoonful of thunder · PROPOSED
+
+Herkus the Smith · Ironclad · No patron · Nodes 30, 31, 32, 33, 34, 35, 36, 37, 38, 40, 39.
+
+| Status | Host | Socket order |
+|---|---|---|
+| PROPOSED | Hammer Blow | Raincaller, Perkūnas’ Favour, Conduction, Overcharge, Discharge |
+| PROPOSED | Rain Jar | Open Ground |
+| PROPOSED | Angry Swarm | Chain |
+
+Make rain fall before the hammer lands. The same hit shocks, chains across the puddle and banks charge. Repeated casts burst on three. The first target can burst on cast two thanks to Tall Pine. Dry leaps cost health. No neighbours means no jumps.
+
+#### A very heavy lullaby · PROPOSED
+
+Vaidilutė · The Weaver · Žemyna · Nodes 00, 05, 06, 07, 08, 10, 11, 12, 13, 14, 09.
+
+| Status | Host | Socket order |
+|---|---|---|
+| PROPOSED | Sutartinė | Darnumas, Aidas |
+| PROPOSED | Hammer Blow | Aftershock, Buried Bell, Heavy Impact |
+| PROPOSED | Hunting Bow | Red Thread |
+
+Leave a hammer blow in the earth. Move six tiles between call and answer. A crossing releases the stored blow under the soldier and roots his neighbours. Miss the crossing and the next hammer overwrites the deposit.
+
+#### Beekeeping in a thunderstorm · PROPOSED
+
+Beekeeper Birutė · The Smoker · Perkūnas · Nodes 30, 35, 36, 37, 38, 20, 25, 26, 27, 28, 29.
+
+| Status | Host | Socket order |
+|---|---|---|
+| PROPOSED | Angry Swarm | Perkūnas’ Favour, Conduction, Overcharge, Discharge, Chain |
+| PROPOSED | Rain Jar | Open Ground |
+| PROPOSED | Evil Eye | Last Word |
+
+The Wrong Rod makes two bees into projectile carriers. A sting bounces twice. A separate set of arcs walks the wet pack. Each victim gains at most one charge per colony cast. Two living bees, no third. The hive is very well insured. You are not.
+
+#### Mass for the very small · PROPOSED
+
+Krivis · The Keeper · Giltinė · Nodes 40, 45, 46, 47, 48, 10, 11, 12, 13, 50, 49.
+
+| Status | Host | Socket order |
+|---|---|---|
+| PROPOSED | Aukuras | Narrow Gate |
+| PROPOSED | Angry Swarm | Living Tithe, Burning Wax, Aftershock, Heavy Impact, Fracture |
+| PROPOSED | Evil Eye | Black Honey |
+
+Last Rites turns a lost bee into a hammer. It can stun, break armour and leave an aftershock. The altar counts real victims only. A shortage of bees interrupts the minute of silence.
+
+#### The unpaid ferryman · PROPOSED
+
+Ferryman Skirgaila · Pilot · Žemyna · Nodes 20, 21, 22, 23, 24, 10, 11, 12, 13, 19.
+
+| Status | Host | Socket order |
+|---|---|---|
+| PROPOSED | Boat Pole Sweep | Battering Ram, Heavy Impact, Fracture, Shrapnel, Echo |
+| PROPOSED | Rain Jar | Open Ground |
+| PROPOSED | Wake Drum | Ilgesys |
+
+Drive two levies into a bank. Their borrowed mass makes the collision hurt. Fracture checks for stun as each sweep lands. Breaking mail throws splinters. Half push range makes open fields an expensive mistake.
+
+#### A choir of farm tools · PROPOSED
+
+Butautas of the Village · Field Hand · No patron · Nodes 00, 01, 02, 03, 04, 10, 15, 16, 17, 18, 09.
+
+| Status | Host | Socket order |
+|---|---|---|
+| PROPOSED | Pitchfork | Darnumas, Aidas, Heavy Impact |
+| PROPOSED | Evil Eye | Last Word |
+
+Wrong Choir gives the fork an answering pair every second jab. Each jab also sheds shards. Leaving two active slots empty lengthens the tines. Crowds are your orchestra. A lone archer is not.
+
+#### The parish apiary · PROPOSED
+
+Ragana · The Aunt · Velnias · Nodes 50, 55, 56, 57, 58, 40, 41, 42, 43, 44, 49.
+
+| Status | Host | Socket order |
+|---|---|---|
+| PROPOSED | Evil Eye | Black Honey, Last Word |
+| PROPOSED | Angry Swarm | Burning Wax, Inheritance |
+| PROPOSED | Hunting Bow | Serration, Blood Price |
+
+Arrows spend bees. Hot wax bursts, poison spreads, and every third genuine poisoned death hatches two replacements. Enemies fund the next volley. A boss with no attendants makes you pay in blood.
+
+## 6 · Economy, rewards and growth
+
+**APPROVED** · Keep amber and XP separate and give large enemies weapon drops. Use upgrades and supports for power growth. Let exploration pay off through breakable objects.
+
+**PROPOSED** · The current trial starts a fresh profile with one starter and no permanent upgrades. Pickups wait ten ticks before attraction. Acorns grant experience on collection. The next level checks after the fight update. A draft freezes the clock. Earlier simulations applied a different economy and are preserved for comparison.
+
+| Status | Resource or action | Amount or cost | When it applies |
+|---|---|---|---|
+| PROPOSED | Acorn XP | Per-enemy amount in unit table | Collected by proximity or the rake. Spend the current threshold and retain excess. |
+| PROPOSED | Next level | 6 + 3 × (current level − 1) XP | Level 2 costs 6. Level 3 costs 9 more. Each level restores 2 HP. |
+| PROPOSED | Amber | 2 from an elite, otherwise 1 on a one-in-five roll | Heavy Purse adds 10 for an eligible marked elite. Collect to spend. |
+| PROPOSED | Draft | One of three options | Links are fitted automatically to the named weapon. Run traits last through the road. |
+| PROPOSED | Redraw | First free per fight, then 5 amber each | The draw is refused if the purse is too light. |
+| PROPOSED | Weapon | No amber price. Walk within 1.6 tiles. | Auto-equip a new skill if a slot is available. Additional carrier rewards at capacity give 5 amber instead. |
+| PROPOSED | Weapon carrier | First at 14 s. Subsequent interval 49–57 s. | Kills can leave a unique available skill. The test does not offer normal active-skill drafts. |
+| PROPOSED | Rest | 30% maximum HP | End an intermediate road fight and continue. |
+| PROPOSED | Linen dressing | One reward choice for 15 HP | Conditional after the first room, once per fight, at up to 65% HP, eligible even levels 14–28. |
+| PROPOSED | Profile | One point at 3, 7, 11 and every four levels thereafter | Return via Tab or finish. At most 18 points. Build trials award none. |
+| PROPOSED | Grove | One point per node | Up to two keystones. Refund dependents before parents. Clearing the tree returns all points. |
+| PROPOSED | Mastery | Requires one earned grove point | Choose one of three per hero or none. No separate spend in the test. |
+| PROPOSED | Death | Run progression lost | A chosen rescue can intervene. Earned grove progress and profile choices persist locally. |
+
+### Caches · PROPOSED
+
+Ten candidate sites are sampled around each of seven landmarks. Nearby or overlapping placements are skipped. The game shuffles the following ten-entry reward bag separately at each landmark before omissions. Break a pot, crate or barrel by moving within 1.24 tiles with sight, or two tiles while dashing. Rewards are hidden until the object breaks.
+
+| Status | Contents | Entries per bag | Effect |
+|---|---|---|---|
+| PROPOSED | Amber | 3 | 5 amber. |
+| PROPOSED | Rye bread | 2 | 18 HP before sickness, waits on the ground while health is full. |
+| PROPOSED | Acorns | 1 | 4 XP. |
+| PROPOSED | Empty | 2 | A frustrated shout sends an expanding ripple. Interrupt and daze visible foes for 132 ticks, bosses for 36. |
+| PROPOSED | Velnias’s rake | 2 | The spinning rake draws all acorns toward the hero for 168 ticks. |
+
+### Run traits · PROPOSED
+
+| Status | Trait | Effect | Display text | Limit | Cost |
+|---|---|---|---|---|---|
+| PROPOSED | Sure footing | +5% walking speed. Dashes travel the usual distance. | Movement | 3 | One draft choice |
+| PROPOSED | Quick hands | +8% attack speed for every weapon. | Attack speed | 3 | One draft choice |
+| PROPOSED | Long reach | +8% area radius and thrust width. | Area of effect | 3 | One draft choice |
+| PROPOSED | Gleaner | +1.2 tiles of pickup reach. Draw in acorns, food and amber. | Pickup range | 3 | One draft choice |
+| PROPOSED | Blood tithe | +0.5% lifesteal on direct hits of any type. Overkill and lingering effects give nothing. | Up to 2 HP per second. | 3 | One draft choice |
+| PROPOSED | Oak marrow | Gain 10 maximum health and restore 10 HP. | Vitality | No explicit cap | One draft choice |
+| PROPOSED | Hone the edge | +6% base power for all weapons. | Damage | No explicit cap | One draft choice |
+
+### Lifesteal · PROPOSED
+
+Every rank grants 0.5% of actual primary damage taken by the victim, irrespective of type. Mitigation and remaining HP matter. With one rank, 200 qualifying damage returns one HP. Two grove ranks and three run ranks can reach 2.5% before the shared rate limit. Direct primary hits, including stings, share the same pool. An altar grants credit only on its first primary hit per target per cast. Damage-over-time ticks, secondary effects, repeated altar damage and overkill grant no credit. Sickness reduces credit by 30%.
+
+Fractions accumulate until a whole HP is available. The limit is two HP in any rolling 60 simulation ticks across the entire character. Hitting full HP, reaching the cap or starting the next room clears excess credit. Hits at full health or at the cap cannot bank a future heal. The pause screen displays the rate and total recovery. The type split remains **UNDECIDED**.
+
+### Patron choice · PROPOSED
+
+The current menu offers one bargain or no patron. The text below describes the trial mechanics, including differences from the planner.
+
+| Status | Choice | Benefit | Cost or restriction |
+|---|---|---|---|
+| PROPOSED | No patron | No bargain | No patron effect. |
+| PROPOSED | Perkūnas | Every 50 primary hits calls 200 lightning around the victim. | Secondary hits do not advance the count. |
+| PROPOSED | Velnias | Two early draft choices in a regular run. | Moving a support out of the second or third position on the starter costs 5 maximum HP. Refuse when this would leave less than 25. |
+| PROPOSED | Žemyna | The first three successful crossing pairs per fight can root nearby foes for 2 s. | Eating the bread before spending a morsel restores 30% maximum HP once and forfeits roots. |
+| PROPOSED | Giltinė | Once per run, survive lethal damage at 1 HP and kill a nearby marked elite within 30 s to heal 40% of maximum. Immediate healing if none qualifies. | Missing the deadline ends the run. |
+
+### The connected grove · PROPOSED
+
+All 72 nodes are visible on one screen. Each of six roots has two four-step talent paths, a two-step body path and a bridge shared with the next root. The last bridge joins Graves back to Song. Both roots are necessary for the shared node. A dash in the parent column means the node is a starting point. The controller checks every listed parent. Masteries and patrons use separate selections.
+
+#### Song · PROPOSED
+
+| Status | ID | Name | Kind | Parents | Effect | Cost |
+|---|---|---|---|---|---|---|
+| PROPOSED | 00 | First Breath | Root | — | Your first wave in each fight reaches two tiles farther. | 1 point |
+| PROPOSED | 01 | Near Harmony | Talent | 00 | Crossing tolerance increases by 0.05 s. | 1 point |
+| PROPOSED | 02 | Second Row | Talent | 01 | Crossings mark one foe per pair. | 1 point |
+| PROPOSED | 03 | Hold Still | Talent | 02 | Stagger from crossings lasts 0.2 s longer. | 1 point |
+| PROPOSED | 04 | Wrong Choir | Keystone | 03 | Natural impact skills also accept wave supports. Send a half-power answering pair every second impact cast. Impact hits lose 30%. | 1 point |
+| PROPOSED | 05 | Long Note | Talent | 00 | Returning fronts travel 20% faster. | 1 point |
+| PROPOSED | 06 | Flax Thread | Talent | 05 | Marks last 1 s longer. | 1 point |
+| PROPOSED | 07 | Hard Refrain | Talent | 06 | First crossing per phrase adds 50 stagger. | 1 point |
+| PROPOSED | 08 | The Empty Chair | Keystone | 07 | The call starts at your previous answer. The answer stays with you. Crossings deal one extra hit, but the first pair starts at your feet. | 1 point |
+| PROPOSED | 09 | Hammer Song | Bridge | 00, 10 | A crossing adds 40 stagger to the nearest other foe. | 1 point |
+| PROPOSED | 60 | Long echo | Trait | 00 | +8% area radius and thrust width. | 1 point |
+| PROPOSED | 61 | Hilltop voice | Trait | 60 | +8% area radius and thrust width. | 1 point |
+
+#### Forge · PROPOSED
+
+| Status | ID | Name | Kind | Parents | Effect | Cost |
+|---|---|---|---|---|---|---|
+| PROPOSED | 10 | Tempered | Root | — | Melee adds 10 stagger. | 1 point |
+| PROPOSED | 11 | Deep Dent | Talent | 10 | Stuns last 0.2 s longer on infantry. | 1 point |
+| PROPOSED | 12 | Crooked Nail | Talent | 11 | Impales store 10 more physical power. | 1 point |
+| PROPOSED | 13 | One Good Blow | Talent | 12 | Impact hits add 30 more stagger. | 1 point |
+| PROPOSED | 14 | All Nails | Keystone | 13 | Every impact has a built-in 60% aftershock. Lose 25% primary impact damage. Equipping Aftershock adds 20 percentage points instead of another repeat. | 1 point |
+| PROPOSED | 15 | Burr | Talent | 10 | Shards fly 2 tiles farther. | 1 point |
+| PROPOSED | 16 | Split Rivet | Talent | 15 | Breaking armour inflicts bleed. | 1 point |
+| PROPOSED | 17 | Anvil | Talent | 16 | Gain 10% damage reduction while within 2 tiles of a stunned foe. | 1 point |
+| PROPOSED | 18 | Penny Mint | Keystone | 17 | Every melee cast’s first hit fires two 30% physical shards. Your melee wind-up increases by 0.35 s. | 1 point |
+| PROPOSED | 19 | Cold Quench | Bridge | 10, 20 | Hitting a wet enemy with a melee attack adds 50 stagger. | 1 point |
+| PROPOSED | 62 | Bellows | Trait | 10 | +6% attack speed for every weapon. | 1 point |
+| PROPOSED | 63 | Quenching heat | Trait | 62 | +6% attack speed for every weapon. | 1 point |
+
+#### River · PROPOSED
+
+| Status | ID | Name | Kind | Parents | Effect | Cost |
+|---|---|---|---|---|---|---|
+| PROPOSED | 20 | Reed Shoes | Root | — | Ignore movement penalties from shallow water. | 1 point |
+| PROPOSED | 21 | Canal | Talent | 20 | Puddles last 1 s longer. | 1 point |
+| PROPOSED | 22 | Keel | Talent | 21 | Push 1 tile farther. | 1 point |
+| PROPOSED | 23 | Low Bridge | Talent | 22 | Collisions add 25 stagger. | 1 point |
+| PROPOSED | 24 | Everyone Aboard | Keystone | 23 | One pushed body can carry a second body for the rest of its push. Both count as mass 3. Push distance halves. | 1 point |
+| PROPOSED | 25 | Silt | Talent | 20 | Wet lasts 1 s longer after leaving water. | 1 point |
+| PROPOSED | 26 | Ford | Talent | 25 | Wet enemies move 15% slower. | 1 point |
+| PROPOSED | 27 | Oarlock | Talent | 26 | Break Away leaves a 2 s puddle at its origin. | 1 point |
+| PROPOSED | 28 | Inland Sea | Keystone | 27 | Every primary hit wets its target before damage. Move 12% slower outside wet ground. | 1 point |
+| PROPOSED | 29 | Ferry Wire | Bridge | 20, 30 | A wet collision shocks its victim for 3 s. | 1 point |
+| PROPOSED | 64 | Bare feet | Trait | 20 | +5% walking speed. | 1 point |
+| PROPOSED | 65 | Shallow ford | Trait | 64 | +5% walking speed. | 1 point |
+
+#### Storm · PROPOSED
+
+| Status | ID | Name | Kind | Parents | Effect | Cost |
+|---|---|---|---|---|---|---|
+| PROPOSED | 30 | Tin Ring | Root | — | Shock lasts 1 s longer. | 1 point |
+| PROPOSED | 31 | Two Prongs | Talent | 30 | Arcs may travel 2 tiles farther. | 1 point |
+| PROPOSED | 32 | Tall Pine | Talent | 31 | First lightning hit each encounter gives one bonus charge with Overcharge. | 1 point |
+| PROPOSED | 33 | Storm Cell | Talent | 32 | Charge lifetime increases by 2 s. | 1 point |
+| PROPOSED | 34 | Bad Weather | Keystone | 33 | Lightning hits on dry targets count as wet for Conduction. Dry arcs jump back once for 2 HP per cast, stopping at 1. | 1 point |
+| PROPOSED | 35 | Cold Iron | Talent | 30 | Frozen enemies take 15% extra impact damage. | 1 point |
+| PROPOSED | 36 | White Sky | Talent | 35 | Shock also slows infantry by 10%. | 1 point |
+| PROPOSED | 37 | Copper Wire | Talent | 36 | Wet targets take 10% extra lightning damage. | 1 point |
+| PROPOSED | 38 | The Wrong Rod | Keystone | 37 | Your minion stings also count as projectile hits and accept projectile supports. Only two bees may live per skill, overriding all cap bonuses. | 1 point |
+| PROPOSED | 39 | Amber Wings | Bridge | 30, 40 | One sting per cast adds one charge to a shocked target if Overcharge is in the build. | 1 point |
+| PROPOSED | 66 | Storm heart | Trait | 30 | +8 maximum health. | 1 point |
+| PROPOSED | 67 | Second wind | Trait | 66 | Dash recovers 1 second sooner. | 1 point |
+
+#### Hive · PROPOSED
+
+| Status | ID | Name | Kind | Parents | Effect | Cost |
+|---|---|---|---|---|---|---|
+| PROPOSED | 40 | A Little Smoke | Root | — | Bee pursuit speed increases 15%. | 1 point |
+| PROPOSED | 41 | Pollen | Talent | 40 | Bee poison lasts 1 s longer. | 1 point |
+| PROPOSED | 42 | Full Comb | Talent | 41 | Raise each colony cap by one. | 1 point |
+| PROPOSED | 43 | Wax Seal | Talent | 42 | Bee sacrifice bursts pin for 1 s. | 1 point |
+| PROPOSED | 44 | Every Man a Hive | Keystone | 43 | Every third poisoned enemy death hatches two bees for 3 s with your swarm supports. Natural hatching loses one bee. Requires a swarm. | 1 point |
+| PROPOSED | 45 | Smoker | Talent | 40 | Burn duration increases by 1 s. | 1 point |
+| PROPOSED | 46 | Warm Wax | Talent | 45 | Your nearest fire attracts idle bees from 6 tiles away. | 1 point |
+| PROPOSED | 47 | Drone | Talent | 46 | Sacrificing a bee refreshes the nearest fire by 0.5 s, capped at +2 s per fire. | 1 point |
+| PROPOSED | 48 | Last Rites | Keystone | 47 | Minions accept impact supports. Each lost bee slams for 60 physical and 45 stagger in radius 2. Stings lose half damage. | 1 point |
+| PROPOSED | 49 | Wax Effigy | Bridge | 40, 50 | Every second sacrificed bee curses one nearby foe. | 1 point |
+| PROPOSED | 68 | Forager | Trait | 40 | +0.8 tiles of pickup reach. | 1 point |
+| PROPOSED | 69 | Waxed thread | Trait | 68 | +1.2 tiles of pickup reach. | 1 point |
+
+#### Graves · PROPOSED
+
+| Status | ID | Name | Kind | Parents | Effect | Cost |
+|---|---|---|---|---|---|---|
+| PROPOSED | 50 | Clean Linen | Root | — | Curses last 1 s longer. | 1 point |
+| PROPOSED | 51 | Shroud | Talent | 50 | First curse on a fresh enemy inflicts a mark. | 1 point |
+| PROPOSED | 52 | Old Names | Talent | 51 | The first cursed kill in a fight heals 5 HP. | 1 point |
+| PROPOSED | 53 | Pallbearer | Talent | 52 | Cursed deaths wet the ground for 2 s. | 1 point |
+| PROPOSED | 54 | Open Graves | Keystone | 53 | Cursed deaths send a 50% spirit pulse once per cast. Curses can stack only twice. The pulse cannot spawn another pulse. | 1 point |
+| PROPOSED | 55 | Undertow | Talent | 50 | Corpse pulses gain 1 tile of reach. | 1 point |
+| PROPOSED | 56 | Short Wake | Talent | 55 | A kill within 2 tiles reduces Break Away cooldown by 0.2 s, once per cast. | 1 point |
+| PROPOSED | 57 | Heavy Purse | Talent | 56 | Killing a marked elite grants 10 extra amber once per enemy. | 1 point |
+| PROPOSED | 58 | The Parish Collects | Keystone | 57 | Pay for Blood Price with your oldest living bee if available. If no bee is alive, pay double HP. Both cases grant the usual bonus. | 1 point |
+| PROPOSED | 59 | The Late Verse | Bridge | 50, 00 | The first cursed death each phrase marks the nearest enemy. | 1 point |
+| PROPOSED | 70 | Blood tithe | Trait | 50 | 0.5% lifesteal on direct hits of every type. Limit 2 HP per second. | 1 point |
+| PROPOSED | 71 | Red roots | Trait | 70 | +0.5% lifesteal. Overkill, lingering damage and triggered effects give no life. | 1 point |
+
+### Proposed village and buildings · PROPOSED
+
+The production brief imagines a village rebuilt between runs. Its names and roles appear below. Only the grove menu, profile and patron selection have functional equivalents. Construction, placement, income, residents, durability, build timers, upkeep and resource recipes are undecided.
+
+| Status | Building or site | Proposed use | Construction cost | Upgrade cost |
+|---|---|---|---|---|
+| PROPOSED | Blacksmith or forge | Equipment and tool variants | undecided | undecided |
+| PROPOSED | Sacred grove | Blessings and patrons, current permanent talent screen | undecided | undecided |
+| PROPOSED | Apiary | Swarm, summoning and poison options | undecided | undecided |
+| PROPOSED | Tavern | Heroes and contracts | undecided | undecided |
+| PROPOSED | Burial mound | Change the consequences of death | undecided | undecided |
+| PROPOSED | Market | Supplies | undecided | undecided |
+| PROPOSED | Seer’s hut | Mastery branches | undecided | undecided |
+| PROPOSED | Ferry | New regions, roads, passengers and keepsakes | undecided | undecided |
+
+## 7 · Maps, time and enemy pressure
+
+**APPROVED** · Vary large open ground and tighter channels by location. Keep movement limits legible. Preserve multiple ways out. The first map is the forest.
+
+**PROPOSED** · The current fixed forest spans 200 × 135 tiles. Of the 21,850 tiles inside its irregular boundary, 14,689 are walkable and connected. The camera covers 40 × 22.5 tiles at 16 logical pixels per tile. The player's collision circle has a 0.45-tile radius. Deep water, forest and blocking props stop travel. Shallows slow ordinary movement to 84% before other modifiers. Pale stones and planks distinguish ford and bridge. V reveals the boundary. Contact outlines only nearby segments.
+
+The west loop runs oak → cottage → ford → idol → oak. The east loop runs oak → platform → cart → mound → oak. Northern and southern bypasses connect both loops. The original briefing proposed main paths 8–12 tiles wide and short constrictions 4–6 tiles wide with a bypass. The fixed layout precedes seeded route variation.
+
+| Status | Landmark | Tile X | Tile Y | Circuit | Current site text |
+|---|---|---|---|---|---|
+| PROPOSED | Split Oak | 100 | 68 | The clearing | The two circuits meet here. Watch the red cords on the oak. |
+| PROPOSED | Burnt Cottage | 46 | 37 | Western loop | A gap in the wattle leads east along the high road. |
+| PROPOSED | Alder Ford | 27 | 73 | Western loop | Cross on the pale stones. The dark channels are too deep. |
+| PROPOSED | Fallen Idol | 61 | 105 | Western loop | A narrow approach opens into a sheltered grove. |
+| PROPOSED | Watch Platform | 145 | 31 | Eastern loop | Open ground under the tower. The ridge road runs west. |
+| PROPOSED | Abandoned Cart | 177 | 69 | Eastern loop | The old cart road divides around a stand of spruce. |
+| PROPOSED | Burial Mound | 148 | 104 | Eastern loop | A southern path runs along the edge of the marsh. |
+
+| Status | Encounter | Size in tiles | Base crossing | Purpose and status |
+|---|---|---|---|---|
+| PROPOSED | Forest near Skuodas | 200 × 135 | 33 s across the bounding width | Playable. Two circuits with a 36 × 24 approximate opening intended in the original brief. |
+| PROPOSED | Drowned bog | 160 × 112 | 27 s | Three connected islands with two independent exits each. Exposed planks and conductive shallows. Proposed 55–65% walkable. |
+| PROPOSED | Timber hillfort | 120 × 90 | 20 s | Gate, courtyard, rampart loop, breach to flank the shield wall. |
+| PROPOSED | Flooded meadow | 240 × 135 | 40 s | Long sightlines interrupted by carts, hay and ditches. Proposed 80–85% walkable. |
+| PROPOSED | Boss enclosure | 72 × 45 | 12 s | Continuous dodge loop, side lanes and two cover pieces. |
+
+### Measured routes in the forest study · PROPOSED
+
+| Status | Route in earlier viewer | 6 tiles/s | 7.5 tiles/s | 9 tiles/s |
+|---|---|---|---|---|
+| PROPOSED | West to east via oak | 32.1 s | 25.7 s | 21.4 s |
+| PROPOSED | West to east via farm | 37.0 s | 29.6 s | 24.7 s |
+| PROPOSED | West to east via idol and tower | 40.0 s | 32.0 s | 26.6 s |
+| PROPOSED | Western loop | 34.3 s | 27.5 s | 22.9 s |
+| PROPOSED | Eastern loop | 35.8 s | 28.6 s | 23.9 s |
+| PROPOSED | Both loops | 70.1 s | 56.1 s | 46.7 s |
+| PROPOSED | North, farm to platform | 16.7 s | 13.4 s | 11.2 s |
+| PROPOSED | South, idol to mound | 15.1 s | 12.1 s | 10.1 s |
+
+### Combat schedule · PROPOSED
+
+At 16:00 a new road begins. The hour advances through successive rooms. A day takes 480 real seconds. First nightfall occurs after 80 seconds. Daylight strengthens fire up to 8%. Spirit damage rises by up to 8% in darkness. Rain adds 10% to cold and lightning. Rain runs from second 35 up to second 65 of each 112-second room cycle. A thunder cue and optional flash occur in the rain. The ambient treeline watchers are separate from attacking spirits.
+
+Room multipliers stack with unit base values. Bonus weapon power is measured against base weapon power. The field encounter can end while the commander is still alive.
+
+| Status | Road fight | Duration | HP × | Enemy hit × | Teutonic draw | Player base bonus | Commander at 200 s |
+|---|---|---|---|---|---|---|---|
+| PROPOSED | Split Oak | 240 s | 1 | 1 | 23% | 0% | Standard Bearer |
+| PROPOSED | Alder Ford | 240 s | 1.06 | 1.02 | 42% | 12% | Marshal |
+| PROPOSED | Western road | 240 s | 1.12 | 1.05 | 58% | 24% | Master of Livonia |
+| PROPOSED | Watch platform | 240 s | 1.18 | 1.08 | 72% | 36% | Grand Master |
+
+**PROPOSED · Scheduled arrivals in seconds.** 0, 17, 28, 37, 48, 59, 69, 79, 89, 99, 108, 117, 126, 134, 142, 150, 158, 166, 174, 182, 190, 200, 208, 216, 224, 232. The first arrival resolves on the first update. The original patrol groups remain. Steady reinforcements approach from outside the viewport on connected floor, and distant mobile ranks can be repositioned offscreen. Each group uses a reachable point beyond the camera margin. The special command patrol and plague replacement rules are independent of the additional group cap.
+
+| Status | Reinforcement band | Interval in ticks | Group size | Population stop for extra groups |
+|---|---|---|---|---|
+| PROPOSED | 0 | 119–162 | 2 (one fewer before 20 s) | 52 |
+| PROPOSED | 1 | 111–154 | 3 (one fewer before 20 s) | 63 |
+| PROPOSED | 2 | 103–146 | 4 (one fewer before 20 s) | 74 |
+| PROPOSED | 3 | 95–138 | 5 (one fewer before 20 s) | 85 |
+
+The additional stream begins at 90 ticks. The band rises each minute and starts one band higher after the first fight, up to three. The group limit applies to this stream, not to commanders, scheduled patrols or carriers. A representative full first fight at seed 5001 spawned 601 enemies in the supplied test. This is a measurement, not a required count.
+
+## 8 · Campaign, bosses and event branches · PROPOSED
+
+The earlier route manuscript uses a regional choice between encounters. A sample path is Split Oak → ferry → ridge road or reed ford → Holy Relic → two bog fights → Bog Mother. The current playable road uses only the forest. The original short campaign proposes two regions, four skirmishes lasting three to five minutes, two short bosses and choices over 20–25 minutes. An extended campaign of 25–40 minutes, fifteen events and additional areas remains **UNDECIDED**.
+
+Žemaitijos girios and Pelkės lead the proposal. Kuršas adds wind and formations, Piliakalniai adds sieges, Prūsijos pasienis brings heavy cavalry, and Vėlių pasaulis makes the landscape supernatural. None of those later map boundaries, routes or costs is decided.
+
+| Status | Encounter or event | Decision and condition | Reward, loss or cost |
+|---|---|---|---|
+| PROPOSED | Three bites for Žemyna | Eat the bread or lay it on the earth | 30% maximum health or three two-second rooting opportunities per fight. The scripted shrine is a proposal. |
+| PROPOSED | One seat left | The dead weaver can cross at once or stay for one fight. | Crossing secures her pattern but costs the bow bonus for one encounter. Keeping her risks losing the pattern on death. |
+| PROPOSED | Woven keepsakes | A safe pattern could change the next attempt. | Belt widens the crossing window to 0.45 s or boots reduce dash recovery by two seconds. |
+| PROPOSED | Ridge road | Kill a standard bearer before he reaches the farm, through crossbow lanes. | A barbed shot pins one target at the cost of a longer draw. Exact values undecided. |
+| PROPOSED | Reed ford | Hold a shallow crossing for three minutes. The drowned rise once. | A second song socket and Ilgesys. Exact encounter balance undecided. |
+| PROPOSED | Bleeding oak | Help the oak, help the crying soldier, wait or question the tree. | Favour, the axe, experience or information. Amounts undecided. |
+| PROPOSED | Horse trader | A Lithuanian-speaking horse offers to sell another horse. | Price and effects undecided. |
+| PROPOSED | Return crossing | A dead knight reaches the boat again. The ferryman steadies it. | Narrative scene. Gameplay consequence undecided. |
+
+| Status | Major boss idea | Behaviour | HP, armour, resistances, damage, cost and rewards |
+|---|---|---|---|
+| PROPOSED | Brother Heinrich the Unreasonably Wide | Two tower shields become weapons. | undecided |
+| PROPOSED | The Holy Relic | Losing bearers makes the relic mobile until it stands. | undecided |
+| PROPOSED | Bog Mother | Soldiers, roots, horses and equipment return losses from prior runs. First-run fallback undecided. | undecided |
+| PROPOSED | Tax Collector | Confiscates experience and burns accounts. | undecided |
+| PROPOSED | Spectral Grand Master | Commands a force unaware its battle ended decades ago. Distinct from the current mini-boss. | undecided |
+
+## 9 · Full source record · PROPOSED
+
+The original documents are retained without rewriting their earlier assumptions. Their status is historical proposal wherever it differs from a later decision. Dates of approval, final production prices and unrecovered dialogue are **UNDECIDED**.
+
+- [Complete supplied production brief, staging, acceptance and writing](../reference/VELNIO-NESTI-Codex.md)
+- [Complete narrative scenes, choices, prototype timeline and research](../output/VELNIO-NESTI-Design.md) · [Illustrated design](../output/pdf/VELNIO-NESTI-Design.pdf)
+- [Complete skills, operators, old trees, example builds, village and engine comparison](../output/VELNIO-NESTI-Systems.md) · [Illustrated systems](../output/pdf/VELNIO-NESTI-Systems.pdf)
+- [Compatibility by skill and support](../systems/Compatibility.csv) · [Every support cue and cost](../output/Arsenal/Support-guide.csv)
+- [Map and traversal study](../output/Skuodas/Forest-near-Skuodas.md) · [All faction notes](../output/Bestiary/Enemy-design.md)
+- [Trial notes and historical outcomes](../outputs/skuodas-balance/Trial-notes.md) · [Workbook](../outputs/skuodas-balance/Skuodas-Balance.xlsx) · [Simulation records](../Balance/runs.ndjson)
+- [New checks](../evidence/results.txt) · [Moving-route test](../evidence/travel.txt) · [Engine captures](../evidence/playtest-02/) · [Complete project inventory](EXPORT.md)

@@ -1,0 +1,104 @@
+VELNIO NEŠTI   /   Skuodas integration
+.NET 8.0.428 SDK   /   MonoGame DesktopGL 3.8.6.1
+Linux x64 with Mesa offscreen rendering and null audio.
+The Windows x64 build was cross-published. It has not been run on Windows.
+
+The first 38 core checks cover the legacy prototype. The 528 reference
+cases compare the imported balance file to the C# damage resolver.
+Hero movement uses a fixed ellipse, seed 5001, no dash and first-card picks.
+These are scenario checks and should not be read as player win rates.
+The showcase and four-fight endurance tests suppress incoming damage.
+The input checks supply scripted keyboard states. Human input, physical
+audio playback and a physical gamepad have not been tested.
+
+PASS  First blow uses old armour, then stuns and breaks
+PASS  One positive to zero transition launches three shards
+PASS  Echoes cannot repeat and aftershock never rebreaks mail
+PASS  Crowd cap preserves the hammer aftershock before trimming debris
+PASS  Rain precedes arcs, one charge per target per cast
+PASS  Third cast discharges exactly once per surviving target
+PASS  A dry bystander is not struck by Conduction
+PASS  Hammer supports cannot slow the song
+PASS  Six tiles of movement releases one banked slam
+PASS  Concentric fronts cannot release the deposit
+PASS  No early second call
+PASS  Second call begins exactly three seconds later
+PASS  Swarm supports cannot slow the altar
+PASS  Bee cannot be sold and also expire
+PASS  Two fires and several hits pay only one real kill
+PASS  Generation and child limits
+PASS  Rewards stop the combat clock and input
+PASS  Level gain and diagonal normalization
+PASS  Death ends the run
+PASS  Restart begins with clean state
+Iron: 5400 Won HP 72 L10 kills 240 metric 112 peak 48 dropped 12 | p95 90.97 us
+PASS  Signature mechanic and amber gained in Iron
+PASS  Full trial can be won with live enemies
+PASS  Bounded combat in Iron
+PASS  Bounded combat in Iron
+PASS  Seeded repeat for Iron
+Storm: 5264 Lost HP 0 L10 kills 185 metric 90 peak 3 dropped 0 | p95 170.57 us
+PASS  Signature mechanic and amber gained in Storm
+PASS  Bounded combat in Storm
+PASS  Bounded combat in Storm
+PASS  Seeded repeat for Storm
+Song: 5400 Won HP 92 L10 kills 272 metric 15 peak 1 dropped 0 | p95 3.73 us
+PASS  Signature mechanic and amber gained in Song
+PASS  Bounded combat in Song
+PASS  Bounded combat in Song
+PASS  Seeded repeat for Song
+Wax: 5400 Won HP 68 L10 kills 245 metric 114 peak 9 dropped 0 | p95 15.51 us
+PASS  Signature mechanic and amber gained in Wax
+PASS  Bounded combat in Wax
+PASS  Bounded combat in Wax
+PASS  Seeded repeat for Wax
+PASS  90 s win clock
+38 checks passed.
+PASS  528 damage fixtures and 14,689 walkable tiles
+PASS  order-independent links, conversion, live break, shield, rain, night, Nightmare dodge and narrow build
+PASS  12 skills cast, all 42 supports reachable
+PASS  ten planner paths through level 19, hit immunity and non-lethal Sickness
+singer  t=240  HP 54  L13  first 20.1  205/205  hit 6/29  peak 11
+smith  t=106  HP 0  L7  first 19.8  57/58  hit 12/54  peak 8
+boatman  t=240  HP 11  L13  first 20.9  205/205  hit 11/57  peak 11
+priest  t=76  HP 0  L5  first 19.0  36/37  hit 12/38  peak 7
+keeper  t=240  HP 57  L13  first 20.0  205/205  hit 7/30  peak 11
+rider  t=90  HP 0  L6  first 18.9  45/51  hit 12/38  peak 8
+seer  t=39  HP 0  L3  first 22.4  15/20  hit 10/31  peak 6
+hunt  t=240  HP 7  L13  first 19.0  205/205  hit 10/61  peak 11
+witch  t=240  HP 28  L13  first 17.0  205/205  hit 9/39  peak 11
+farmer  t=102  HP 0  L6  first 21.1  53/58  hit 11/58  peak 8
+PASS  replayed movement and draft, identical outcome
+PASS  all 8 planner builds run with valid links
+PASS  Split Oak  t=240  L13  spawned 205  kills 205  peak 11  immunity enabled
+PASS  Alder Ford  t=240  L20  spawned 429  kills 429  peak 13  immunity enabled
+PASS  Western road  t=240  L24  spawned 653  kills 653  peak 13  immunity enabled
+PASS  Watch platform  t=240  L29  spawned 877  kills 877  peak 13  immunity enabled
+PASS  Grove navigation and learning
+PASS  Dependent talent prevents refund
+PASS  Mastery and patron
+PASS  Road and hero selection
+PASS  Dash and pause
+PASS  Focus loss
+PASS  First level draft
+PASS  Support equips
+PASS  Restart
+PASS  Build trials
+Skuodas input checks passed
+PASS  Select and launch the first kit
+PASS  Dash on the first frame of Space
+PASS  Held pause key and movement leave the world frozen
+PASS  Resume advances by one step
+PASS  Focus loss pauses combat
+PASS  Retry resets the hero
+PASS  Number keys choose a reward
+PASS  Return to cards from pause
+PASS  Holding sound and rain toggles only once
+PASS  Switch to the fourth kit
+PASS  Retry after defeat
+Input checks passed.
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:09.14

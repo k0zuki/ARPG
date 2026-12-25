@@ -1,0 +1,4 @@
+const {chromium}=require('playwright');(async()=>{
+const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
+const p=await b.newPage({viewport:{width:1272,height:444}});await p.setContent('<img src="data:image/png;base64,'+require('fs').readFileSync('output/Art-Direction/05-Vaidilute.png').toString('base64')+'">');
+await p.evaluate(async()=>{let img=document.images[0];await img.decode();let c=document.createElement('canvas');c.width=1272;c.height=440;document.body.style="background:#2b292a;display:block;margin:0;";document.body.replaceChildren(c);let g=c.getContext('2d');g.imageSmoothingEnabled=false;[0,1,2].forEach((m)=>{g.drawImage(img,(m==2?4:0)*56,m*48,56,48,m*404-36,-10,448,384);g.drawImage(img,(m==2?4:0)*56,m*48,56,48,m*404+125,334,112,96)})});await p.screenshot({path:'scratch/art/review.png'});await b.close()})()

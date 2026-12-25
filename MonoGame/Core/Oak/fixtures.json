@@ -1,0 +1,4231 @@
+{
+ "version": 1,
+ "skills": [
+  {
+   "source": "song",
+   "target": "livonian.levy",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 60,
+   "hits": 2
+  },
+  {
+   "source": "song",
+   "target": "livonian.spear",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 60,
+   "hits": 2
+  },
+  {
+   "source": "song",
+   "target": "livonian.bow",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 60,
+   "hits": 2
+  },
+  {
+   "source": "song",
+   "target": "livonian.shield",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 60,
+   "hits": 3
+  },
+  {
+   "source": "song",
+   "target": "livonian.knight",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 57,
+   "hits": 4
+  },
+  {
+   "source": "song",
+   "target": "livonian.banner",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 54,
+   "hits": 6
+  },
+  {
+   "source": "song",
+   "target": "livonian.priest",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 48,
+   "hits": 2
+  },
+  {
+   "source": "song",
+   "target": "livonian.marshal",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 54,
+   "hits": 8
+  },
+  {
+   "source": "song",
+   "target": "livonian.master",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 51,
+   "hits": 17
+  },
+  {
+   "source": "song",
+   "target": "teutonic.levy",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 60,
+   "hits": 2
+  },
+  {
+   "source": "song",
+   "target": "teutonic.spear",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 60,
+   "hits": 2
+  },
+  {
+   "source": "song",
+   "target": "teutonic.bow",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 57,
+   "hits": 2
+  },
+  {
+   "source": "song",
+   "target": "teutonic.shield",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 57,
+   "hits": 3
+  },
+  {
+   "source": "song",
+   "target": "teutonic.knight",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 57,
+   "hits": 5
+  },
+  {
+   "source": "song",
+   "target": "teutonic.banner",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 54,
+   "hits": 6
+  },
+  {
+   "source": "song",
+   "target": "teutonic.priest",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 45,
+   "hits": 3
+  },
+  {
+   "source": "song",
+   "target": "teutonic.marshal",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 54,
+   "hits": 9
+  },
+  {
+   "source": "song",
+   "target": "teutonic.master",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 51,
+   "hits": 20
+  },
+  {
+   "source": "song",
+   "target": "night.wraith",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 48,
+   "hits": 3
+  },
+  {
+   "source": "song",
+   "target": "night.vele",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 51,
+   "hits": 2
+  },
+  {
+   "source": "song",
+   "target": "night.kaukas",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 57,
+   "hits": 2
+  },
+  {
+   "source": "song",
+   "target": "night.zaltys",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 54,
+   "hits": 2
+  },
+  {
+   "source": "song",
+   "target": "plague.sheet",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 48,
+   "hits": 7
+  },
+  {
+   "source": "song",
+   "target": "plague.grain",
+   "raw": 60,
+   "type": "spirit",
+   "damage": 51,
+   "hits": 6
+  },
+  {
+   "source": "hammer",
+   "target": "livonian.levy",
+   "raw": 120,
+   "type": "physical",
+   "damage": 114,
+   "hits": 1
+  },
+  {
+   "source": "hammer",
+   "target": "livonian.spear",
+   "raw": 120,
+   "type": "physical",
+   "damage": 104,
+   "hits": 1
+  },
+  {
+   "source": "hammer",
+   "target": "livonian.bow",
+   "raw": 120,
+   "type": "physical",
+   "damage": 114,
+   "hits": 1
+  },
+  {
+   "source": "hammer",
+   "target": "livonian.shield",
+   "raw": 120,
+   "type": "physical",
+   "damage": 92,
+   "hits": 2
+  },
+  {
+   "source": "hammer",
+   "target": "livonian.knight",
+   "raw": 120,
+   "type": "physical",
+   "damage": 86,
+   "hits": 3
+  },
+  {
+   "source": "hammer",
+   "target": "livonian.banner",
+   "raw": 120,
+   "type": "physical",
+   "damage": 96,
+   "hits": 3
+  },
+  {
+   "source": "hammer",
+   "target": "livonian.priest",
+   "raw": 120,
+   "type": "physical",
+   "damage": 114,
+   "hits": 1
+  },
+  {
+   "source": "hammer",
+   "target": "livonian.marshal",
+   "raw": 120,
+   "type": "physical",
+   "damage": 89,
+   "hits": 5
+  },
+  {
+   "source": "hammer",
+   "target": "livonian.master",
+   "raw": 120,
+   "type": "physical",
+   "damage": 86,
+   "hits": 10
+  },
+  {
+   "source": "hammer",
+   "target": "teutonic.levy",
+   "raw": 120,
+   "type": "physical",
+   "damage": 109,
+   "hits": 1
+  },
+  {
+   "source": "hammer",
+   "target": "teutonic.spear",
+   "raw": 120,
+   "type": "physical",
+   "damage": 98,
+   "hits": 2
+  },
+  {
+   "source": "hammer",
+   "target": "teutonic.bow",
+   "raw": 120,
+   "type": "physical",
+   "damage": 109,
+   "hits": 1
+  },
+  {
+   "source": "hammer",
+   "target": "teutonic.shield",
+   "raw": 120,
+   "type": "physical",
+   "damage": 86,
+   "hits": 2
+  },
+  {
+   "source": "hammer",
+   "target": "teutonic.knight",
+   "raw": 120,
+   "type": "physical",
+   "damage": 80,
+   "hits": 4
+  },
+  {
+   "source": "hammer",
+   "target": "teutonic.banner",
+   "raw": 120,
+   "type": "physical",
+   "damage": 92,
+   "hits": 4
+  },
+  {
+   "source": "hammer",
+   "target": "teutonic.priest",
+   "raw": 120,
+   "type": "physical",
+   "damage": 111,
+   "hits": 1
+  },
+  {
+   "source": "hammer",
+   "target": "teutonic.marshal",
+   "raw": 120,
+   "type": "physical",
+   "damage": 83,
+   "hits": 6
+  },
+  {
+   "source": "hammer",
+   "target": "teutonic.master",
+   "raw": 120,
+   "type": "physical",
+   "damage": 80,
+   "hits": 13
+  },
+  {
+   "source": "hammer",
+   "target": "night.wraith",
+   "raw": 120,
+   "type": "physical",
+   "damage": 111,
+   "hits": 1
+  },
+  {
+   "source": "hammer",
+   "target": "night.vele",
+   "raw": 120,
+   "type": "physical",
+   "damage": 120,
+   "hits": 1
+  },
+  {
+   "source": "hammer",
+   "target": "night.kaukas",
+   "raw": 120,
+   "type": "physical",
+   "damage": 109,
+   "hits": 1
+  },
+  {
+   "source": "hammer",
+   "target": "night.zaltys",
+   "raw": 120,
+   "type": "physical",
+   "damage": 107,
+   "hits": 1
+  },
+  {
+   "source": "hammer",
+   "target": "plague.sheet",
+   "raw": 120,
+   "type": "physical",
+   "damage": 109,
+   "hits": 3
+  },
+  {
+   "source": "hammer",
+   "target": "plague.grain",
+   "raw": 120,
+   "type": "physical",
+   "damage": 104,
+   "hits": 3
+  },
+  {
+   "source": "sweep",
+   "target": "livonian.levy",
+   "raw": 85,
+   "type": "physical",
+   "damage": 81,
+   "hits": 1
+  },
+  {
+   "source": "sweep",
+   "target": "livonian.spear",
+   "raw": 85,
+   "type": "physical",
+   "damage": 74,
+   "hits": 2
+  },
+  {
+   "source": "sweep",
+   "target": "livonian.bow",
+   "raw": 85,
+   "type": "physical",
+   "damage": 81,
+   "hits": 1
+  },
+  {
+   "source": "sweep",
+   "target": "livonian.shield",
+   "raw": 85,
+   "type": "physical",
+   "damage": 65,
+   "hits": 3
+  },
+  {
+   "source": "sweep",
+   "target": "livonian.knight",
+   "raw": 85,
+   "type": "physical",
+   "damage": 61,
+   "hits": 4
+  },
+  {
+   "source": "sweep",
+   "target": "livonian.banner",
+   "raw": 85,
+   "type": "physical",
+   "damage": 68,
+   "hits": 5
+  },
+  {
+   "source": "sweep",
+   "target": "livonian.priest",
+   "raw": 85,
+   "type": "physical",
+   "damage": 81,
+   "hits": 2
+  },
+  {
+   "source": "sweep",
+   "target": "livonian.marshal",
+   "raw": 85,
+   "type": "physical",
+   "damage": 63,
+   "hits": 7
+  },
+  {
+   "source": "sweep",
+   "target": "livonian.master",
+   "raw": 85,
+   "type": "physical",
+   "damage": 61,
+   "hits": 15
+  },
+  {
+   "source": "sweep",
+   "target": "teutonic.levy",
+   "raw": 85,
+   "type": "physical",
+   "damage": 77,
+   "hits": 2
+  },
+  {
+   "source": "sweep",
+   "target": "teutonic.spear",
+   "raw": 85,
+   "type": "physical",
+   "damage": 70,
+   "hits": 2
+  },
+  {
+   "source": "sweep",
+   "target": "teutonic.bow",
+   "raw": 85,
+   "type": "physical",
+   "damage": 77,
+   "hits": 2
+  },
+  {
+   "source": "sweep",
+   "target": "teutonic.shield",
+   "raw": 85,
+   "type": "physical",
+   "damage": 61,
+   "hits": 3
+  },
+  {
+   "source": "sweep",
+   "target": "teutonic.knight",
+   "raw": 85,
+   "type": "physical",
+   "damage": 57,
+   "hits": 5
+  },
+  {
+   "source": "sweep",
+   "target": "teutonic.banner",
+   "raw": 85,
+   "type": "physical",
+   "damage": 65,
+   "hits": 5
+  },
+  {
+   "source": "sweep",
+   "target": "teutonic.priest",
+   "raw": 85,
+   "type": "physical",
+   "damage": 79,
+   "hits": 2
+  },
+  {
+   "source": "sweep",
+   "target": "teutonic.marshal",
+   "raw": 85,
+   "type": "physical",
+   "damage": 59,
+   "hits": 8
+  },
+  {
+   "source": "sweep",
+   "target": "teutonic.master",
+   "raw": 85,
+   "type": "physical",
+   "damage": 57,
+   "hits": 18
+  },
+  {
+   "source": "sweep",
+   "target": "night.wraith",
+   "raw": 85,
+   "type": "physical",
+   "damage": 79,
+   "hits": 2
+  },
+  {
+   "source": "sweep",
+   "target": "night.vele",
+   "raw": 85,
+   "type": "physical",
+   "damage": 85,
+   "hits": 1
+  },
+  {
+   "source": "sweep",
+   "target": "night.kaukas",
+   "raw": 85,
+   "type": "physical",
+   "damage": 77,
+   "hits": 1
+  },
+  {
+   "source": "sweep",
+   "target": "night.zaltys",
+   "raw": 85,
+   "type": "physical",
+   "damage": 76,
+   "hits": 2
+  },
+  {
+   "source": "sweep",
+   "target": "plague.sheet",
+   "raw": 85,
+   "type": "physical",
+   "damage": 77,
+   "hits": 5
+  },
+  {
+   "source": "sweep",
+   "target": "plague.grain",
+   "raw": 85,
+   "type": "physical",
+   "damage": 74,
+   "hits": 4
+  },
+  {
+   "source": "altar",
+   "target": "livonian.levy",
+   "raw": 32,
+   "type": "fire",
+   "damage": 32,
+   "hits": 3
+  },
+  {
+   "source": "altar",
+   "target": "livonian.spear",
+   "raw": 32,
+   "type": "fire",
+   "damage": 32,
+   "hits": 4
+  },
+  {
+   "source": "altar",
+   "target": "livonian.bow",
+   "raw": 32,
+   "type": "fire",
+   "damage": 32,
+   "hits": 3
+  },
+  {
+   "source": "altar",
+   "target": "livonian.shield",
+   "raw": 32,
+   "type": "fire",
+   "damage": 30,
+   "hits": 5
+  },
+  {
+   "source": "altar",
+   "target": "livonian.knight",
+   "raw": 32,
+   "type": "fire",
+   "damage": 29,
+   "hits": 8
+  },
+  {
+   "source": "altar",
+   "target": "livonian.banner",
+   "raw": 32,
+   "type": "fire",
+   "damage": 30,
+   "hits": 10
+  },
+  {
+   "source": "altar",
+   "target": "livonian.priest",
+   "raw": 32,
+   "type": "fire",
+   "damage": 29,
+   "hits": 4
+  },
+  {
+   "source": "altar",
+   "target": "livonian.marshal",
+   "raw": 32,
+   "type": "fire",
+   "damage": 29,
+   "hits": 14
+  },
+  {
+   "source": "altar",
+   "target": "livonian.master",
+   "raw": 32,
+   "type": "fire",
+   "damage": 29,
+   "hits": 30
+  },
+  {
+   "source": "altar",
+   "target": "teutonic.levy",
+   "raw": 32,
+   "type": "fire",
+   "damage": 30,
+   "hits": 3
+  },
+  {
+   "source": "altar",
+   "target": "teutonic.spear",
+   "raw": 32,
+   "type": "fire",
+   "damage": 30,
+   "hits": 4
+  },
+  {
+   "source": "altar",
+   "target": "teutonic.bow",
+   "raw": 32,
+   "type": "fire",
+   "damage": 32,
+   "hits": 3
+  },
+  {
+   "source": "altar",
+   "target": "teutonic.shield",
+   "raw": 32,
+   "type": "fire",
+   "damage": 29,
+   "hits": 6
+  },
+  {
+   "source": "altar",
+   "target": "teutonic.knight",
+   "raw": 32,
+   "type": "fire",
+   "damage": 29,
+   "hits": 9
+  },
+  {
+   "source": "altar",
+   "target": "teutonic.banner",
+   "raw": 32,
+   "type": "fire",
+   "damage": 30,
+   "hits": 11
+  },
+  {
+   "source": "altar",
+   "target": "teutonic.priest",
+   "raw": 32,
+   "type": "fire",
+   "damage": 29,
+   "hits": 4
+  },
+  {
+   "source": "altar",
+   "target": "teutonic.marshal",
+   "raw": 32,
+   "type": "fire",
+   "damage": 29,
+   "hits": 16
+  },
+  {
+   "source": "altar",
+   "target": "teutonic.master",
+   "raw": 32,
+   "type": "fire",
+   "damage": 27,
+   "hits": 37
+  },
+  {
+   "source": "altar",
+   "target": "night.wraith",
+   "raw": 32,
+   "type": "fire",
+   "damage": 37,
+   "hits": 3
+  },
+  {
+   "source": "altar",
+   "target": "night.vele",
+   "raw": 32,
+   "type": "fire",
+   "damage": 35,
+   "hits": 3
+  },
+  {
+   "source": "altar",
+   "target": "night.kaukas",
+   "raw": 32,
+   "type": "fire",
+   "damage": 32,
+   "hits": 3
+  },
+  {
+   "source": "altar",
+   "target": "night.zaltys",
+   "raw": 32,
+   "type": "fire",
+   "damage": 30,
+   "hits": 4
+  },
+  {
+   "source": "altar",
+   "target": "plague.sheet",
+   "raw": 32,
+   "type": "fire",
+   "damage": 37,
+   "hits": 9
+  },
+  {
+   "source": "altar",
+   "target": "plague.grain",
+   "raw": 32,
+   "type": "fire",
+   "damage": 35,
+   "hits": 9
+  },
+  {
+   "source": "swarm",
+   "target": "livonian.levy",
+   "raw": 20,
+   "type": "physical",
+   "damage": 19,
+   "hits": 4
+  },
+  {
+   "source": "swarm",
+   "target": "livonian.spear",
+   "raw": 20,
+   "type": "physical",
+   "damage": 17,
+   "hits": 7
+  },
+  {
+   "source": "swarm",
+   "target": "livonian.bow",
+   "raw": 20,
+   "type": "physical",
+   "damage": 19,
+   "hits": 4
+  },
+  {
+   "source": "swarm",
+   "target": "livonian.shield",
+   "raw": 20,
+   "type": "physical",
+   "damage": 15,
+   "hits": 10
+  },
+  {
+   "source": "swarm",
+   "target": "livonian.knight",
+   "raw": 20,
+   "type": "physical",
+   "damage": 14,
+   "hits": 15
+  },
+  {
+   "source": "swarm",
+   "target": "livonian.banner",
+   "raw": 20,
+   "type": "physical",
+   "damage": 16,
+   "hits": 18
+  },
+  {
+   "source": "swarm",
+   "target": "livonian.priest",
+   "raw": 20,
+   "type": "physical",
+   "damage": 19,
+   "hits": 6
+  },
+  {
+   "source": "swarm",
+   "target": "livonian.marshal",
+   "raw": 20,
+   "type": "physical",
+   "damage": 15,
+   "hits": 26
+  },
+  {
+   "source": "swarm",
+   "target": "livonian.master",
+   "raw": 20,
+   "type": "physical",
+   "damage": 14,
+   "hits": 62
+  },
+  {
+   "source": "swarm",
+   "target": "teutonic.levy",
+   "raw": 20,
+   "type": "physical",
+   "damage": 18,
+   "hits": 5
+  },
+  {
+   "source": "swarm",
+   "target": "teutonic.spear",
+   "raw": 20,
+   "type": "physical",
+   "damage": 16,
+   "hits": 8
+  },
+  {
+   "source": "swarm",
+   "target": "teutonic.bow",
+   "raw": 20,
+   "type": "physical",
+   "damage": 18,
+   "hits": 5
+  },
+  {
+   "source": "swarm",
+   "target": "teutonic.shield",
+   "raw": 20,
+   "type": "physical",
+   "damage": 14,
+   "hits": 12
+  },
+  {
+   "source": "swarm",
+   "target": "teutonic.knight",
+   "raw": 20,
+   "type": "physical",
+   "damage": 13,
+   "hits": 20
+  },
+  {
+   "source": "swarm",
+   "target": "teutonic.banner",
+   "raw": 20,
+   "type": "physical",
+   "damage": 15,
+   "hits": 21
+  },
+  {
+   "source": "swarm",
+   "target": "teutonic.priest",
+   "raw": 20,
+   "type": "physical",
+   "damage": 19,
+   "hits": 6
+  },
+  {
+   "source": "swarm",
+   "target": "teutonic.marshal",
+   "raw": 20,
+   "type": "physical",
+   "damage": 14,
+   "hits": 32
+  },
+  {
+   "source": "swarm",
+   "target": "teutonic.master",
+   "raw": 20,
+   "type": "physical",
+   "damage": 13,
+   "hits": 77
+  },
+  {
+   "source": "swarm",
+   "target": "night.wraith",
+   "raw": 20,
+   "type": "physical",
+   "damage": 19,
+   "hits": 6
+  },
+  {
+   "source": "swarm",
+   "target": "night.vele",
+   "raw": 20,
+   "type": "physical",
+   "damage": 20,
+   "hits": 5
+  },
+  {
+   "source": "swarm",
+   "target": "night.kaukas",
+   "raw": 20,
+   "type": "physical",
+   "damage": 18,
+   "hits": 5
+  },
+  {
+   "source": "swarm",
+   "target": "night.zaltys",
+   "raw": 20,
+   "type": "physical",
+   "damage": 18,
+   "hits": 6
+  },
+  {
+   "source": "swarm",
+   "target": "plague.sheet",
+   "raw": 20,
+   "type": "physical",
+   "damage": 18,
+   "hits": 18
+  },
+  {
+   "source": "swarm",
+   "target": "plague.grain",
+   "raw": 20,
+   "type": "physical",
+   "damage": 17,
+   "hits": 18
+  },
+  {
+   "source": "spear",
+   "target": "livonian.levy",
+   "raw": 95,
+   "type": "physical",
+   "damage": 90,
+   "hits": 1
+  },
+  {
+   "source": "spear",
+   "target": "livonian.spear",
+   "raw": 95,
+   "type": "physical",
+   "damage": 83,
+   "hits": 2
+  },
+  {
+   "source": "spear",
+   "target": "livonian.bow",
+   "raw": 95,
+   "type": "physical",
+   "damage": 90,
+   "hits": 1
+  },
+  {
+   "source": "spear",
+   "target": "livonian.shield",
+   "raw": 95,
+   "type": "physical",
+   "damage": 73,
+   "hits": 2
+  },
+  {
+   "source": "spear",
+   "target": "livonian.knight",
+   "raw": 95,
+   "type": "physical",
+   "damage": 68,
+   "hits": 4
+  },
+  {
+   "source": "spear",
+   "target": "livonian.banner",
+   "raw": 95,
+   "type": "physical",
+   "damage": 76,
+   "hits": 4
+  },
+  {
+   "source": "spear",
+   "target": "livonian.priest",
+   "raw": 95,
+   "type": "physical",
+   "damage": 90,
+   "hits": 2
+  },
+  {
+   "source": "spear",
+   "target": "livonian.marshal",
+   "raw": 95,
+   "type": "physical",
+   "damage": 70,
+   "hits": 6
+  },
+  {
+   "source": "spear",
+   "target": "livonian.master",
+   "raw": 95,
+   "type": "physical",
+   "damage": 68,
+   "hits": 13
+  },
+  {
+   "source": "spear",
+   "target": "teutonic.levy",
+   "raw": 95,
+   "type": "physical",
+   "damage": 86,
+   "hits": 1
+  },
+  {
+   "source": "spear",
+   "target": "teutonic.spear",
+   "raw": 95,
+   "type": "physical",
+   "damage": 78,
+   "hits": 2
+  },
+  {
+   "source": "spear",
+   "target": "teutonic.bow",
+   "raw": 95,
+   "type": "physical",
+   "damage": 86,
+   "hits": 1
+  },
+  {
+   "source": "spear",
+   "target": "teutonic.shield",
+   "raw": 95,
+   "type": "physical",
+   "damage": 68,
+   "hits": 3
+  },
+  {
+   "source": "spear",
+   "target": "teutonic.knight",
+   "raw": 95,
+   "type": "physical",
+   "damage": 63,
+   "hits": 4
+  },
+  {
+   "source": "spear",
+   "target": "teutonic.banner",
+   "raw": 95,
+   "type": "physical",
+   "damage": 73,
+   "hits": 5
+  },
+  {
+   "source": "spear",
+   "target": "teutonic.priest",
+   "raw": 95,
+   "type": "physical",
+   "damage": 88,
+   "hits": 2
+  },
+  {
+   "source": "spear",
+   "target": "teutonic.marshal",
+   "raw": 95,
+   "type": "physical",
+   "damage": 66,
+   "hits": 7
+  },
+  {
+   "source": "spear",
+   "target": "teutonic.master",
+   "raw": 95,
+   "type": "physical",
+   "damage": 63,
+   "hits": 16
+  },
+  {
+   "source": "spear",
+   "target": "night.wraith",
+   "raw": 95,
+   "type": "physical",
+   "damage": 88,
+   "hits": 2
+  },
+  {
+   "source": "spear",
+   "target": "night.vele",
+   "raw": 95,
+   "type": "physical",
+   "damage": 95,
+   "hits": 1
+  },
+  {
+   "source": "spear",
+   "target": "night.kaukas",
+   "raw": 95,
+   "type": "physical",
+   "damage": 86,
+   "hits": 1
+  },
+  {
+   "source": "spear",
+   "target": "night.zaltys",
+   "raw": 95,
+   "type": "physical",
+   "damage": 85,
+   "hits": 2
+  },
+  {
+   "source": "spear",
+   "target": "plague.sheet",
+   "raw": 95,
+   "type": "physical",
+   "damage": 86,
+   "hits": 4
+  },
+  {
+   "source": "spear",
+   "target": "plague.grain",
+   "raw": 95,
+   "type": "physical",
+   "damage": 83,
+   "hits": 4
+  },
+  {
+   "source": "omen",
+   "target": "livonian.levy",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 58,
+   "hits": 2
+  },
+  {
+   "source": "omen",
+   "target": "livonian.spear",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 58,
+   "hits": 2
+  },
+  {
+   "source": "omen",
+   "target": "livonian.bow",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 58,
+   "hits": 2
+  },
+  {
+   "source": "omen",
+   "target": "livonian.shield",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 58,
+   "hits": 3
+  },
+  {
+   "source": "omen",
+   "target": "livonian.knight",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 55,
+   "hits": 4
+  },
+  {
+   "source": "omen",
+   "target": "livonian.banner",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 52,
+   "hits": 6
+  },
+  {
+   "source": "omen",
+   "target": "livonian.priest",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 46,
+   "hits": 3
+  },
+  {
+   "source": "omen",
+   "target": "livonian.marshal",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 52,
+   "hits": 8
+  },
+  {
+   "source": "omen",
+   "target": "livonian.master",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 49,
+   "hits": 18
+  },
+  {
+   "source": "omen",
+   "target": "teutonic.levy",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 58,
+   "hits": 2
+  },
+  {
+   "source": "omen",
+   "target": "teutonic.spear",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 58,
+   "hits": 3
+  },
+  {
+   "source": "omen",
+   "target": "teutonic.bow",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 55,
+   "hits": 2
+  },
+  {
+   "source": "omen",
+   "target": "teutonic.shield",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 55,
+   "hits": 4
+  },
+  {
+   "source": "omen",
+   "target": "teutonic.knight",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 55,
+   "hits": 5
+  },
+  {
+   "source": "omen",
+   "target": "teutonic.banner",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 52,
+   "hits": 7
+  },
+  {
+   "source": "omen",
+   "target": "teutonic.priest",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 44,
+   "hits": 3
+  },
+  {
+   "source": "omen",
+   "target": "teutonic.marshal",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 52,
+   "hits": 9
+  },
+  {
+   "source": "omen",
+   "target": "teutonic.master",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 49,
+   "hits": 21
+  },
+  {
+   "source": "omen",
+   "target": "night.wraith",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 46,
+   "hits": 3
+  },
+  {
+   "source": "omen",
+   "target": "night.vele",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 49,
+   "hits": 2
+  },
+  {
+   "source": "omen",
+   "target": "night.kaukas",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 55,
+   "hits": 2
+  },
+  {
+   "source": "omen",
+   "target": "night.zaltys",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 52,
+   "hits": 2
+  },
+  {
+   "source": "omen",
+   "target": "plague.sheet",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 46,
+   "hits": 7
+  },
+  {
+   "source": "omen",
+   "target": "plague.grain",
+   "raw": 58,
+   "type": "spirit",
+   "damage": 49,
+   "hits": 6
+  },
+  {
+   "source": "bow",
+   "target": "livonian.levy",
+   "raw": 90,
+   "type": "physical",
+   "damage": 86,
+   "hits": 1
+  },
+  {
+   "source": "bow",
+   "target": "livonian.spear",
+   "raw": 90,
+   "type": "physical",
+   "damage": 78,
+   "hits": 2
+  },
+  {
+   "source": "bow",
+   "target": "livonian.bow",
+   "raw": 90,
+   "type": "physical",
+   "damage": 86,
+   "hits": 1
+  },
+  {
+   "source": "bow",
+   "target": "livonian.shield",
+   "raw": 90,
+   "type": "physical",
+   "damage": 69,
+   "hits": 3
+  },
+  {
+   "source": "bow",
+   "target": "livonian.knight",
+   "raw": 90,
+   "type": "physical",
+   "damage": 64,
+   "hits": 4
+  },
+  {
+   "source": "bow",
+   "target": "livonian.banner",
+   "raw": 90,
+   "type": "physical",
+   "damage": 72,
+   "hits": 4
+  },
+  {
+   "source": "bow",
+   "target": "livonian.priest",
+   "raw": 90,
+   "type": "physical",
+   "damage": 86,
+   "hits": 2
+  },
+  {
+   "source": "bow",
+   "target": "livonian.marshal",
+   "raw": 90,
+   "type": "physical",
+   "damage": 67,
+   "hits": 6
+  },
+  {
+   "source": "bow",
+   "target": "livonian.master",
+   "raw": 90,
+   "type": "physical",
+   "damage": 64,
+   "hits": 14
+  },
+  {
+   "source": "bow",
+   "target": "teutonic.levy",
+   "raw": 90,
+   "type": "physical",
+   "damage": 82,
+   "hits": 2
+  },
+  {
+   "source": "bow",
+   "target": "teutonic.spear",
+   "raw": 90,
+   "type": "physical",
+   "damage": 74,
+   "hits": 2
+  },
+  {
+   "source": "bow",
+   "target": "teutonic.bow",
+   "raw": 90,
+   "type": "physical",
+   "damage": 82,
+   "hits": 1
+  },
+  {
+   "source": "bow",
+   "target": "teutonic.shield",
+   "raw": 90,
+   "type": "physical",
+   "damage": 64,
+   "hits": 3
+  },
+  {
+   "source": "bow",
+   "target": "teutonic.knight",
+   "raw": 90,
+   "type": "physical",
+   "damage": 60,
+   "hits": 5
+  },
+  {
+   "source": "bow",
+   "target": "teutonic.banner",
+   "raw": 90,
+   "type": "physical",
+   "damage": 69,
+   "hits": 5
+  },
+  {
+   "source": "bow",
+   "target": "teutonic.priest",
+   "raw": 90,
+   "type": "physical",
+   "damage": 83,
+   "hits": 2
+  },
+  {
+   "source": "bow",
+   "target": "teutonic.marshal",
+   "raw": 90,
+   "type": "physical",
+   "damage": 62,
+   "hits": 8
+  },
+  {
+   "source": "bow",
+   "target": "teutonic.master",
+   "raw": 90,
+   "type": "physical",
+   "damage": 60,
+   "hits": 17
+  },
+  {
+   "source": "bow",
+   "target": "night.wraith",
+   "raw": 90,
+   "type": "physical",
+   "damage": 83,
+   "hits": 2
+  },
+  {
+   "source": "bow",
+   "target": "night.vele",
+   "raw": 90,
+   "type": "physical",
+   "damage": 90,
+   "hits": 1
+  },
+  {
+   "source": "bow",
+   "target": "night.kaukas",
+   "raw": 90,
+   "type": "physical",
+   "damage": 82,
+   "hits": 1
+  },
+  {
+   "source": "bow",
+   "target": "night.zaltys",
+   "raw": 90,
+   "type": "physical",
+   "damage": 80,
+   "hits": 2
+  },
+  {
+   "source": "bow",
+   "target": "plague.sheet",
+   "raw": 90,
+   "type": "physical",
+   "damage": 82,
+   "hits": 4
+  },
+  {
+   "source": "bow",
+   "target": "plague.grain",
+   "raw": 90,
+   "type": "physical",
+   "damage": 78,
+   "hits": 4
+  },
+  {
+   "source": "eye",
+   "target": "livonian.levy",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 76,
+   "hits": 1
+  },
+  {
+   "source": "eye",
+   "target": "livonian.spear",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 76,
+   "hits": 2
+  },
+  {
+   "source": "eye",
+   "target": "livonian.bow",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 76,
+   "hits": 1
+  },
+  {
+   "source": "eye",
+   "target": "livonian.shield",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 76,
+   "hits": 2
+  },
+  {
+   "source": "eye",
+   "target": "livonian.knight",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 72,
+   "hits": 3
+  },
+  {
+   "source": "eye",
+   "target": "livonian.banner",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 68,
+   "hits": 5
+  },
+  {
+   "source": "eye",
+   "target": "livonian.priest",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 61,
+   "hits": 2
+  },
+  {
+   "source": "eye",
+   "target": "livonian.marshal",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 68,
+   "hits": 6
+  },
+  {
+   "source": "eye",
+   "target": "livonian.master",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 65,
+   "hits": 14
+  },
+  {
+   "source": "eye",
+   "target": "teutonic.levy",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 76,
+   "hits": 2
+  },
+  {
+   "source": "eye",
+   "target": "teutonic.spear",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 76,
+   "hits": 2
+  },
+  {
+   "source": "eye",
+   "target": "teutonic.bow",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 72,
+   "hits": 2
+  },
+  {
+   "source": "eye",
+   "target": "teutonic.shield",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 72,
+   "hits": 3
+  },
+  {
+   "source": "eye",
+   "target": "teutonic.knight",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 72,
+   "hits": 4
+  },
+  {
+   "source": "eye",
+   "target": "teutonic.banner",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 68,
+   "hits": 5
+  },
+  {
+   "source": "eye",
+   "target": "teutonic.priest",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 57,
+   "hits": 2
+  },
+  {
+   "source": "eye",
+   "target": "teutonic.marshal",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 68,
+   "hits": 7
+  },
+  {
+   "source": "eye",
+   "target": "teutonic.master",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 65,
+   "hits": 16
+  },
+  {
+   "source": "eye",
+   "target": "night.wraith",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 61,
+   "hits": 2
+  },
+  {
+   "source": "eye",
+   "target": "night.vele",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 65,
+   "hits": 2
+  },
+  {
+   "source": "eye",
+   "target": "night.kaukas",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 72,
+   "hits": 2
+  },
+  {
+   "source": "eye",
+   "target": "night.zaltys",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 68,
+   "hits": 2
+  },
+  {
+   "source": "eye",
+   "target": "plague.sheet",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 61,
+   "hits": 6
+  },
+  {
+   "source": "eye",
+   "target": "plague.grain",
+   "raw": 76,
+   "type": "spirit",
+   "damage": 65,
+   "hits": 5
+  },
+  {
+   "source": "fork",
+   "target": "livonian.levy",
+   "raw": 65,
+   "type": "physical",
+   "damage": 62,
+   "hits": 2
+  },
+  {
+   "source": "fork",
+   "target": "livonian.spear",
+   "raw": 65,
+   "type": "physical",
+   "damage": 57,
+   "hits": 2
+  },
+  {
+   "source": "fork",
+   "target": "livonian.bow",
+   "raw": 65,
+   "type": "physical",
+   "damage": 62,
+   "hits": 2
+  },
+  {
+   "source": "fork",
+   "target": "livonian.shield",
+   "raw": 65,
+   "type": "physical",
+   "damage": 50,
+   "hits": 3
+  },
+  {
+   "source": "fork",
+   "target": "livonian.knight",
+   "raw": 65,
+   "type": "physical",
+   "damage": 46,
+   "hits": 5
+  },
+  {
+   "source": "fork",
+   "target": "livonian.banner",
+   "raw": 65,
+   "type": "physical",
+   "damage": 52,
+   "hits": 6
+  },
+  {
+   "source": "fork",
+   "target": "livonian.priest",
+   "raw": 65,
+   "type": "physical",
+   "damage": 62,
+   "hits": 2
+  },
+  {
+   "source": "fork",
+   "target": "livonian.marshal",
+   "raw": 65,
+   "type": "physical",
+   "damage": 48,
+   "hits": 9
+  },
+  {
+   "source": "fork",
+   "target": "livonian.master",
+   "raw": 65,
+   "type": "physical",
+   "damage": 46,
+   "hits": 19
+  },
+  {
+   "source": "fork",
+   "target": "teutonic.levy",
+   "raw": 65,
+   "type": "physical",
+   "damage": 59,
+   "hits": 2
+  },
+  {
+   "source": "fork",
+   "target": "teutonic.spear",
+   "raw": 65,
+   "type": "physical",
+   "damage": 53,
+   "hits": 3
+  },
+  {
+   "source": "fork",
+   "target": "teutonic.bow",
+   "raw": 65,
+   "type": "physical",
+   "damage": 59,
+   "hits": 2
+  },
+  {
+   "source": "fork",
+   "target": "teutonic.shield",
+   "raw": 65,
+   "type": "physical",
+   "damage": 46,
+   "hits": 4
+  },
+  {
+   "source": "fork",
+   "target": "teutonic.knight",
+   "raw": 65,
+   "type": "physical",
+   "damage": 43,
+   "hits": 6
+  },
+  {
+   "source": "fork",
+   "target": "teutonic.banner",
+   "raw": 65,
+   "type": "physical",
+   "damage": 50,
+   "hits": 7
+  },
+  {
+   "source": "fork",
+   "target": "teutonic.priest",
+   "raw": 65,
+   "type": "physical",
+   "damage": 60,
+   "hits": 2
+  },
+  {
+   "source": "fork",
+   "target": "teutonic.marshal",
+   "raw": 65,
+   "type": "physical",
+   "damage": 45,
+   "hits": 10
+  },
+  {
+   "source": "fork",
+   "target": "teutonic.master",
+   "raw": 65,
+   "type": "physical",
+   "damage": 43,
+   "hits": 24
+  },
+  {
+   "source": "fork",
+   "target": "night.wraith",
+   "raw": 65,
+   "type": "physical",
+   "damage": 60,
+   "hits": 2
+  },
+  {
+   "source": "fork",
+   "target": "night.vele",
+   "raw": 65,
+   "type": "physical",
+   "damage": 65,
+   "hits": 2
+  },
+  {
+   "source": "fork",
+   "target": "night.kaukas",
+   "raw": 65,
+   "type": "physical",
+   "damage": 59,
+   "hits": 2
+  },
+  {
+   "source": "fork",
+   "target": "night.zaltys",
+   "raw": 65,
+   "type": "physical",
+   "damage": 58,
+   "hits": 2
+  },
+  {
+   "source": "fork",
+   "target": "plague.sheet",
+   "raw": 65,
+   "type": "physical",
+   "damage": 59,
+   "hits": 6
+  },
+  {
+   "source": "fork",
+   "target": "plague.grain",
+   "raw": 65,
+   "type": "physical",
+   "damage": 57,
+   "hits": 6
+  },
+  {
+   "source": "jar",
+   "target": "livonian.levy",
+   "raw": 35,
+   "type": "physical",
+   "damage": 33,
+   "hits": 3
+  },
+  {
+   "source": "jar",
+   "target": "livonian.spear",
+   "raw": 35,
+   "type": "physical",
+   "damage": 30,
+   "hits": 4
+  },
+  {
+   "source": "jar",
+   "target": "livonian.bow",
+   "raw": 35,
+   "type": "physical",
+   "damage": 33,
+   "hits": 3
+  },
+  {
+   "source": "jar",
+   "target": "livonian.shield",
+   "raw": 35,
+   "type": "physical",
+   "damage": 27,
+   "hits": 6
+  },
+  {
+   "source": "jar",
+   "target": "livonian.knight",
+   "raw": 35,
+   "type": "physical",
+   "damage": 25,
+   "hits": 9
+  },
+  {
+   "source": "jar",
+   "target": "livonian.banner",
+   "raw": 35,
+   "type": "physical",
+   "damage": 28,
+   "hits": 10
+  },
+  {
+   "source": "jar",
+   "target": "livonian.priest",
+   "raw": 35,
+   "type": "physical",
+   "damage": 33,
+   "hits": 3
+  },
+  {
+   "source": "jar",
+   "target": "livonian.marshal",
+   "raw": 35,
+   "type": "physical",
+   "damage": 26,
+   "hits": 15
+  },
+  {
+   "source": "jar",
+   "target": "livonian.master",
+   "raw": 35,
+   "type": "physical",
+   "damage": 25,
+   "hits": 35
+  },
+  {
+   "source": "jar",
+   "target": "teutonic.levy",
+   "raw": 35,
+   "type": "physical",
+   "damage": 32,
+   "hits": 3
+  },
+  {
+   "source": "jar",
+   "target": "teutonic.spear",
+   "raw": 35,
+   "type": "physical",
+   "damage": 29,
+   "hits": 5
+  },
+  {
+   "source": "jar",
+   "target": "teutonic.bow",
+   "raw": 35,
+   "type": "physical",
+   "damage": 32,
+   "hits": 3
+  },
+  {
+   "source": "jar",
+   "target": "teutonic.shield",
+   "raw": 35,
+   "type": "physical",
+   "damage": 25,
+   "hits": 7
+  },
+  {
+   "source": "jar",
+   "target": "teutonic.knight",
+   "raw": 35,
+   "type": "physical",
+   "damage": 23,
+   "hits": 11
+  },
+  {
+   "source": "jar",
+   "target": "teutonic.banner",
+   "raw": 35,
+   "type": "physical",
+   "damage": 27,
+   "hits": 12
+  },
+  {
+   "source": "jar",
+   "target": "teutonic.priest",
+   "raw": 35,
+   "type": "physical",
+   "damage": 32,
+   "hits": 4
+  },
+  {
+   "source": "jar",
+   "target": "teutonic.marshal",
+   "raw": 35,
+   "type": "physical",
+   "damage": 24,
+   "hits": 19
+  },
+  {
+   "source": "jar",
+   "target": "teutonic.master",
+   "raw": 35,
+   "type": "physical",
+   "damage": 23,
+   "hits": 44
+  },
+  {
+   "source": "jar",
+   "target": "night.wraith",
+   "raw": 35,
+   "type": "physical",
+   "damage": 32,
+   "hits": 4
+  },
+  {
+   "source": "jar",
+   "target": "night.vele",
+   "raw": 35,
+   "type": "physical",
+   "damage": 35,
+   "hits": 3
+  },
+  {
+   "source": "jar",
+   "target": "night.kaukas",
+   "raw": 35,
+   "type": "physical",
+   "damage": 32,
+   "hits": 3
+  },
+  {
+   "source": "jar",
+   "target": "night.zaltys",
+   "raw": 35,
+   "type": "physical",
+   "damage": 31,
+   "hits": 4
+  },
+  {
+   "source": "jar",
+   "target": "plague.sheet",
+   "raw": 35,
+   "type": "physical",
+   "damage": 32,
+   "hits": 10
+  },
+  {
+   "source": "jar",
+   "target": "plague.grain",
+   "raw": 35,
+   "type": "physical",
+   "damage": 30,
+   "hits": 10
+  },
+  {
+   "source": "drum",
+   "target": "livonian.levy",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 45,
+   "hits": 2
+  },
+  {
+   "source": "drum",
+   "target": "livonian.spear",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 45,
+   "hits": 3
+  },
+  {
+   "source": "drum",
+   "target": "livonian.bow",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 45,
+   "hits": 2
+  },
+  {
+   "source": "drum",
+   "target": "livonian.shield",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 45,
+   "hits": 4
+  },
+  {
+   "source": "drum",
+   "target": "livonian.knight",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 43,
+   "hits": 5
+  },
+  {
+   "source": "drum",
+   "target": "livonian.banner",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 41,
+   "hits": 7
+  },
+  {
+   "source": "drum",
+   "target": "livonian.priest",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 36,
+   "hits": 3
+  },
+  {
+   "source": "drum",
+   "target": "livonian.marshal",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 41,
+   "hits": 10
+  },
+  {
+   "source": "drum",
+   "target": "livonian.master",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 38,
+   "hits": 23
+  },
+  {
+   "source": "drum",
+   "target": "teutonic.levy",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 45,
+   "hits": 2
+  },
+  {
+   "source": "drum",
+   "target": "teutonic.spear",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 45,
+   "hits": 3
+  },
+  {
+   "source": "drum",
+   "target": "teutonic.bow",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 43,
+   "hits": 2
+  },
+  {
+   "source": "drum",
+   "target": "teutonic.shield",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 43,
+   "hits": 4
+  },
+  {
+   "source": "drum",
+   "target": "teutonic.knight",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 43,
+   "hits": 6
+  },
+  {
+   "source": "drum",
+   "target": "teutonic.banner",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 41,
+   "hits": 8
+  },
+  {
+   "source": "drum",
+   "target": "teutonic.priest",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 34,
+   "hits": 4
+  },
+  {
+   "source": "drum",
+   "target": "teutonic.marshal",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 41,
+   "hits": 11
+  },
+  {
+   "source": "drum",
+   "target": "teutonic.master",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 38,
+   "hits": 27
+  },
+  {
+   "source": "drum",
+   "target": "night.wraith",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 36,
+   "hits": 4
+  },
+  {
+   "source": "drum",
+   "target": "night.vele",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 38,
+   "hits": 3
+  },
+  {
+   "source": "drum",
+   "target": "night.kaukas",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 43,
+   "hits": 2
+  },
+  {
+   "source": "drum",
+   "target": "night.zaltys",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 41,
+   "hits": 3
+  },
+  {
+   "source": "drum",
+   "target": "plague.sheet",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 36,
+   "hits": 9
+  },
+  {
+   "source": "drum",
+   "target": "plague.grain",
+   "raw": 45,
+   "type": "spirit",
+   "damage": 38,
+   "hits": 8
+  }
+ ],
+ "enemies": [
+  {
+   "source": "livonian.levy",
+   "target": "singer",
+   "raw": 10,
+   "type": "physical",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "livonian.levy",
+   "target": "smith",
+   "raw": 10,
+   "type": "physical",
+   "damage": 8,
+   "hits": 14
+  },
+  {
+   "source": "livonian.levy",
+   "target": "boatman",
+   "raw": 10,
+   "type": "physical",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "livonian.levy",
+   "target": "priest",
+   "raw": 10,
+   "type": "physical",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "livonian.levy",
+   "target": "keeper",
+   "raw": 10,
+   "type": "physical",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "livonian.levy",
+   "target": "rider",
+   "raw": 10,
+   "type": "physical",
+   "damage": 8,
+   "hits": 14
+  },
+  {
+   "source": "livonian.levy",
+   "target": "seer",
+   "raw": 10,
+   "type": "physical",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "livonian.levy",
+   "target": "hunt",
+   "raw": 10,
+   "type": "physical",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "livonian.levy",
+   "target": "witch",
+   "raw": 10,
+   "type": "physical",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "livonian.levy",
+   "target": "farmer",
+   "raw": 10,
+   "type": "physical",
+   "damage": 9,
+   "hits": 13
+  },
+  {
+   "source": "livonian.spear",
+   "target": "singer",
+   "raw": 14,
+   "type": "physical",
+   "damage": 13,
+   "hits": 8
+  },
+  {
+   "source": "livonian.spear",
+   "target": "smith",
+   "raw": 14,
+   "type": "physical",
+   "damage": 12,
+   "hits": 10
+  },
+  {
+   "source": "livonian.spear",
+   "target": "boatman",
+   "raw": 14,
+   "type": "physical",
+   "damage": 12,
+   "hits": 9
+  },
+  {
+   "source": "livonian.spear",
+   "target": "priest",
+   "raw": 14,
+   "type": "physical",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "livonian.spear",
+   "target": "keeper",
+   "raw": 14,
+   "type": "physical",
+   "damage": 12,
+   "hits": 9
+  },
+  {
+   "source": "livonian.spear",
+   "target": "rider",
+   "raw": 14,
+   "type": "physical",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "livonian.spear",
+   "target": "seer",
+   "raw": 14,
+   "type": "physical",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "livonian.spear",
+   "target": "hunt",
+   "raw": 14,
+   "type": "physical",
+   "damage": 13,
+   "hits": 8
+  },
+  {
+   "source": "livonian.spear",
+   "target": "witch",
+   "raw": 14,
+   "type": "physical",
+   "damage": 13,
+   "hits": 8
+  },
+  {
+   "source": "livonian.spear",
+   "target": "farmer",
+   "raw": 14,
+   "type": "physical",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "livonian.bow",
+   "target": "singer",
+   "raw": 12,
+   "type": "physical",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "livonian.bow",
+   "target": "smith",
+   "raw": 12,
+   "type": "physical",
+   "damage": 10,
+   "hits": 12
+  },
+  {
+   "source": "livonian.bow",
+   "target": "boatman",
+   "raw": 12,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "livonian.bow",
+   "target": "priest",
+   "raw": 12,
+   "type": "physical",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "livonian.bow",
+   "target": "keeper",
+   "raw": 12,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "livonian.bow",
+   "target": "rider",
+   "raw": 12,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "livonian.bow",
+   "target": "seer",
+   "raw": 12,
+   "type": "physical",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "livonian.bow",
+   "target": "hunt",
+   "raw": 12,
+   "type": "physical",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "livonian.bow",
+   "target": "witch",
+   "raw": 12,
+   "type": "physical",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "livonian.bow",
+   "target": "farmer",
+   "raw": 12,
+   "type": "physical",
+   "damage": 11,
+   "hits": 11
+  },
+  {
+   "source": "livonian.shield",
+   "target": "singer",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 10
+  },
+  {
+   "source": "livonian.shield",
+   "target": "smith",
+   "raw": 11,
+   "type": "physical",
+   "damage": 9,
+   "hits": 13
+  },
+  {
+   "source": "livonian.shield",
+   "target": "boatman",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "livonian.shield",
+   "target": "priest",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "livonian.shield",
+   "target": "keeper",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "livonian.shield",
+   "target": "rider",
+   "raw": 11,
+   "type": "physical",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "livonian.shield",
+   "target": "seer",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "livonian.shield",
+   "target": "hunt",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "livonian.shield",
+   "target": "witch",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "livonian.shield",
+   "target": "farmer",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 12
+  },
+  {
+   "source": "livonian.knight",
+   "target": "singer",
+   "raw": 21,
+   "type": "physical",
+   "damage": 19,
+   "hits": 6
+  },
+  {
+   "source": "livonian.knight",
+   "target": "smith",
+   "raw": 21,
+   "type": "physical",
+   "damage": 18,
+   "hits": 7
+  },
+  {
+   "source": "livonian.knight",
+   "target": "boatman",
+   "raw": 21,
+   "type": "physical",
+   "damage": 18,
+   "hits": 6
+  },
+  {
+   "source": "livonian.knight",
+   "target": "priest",
+   "raw": 21,
+   "type": "physical",
+   "damage": 19,
+   "hits": 6
+  },
+  {
+   "source": "livonian.knight",
+   "target": "keeper",
+   "raw": 21,
+   "type": "physical",
+   "damage": 18,
+   "hits": 6
+  },
+  {
+   "source": "livonian.knight",
+   "target": "rider",
+   "raw": 21,
+   "type": "physical",
+   "damage": 17,
+   "hits": 7
+  },
+  {
+   "source": "livonian.knight",
+   "target": "seer",
+   "raw": 21,
+   "type": "physical",
+   "damage": 19,
+   "hits": 6
+  },
+  {
+   "source": "livonian.knight",
+   "target": "hunt",
+   "raw": 21,
+   "type": "physical",
+   "damage": 19,
+   "hits": 6
+  },
+  {
+   "source": "livonian.knight",
+   "target": "witch",
+   "raw": 21,
+   "type": "physical",
+   "damage": 19,
+   "hits": 6
+  },
+  {
+   "source": "livonian.knight",
+   "target": "farmer",
+   "raw": 21,
+   "type": "physical",
+   "damage": 19,
+   "hits": 6
+  },
+  {
+   "source": "livonian.banner",
+   "target": "singer",
+   "raw": 13,
+   "type": "physical",
+   "damage": 12,
+   "hits": 9
+  },
+  {
+   "source": "livonian.banner",
+   "target": "smith",
+   "raw": 13,
+   "type": "physical",
+   "damage": 11,
+   "hits": 11
+  },
+  {
+   "source": "livonian.banner",
+   "target": "boatman",
+   "raw": 13,
+   "type": "physical",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "livonian.banner",
+   "target": "priest",
+   "raw": 13,
+   "type": "physical",
+   "damage": 12,
+   "hits": 9
+  },
+  {
+   "source": "livonian.banner",
+   "target": "keeper",
+   "raw": 13,
+   "type": "physical",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "livonian.banner",
+   "target": "rider",
+   "raw": 13,
+   "type": "physical",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "livonian.banner",
+   "target": "seer",
+   "raw": 13,
+   "type": "physical",
+   "damage": 12,
+   "hits": 9
+  },
+  {
+   "source": "livonian.banner",
+   "target": "hunt",
+   "raw": 13,
+   "type": "physical",
+   "damage": 12,
+   "hits": 9
+  },
+  {
+   "source": "livonian.banner",
+   "target": "witch",
+   "raw": 13,
+   "type": "physical",
+   "damage": 12,
+   "hits": 9
+  },
+  {
+   "source": "livonian.banner",
+   "target": "farmer",
+   "raw": 13,
+   "type": "physical",
+   "damage": 12,
+   "hits": 10
+  },
+  {
+   "source": "livonian.priest",
+   "target": "singer",
+   "raw": 11,
+   "type": "spirit",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "livonian.priest",
+   "target": "smith",
+   "raw": 11,
+   "type": "spirit",
+   "damage": 11,
+   "hits": 11
+  },
+  {
+   "source": "livonian.priest",
+   "target": "boatman",
+   "raw": 11,
+   "type": "spirit",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "livonian.priest",
+   "target": "priest",
+   "raw": 11,
+   "type": "spirit",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "livonian.priest",
+   "target": "keeper",
+   "raw": 11,
+   "type": "spirit",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "livonian.priest",
+   "target": "rider",
+   "raw": 11,
+   "type": "spirit",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "livonian.priest",
+   "target": "seer",
+   "raw": 11,
+   "type": "spirit",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "livonian.priest",
+   "target": "hunt",
+   "raw": 11,
+   "type": "spirit",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "livonian.priest",
+   "target": "witch",
+   "raw": 11,
+   "type": "spirit",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "livonian.priest",
+   "target": "farmer",
+   "raw": 11,
+   "type": "spirit",
+   "damage": 10,
+   "hits": 12
+  },
+  {
+   "source": "livonian.marshal",
+   "target": "singer",
+   "raw": 23,
+   "type": "physical",
+   "damage": 21,
+   "hits": 5
+  },
+  {
+   "source": "livonian.marshal",
+   "target": "smith",
+   "raw": 23,
+   "type": "physical",
+   "damage": 19,
+   "hits": 6
+  },
+  {
+   "source": "livonian.marshal",
+   "target": "boatman",
+   "raw": 23,
+   "type": "physical",
+   "damage": 20,
+   "hits": 6
+  },
+  {
+   "source": "livonian.marshal",
+   "target": "priest",
+   "raw": 23,
+   "type": "physical",
+   "damage": 21,
+   "hits": 6
+  },
+  {
+   "source": "livonian.marshal",
+   "target": "keeper",
+   "raw": 23,
+   "type": "physical",
+   "damage": 20,
+   "hits": 6
+  },
+  {
+   "source": "livonian.marshal",
+   "target": "rider",
+   "raw": 23,
+   "type": "physical",
+   "damage": 19,
+   "hits": 6
+  },
+  {
+   "source": "livonian.marshal",
+   "target": "seer",
+   "raw": 23,
+   "type": "physical",
+   "damage": 21,
+   "hits": 5
+  },
+  {
+   "source": "livonian.marshal",
+   "target": "hunt",
+   "raw": 23,
+   "type": "physical",
+   "damage": 21,
+   "hits": 5
+  },
+  {
+   "source": "livonian.marshal",
+   "target": "witch",
+   "raw": 23,
+   "type": "physical",
+   "damage": 21,
+   "hits": 5
+  },
+  {
+   "source": "livonian.marshal",
+   "target": "farmer",
+   "raw": 23,
+   "type": "physical",
+   "damage": 21,
+   "hits": 6
+  },
+  {
+   "source": "livonian.master",
+   "target": "singer",
+   "raw": 28,
+   "type": "physical",
+   "damage": 26,
+   "hits": 4
+  },
+  {
+   "source": "livonian.master",
+   "target": "smith",
+   "raw": 28,
+   "type": "physical",
+   "damage": 23,
+   "hits": 5
+  },
+  {
+   "source": "livonian.master",
+   "target": "boatman",
+   "raw": 28,
+   "type": "physical",
+   "damage": 24,
+   "hits": 5
+  },
+  {
+   "source": "livonian.master",
+   "target": "priest",
+   "raw": 28,
+   "type": "physical",
+   "damage": 25,
+   "hits": 5
+  },
+  {
+   "source": "livonian.master",
+   "target": "keeper",
+   "raw": 28,
+   "type": "physical",
+   "damage": 24,
+   "hits": 5
+  },
+  {
+   "source": "livonian.master",
+   "target": "rider",
+   "raw": 28,
+   "type": "physical",
+   "damage": 23,
+   "hits": 5
+  },
+  {
+   "source": "livonian.master",
+   "target": "seer",
+   "raw": 28,
+   "type": "physical",
+   "damage": 25,
+   "hits": 5
+  },
+  {
+   "source": "livonian.master",
+   "target": "hunt",
+   "raw": 28,
+   "type": "physical",
+   "damage": 25,
+   "hits": 5
+  },
+  {
+   "source": "livonian.master",
+   "target": "witch",
+   "raw": 28,
+   "type": "physical",
+   "damage": 26,
+   "hits": 4
+  },
+  {
+   "source": "livonian.master",
+   "target": "farmer",
+   "raw": 28,
+   "type": "physical",
+   "damage": 26,
+   "hits": 5
+  },
+  {
+   "source": "teutonic.levy",
+   "target": "singer",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 10
+  },
+  {
+   "source": "teutonic.levy",
+   "target": "smith",
+   "raw": 11,
+   "type": "physical",
+   "damage": 9,
+   "hits": 13
+  },
+  {
+   "source": "teutonic.levy",
+   "target": "boatman",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "teutonic.levy",
+   "target": "priest",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "teutonic.levy",
+   "target": "keeper",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "teutonic.levy",
+   "target": "rider",
+   "raw": 11,
+   "type": "physical",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "teutonic.levy",
+   "target": "seer",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "teutonic.levy",
+   "target": "hunt",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "teutonic.levy",
+   "target": "witch",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "teutonic.levy",
+   "target": "farmer",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 12
+  },
+  {
+   "source": "teutonic.spear",
+   "target": "singer",
+   "raw": 15,
+   "type": "physical",
+   "damage": 14,
+   "hits": 8
+  },
+  {
+   "source": "teutonic.spear",
+   "target": "smith",
+   "raw": 15,
+   "type": "physical",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.spear",
+   "target": "boatman",
+   "raw": 15,
+   "type": "physical",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.spear",
+   "target": "priest",
+   "raw": 15,
+   "type": "physical",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.spear",
+   "target": "keeper",
+   "raw": 15,
+   "type": "physical",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.spear",
+   "target": "rider",
+   "raw": 15,
+   "type": "physical",
+   "damage": 12,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.spear",
+   "target": "seer",
+   "raw": 15,
+   "type": "physical",
+   "damage": 14,
+   "hits": 8
+  },
+  {
+   "source": "teutonic.spear",
+   "target": "hunt",
+   "raw": 15,
+   "type": "physical",
+   "damage": 13,
+   "hits": 8
+  },
+  {
+   "source": "teutonic.spear",
+   "target": "witch",
+   "raw": 15,
+   "type": "physical",
+   "damage": 14,
+   "hits": 8
+  },
+  {
+   "source": "teutonic.spear",
+   "target": "farmer",
+   "raw": 15,
+   "type": "physical",
+   "damage": 14,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.bow",
+   "target": "singer",
+   "raw": 14,
+   "type": "physical",
+   "damage": 13,
+   "hits": 8
+  },
+  {
+   "source": "teutonic.bow",
+   "target": "smith",
+   "raw": 14,
+   "type": "physical",
+   "damage": 12,
+   "hits": 10
+  },
+  {
+   "source": "teutonic.bow",
+   "target": "boatman",
+   "raw": 14,
+   "type": "physical",
+   "damage": 12,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.bow",
+   "target": "priest",
+   "raw": 14,
+   "type": "physical",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.bow",
+   "target": "keeper",
+   "raw": 14,
+   "type": "physical",
+   "damage": 12,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.bow",
+   "target": "rider",
+   "raw": 14,
+   "type": "physical",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "teutonic.bow",
+   "target": "seer",
+   "raw": 14,
+   "type": "physical",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.bow",
+   "target": "hunt",
+   "raw": 14,
+   "type": "physical",
+   "damage": 13,
+   "hits": 8
+  },
+  {
+   "source": "teutonic.bow",
+   "target": "witch",
+   "raw": 14,
+   "type": "physical",
+   "damage": 13,
+   "hits": 8
+  },
+  {
+   "source": "teutonic.bow",
+   "target": "farmer",
+   "raw": 14,
+   "type": "physical",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.shield",
+   "target": "singer",
+   "raw": 12,
+   "type": "physical",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "teutonic.shield",
+   "target": "smith",
+   "raw": 12,
+   "type": "physical",
+   "damage": 10,
+   "hits": 12
+  },
+  {
+   "source": "teutonic.shield",
+   "target": "boatman",
+   "raw": 12,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "teutonic.shield",
+   "target": "priest",
+   "raw": 12,
+   "type": "physical",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "teutonic.shield",
+   "target": "keeper",
+   "raw": 12,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "teutonic.shield",
+   "target": "rider",
+   "raw": 12,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "teutonic.shield",
+   "target": "seer",
+   "raw": 12,
+   "type": "physical",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "teutonic.shield",
+   "target": "hunt",
+   "raw": 12,
+   "type": "physical",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "teutonic.shield",
+   "target": "witch",
+   "raw": 12,
+   "type": "physical",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "teutonic.shield",
+   "target": "farmer",
+   "raw": 12,
+   "type": "physical",
+   "damage": 11,
+   "hits": 11
+  },
+  {
+   "source": "teutonic.knight",
+   "target": "singer",
+   "raw": 15,
+   "type": "physical",
+   "damage": 14,
+   "hits": 8
+  },
+  {
+   "source": "teutonic.knight",
+   "target": "smith",
+   "raw": 15,
+   "type": "physical",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.knight",
+   "target": "boatman",
+   "raw": 15,
+   "type": "physical",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.knight",
+   "target": "priest",
+   "raw": 15,
+   "type": "physical",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.knight",
+   "target": "keeper",
+   "raw": 15,
+   "type": "physical",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.knight",
+   "target": "rider",
+   "raw": 15,
+   "type": "physical",
+   "damage": 12,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.knight",
+   "target": "seer",
+   "raw": 15,
+   "type": "physical",
+   "damage": 14,
+   "hits": 8
+  },
+  {
+   "source": "teutonic.knight",
+   "target": "hunt",
+   "raw": 15,
+   "type": "physical",
+   "damage": 13,
+   "hits": 8
+  },
+  {
+   "source": "teutonic.knight",
+   "target": "witch",
+   "raw": 15,
+   "type": "physical",
+   "damage": 14,
+   "hits": 8
+  },
+  {
+   "source": "teutonic.knight",
+   "target": "farmer",
+   "raw": 15,
+   "type": "physical",
+   "damage": 14,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.banner",
+   "target": "singer",
+   "raw": 15,
+   "type": "physical",
+   "damage": 14,
+   "hits": 8
+  },
+  {
+   "source": "teutonic.banner",
+   "target": "smith",
+   "raw": 15,
+   "type": "physical",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.banner",
+   "target": "boatman",
+   "raw": 15,
+   "type": "physical",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.banner",
+   "target": "priest",
+   "raw": 15,
+   "type": "physical",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.banner",
+   "target": "keeper",
+   "raw": 15,
+   "type": "physical",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.banner",
+   "target": "rider",
+   "raw": 15,
+   "type": "physical",
+   "damage": 12,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.banner",
+   "target": "seer",
+   "raw": 15,
+   "type": "physical",
+   "damage": 14,
+   "hits": 8
+  },
+  {
+   "source": "teutonic.banner",
+   "target": "hunt",
+   "raw": 15,
+   "type": "physical",
+   "damage": 13,
+   "hits": 8
+  },
+  {
+   "source": "teutonic.banner",
+   "target": "witch",
+   "raw": 15,
+   "type": "physical",
+   "damage": 14,
+   "hits": 8
+  },
+  {
+   "source": "teutonic.banner",
+   "target": "farmer",
+   "raw": 15,
+   "type": "physical",
+   "damage": 14,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.priest",
+   "target": "singer",
+   "raw": 13,
+   "type": "spirit",
+   "damage": 10,
+   "hits": 10
+  },
+  {
+   "source": "teutonic.priest",
+   "target": "smith",
+   "raw": 13,
+   "type": "spirit",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.priest",
+   "target": "boatman",
+   "raw": 13,
+   "type": "spirit",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "teutonic.priest",
+   "target": "priest",
+   "raw": 13,
+   "type": "spirit",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "teutonic.priest",
+   "target": "keeper",
+   "raw": 13,
+   "type": "spirit",
+   "damage": 12,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.priest",
+   "target": "rider",
+   "raw": 13,
+   "type": "spirit",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.priest",
+   "target": "seer",
+   "raw": 13,
+   "type": "spirit",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "teutonic.priest",
+   "target": "hunt",
+   "raw": 13,
+   "type": "spirit",
+   "damage": 12,
+   "hits": 9
+  },
+  {
+   "source": "teutonic.priest",
+   "target": "witch",
+   "raw": 13,
+   "type": "spirit",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "teutonic.priest",
+   "target": "farmer",
+   "raw": 13,
+   "type": "spirit",
+   "damage": 12,
+   "hits": 10
+  },
+  {
+   "source": "teutonic.marshal",
+   "target": "singer",
+   "raw": 25,
+   "type": "physical",
+   "damage": 23,
+   "hits": 5
+  },
+  {
+   "source": "teutonic.marshal",
+   "target": "smith",
+   "raw": 25,
+   "type": "physical",
+   "damage": 21,
+   "hits": 6
+  },
+  {
+   "source": "teutonic.marshal",
+   "target": "boatman",
+   "raw": 25,
+   "type": "physical",
+   "damage": 22,
+   "hits": 5
+  },
+  {
+   "source": "teutonic.marshal",
+   "target": "priest",
+   "raw": 25,
+   "type": "physical",
+   "damage": 22,
+   "hits": 5
+  },
+  {
+   "source": "teutonic.marshal",
+   "target": "keeper",
+   "raw": 25,
+   "type": "physical",
+   "damage": 22,
+   "hits": 5
+  },
+  {
+   "source": "teutonic.marshal",
+   "target": "rider",
+   "raw": 25,
+   "type": "physical",
+   "damage": 20,
+   "hits": 6
+  },
+  {
+   "source": "teutonic.marshal",
+   "target": "seer",
+   "raw": 25,
+   "type": "physical",
+   "damage": 23,
+   "hits": 5
+  },
+  {
+   "source": "teutonic.marshal",
+   "target": "hunt",
+   "raw": 25,
+   "type": "physical",
+   "damage": 22,
+   "hits": 5
+  },
+  {
+   "source": "teutonic.marshal",
+   "target": "witch",
+   "raw": 25,
+   "type": "physical",
+   "damage": 23,
+   "hits": 5
+  },
+  {
+   "source": "teutonic.marshal",
+   "target": "farmer",
+   "raw": 25,
+   "type": "physical",
+   "damage": 23,
+   "hits": 5
+  },
+  {
+   "source": "teutonic.master",
+   "target": "singer",
+   "raw": 30,
+   "type": "physical",
+   "damage": 28,
+   "hits": 4
+  },
+  {
+   "source": "teutonic.master",
+   "target": "smith",
+   "raw": 30,
+   "type": "physical",
+   "damage": 25,
+   "hits": 5
+  },
+  {
+   "source": "teutonic.master",
+   "target": "boatman",
+   "raw": 30,
+   "type": "physical",
+   "damage": 26,
+   "hits": 5
+  },
+  {
+   "source": "teutonic.master",
+   "target": "priest",
+   "raw": 30,
+   "type": "physical",
+   "damage": 27,
+   "hits": 4
+  },
+  {
+   "source": "teutonic.master",
+   "target": "keeper",
+   "raw": 30,
+   "type": "physical",
+   "damage": 26,
+   "hits": 5
+  },
+  {
+   "source": "teutonic.master",
+   "target": "rider",
+   "raw": 30,
+   "type": "physical",
+   "damage": 25,
+   "hits": 5
+  },
+  {
+   "source": "teutonic.master",
+   "target": "seer",
+   "raw": 30,
+   "type": "physical",
+   "damage": 27,
+   "hits": 4
+  },
+  {
+   "source": "teutonic.master",
+   "target": "hunt",
+   "raw": 30,
+   "type": "physical",
+   "damage": 27,
+   "hits": 4
+  },
+  {
+   "source": "teutonic.master",
+   "target": "witch",
+   "raw": 30,
+   "type": "physical",
+   "damage": 28,
+   "hits": 4
+  },
+  {
+   "source": "teutonic.master",
+   "target": "farmer",
+   "raw": 30,
+   "type": "physical",
+   "damage": 28,
+   "hits": 5
+  },
+  {
+   "source": "night.wraith",
+   "target": "singer",
+   "raw": 12,
+   "type": "spirit",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "night.wraith",
+   "target": "smith",
+   "raw": 12,
+   "type": "spirit",
+   "damage": 12,
+   "hits": 10
+  },
+  {
+   "source": "night.wraith",
+   "target": "boatman",
+   "raw": 12,
+   "type": "spirit",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "night.wraith",
+   "target": "priest",
+   "raw": 12,
+   "type": "spirit",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "night.wraith",
+   "target": "keeper",
+   "raw": 12,
+   "type": "spirit",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "night.wraith",
+   "target": "rider",
+   "raw": 12,
+   "type": "spirit",
+   "damage": 12,
+   "hits": 9
+  },
+  {
+   "source": "night.wraith",
+   "target": "seer",
+   "raw": 12,
+   "type": "spirit",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "night.wraith",
+   "target": "hunt",
+   "raw": 12,
+   "type": "spirit",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "night.wraith",
+   "target": "witch",
+   "raw": 12,
+   "type": "spirit",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "night.wraith",
+   "target": "farmer",
+   "raw": 12,
+   "type": "spirit",
+   "damage": 11,
+   "hits": 11
+  },
+  {
+   "source": "night.vele",
+   "target": "singer",
+   "raw": 9,
+   "type": "cold",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "night.vele",
+   "target": "smith",
+   "raw": 9,
+   "type": "cold",
+   "damage": 9,
+   "hits": 13
+  },
+  {
+   "source": "night.vele",
+   "target": "boatman",
+   "raw": 9,
+   "type": "cold",
+   "damage": 7,
+   "hits": 16
+  },
+  {
+   "source": "night.vele",
+   "target": "priest",
+   "raw": 9,
+   "type": "cold",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "night.vele",
+   "target": "keeper",
+   "raw": 9,
+   "type": "cold",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "night.vele",
+   "target": "rider",
+   "raw": 9,
+   "type": "cold",
+   "damage": 8,
+   "hits": 14
+  },
+  {
+   "source": "night.vele",
+   "target": "seer",
+   "raw": 9,
+   "type": "cold",
+   "damage": 8,
+   "hits": 14
+  },
+  {
+   "source": "night.vele",
+   "target": "hunt",
+   "raw": 9,
+   "type": "cold",
+   "damage": 8,
+   "hits": 13
+  },
+  {
+   "source": "night.vele",
+   "target": "witch",
+   "raw": 9,
+   "type": "cold",
+   "damage": 8,
+   "hits": 13
+  },
+  {
+   "source": "night.vele",
+   "target": "farmer",
+   "raw": 9,
+   "type": "cold",
+   "damage": 9,
+   "hits": 13
+  },
+  {
+   "source": "night.kaukas",
+   "target": "singer",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 10
+  },
+  {
+   "source": "night.kaukas",
+   "target": "smith",
+   "raw": 11,
+   "type": "physical",
+   "damage": 9,
+   "hits": 13
+  },
+  {
+   "source": "night.kaukas",
+   "target": "boatman",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "night.kaukas",
+   "target": "priest",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "night.kaukas",
+   "target": "keeper",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "night.kaukas",
+   "target": "rider",
+   "raw": 11,
+   "type": "physical",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "night.kaukas",
+   "target": "seer",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "night.kaukas",
+   "target": "hunt",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "night.kaukas",
+   "target": "witch",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "night.kaukas",
+   "target": "farmer",
+   "raw": 11,
+   "type": "physical",
+   "damage": 10,
+   "hits": 12
+  },
+  {
+   "source": "night.zaltys",
+   "target": "singer",
+   "raw": 14,
+   "type": "physical",
+   "damage": 13,
+   "hits": 8
+  },
+  {
+   "source": "night.zaltys",
+   "target": "smith",
+   "raw": 14,
+   "type": "physical",
+   "damage": 12,
+   "hits": 10
+  },
+  {
+   "source": "night.zaltys",
+   "target": "boatman",
+   "raw": 14,
+   "type": "physical",
+   "damage": 12,
+   "hits": 9
+  },
+  {
+   "source": "night.zaltys",
+   "target": "priest",
+   "raw": 14,
+   "type": "physical",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "night.zaltys",
+   "target": "keeper",
+   "raw": 14,
+   "type": "physical",
+   "damage": 12,
+   "hits": 9
+  },
+  {
+   "source": "night.zaltys",
+   "target": "rider",
+   "raw": 14,
+   "type": "physical",
+   "damage": 11,
+   "hits": 10
+  },
+  {
+   "source": "night.zaltys",
+   "target": "seer",
+   "raw": 14,
+   "type": "physical",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "night.zaltys",
+   "target": "hunt",
+   "raw": 14,
+   "type": "physical",
+   "damage": 13,
+   "hits": 8
+  },
+  {
+   "source": "night.zaltys",
+   "target": "witch",
+   "raw": 14,
+   "type": "physical",
+   "damage": 13,
+   "hits": 8
+  },
+  {
+   "source": "night.zaltys",
+   "target": "farmer",
+   "raw": 14,
+   "type": "physical",
+   "damage": 13,
+   "hits": 9
+  },
+  {
+   "source": "plague.sheet",
+   "target": "singer",
+   "raw": 10,
+   "type": "poison",
+   "damage": 10,
+   "hits": 10
+  },
+  {
+   "source": "plague.sheet",
+   "target": "smith",
+   "raw": 10,
+   "type": "poison",
+   "damage": 10,
+   "hits": 12
+  },
+  {
+   "source": "plague.sheet",
+   "target": "boatman",
+   "raw": 10,
+   "type": "poison",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "plague.sheet",
+   "target": "priest",
+   "raw": 10,
+   "type": "poison",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "plague.sheet",
+   "target": "keeper",
+   "raw": 10,
+   "type": "poison",
+   "damage": 8,
+   "hits": 14
+  },
+  {
+   "source": "plague.sheet",
+   "target": "rider",
+   "raw": 10,
+   "type": "poison",
+   "damage": 10,
+   "hits": 11
+  },
+  {
+   "source": "plague.sheet",
+   "target": "seer",
+   "raw": 10,
+   "type": "poison",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "plague.sheet",
+   "target": "hunt",
+   "raw": 10,
+   "type": "poison",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "plague.sheet",
+   "target": "witch",
+   "raw": 10,
+   "type": "poison",
+   "damage": 8,
+   "hits": 13
+  },
+  {
+   "source": "plague.sheet",
+   "target": "farmer",
+   "raw": 10,
+   "type": "poison",
+   "damage": 9,
+   "hits": 13
+  },
+  {
+   "source": "plague.grain",
+   "target": "singer",
+   "raw": 9,
+   "type": "poison",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "plague.grain",
+   "target": "smith",
+   "raw": 9,
+   "type": "poison",
+   "damage": 9,
+   "hits": 13
+  },
+  {
+   "source": "plague.grain",
+   "target": "boatman",
+   "raw": 9,
+   "type": "poison",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "plague.grain",
+   "target": "priest",
+   "raw": 9,
+   "type": "poison",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "plague.grain",
+   "target": "keeper",
+   "raw": 9,
+   "type": "poison",
+   "damage": 7,
+   "hits": 16
+  },
+  {
+   "source": "plague.grain",
+   "target": "rider",
+   "raw": 9,
+   "type": "poison",
+   "damage": 9,
+   "hits": 12
+  },
+  {
+   "source": "plague.grain",
+   "target": "seer",
+   "raw": 9,
+   "type": "poison",
+   "damage": 8,
+   "hits": 14
+  },
+  {
+   "source": "plague.grain",
+   "target": "hunt",
+   "raw": 9,
+   "type": "poison",
+   "damage": 8,
+   "hits": 13
+  },
+  {
+   "source": "plague.grain",
+   "target": "witch",
+   "raw": 9,
+   "type": "poison",
+   "damage": 7,
+   "hits": 15
+  },
+  {
+   "source": "plague.grain",
+   "target": "farmer",
+   "raw": 9,
+   "type": "poison",
+   "damage": 8,
+   "hits": 15
+  }
+ ]
+}

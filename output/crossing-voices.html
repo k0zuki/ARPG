@@ -1,0 +1,88 @@
+<div id="vn-crossing-voices">
+  <style>
+    #vn-crossing-voices .place{--call:var(--viz-series-1);--answer:var(--viz-series-2);--ink:var(--foreground);--base:var(--background);--shade:color-mix(in srgb,var(--foreground) 15%,var(--background));--line:color-mix(in srgb,var(--foreground) 28%,var(--background))}
+    #vn-crossing-voices .place svg{display:block;width:100%;overflow:hidden}
+    #vn-crossing-voices .vn-key {display:flex;align-items:center;gap:.45em}
+    #vn-crossing-voices .vn-head {display:flex;align-items:center;justify-content:space-between;gap:.6em;flex-wrap:wrap}
+    #vn-crossing-voices .vn-note {display:flex;align-items:center;justify-content:space-between;gap:.6em;flex-wrap:wrap;margin-top:.7em}
+    #vn-crossing-voices .vn-head .viz-row{padding-right:50px}
+    #vn-crossing-voices .place{margin:.5em 0}
+    #vn-crossing-voices output{font-weight:500}
+  </style>
+  <div class="vn-head">
+    <div class="viz-row text-small">
+      <div class="vn-key"><svg width="26" height="10" aria-hidden="true"><path d="M1 5H25" stroke="var(--viz-series-1)" stroke-width="2.5"/></svg>Call</div>
+      <div class="vn-key"><svg width="26" height="10" aria-hidden="true"><path d="M1 5H25" stroke="var(--viz-series-2)" stroke-width="2.5" stroke-dasharray="6 3"/></svg>Answer</div>
+      <div class="vn-key"><svg width="16" height="16" aria-hidden="true"><path d="M8 1L15 8L8 15L1 8Z" fill="none" stroke="var(--foreground)" stroke-width="1.5"/></svg>Stagger</div>
+    </div>
+  </div>
+  <div class="place"><svg role="img" aria-label="Two expanding waves and three stationary soldiers"></svg></div>
+  <div class="vn-head">
+    <div class="viz-controls" role="group" aria-label="Vaidilutė’s movement">
+      <button type="button" class="btn" data-path="0" aria-pressed="false">Hold still</button>
+      <button type="button" class="btn" data-path="1" aria-pressed="true">Cut right</button>
+      <button type="button" class="btn" data-path="-1" aria-pressed="false">Retreat left</button>
+    </div>
+    <button type="button" class="btn btn-ghost" data-replay><span data-lucide="rotate-ccw"></span> Replay</button>
+  </div>
+  <div class="vn-note"><output aria-live="polite"></output><span class="text-small tabular-nums text-muted" data-time></span></div>
+  <script>
+    (()=>{
+      const root=document.getElementById('vn-crossing-voices');
+      const view=root.querySelector('.place'),svg=view.querySelector('svg');
+      const out=root.querySelector('output'),timer=root.querySelector('[data-time]');
+      const buttons=[...root.querySelectorAll('[data-path]')];
+      let dir=1,t=2,frame;
+      const units=[[-7,Math.sqrt(15)],[7,Math.sqrt(15)],[7,-Math.sqrt(15)]];
+      const shield='<path d="M-8 -3L-7 -9Q0 -17 7 -9L8 -3L5 3H-5Z" fill="var(--shade)" stroke="var(--ink)" stroke-width="1.4"/><path d="M-7 -5H7M-2 -10V-6" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M-7 -1L0 -3L7 -1L6 7L0 12L-6 7Z" stroke="var(--ink)" stroke-width="1.5" fill="var(--base)"/><path d="M0 -1V9M-4 2H4" stroke="var(--ink)" stroke-width="2"/>';
+      const singer='<path d="M3 -9Q9 -16 17 -13L24 -16M4 -7Q9 -9 14 -6L22 -8" fill="none" stroke="var(--answer)" stroke-width="2.7"/><path d="M-3 -5L-11 8Q0 14 11 8L3 -5Z" fill="var(--base)" stroke="var(--ink)" stroke-width="1.4"/><path d="M-3 -4L-6 10H6L3 -4Z" fill="var(--call)"/><path d="M-6 -7Q-5 -16 2 -13L6 -7L2 -2H-4Z" fill="var(--base)" stroke="var(--ink)" stroke-width="1.5"/><path d="M-6 -9L5 -10M-4 -5L-6 3M4 -5L6 3" fill="none" stroke="var(--ink)" stroke-width="1.8"/>';
+      const count=d=>units.filter(([x,y])=>Math.abs(Math.hypot(x,y)/4-1-Math.hypot(x-6*d,y)/4)<=.30).length;
+      function draw(){
+        const w=Math.floor(view.clientWidth);if(!w)return;
+        const h=Math.round(Math.min(w*.79,360)),s=Math.min((w-12)/22,(h-12)/17),z=Math.min(1.17,Math.max(.74,s*.064));
+        svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+        svg.setAttribute('height',h);
+        const a=s*6*dir,p=a*Math.min(t,1),r=4*s*t,r2=Math.max(0,4*s*(t-1));
+        const line=(u)=>`<path d="${u}" fill="none" stroke="var(--line)" stroke-width="1.2"/>`;
+        let art=`<g transform="translate(${w/2} ${h/2})">`;
+        for(let i=-Math.floor(w/2/s);i<=w/2/s;i++)for(let j=-8;j<=8;j++)if((i+j)%2===0)art+=`<circle cx="${i*s}" cy="${j*s}" r="0.95" fill="var(--shade)"/>`;
+        if(dir!==0){
+          art+=line(`M0 0H${a}M${a*.54-dir*5} -4L${a*.54} 0L${a*.54-dir*5} 4`);
+          art+='<circle r="4" fill="var(--base)" stroke="var(--call)" stroke-width="2"/>';
+        }
+        art+=`<circle r="${r}" fill="none" stroke="var(--call)" stroke-width="2.3"/>`;
+        if(r2)art+=`<circle r="${r2}" cx="${a}" fill="none" stroke="var(--answer)" stroke-width="2.5" stroke-dasharray="7 4"/>`;
+        art+=`<g transform="translate(${p} 0) scale(${dir===1?-z:z} ${z})">${singer}</g>`;
+        for (const [x,y] of units){
+          const hit=t>=2 && Math.abs(1-Math.hypot(x-6*dir,y)/4)<=.30;
+          art+=`<g transform="translate(${x*s} ${y*s}) scale(${z})">`;
+          if(hit)art+='<path d="M0 -23L23 0L0 23L-23 0Z" fill="var(--base)" stroke="var(--ink)" stroke-width="1.8"/>';
+          art+=shield+'</g>';
+        }
+        svg.innerHTML=art+'</g>';
+        timer.textContent=t.toFixed(2)+' s';
+      }
+      function show(d,animate=false){
+        if(![1,0,-1].includes(d))d=1;
+        cancelAnimationFrame(frame);dir=d;
+        buttons.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.path===dir)));
+        const result=count(d)+' of 3 soldiers staggered';
+        svg.setAttribute('aria-label','A call from the center and an answer '+(dir===0?'from the same spot':dir===1?'six tiles right':'six tiles left')+'. '+result+'.');
+        if(animate){
+          const start=performance.now();out.textContent='Listening for the answer…';
+          const step=now=>{t=Math.min(2,Math.max(0,(now-start)/1000));draw();if(t<2)frame=requestAnimationFrame(step);else out.textContent=result;};
+          step(start);
+        }else{t=2;draw();out.textContent=result}
+      }
+      const restore=state=>show(state?.modelContent?.direction??1);
+      buttons.forEach(b=>b.addEventListener('click',()=>{
+        show(+b.dataset.path);
+        window.openai?.setWidgetState?.({modelContent:{direction:dir},privateContent:null})?.catch(()=>{});
+      }));
+      root.querySelector('[data-replay]').addEventListener('click',()=>show(dir,true));
+      window.addEventListener('openai:set_globals',ev=>{if(ev.detail?.globals&&'widgetState' in ev.detail.globals)restore(ev.detail.globals.widgetState)});
+      restore(window.openai?.widgetState);
+      new ResizeObserver(draw).observe(view);
+    })();
+  </script>
+</div>

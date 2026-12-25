@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "build": {
+    "hero": "singer",
+    "choice": 1,
+    "god": "earth",
+    "slots": [
+      {
+        "skill": "song",
+        "links": [
+          "darna",
+          "aidas"
+        ]
+      },
+      {
+        "skill": "hammer",
+        "links": [
+          "after",
+          "toll",
+          "heavy"
+        ]
+      },
+      {
+        "skill": "bow",
+        "links": [
+          "mark"
+        ]
+      }
+    ],
+    "nodes": [
+      "00",
+      "05",
+      "06",
+      "07",
+      "08",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "09"
+    ]
+  }
+}

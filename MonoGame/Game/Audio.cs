@@ -1,0 +1,89 @@
+using Microsoft.Xna.Framework.Audio;
+using Crossing;
+namespace Velnio;
+
+sealed class Audio : IDisposable
+{
+    readonly Dictionary<string, SoundEffect> sounds = new();
+    readonly List<SoundEffectInstance> playing = new();
+    readonly Dictionary<string, SoundEffectInstance> bed = new();
+    public Action<string, float>? Record;
+    public bool Enabled { get; private set; } = true;
+    public Audio(Func<string, string> path)
+    {
+        try
+        {
+            foreach (var key in "impact arc hurt bolt start dash crack drop v0 v1 v2 v3 v4 v5 wind rain embers rumble roar".Split(' '))
+            {
+                using var f = File.OpenRead(path(key + ".wav"));
+                sounds[key] = SoundEffect.FromStream(f);
+            }
+        }
+        catch (Exception ex) { Enabled = false; Console.Error.WriteLine("Audio unavailable: " + ex.Message); }
+    }
+    public void Play(string id, float volume = .35f, float pitch = 0)
+    {
+        if (Record != null) { Record(id, volume); return; }
+        if (!Enabled) return;
+        for (int i = playing.Count - 1; i >= 0; i--)
+        {
+            var p = playing[i]; if (p.State != SoundState.Stopped) continue;
+            p.Dispose(); playing.RemoveAt(i);
+        }
+        if (playing.Count >= 16) return;
+        var a = sounds[id].CreateInstance(); a.Volume = volume; a.Pitch = pitch; a.Play(); playing.Add(a);
+    }
+    public void Tick(Arena s)
+    {
+        if (!Enabled) return;
+        int seen = 0;
+        foreach (var q in s.Effects)
+        {
+            int bit = 1 << (int)q.Kind;
+            if (q.Born != s.Tick || (seen & bit) != 0) continue;
+            seen |= bit;
+            switch (q.Kind)
+            {
+                case Fx.Slam: Play("impact", .46f); break;
+                case Fx.Thunder: Play("arc", .28f); break;
+                case Fx.Chord: case Fx.Burst: Play("start", .26f); break;
+                case Fx.Call:
+                case Fx.Answer:
+                    int part = (q.Number - 1) % 6;
+                    Play("v" + part, .29f);
+                    if (s.Level >= 3) Play("v" + ((part + 2) % 6), .14f);
+                    if (s.Level >= 6) Play("v" + ((part + 3) % 6), .08f);
+                    break;
+                case Fx.Crack: case Fx.Fire: Play("crack", .23f); break;
+                case Fx.Bolt: Play("bolt", .19f); break;
+                case Fx.Rush: Play("dash", .26f); break;
+                case Fx.Hurt: if (q.Size > .7f) Play("hurt", .55f); break;
+                case Fx.Collect: if (s.Tick % 5 == 1) Play("drop", .12f); break;
+            }
+        }
+        if (s.State != Phase.Fighting) Stop();
+    }
+    public void Forest(float wind, float rain, float fire)
+    {
+        if (!Enabled) return;
+        void Set(string name, float gain)
+        {
+            if (!bed.TryGetValue(name, out var loop))
+            {
+                bed[name] = loop = sounds[name].CreateInstance();
+                loop.IsLooped = true; loop.Volume = 0;
+            }
+            if (loop.State != SoundState.Playing) loop.Play();
+            loop.Volume += (gain - loop.Volume) * .12f;
+        }
+        Set("wind", wind); Set("rain", rain); Set("embers", fire);
+    }
+    public void Stop()
+    {
+        foreach (var loop in bed.Values) { loop.Stop(); loop.Volume = 0; }
+        foreach (var a in playing) { a.Stop(); a.Dispose(); }
+        playing.Clear();
+    }
+    public void Dispose() { Stop(); foreach (var a in bed.Values) a.Dispose(); foreach (var s in sounds.Values) s.Dispose(); }
+}
+

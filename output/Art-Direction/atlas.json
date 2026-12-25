@@ -1,0 +1,342 @@
+{
+  "format": "Source rectangles [x,y,width,height] in pixels, top left origin. Anchor [x,y] is relative to each rectangle.",
+  "compact": {
+    "image": "05-Vaidilute.png",
+    "size": [
+      448,
+      144
+    ],
+    "columns": 8,
+    "rows": [
+      "listen",
+      "stride",
+      "sing"
+    ],
+    "frame": [
+      56,
+      48
+    ],
+    "anchor": [
+      28,
+      42
+    ],
+    "facing": "left",
+    "previewFrameMs": 145,
+    "frames": [
+      {
+        "id": "listen-1",
+        "source": [
+          0,
+          0,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "listen-2",
+        "source": [
+          56,
+          0,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "listen-3",
+        "source": [
+          112,
+          0,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "listen-4",
+        "source": [
+          168,
+          0,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "listen-5",
+        "source": [
+          224,
+          0,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "listen-6",
+        "source": [
+          280,
+          0,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "listen-7",
+        "source": [
+          336,
+          0,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "listen-8",
+        "source": [
+          392,
+          0,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "stride-1",
+        "source": [
+          0,
+          48,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "stride-2",
+        "source": [
+          56,
+          48,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "stride-3",
+        "source": [
+          112,
+          48,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "stride-4",
+        "source": [
+          168,
+          48,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "stride-5",
+        "source": [
+          224,
+          48,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "stride-6",
+        "source": [
+          280,
+          48,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "stride-7",
+        "source": [
+          336,
+          48,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "stride-8",
+        "source": [
+          392,
+          48,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "sing-1",
+        "source": [
+          0,
+          96,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "sing-2",
+        "source": [
+          56,
+          96,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "sing-3",
+        "source": [
+          112,
+          96,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "sing-4",
+        "source": [
+          168,
+          96,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "sing-5",
+        "source": [
+          224,
+          96,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "sing-6",
+        "source": [
+          280,
+          96,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "sing-7",
+        "source": [
+          336,
+          96,
+          56,
+          48
+        ]
+      },
+      {
+        "id": "sing-8",
+        "source": [
+          392,
+          96,
+          56,
+          48
+        ]
+      }
+    ]
+  },
+  "detailed": {
+    "image": "07-Listener-Poses.png",
+    "size": [
+      1672,
+      941
+    ],
+    "facing": "left",
+    "frames": [
+      {
+        "id": "listen",
+        "source": [
+          0,
+          0,
+          448,
+          941
+        ],
+        "anchor": [
+          229,
+          906
+        ]
+      },
+      {
+        "id": "stride",
+        "source": [
+          448,
+          0,
+          630,
+          941
+        ],
+        "anchor": [
+          276,
+          906
+        ]
+      },
+      {
+        "id": "sing",
+        "source": [
+          1078,
+          0,
+          594,
+          941
+        ],
+        "anchor": [
+          302,
+          906
+        ]
+      }
+    ]
+  },
+  "patrol": {
+    "image": "08-Patrol.png",
+    "size": [
+      1672,
+      941
+    ],
+    "facing": "left",
+    "frames": [
+      {
+        "id": "axe",
+        "source": [
+          10,
+          1,
+          558,
+          923
+        ],
+        "anchor": [
+          277,
+          912
+        ]
+      },
+      {
+        "id": "spear",
+        "source": [
+          573,
+          1,
+          467,
+          923
+        ],
+        "anchor": [
+          240,
+          912
+        ]
+      },
+      {
+        "id": "crossbow",
+        "source": [
+          1043,
+          1,
+          607,
+          923
+        ],
+        "anchor": [
+          378,
+          912
+        ]
+      }
+    ]
+  }
+}

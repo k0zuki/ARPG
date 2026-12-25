@@ -1,0 +1,34 @@
+VELNIO NEŠTI  /  Forest near Skuodas and The Last Crossing
+Private prototype, for evaluation with the project team.
+
+The Skuodas mode uses the project's Cast II portraits, forest, faction studies,
+Arsenal and balance data. The field guide shares a rank illustration between
+the two orders. Their combat sprites have separate liveries. Ambience and
+combat samples are synthesized by the project tools.
+
+The ferry illustration in Assets/Ferry.png was supplied in the VELNIO-NESTI-Production archive. Rights to that artwork remain with the rights holder. The character and terrain sprites and temporary sound cues were built for this trial. The trial uses a bitmap atlas of Noto Sans and Noto Serif. The font licence is alongside the atlas in Assets/Noto-LICENSE.txt.
+
+Libraries supplied with the desktop builds
+
+MonoGame.Framework.DesktopGL 3.8.6.1
+Copyright © MonoGame Foundation, Inc. Microsoft Public License.
+https://github.com/MonoGame/MonoGame
+See Notices/MonoGame.txt.
+
+SDL 2 via MonoGame.Library.SDL 2.32.10.2
+https://github.com/MonoGame/MonoGame.Library.SDL
+See Notices/SDL2.txt.
+
+OpenAL Soft via MonoGame.Library.OpenAL 1.24.3.4
+This unmodified library is dynamically linked and can be replaced with a compatible build. The library is distributed under LGPL 2.1 or later. Separate BSD notices cover components of the library.
+https://github.com/MonoGame/MonoGame.Library.OpenAL/tree/4d08985956a3278adad0bd51486fc1b217b829d2
+https://github.com/kcat/openal-soft/tree/1.24.3
+See Notices/LGPL-2.1.txt and Notices/OpenAL-BSD.txt.
+
+NVorbis 0.10.4
+https://github.com/NVorbis/NVorbis
+See Notices/NVorbis.txt.
+
+Microsoft .NET Runtime 8.0.34
+https://github.com/dotnet/runtime
+See Notices/DotNet.txt and Notices/DotNet-Third-Party.txt.

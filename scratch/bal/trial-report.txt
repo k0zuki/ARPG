@@ -1,0 +1,11 @@
+linked 90s 1984 240s 1042 route [ 1042, null, null, null ] of 2000 L2 19.7
+noLinks 90s 1937 240s 683 route [ 683, null, null, null ] of 2000 L2 19.7
+starter 90s 1209 240s 0 route [ 0, null, null, null ] of 2000 L2 19.7
+learning 90s 1819 240s 189 route [ 189, null, null, null ] of 2000 L2 19.7
+practised 90s 1999 240s 1894 route [ 1894, 1632, 1131, 589 ] of 2000 L2 19.7
+route 90s 1984 240s 1042 route [ 1042, 226, 24, 2 ] of 2000 L2 19.7
+dressed 90s 1984 240s 1042 route [ 1042, 648, 322, 95 ] of 2000 L2 19.7
+trainedDressed 90s 1999 240s 1894 route [ 1894, 1852, 1793, 1625 ] of 2000 L2 19.7
+capped 90s 1984 240s 1042 route [ 1042, 384, 79, 9 ] of 2000 L2 19.7
+trainedCapped 90s 1999 240s 1894 route [ 1894, 1772, 1529, 1202 ] of 2000 L2 19.7
+20000 runs recorded

@@ -1,0 +1,209 @@
+using System.Numerics;
+using static Skuodas.Data;
+namespace Skuodas;
+
+public sealed partial class Run
+{
+    static readonly int[][][] Armies = [
+        [[0,0,1,2,3],[0,1,1,2,4],[0,0,2,5,6]],
+        [[3,3,1,1,2],[3,4,1,2,5],[3,3,1,2,6]]];
+    Random deck = null!; bool visit;
+    public Soldier Spawn(Fighter d, Vector2 p)
+    {
+        Soldier e = new(d, ++Spawned, p, Round(d.Hp * Stage.Hp), Tick);
+        e.Seek = P; Mobs.Add(e); Show("dust", p, 28);
+        if (d.Faction == "night") Spirits++;
+        if (d.Faction == "plague") Visitors++;
+        return e;
+    }
+    void Patrol(int sec)
+    {
+        bool commanded = Mobs.Any(e => e.Role is "master" or "marshal"), plague = Mobs.Any(e => e.D.Faction == "plague");
+        int army = deck.NextDouble() < Stage.Teutonic ? 1 : 0;
+        List<int> units = [];
+        if (sec == 200) units = [Room switch { 0 => 14, 1 => 16, 2 => 8, _ => 17 }, army * 9 + 3, army * 9 + 1, army * 9];
+        else if (Room == 0 && sec < 45) units = sec switch { 0 => [0, 0, 0, 1, 2], 17 => [0, 0, 1, 0, 1], _ => [0, 0, 1, 2, 3] };
+        else if (visit && !commanded && !plague && sec >= T.Encounters.PlagueEarliestSeconds)
+        {
+            units = [22 + deck.Next(2)]; visit = false;
+        }
+        else
+        {
+            units = Armies[army][deck.Next(3)].Select(i => army * 9 + i).ToList();
+            if (Night && !commanded && !plague && deck.NextDouble() < T.Encounters.NightShare) units[4] = deck.Next(Mobs.Any(e => e.Role == "wraith") ? 19 : 18, 22);
+            if (sec >= 60) for (int j = 0; j < (sec < 120 ? 2 : sec < 175 ? 4 : 6) + Math.Min(Room, 1); j++) units.Add(9 * army + (j % 3 == 2 ? 1 : 0));
+        }
+        float baseAngle = deck.NextSingle() * MathF.Tau;
+        for (int i = 0; i < units.Count; i++)
+        {
+            float a = baseAngle + i * (units.Count > 6 ? 2.395f : 1.256f) + deck.NextSingle() * .3f;
+            float radius = (sec < 45 ? 8.6f : 10.4f) + deck.NextSingle() * 2.9f;
+            Vector2 v = Nav.Spawn(P, a, radius);
+            for (int j = 0; j < 4 && Mobs.Any(e => Dist(e.P, v) < .9f); j++) v = Nav.Spawn(P, a + j * .4f, radius + j);
+            Spawn(B.Enemies[units[i]], v);
+        }
+    }
+    public static float Reach(string role) => role switch
+    {
+        "bow" => 13,
+        "priest" => 9,
+        "wraith" => 8,
+        "sheet" or "grain" => 10,
+        "spear" => 4.2f,
+        "master" => 4,
+        "marshal" => 5.5f,
+        "knight" => 4,
+        "banner" => 2.5f,
+        "kaukas" or "zaltys" => 5,
+        "vele" => 3.1f,
+        _ => 2.25f
+    };
+    public static float Lane(string role) => role switch { "spear" => .68f, "marshal" or "zaltys" => .75f, "bow" => .32f, "sheet" => .95f, _ => .7f };
+    public static float Arc(string role) => role switch { "master" => 1.52f, "knight" => 1.1f, "vele" => 2.35f, _ => .95f };
+    public static bool LineAttack(string role) => role is "spear" or "zaltys" or "marshal" or "bow";
+    public static bool SpotAttack(string role) => role is "wraith" or "priest" or "kaukas" or "grain";
+    public static Vector2 Cross(Vector2 v) => new(-v.Y, v.X);
+    public static Vector2 Patch(Soldier e, int i) => e.Aim + Cross(e.Face) * (2.7f * (i - 1));
+    float Pace(Soldier e) => e.Role switch
+    {
+        "levy" => e.D.Faction == "livonian" ? 4.18f : 4.05f,
+        "shield" => 3.12f,
+        "spear" => 3.85f,
+        "knight" => 4.5f,
+        "banner" => 3.4f,
+        "kaukas" => 4.95f,
+        "zaltys" => 5.2f,
+        "vele" => 4.1f,
+        "wraith" => 3.3f,
+        "sheet" or "grain" => 2.9f,
+        _ => 3.7f
+    };
+    void Orders()
+    {
+        if (Mobs.Count == 0) return;
+        if (Tick % 21 == 0) Nav.Fill(P);
+        for (int i = 0; i < Mobs.Count && Mode == State.Fight; i++)
+        {
+            var e = Mobs[i]; if (!e.Alive) continue;
+            bool spirit = e.D.Faction == "night";
+            if (spirit && !Night) { e.Hp = 0; Show("steam", e.P); continue; }
+            if (e.Stunned > Tick || e.Ice > Tick) { e.Wind = 0; continue; }
+            if (e.Wind > 0)
+            {
+                // Aim follows during the wind-up. The final bright warning is fixed in world space.
+                int left = e.Wind - Tick;
+                if (left > Lock(e) && Moving && e.Role is not ("wraith" or "vele" or "kaukas" or "zaltys" or "grain" or "sheet"))
+                {
+                    float travel = e.Role == "bow" ? Dist(e.P, P) / 18 : 0;
+                    var target = Terrain.Slide(P, Face * (5.6f * (left / 60f + travel)), .08f);
+                    e.Face = Unit(target - e.P);
+                    e.Aim = e.Role == "priest" ? target : e.P + e.Face * (e.Role == "bow" ? 15 : Reach(e.Role));
+                }
+                if (Tick >= e.Wind) { e.Wind = 0; Release(e); }
+                continue;
+            }
+            float range = Reach(e.Role), d = Dist(e.P, P);
+            if (d > 32 && Tick % 60 == e.Id % 60 && e.Role is not ("zaltys" or "kaukas"))
+            {
+                e.P = Nav.Spawn(P, e.Id * 2.39f, 20); e.Ready = Tick + 60; e.Seek = P; continue;
+            }
+            bool home = e.Role is "zaltys" or "kaukas" && Dist(e.Home, P) > 15;
+            var a = e.D.Attack;
+            bool healing = e.Prayers > 0 && Tick >= e.Ready && Mobs.Any(z => z != e && z.Alive && z.Hp < z.Max && z.D.Faction == e.D.Faction && Dist(z.P, e.P) < 7);
+            if (!home && Tick >= e.Ready && (d <= range - .1f && Terrain.Sight(e.P, P) || healing))
+            {
+                // Ranged ranks lead a running hero, then commit. A change of direction beats the shot.
+                Vector2 lead = P;
+                if (Moving && e.Role is "bow" or "priest" or "grain" or "sheet" or "kaukas")
+                {
+                    float delay = (float)a.Tell + (e.Role == "bow" ? d / 13.5f : 0);
+                    lead = Terrain.Slide(P, Face * (delay * 5.4f), .1f);
+                    if (!Terrain.Sight(e.P, lead)) lead = P;
+                }
+                e.Face = Unit(lead - e.P);
+                e.Aim = SpotAttack(e.Role) || e.Role == "sheet" ? lead : e.P + e.Face * range;
+                if (e.Role == "bow") e.Aim = e.P + e.Face * 15;
+                e.Moving = false; e.Wind = Tick + Frames(a.Tell); e.Ready = Tick + Frames(a.Period); e.Second = false;
+                if (e.Role is "bow" or "master" or "marshal") Cue("bolt");
+                continue;
+            }
+            if (e.Pin > Tick || Tick % 2 != 0) continue;
+            if (d < 1.12f) { e.Moving = false; continue; }
+            if ((Tick / 2 + e.Id) % 7 == 0 || Dist(e.P, e.Seek) < .22f)
+            {
+                var ahead = P + Face * Math.Min(4, d * .6f);
+                e.Seek = !home && Moving && e.Id % 3 != 0 && Terrain.Free(ahead) && Terrain.Sight(e.P, ahead, .36f) ? ahead : Nav.Towards(e.P, home ? e.Home : P);
+            }
+            Vector2 to = Unit(e.Seek - e.P);
+            if (home) to = Dist(e.P, e.Home) < 1 ? Vector2.Zero : Unit(e.Home - e.P);
+            else if (e.Order > Tick && Dist(e.P, e.OrderPoint) > 1 && Terrain.Sight(e.P, e.OrderPoint, .37f)) to = Unit(e.OrderPoint - e.P);
+            else if (d < range && range >= 7 && Terrain.Sight(e.P, P)) to = d < 5 ? Unit(e.P - P) : Cross(Unit(P - e.P)) * (i % 2 == 0 ? .58f : -.58f);
+            else if (e.Role == "shield" && d < 7 && Tick % 10 == 0)
+            {
+                var archer = Closest(e.P, 4, x => x.Role == "bow" && x.D.Faction == e.D.Faction);
+                if (archer != null) to = Unit(archer.P + Unit(P - archer.P) * 1.5f - e.P);
+            }
+            else if (e.Role == "levy" && e.D.Faction == "livonian" && d > 4 && d < 9) to = Unit(to + Cross(to) * (e.Id % 2 == 0 ? .44f : -.44f));
+            Vector2 repel = Vector2.Zero;
+            for (int j = 0; j < Mobs.Count; j++)
+            {
+                if (i == j) continue; var delta = e.P - Mobs[j].P; float r = delta.LengthSquared();
+                if (r < 1.1f) repel += r < .0001f ? Dir(i * 2.39f) : Unit(delta) * (1.05f - MathF.Sqrt(r)) * 2.35f;
+            }
+            float slow = e.Slow > Tick ? .30f : 0;
+            if (e.Poison.Count >= 5) slow += .4f;
+            if (N("26") && e.Wet > Tick) slow += .15f;
+            if (N("36") && e.Shock > Tick) slow += .1f;
+            float speed = Pace(e) * (1 - Math.Min(.6f, slow)) * (e.Order > Tick ? 1.32f : 1);
+            var prior = e.P; var motion = to + repel;
+            e.P = Terrain.Slide(e.P, motion / Math.Max(1, motion.Length()) * speed / 30, .35f);
+            e.Walk += Dist(prior, e.P); e.Moving = Dist(prior, e.P) > .01f; e.Face = Unit(P - e.P);
+        }
+    }
+    void Release(Soldier e)
+    {
+        var a = e.D.Attack; string k = e.Role;
+        if (e.Confuse > Tick)
+        {
+            if (Closest(e.P, 4, t => t != e) is { } ally) Damage(ally, a.Raw, a.Type, null);
+            e.Confuse = 0; return;
+        }
+        if (e.Prayers > 0)
+        {
+            var group = Mobs.Where(z => z != e && z.Alive && z.Hp < z.Max && z.D.Faction == e.D.Faction && Dist(z.P, e.P) < 7 && Terrain.Sight(e.P, z.P))
+                .OrderBy(z => z.Hp / (float)z.Max).Take(a.Targets).ToList();
+            if (group.Count > 0)
+            {
+                e.Prayers--;
+                foreach (var z in group) { z.Hp = Math.Min(z.Max, z.Hp + a.Heal); Show("prayer", e.P, 27, end: z.P); }
+                return;
+            }
+        }
+        if (k is "banner" or "marshal" or "master")
+        {
+            foreach (var z in Mobs.Where(z => z != e && z.D.Faction == e.D.Faction && Dist(z.P, e.P) < 10))
+            {
+                z.Order = Tick + 135; z.OrderPoint = k == "banner" ? e.P : e.Aim + Cross(e.Face) * (z.Id % 2 == 0 ? 1.7f : -1.7f);
+            }
+            Show("bell", e.P, 40); Cue("impact");
+        }
+        Attacks++;
+        if (k == "bow") { Shots.Add(new(e.P, e.Face * .3f, 50, null, e, 1)); Cue("bolt"); return; }
+        if (k == "grain" || k == "sheet")
+        {
+            for (int i = 0; i < a.Patches; i++)
+            {
+                var spot = k == "sheet" ? e.Aim : Patch(e, i); var edge = k == "sheet" ? Cross(e.Face) * 3.2f : Vector2.Zero;
+                Areas.Add(new("plague", spot - edge, k == "sheet" ? .85f : 1.1f, Tick + i * 15, a.Life * 60, owner: e) { End = spot + edge });
+            }
+            return;
+        }
+        bool strike = LineAttack(k) ? Segment(P, e.P, e.Aim) <= Lane(k) : SpotAttack(k) ? Dist(P, e.Aim) <= 1.32f :
+            Dist(P, e.P) <= Reach(k) && Vector2.Dot(Unit(P - e.P), e.Face) >= MathF.Cos(Arc(k)) && (k != "vele" || Dist(P, e.P) > .75f);
+        if (strike && Terrain.Sight(e.P, P)) Impact(e, e.Second ? a.SecondRaw : a.Raw);
+        if (k == "kaukas" || k == "zaltys") e.P = Terrain.Slide(e.P, e.Aim - e.P, .35f);
+        Show(k is "priest" or "wraith" ? "hit-eye" : "dust", SpotAttack(k) ? e.Aim : e.P + e.Face * 1.1f, 16);
+        if (a.SecondRaw > 0 && !e.Second) { e.Second = true; e.Face = Unit(P - e.P); e.Aim = e.P + e.Face * Reach(k); e.Wind = Tick + Frames(a.Delay); }
+    }
+    public static int Lock(Soldier e) => e.Role switch { "bow" or "priest" => 23, "levy" or "shield" => 15, "spear" or "knight" => 19, _ => 27 };
+}

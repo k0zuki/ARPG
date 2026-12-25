@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VELNIO NEŠTI • Build planner</title>
+<style>
+:root{color-scheme:dark;--bg:#0e191a;--panel:#172627;--card:#1d3030;--ink:#f4ead1;--brass:#e8bc78;--line:#364949;--aqua:#8bd5bb;--dim:#b3beb6;--rust:#f0a285}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#132728,var(--bg) 68%);color:var(--ink);font:14px/1.49 system-ui,sans-serif;min-height:100vh}
+button,select,input{font:inherit;color:inherit;background:#102021;border-radius:4px;padding:8px 11px;border:1px solid #495a54;max-width:100%}button,select,summary,label.pick{cursor:pointer}button:not(:disabled):hover,select:hover{border-color:var(--brass);color:var(--brass)}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+h1,h2,h3,p{margin:0}p+p{margin-top:7px}h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:normal;line-height:1.13}
+h1{font-size:clamp(23px,2.1vw,33px);letter-spacing:.07em;color:var(--brass)}h2{font-size:26px}h3{font-size:20px}.small,small{font-size:12px;line-height:1.48}
+.muted{color:var(--dim)}.gold{color:var(--brass)}.good{color:var(--aqua)}.warn{color:var(--rust)}
+.lab{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}.wrap{max-width:1530px;margin:auto;padding:0 clamp(14px,3vw,48px)}
+.row,.between,nav,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.row>*{min-width:0}
+header{background:#0d191b;border-bottom:1px solid #85643d}header .wrap{padding-block:17px}
+nav{gap:20px}nav button{background:none;border:none;padding:9px 3px;border-radius:0;color:var(--dim);font-weight:550;border-bottom:2px solid transparent}nav .current{color:var(--ink);border-color:var(--brass)}
+.actions{padding:15px 0;justify-content:space-between}.actions select{max-width:min(100%,310px)}.actions .row{gap:7px}.actions button{font-size:13px}
+#page{display:grid;grid-template-columns:minmax(245px,.81fr) minmax(310px,1.12fr) minmax(360px,1.4fr);gap:17px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:7px;overflow:hidden}.pad{padding:18px}.stack{display:grid;gap:12px}.rule{height:1px;background:var(--line);margin:14px 0}
+.portrait{height:163px;background:url('FERRY_DATA') center 52% / cover;position:relative;border-bottom:2px solid #bd8f50}
+.portrait:after{content:'';position:absolute;inset:auto 0 0;height:35%;background:linear-gradient(transparent,#0b171947)}
+.portrait.singer,.portrait.priest{background-image:url('PORTRAIT_DATA');background-size:310% auto;background-position:1% 27%}.portrait.priest{background-position:98% 22%}
+.portrait.boatman,.portrait.keeper{background-image:url('CAST_DATA');background-size:302% auto;background-position:2% 26%}.portrait.keeper{background-position:50% 24%}
+select.full{display:block;width:100%;margin:5px 0 9px}.mainselect{font:23px Georgia,serif;color:var(--ink);background:var(--panel);padding:4px 6px}
+.tip{border-top:1px solid #635439;padding:13px 15px;background:#282c25}.tip p{margin:5px 0}.tip .serif{font-size:21px}
+.skill{background:var(--panel);border:1px solid var(--line);border-radius:5px;overflow:hidden}.skill.hot{border-color:#be965a}
+.skillrow{display:flex;align-items:center;gap:9px;padding:8px 10px}.skillrow button:first-child{flex:1;background:none;border:0;text-align:left;display:flex;align-items:center;gap:12px;padding:7px 3px}
+.skillrow button{padding:6px 9px}.skill.hot .skillrow{background:#2a342c}.skillrow .serif{font-size:21px}.skillrow small{display:block;margin-top:3px}
+.emblem{width:37px;height:37px;flex:none;color:var(--brass)}.detail{padding:11px 15px 15px}.detail p,.note{font-size:13px}
+.socks{display:flex;gap:9px;align-items:center;padding:0 16px 13px}.hot .socks{background:#2a342c}
+.socks i{display:block;transform:rotate(45deg);width:10px;height:10px;border:1px solid #718076}.socks .filled{background:#dbb971;border-color:#dbb971}.socks .cold{border-color:var(--rust);background:#803a27}
+.link{border-top:1px solid var(--line);padding:9px 0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+.link details{border:0;padding:2px 0}.link button{padding:3px 9px}.remove{color:var(--dim);font-size:16px}.strip{padding:0 12px 12px;font-size:12px;color:var(--dim)}
+.filter{display:grid;grid-template-columns:1fr auto;gap:8px}.filter input{min-width:0;width:100%}.filter select{max-width:142px}
+.list{max-height:665px;overflow:auto;scrollbar-color:#556861 var(--bg);padding-right:7px}
+.sup{padding:13px 1px;border-top:1px solid var(--line)}.sup p,.copy{font-size:13px}.sup h3{font-size:19px}
+.sup .between{margin-bottom:5px}.sup button{font-size:12px;padding:5px 11px}.plus,.primary{color:var(--aqua);border-color:#557d6f;background:#153832}.quiet{background:none;border-color:transparent;padding:5px}
+#page.tree{grid-template-columns:minmax(0,1.65fr) minmax(280px,.8fr)}#page.guide{grid-template-columns:1fr 1fr}
+.chart{padding:19px;background:radial-gradient(circle,#213e3b 2%,#142628 48%,#101e20 96%)}
+#treeSVG{width:100%;display:block;max-height:76vh;margin:auto}#treeSVG .node{cursor:pointer}#treeSVG .node:focus{outline:none}#treeSVG .node:hover .outer,#treeSVG .node:focus .outer{stroke:#fff4d8;stroke-width:3}
+.talent{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0}.talent.on{color:var(--brass)}.talent.cur{background:#263935;padding-inline:8px}.talent small{display:block;color:var(--dim)}
+details{padding:12px 0;border-top:1px solid var(--line)}summary{color:var(--brass)}details p{font-size:13px;margin:6px 0}
+footer{padding:21px 0 28px;color:var(--dim);font-size:12px}
+#notice{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;box-shadow:0 3px 15px #0005;border-radius:5px;z-index:5;width:max-content;max-width:93vw}#notice:empty{display:none}
+@media(max-width:1080px){#page{grid-template-columns:minmax(280px,1fr) minmax(335px,1.25fr)}.identity{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.identity>.tip{border:0}.portrait{height:118px}}
+@media(max-width:780px){#page,#page.tree,#page.guide{display:flex;flex-direction:column;align-items:stretch}.identity{display:block}.portrait{height:120px}.actions select{max-width:100%;width:100%}.actions .row:first-child{width:100%}nav{gap:14px}.pad,.chart{padding:14px}.list{max-height:none}.skillrow .serif{font-size:19px}.chart{padding:10px}#treeSVG{max-height:none}.filter{grid-template-columns:1fr 114px}.portrait.singer{background-position:1% 23%}.actions .row{gap:5px}.actions button{font-size:12px}.between{gap:8px}}
+</style></head>
+<body>
+<header><div class="wrap between"><h1>VELNIO NEŠTI</h1><nav aria-label="Build planner"><button data-tab="links" class="current">Loadout</button><button data-tab="tree">Mastery tree</button><button data-tab="guide">Rules & roster</button></nav><span class="lab">Build planner &nbsp; / &nbsp; 02</span></div></header>
+<div class="wrap"><div class="actions"><div class="row"><label for="example" class="lab">Build</label><select id="example"></select><button data-new>Fresh start</button></div><div class="row"><button id="undo" data-undo>Undo</button><button data-save>Export build</button><button data-open>Import build</button><input id="upload" hidden type="file" accept=".json,application/json"></div></div>
+<main id="page"></main>
+<footer class="between"><span>Planning mode · All sockets available · Level 7+ · Free respec</span><span id="saveState">Local autosave</span></footer></div>
+<div role="status" id="notice"></div>
+<script>
+const data=RULE_DATA;
+RULE_SCRIPT
+APP_SCRIPT
+</script></body></html>

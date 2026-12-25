@@ -1,0 +1,2 @@
+10,000 seeded encounters, 200,000 groups. Plague visits 309
+All rule checks passed.

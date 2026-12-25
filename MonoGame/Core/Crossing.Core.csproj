@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup><EmbeddedResource Include="rules.json" LogicalName="rules.json" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="Oak/*.json" LogicalName="Oak.%(Filename)%(Extension)" /></ItemGroup>
+</Project>

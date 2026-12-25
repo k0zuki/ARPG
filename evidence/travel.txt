@@ -1,0 +1,10 @@
+singer  t=240  HP 140  L16  first 21.3  588/601  hit 6/45  peak 28  loot 6 steal 41  song/swarm/bow/jar
+smith  t=240  HP 46  L20  first 17.6  572/601  hit 14/215  peak 42  loot 13 steal 144  hammer/fork/sweep/spear
+boatman  t=240  HP 28  L20  first 21.3  583/601  hit 7/143  peak 41  loot 7 steal 113  sweep/eye/hammer/altar
+priest  t=240  HP 100  L20  first 22.9  574/601  hit 27/220  peak 44  loot 10 steal 187  altar/bow/sweep/eye
+keeper  t=198  HP 0  L17  first 14.5  418/442  hit 6/104  peak 40  loot 16 steal 46  swarm/fork/bow/hammer
+rider  t=240  HP 130  L20  first 21.7  580/601  hit 17/153  peak 34  loot 7 steal 115  spear/eye/song/fork
+seer  t=240  HP 121  L20  first 18.3  586/601  hit 19/150  peak 35  loot 8 steal 183  omen/fork/eye/song
+hunt  t=240  HP 134  L20  first 19.5  585/601  hit 17/110  peak 29  loot 17 steal 125  bow/spear/song/sweep
+witch  t=90  HP 0  L7  first 8.4  78/128  hit 19/123  peak 66  loot 14 steal 20  eye/fork/bow
+farmer  t=88  HP 0  L8  first 31.4  101/125  hit 18/112  peak 41  loot 13 steal 0  fork/spear/hammer

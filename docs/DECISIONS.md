@@ -1,0 +1,47 @@
+# Decisions with an explicit basis in the game briefings
+
+Each row records a direction the creator requested or explicitly accepted in conversation. The reason is limited to the reason given. Where none was supplied separately it remains undecided. Asset approvals, mechanics introduced in prototypes and suggestions from the attached production brief are tracked elsewhere.
+
+## Game and production
+
+| Status | Decision | Reason given |
+|---|---|---|
+| APPROVED | Make a roguelite set in medieval Lithuania with Baltic paganism at its heart. | This is the intended identity of the game. A separate reason for the setting is undecided. |
+| APPROVED | Keep a dark, gritty atmosphere ahead of dark comedy. | The comedy should leave the darkness intact. |
+| APPROVED | Develop an interconnected system of skills and supports inspired by Path of Exile, with lasting character upgrades available from a main menu tree. | Strength should come through upgrades and better combinations, including deliberately excessive late builds. |
+| APPROVED | Use MonoGame for the playable test and bring the systems and visual work into it. | The priority is a properly working system and the best gameplay result. |
+| APPROVED | Establish characters and their visual direction before returning to engine work. Establish the basic weapons’ signatures before skill variations. | Both the out-of-game and in-game appearance need a coherent identity. |
+| APPROVED | Use English more widely and retain Lithuanian names and diacritics. | The requested language direction is English with a mixed naming style. Final names and lore were deferred. |
+| APPROVED | Give each character and enemy type health, armour, resistances and attack values for a first-run trial. | Judge first-run balance in play. |
+| APPROVED | Allow tough, numerous enemies and modest starting strength. Maintain pressure even on a fresh start. | Separated waves disappear in seconds against a stronger build. Upgrades and supports should matter. |
+| APPROVED | Reduce the dominance of wave area builds including Sutartinė, the drum and wave-granting supports. | Those combinations were clearing too easily. The balance method remains open. |
+
+## Art direction and feedback
+
+| Status | Decision | Reason given |
+|---|---|---|
+| APPROVED | Pair pixel-style gameplay characters with realistic, comic-influenced illustrations for menus, dialogue and other close views. | Characters need both a battlefield read and an out-of-game identity. |
+| APPROVED | Keep details Lithuanian or recognisably pagan and Baltic. Use restrained effects to separate the hero. | Preserve the gritty atmosphere while keeping the hero visible. |
+| APPROVED | Give Vaidilutė blondish hair, move away from the first leftmost costume and keep her face legible at sprite scale. | The original silhouette suggested an unrelated culture and the jaw shading could read as a beard. |
+| APPROVED | Put restrained exaggeration in individual features, as with Krivis’s almost eye-covering brows. Avoid broad gag designs. | The requested humour is personal and understated. |
+| APPROVED | Correct the wide, compressed look of the portraits. | The proportions felt uncanny even with the comic treatment. |
+| APPROVED | Simplify and roughen Herkus. Retain the Guardian’s body hauberk and remove the mail under his helm. | Herkus should look like an ordinary man. The extra mail was unwanted. |
+| APPROVED | Rework the Huntress’s look and hand anatomy, avoid the familiar young red-haired archer, and correct the direction of the held bow. | The first design felt overused and the hands and bow were visibly wrong. |
+| APPROVED | Reconsider Butautas and integrate Rimgaila’s hand into the original gesture. | Butautas read as a stereotype. Rimgaila’s replacement hand looked detached. |
+| APPROVED | Preserve a mix of open ground and tighter passages across areas. | The maps should not feel too small. |
+| APPROVED | Keep the landscape moving through subtle tree motion, fire, smoke and varied raven behaviour. Remove distant riders. | The background should feel alive without drawing attention away from play. |
+| APPROVED | Give terrain slightly more contrast, restrain bright fires and make actual walking limits legible. Remove or explain inaccessible patches. | Bright fire, blocky seams and unclear collision boundaries distracted from navigation. |
+| APPROVED | Fade foreground elements only when they obstruct the action. Leave more of the silhouette visible. Match figures in the treeline to the forest’s dark values. | The lower edge of the Split Oak triggered unnecessary fading. Some figures looked pasted onto the trees. |
+| APPROVED | Resolve the mismatch between the farm label and the single hut. | There was no visible farmland. The choice of remedy was left open. |
+| APPROVED | Make the crusader roles easier to distinguish through attacks, behaviour and visual cues. | Their differences were difficult to read in combat. |
+
+## Progression and exploration
+
+| Status | Decision | Reason given |
+|---|---|---|
+| APPROVED | Separate amber and XP drops. Have rare, bigger enemies provide additional weapons and remove regular weapon-choice rewards. | The creator requested a reward loop with weapon acquisition tied to drops. |
+| APPROVED | Differentiate heroes by movement, attack speed, area and pickup range, and expand trait options. Include lifesteal in the trait design. | Builds and characters should have more ways to differ. The lifesteal categories remain undecided. |
+| APPROVED | Reward exploration with breakable objects, supplies and lore-linked powerups. | Give the player reasons to move around the map and leave room for restrained dark humour. |
+| APPROVED | Make patron selection more obvious. | The earlier selection was too easy to overlook. |
+
+The [open questions](OPEN_QUESTIONS.md) distinguish choices still under discussion from the decisions above.

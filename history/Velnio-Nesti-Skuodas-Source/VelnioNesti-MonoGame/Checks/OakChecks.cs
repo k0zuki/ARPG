@@ -1,0 +1,130 @@
+using Skuodas;
+using System.Numerics;
+using static Skuodas.Data;
+static class OakChecks
+{
+    public record Case(string Source, string Target, string Type, int Raw, int Damage, int Hits);
+    public record TestData(Case[] Skills, Case[] Enemies);
+    static void Check(bool ok, string msg) { if (!ok) throw new Exception(msg); }
+    static void Play(Run run, int end = 14400, bool immune = false, bool motion = true)
+    {
+        var start = run.P;
+        while (run.Tick < end && run.Mode is State.Fight or State.Draft)
+        {
+            if (run.Mode == State.Draft)
+            {
+                Check(run.Options.Count > 0, "empty draft");
+                run.Choose(0); Check(run.Legal(), "illegal draft"); continue;
+            }
+            if (immune) run.Safe = end + 1;
+            var target = start + new Vector2(6 * MathF.Cos(run.Tick * .0105f), 4 * MathF.Sin(run.Tick * .0105f));
+            run.Advance(motion ? Unit(target - run.P) : default);
+            Check(Terrain.Free(run.P), "Hero outside walkable floor");
+            Check(run.Hp >= 0 && run.Hp <= run.MaxHp, "bad health");
+        }
+    }
+    public static void Verify()
+    {
+        var tests = Read<TestData>("fixtures");
+        foreach (var t in tests.Skills.Concat(tests.Enemies))
+        {
+            var d = Ranks.GetValueOrDefault(t.Target) ?? B.Heroes.Single(s => s.Id == t.Target);
+            var (raw, kind) = Arts.TryGetValue(t.Source, out var skill) ? (skill.Raw, skill.Type) : (Ranks[t.Source].Attack.Raw, Ranks[t.Source].Attack.Type);
+            int hit = Packet(raw, kind, d);
+            Check(hit == t.Damage && Math.Ceiling(d.Hp / (double)hit) == t.Hits, t.Source + " vs " + t.Target);
+        }
+        Check(new Terrain().Fill(Pos(0)) == 14689, "forest connectivity");
+        Console.WriteLine($"PASS  {tests.Skills.Length + tests.Enemies.Length} damage fixtures and 14,689 walkable tiles");
+        Specials();
+        var gate = new Run(0);
+        var sheet = gate.Spawn(Ranks["plague.sheet"], gate.P + Vector2.UnitX);
+        gate.Tick = 1; gate.Impact(sheet, 10); int hp = gate.Hp; gate.Impact(sheet, 10); Check(gate.Hp == hp && gate.Sick > 0, "grace");
+        gate.Mobs.Clear(); gate.WaveIndex = 26; gate.Hp = 1; Play(gate, 362, false, false); Check(gate.Hp == 1, "sickness killed player");
+        foreach (var h in B.Heroes)
+        {
+            var test = new Run(Array.IndexOf(B.Heroes, h));
+            test.Slots.Clear();
+            for (int lv = 1; lv <= 19; lv++)
+            {
+                foreach (var s in h.Path)
+                {
+                    if (s.Level == lv) test.Slots.Add(new(s.Skill));
+                    if (lv == s.LinkLevel) test.Slots.Single(z => z.Id == s.Skill).Links.Add(s.Link);
+                    if (s.More.TryGetValue(lv, out var id)) test.Slots.Single(z => z.Id == s.Skill).Links.Add(id);
+                }
+                Check(test.Legal(), h.Id + " link at L" + lv);
+            }
+        }
+        Console.WriteLine("PASS  ten planner paths through level 19, hit immunity and non-lethal Sickness");
+        for (int i = 0; i < 10; i++)
+        {
+            var r = new Run(i, 5001); Play(r);
+            Console.WriteLine($"{r.Hero.Id}  t={r.Tick / 60}  HP {r.Hp}  L{r.Level}  first {r.FirstChoice / 60f:F1}  {r.Kills}/{r.Spawned}  hit {r.Hits}/{r.Attacks}  peak {r.Peak}");
+        }
+        var repeat = new Run(0, 5001); Play(repeat);
+        var replay = new Run(0, 5001); Play(replay);
+        Check(repeat.Hp == replay.Hp && repeat.Kills == replay.Kills && repeat.History.SequenceEqual(replay.History) && repeat.Tick == replay.Tick, "seed drift");
+        Console.WriteLine("PASS  replayed movement and draft, identical outcome");
+        var idle = new Run(0, 5001); Play(idle, motion: false); Check(idle.Mode == State.Lost, "standing still should be dangerous");
+        foreach (var b in Plan.Builds)
+        {
+            var r = new Run(0, 5001, example: b); Play(r, 3900, true);
+            Check(r.Kills > 0, "showcase " + b.Name);
+        }
+        Console.WriteLine("PASS  all 8 planner builds run with valid links");
+        var route = new Run(1, 5001, true);
+        for (int i = 0; i < 4; i++)
+        {
+            Play(route, 14400, true);
+            Check(route.Mode == (i < 3 ? State.Rest : State.Won) && route.WaveIndex == 26 && route.TimeLeft == 0, "four fight route");
+            Console.WriteLine($"PASS  {route.Stage.Name}  t={route.Tick / 60}  L{route.Level}  spawned {route.Spawned}  kills {route.Kills}  peak {route.Peak}  immunity enabled");
+            route.Cross();
+        }
+    }
+    static void Specials()
+    {
+        var h = new Run(1) { WaveIndex = 26 };
+        h.Slots[0].Links = ["shards", "fracture", "heavy", "echo"];
+        Check(h.Legal(), "order-independent support resolution");
+        var target = h.Spawn(Ranks["livonian.shield"], h.P + new Vector2(2, 0)); target.Face = Vector2.UnitX; target.Pin = 21;
+        Play(h, 20, false, false);
+        Check(target.Hp == 71 && target.Armour == 0 && target.Stunned > 0 && h.Shield == 10, $"post-hit armour break  {target.Hp} HP, {target.Armour} armour, stunned until {target.Stunned}, shield {h.Shield}");
+        h.Slots[0].Links = ["fracture"];
+        Check(!h.Legal(), "missing stagger source");
+        h.Slots[0].Links = ["bolt", "bleed"];
+        Check(!h.Legal(), "converted hit still qualifies as physical");
+        var control = new Run(7) { WaveIndex = 26 };
+        control.Tick = 2099; Check(!control.Rain, "too early rain"); control.Tick++;
+        Check(control.Rain && control.Sky("lightning") == 10 && !control.Night, "rain bonus");
+        control.Tick = 4800; Check(control.Night && control.Sky("spirit") == 8 && control.Sky("fire") == 0, "night boundary");
+        var ghost = control.Spawn(Ranks["night.wraith"], control.P + new Vector2(6, 0));
+        control.Impact(ghost, 12); var hp = control.Hp;
+        Check(control.Nightmare == control.Tick + 240, "Nightmare duration");
+        control.Mobs.Clear(); control.Advance(Vector2.UnitY, true);
+        Play(control, 4880, false, false);
+        Check(control.Hp == hp, "Nightmare echo followed dash");
+        var fresh = new Run(2);
+        fresh.Amber = fresh.Need; fresh.Advance(default);
+        Check(fresh.Options.Count == 3, "first support count");
+        fresh.Choose(0); fresh.Amber = fresh.Need; fresh.Advance(default);
+        Check(fresh.Options[0].Kind == "skill" && fresh.Options[2].Kind == "link", "mixed draft");
+        fresh.Choose(2); Check(fresh.Slots.Count == 1 && fresh.Legal(), "narrow build");
+        Console.WriteLine("PASS  order-independent links, conversion, live break, shield, rain, night, Nightmare dodge and narrow build");
+        var links = new HashSet<string>();
+        foreach (var a in B.Skills)
+        {
+            var r = new Run(1) { WaveIndex = 26 };
+            r.Slots.Clear(); r.Slots.Add(new(a.Id));
+            foreach (var l in B.Supports) if (r.Fits(0, l.Id)) links.Add(l.Id);
+            r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 2);
+            Play(r, 245, true, false); Check(r.Slots[0].Count > 0, a.Id + " did not cast");
+        }
+        foreach (var demo in Plan.Builds) foreach (var x in demo.Slots) links.UnionWith(x.Links);
+        var beam = new Run(5); beam.Slots[0].Links = ["bolt", "charge", "release"];
+        Check(beam.Legal(), "charge chain"); links.UnionWith(beam.Slots[0].Links);
+        var cross = new Run(0); cross.Slots.Add(new("swarm") { Links = ["heir"] });
+        Check(cross.Legal(), "global curse"); links.Add("heir");
+        Check(links.Count == 42, "missing support " + string.Join(",", B.Supports.Select(l => l.Id).Except(links)));
+        Console.WriteLine("PASS  12 skills cast, all 42 supports reachable");
+    }
+}

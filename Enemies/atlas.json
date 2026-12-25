@@ -1,0 +1,314 @@
+[
+ {
+  "id": "livonian.levy",
+  "source": [
+   0,
+   0,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "livonian.spear",
+  "source": [
+   40,
+   0,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "livonian.bow",
+  "source": [
+   80,
+   0,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "livonian.shield",
+  "source": [
+   120,
+   0,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "livonian.knight",
+  "source": [
+   160,
+   0,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "livonian.banner",
+  "source": [
+   200,
+   0,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "livonian.priest",
+  "source": [
+   240,
+   0,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "livonian.marshal",
+  "source": [
+   280,
+   0,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "livonian.master",
+  "source": [
+   320,
+   0,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "teutonic.levy",
+  "source": [
+   0,
+   40,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "teutonic.spear",
+  "source": [
+   40,
+   40,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "teutonic.bow",
+  "source": [
+   80,
+   40,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "teutonic.shield",
+  "source": [
+   120,
+   40,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "teutonic.knight",
+  "source": [
+   160,
+   40,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "teutonic.banner",
+  "source": [
+   200,
+   40,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "teutonic.priest",
+  "source": [
+   240,
+   40,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "teutonic.marshal",
+  "source": [
+   280,
+   40,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "teutonic.master",
+  "source": [
+   320,
+   40,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "night.wraith",
+  "source": [
+   0,
+   80,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "night.vele",
+  "source": [
+   40,
+   80,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "night.kaukas",
+  "source": [
+   80,
+   80,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "night.zaltys",
+  "source": [
+   120,
+   80,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "plague.sheet",
+  "source": [
+   0,
+   120,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ },
+ {
+  "id": "plague.grain",
+  "source": [
+   40,
+   120,
+   40,
+   40
+  ],
+  "pivot": [
+   20,
+   36
+  ]
+ }
+]

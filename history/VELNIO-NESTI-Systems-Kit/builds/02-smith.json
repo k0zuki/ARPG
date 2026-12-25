@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "build": {
+    "hero": "smith",
+    "choice": 1,
+    "god": "none",
+    "slots": [
+      {
+        "skill": "hammer",
+        "links": [
+          "rain",
+          "bolt",
+          "conduct",
+          "charge",
+          "release"
+        ]
+      },
+      {
+        "skill": "jar",
+        "links": [
+          "widen"
+        ]
+      },
+      {
+        "skill": "swarm",
+        "links": [
+          "chain"
+        ]
+      }
+    ],
+    "nodes": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "40",
+      "39"
+    ]
+  }
+}

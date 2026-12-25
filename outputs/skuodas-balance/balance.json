@@ -1,0 +1,2075 @@
+{
+  "version": 1,
+  "units": "Health and damage in points. Times in seconds. Resists in percentage points.",
+  "elements": [
+    "fire",
+    "cold",
+    "lightning",
+    "spirit",
+    "poison"
+  ],
+  "rules": {
+    "armourK": 100,
+    "minResistPct": -25,
+    "maxResistPct": 60,
+    "hitGrace": 0.7,
+    "levelHeal": 2,
+    "restHealPct": 30,
+    "remedyHP": 15,
+    "remedyAtPct": 65,
+    "remedyLevels": [
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28
+    ],
+    "firstCost": 6,
+    "costStep": 3,
+    "dayFirePct": 8,
+    "nightSpiritPct": 8,
+    "rainColdLightningPct": 10,
+    "daySeconds": 480,
+    "burn": {
+      "type": "fire",
+      "damage": 12,
+      "seconds": 3
+    },
+    "poison": {
+      "type": "poison",
+      "damage": 4,
+      "seconds": 4,
+      "cap": 5
+    },
+    "bleed": {
+      "type": "physical",
+      "damage": 10,
+      "seconds": 3,
+      "moving": 2
+    },
+    "impale": {
+      "type": "physical",
+      "damage": 30,
+      "cap": 3
+    },
+    "curse": {
+      "perStackPct": 10,
+      "cap": 3,
+      "seconds": 6
+    },
+    "shock": {
+      "pct": 10,
+      "seconds": 3
+    },
+    "sickness": {
+      "tickMaxPct": 1,
+      "at": [
+        2,
+        4,
+        6
+      ],
+      "healLossPct": 30,
+      "minimumHP": 1
+    },
+    "slow": {
+      "capPct": 25,
+      "grace": 2
+    },
+    "stun": {
+      "threshold": 100,
+      "seconds": 1.2,
+      "decayDelay": 1,
+      "decayPerSecond": 20,
+      "expose": 2,
+      "immunity": 4
+    },
+    "collision": {
+      "perMass": 40,
+      "stagger": 60
+    },
+    "mark": {
+      "bonusPct": 50,
+      "seconds": 4
+    },
+    "omen": {
+      "spirit": 30,
+      "seconds": 4
+    }
+  },
+  "trial": {
+    "weaponUpgradePct": 12,
+    "duration": 240,
+    "startHour": 16,
+    "encounters": {
+      "nightStart": 20,
+      "nightEnd": 5,
+      "plagueChance": 0.03,
+      "plagueLimit": 1,
+      "plagueEarliestSeconds": 45,
+      "interruptAfterSeconds": 6,
+      "nightShare": 0.25,
+      "nightmareCap": 1
+    },
+    "arrivals": [
+      0,
+      17,
+      28,
+      37,
+      48,
+      59,
+      69,
+      79,
+      89,
+      99,
+      108,
+      117,
+      126,
+      134,
+      142,
+      150,
+      158,
+      166,
+      174,
+      182,
+      190,
+      200,
+      208,
+      216,
+      224,
+      232
+    ],
+    "phases": [
+      {
+        "name": "Split Oak",
+        "teutonic": 0.23,
+        "hp": 1,
+        "hit": 1,
+        "boss": "banner"
+      },
+      {
+        "name": "Alder Ford",
+        "teutonic": 0.42,
+        "hp": 1.06,
+        "hit": 1.02,
+        "boss": "marshal"
+      },
+      {
+        "name": "Western road",
+        "teutonic": 0.58,
+        "hp": 1.12,
+        "hit": 1.05,
+        "boss": "master"
+      },
+      {
+        "name": "Watch platform",
+        "teutonic": 0.72,
+        "hp": 1.18,
+        "hit": 1.08,
+        "boss": "master"
+      }
+    ],
+    "profiles": {
+      "learning": 0.225,
+      "regular": 0.15,
+      "practised": 0.085
+    },
+    "seed": 5000
+  },
+  "heroes": [
+    {
+      "id": "singer",
+      "name": "Vaidilutė",
+      "starter": "song",
+      "hp": 100,
+      "armour": 9,
+      "resist": {
+        "fire": 10,
+        "cold": 5,
+        "lightning": 0,
+        "spirit": 22,
+        "poison": 5
+      },
+      "path": [
+        {
+          "skill": "song",
+          "level": 1,
+          "link": "aidas",
+          "linkLevel": 2,
+          "more": {
+            "15": "mark",
+            "17": "rain"
+          }
+        },
+        {
+          "skill": "bow",
+          "level": 3,
+          "link": "split",
+          "linkLevel": 4,
+          "more": {
+            "9": "crit",
+            "11": "echo",
+            "13": "bolt",
+            "19": "conduct"
+          }
+        },
+        {
+          "skill": "altar",
+          "level": 5,
+          "link": "coals",
+          "linkLevel": 6,
+          "more": {}
+        },
+        {
+          "skill": "spear",
+          "level": 7,
+          "link": "skewer",
+          "linkLevel": 8,
+          "more": {}
+        }
+      ]
+    },
+    {
+      "id": "smith",
+      "name": "Herkus the Smith",
+      "starter": "hammer",
+      "hp": 111,
+      "armour": 20,
+      "resist": {
+        "fire": 22,
+        "cold": 0,
+        "lightning": -5,
+        "spirit": 0,
+        "poison": 5
+      },
+      "path": [
+        {
+          "skill": "hammer",
+          "level": 1,
+          "link": "after",
+          "linkLevel": 2,
+          "more": {}
+        },
+        {
+          "skill": "bow",
+          "level": 3,
+          "link": "split",
+          "linkLevel": 4,
+          "more": {
+            "9": "crit",
+            "11": "echo",
+            "13": "bolt",
+            "19": "conduct"
+          }
+        },
+        {
+          "skill": "altar",
+          "level": 5,
+          "link": "coals",
+          "linkLevel": 6,
+          "more": {}
+        },
+        {
+          "skill": "drum",
+          "level": 7,
+          "link": "aidas",
+          "linkLevel": 8,
+          "more": {
+            "15": "mark",
+            "17": "rain"
+          }
+        }
+      ]
+    },
+    {
+      "id": "boatman",
+      "name": "Ferryman Skirgaila",
+      "starter": "sweep",
+      "hp": 108,
+      "armour": 15,
+      "resist": {
+        "fire": 0,
+        "cold": 20,
+        "lightning": 5,
+        "spirit": 12,
+        "poison": 0
+      },
+      "path": [
+        {
+          "skill": "sweep",
+          "level": 1,
+          "link": "after",
+          "linkLevel": 2,
+          "more": {}
+        },
+        {
+          "skill": "bow",
+          "level": 3,
+          "link": "split",
+          "linkLevel": 4,
+          "more": {
+            "9": "crit",
+            "11": "echo",
+            "13": "bolt",
+            "19": "conduct"
+          }
+        },
+        {
+          "skill": "drum",
+          "level": 5,
+          "link": "aidas",
+          "linkLevel": 6,
+          "more": {
+            "15": "mark",
+            "17": "rain"
+          }
+        },
+        {
+          "skill": "altar",
+          "level": 7,
+          "link": "coals",
+          "linkLevel": 8,
+          "more": {}
+        }
+      ]
+    },
+    {
+      "id": "priest",
+      "name": "Krivis",
+      "starter": "altar",
+      "hp": 107,
+      "armour": 12,
+      "resist": {
+        "fire": 25,
+        "cold": 0,
+        "lightning": 0,
+        "spirit": 15,
+        "poison": 5
+      },
+      "path": [
+        {
+          "skill": "altar",
+          "level": 1,
+          "link": "coals",
+          "linkLevel": 2,
+          "more": {}
+        },
+        {
+          "skill": "spear",
+          "level": 3,
+          "link": "skewer",
+          "linkLevel": 4,
+          "more": {}
+        },
+        {
+          "skill": "bow",
+          "level": 5,
+          "link": "split",
+          "linkLevel": 6,
+          "more": {
+            "9": "crit",
+            "11": "echo",
+            "13": "bolt",
+            "19": "conduct"
+          }
+        },
+        {
+          "skill": "drum",
+          "level": 7,
+          "link": "aidas",
+          "linkLevel": 8,
+          "more": {
+            "15": "mark",
+            "17": "rain"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keeper",
+      "name": "Beekeeper Birutė",
+      "starter": "swarm",
+      "hp": 108,
+      "armour": 15,
+      "resist": {
+        "fire": 5,
+        "cold": 0,
+        "lightning": 5,
+        "spirit": 5,
+        "poison": 25
+      },
+      "path": [
+        {
+          "skill": "swarm",
+          "level": 1,
+          "link": "hive",
+          "linkLevel": 2,
+          "more": {
+            "12": "wax",
+            "14": "tithe"
+          }
+        },
+        {
+          "skill": "drum",
+          "level": 3,
+          "link": "aidas",
+          "linkLevel": 4,
+          "more": {
+            "15": "mark",
+            "17": "rain"
+          }
+        },
+        {
+          "skill": "bow",
+          "level": 5,
+          "link": "split",
+          "linkLevel": 6,
+          "more": {
+            "9": "crit",
+            "11": "echo",
+            "13": "bolt",
+            "19": "conduct"
+          }
+        },
+        {
+          "skill": "spear",
+          "level": 7,
+          "link": "skewer",
+          "linkLevel": 8,
+          "more": {}
+        }
+      ]
+    },
+    {
+      "id": "rider",
+      "name": "Vingaudas the Guardian",
+      "starter": "spear",
+      "hp": 108,
+      "armour": 22,
+      "resist": {
+        "fire": 5,
+        "cold": 10,
+        "lightning": -10,
+        "spirit": 0,
+        "poison": 0
+      },
+      "path": [
+        {
+          "skill": "spear",
+          "level": 1,
+          "link": "skewer",
+          "linkLevel": 2,
+          "more": {}
+        },
+        {
+          "skill": "hammer",
+          "level": 3,
+          "link": "after",
+          "linkLevel": 4,
+          "more": {}
+        },
+        {
+          "skill": "bow",
+          "level": 5,
+          "link": "split",
+          "linkLevel": 6,
+          "more": {
+            "9": "crit",
+            "11": "echo",
+            "13": "bolt",
+            "19": "conduct"
+          }
+        },
+        {
+          "skill": "drum",
+          "level": 7,
+          "link": "aidas",
+          "linkLevel": 8,
+          "more": {
+            "15": "mark",
+            "17": "rain"
+          }
+        }
+      ]
+    },
+    {
+      "id": "seer",
+      "name": "Seer Rimgaila",
+      "starter": "omen",
+      "hp": 105,
+      "armour": 10,
+      "resist": {
+        "fire": 0,
+        "cold": 10,
+        "lightning": 10,
+        "spirit": 20,
+        "poison": 10
+      },
+      "path": [
+        {
+          "skill": "omen",
+          "level": 1,
+          "link": "focus",
+          "linkLevel": 2,
+          "more": {}
+        },
+        {
+          "skill": "bow",
+          "level": 3,
+          "link": "split",
+          "linkLevel": 4,
+          "more": {
+            "9": "crit",
+            "11": "echo",
+            "13": "bolt",
+            "19": "conduct"
+          }
+        },
+        {
+          "skill": "drum",
+          "level": 5,
+          "link": "aidas",
+          "linkLevel": 6,
+          "more": {
+            "15": "mark",
+            "17": "rain"
+          }
+        },
+        {
+          "skill": "altar",
+          "level": 7,
+          "link": "coals",
+          "linkLevel": 8,
+          "more": {}
+        }
+      ]
+    },
+    {
+      "id": "hunt",
+      "name": "The Huntress Austėja",
+      "starter": "bow",
+      "hp": 102,
+      "armour": 12,
+      "resist": {
+        "fire": 0,
+        "cold": 12,
+        "lightning": 5,
+        "spirit": 5,
+        "poison": 15
+      },
+      "path": [
+        {
+          "skill": "bow",
+          "level": 1,
+          "link": "split",
+          "linkLevel": 2,
+          "more": {
+            "9": "crit",
+            "11": "echo",
+            "13": "bolt",
+            "19": "conduct"
+          }
+        },
+        {
+          "skill": "sweep",
+          "level": 3,
+          "link": "after",
+          "linkLevel": 4,
+          "more": {}
+        },
+        {
+          "skill": "drum",
+          "level": 5,
+          "link": "aidas",
+          "linkLevel": 6,
+          "more": {
+            "15": "mark",
+            "17": "rain"
+          }
+        },
+        {
+          "skill": "altar",
+          "level": 7,
+          "link": "coals",
+          "linkLevel": 8,
+          "more": {}
+        }
+      ]
+    },
+    {
+      "id": "witch",
+      "name": "Ragana",
+      "starter": "eye",
+      "hp": 103,
+      "armour": 9,
+      "resist": {
+        "fire": 0,
+        "cold": 10,
+        "lightning": 0,
+        "spirit": 20,
+        "poison": 22
+      },
+      "path": [
+        {
+          "skill": "eye",
+          "level": 1,
+          "link": "wake",
+          "linkLevel": 2,
+          "more": {}
+        },
+        {
+          "skill": "drum",
+          "level": 3,
+          "link": "aidas",
+          "linkLevel": 4,
+          "more": {
+            "15": "mark",
+            "17": "rain"
+          }
+        },
+        {
+          "skill": "bow",
+          "level": 5,
+          "link": "split",
+          "linkLevel": 6,
+          "more": {
+            "9": "crit",
+            "11": "echo",
+            "13": "bolt",
+            "19": "conduct"
+          }
+        },
+        {
+          "skill": "sweep",
+          "level": 7,
+          "link": "after",
+          "linkLevel": 8,
+          "more": {}
+        }
+      ]
+    },
+    {
+      "id": "farmer",
+      "name": "Butautas of the Village",
+      "starter": "fork",
+      "hp": 113,
+      "armour": 9,
+      "resist": {
+        "fire": 5,
+        "cold": 5,
+        "lightning": 0,
+        "spirit": 5,
+        "poison": 12
+      },
+      "path": [
+        {
+          "skill": "fork",
+          "level": 1,
+          "link": "bleed",
+          "linkLevel": 2,
+          "more": {}
+        },
+        {
+          "skill": "bow",
+          "level": 3,
+          "link": "split",
+          "linkLevel": 4,
+          "more": {
+            "9": "crit",
+            "11": "echo",
+            "13": "bolt",
+            "19": "conduct"
+          }
+        },
+        {
+          "skill": "altar",
+          "level": 5,
+          "link": "coals",
+          "linkLevel": 6,
+          "more": {}
+        },
+        {
+          "skill": "drum",
+          "level": 7,
+          "link": "aidas",
+          "linkLevel": 8,
+          "more": {
+            "15": "mark",
+            "17": "rain"
+          }
+        }
+      ]
+    }
+  ],
+  "enemies": [
+    {
+      "id": "livonian.levy",
+      "faction": "livonian",
+      "role": "levy",
+      "name": "Footman / Levy",
+      "hp": 72,
+      "armour": 5,
+      "resist": {
+        "fire": 0,
+        "cold": 0,
+        "lightning": 0,
+        "spirit": 0,
+        "poison": 0
+      },
+      "mass": 1,
+      "amber": 1,
+      "attack": {
+        "name": "Hatchet",
+        "type": "physical",
+        "raw": 10,
+        "period": 2.4,
+        "tell": 0.55
+      }
+    },
+    {
+      "id": "livonian.spear",
+      "faction": "livonian",
+      "role": "spear",
+      "name": "Spearman",
+      "hp": 103,
+      "armour": 15,
+      "resist": {
+        "fire": 0,
+        "cold": 5,
+        "lightning": 0,
+        "spirit": 0,
+        "poison": 0
+      },
+      "mass": 1,
+      "amber": 1,
+      "attack": {
+        "name": "Thrust",
+        "type": "physical",
+        "raw": 14,
+        "period": 3.2,
+        "tell": 0.8
+      }
+    },
+    {
+      "id": "livonian.bow",
+      "faction": "livonian",
+      "role": "bow",
+      "name": "Crossbowman",
+      "hp": 69,
+      "armour": 5,
+      "resist": {
+        "fire": 0,
+        "cold": 5,
+        "lightning": 0,
+        "spirit": 0,
+        "poison": 0
+      },
+      "mass": 1,
+      "amber": 1,
+      "attack": {
+        "name": "Bolt",
+        "type": "physical",
+        "raw": 12,
+        "period": 4.7,
+        "tell": 1.1
+      }
+    },
+    {
+      "id": "livonian.shield",
+      "faction": "livonian",
+      "role": "shield",
+      "name": "Shield Bearer",
+      "hp": 142,
+      "armour": 30,
+      "resist": {
+        "fire": 5,
+        "cold": 5,
+        "lightning": -10,
+        "spirit": 0,
+        "poison": 5
+      },
+      "mass": 2,
+      "amber": 2,
+      "attack": {
+        "name": "Bash",
+        "type": "physical",
+        "raw": 11,
+        "period": 3.6,
+        "tell": 0.7,
+        "frontReductionPct": 25
+      }
+    },
+    {
+      "id": "livonian.knight",
+      "faction": "livonian",
+      "role": "knight",
+      "name": "Brother Knight",
+      "hp": 210,
+      "armour": 40,
+      "resist": {
+        "fire": 10,
+        "cold": 5,
+        "lightning": -10,
+        "spirit": 5,
+        "poison": 10
+      },
+      "mass": 2,
+      "amber": 3,
+      "attack": {
+        "name": "Sword cut",
+        "type": "physical",
+        "raw": 21,
+        "period": 4.2,
+        "tell": 0.9
+      }
+    },
+    {
+      "id": "livonian.banner",
+      "faction": "livonian",
+      "role": "banner",
+      "name": "Standard Bearer",
+      "hp": 275,
+      "armour": 25,
+      "resist": {
+        "fire": 5,
+        "cold": 10,
+        "lightning": -5,
+        "spirit": 10,
+        "poison": 0
+      },
+      "mass": 2,
+      "amber": 4,
+      "attack": {
+        "name": "Staff strike",
+        "type": "physical",
+        "raw": 13,
+        "period": 5.2,
+        "tell": 1.25
+      }
+    },
+    {
+      "id": "livonian.priest",
+      "faction": "livonian",
+      "role": "priest",
+      "name": "Priest",
+      "hp": 96,
+      "armour": 5,
+      "resist": {
+        "fire": 10,
+        "cold": 0,
+        "lightning": 5,
+        "spirit": 20,
+        "poison": 0
+      },
+      "mass": 1,
+      "amber": 2,
+      "attack": {
+        "name": "Rebuke",
+        "type": "spirit",
+        "raw": 11,
+        "period": 6.4,
+        "tell": 1.6,
+        "heal": 25,
+        "targets": 1,
+        "charges": 1
+      }
+    },
+    {
+      "id": "livonian.marshal",
+      "faction": "livonian",
+      "role": "marshal",
+      "name": "Marshal",
+      "hp": 385,
+      "armour": 35,
+      "resist": {
+        "fire": 10,
+        "cold": 10,
+        "lightning": -10,
+        "spirit": 10,
+        "poison": 10
+      },
+      "mass": 3,
+      "amber": 6,
+      "attack": {
+        "name": "Mace",
+        "type": "physical",
+        "raw": 23,
+        "period": 5.5,
+        "tell": 1.35
+      }
+    },
+    {
+      "id": "livonian.master",
+      "faction": "livonian",
+      "role": "master",
+      "name": "Master of Livonia",
+      "hp": 860,
+      "armour": 40,
+      "resist": {
+        "fire": 10,
+        "cold": 15,
+        "lightning": -10,
+        "spirit": 15,
+        "poison": 15
+      },
+      "mass": 3,
+      "amber": 10,
+      "attack": {
+        "name": "Sword sweep",
+        "type": "physical",
+        "raw": 28,
+        "period": 6.2,
+        "tell": 1.8
+      }
+    },
+    {
+      "id": "teutonic.levy",
+      "faction": "teutonic",
+      "role": "levy",
+      "name": "Footman / Levy",
+      "hp": 84,
+      "armour": 10,
+      "resist": {
+        "fire": 5,
+        "cold": 5,
+        "lightning": 0,
+        "spirit": 0,
+        "poison": 0
+      },
+      "mass": 1,
+      "amber": 1,
+      "attack": {
+        "name": "Hatchet",
+        "type": "physical",
+        "raw": 11,
+        "period": 2.7,
+        "tell": 0.55
+      }
+    },
+    {
+      "id": "teutonic.spear",
+      "faction": "teutonic",
+      "role": "spear",
+      "name": "Spearman",
+      "hp": 118,
+      "armour": 22,
+      "resist": {
+        "fire": 5,
+        "cold": 5,
+        "lightning": -5,
+        "spirit": 0,
+        "poison": 5
+      },
+      "mass": 1,
+      "amber": 2,
+      "attack": {
+        "name": "Thrust",
+        "type": "physical",
+        "raw": 15,
+        "period": 3.5,
+        "tell": 0.8
+      }
+    },
+    {
+      "id": "teutonic.bow",
+      "faction": "teutonic",
+      "role": "bow",
+      "name": "Crossbowman",
+      "hp": 80,
+      "armour": 10,
+      "resist": {
+        "fire": 0,
+        "cold": 5,
+        "lightning": 0,
+        "spirit": 5,
+        "poison": 0
+      },
+      "mass": 1,
+      "amber": 1,
+      "attack": {
+        "name": "Bolt",
+        "type": "physical",
+        "raw": 14,
+        "period": 5.1,
+        "tell": 1.1
+      }
+    },
+    {
+      "id": "teutonic.shield",
+      "faction": "teutonic",
+      "role": "shield",
+      "name": "Shield Bearer",
+      "hp": 168,
+      "armour": 40,
+      "resist": {
+        "fire": 10,
+        "cold": 5,
+        "lightning": -10,
+        "spirit": 5,
+        "poison": 5
+      },
+      "mass": 2,
+      "amber": 2,
+      "attack": {
+        "name": "Bash",
+        "type": "physical",
+        "raw": 12,
+        "period": 3.9,
+        "tell": 0.7,
+        "frontReductionPct": 35
+      }
+    },
+    {
+      "id": "teutonic.knight",
+      "faction": "teutonic",
+      "role": "knight",
+      "name": "Brother Knight",
+      "hp": 248,
+      "armour": 50,
+      "resist": {
+        "fire": 10,
+        "cold": 10,
+        "lightning": -15,
+        "spirit": 5,
+        "poison": 10
+      },
+      "mass": 2,
+      "amber": 3,
+      "attack": {
+        "name": "Sword cut",
+        "type": "physical",
+        "raw": 15,
+        "period": 4.9,
+        "tell": 0.9,
+        "secondRaw": 12,
+        "delay": 0.9
+      }
+    },
+    {
+      "id": "teutonic.banner",
+      "faction": "teutonic",
+      "role": "banner",
+      "name": "Standard Bearer",
+      "hp": 315,
+      "armour": 30,
+      "resist": {
+        "fire": 5,
+        "cold": 10,
+        "lightning": -5,
+        "spirit": 10,
+        "poison": 5
+      },
+      "mass": 2,
+      "amber": 4,
+      "attack": {
+        "name": "Staff strike",
+        "type": "physical",
+        "raw": 15,
+        "period": 5.6,
+        "tell": 1.25
+      }
+    },
+    {
+      "id": "teutonic.priest",
+      "faction": "teutonic",
+      "role": "priest",
+      "name": "Priest",
+      "hp": 110,
+      "armour": 8,
+      "resist": {
+        "fire": 10,
+        "cold": 5,
+        "lightning": 0,
+        "spirit": 25,
+        "poison": 5
+      },
+      "mass": 1,
+      "amber": 2,
+      "attack": {
+        "name": "Rebuke",
+        "type": "spirit",
+        "raw": 13,
+        "period": 7.2,
+        "tell": 1.6,
+        "heal": 16,
+        "targets": 3,
+        "charges": 1
+      }
+    },
+    {
+      "id": "teutonic.marshal",
+      "faction": "teutonic",
+      "role": "marshal",
+      "name": "Marshal",
+      "hp": 445,
+      "armour": 45,
+      "resist": {
+        "fire": 10,
+        "cold": 15,
+        "lightning": -10,
+        "spirit": 10,
+        "poison": 10
+      },
+      "mass": 3,
+      "amber": 6,
+      "attack": {
+        "name": "Mace",
+        "type": "physical",
+        "raw": 25,
+        "period": 5.9,
+        "tell": 1.35
+      }
+    },
+    {
+      "id": "teutonic.master",
+      "faction": "teutonic",
+      "role": "master",
+      "name": "Grand Master",
+      "hp": 990,
+      "armour": 50,
+      "resist": {
+        "fire": 15,
+        "cold": 15,
+        "lightning": -15,
+        "spirit": 15,
+        "poison": 15
+      },
+      "mass": 3,
+      "amber": 10,
+      "attack": {
+        "name": "Sword sweep",
+        "type": "physical",
+        "raw": 30,
+        "period": 6.7,
+        "tell": 1.8
+      }
+    },
+    {
+      "id": "night.wraith",
+      "faction": "night",
+      "role": "wraith",
+      "name": "Wraith",
+      "hp": 110,
+      "armour": 8,
+      "resist": {
+        "fire": -15,
+        "cold": 25,
+        "lightning": 0,
+        "spirit": 20,
+        "poison": 25
+      },
+      "mass": 1,
+      "amber": 2,
+      "attack": {
+        "name": "Reach",
+        "type": "spirit",
+        "raw": 12,
+        "period": 6,
+        "tell": 1,
+        "echoRaw": 7,
+        "echoType": "spirit",
+        "echoAt": [
+          1.1,
+          3.1
+        ],
+        "markSeconds": 4
+      }
+    },
+    {
+      "id": "night.vele",
+      "faction": "night",
+      "role": "vele",
+      "name": "Vėlė",
+      "hp": 81,
+      "armour": 0,
+      "resist": {
+        "fire": -10,
+        "cold": 25,
+        "lightning": 5,
+        "spirit": 15,
+        "poison": 20
+      },
+      "mass": 1,
+      "amber": 1,
+      "attack": {
+        "name": "Drifting hem",
+        "type": "cold",
+        "raw": 9,
+        "period": 4.2,
+        "tell": 1.2,
+        "slowPct": 20,
+        "slowSeconds": 2
+      }
+    },
+    {
+      "id": "night.kaukas",
+      "faction": "night",
+      "role": "kaukas",
+      "name": "Kaukas",
+      "hp": 76,
+      "armour": 10,
+      "resist": {
+        "fire": 0,
+        "cold": 10,
+        "lightning": 0,
+        "spirit": 5,
+        "poison": 15
+      },
+      "mass": 1,
+      "amber": 1,
+      "attack": {
+        "name": "Bound",
+        "type": "physical",
+        "raw": 11,
+        "period": 3.4,
+        "tell": 0.75,
+        "slowPct": 15,
+        "slowSeconds": 1.5
+      }
+    },
+    {
+      "id": "night.zaltys",
+      "faction": "night",
+      "role": "zaltys",
+      "name": "Žaltys",
+      "hp": 94,
+      "armour": 12,
+      "resist": {
+        "fire": 5,
+        "cold": -15,
+        "lightning": 0,
+        "spirit": 10,
+        "poison": 25
+      },
+      "mass": 1,
+      "amber": 2,
+      "attack": {
+        "name": "Lunge",
+        "type": "physical",
+        "raw": 14,
+        "period": 4.1,
+        "tell": 0.85,
+        "slowPct": 25,
+        "slowSeconds": 1.5
+      }
+    },
+    {
+      "id": "plague.sheet",
+      "faction": "plague",
+      "role": "sheet",
+      "name": "The Sheet Keeper",
+      "hp": 320,
+      "armour": 10,
+      "resist": {
+        "fire": -15,
+        "cold": 10,
+        "lightning": 5,
+        "spirit": 20,
+        "poison": 45
+      },
+      "mass": 2,
+      "amber": 5,
+      "attack": {
+        "name": "Linen strip",
+        "type": "poison",
+        "raw": 10,
+        "period": 6.5,
+        "tell": 1.55,
+        "sickness": true,
+        "patches": 1,
+        "life": 4
+      }
+    },
+    {
+      "id": "plague.grain",
+      "faction": "plague",
+      "role": "grain",
+      "name": "The Grain Widow",
+      "hp": 290,
+      "armour": 15,
+      "resist": {
+        "fire": -10,
+        "cold": 5,
+        "lightning": 0,
+        "spirit": 15,
+        "poison": 40
+      },
+      "mass": 2,
+      "amber": 5,
+      "attack": {
+        "name": "Seed patch",
+        "type": "poison",
+        "raw": 9,
+        "period": 7.1,
+        "tell": 1.4,
+        "sickness": true,
+        "patches": 3,
+        "life": 5
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "song",
+      "name": "Sutartinė",
+      "raw": 60,
+      "period": 3,
+      "type": "spirit",
+      "stagger": 0,
+      "originalRaw": 60,
+      "originalPeriod": 3,
+      "effect": "A ring expands at 4 tiles/s to radius 9. From level 2, answer from your new position after 1 s. Each front hits each foe once. A crossing staggers."
+    },
+    {
+      "id": "hammer",
+      "name": "Hammer Blow",
+      "raw": 120,
+      "period": 2,
+      "type": "physical",
+      "stagger": 45,
+      "originalRaw": 120,
+      "originalPeriod": 2,
+      "effect": "Slam a 100° arc 3 tiles toward the nearest foe. Add 45 stagger. A collision, heavy blow or second skill can complete the stun."
+    },
+    {
+      "id": "sweep",
+      "name": "Boat Pole Sweep",
+      "raw": 85,
+      "period": 1.6,
+      "type": "physical",
+      "stagger": 0,
+      "originalRaw": 85,
+      "originalPeriod": 1.6,
+      "effect": "Face the densest pack within 4 tiles. Sweep 160°, shove 3 tiles. A wall or body collision inflicts 40 physical per mass and 60 stagger."
+    },
+    {
+      "id": "altar",
+      "name": "Aukuras",
+      "raw": 32,
+      "period": 4,
+      "type": "fire",
+      "stagger": 0,
+      "originalRaw": 32,
+      "originalPeriod": 4,
+      "effect": "Set a fire under the nearest pack for 5 s. Radius 3, hit once per second and burn. Two fires maximum. Overlap refreshes burn."
+    },
+    {
+      "id": "swarm",
+      "name": "Angry Swarm",
+      "raw": 20,
+      "period": 3,
+      "type": "physical",
+      "stagger": 0,
+      "originalRaw": 18,
+      "originalPeriod": 3,
+      "effect": "Send three bees after the nearest marked foe, otherwise the nearest. Each stings once per second for 4 s and poisons. Six living bees per skill."
+    },
+    {
+      "id": "spear",
+      "name": "Spear Thrust",
+      "raw": 95,
+      "period": 1.3,
+      "type": "physical",
+      "stagger": 35,
+      "originalRaw": 95,
+      "originalPeriod": 1.3,
+      "effect": "Thrust 5 tiles through three enemies in your last movement direction. Add 35 stagger and one impale each. Aim at nearest if stationary."
+    },
+    {
+      "id": "omen",
+      "name": "Omens",
+      "raw": 58,
+      "period": 2.7,
+      "type": "spirit",
+      "stagger": 0,
+      "originalRaw": 40,
+      "originalPeriod": 3.6,
+      "effect": "Mark and curse the strongest foe within 10 tiles and two neighbours. Their next direct hit taken within 4 s deals 30 extra spirit damage once."
+    },
+    {
+      "id": "bow",
+      "name": "Hunting Bow",
+      "raw": 90,
+      "period": 1.9,
+      "type": "physical",
+      "stagger": 0,
+      "originalRaw": 90,
+      "originalPeriod": 2,
+      "effect": "Shoot the closest marked foe within 15 tiles, otherwise the nearest. Consume a mark for 50% more damage. Stops at the first body."
+    },
+    {
+      "id": "eye",
+      "name": "Evil Eye",
+      "raw": 76,
+      "period": 1.8,
+      "type": "spirit",
+      "stagger": 0,
+      "originalRaw": 55,
+      "originalPeriod": 2.4,
+      "effect": "Curse and poison the highest-health enemy within 9 tiles. If it dies cursed, pass one curse to two nearby foes once."
+    },
+    {
+      "id": "fork",
+      "name": "Pitchfork",
+      "raw": 65,
+      "period": 1.1,
+      "type": "physical",
+      "stagger": 0,
+      "originalRaw": 65,
+      "originalPeriod": 1.1,
+      "effect": "Jab a 3-tile line at the nearest enemy. The outer tines push one neighbour each by 2 tiles. The centre hit doubles against pinned foes."
+    },
+    {
+      "id": "jar",
+      "name": "Rain Jar",
+      "raw": 35,
+      "period": 3.2,
+      "type": "physical",
+      "stagger": 0,
+      "originalRaw": 35,
+      "originalPeriod": 3.2,
+      "effect": "Throw at a group within 10 tiles. Shatter on impact, leaving a radius 3 puddle for 4 s. The splash wets before damage."
+    },
+    {
+      "id": "drum",
+      "name": "Wake Drum",
+      "raw": 45,
+      "period": 3,
+      "type": "spirit",
+      "stagger": 55,
+      "originalRaw": 45,
+      "originalPeriod": 3,
+      "effect": "Two beats 1 s apart send the same fronts as the song from your feet. Each adds 55 stagger. The pair can cross even at level 1."
+    }
+  ],
+  "supports": [
+    {
+      "id": "split",
+      "name": "Fork",
+      "fit": [
+        "projectile"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "Split on the first hit into two 55% shots at fresh targets.",
+      "cost": "The original shot ends there.",
+      "group": "path",
+      "family": "Flight"
+    },
+    {
+      "id": "pierce",
+      "name": "Pierce",
+      "fit": [
+        "projectile"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "Pass through three more bodies.",
+      "cost": "Lose 15% damage per body crossed.",
+      "group": "path",
+      "family": "Flight"
+    },
+    {
+      "id": "chain",
+      "name": "Chain",
+      "fit": [
+        "projectile"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "Bounce twice to new foes within 5 tiles.",
+      "cost": "Each jump retains 70% of the previous hit.",
+      "group": "path",
+      "family": "Flight"
+    },
+    {
+      "id": "orbit",
+      "name": "Orbit",
+      "fit": [
+        "projectile"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "Circle the caster at radius 3 for 2 s, hitting each target once.",
+      "cost": "Lose straight flight.",
+      "group": "path",
+      "family": "Flight"
+    },
+    {
+      "id": "homing",
+      "name": "Homing",
+      "fit": [
+        "projectile",
+        "minion"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "Seek marked enemies first and bend toward them each tick.",
+      "cost": "20% slower flight or pursuit.",
+      "group": "",
+      "family": "Flight"
+    },
+    {
+      "id": "volley",
+      "name": "Volley",
+      "fit": [
+        "projectile"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "Launch two extra shots at ±18°. One direct hit per target per volley.",
+      "cost": "Each shot deals 60%.",
+      "group": "",
+      "family": "Flight"
+    },
+    {
+      "id": "return",
+      "name": "Barbed Return",
+      "fit": [
+        "projectile"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "Retrace flight once after expiry. Return hits for 50% and pins for 1 s.",
+      "cost": "Outward shots deal 15% less.",
+      "group": "path",
+      "family": "Flight"
+    },
+    {
+      "id": "after",
+      "name": "Aftershock",
+      "fit": [
+        "impact"
+      ],
+      "needs": [],
+      "gives": [
+        "aftershock"
+      ],
+      "effect": "Repeat the footprint at its original location after 0.6 s for 60% damage and stagger.",
+      "cost": "10% longer interval.",
+      "group": "",
+      "family": "Impact"
+    },
+    {
+      "id": "heavy",
+      "name": "Heavy Impact",
+      "fit": [
+        "impact"
+      ],
+      "needs": [],
+      "gives": [
+        "stun"
+      ],
+      "effect": "Add 60 stagger to the initial blow. Reaching 100 stuns immediately.",
+      "cost": "25% longer interval.",
+      "group": "",
+      "family": "Impact"
+    },
+    {
+      "id": "fracture",
+      "name": "Fracture",
+      "fit": [
+        "impact"
+      ],
+      "needs": [
+        "+stun"
+      ],
+      "gives": [
+        "break"
+      ],
+      "effect": "Against a stunned target, remove its remaining armour after damage. A positive-to-zero change counts once.",
+      "cost": "10% less hit damage.",
+      "group": "",
+      "family": "Impact"
+    },
+    {
+      "id": "shards",
+      "name": "Shrapnel",
+      "fit": [
+        "*"
+      ],
+      "needs": [
+        "break"
+      ],
+      "gives": [
+        "fragment"
+      ],
+      "effect": "On breaking armour fire three physical shards at nearby foes, each at 35% power.",
+      "cost": "Lose 15% direct damage.",
+      "group": "",
+      "family": "Impact"
+    },
+    {
+      "id": "echo",
+      "name": "Echo",
+      "fit": [
+        "*"
+      ],
+      "needs": [
+        "fragment"
+      ],
+      "gives": [],
+      "effect": "Repeat each secondary projectile once after 0.25 s at 60% of its power.",
+      "cost": "Original fragments deal 15% less.",
+      "group": "",
+      "family": "Impact"
+    },
+    {
+      "id": "ram",
+      "name": "Battering Ram",
+      "fit": [
+        "impact"
+      ],
+      "needs": [],
+      "gives": [
+        "push",
+        "stun"
+      ],
+      "effect": "Push 3 extra tiles. Body and wall impacts add 60 stagger and 40 physical per mass once.",
+      "cost": "20% less direct damage.",
+      "group": "",
+      "family": "Impact"
+    },
+    {
+      "id": "skewer",
+      "name": "Iron Tines",
+      "fit": [
+        "melee",
+        "projectile"
+      ],
+      "needs": [
+        "physical"
+      ],
+      "gives": [
+        "impale"
+      ],
+      "effect": "Lodge an extra impale on hit. The next other direct hit rips it free.",
+      "cost": "10% less direct damage.",
+      "group": "",
+      "family": "Impact"
+    },
+    {
+      "id": "rain",
+      "name": "Raincaller",
+      "fit": [
+        "area"
+      ],
+      "needs": [],
+      "gives": [
+        "wet"
+      ],
+      "effect": "Before the primary hit, wet its footprint for 3 s. The original delivery still hits.",
+      "cost": "15% less hit damage.",
+      "group": "",
+      "family": "Storm"
+    },
+    {
+      "id": "bolt",
+      "name": "Perkūnas’ Favour",
+      "fit": [
+        "*"
+      ],
+      "needs": [
+        "physical"
+      ],
+      "gives": [
+        "lightning",
+        "shock"
+      ],
+      "effect": "Convert all base physical damage to lightning. Lightning hits shock.",
+      "cost": "Lose physical-only effects.",
+      "group": "element",
+      "family": "Storm"
+    },
+    {
+      "id": "conduct",
+      "name": "Conduction",
+      "fit": [
+        "*"
+      ],
+      "needs": [
+        "lightning",
+        "+wet"
+      ],
+      "gives": [],
+      "effect": "On first wet hit per cast, jump to up to three other wet targets within 5 tiles of the last. Each arc hits for 45% and shocks.",
+      "cost": "15% less hit damage.",
+      "group": "",
+      "family": "Storm"
+    },
+    {
+      "id": "charge",
+      "name": "Overcharge",
+      "fit": [
+        "*"
+      ],
+      "needs": [
+        "lightning"
+      ],
+      "gives": [
+        "charge"
+      ],
+      "effect": "On shocking grant one charge per target per cast, up to three. Includes arcs.",
+      "cost": "Shock expires 1 s sooner.",
+      "group": "",
+      "family": "Storm"
+    },
+    {
+      "id": "release",
+      "name": "Discharge",
+      "fit": [
+        "*"
+      ],
+      "needs": [
+        "charge"
+      ],
+      "gives": [],
+      "effect": "At three charges consume them and burst for 150% lightning in radius 3. Cannot charge.",
+      "cost": "10% longer interval.",
+      "group": "",
+      "family": "Storm"
+    },
+    {
+      "id": "frost",
+      "name": "Winter Debt",
+      "fit": [
+        "*"
+      ],
+      "needs": [
+        "physical"
+      ],
+      "gives": [
+        "cold"
+      ],
+      "effect": "Convert base physical to cold. Freeze wet infantry for 1 s.",
+      "cost": "Lose physical-only effects.",
+      "group": "element",
+      "family": "Storm"
+    },
+    {
+      "id": "thunder",
+      "name": "Perkūnija",
+      "fit": [
+        "wave"
+      ],
+      "needs": [],
+      "gives": [
+        "shock"
+      ],
+      "effect": "Every third primary front calls one 100% lightning strike on the first enemy hit. It shocks.",
+      "cost": "Each front deals 15% less.",
+      "group": "",
+      "family": "Storm"
+    },
+    {
+      "id": "aidas",
+      "name": "Aidas",
+      "fit": [
+        "wave"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "Return the first front at half power. May mark again. Return cannot cross.",
+      "cost": "Outgoing call deals 20% less.",
+      "group": "",
+      "family": "Chorus"
+    },
+    {
+      "id": "darna",
+      "name": "Darnumas",
+      "fit": [
+        "wave"
+      ],
+      "needs": [
+        "crossing"
+      ],
+      "gives": [],
+      "effect": "A crossing refunds both damage penalties as bonus damage and adds one full hit.",
+      "cost": "Unpaired hits deal 20% less.",
+      "group": "",
+      "family": "Chorus"
+    },
+    {
+      "id": "slow",
+      "name": "Ilgesys",
+      "fit": [
+        "wave",
+        "area"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "Slow those hit by 30% for 1 s.",
+      "cost": "Lose 2 tiles of reach or 25% zone radius.",
+      "group": "",
+      "family": "Chorus"
+    },
+    {
+      "id": "confuse",
+      "name": "Disonansas",
+      "fit": [
+        "wave"
+      ],
+      "needs": [
+        "crossing"
+      ],
+      "gives": [],
+      "effect": "A crossing turns the next infantry attack against a neighbour within 2 s.",
+      "cost": "Replaces the normal crossing stagger.",
+      "group": "",
+      "family": "Chorus"
+    },
+    {
+      "id": "choir",
+      "name": "Vėlių choras",
+      "fit": [
+        "wave"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "A stationary shade repeats the call from the previous origin at 45% power. One shade. No extra crossing.",
+      "cost": "First cast leaves only the anchor.",
+      "group": "",
+      "family": "Chorus"
+    },
+    {
+      "id": "silence",
+      "name": "Tyla",
+      "fit": [
+        "wave",
+        "area"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "Bank every third primary cast. Add 160% of it to the next primary hit per target.",
+      "cost": "The banked cast deals no damage and is lost at scene end.",
+      "group": "",
+      "family": "Chorus"
+    },
+    {
+      "id": "toll",
+      "name": "Buried Bell",
+      "fit": [
+        "impact"
+      ],
+      "needs": [
+        "aftershock",
+        "+crossing"
+      ],
+      "gives": [],
+      "effect": "Hold one aftershock. The next crossing anywhere releases it under that enemy at 140% of stored power.",
+      "cost": "Expires after 4 s. A new deposit replaces the old one.",
+      "group": "",
+      "family": "Chorus"
+    },
+    {
+      "id": "widen",
+      "name": "Open Ground",
+      "fit": [
+        "area"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "Gain 45% radius or arc reach.",
+      "cost": "25% less damage.",
+      "group": "width",
+      "family": "Hearth"
+    },
+    {
+      "id": "focus",
+      "name": "Narrow Gate",
+      "fit": [
+        "area"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "Gain 50% hit damage.",
+      "cost": "35% smaller radius or reach.",
+      "group": "width",
+      "family": "Hearth"
+    },
+    {
+      "id": "hive",
+      "name": "Brood Comb",
+      "fit": [
+        "minion"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "Two additional bees per cast. Raise the skill cap by two.",
+      "cost": "Each sting deals 20% less.",
+      "group": "",
+      "family": "Hearth"
+    },
+    {
+      "id": "wax",
+      "name": "Burning Wax",
+      "fit": [
+        "minion"
+      ],
+      "needs": [],
+      "gives": [
+        "burn"
+      ],
+      "effect": "Stings burn. Each bee leaves one 60% fire burst on expiry or sacrifice.",
+      "cost": "Bees live 1 s less.",
+      "group": "",
+      "family": "Hearth"
+    },
+    {
+      "id": "tithe",
+      "name": "Living Tithe",
+      "fit": [
+        "minion"
+      ],
+      "needs": [],
+      "gives": [
+        "sacrifice"
+      ],
+      "effect": "Every 2 s consume the oldest bee for an 80% spirit burst at its position.",
+      "cost": "Costs one real bee. No amber or offering.",
+      "group": "",
+      "family": "Hearth"
+    },
+    {
+      "id": "heir",
+      "name": "Inheritance",
+      "fit": [
+        "minion"
+      ],
+      "needs": [
+        "+curse"
+      ],
+      "gives": [],
+      "effect": "On cursed enemy death, redirect the nearest bee to its killer’s next target with +2 s life and 50% extra sting damage.",
+      "cost": "Each bee can inherit once. Base life falls by 1 s.",
+      "group": "",
+      "family": "Hearth"
+    },
+    {
+      "id": "coals",
+      "name": "Walking Coals",
+      "fit": [
+        "zone",
+        "area"
+      ],
+      "needs": [],
+      "gives": [
+        "burn"
+      ],
+      "effect": "Ignite an enemy on the first hit and leave a radius 2 fire patch for 2 s, once per cast.",
+      "cost": "Fire patches deal 25% per second. Direct hits lose 15%.",
+      "group": "",
+      "family": "Hearth"
+    },
+    {
+      "id": "blood",
+      "name": "Blood Price",
+      "fit": [
+        "*"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "Gain 40% hit damage when paid.",
+      "cost": "Spend 3% maximum HP on cast. At or below cost skip both cost and bonus.",
+      "group": "",
+      "family": "Debt"
+    },
+    {
+      "id": "bleed",
+      "name": "Serration",
+      "fit": [
+        "melee",
+        "projectile"
+      ],
+      "needs": [
+        "physical"
+      ],
+      "gives": [
+        "bleed"
+      ],
+      "effect": "Apply bleed. A moving victim takes twice its normal bleed damage.",
+      "cost": "15% less hit damage.",
+      "group": "",
+      "family": "Debt"
+    },
+    {
+      "id": "plague",
+      "name": "Black Honey",
+      "fit": [
+        "hex",
+        "minion"
+      ],
+      "needs": [],
+      "gives": [
+        "poison"
+      ],
+      "effect": "Apply two poison stacks per hit. At five stacks slow by 40%.",
+      "cost": "20% less direct damage.",
+      "group": "",
+      "family": "Debt"
+    },
+    {
+      "id": "wake",
+      "name": "Last Word",
+      "fit": [
+        "*"
+      ],
+      "needs": [
+        "+curse"
+      ],
+      "gives": [],
+      "effect": "On killing a cursed foe, deal a 70% spirit pulse around the corpse once per cast.",
+      "cost": "10% less direct damage.",
+      "group": "",
+      "family": "Debt"
+    },
+    {
+      "id": "mark",
+      "name": "Red Thread",
+      "fit": [
+        "*"
+      ],
+      "needs": [],
+      "gives": [
+        "mark"
+      ],
+      "effect": "Mark the first two targets per primary cast for the bow or seeking attacks.",
+      "cost": "10% less hit damage.",
+      "group": "",
+      "family": "Debt"
+    },
+    {
+      "id": "crit",
+      "name": "Flint",
+      "fit": [
+        "*"
+      ],
+      "needs": [],
+      "gives": [
+        "fragment"
+      ],
+      "effect": "Every fourth primary cast that connects is a critical for 150% and fires two 30% physical shards from its first target.",
+      "cost": "Other casts deal 10% less.",
+      "group": "",
+      "family": "Debt"
+    },
+    {
+      "id": "haste",
+      "name": "Hasty Hands",
+      "fit": [
+        "projectile",
+        "melee",
+        "hex",
+        "minion"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "Shorten the interval by 30%.",
+      "cost": "25% less hit damage. Summon caps still apply.",
+      "group": "",
+      "family": "Debt"
+    }
+  ]
+}

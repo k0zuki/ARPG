@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+{"foes":300,"fronts":4,"hits":5670,"p50_us":127,"p95_us":214,"p99_us":370,"steps":1800}
+{"foes":600,"fronts":12,"hits":34624,"p50_us":658,"p95_us":907,"p99_us":1252,"steps":1800}
+{"foes":1200,"fronts":24,"hits":138757,"p50_us":2507,"p95_us":3053,"p99_us":4485,"steps":1800}
+{"foes":300,"fronts":4,"hits":5670,"p50_us":127,"p95_us":185,"p99_us":281,"steps":1800}
+{"foes":600,"fronts":12,"hits":34624,"p50_us":645,"p95_us":822,"p99_us":1291,"steps":1800}
+{"foes":1200,"fronts":24,"hits":138757,"p50_us":2546,"p95_us":3270,"p99_us":5667,"steps":1800}
+{"foes":300,"fronts":4,"hits":5670,"p50_us":128,"p95_us":157,"p99_us":211,"steps":1800}
+{"foes":600,"fronts":12,"hits":34624,"p50_us":642,"p95_us":761,"p99_us":1013,"steps":1800}
+{"foes":1200,"fronts":24,"hits":138757,"p50_us":2455,"p95_us":2825,"p99_us":3432,"steps":1800}

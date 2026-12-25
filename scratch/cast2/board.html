@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>VELNIO NEŠTI  /  The cast</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:Ink;src:url('@@serif@@')}
+@font-face{font-family:Small;src:url('@@sans@@')}
+:root{color-scheme:dark;--bone:#f1e3c9;--brass:#d9a25d;--rule:#675639;--grey:#adb3a7}
+*{box-sizing:border-box}
+body{margin:0;background:#0a1012;color:var(--bone);font:16px/1.5 Ink,Georgia,serif}
+main{width:min(100%,1700px);margin:auto;padding:0 2.45vw 2.1vw;container-type:inline-size}
+header,nav,h1,.bottom,.row{display:flex;align-items:center}
+header{height:6.3cqw;min-height:77px;justify-content:space-between;border-bottom:1px solid #6d593a8c;margin-bottom:1.55cqw}
+h1{font:normal clamp(17px,1.52cqw,38px) Ink,serif;letter-spacing:.18em;gap:.8em;margin:0}
+svg{width:1.52em;height:1.52em;stroke:var(--brass);stroke-width:1.45;fill:none}
+.place,.eyebrow,nav button,.small,.back,.index{font:12px Small,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.place{border-left:1px solid var(--rule);padding:.25em 0 .25em 1.65em;margin-left:.4em;font-size:clamp(10px,.8cqw,15px);color:var(--brass)}
+button{cursor:pointer;background:none;color:inherit;border:0;margin:0;padding:0;font:inherit}
+button:focus-visible{outline:2px solid #feb85f;outline-offset:3px}
+nav{gap:2.1cqw}nav button{padding:1em .12em .85em;border-bottom:2px solid transparent;color:#babeb2;font-size:clamp(10px,.78cqw,14px)}
+nav button[aria-pressed=true]{color:var(--brass);border-color:var(--brass)}
+button:hover{color:#ffd595}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1cqw}
+.card{position:relative;display:block;aspect-ratio: .738;overflow:hidden;text-align:left;background:#151d1e;isolation:isolate;box-shadow:inset 0 0 0 1px #fff3}
+.photo{position:absolute;inset:0;width:100%;height:90%;object-fit:cover;z-index:-3;object-position:var(--face) top}
+.fall,.card:after{position:absolute;content:'';inset:0;pointer-events:none}
+.fall{z-index:-1;background:linear-gradient(to bottom,transparent 30%,#0610111f 48%,#070f12a3 66%,#080e10f9 83%,#0d1516)}
+.card:after{box-shadow:inset 0 0 0 1px #cba77748}
+.card:hover:after{box-shadow:inset 0 0 0 2px var(--brass)}
+.unit{object-fit:contain;object-position:center bottom;position:absolute;width:37%;height:38%;bottom:16.5%;left:0%;filter:drop-shadow(0 3px 4px #01080a) drop-shadow(0 0 8px #030809c9)}
+.grid:not(.figures) .card:nth-child(7) .unit{left:auto;right:0}
+.label{position:absolute;bottom:0;left:0;width:100%;text-align:center;display:flex;flex-direction:column;justify-content:center;height:16%;line-height:1.2;font-size:1.36cqw;white-space:nowrap;letter-spacing:-.02em;color:#f5e5c4}
+.label:before{content:'';position:absolute;top:-.4cqw;width:82%;left:9%;height:1px;background:linear-gradient(90deg,transparent,#a98751 47%,#a98751 53%,transparent)}
+.figures .card{background:radial-gradient(ellipse at 50% 45%,#344043,#172224 59%,#0c1415 100%);aspect-ratio:.816}
+.figures .photo,.figures .fall{display:none}
+.figures .unit{width:100%;left:0%;height:78.5%;bottom:19.2%;filter:drop-shadow(0 3px 2px #091111b0)}
+.bottom{justify-content:space-between;gap:12px;color:#abb3a9;font:14px/1.5 Arial,sans-serif;margin:1.05cqw 0 0}
+.small{color:#b79160;font-size:11px}
+.plate{position:relative;aspect-ratio:16/9;overflow:hidden;isolation:isolate;outline:1px solid #85704e65;background:#0b1415}
+.plate>img,.plate>canvas,.veil{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover}
+.veil{background:linear-gradient(90deg,#050e10e3,#07101384 26%,transparent 53%);z-index:-1}
+.left{position:absolute;inset:9% auto 5% 2%;width:32%;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3cqw}
+.left .eyebrow{font-size:.92cqw;color:var(--brass)}
+.left h2{margin:0;font:3.1cqw/1.25 Ink,serif;max-width:100%;text-wrap:balance;letter-spacing:-.04em}
+#model{object-fit:contain;width:99%;height:60%;filter:drop-shadow(0 5px 5px #000b)}
+.row{gap:1.4em}
+.back{color:var(--brass);font-size:12px}
+.turn{font-size:22px;border:1px solid #856e4c84;padding:3px 13px 6px;line-height:1.2}
+.index{color:var(--grey)}
+[hidden]{display:none!important}
+@media(min-width:1051px) and (max-width:1290px){.label{font-size:1.46cqw}}
+@media(max-width:1050px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.35cqw}.label{font-size:2.28cqw}
+ .place{display:none}.eyebrow,.small{font-size:10px}
+}
+@media(max-width:650px){
+ main{padding:0 3vw 4vw}header{flex-direction:column;justify-content:space-evenly;min-height:102px;height:auto;margin-bottom:3vw}
+ nav{width:100%;justify-content:space-around}nav button{font-size:10.5px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.2vw}.label{font-size:3.38cqw}
+ .bottom{font-size:12px;margin-top:12px}.bottom .small{display:none}.turn{padding:5px 12px}.row{gap:8px}.index{font-size:10px}
+ .left{inset:2% auto 3% 3%}.left .eyebrow{font-size:1.5cqw}.left h2{font-size:3.7cqw}
+ .back{font-size:10.5px}
+}
+</style></head>
+<body><main id="folio">
+<header><h1><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 1 35 18 18 35 1 18Z M18 6 30 18 18 30 6 18Z M18 12 24 18 18 24 12 18Z M5 5l8 8m10 10 8 8M5 31l8-8m10-10 8-8"/></svg>VELNIO NEŠTI <span class="place">Žemaitija &nbsp; / &nbsp; 1259</span></h1>
+<nav aria-label="Cast views"><button>Portraits</button><button>Figures</button><button>At the ford</button></nav></header>
+<section class="grid" id="cast" aria-label="The ten playable characters"></section>
+<section class="plate" id="fordview" hidden><canvas width="1280" height="720" id="stage" aria-label="All ten heroes shown in the alder clearing"></canvas></section>
+<section class="plate" id="detail" hidden><img id="scene" alt=""><div class="veil"></div>
+<div class="left"><div class="eyebrow">Žemaitija &nbsp; / &nbsp; 1259</div><h2 id="who"></h2><canvas id="model" width="600" height="690"></canvas></div></section>
+<div class="bottom" id="info"><span id="hint">Select a character to see both designs.</span><span class="small">Character studies &nbsp; / &nbsp; Second edition</span></div>
+<div class="bottom" id="choose" hidden><button class="back" onclick="view(prev)">← &nbsp; All characters</button><div class="row"><span id="count" class="index"></span><button aria-label="Previous hero" class="turn" onclick="select(cur-1)">←</button><button aria-label="Next hero" class="turn" onclick="select(cur+1)">→</button></div></div>
+</main>
+<script>
+const data=@@cast@@;
+const id=x=>document.getElementById(x);
+const images=@@pics@@;
+const load=s=>{let im=new Image();im.src=s;return im};
+const art=images.map(load);
+const names=data.map(d=>d.name);
+const nav=Array.from(document.querySelectorAll('nav button'));
+let cur=0,mode=0,prev=0;
+function view(n){
+ mode=n;prev=n;id('cast').hidden=n>1;id('cast').classList.toggle('figures',n===1);
+ id('detail').hidden=true;id('info').hidden=false;id('choose').hidden=true;id('fordview').hidden=n!==2;
+ id('hint').textContent=n===2?'Gameplay scale study at 1280 × 720. Select a figure for the portrait.':'Select a character to see both designs.';
+ nav.forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)));
+}
+nav.forEach((b,i)=>b.onclick=()=>view(i));
+function figure(g,i,x,y,height){
+ const d=data[i],pic=art[d.sheet],z=height/(d.sheet===15?(i===5?966:885):d.sheet===16?(i===7?900:964):900);
+ g.save();g.translate(x-d.centre*z,y-d.foot*z);g.scale(z,z);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+ g.beginPath();const edge=(v,j)=>typeof v==='number'?v:v[j];for(let j=0;j<Math.ceil(pic.naturalHeight/80);j++){let l=edge(d.left,j),r=edge(d.right,j);g.rect(l,j*80,r-l,80.4)}
+ g.clip();g.drawImage(pic,0,0);g.restore()
+}
+function solo(canvas,i){
+ const g=canvas.getContext('2d');g.clearRect(0,0,600,690);
+ const height=Math.min(635,500*900/data[i].width);
+ figure(g,i,300,662,height)
+}
+function select(i){
+ cur=(i+10)%10;mode=3;id('cast').hidden=true;id('info').hidden=true;id('fordview').hidden=true;
+ id('choose').hidden=false;id('detail').hidden=false;
+ id('scene').src=art[cur].src;id('scene').alt=names[cur];id('who').textContent=names[cur];id('count').textContent=String(cur+1).padStart(2,'0')+' / 10';
+ solo(id('model'),cur);nav.forEach(b=>b.setAttribute('aria-pressed','false'));window.scrollTo(0,0)
+}
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.key==='Escape')view(prev);
+ if(e.key==='ArrowRight')select(mode===3?cur+1:0);
+ if(e.key==='ArrowLeft')select(mode===3?cur-1:9);
+});
+data.forEach((d,i)=>{
+ const b=document.createElement('button');b.className='card';b.style.setProperty('--face',d.focus+'%');
+ let portrait=art[i];portrait.className='photo';portrait.alt='';
+ b.append(portrait);b.insertAdjacentHTML('beforeend','<div class="fall"></div><canvas class="unit" width="600" height="690"></canvas><div class="label">'+d.name+'</div>');
+ b.onclick=()=>select(i);id('cast').append(b);
+});
+function drawFord(){
+ const g=id('stage').getContext('2d');g.drawImage(art[14],0,0,1280,720);
+ let edge=g.createRadialGradient(640,365,160,640,365,760);edge.addColorStop(0,'#05101313');edge.addColorStop(1,'#040b10b0');g.fillStyle=edge;g.fillRect(0,0,1280,720);
+ g.textAlign='center';g.fillStyle='#eddbba';g.font='23px Ink';g.shadowColor='#080c0f';g.shadowBlur=6;
+ g.fillText('Alder Ford',640,59);g.shadowBlur=0;
+ data.forEach((d,i)=>{
+  let x=178+(i%5)*231,y=i<5?273:523;
+  g.save();g.fillStyle='#060b0dd6';g.beginPath();g.ellipse(x,y,29,8,0,0,2*Math.PI);g.fill();g.strokeStyle='#e2c99eaa';g.stroke();
+  g.shadowColor='#e1bb80';g.shadowOffsetX=-.8;g.shadowOffsetY=-.8;g.filter='brightness(1.23)';
+  figure(g,i,x,y,d.size);g.restore();
+  g.font='16px Ink';let w=g.measureText(d.name).width+26;
+  g.fillStyle='#070f12d9';g.fillRect(x-w/2,y+20,w,35);g.fillStyle='#f4e5c9';g.fillText(d.name,x,y+43)
+ })
+}
+id('stage').onclick=e=>{let b=e.target.getBoundingClientRect(),x=(e.clientX-b.left)*1280/b.width,y=(e.clientY-b.top)*720/b.height;
+ const col=Math.round((x-178)/231);if(col>=0&&col<5&&y>125&&y<625)select(col+(y>383?5:0))}
+id('stage').style.cursor='pointer';
+view(0);
+window.loaded=Promise.all([...art.map(im=>im.decode()),document.fonts.load('16px Ink'),document.fonts.load('12px Small')]).then(()=>{
+ document.querySelectorAll('.unit').forEach(s=>s.getContext('2d').clearRect(0,0,600,690));document.querySelectorAll('.unit').forEach(solo);drawFord()
+})
+</script>
+<!-- @@license@@ --></body></html>

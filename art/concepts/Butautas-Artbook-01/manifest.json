@@ -1,0 +1,405 @@
+{
+  "order": "Director request · Butautas of the Village. Character Studies 10 with all twelve basic weapons and rites, current weapon corrections and matching gameplay art. Use the same book and B scale as the previous delivery.",
+  "subject": "Butautas of the Village",
+  "status": "PROPOSED",
+  "scope": "Eight plates, four expressions, 72 poses and a separate pitchfork study. B scale only. No engine changes.",
+  "definingFeature": "APPROVED · Use B scale only and avoid a stock peasant caricature. PROPOSED · Swept hair tied low, a narrow moustache, an oat tunic with woven bands, folded rust wool and a two-ended red sash. His raised eyebrow and sidelong glance suggest he has heard this story before.",
+  "sources": {
+    "main": "46ccade481db91932057cab2ea2a5420d56121b4",
+    "previous": {
+      "revision": "f245b4ab3228b1e84214040b516c2d0bb5954d7c",
+      "folder": "art/concepts/Ragana-Artbook-01",
+      "use": "Previous layout, B pose conventions and thorn spindle."
+    },
+    "bow": {
+      "revision": "28e134e4641e297462715c8b749616fd5f371fb2",
+      "folder": "art/concepts/Austeja-Artbook-01",
+      "use": "Previous layout, B pose conventions and bow corrections."
+    },
+    "omens": {
+      "revision": "57f2cdb762f47d2ccb2722d6db48ba1d2b0d0aab",
+      "folder": "art/concepts/Rimgaila-Artbook-01",
+      "use": "Previous layout, hand positions for Omens and pose conventions."
+    },
+    "portrait": "art/concepts/Cast-II/Portraits/10-Butautas.png",
+    "clothing": "art/concepts/Cast-II/Figures/10-Butautas.png",
+    "currentSprites": "art/source/Butautas-01",
+    "herkus": {
+      "revision": "239d9c1dc6a064088d01ba0cd9d5727a6a685006",
+      "folder": "art/concepts/Herkus-Artbook-01",
+      "use": "Eight-page design, B figure scale, anchor, attack order and the Split Oak staging."
+    },
+    "armoury": {
+      "revision": "d918d0ccb3f9708adb5f8cce5b239cd124164bfc",
+      "folder": "art/concepts/Arms/Armoury-01",
+      "use": "Twelve weapons and rites. The equipment plate uses Art/fork.png. The standing and action paintings used a reduced copy of this two-tined fork for reference."
+    },
+    "revisions": {
+      "revision": "5e9f34c767270ee1776ffed0048cc6e16102e726",
+      "folder": "art/source/A-001",
+      "use": "Both complete silhouettes were compared pixel for pixel in all five phases before applying hand masks. All rear and front hand points match grips.json."
+    },
+    "splitOak": "Staged at tile (100, 68) with existing art from the game. Lighting and enemy positions are illustrative. No live captures."
+  },
+  "directions": [
+    "Use the original Cast II portrait for character selection and the cover. The same portrait and Cast II figure were supplied as visual references for the four new paintings.",
+    "At rest, he tugs the wool back onto his shoulder. The rust mantle and the loose ends of the juosta identify him with any weapon. In the pitchfork sequence the rear hand drives while the forward palm supports the shaft. Check both points against the ground. The study pairs the painted thrust with all five poses.",
+    "The ash stave curves toward the target. At rest the string runs straight between its tips. The string follows the arrow tail back to his cheek during the draw, then returns straight on release. The released arrow is still part of the held layer on Loose and is gone on Lower.",
+    "At the proposed 1280 × 720 scale, one screen pixel corresponds to one source pixel. The first idle is 74 pixels tall including its outline. Use the complete 160 × 112 cell with foot pivot (64,96). The 80 × 80 guide is for the body only. Do not crop weapons to the guide.",
+    "Read Butautas-72.png in rows of eight starting at zero. Butautas-72.json gives preview intervals in milliseconds and local anchors. Use row for these attack sheets and armouryRow for the earlier Armoury.",
+    "Draw gear.png over figure.png at matching coordinates. All 60 composites match attacks.png. The jar leaves the frame on recovery. Released objects share the prop layer.",
+    "Right-facing originals. Mirror the entire pose including the arrow and costume for left. A horizontally flipped 160 px PNG has its foot pivot at (96,96). For zero-based pixel indices, mirror x as 159 minus x.",
+    "The A-001 pole and fork corrections are present in every pose. The two fork prongs stay apart beyond a curved shoulder. The ferry pole has a short red tie and rope near the tip.",
+    "UNDECIDED · Final sign-off, transition frames, combat timing, support visuals and engine integration."
+  ],
+  "items": [
+    {
+      "file": "Butautas.pdf",
+      "subject": "Butautas of the Village",
+      "view": "Eight-page illustrated character reference",
+      "size": [
+        720,
+        450
+      ],
+      "prompt": null,
+      "notes": "Landscape book with bookmarks. The individual 2560 × 1600 PNG plates preserve the original pixels.",
+      "status": "PROPOSED",
+      "sha256": "1e026debd3421453616bf433d7723ea29cb8b4d4415debc9d6d34f0b6843f755"
+    },
+    {
+      "file": "Butautas-All-Poses.png",
+      "subject": "Butautas of the Village",
+      "view": "Complete contact sheet · 72 poses",
+      "size": [
+        3040,
+        5120
+      ],
+      "prompt": null,
+      "notes": "Nearest-neighbour detail at three times the intended screen size. The atlas holds native-size frames.",
+      "status": "PROPOSED",
+      "sha256": "4b4392d91604148f8a2c4d247035ab9a583b413bc8201df1b8b8b3d5e235ea7a"
+    },
+    {
+      "file": "Butautas-Pitchfork.png",
+      "subject": "Butautas of the Village",
+      "view": "The low thrust · Pitchfork study",
+      "size": [
+        2640,
+        1810
+      ],
+      "prompt": null,
+      "notes": "Two-handed thrust at original resolution, jab pose at 7× and the complete action at 4×.",
+      "status": "PROPOSED",
+      "sha256": "ac6f3e708fc60704e97713e979e3eaa99c2d795ec0a8d255f1e50d730a86aebe"
+    },
+    {
+      "file": "Plates/01-Butautas.png",
+      "subject": "Butautas of the Village",
+      "view": "Plate 1",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Butautas in the rain.",
+      "status": "PROPOSED",
+      "sha256": "a2d779a9df99e15e5568e12df324095e89ac4e47eb59c9f383fadf6ac039d789"
+    },
+    {
+      "file": "Plates/02-Figure.png",
+      "subject": "Butautas of the Village",
+      "view": "Plate 2",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Resting stance and front T-pose.",
+      "status": "PROPOSED",
+      "sha256": "def4eb64440d040dc99c0f98d9dea9e75eaf81842c415a5df5491b9e2e5c91f2"
+    },
+    {
+      "file": "Plates/03-Expressions.png",
+      "subject": "Butautas of the Village",
+      "view": "Plate 3",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Listening, disbelief, command and relief.",
+      "status": "PROPOSED",
+      "sha256": "d0e17f98826e6bd71f588c8a37ccca2c7eda1463b615ed63bb18a337e710522a"
+    },
+    {
+      "file": "Plates/04-Pitchfork.png",
+      "subject": "Butautas of the Village",
+      "view": "Plate 4",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "The two-tined fork, grip and five colour swatches.",
+      "status": "PROPOSED",
+      "sha256": "7925f5b8d2ec4ef2df2305b95fefee4168ea2c1368ab15c96341fd521ef6fc0a"
+    },
+    {
+      "file": "Plates/05-Movement.png",
+      "subject": "Butautas of the Village",
+      "view": "Plate 5",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Four idle and eight walking poses.",
+      "status": "PROPOSED",
+      "sha256": "0fd86f67c03ff25c9a69a9d2b874e7a8df1d5c41decd269b34d5b9b15dde88c7"
+    },
+    {
+      "file": "Plates/06-Weapons.png",
+      "subject": "Butautas of the Village",
+      "view": "Plate 6",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Five poses each for hammer, ferry pole, spear, fork, bow and jar.",
+      "status": "PROPOSED",
+      "sha256": "7e76cb95c6b345832f9972bfe8bbc8bc6770e21f59b757664105e9bfd7d55a87"
+    },
+    {
+      "file": "Plates/07-Rites.png",
+      "subject": "Butautas of the Village",
+      "view": "Plate 7",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Five poses each for voice, offering bowl, skep, bone lots, spindle and drum.",
+      "status": "PROPOSED",
+      "sha256": "762fb9409506313c02108f6567b703bd303c55be29d7b901cc3d5a800f027c81"
+    },
+    {
+      "file": "Plates/08-The-Clearing.png",
+      "subject": "Butautas of the Village",
+      "view": "Plate 8",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Staged day and night examples with the current enemies. View at 100%.",
+      "status": "PROPOSED",
+      "sha256": "75383ce46d50fff9fac5761125225201e26dbf8959c56a33c83fe66aa0135ba0"
+    },
+    {
+      "file": "Masters/Butautas-Village.png",
+      "subject": "Butautas of the Village",
+      "view": "Selection and cover portrait",
+      "size": [
+        1672,
+        941
+      ],
+      "prompt": null,
+      "notes": "Unchanged Cast II portrait. Original prompt unavailable.",
+      "status": "PROPOSED",
+      "sha256": "54f2e0538a758a683d119e13adb96f79b19d03671186abb4f92a95689989aaff"
+    },
+    {
+      "file": "Masters/Butautas-Idle.png",
+      "subject": "Butautas of the Village",
+      "view": "Full-height rest pose",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Butautas of the Village, medieval pagan Lithuania in a gritty historical graphic novel. Exact same man as portrait reference 1. Take the clothing proportions only from reference 2. A very specific, quietly observant man about 37 with a lean long-boned face, high pronounced cheekbones, strong jaw, clear grey-blue eyes under dark expressive brows, narrow slightly crooked nose, faint freckles, weather lines on his forehead, tanned ruddy skin speckled with rain, defined brown moustache and short dark chin stubble. Dark honey ash-brown hair swept off his forehead in a loose centre part, strands falling towards temples, gathered low at the nape, a tiny plain metal hoop in his left ear. Bareheaded. Wiry, lean, strong without bulk. Well cared-for, weathered oat linen knee tunic with narrow madder red and flax woven diamond bands at slit neck, hem and cuffs, little horizontal wood toggle at the throat, a thick rust-brown wool mantle folded diagonally over his LEFT shoulder (image right when facing us), red and flax woven juosta knotted at waist with two hanging ends, a small sheathed working knife at hip. Precise dark Baltic realism in tactile ink and paint with finely hatched shadows, damp grain of wool, moody northern light and natural anatomy. Match the first picture's portrait style, not pixel art. Serious, an individual with an understated sense of humour. No straw, hats, rags, patches, shoulder armour, fantasy armour, stock countryman caricature, bodybuilder, heroic poster posing, modern items, text or logos. New tall 2:3 transparent production cutout of the whole live figure from head to both boots with a little margin. He pauses, feet apart, quietly scanning the distance to the viewer's left, torso turned slightly that way. Feet planted in practical low brown leather boots, light flax shin wraps with leather ties under loose dark brown knee trousers. Keep the rust folded shoulder wrap and the red belt tails. His hand on the viewer's LEFT holds a single plain two-tined iron fork upright beside him as in the standing reference. Handle butt planted at foot height, shaft perfectly straight and continuous, tips at about his forehead height. Use the actual fork design of reference 3, a smooth slim ash pole and dark iron end with leather binding, thick rounded U shoulder leading into EXACTLY TWO long parallel tapered iron prongs separated by an open gap, NO middle prong. Grip the wood at mid chest height with the thumb opposite four naturally curling fingers. Let his other bare hand sit easily at the sash with a relaxed thumb hooked into the top edge of it. Show both hands anatomically and fully, wrist through sleeve. No action, no floor or shadow, isolated on transparent alpha.",
+      "notes": "One hand rests at his sash, the other holds a two-tined fork upright.",
+      "status": "PROPOSED",
+      "sha256": "44bd7ff0b1f7be511ccd1ef29b1db0d28c1177cb488779e82ae3f49bd869aa08"
+    },
+    {
+      "file": "Masters/Butautas-Front-T.png",
+      "subject": "Butautas of the Village",
+      "view": "Full-height T-pose",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Butautas of the Village, medieval pagan Lithuania in a gritty historical graphic novel. Exact same man as portrait reference 1. Take the clothing proportions only from reference 2. A very specific, quietly observant man about 37 with a lean long-boned face, high pronounced cheekbones, strong jaw, clear grey-blue eyes under dark expressive brows, narrow slightly crooked nose, faint freckles, weather lines on his forehead, tanned ruddy skin speckled with rain, defined brown moustache and short dark chin stubble. Dark honey ash-brown hair swept off his forehead in a loose centre part, strands falling towards temples, gathered low at the nape, a tiny plain metal hoop in his left ear. Bareheaded. Wiry, lean, strong without bulk. Well cared-for, weathered oat linen knee tunic with narrow madder red and flax woven diamond bands at slit neck, hem and cuffs, little horizontal wood toggle at the throat, a thick rust-brown wool mantle folded diagonally over his LEFT shoulder (image right when facing us), red and flax woven juosta knotted at waist with two hanging ends, a small sheathed working knife at hip. Precise dark Baltic realism in tactile ink and paint with finely hatched shadows, damp grain of wool, moody northern light and natural anatomy. Match the first picture's portrait style, not pixel art. Serious, an individual with an understated sense of humour. No straw, hats, rags, patches, shoulder armour, fantasy armour, stock countryman caricature, bodybuilder, heroic poster posing, modern items, text or logos. Square transparent production model cutout. Single lifelike full figure strict front orthographic T-pose, straight on. Level head looking forward. Both complete arms outstretched straight horizontally left and right in a T at shoulder height, elbows straight, palm down, both relaxed empty bare hands extend straight out level with wrists, four fingers together and thumbs resting towards camera. Carefully articulated natural fingers and knuckles. Both feet parallel and slightly separated. Show everything from hair to boots and fingertip to fingertip with a narrow margin. Folded rust wool mantle across left shoulder on viewer's RIGHT and hanging down behind the arm so both sleeves are visible. Dark brown gathered knee trousers, natural flax shin wraps crisscrossed with leather thongs and worn low brown leather boots. No tool or fork. No scenery, shadows or ground. Transparent background.",
+      "notes": "Front view, arms level with empty hands and embroidered cuffs.",
+      "status": "PROPOSED",
+      "sha256": "47692cb7cfa26ec9dc7878103652f52c51d585878b60c2d8b165ebc9f3fc5796"
+    },
+    {
+      "file": "Masters/Butautas-Pitchfork.png",
+      "subject": "Butautas of the Village",
+      "view": "Pitchfork in profile",
+      "size": [
+        1536,
+        1024
+      ],
+      "prompt": "Butautas of the Village, medieval pagan Lithuania in a gritty historical graphic novel. Exact same man as portrait reference 1. Take the clothing proportions only from reference 2. A very specific, quietly observant man about 37 with a lean long-boned face, high pronounced cheekbones, strong jaw, clear grey-blue eyes under dark expressive brows, narrow slightly crooked nose, faint freckles, weather lines on his forehead, tanned ruddy skin speckled with rain, defined brown moustache and short dark chin stubble. Dark honey ash-brown hair swept off his forehead in a loose centre part, strands falling towards temples, gathered low at the nape, a tiny plain metal hoop in his left ear. Bareheaded. Wiry, lean, strong without bulk. Well cared-for, weathered oat linen knee tunic with narrow madder red and flax woven diamond bands at slit neck, hem and cuffs, little horizontal wood toggle at the throat, a thick rust-brown wool mantle folded diagonally over his LEFT shoulder (image right when facing us), red and flax woven juosta knotted at waist with two hanging ends, a small sheathed working knife at hip. Precise dark Baltic realism in tactile ink and paint with finely hatched shadows, damp grain of wool, moody northern light and natural anatomy. Match the first picture's portrait style, not pixel art. Serious, an individual with an understated sense of humour. No straw, hats, rags, patches, shoulder armour, fantasy armour, stock countryman caricature, bodybuilder, heroic poster posing, modern items, text or logos. Give me a brand-new landscape wide action painting, 3:2. Use the exact two-pronged tool in reference 3. Side view from waist height. Dark rain falling diagonally on a Baltic timber village fence with low thatched houses silhouetted in the far background, cold late dusk. A horizontal composition. On the LEFT half of the image Butautas is in a low two-handed braced thrust, facing RIGHT. A tight kinetic waist-up study of his face, both gripping hands and the ENTIRE iron fork head with BOTH points inside the RIGHT edge. Camera perpendicular to the weapon shaft. His shoulders rotate and lean into the jab. With calm, severe concentration, looking to screen right just beyond the tips, he drives a single straight ash-wood shaft almost horizontally from far lower LEFT to mid RIGHT. Rear hand close to his hip on screen left, his other arm thrust forward to grip the same shaft much farther along towards the fork, hands well separated by a forearm's length for leverage. Carefully painted working hands, both closed securely, one clear thumb opposing the curled fingers on each, sleeves connected to his arms. Ahead of his forward hand leave bare ash wood along the shaft, then leather binding and the dark iron two-tine fork head near the RIGHT edge. The two iron tips project RIGHT and are separated vertically like a sideways U with a strong curved shoulder. Exact TWO prongs, NO central prong. Highlight the two inner edges with cold silver light; keep the gap between the two tines open against dark empty air. No other characters, no blood. No text or framing. Full bleed painted illustration, one continuous scene.",
+      "notes": "A low thrust seen from the side. One hand at the hip and one reaching out along the shaft.",
+      "status": "PROPOSED",
+      "sha256": "2a538c4076386173a903041ecc99730f93a07ae424fd6618c6d80202b7f2176d"
+    },
+    {
+      "file": "Masters/Butautas-Expressions.png",
+      "subject": "Butautas of the Village",
+      "view": "Four dialogue expressions",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Butautas of the Village, medieval pagan Lithuania in a gritty historical graphic novel. Exact same man as portrait reference 1. Take the clothing proportions only from reference 2. A very specific, quietly observant man about 37 with a lean long-boned face, high pronounced cheekbones, strong jaw, clear grey-blue eyes under dark expressive brows, narrow slightly crooked nose, faint freckles, weather lines on his forehead, tanned ruddy skin speckled with rain, defined brown moustache and short dark chin stubble. Dark honey ash-brown hair swept off his forehead in a loose centre part, strands falling towards temples, gathered low at the nape, a tiny plain metal hoop in his left ear. Bareheaded. Wiry, lean, strong without bulk. Well cared-for, weathered oat linen knee tunic with narrow madder red and flax woven diamond bands at slit neck, hem and cuffs, little horizontal wood toggle at the throat, a thick rust-brown wool mantle folded diagonally over his LEFT shoulder (image right when facing us), red and flax woven juosta knotted at waist with two hanging ends, a small sheathed working knife at hip. Precise dark Baltic realism in tactile ink and paint with finely hatched shadows, damp grain of wool, moody northern light and natural anatomy. Match the first picture's portrait style, not pixel art. Serious, an individual with an understated sense of humour. No straw, hats, rags, patches, shoulder armour, fantasy armour, stock countryman caricature, bodybuilder, heroic poster posing, modern items, text or logos. Square 2 by 2 sheet of FOUR EQUAL SQUARE narrative portrait paintings painted edge to edge, no borders or gaps, no lettering. Each quadrant is an independent close head and upper shoulders against its own smoky blue grey rain streaked Baltic timber settlement at dusk. Keep whole head and chin inside each quadrant. No hands, no tools. Same age, moustache, face proportions, hair, hoop and cloak in every panel. Distinct acting and camera angle each time. TOP LEFT: listening attentively to something in the distance, slightly turned to viewer's left; chin lifted, eyes narrow, mouth closed, considering the next move. TOP RIGHT: very dry, unconvinced half-smile beneath the moustache, only one eyebrow raised, head turned three quarters toward viewer's right glancing back at the speaker, as if he has been told a very improbable story. LOWER LEFT: yelling a short order across the rain to someone far away to the left: mouth open, urgent fierce determined expression, neck taut. LOWER RIGHT: spent after a long watch, downcast in a quiet moment of relief, eyelids shut, brow relaxing, lips slightly apart. Carefully delineated features and rain-wet hair, dramatic graphic novel hatching and controlled colour.",
+      "notes": "Row by row, listening, disbelief, command and relief. The cover shows a small hoop in each ear. The angle of the head and loose hair obscure one or both in some studies. Use the cover for placement.",
+      "status": "PROPOSED",
+      "sha256": "9259d9ad20d61433dbcf9657face9f7eaf315c9be568b1da27685fbc10f20f02"
+    },
+    {
+      "file": "Masters/1-Listening.png",
+      "subject": "Butautas of the Village",
+      "view": "Dialogue · Listening",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Butautas-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "8c650d6259fe1b7dd7c780a11df0b643cb6e1716b8bf645ea78afdb818422395"
+    },
+    {
+      "file": "Masters/2-Disbelief.png",
+      "subject": "Butautas of the Village",
+      "view": "Dialogue · Disbelief",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Butautas-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "6a732838b9b708f379bbf22e10e143f80f35f01809d5164b9474a7d7d5b83f76"
+    },
+    {
+      "file": "Masters/3-Command.png",
+      "subject": "Butautas of the Village",
+      "view": "Dialogue · Command",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Butautas-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "2eedbbaaa0a4782c4f484659f52af2a2a1bc87a5e6cc1c3a18a4216b065d5c2a"
+    },
+    {
+      "file": "Masters/4-Relief.png",
+      "subject": "Butautas of the Village",
+      "view": "Dialogue · Relief",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Butautas-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "2dc64093baa5ff10f3ff38be4fa9177ae24e007c63ab9e2adfc7a4785dde4848"
+    },
+    {
+      "file": "Gameplay/Butautas-72.png",
+      "subject": "Butautas of the Village",
+      "view": "All poses · 8 columns and 9 rows",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "Transparent pixel art drawn on the B grid with low hair tie, folded wool mantle, embroidered cuffs, red sash and a sheathed knife.",
+      "status": "PROPOSED",
+      "sha256": "14171b81e5fa363ea25397f52f0b6672ba7fab0f88993705bf8574d3aa95853b"
+    },
+    {
+      "file": "Gameplay/Butautas-72.json",
+      "subject": "Butautas of the Village",
+      "view": "Pose map",
+      "size": null,
+      "prompt": null,
+      "notes": "Zero-based rectangles and local anchors. Timing is for review only. The fork and pole retain the A-001 front and rear hand anchors. The spindle includes hand, amber, point and thread anchors. The bow includes grip, string, both limb tips and arrow anchors while the shaft is visible.",
+      "status": "PROPOSED",
+      "sha256": "33cc2589c97f2cd3b7adc7aa7dc1bcf76f625fa305fbeb09282d5b52db6c113c"
+    },
+    {
+      "file": "Gameplay/idle.png",
+      "subject": "Butautas of the Village",
+      "view": "Idle · 4 poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "Watch, reach, tug and settle. Keep the unarmed stance independent of the selected weapon.",
+      "status": "PROPOSED",
+      "sha256": "bc3c1746c6f257e470a02538a8786b35fd3040c0603d3fed93db901f5270d810"
+    },
+    {
+      "file": "Gameplay/walk.png",
+      "subject": "Butautas of the Village",
+      "view": "Walk · 8 poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "Two alternating steps with motion in the mantle, sash and tunic hem.",
+      "status": "PROPOSED",
+      "sha256": "738ea19256328b7eb952a456461694728471ea90b509d8f83f3fa3705bec0cd2"
+    },
+    {
+      "file": "Gameplay/attacks.png",
+      "subject": "Butautas of the Village",
+      "view": "Attack reference · 5 columns and 12 rows",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "One action per row. Hammer Blow, Boat Pole Sweep, Spear Thrust, Pitchfork, Hunting Bow, Rain Jar, Sutartinė, Aukuras, Angry Swarm, Omens, Evil Eye, Wake Drum.",
+      "status": "PROPOSED",
+      "sha256": "de8694914f6320b5924103c2560bbd033b04ed1eee43bb2bb915b21cbf160c08"
+    },
+    {
+      "file": "Gameplay/figure.png",
+      "subject": "Butautas of the Village",
+      "view": "Attack base layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Includes hands, finger overlaps and woven cuffs for each action.",
+      "status": "PROPOSED",
+      "sha256": "69f19fb8c3d3bc5604946f2d58e1c878cf97bcd004aa81b3b605e7a98fa7c5c4"
+    },
+    {
+      "file": "Gameplay/gear.png",
+      "subject": "Butautas of the Village",
+      "view": "Fitted prop layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Hand gaps match figure.png. Every composite was verified against attacks.png.",
+      "status": "PROPOSED",
+      "sha256": "ca3df3c5421eab88116cac6ae998653a6941af48e1c5f627a2a25a4b79365480"
+    }
+  ]
+}

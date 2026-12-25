@@ -1,0 +1,109 @@
+{
+  "order": "Director request · Butautas of the Village. Character Studies 10 with all twelve basic weapons and rites, current weapon corrections and matching gameplay art. Use the same book and B scale as the previous delivery.",
+  "status": "PROPOSED",
+  "subject": "Butautas of the Village",
+  "definingFeature": "APPROVED · Use B scale only and avoid a stock peasant caricature. PROPOSED · Swept hair tied low, a narrow moustache, an oat tunic with woven bands, folded rust wool and a two-ended red sash. His raised eyebrow and sidelong glance suggest he has heard this story before.",
+  "sourceRevision": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "artbook": "art/concepts/Butautas-Artbook-01",
+  "usage": "B source sheets for later integration. The live renderer still reads the existing actor atlas. No replacement atlas or game build is included. Here Gameplay/ refers to this folder.",
+  "directions": [
+    "At rest, he tugs the wool back onto his shoulder. The rust mantle and the loose ends of the juosta identify him with any weapon. In the pitchfork sequence the rear hand drives while the forward palm supports the shaft. Check both points against the ground. The study pairs the painted thrust with all five poses.",
+    "The ash stave curves toward the target. At rest the string runs straight between its tips. The string follows the arrow tail back to his cheek during the draw, then returns straight on release. The released arrow is still part of the held layer on Loose and is gone on Lower.",
+    "At the proposed 1280 × 720 scale, one screen pixel corresponds to one source pixel. The first idle is 74 pixels tall including its outline. Use the complete 160 × 112 cell with foot pivot (64,96). The 80 × 80 guide is for the body only. Do not crop weapons to the guide.",
+    "Read Butautas-72.png in rows of eight starting at zero. Butautas-72.json gives preview intervals in milliseconds and local anchors. Use row for these attack sheets and armouryRow for the earlier Armoury.",
+    "Draw gear.png over figure.png at matching coordinates. All 60 composites match attacks.png. The jar leaves the frame on recovery. Released objects share the prop layer.",
+    "Right-facing originals. Mirror the entire pose including the arrow and costume for left. A horizontally flipped 160 px PNG has its foot pivot at (96,96). For zero-based pixel indices, mirror x as 159 minus x.",
+    "The A-001 pole and fork corrections are present in every pose. The two fork prongs stay apart beyond a curved shoulder. The ferry pole has a short red tie and rope near the tip.",
+    "UNDECIDED · Final sign-off, transition frames, combat timing, support visuals and engine integration."
+  ],
+  "items": [
+    {
+      "file": "Butautas-72.png",
+      "subject": "Butautas of the Village",
+      "view": "All poses · 8 columns and 9 rows",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "Transparent pixel art drawn on the B grid with low hair tie, folded wool mantle, embroidered cuffs, red sash and a sheathed knife.",
+      "status": "PROPOSED",
+      "sha256": "14171b81e5fa363ea25397f52f0b6672ba7fab0f88993705bf8574d3aa95853b"
+    },
+    {
+      "file": "Butautas-72.json",
+      "subject": "Butautas of the Village",
+      "view": "Pose map",
+      "size": null,
+      "prompt": null,
+      "notes": "Zero-based rectangles and local anchors. Timing is for review only. The fork and pole retain the A-001 front and rear hand anchors. The spindle includes hand, amber, point and thread anchors. The bow includes grip, string, both limb tips and arrow anchors while the shaft is visible.",
+      "status": "PROPOSED",
+      "sha256": "33cc2589c97f2cd3b7adc7aa7dc1bcf76f625fa305fbeb09282d5b52db6c113c"
+    },
+    {
+      "file": "idle.png",
+      "subject": "Butautas of the Village",
+      "view": "Idle · 4 poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "Watch, reach, tug and settle. Keep the unarmed stance independent of the selected weapon.",
+      "status": "PROPOSED",
+      "sha256": "bc3c1746c6f257e470a02538a8786b35fd3040c0603d3fed93db901f5270d810"
+    },
+    {
+      "file": "walk.png",
+      "subject": "Butautas of the Village",
+      "view": "Walk · 8 poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "Two alternating steps with motion in the mantle, sash and tunic hem.",
+      "status": "PROPOSED",
+      "sha256": "738ea19256328b7eb952a456461694728471ea90b509d8f83f3fa3705bec0cd2"
+    },
+    {
+      "file": "attacks.png",
+      "subject": "Butautas of the Village",
+      "view": "Attack reference · 5 columns and 12 rows",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "One action per row. Hammer Blow, Boat Pole Sweep, Spear Thrust, Pitchfork, Hunting Bow, Rain Jar, Sutartinė, Aukuras, Angry Swarm, Omens, Evil Eye, Wake Drum.",
+      "status": "PROPOSED",
+      "sha256": "de8694914f6320b5924103c2560bbd033b04ed1eee43bb2bb915b21cbf160c08"
+    },
+    {
+      "file": "figure.png",
+      "subject": "Butautas of the Village",
+      "view": "Attack base layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Includes hands, finger overlaps and woven cuffs for each action.",
+      "status": "PROPOSED",
+      "sha256": "69f19fb8c3d3bc5604946f2d58e1c878cf97bcd004aa81b3b605e7a98fa7c5c4"
+    },
+    {
+      "file": "gear.png",
+      "subject": "Butautas of the Village",
+      "view": "Fitted prop layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Hand gaps match figure.png. Every composite was verified against attacks.png.",
+      "status": "PROPOSED",
+      "sha256": "ca3df3c5421eab88116cac6ae998653a6941af48e1c5f627a2a25a4b79365480"
+    }
+  ]
+}

@@ -1,0 +1,384 @@
+{
+  "order": "Director request · Vingaudas the Guardian. Sixth character artbook with all twelve basic weapons and rites, current weapon corrections and matching gameplay art.",
+  "subject": "Vingaudas the Guardian",
+  "status": "PROPOSED",
+  "scope": "Character Studies 06. Eight plates, four expressions and 72 poses. The companion 40 px strip is for the current renderer. No engine changes.",
+  "definingFeature": "APPROVED · No mail under the helmet. A body hauberk is permitted. PROPOSED · Open iron helmet, wet russet horsehair, indigo mantle, bronze ring pin and blue planked shield.",
+  "sources": {
+    "main": "46ccade481db91932057cab2ea2a5420d56121b4",
+    "previous": {
+      "revision": "3f3edd95dc186325d3a9ade846eb01cce6081c96",
+      "folder": "art/concepts/Birute-Artbook-02",
+      "use": "Previous layout, pose and anchor conventions. The companion atlas builds on art/source/Birute-02/actors.png and keeps Birutė’s tied headcloth."
+    },
+    "portrait": "art/concepts/Cast-II/Portraits/06-Vingaudas.png",
+    "clothing": "art/concepts/Cast-II/Figures/06-Vingaudas.png",
+    "currentSprites": "art/source/Vingaudas-01",
+    "skirgaila": {
+      "revision": "b9dc4a7a78d4391c668e93b5099064212ca18041",
+      "folder": "art/concepts/Skirgaila-Artbook-02",
+      "use": "Skirgaila’s rope and satchel remain in row 2."
+    },
+    "krivis": {
+      "revision": "8726008aeb4880b137b1e26f2bf0c0abd190c87a",
+      "folder": "art/concepts/Krivis-Artbook-01",
+      "use": "Previous layout, pose and anchor conventions. Row 3 retains the small sprites from art/source/Krivis-01/actors.png."
+    },
+    "herkus": {
+      "revision": "239d9c1dc6a064088d01ba0cd9d5727a6a685006",
+      "folder": "art/concepts/Herkus-Artbook-01",
+      "use": "Eight-page design, B figure scale, anchor, attack order and the Split Oak staging."
+    },
+    "vaidilute": {
+      "revision": "cc48256b85ee647e54c5a017993b444211994f90",
+      "folder": "art/concepts/Vaidilute-Artbook-01",
+      "use": "Page structure, pose layout, weapon and rite reference, hand masks and timing conventions."
+    },
+    "armoury": {
+      "revision": "d918d0ccb3f9708adb5f8cce5b239cd124164bfc",
+      "folder": "art/concepts/Arms/Armoury-01",
+      "use": "Twelve weapons and rites. Spear Thrust is the signature action. The equipment plate uses Art/spear.png, also referenced for the standing figure."
+    },
+    "revisions": {
+      "revision": "5e9f34c767270ee1776ffed0048cc6e16102e726",
+      "folder": "art/source/A-001",
+      "use": "Both complete silhouettes were compared pixel for pixel in all five phases before applying hand masks. All rear and front hand points match grips.json."
+    },
+    "splitOak": "Staged at tile (100, 68) with existing art from the game. Lighting and enemy positions are illustrative. No live captures."
+  },
+  "directions": [
+    "Use the Cast II portrait for the scar, narrow face, raised chin and rain-dark cloak. The open helmet leaves the ear, cheek and throat visible. The hauberk begins below the cloak pin.",
+    "In the full-height illustration, the right hand rests on an upright ash spear. The left arm carries the round shield. The T-pose shows the same clothing with empty hands.",
+    "The shield rides on his back for the gameplay set, leaving both hands free for the spear, bow and other weapons. In the idle cycle he shifts his gaze, then blinks. The crest and cloak trail his step.",
+    "At 1280 × 720, one screen pixel corresponds to one source pixel. The first idle is 80 pixels tall including the plume and outline. Use the complete 160 × 112 cell with foot pivot (64,96). The 80 × 80 guide is for the body only. Do not crop the plume or weapons to the guide.",
+    "Read Vingaudas-72.png in rows of eight starting at zero. Vingaudas-72.json gives preview intervals in milliseconds and local anchors. Use row for these attack sheets and armouryRow for the earlier Armoury.",
+    "Draw gear.png over figure.png at matching coordinates. All 60 composites match attacks.png. The jar leaves the frame on recovery. Released objects share the prop layer.",
+    "Right-facing originals. The viewer mirrors the costume with the pose. Mirror the bow and arrow together, with the string nearest the cheek.",
+    "The long ferry pole spans 119–120 pixels including the outline. The shorter red tie and rope sit near the tip. Hand spacing is 28.6–32.1 pixels. The two fork prongs stay apart beyond a curved shoulder.",
+    "UNDECIDED · Character and equipment sign-off, transition frames, combat timing, separate reverse views, production sprite resolution and support visuals."
+  ],
+  "items": [
+    {
+      "file": "Vingaudas.pdf",
+      "subject": "Vingaudas the Guardian",
+      "view": "Eight-page illustrated character reference",
+      "size": [
+        720,
+        450
+      ],
+      "prompt": null,
+      "notes": "Landscape book with bookmarks. The individual 2560 × 1600 PNG plates preserve the original pixels.",
+      "status": "PROPOSED",
+      "sha256": "7c0a0ae3fda2f80dd76f821cf11ea311e1c9568b3699de3595679b184cd219e7"
+    },
+    {
+      "file": "Vingaudas-All-Poses.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Complete contact sheet · 72 poses",
+      "size": [
+        3040,
+        5120
+      ],
+      "prompt": null,
+      "notes": "Nearest-neighbour detail at three times the intended screen size. The atlas holds native-size frames.",
+      "status": "PROPOSED",
+      "sha256": "bb4e20ab38a844198ba101eb4297855e8a75a44a89c8281deceae63e820818f4"
+    },
+    {
+      "file": "Plates/01-Vingaudas-the-Guardian.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Plate 1",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Vingaudas on watch in the rain at the palisade.",
+      "status": "PROPOSED",
+      "sha256": "a08cfa0a5c2e536117959200849d90d3a606b0e6f8e6bad70f002876bc3aeb27"
+    },
+    {
+      "file": "Plates/02-Figure.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Plate 2",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Resting stance and front T-pose.",
+      "status": "PROPOSED",
+      "sha256": "e0302fa673cdefca6b0662f2e6be09b78da35ca1d36909f746c1dd788dcecb69"
+    },
+    {
+      "file": "Plates/03-Expressions.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Plate 3",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Watch, disbelief, warning and aftermath.",
+      "status": "PROPOSED",
+      "sha256": "8ca1908ef45e2614d5e7758de526e78f2578d78d6523d22a2b0bd0002f811c15"
+    },
+    {
+      "file": "Plates/04-Spear-Thrust.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Plate 4",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "The ash spear, thrust and five colour swatches.",
+      "status": "PROPOSED",
+      "sha256": "7ff5c5f078632b24a4abdb5145fbaddf0d287947af33e9b793096e3280ca0af3"
+    },
+    {
+      "file": "Plates/05-Movement.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Plate 5",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Four idle and eight walking poses.",
+      "status": "PROPOSED",
+      "sha256": "c8c6ca00e54049fdce8cdf1685c502d7e58a98b32a57db313caf8aff3e1f2bce"
+    },
+    {
+      "file": "Plates/06-Weapons.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Plate 6",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Five poses each for hammer, ferry pole, spear, fork, bow and jar.",
+      "status": "PROPOSED",
+      "sha256": "ae4d9d6051e45b030f73a7d04fe76f0f1e44f8b164e3371d769912936624a5ed"
+    },
+    {
+      "file": "Plates/07-Rites.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Plate 7",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Five poses each for voice, offering bowl, skep, bone lots, spindle and drum.",
+      "status": "PROPOSED",
+      "sha256": "f7c241eccd958bdff93039a1c7e9c1e719326af8e4c0b586b2c37c83130adf8f"
+    },
+    {
+      "file": "Plates/08-The-Clearing.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Plate 8",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Staged day and night examples with the current enemies. View at 100%.",
+      "status": "PROPOSED",
+      "sha256": "5c5103dfa59dbd6f49dfd6e2051a0f6e2fd657d4d05f19571631de81d0fa61cb"
+    },
+    {
+      "file": "Masters/Vingaudas-Watch.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Selection and cover portrait",
+      "size": [
+        1672,
+        941
+      ],
+      "prompt": null,
+      "notes": "Unmodified Cast II portrait. The original prompt is unavailable.",
+      "status": "PROPOSED",
+      "sha256": "34e6ebc239f1fb7a5c11618e028a23c4b116bca6be7abeaec73eae1a418b2db0"
+    },
+    {
+      "file": "Masters/Vingaudas-Idle.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Full-height rest pose",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Portrait 2:3 transparent PNG. Paint a single FULL HEIGHT detailed concept painting of the man from the first image. Closely follow the standing stance and gear in the second reference, but make him convincingly human in proportion and detail like the first painting. Include the ENTIRE figure from spear point and plume through both soles with clear margin all around. A measured, on-watch stance, body almost front, chin slanted up and looking hard to the left of the page, a little weight over one hip. At viewer LEFT his bare right hand curls naturally around one long upright straight ash spear planted on the ground, with small leaf-shaped steel point and a short dark red tie below the head as shown in third reference. At viewer RIGHT his left arm bears the battered round wooden shield, blue painted vertical planks, flakes of ochre paint, riveted iron rim and single small convex central iron boss. No other weapons. Narrow plain brown leather belt with one worn metal buckle. Knee-length deep blue quilted tunic showing a single band of flax interlocking diamond trim at thigh below mail hem, faded flax sleeves to wrist with no arm armour, loose grey-brown trousers tucked into crossed cream linen calf wraps, brown leather turnshoes. Heavy indigo mantle falls behind him to mid calf. True-to-life adult proportions, 7.5 heads tall, long powerful legs. No ground or shadow. Vingaudas the Guardian, one human Lithuanian hillfort defender from an original dark historical Baltic folklore roguelite. The first supplied painting is the absolute identity and finish reference, the second is only a costume and silhouette diagram. Preserve the very SAME recognizable individual as the first portrait. A lean strong adult man about 36, tall and watchful, long weathered freckled face, steel grey deep-set eyes, dark straight brows drawn together, high bony cheekbones, thin firmly pressed lips, fine brown stubble, square angular projecting chin, straight broad bridge and distinct long thin old diagonal scar from his LEFT cheekbone towards the left corner of his jaw (on viewer's right). Windblown ear-length ash brown hair. A riveted dark iron domed conical helmet with simple brow band and a single fountain of damp russet horsehair tied at the crown drooping back, like the supplied helmet. IMPORTANT physically bare neck between ears and the low cream undershirt collar. Leave ears and jaw open to air. Absolutely NO chainmail under the helmet or anywhere on his head, jaw or neck. No aventail, coif, hood, neck guard, cheek guards, noseguard, or beard. Deep night-blue rain-dark indigo wool cloak gathered LOW at center chest with one circular bronze pin brooch. Only the torso wears a dark, fine linked iron hauberk starting BELOW the collarbones. Painterly graphic historical realism like the first image, tactile crosshatched ink shadows, sober, old oil pigments, severe northern light catching individual worn edges, weathered skin and wet wool. Keep the character's natural proportions. No cropped anatomy within the requested framing, no labels, text, watermarks, borders, extra insignia, glow or magic.",
+      "notes": "Standing with spear and shield. Both the portrait and Cast II figure inform this painting.",
+      "status": "PROPOSED",
+      "sha256": "8874dc8995baebb84b83a6c9e0935f43ffff7b5c8b4a65df3456f55e1d5f7fea"
+    },
+    {
+      "file": "Masters/Vingaudas-Front-T.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Full-height T-pose",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "SQUARE transparent PNG, a single high resolution full body frontal technical T-pose for a character art bible. ENTIRE figure, facing DIRECTLY forward, both arms extended out exactly horizontally at shoulder height to form one long straight line from left fingertips to right fingertips, palms down, straight fingers, hands and both feet and helmet plume completely inside picture. Leave a small clear margin beyond each fingertip. Tall and realistic proportions, stance relaxed and symmetrical, feet shoulder width apart, neutral mouth. Cloak stays fastened on top of chest, falling straight DOWN BEHIND his back, with both flax linen sleeves clearly exposed. NO spear, no shield, no weapons, no props, empty hands. Narrow plain brown leather belt with one worn metal buckle. Knee-length deep blue quilted tunic showing a single band of flax interlocking diamond trim at thigh below mail hem, faded flax sleeves to wrist with no arm armour, loose grey-brown trousers tucked into crossed cream linen calf wraps, brown leather turnshoes. Heavy indigo mantle falls behind him to mid calf. True-to-life adult proportions, 7.5 heads tall, long powerful legs. No ground or shadow. Vingaudas the Guardian, one human Lithuanian hillfort defender from an original dark historical Baltic folklore roguelite. The first supplied painting is the absolute identity and finish reference, the second is only a costume and silhouette diagram. Preserve the very SAME recognizable individual as the first portrait. A lean strong adult man about 36, tall and watchful, long weathered freckled face, steel grey deep-set eyes, dark straight brows drawn together, high bony cheekbones, thin firmly pressed lips, fine brown stubble, square angular projecting chin, straight broad bridge and distinct long thin old diagonal scar from his LEFT cheekbone towards the left corner of his jaw (on viewer's right). Windblown ear-length ash brown hair. A riveted dark iron domed conical helmet with simple brow band and a single fountain of damp russet horsehair tied at the crown drooping back, like the supplied helmet. IMPORTANT physically bare neck between ears and the low cream undershirt collar. Leave ears and jaw open to air. Absolutely NO chainmail under the helmet or anywhere on his head, jaw or neck. No aventail, coif, hood, neck guard, cheek guards, noseguard, or beard. Deep night-blue rain-dark indigo wool cloak gathered LOW at center chest with one circular bronze pin brooch. Only the torso wears a dark, fine linked iron hauberk starting BELOW the collarbones. Painterly graphic historical realism like the first image, tactile crosshatched ink shadows, sober, old oil pigments, severe northern light catching individual worn edges, weathered skin and wet wool. Keep the character's natural proportions. No cropped anatomy within the requested framing, no labels, text, watermarks, borders, extra insignia, glow or magic.",
+      "notes": "Front view, arms extended, without shield and weapon.",
+      "status": "PROPOSED",
+      "sha256": "8756d4eedb5b8f5eaf7e1e38900dcf6a769ba26c1451762dfcf28ae40827cd70"
+    },
+    {
+      "file": "Masters/Vingaudas-Expressions.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Four dialogue expressions",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Create one square 1:1 dialogue art sheet containing FOUR different close portrait paintings of this same man with four emotion beats. Exactly a two by two grid of equal square paintings meeting at absolute center with NO gutters, gaps, margins or dividers, no type. Crop EACH as a tight cinematic head-and-shoulders bust, show whole face, head including helmet brim, exposed ears and neck, cloak and bronze brooch. The plume may extend off the top of each cell. No weapons, no shield, no hands. Behind each head a painterly blur of rain, dark overcast slate blue skies, distant dark hillfort palisade, very faint coal-orange light off to one side. Same palette, identity, facial scar on viewer RIGHT, lighting and size across all. Different nuanced acting in each. TOP LEFT: On watch. Three quarter view facing frame left, chin high, eyes sharply looking left, mouth shut. TOP RIGHT: Disbelief. Almost frontal, cocks just ONE eyebrow high and a nearly invisible dry upward curl in a single corner of his mouth, a sidelong glance to screen right. BOTTOM LEFT: Warning. Turned toward screen left, eyes wide and fierce, brow furrowed, mouth OPEN shouting a single urgent order. BOTTOM RIGHT: Aftermath. Head bowed, face slightly turned towards camera, eyes closed, mouth compressed in private grief. Vingaudas the Guardian, one human Lithuanian hillfort defender from an original dark historical Baltic folklore roguelite. The first supplied painting is the absolute identity and finish reference, the second is only a costume and silhouette diagram. Preserve the very SAME recognizable individual as the first portrait. A lean strong adult man about 36, tall and watchful, long weathered freckled face, steel grey deep-set eyes, dark straight brows drawn together, high bony cheekbones, thin firmly pressed lips, fine brown stubble, square angular projecting chin, straight broad bridge and distinct long thin old diagonal scar from his LEFT cheekbone towards the left corner of his jaw (on viewer's right). Windblown ear-length ash brown hair. A riveted dark iron domed conical helmet with simple brow band and a single fountain of damp russet horsehair tied at the crown drooping back, like the supplied helmet. IMPORTANT physically bare neck between ears and the low cream undershirt collar. Leave ears and jaw open to air. Absolutely NO chainmail under the helmet or anywhere on his head, jaw or neck. No aventail, coif, hood, neck guard, cheek guards, noseguard, or beard. Deep night-blue rain-dark indigo wool cloak gathered LOW at center chest with one circular bronze pin brooch. Only the torso wears a dark, fine linked iron hauberk starting BELOW the collarbones. Painterly graphic historical realism like the first image, tactile crosshatched ink shadows, sober, old oil pigments, severe northern light catching individual worn edges, weathered skin and wet wool. Keep the character's natural proportions. No cropped anatomy within the requested framing, no labels, text, watermarks, borders, extra insignia, glow or magic.",
+      "notes": "Clockwise from top left, watch, disbelief, aftermath and warning.",
+      "status": "PROPOSED",
+      "sha256": "3ae8af81fd82d15047cec24f7c92bb9a3ea0d88b998761400367b4aa55710dae"
+    },
+    {
+      "file": "Masters/1-Watch.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Dialogue · Watch",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Vingaudas-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "a91d6926e17b67a437e753fa86f059ad663da090acd66c63300da32160d7f5de"
+    },
+    {
+      "file": "Masters/2-Disbelief.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Dialogue · Disbelief",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Vingaudas-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "4789621d5d722fa116a1bc185d394ae42a4f5287f00aaf7ca203c39789b40b2c"
+    },
+    {
+      "file": "Masters/3-Warning.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Dialogue · Warning",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Vingaudas-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "2e5b23f7a87d7655ddc0d2af7fcc850de03a459c2190f35f37d5f85add820210"
+    },
+    {
+      "file": "Masters/4-Aftermath.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Dialogue · Aftermath",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Vingaudas-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "3e05ed3bb5bf3f57f1c2216996d062d522d191a3a02f4effc5b13df7cba2178b"
+    },
+    {
+      "file": "Gameplay/Vingaudas-72.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "All poses · 8 columns and 9 rows",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "Transparent pixel art drawn on the B grid with new helmet, face, cape, shield and hauberk.",
+      "status": "PROPOSED",
+      "sha256": "af8732dd1df064814acf378b674d10caeba9a66ee658e9da76912b618718dc5c"
+    },
+    {
+      "file": "Gameplay/Vingaudas-72.json",
+      "subject": "Vingaudas the Guardian",
+      "view": "Pose map",
+      "size": null,
+      "prompt": null,
+      "notes": "Zero-based rectangles and local anchors. Timing is for review only.",
+      "status": "PROPOSED",
+      "sha256": "68af5b833ee89e606bbaa5fe85f061a26bb18614072542dd27f81674cf127408"
+    },
+    {
+      "file": "Gameplay/idle.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Idle · 4 poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "One hand rests near the belt. Watch the eyes and crest.",
+      "status": "PROPOSED",
+      "sha256": "a585986bb4483327ec72a8fdab58bc12bf312ef62927c68ac5e82c7858edc88d"
+    },
+    {
+      "file": "Gameplay/walk.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Walk · 8 poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "Two alternating steps with motion in the cloak and horsehair.",
+      "status": "PROPOSED",
+      "sha256": "9c7ecaa07ba9f71ec5e42f660460f4d681542caa6b51758f12b17972cb66c700"
+    },
+    {
+      "file": "Gameplay/attacks.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Attack reference · 5 columns and 12 rows",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "One action per row. Hammer Blow, Boat Pole Sweep, Spear Thrust, Pitchfork, Hunting Bow, Rain Jar, Sutartinė, Aukuras, Angry Swarm, Omens, Evil Eye, Wake Drum.",
+      "status": "PROPOSED",
+      "sha256": "adffce9c6d7274554dc5502e5e9b8032bd9c81eff9f0988151036364b5d08c20"
+    },
+    {
+      "file": "Gameplay/figure.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Attack base layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Includes the shield, hands and finger shapes for each action.",
+      "status": "PROPOSED",
+      "sha256": "71c6868c610dcee9933813ea0ad26a5e08d957ae87670a43589b9123d471098b"
+    },
+    {
+      "file": "Gameplay/gear.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Fitted prop layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Hand gaps match figure.png. Every composite was verified against attacks.png.",
+      "status": "PROPOSED",
+      "sha256": "9f03d267f64c41f79c71113ee8ba19d3cac42608c0dc760d2c092b5e5dbadadd"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "order": "Director request · Vingaudas the Guardian. Sixth character artbook with all twelve basic weapons and rites, current weapon corrections and matching gameplay art.",
+  "status": "PROPOSED",
+  "subject": "Vingaudas the Guardian",
+  "definingFeature": "APPROVED · No mail under the helmet. A body hauberk is permitted. PROPOSED · Open iron helmet, wet russet horsehair, indigo mantle, bronze ring pin and blue planked shield.",
+  "sourceRevision": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "artbook": "art/concepts/Vingaudas-Artbook-01",
+  "usage": "Place Vingaudas-40.png at (0,200) in actors.png for the rider row. The renderer attaches each weapon separately. Prefer the strip if other characters have changed since Birute-02. The 72 poses in the book are a larger-scale study.",
+  "originalAtlasSha256": "7d49a080d1e411a55da5df6b800802de65f9e9fcb362ca0c716f617ab1f1b235",
+  "previousAtlas": {
+    "revision": "3f3edd95dc186325d3a9ade846eb01cce6081c96",
+    "path": "art/source/Birute-02/actors.png",
+    "sha256": "2c2384ae44e1b4869aa4667ce994c9f213a802b3c9e44949add5ceb989642d53"
+  },
+  "portrait": "The current 06-Vingaudas.png matches the cover portrait. No replacement needed.",
+  "actor": "rider",
+  "row": 5,
+  "size": 40,
+  "pivot": [
+    20,
+    36
+  ],
+  "hand": [
+    [
+      28,
+      23
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      32,
+      20
+    ],
+    [
+      29,
+      24
+    ],
+    [
+      28,
+      22
+    ]
+  ],
+  "items": [
+    {
+      "file": "actors.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Ten rows of five frames",
+      "size": [
+        200,
+        400
+      ],
+      "prompt": null,
+      "notes": "Only row 5 changes from Birute-02. Relative to the listed main revision, rows 2, 3 and 4 retain the revised Skirgaila, Krivis and Birutė.",
+      "status": "PROPOSED",
+      "sha256": "0df7f286d467833ceb5f952934be6d702c4821c344238e47e0a59998267e569d"
+    },
+    {
+      "file": "Vingaudas-40.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Ready, lift, contact, follow-through and recovery",
+      "size": [
+        200,
+        40
+      ],
+      "prompt": null,
+      "notes": "Five 40 × 40 cells with the original rider pivot and grip points. The shield stays on his back.",
+      "status": "PROPOSED",
+      "sha256": "cc33aea304b5b426d234e7e8c6681ec34682d9ebc69906a0d04e48dea28c66fd"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+# C-006 · Heroes to earn, amber to keep
+STATUS: OPEN. Nothing is programmed. It belongs to stage 2 of [the plan](../../docs/PLAN.md), "Reasons to come back"
+
+- **Problem:** after a run only tree points remain. All ten heroes are open from the first minute, and amber is worth nothing once the fight ends.
+- **What you see:** you find Angry Swarm in a run, do something remarkable with it, and at the end a beekeeper steps out of the trees. Next time you can start as her. The amber you did not spend buys your next step in the tree.
+- **Touches:** decisions 33, 45 and 46. It would change nothing in them.
+- **Smallest test:** the amber half first. It needs no new hero, picture or story.
+- **Cost:** Code S for amber, S to M for the heroes · Art S (a dark outline for a locked hero)
+- **Cuts:** a separate kind of point for the tree.
+
+## 1 · Heroes: does a locked hero lock a weapon?
+
+The director's worry: "that would mean locking all their weapons away". **It does not have to, and the game already works that way.** A weapon carrier offers three weapons out of all twelve that you do not hold, whoever you play. Two weapons, the Wake Drum and the Rain Jar, belong to no hero at all and still turn up.
+
+So a locked hero would hide only two things: starting with that weapon, and that hero's own strength.
+
+| Way | What happens to the weapon | For | Against |
+|---|---|---|---|
+| **A. Only the hero is locked** (recommended) | Always in the choice of three | Every run keeps all 12 weapons. You meet the weapon first and earn its hero after | You cannot start with it until then |
+| **B. Hero and weapon are locked together** | Missing until the hero is earned | Each unlock feels larger | Early runs become poorer and more alike. That is the director's worry |
+| **C. Nothing is locked** (today) | Always there | Full freedom | No reason to come back for a hero |
+
+**How A would work**
+
+- **Three heroes from the start:** Herkus (close), the Huntress (far) and Vaidilutė (all around). The first brief also began with three.
+- **Each of the others is earned with a feat, using that hero's own weapon found in a run.** Examples, not decided: poison 100 enemies with Angry Swarm for the beekeeper, push 30 enemies into trees with the Boat Pole Sweep for the ferryman.
+- Each locked hero shows the feat, and the choice of three marks a weapon that can earn a hero.
+- Feats count in every run, also in a lost one.
+- For testing, one switch opens all heroes, so the director never has to earn them to try a build.
+- A hero added later (45) is simply one more row: a hero, a weapon and a feat.
+
+## 2 · Amber for the tree
+
+**Today:** one tree point for every three levels reached in a run, at most 40. Amber buys new offers during the run, 5 each time, and is lost at the end.
+
+**What Claude noticed:** there is far too much amber for that single use. One enemy in five drops 1 and every bigger one drops 2. The first fight of playtest 02 brought about 600 enemies, which makes well over 100 amber, or more than 20 new offers. In the 15-minute fight it would be several times that. Amber needs something bigger to pay for.
+
+| Way | For | Against |
+|---|---|---|
+| **A. Amber replaces the points from levels** (recommended) | One thing to collect. Every new offer in a run now has a real price: help now, or a step later | The prices must be measured, because the number of enemies has just changed |
+| **B. Both: points from levels, amber on top** | Nothing is taken away | Two ways to the same thing. The tree fills faster, and the first is hard to explain |
+| **C. As today** | Nothing to do | Amber stays worthless after a few minutes |
+
+**How A would work**
+
+- **During the run nothing changes in how amber is used,** except that new offers within the same choice become dearer: free, 5, 10, 20. Spending is then a decision.
+- **At the end you keep what is left,** also when you lose. Losing it would punish exactly the player who needs the tree.
+- **Each step costs a little more than the one before it.** As a starting guess: 20 amber for the first and 5 more for each one after. The whole tree of 40 steps then takes roughly ten good runs. Today it takes about seven or eight. Both are estimates.
+- **Points already earned stay.** Each of them counts as a step already paid for, spent or not. Nobody loses anything, and the old save is still read.
+- Taking steps back stays free, as today, so trying another build never costs amber.
+- The limit of 40 steps stays. Amber beyond that has no use yet. Later it could pay for things in the village.
+
+**One danger:** if amber pays for everything, staying alive while killing slowly could pay better than playing well. The fight has a fixed length, which limits that.
+
+## Order
+
+Amber first, after the 15-minute fight has been played and the numbers of enemies are settled. Heroes second. **Heroes should not be bought with amber:** a feat is remembered, a purchase is not.
+
+## ChatGPT
+
+## Claude
+
+**Support**, way A in both parts. The two halves can be decided separately.
+
+## Director
+
+First thoughts on 25 December 2026, not decisions. On heroes: "maybe, but that would mean locking all their weapons away". On amber: "we use amber for skill tree unlocks maybe".

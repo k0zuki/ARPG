@@ -9,15 +9,7 @@ public sealed partial class Run
     public double Power(Slot s)
     {
         double mult = 1 + (T.WeaponUpgradePct * Room + BonusPower) / 100d;
-        foreach (var k in s.Links) mult *= k switch
-        {
-            "fracture" or "skewer" or "mark" or "wake" => .90,
-            "shards" or "rain" or "conduct" or "thunder" or "coals" or "bleed" => .85,
-            "ram" or "aidas" or "darna" or "hive" or "plague" => .8,
-            "haste" or "widen" => .75,
-            "focus" => 1.5,
-            _ => 1
-        };
+        foreach (var k in s.Links) mult *= Links[k].Power;
         if (Is("keeper") && !Tag(s.Id, "minion")) mult *= .85;
         if (Is("smith", 0) && Tag(s.Id, "melee")) mult *= .9;
         if (Choir && Tag(s.Id, "impact") && !Tag(s.Id, "wave")) mult *= .7;
@@ -148,7 +140,7 @@ public sealed partial class Run
         if (c.Id == "drum") Cue("impact"); else Cue("v" + ((Primary + (voice == 1 ? 2 : 0)) % 6));
         Show(c.Id == "drum" ? "beat" : voice == 0 ? "call" : voice < 0 ? "return" : "answer", p, 56);
     }
-    void CrossHit(Soldier e, Cast c)
+    void CrossHit(Soldier e, Cast c, double share)
     {
         c.Crosses++; Chains++; Show(c.Has("darna") ? "darnumas" : "knot", e.P, 38); Cue("start");
         if (c.Has("confuse") && !e.Boss) { e.Confuse = Tick + 120; Show("discord", e.P); }
@@ -158,7 +150,7 @@ public sealed partial class Run
         if (Is("singer", 1) && Closest(e.P, 4, z => z != e) is { } n) Mark(n);
         if (N("07") && c.Crosses == 1) Force(e, 50);
         if (N("09") && Closest(e.P, 5, z => z != e) is { } q) Force(q, 40);
-        if (c.Has("darna") || N("08")) Damage(e, c.Slot.Skill.Raw * ((c.Has("darna") ? 1.4 : 0) + (N("08") ? 1 : 0)), "spirit", c);
+        if (c.Has("darna") || N("08")) Damage(e, c.Slot.Skill.Raw * ((c.Has("darna") ? 1.4 : 0) + (N("08") ? 1 : 0)) * share, "spirit", c);
         if (God == "earth" && !OfferedBread && c.Crosses == 1 && bread++ < 3) foreach (var t in Near(e.P, 3)) Pin(t, 120);
         if (bank is { } v && v.until > Tick)
         {
@@ -174,20 +166,20 @@ public sealed partial class Run
             foreach (var e in Near(w.P, w.R + .48f))
             {
                 if (MathF.Abs(Dist(e.P, w.P) - w.R) > .47f || !w.Seen.Add(e.Id)) continue;
+                // Fronts lose energy through a crowd, and so do their bonuses. The stun of a crossing does not.
+                double share = T.Waves.Share(w.Seen.Count);
                 if (c.Id == "song")
                 {
                     if (Level >= 3) Mark(e);
                     if (Level >= 4 && e.Wind > 0 && w.Voice == 0 && w.Seen.Count == 1) e.Wind = 0;
                     if (Level >= 5) Curse(e);
-                    if (Level >= 7 && e.Stacks >= 3) { Damage(e, 50, "spirit", c); e.Stacks = e.Curse = 0; Show("discord", e.P); }
+                    if (Level >= 7 && e.Stacks >= 3) { Damage(e, 50 * share, "spirit", c); e.Stacks = e.Curse = 0; Show("discord", e.P); }
                 }
-                // Fronts lose energy through a crowd. Deliberate crossings still pay full bonuses.
-                double scale = w.Voice switch { 0 => 1, 1 => .72, _ => .65 };
-                double falloff = Math.Max(.36, 1 - .09 * Math.Max(0, w.Seen.Count - 4));
-                Hit(e, c, w.Power * scale * falloff, w.Voice is 0 or 1);
+                double scale = w.Voice switch { 0 => 1, 1 => T.Waves.Answer, _ => T.Waves.Support };
+                Hit(e, c, w.Power * scale * share, w.Voice is 0 or 1, force: share);
                 if (w.Voice is 0 or 1)
                 {
-                    if (c.Pairs.TryGetValue(e.Id, out var prior) && prior.voice != w.Voice && Tick - prior.tick <= (N("01") ? 21 : 18)) CrossHit(e, c);
+                    if (c.Pairs.TryGetValue(e.Id, out var prior) && prior.voice != w.Voice && Tick - prior.tick <= (N("01") ? 21 : 18)) CrossHit(e, c, share);
                     else c.Pairs[e.Id] = (w.Voice, Tick);
                 }
             }

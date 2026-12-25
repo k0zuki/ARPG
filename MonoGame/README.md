@@ -58,7 +58,7 @@ The grove is one web of 150 steps. All heroes share one tree, which begins at on
 
 The menu art, pixel characters, effects, weather, ambient sound and enemy guide use the current project assets. The smaller combatants still use limited poses and procedural motion. The road and recovery rules are experimental. The arena draws links directly into skill slots, with no separate inventory, keepsake economy or village quests. A timed trial can end while enemies remain alive.
 
-The earlier balance study used probabilistic avoidance. This build resolves world positions, collision, warnings and player input at 60 steps per second. The neutral fixtures remain. Offscreen reinforcements join the scheduled patrols. Ordinary levy attacks now use a 0.76 multiplier. Song and drum fronts start at 7.5 tiles, answers carry 72% power, and individual fronts lose power beyond four targets. Drum adds 36 stagger per hit. The old survival percentages do not predict this build. For comparisons, record the hero, seed, first support, time of death and whether a warning remained visible.
+The earlier balance study used probabilistic avoidance. This build resolves world positions, collision, warnings and player input at 60 steps per second. The neutral fixtures remain. Offscreen reinforcements join the scheduled patrols. Ordinary levy attacks now use a 0.76 multiplier. Song and drum fronts start at 7.5 tiles, answers carry 60% power, and individual fronts lose power beyond three targets. Drum adds 36 stagger per hit, less in a crowd. The old survival percentages do not predict this build. For comparisons, record the hero, seed, first support, time of death and whether a warning remained visible.
 
 ## Build from source
 

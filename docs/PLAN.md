@@ -7,7 +7,7 @@ The RTS starts on paper, because it has no game yet. This game can already be pl
 | Stage | What happens | Finished when |
 |---|---|---|
 | **1. The 15-minute playtest** ← now | Harder, fuller, with every enemy type and every skill worth choosing. See the [milestone](MILESTONE.md) | The director wants to press "retry" |
-| **2. Reasons to come back** | The lasting tree, rewards, amber, what one carries over from run to run | The director has finished a run and started another for a different build |
+| **2. Reasons to come back** | The lasting tree, rewards, amber, heroes to earn, what one carries over from run to run. First idea: [C-006](../design/ideas/C-006-heroes-to-earn-and-amber-to-keep.md) | The director has finished a run and started another for a different build |
 | **3. Look and sound** | Final style, animation, voices and music, first for the heroes and enemies that the playtest proved | The director approves them in the game |
 | **4. The campaign** | The village between runs, more regions, bosses, story events, an ending | To be planned later (decision 33) |
 
@@ -19,9 +19,9 @@ Nothing from a later stage is built early. A good idea for later goes to the [id
 |---|---|---|---|
 | 1 | Steeper levels, more enemies every minute, a choice of three weapons (35, 36, 37) | Claude | Programmed. The director's yes to build and check it |
 | 2 | The unbroken 15-minute fight with every enemy type in it (33, 41) | Claude | Programmed. The same yes |
-| 3 | More distinct enemies, [C-004](../design/ideas/C-004-every-enemy-asks-something-else.md) | Claude, later ChatGPT for the look | Behaviour of six ranks programmed. The same yes |
+| 3 | More distinct enemies, [C-004](../design/ideas/C-004-every-enemy-asks-something-else.md) | Claude, later ChatGPT for the look | Behaviour of all ranks programmed (43, 48). The same yes |
 | 4 | A more Path of Exile-like tree, [C-003](../design/ideas/C-003-one-connected-tree.md) | Claude | Programmed (44). The same yes |
-| 5 | Balance of all 12 weapons and 42 supports, in the 15-minute mode. Wave builds first, they are known to be too strong | Claude | 1 and 2, and a yes to testing |
+| 5 | Balance of all 12 weapons and 42 supports, in the 15-minute mode. Wave builds, Pierce, Chain and Split Shot are already weaker (47), by calculation only | Claude | 1 and 2, and a yes to testing |
 | 6 | A new build for the director to play | Claude | 1 and 2 |
 | 7 | Set up ChatGPT's scheduled task for this game, [section 8](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) | Director | |
 | 8 | First code review, [guide](CODE_REVIEW.md) | ChatGPT | 7, and an open window |

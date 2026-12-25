@@ -194,7 +194,7 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 |---|---|---|---|
 | PROPOSED | Footman / Levy | The elbow goes back before a short hatchet cut. | Leave through the widest gap before the circle closes. |
 | PROPOSED | Spearman | He stops at spear length and gives ground when you come closer. The spear drops to hip height before the thrust. | Step across the point, then stay close. The shaft cannot turn once level. |
-| PROPOSED | Crossbowman | A winding click, then a short pale line locks onto the ground. | Move after the aim settles. A trunk stops the bolt. Close in during reload. |
+| PROPOSED | Crossbowman | He walks to open ground behind the others and stands. A winding click, then a short pale line locks onto the ground. | Move after the aim settles. Behind a trunk he must walk again before he can shoot. Hunt him first. |
 | PROPOSED | Shield Bearer | A rim strikes earth. The bright edge shows the side he covers. | Get to his side, he turns slowly. Or stagger him, and the shield drops. |
 | PROPOSED | Brother Knight | From a distance he levels his sword along a long lane, then runs it without steering. Close by he cuts. | Step out of the lane, best with a tree behind you. After the run he stands open and takes more damage. |
 | PROPOSED | Standard Bearer | Soldiers near the cloth carry a small pennon. | Kill the standard first. Without it the others slow down and stagger again. |
@@ -213,14 +213,14 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 | PROPOSED | Ordinary levy | 76% raw multiplier. Up to 4 levy wind-ups at a time, one more every 3 minutes | From 9 tiles each footman heads for his own place around the hero, 2 tiles away. Together they close the circle. |
 | PROPOSED | Weapon carrier | Levy HP ×2.45 before rounding. Split Oak HP 176 Livonian or 206 Teutonic. Pace 5.2, full levy hit. | Larger silhouette with sword and gold marker. Elite drops and a weapon while slots remain. |
 | PROPOSED | Spear | 1.24× approach speed at 4–7 tiles. Holds at 3–3.9 tiles, steps back below 3 | The spear turns into the thrust lane. He keeps you at the point of it. |
-| PROPOSED | Crossbow | Livonian pair at ±0.095 radians and 18 tiles/s. Teutonic single at 21.6 tiles/s. | Two lanes or one quick shot. Ground blocks bolts. |
+| PROPOSED | Crossbow | Livonian pair at ±0.095 radians and 18 tiles/s. Teutonic single at 21.6 tiles/s. | Two lanes or one quick shot. Ground blocks bolts. Every half second he looks for a place 8–10 tiles away with a clear line, room around him, other soldiers in between and no second bow within 2 tiles. He shoots from there. Kept from it for 1.5 s, he shoots from where he is. Closer than 6 tiles he leaves. |
 | PROPOSED | Shield | Front arc of about 68° to each side. Turns 100° per second. Takes 60% less from the front, Teutonic 70%. 1.55 tiles of shove, 2.3 Teutonic | Arrows and thrusts stop at the shield. Bees, waves, fire and hexes pass. Stagger or ice opens it. He strikes only where he faces, and turns to screen a nearby crossbowman. |
 | PROPOSED | Knight | Charges from 5–10 tiles: 1.1 s warning along a lane, then 10 tiles at 15 tiles/s. Afterwards open for 1.5 s, taking 25% more damage. A wall or tree stuns him for 2 s | He cannot steer. Below 5 tiles he uses the sword as before, with a step of up to 1.9 tiles. Teutonic knights have a second cut. |
 | PROPOSED | Marshal | Forward step up to 4.2 tiles | Closes distance after the committed attack. |
 | PROPOSED | Banner | Radius 7. Soldiers of his own order inside it move 25% faster and take half the stagger | Keeps 5.5–7 tiles away while he has followers. Driven soldiers carry a small pennon. |
 | PROPOSED | Priest | Reach 8 for the thread. Healing in the attack rows. A cut thread cannot be tied again for 4 s | Heals the largest wounded soldiers as long as the thread holds, and keeps away meanwhile. Crossing the thread or staggering him cuts it. Otherwise he uses rebuke. |
 | PROPOSED | Command | 10-tile command radius, 135 ticks of orders, 1.32× ordered movement | Banner, marshal or master can order allies on release. The master has a broad sweep and boss stun rules. |
-| PROPOSED | Night visitors | 20:00–05:00. Eligible patrol replacement probability 25%. | Wraith echoes, vėlė hem, kaukas bound and žaltys lunge. These units leave at dawn in the test. |
+| PROPOSED | Night spirits | 20:00–05:00, the last wave before 04:00. The first patrol in the dark and every fourth after it is a wave of spirits alone: 4, and one more per minute. All from one side, at most one wraith at a time | Soldiers’ reinforcements hold back for 6 s. Wraith echoes, vėlė hem, kaukas bound and žaltys lunge. These units leave at dawn in the test. |
 | PROPOSED | Plague visitors | 3% roll per fight. At most one visit, first eligible patrol from 45 s. | The Sheet Keeper lays a strip. The Grain Widow plants sequential patches. Sickness applies on contact. |
 
 ## 5 · Combat, skills and supports · PROPOSED
@@ -271,7 +271,7 @@ The numbers are base damage packets with a nominal weapon power of one. Period i
 
 A front can hit a given foe once. Two different primary voices arriving within 18 ticks score a crossing, or 21 ticks with Near Harmony. The crossing interrupts a normal enemy for half a second before talent and link changes. A boss takes stagger instead. The player’s motion determines the two centres. No rhythm input is required.
 
-The call uses full wave power, the answer 72% and returning or supporting fronts 65% of their own specified multiplier. Each front loses nine percentage points of damage per target after its first four, down to 36%. Crossing rewards are separate. The following song labels originate in the early scene design. The trial effects describe the current implementation.
+The call uses full wave power, the answer 60% and returning or supporting fronts 50% of their own specified multiplier. Each front loses twelve percentage points per target after its first three, down to 20% from the tenth target on. That share also applies to the stagger of the drum, to the 50 damage of the seventh voice and to the bonus damage of a crossing (Darnumas and the crossing step of the tree). The stun of a crossing stays whole. Weaker waves are APPROVED (47), these numbers are not. They are in `trial.waves` of [balance.json](../MonoGame/Core/Oak/balance.json). The following song labels originate in the early scene design. The trial effects describe the current implementation.
 
 | Status | Level | Voice | Trial behaviour |
 |---|---|---|---|
@@ -303,9 +303,9 @@ Four active slots, five support slots per active, one copy per support across th
 
 | Status | Support | ID | Fits | Requires | Grants | Exclusive group | Effect | Cost or tradeoff |
 |---|---|---|---|---|---|---|---|---|
-| PROPOSED | Split Shot | split | projectile | — | — | path | Split on the first hit into two 55% shots at fresh targets. | The original shot ends there. |
-| PROPOSED | Pierce | pierce | projectile | — | — | path | Pass through three more bodies. | Lose 15% damage per body crossed. |
-| PROPOSED | Chain | chain | projectile | — | — | path | Bounce twice to new foes within 5 tiles. | Each jump retains 70% of the previous hit. |
+| PROPOSED | Split Shot | split | projectile | — | — | path | Split on the first hit into two 55% shots at fresh targets. | 20% less damage. The original shot ends there. |
+| PROPOSED | Pierce | pierce | projectile | — | — | path | Pass through three more bodies. | 15% less damage, and 15% less again per body crossed. |
+| PROPOSED | Chain | chain | projectile | — | — | path | Bounce twice to new foes within 5 tiles. | 20% less damage. Each jump retains 70% of the previous hit. |
 | PROPOSED | Orbit | orbit | projectile | — | — | path | Circle the caster at radius 3 for 2 s, hitting each target once. | Lose straight flight. |
 | PROPOSED | Homing | homing | projectile, minion | — | — | — | Seek marked enemies first and bend toward them each tick. | 20% slower flight or pursuit. |
 | PROPOSED | Volley | volley | projectile | — | — | — | Launch two extra shots at ±18°. One direct hit per target per volley. | Each shot deals 60%. |
@@ -340,7 +340,7 @@ Four active slots, five support slots per active, one copy per support across th
 | Status | Support | ID | Fits | Requires | Grants | Exclusive group | Effect | Cost or tradeoff |
 |---|---|---|---|---|---|---|---|---|
 | PROPOSED | Aidas | aidas | wave | — | — | — | Return the first front at half power. May mark again. Return cannot cross. | Outgoing call deals 20% less. |
-| PROPOSED | Darnumas | darna | wave | crossing | — | — | A crossing refunds both damage penalties as bonus damage and adds one full hit. | Unpaired hits deal 20% less. |
+| PROPOSED | Darnumas | darna | wave | crossing | — | — | A crossing refunds both damage penalties as bonus damage and adds one full hit. | Unpaired hits deal 20% less. The bonus fades in a crowd, like the front. |
 | PROPOSED | Ilgesys | slow | wave, area | — | — | — | Slow those hit by 30% for 1 s. | Lose 2 tiles of reach or 25% zone radius. |
 | PROPOSED | Disonansas | confuse | wave | crossing | — | — | A crossing turns the next infantry attack against a neighbour within 2 s. | Replaces the normal crossing stagger. |
 | PROPOSED | Vėlių choras | choir | wave | — | — | — | A stationary shade repeats the call from the previous origin at 45% power. One shade. No extra crossing. | First cast leaves only the anchor. |
@@ -731,7 +731,7 @@ Room multipliers stack with unit base values. Bonus weapon power is measured aga
 
 ### The long fight · PROPOSED
 
-One unbroken fight of 900 s at the Split Oak (decision 41). The numbers are in `trial.long` of [balance.json](../MonoGame/Core/Oak/balance.json). The first 200 s use the arrivals above, without the commander. After that a patrol comes every 9 s, the last one at 884 s. Two nights fall, at 80–260 s and 560–740 s. In the dark, half of the patrols bring a spirit (short fight: a quarter), and the four kinds take turns. The Linen dressing can be offered once, from 4:00.
+One unbroken fight of 900 s at the Split Oak (decision 41). The numbers are in `trial.long` of [balance.json](../MonoGame/Core/Oak/balance.json). The first 200 s use the arrivals above, without the commander. After that a patrol comes every 9 s, the last one at 884 s. Two nights fall, at 80–260 s and 560–740 s. In the dark every fourth patrol is a wave of spirits alone (48): 5 to 7 of them in the first night, 13 to 15 in the second. The numbers are in `trial.night`. The Linen dressing can be offered once, from 4:00.
 
 | Status | From | HP × | Enemy hit × | Teutonic draw |
 |---|---|---|---|---|

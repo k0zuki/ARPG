@@ -2,12 +2,12 @@
 
 *Updated 25 December 2026. One page, always current.*
 
-**The next version is programmed, but not built or tried by anyone.** You chose to have the new tree in it first (44), and it is in now. The version holds: the unbroken 15-minute fight, steeper levels, more enemies every minute, a choice of three weapons, one conversion in a run (42), six ranks of enemies that behave differently (43), supports that no longer imitate other weapons, and [one connected tree](ideas/C-003-one-connected-tree.md) in which 98 of 150 steps always help. The tree is the same for all heroes, and its steps ask for kinds of weapons, so new heroes and new weapons can be added later without changing it (45, 46).
+**The next version is programmed, but not built or tried by anyone.** You chose to have the new tree in it first (44), and it is in now. The version holds: the unbroken 15-minute fight, steeper levels, more enemies every minute, a choice of three weapons, one conversion in a run (42), enemy ranks that behave differently, with crossbowmen who shoot from behind the others and night spirits as their own wave (43, 48), weaker Pierce, Chain, Split Shot, song and drum (47), supports that no longer imitate other weapons, and [one connected tree](ideas/C-003-one-connected-tree.md) in which 98 of 150 steps always help. The tree is the same for all heroes, and its steps ask for kinds of weapons, so new heroes and new weapons can be added later without changing it (45, 46).
 
 ## Questions for you
 
 1. **When may Claude build and check it on GitHub?** On 25 December you said "not yet". Say so in chat when you want it. Until then there is no new version to play, and playtest 02 stays the newest.
-2. **A price for free power.** Some supports double or triple the damage for nothing. [The list](ideas/C-005-a-weapon-keeps-its-signature.md), part 2. Claude recommends changing them after the first measured runs.
+2. **Heroes to earn and amber for the tree.** [One idea in two halves](ideas/C-006-heroes-to-earn-and-amber-to-keep.md), for after this playtest. A locked hero does not have to lock a weapon. Claude recommends way A in both halves. You can answer each half on its own, and there is no hurry.
 
 ChatGPT has not seen these ideas yet, because its scheduled task is not set up.
 

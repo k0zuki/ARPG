@@ -187,7 +187,7 @@ public sealed partial class Run
             if (c.Has("echo")) Later(15, () => { Show("copy", at, 15, end: n.P); Damage(n, power * .6, "physical", c); });
         }
     }
-    void Hit(Soldier e, Cast c, double mult = 1, bool primary = true, bool repeat = false, bool slam = false)
+    void Hit(Soldier e, Cast c, double mult = 1, bool primary = true, bool repeat = false, bool slam = false, double force = 1)
     {
         if (!e.Alive) return;
         string k = c.Id; var s = c.Slot.Skill; bool has(string id) => c.Has(id);
@@ -253,12 +253,12 @@ public sealed partial class Run
         if (raw > 0) Show("hit-" + (type switch { "fire" => "fire", "lightning" => "bolt", "cold" => "frost", "spirit" => k switch { "song" => "song", "drum" => "drum", "omen" => "bone", _ => "eye" }, _ => k switch { "swarm" => "honey", "bow" => "bow", "jar" => "water", _ => "iron" } }), e.P, 18);
         if (!e.Alive) return;
         int points = (slam ? 45 : k == "drum" ? 36 : s.Stagger) + (melee ? (Is("smith") ? 15 : 0) + (N("10") ? 10 : 0) : 0) + (has("heavy") && !repeat ? 60 : 0) + (impact && N("13") ? 30 : 0) + (N("19") && melee && e.Wet > Tick ? 50 : 0);
-        Force(e, Round(points * (repeat ? mult : 1) * (c.Primed && !Is("rider", 1) ? 2 : 1)));
+        Force(e, Round(points * force * (repeat ? mult : 1) * (c.Primed && !Is("rider", 1) ? 2 : 1)));
         if (primary && melee)
         {
-            float force = k == "sweep" ? 3 : k == "fork" && !first ? 2 : c.Primed && Is("rider", 1) ? 4 : 0;
-            if (has("ram")) force += 3;
-            if (force > 0) Push(e, Unit(e.P - c.Origin), force, c);
+            float shove = k == "sweep" ? 3 : k == "fork" && !first ? 2 : c.Primed && Is("rider", 1) ? 4 : 0;
+            if (has("ram")) shove += 3;
+            if (shove > 0) Push(e, Unit(e.P - c.Origin), shove, c);
         }
         if (has("fracture") && e.Armour > 0 && e.Stunned > Tick)
         {

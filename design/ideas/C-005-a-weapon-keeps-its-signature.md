@@ -1,5 +1,5 @@
 # C-005 · A weapon keeps its signature
-STATUS: OPEN. Part 1 is programmed, part 2 waits for the director
+STATUS: OPEN. Part 1 is programmed. Of part 2, Pierce, Chain and Split Shot are approved and programmed (47). The rest waits
 
 - **Problem:** the director saw abilities of weapons that had not been picked up. Claude went through all 42 supports and 72 steps of the tree and found three kinds of fault: imitation, dead choices and free power.
 - **What you see:** if a sung wave crosses the field, you carry the song. If a card is offered, it does something for you.
@@ -39,9 +39,9 @@ Calculated from the rules, without a test. Compared with the same weapon without
 
 | Support | Gain | Price today | Proposal |
 |---|---|---|---|
-| **Pierce** | Up to about 3.2 × damage | Only less damage per body | First hit deals 15% less |
-| **Chain** | Up to about 2.2 × | None | First hit deals 20% less |
-| **Split Shot** | Up to 2.1 × | None. The arrow would have stopped anyway | First hit deals 20% less |
+| **Pierce** | Up to about 3.2 × damage | Only less damage per body | **Done (47).** 15% less damage. Now up to about 2.7 × |
+| **Chain** | Up to about 2.2 × | None | **Done (47).** 20% less damage. Now up to about 1.75 × |
+| **Split Shot** | Up to 2.1 × | None. The arrow would have stopped anyway | **Done (47).** 20% less damage. Now up to about 1.7 × |
 | **Aftershock** | About 1.45 × | 10% slower | 20% slower |
 | **Narrow Gate** | 1.5 × against one enemy | Shorter reach | Fine. A real choice |
 | **Blood Price** | 1.4 × | 3% health per use | Fine. The best kind of price |
@@ -49,6 +49,17 @@ Calculated from the rules, without a test. Compared with the same weapon without
 | **Flint** | About 1.05 × and two shards | 10% less on other hits | Fine with armour breaking |
 | **Disonansas** | Replaces a strong stagger with a weak effect | | Both at once, for a shorter time |
 | **Buried Bell** | Large, but needs three other things | | Leave. A reward for planning |
+
+**The waves (47).** Calculated in the same way, for Sutartinė with all its voices, and for the Wake Drum with Aftershock, before armour and bonuses:
+
+| Enemies hit by one front | Sutartinė from level 7 | Wake Drum with Aftershock |
+|---|---|---|
+| 1 | 5% weaker | 12% weaker |
+| 8 | 20% weaker | 23% weaker |
+| 16 | 36% weaker | 33% weaker |
+| 30 | 46% weaker | 39% weaker |
+
+Against one enemy both were already weaker than most weapons, so nearly all of the change falls on large crowds. The drum also staggers a large crowd much less, so it no longer stuns everyone at once.
 
 Two supports of the same kind on one weapon multiply each other. The bow with Volley and Pierce is likely the strongest simple build, and should be measured first.
 

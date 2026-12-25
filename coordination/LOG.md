@@ -2,6 +2,14 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-25 · Claude · Weaker strong builds, crossbowmen, spirit waves
+
+- **Weaker (47):** Pierce costs 15% damage, Chain and Split Shot 20%. A song or drum front hits its first three enemies in full instead of four, then fades faster and further. The answer has 60% instead of 72%, supporting fronts 50% instead of 65%. The drum's stagger, the seventh voice and the bonus of a crossing now fade in a crowd too. Before, they did not.
+- The damage prices of all supports moved from the code to `balance.json`, and the wave numbers with them.
+- **Crossbowmen (48)** choose a place 8–10 tiles away, with a clear line and soldiers in between, and shoot from there. **Night spirits (48)** come as a wave of their own, every fourth patrol in the dark. Single spirits among soldiers are gone. The short fight changes in the same way.
+- **Idea [C-006](../design/ideas/C-006-heroes-to-earn-and-amber-to-keep.md):** heroes to earn and amber for the tree. Written only.
+- **Checked, without running the game:** the strength of the builds on paper, the data files and the texts. Three new rule checks wait with the others. **Not built, run or played.**
+
 ## 2026-12-25 · Claude · The tree also accepts new weapons
 
 - The director asked what happens when weapons are added later (46). 98 steps need no weapon. Of the other 52, about a dozen looked for Angry Swarm, Sutartinė, the Wake Drum, Spear Thrust or Aukuras by name in the code, and all of them named weapons in their texts.

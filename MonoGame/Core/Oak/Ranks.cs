@@ -8,7 +8,7 @@ public sealed partial class Run
         [[0,0,1,2,3],[0,1,1,2,4],[0,0,2,5,6]],
         [[3,3,1,1,2],[3,4,1,2,5],[3,3,1,2,6]]];
     Random deck = null!; bool visit;
-    int nextPush, nextBearer;
+    int nextPush, nextBearer, dark;
     // Minutes since the road began. The crowd keeps growing from one fight to the next.
     public int Minute => Room * T.Duration / 60 + Tick / 3600;
     int CrowdLimit => T.Crowd.Limit + T.Crowd.LimitPerMinute * Minute;
@@ -44,8 +44,26 @@ public sealed partial class Run
         if (d.Faction == "plague") Visitors++;
         return e;
     }
+    // Spirits steam away at dawn, so none come in the last hour of the night.
+    bool Haunted => Night && (Hour >= T.Encounters.NightStart || Hour < T.Encounters.NightEnd - 1);
+    // All of them come from one side. Only one wraith walks at a time, or its echoes could not be read.
+    void Haunt()
+    {
+        int count = Math.Max(T.Night.Group, Math.Min(T.Night.Group + T.Night.GroupPerMinute * Minute, CrowdLimit - Mobs.Count));
+        float side = deck.NextSingle() * MathF.Tau;
+        for (int i = 0; i < count; i++)
+        {
+            int kind = i == 0 && !Mobs.Any(e => e.Role == "wraith") ? 18 : 19 + i % 3;
+            Vector2 v = Nav.Spawn(P, side + (i - count / 2) * .13f, 20 + i % 2 * 2);
+            for (int j = 0; j < 4 && Mobs.Any(e => Dist(e.P, v) < .9f); j++) v = Nav.Spawn(P, side + (i % 2 == 0 ? j : -j) * .4f, 21 + j);
+            Spawn(B.Enemies[kind], v);
+        }
+        nextPush = Math.Max(nextPush, Tick + Frames(T.Night.QuietSeconds));
+        Notify("Night spirits   /   Approaching"); Cue("arc");
+    }
     void Patrol(int sec)
     {
+        if (!Night) dark = 0;
         bool commanded = Mobs.Any(e => e.Role is "master" or "marshal"), plague = Mobs.Any(e => e.D.Faction == "plague");
         int army = deck.NextDouble() < Stage.Teutonic ? 1 : 0;
         List<int> units = [];
@@ -61,16 +79,13 @@ public sealed partial class Run
         {
             units = [22 + deck.Next(2)]; visit = false;
         }
+        else if (Haunted && (Long || !commanded && !plague) && dark++ % T.Night.Every == 0)
+        {
+            Haunt(); return;
+        }
         else
         {
             units = Armies[army][deck.Next(3)].Select(i => army * 9 + i).ToList();
-            // The long fight takes the spirits in turn, so that a night brings all four.
-            if (Long && Night && deck.NextDouble() < T.Long.NightShare)
-            {
-                int kind = 18 + Spirits % 4;
-                units[4] = kind == 18 && Mobs.Any(e => e.Role == "wraith") ? 19 : kind;
-            }
-            else if (!Long && Night && !commanded && !plague && deck.NextDouble() < T.Encounters.NightShare) units[4] = deck.Next(Mobs.Any(e => e.Role == "wraith") ? 19 : 18, 22);
             int extra = Math.Min(T.Crowd.PatrolPerMinute * Minute, CrowdLimit - Mobs.Count - units.Count);
             for (int j = 0; j < extra; j++) units.Add(9 * army + (j % 3 == 2 ? 1 : 0));
         }
@@ -167,7 +182,7 @@ public sealed partial class Run
                 continue;
             }
             // A shield strikes only where it faces. Everyone else turns with the blow.
-            if (!home && Tick >= e.Ready && e.Thread.Count == 0 && d <= range - .1f && Terrain.Sight(e.P, P) && (e.Role != "shield" || Vector2.Dot(e.Face, Unit(P - e.P)) > .6f))
+            if (!home && Tick >= e.Ready && e.Thread.Count == 0 && d <= range - .1f && Terrain.Sight(e.P, P) && (e.Role != "bow" || Aimed(e)) && (e.Role != "shield" || Vector2.Dot(e.Face, Unit(P - e.P)) > .6f))
             {
                 e.Charging = false;
                 // Ranged ranks lead a running hero, then commit. A change of direction beats the shot.
@@ -198,6 +213,7 @@ public sealed partial class Run
             else if (e.Thread.Count > 0) to = d < 6 ? Unit(e.P - P) : Vector2.Zero;
             else if (e.Role == "spear" && d < range && Terrain.Sight(e.P, P)) to = d < 3 ? Unit(e.P - P) * .7f : d < 3.9f ? Vector2.Zero : to;
             else if (e.Role == "banner" && d < 7 && Terrain.Sight(e.P, P) && Mobs.Any(z => z.Standard > Tick && z.D.Faction == e.D.Faction && Dist(z.P, e.P) < Ways.BannerRadius)) to = d < 5.5f ? Unit(e.P - P) : Vector2.Zero;
+            else if (e.Role == "bow" && d < range + 3 && Stand(e) is { } post) to = Dist(e.P, post) < .4f ? Vector2.Zero : Unit(post - e.P);
             else if (d < range && range >= 7 && Terrain.Sight(e.P, P)) to = d < 5 ? Unit(e.P - P) : Cross(Unit(P - e.P)) * (i % 2 == 0 ? .58f : -.58f);
             else if (e.Role == "shield" && d < 7 && Tick % 10 == 0)
             {
@@ -226,6 +242,34 @@ public sealed partial class Run
             e.Walk += Dist(prior, e.P); e.Moving = Dist(prior, e.P) > .01f;
             e.Face = e.Role == "shield" ? Turn(e.Face, Unit(P - e.P), (float)Ways.ShieldTurn * MathF.PI / 5400) : Unit(P - e.P);
         }
+    }
+    // He shoots from his place. Kept from it for too long, he shoots from where he is, but never into a tree.
+    bool Aimed(Soldier e) => Terrain.Sight(e.P, P, .3f) && (e.Post is not { } post || Dist(e.P, post) < 1 || Tick >= e.Ready + Frames(Ways.BowPatience));
+    // A crossbowman looks for open ground: a clear line to the hero, room around him, other soldiers in between and no second bow beside him.
+    Vector2? Stand(Soldier e)
+    {
+        if (Tick < e.Scout) return e.Post;
+        e.Scout = Tick + Frames(Ways.BowScout); e.Post = null;
+        float best = float.MinValue, side = Angle(e.P - P), now = Dist(e.P, P);
+        void Weigh(Vector2 v)
+        {
+            if (!Terrain.Free(v, .6f) || !Terrain.Sight(v, P, .3f) || !Terrain.Sight(e.P, v, .37f)) return;
+            float score = -.35f * Dist(e.P, v), far = Dist(v, P); int cover = 0;
+            for (int i = 0; i < 8; i++) if (Terrain.Free(v + Dir(i * MathF.PI / 4) * 1.5f, .3f)) score += .25f;
+            foreach (var z in Mobs)
+            {
+                if (z == e || !z.Alive) continue;
+                if (z.Role == "bow") { if (Dist(z.P, v) < 2) score -= 1; }
+                else if (cover < 3 && Dist(z.P, P) < far - 1 && Segment(z.P, v, P) < 1.6f) { cover++; score += 1.5f; }
+            }
+            if (score > best) { best = score; e.Post = v; }
+        }
+        if (now >= Ways.BowNear && now < Reach("bow") - 1) Weigh(e.P);
+        for (int i = -3; i <= 3; i++)
+        {
+            Weigh(P + Dir(side + i * .42f) * Ways.BowStand); Weigh(P + Dir(side + i * .42f) * (Ways.BowStand - 2));
+        }
+        return e.Post;
     }
     static Vector2 Turn(Vector2 from, Vector2 to, float most)
     {

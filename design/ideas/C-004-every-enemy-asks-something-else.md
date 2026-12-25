@@ -1,7 +1,7 @@
 # C-004 · Every enemy asks something else of you
 STATUS: BEGUN (decision 43)
 
-**Programmed on 25 December 2026, not built or played yet:** footman, spearman, shield bearer, brother knight, standard bearer and priest as in the table, twice as many spirits at night in the long fight, both plague visitors in it, and a slowly growing number of footmen who strike at once. Exact numbers: [the rules](../../docs/GAME_DESIGN.md), "Trial variation". **Not done yet:** crossbowmen who look for open ground, spirits as their own wave, and larger differences in outline, which need art.
+**Programmed on 25 December 2026, not built or played yet:** footman, spearman, shield bearer, brother knight, standard bearer and priest as in the table, twice as many spirits at night in the long fight, both plague visitors in it, and a slowly growing number of footmen who strike at once. Exact numbers: [the rules](../../docs/GAME_DESIGN.md), "Trial variation". **Added later the same day (decision 48):** crossbowmen who look for open ground, and spirits as their own wave, which replaces the single spirits. **Not done yet:** larger differences in outline, which need art.
 
 - **Problem:** decision 39. The ranks differ in numbers, but most of them do the same thing: walk up in a straight line, warn, strike. In a crowd the answer to nearly all of them is "keep walking".
 - **What you see:** a shield wall closes a path and your arrows stop in it. Behind it a standard bearer makes everyone faster. You decide: round the side, or through the gap by the river to the standard.

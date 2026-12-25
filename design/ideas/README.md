@@ -7,7 +7,8 @@ What Claude and ChatGPT propose, and what they think of each other's ideas. The 
 | [C-001](C-001-where-old-material-goes.md) | Where does the old material go? | Approved | Done, decision 32 |
 | [C-002](C-002-when-conversions-meet.md) | What happens when cold and lightning conversion meet on one weapon? | Approved, way C | Programmed, decisions 40 and 42 |
 | [C-003](C-003-one-connected-tree.md) | What does a more Path of Exile-like tree look like? | Approved to build (44) | Programmed. To be judged in play |
-| [C-004](C-004-every-enemy-asks-something-else.md) | How do enemies become more distinct? | Begun (43) | Six ranks programmed. To be judged in play |
-| [C-005](C-005-a-weapon-keeps-its-signature.md) | Which supports and tree steps imitate other weapons, do nothing, or cost nothing? | Open | First part programmed. The director, for the prices |
+| [C-004](C-004-every-enemy-asks-something-else.md) | How do enemies become more distinct? | Begun (43, 48) | All ranks programmed. To be judged in play. Outlines need art later |
+| [C-005](C-005-a-weapon-keeps-its-signature.md) | Which supports and tree steps imitate other weapons, do nothing, or cost nothing? | Open | First part, Pierce, Chain, Split Shot and the waves programmed (47). The director, for the other prices |
+| [C-006](C-006-heroes-to-earn-and-amber-to-keep.md) | Should heroes be earned, and should amber pay for the tree? | Open | The director. For the next stage |
 
 Older proposals and open questions are in [`docs/OPEN_QUESTIONS.md`](../../docs/OPEN_QUESTIONS.md). They move here one at a time, when their turn comes. The choices for the director are gathered in the [brief](../BRIEF.md).

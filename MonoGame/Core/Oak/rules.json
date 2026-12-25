@@ -215,7 +215,7 @@
       "needs": [],
       "gives": [],
       "effect": "Split on the first hit into two 55% shots at fresh targets.",
-      "cost": "The original shot ends there.",
+      "cost": "20% less damage. The original shot ends there.",
       "group": "path",
       "family": "Flight"
     },
@@ -228,7 +228,7 @@
       "needs": [],
       "gives": [],
       "effect": "Pass through three more bodies.",
-      "cost": "Lose 15% damage per body crossed.",
+      "cost": "15% less damage, and 15% less again per body crossed.",
       "group": "path",
       "family": "Flight"
     },
@@ -241,7 +241,7 @@
       "needs": [],
       "gives": [],
       "effect": "Bounce twice to new foes within 5 tiles.",
-      "cost": "Each jump retains 70% of the previous hit.",
+      "cost": "20% less damage. Each jump retains 70% of the previous hit.",
       "group": "path",
       "family": "Flight"
     },
@@ -550,7 +550,7 @@
       ],
       "gives": [],
       "effect": "A crossing refunds both damage penalties as bonus damage and adds one full hit.",
-      "cost": "Unpaired hits deal 20% less.",
+      "cost": "Unpaired hits deal 20% less. The bonus fades in a crowd, like the front.",
       "group": "",
       "family": "Chorus"
     },

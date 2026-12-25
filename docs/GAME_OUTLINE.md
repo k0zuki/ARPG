@@ -70,7 +70,7 @@ An interlocking system of skills and supports, inspired by Path of Exile. ✔ La
 - The weapon stays recognisable whatever is added to it. ✔
 - Damage can be converted only once in a run. After physical to cold, physical to lightning is no longer offered for any weapon. ✔
 - What makes a weapon special belongs to that weapon: sung waves, bees, a holy fire. A support or a step in the tree does not imitate it. ◇
-- **Wave builds are too strong and must be reduced:** Sutartinė, the drum and supports that add waves. ✔ How is open.
+- **Wave builds are too strong and must be reduced:** Sutartinė, the drum and supports that add waves. ✔ They now fade faster in a crowd (47). Whether that is enough is open.
 
 ## 5. Enemies
 

@@ -38,6 +38,7 @@ static class OakChecks
         Specials();
         Clashes();
         Habits();
+        Prices();
         Rewards();
         Roads();
         Newcomers();
@@ -127,7 +128,21 @@ static class OakChecks
         var c = new Run(1) { WaveIndex = 26 };
         c.Spawn(Ranks["livonian.priest"], c.P + way * 9); var hurt = c.Spawn(Ranks["livonian.shield"], c.P + way * 7); hurt.Hp = 50;
         Wait(c, 32); Check(hurt.Hp > 50, "thread heals");
-        Console.WriteLine("PASS  shield front, standard, knight's charge and the healing thread");
+        var d = new Run(1) { WaveIndex = 26 }; var archer = d.Spawn(Ranks["teutonic.bow"], d.P + way * 4);
+        Wait(d, 150); Check(Dist(archer.P, d.P) > 6.5f && d.Attacks > 0, "crossbowman takes a place at a distance and shoots");
+        Check(archer.Post is { } post && Terrain.Sight(post, d.P, .3f), "crossbowman chooses open ground");
+        var n = new Run(1, 5001, longFight: true); n.WaveIndex = Array.IndexOf(n.Arrivals, 89); n.Tick = 89 * 60; n.Advance(default);
+        var spirits = n.Mobs.Where(e => e.D.Faction == "night").ToArray();
+        Check(spirits.Length == T.Night.Group + T.Night.GroupPerMinute && spirits.Select(e => e.D.Id).Distinct().Count() == 4 && spirits.Count(e => e.Role == "wraith") == 1, "the night opens with a wave of spirits");
+        Console.WriteLine("PASS  shield front, standard, knight's charge, the healing thread, crossbowman's place and a wave of spirits");
+    }
+    static void Prices()
+    {
+        var r = new Run(1); double Pay(string id) => r.Power(new("bow") { Links = [id] });
+        Check(B.Supports.All(l => l.Power > 0) && Pay("volley") == 1, "a support that kills the weapon");
+        foreach (string id in new[] { "pierce", "chain", "split" }) Check(Pay(id) is > .5 and < 1, id + " is free");
+        Check(T.Waves.Share(1) == 1 && T.Waves.Share(T.Waves.FullTargets) == 1 && T.Waves.Share(T.Waves.FullTargets + 1) < 1 && T.Waves.Share(100) == T.Waves.Least, "a front fades in a crowd");
+        Console.WriteLine("PASS  Pierce, Chain and Split Shot cost damage, fronts fade in a crowd");
     }
     static void Roads()
     {

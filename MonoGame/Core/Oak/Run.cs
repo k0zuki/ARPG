@@ -17,6 +17,9 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     public List<int> Poison = [];
     // Standard: until when a banner drives him. Rush and Spent: a knight's charge and the opening after it. Cut: a priest's broken thread.
     public int Standard, Rush, Spent, Cut;
+    // Where a crossbowman wants to stand, and when he looks for a better place.
+    public Vector2? Post;
+    public int Scout;
     public bool Charging, Struck;
     public readonly List<Soldier> Thread = [];
     public bool Moving, Second, EverCursed, Settled;

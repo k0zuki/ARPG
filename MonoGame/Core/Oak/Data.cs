@@ -8,7 +8,8 @@ public record Fighter(string Id, string Name, int Hp, int Armour, Dictionary<str
 public record Strike(string Name, string Type, int Raw, double Period, double Tell, int FrontReductionPct, int SecondRaw, double Delay,
     int Heal, int Targets, int SlowPct, double SlowSeconds, int EchoRaw, double[] EchoAt, double MarkSeconds, bool Sickness, int Life, int Patches);
 public record Art(string Id, string Name, int Raw, double Period, string Type, int Stagger, string Effect);
-public record Link(string Id, string Name, string Effect, string Cost, string Family, string Group, string[] Fit, string[] Needs, string[] Gives);
+// Power multiplies the damage of the weapon that carries the support.
+public record Link(string Id, string Name, string Effect, string Cost, string Family, string Group, string[] Fit, string[] Needs, string[] Gives, double Power = 1);
 public record Trait(string Id, string Name, string Effect);
 public record Form(string Id, string[] Tags, string[] Facts);
 public record Persona(string Id, string Passive, Trait[] Masteries);
@@ -16,16 +17,24 @@ public record KitSlot(string Skill, string[] Links);
 public record Example(string Name, string Demo, string Risk, string Hero, int Choice, string God, string[] Nodes, KitSlot[] Slots);
 public record Planner(Form[] Skills, Persona[] Heroes, Trait[] Blessings, Example[] Builds);
 public record Stage(string Name, double Hp, double Hit, double Teutonic, string Boss);
-public record Gates(int NightStart, int NightEnd, double NightShare, double PlagueChance, int PlagueEarliestSeconds);
+public record Gates(int NightStart, int NightEnd, double PlagueChance, int PlagueEarliestSeconds);
 // Pauses are in ticks. The limit stops reinforcements and the growing part of patrols, never commanders or carriers.
 public record Crowd(int Group, int GroupPerMinute, int PatrolPerMinute, int PauseMin, int PauseMax, int Limit, int LimitPerMinute);
 // The long fight: one place, no rests. Its phases share the time equally. Commands bring a named enemy at a fixed second.
 public record Command(int Second, string Enemy);
-public record LongFight(int Duration, int ArrivalEvery, double NightShare, Stage[] Phases, Command[] Commands);
+public record LongFight(int Duration, int ArrivalEvery, Stage[] Phases, Command[] Commands);
+// In the dark every so many patrols is a wave of spirits alone. Soldiers' reinforcements then hold back for a moment.
+public record Dark(int Every, int Group, int GroupPerMinute, double QuietSeconds);
+// Song and drum. The first targets of a front take it in full, each one after them less, down to the least share.
+public record Fronts(double Answer, double Support, int FullTargets, double Loss, double Least)
+{
+    public double Share(int target) => Math.Max(Least, 1 - Loss * Math.Max(0, target - FullTargets));
+}
 // How the ranks behave. ShieldTurn is degrees per second, paces are tiles per second, except BannerPace, which multiplies.
 public record Habits(int Strikers, int MinutesPerStriker, double ShieldTurn, float BannerRadius, float BannerPace, double BannerStagger, float ChargeFrom, float ChargeTo,
-    double ChargeTell, float ChargePace, double SpentSeconds, int SpentPct, double WallStun, float ThreadReach, double ThreadCut);
-public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices, LongFight Long, Habits Habits);
+    double ChargeTell, float ChargePace, double SpentSeconds, int SpentPct, double WallStun, float ThreadReach, double ThreadCut,
+    float BowNear, float BowStand, double BowScout, double BowPatience);
+public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices, LongFight Long, Habits Habits, Dark Night, Fronts Waves);
 public record Constants(int ArmourK, int MinResistPct, int MaxResistPct, double HitGrace, int LevelHeal, int RestHealPct, int RemedyHP,
     int RemedyAtPct, int[] RemedyLevels, int FirstCost, double CostGrowth, int DayFirePct, int NightSpiritPct, int RainColdLightningPct, int DaySeconds);
 public record Book(Fighter[] Heroes, Fighter[] Enemies, Art[] Skills, Link[] Supports, Schedule Trial, Constants Rules);

@@ -1,0 +1,154 @@
+{
+  "order": "A-001",
+  "status": "PROPOSED",
+  "subject": "Herkus the Smith • Ferry pole and pitchfork",
+  "scope": "Revised order of 25 December 2026. Two fight drawings only. Original paintings, artbooks, enemies and game files stay unchanged. Director review at 1× is pending.",
+  "sources": {
+    "order": {
+      "revision": "46ccade481db91932057cab2ea2a5420d56121b4",
+      "path": "art/ORDER.md"
+    },
+    "herkus": {
+      "revision": "239d9c1dc6a064088d01ba0cd9d5727a6a685006",
+      "folder": "art/concepts/Herkus-Artbook-01",
+      "use": "Herkus B at combat scale and the Split Oak staging."
+    },
+    "armoury": {
+      "revision": "d918d0ccb3f9708adb5f8cce5b239cd124164bfc",
+      "folder": "art/concepts/Arms/Armoury-01",
+      "use": "Herkus, weapon references, poses and cell registration from plates 03 and 10."
+    },
+    "vaidilute": {
+      "revision": "cc48256b85ee647e54c5a017993b444211994f90",
+      "folder": "art/concepts/Vaidilute-Artbook-01",
+      "use": "The longer pole and heavier fork geometry. Both are fitted to Herkus here."
+    },
+    "splitOak": [
+      "MonoGame/Core/Oak/scene.json",
+      "MonoGame/Game/Assets/Oak/{floor,alder,timber,undergrowth,units}.png"
+    ]
+  },
+  "method": "Pixel drawings made on the combat grid. Checks are staged from existing game art. No generation prompt was used for this delivery.",
+  "checks": [
+    "Five frames per weapon. Each cell is 160 × 112 with the original foot pivot at (64, 96). Both hands meet the shaft. Held over the matching revised body matches Equipped in all ten cells.",
+    "Ferry pole length including the outline is 119–120 px. The shaft is about 4 px thick and the parallel blade about 8 px across. Hand spacing is 28.6–32.1 px. The rear grip leaves wood visible behind it. The small bindings sit beside the tip section.",
+    "Two iron tines with a curved shoulder. Each has about 3–4 px of metal plus outline through the shank and a taper at the point. In the raised pose a diagonal can cover an extra pixel.",
+    "Both 1280 × 720 scenes show the same 26 existing enemies. The two equipped figures match the opaque pixels of the third cell in each strip at 1×. Review left for Sweep and right for Jab."
+  ],
+  "items": [
+    {
+      "file": "sweep-whole.png",
+      "subject": "Ferry pole",
+      "view": "Whole • Plant, Coil, Sweep, Carry, Return",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Uninterrupted weapon profile for silhouette and grip checks.",
+      "status": "PROPOSED",
+      "sha256": "d6affdd80ff4a558eca462f440baeed9570edc4e1a34fcadba0cfb43b782513d"
+    },
+    {
+      "file": "sweep-held.png",
+      "subject": "Ferry pole",
+      "view": "Held • Plant, Coil, Sweep, Carry, Return",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Finger openings are deliberate. Use the hand positions from this revision.",
+      "status": "PROPOSED",
+      "sha256": "282a5476804df79bdbb3d4a5e504c2005b51496b4170a8d570e700def29691a3"
+    },
+    {
+      "file": "sweep-equipped.png",
+      "subject": "Herkus the Smith with the ferry pole",
+      "view": "Equipped • Plant, Coil, Sweep, Carry, Return",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Complete right-facing reference. This strip already contains the weapon.",
+      "status": "PROPOSED",
+      "sha256": "64cd1ce794b5bca5321c95e7620f0f6361017a47dd137e4241dfe054b69fb9a8"
+    },
+    {
+      "file": "fork-whole.png",
+      "subject": "Pitchfork",
+      "view": "Whole • Set, Brace, Jab, Lift, Withdraw",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Uninterrupted weapon profile for silhouette and grip checks.",
+      "status": "PROPOSED",
+      "sha256": "a1bb8d4f6285552c750951ca73a29a1c82e3eceae8551cdeb398768264309fce"
+    },
+    {
+      "file": "fork-held.png",
+      "subject": "Pitchfork",
+      "view": "Held • Set, Brace, Jab, Lift, Withdraw",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Finger openings are deliberate. Use the hand positions from this revision.",
+      "status": "PROPOSED",
+      "sha256": "af1367a32f3f8597829c9798eadcb46dda5acae024badc195c495d32e1ca1674"
+    },
+    {
+      "file": "fork-equipped.png",
+      "subject": "Herkus the Smith with the pitchfork",
+      "view": "Equipped • Set, Brace, Jab, Lift, Withdraw",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Complete right-facing reference. This strip already contains the weapon.",
+      "status": "PROPOSED",
+      "sha256": "31b75aea802794dd2febaf7c32a624d2f6e477d15a180b42df0e19a564b1c1db"
+    },
+    {
+      "file": "grips.json",
+      "subject": "Herkus the Smith",
+      "view": "Grip coordinates, cell rectangles and foot pivot",
+      "size": null,
+      "prompt": null,
+      "notes": "Positions are local to each cell. Timing remains proposed.",
+      "status": "PROPOSED",
+      "sha256": "55a25dfeb75f15229a2a96101f8f6fde884ee7b11814c242196d886d337a5503"
+    },
+    {
+      "file": "check-day.png",
+      "subject": "The Split Oak",
+      "view": "Sweep and Jab in daylight",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": null,
+      "notes": "Staged art check at actual gameplay scale. Use 100% viewing size. Engine integration is pending.",
+      "status": "PROPOSED",
+      "sha256": "d8c0f4b7b7b62fb731722552123d6897a9671d57992332f1dc507111ced80740"
+    },
+    {
+      "file": "check-night.png",
+      "subject": "The Split Oak",
+      "view": "Sweep and Jab at night",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": null,
+      "notes": "Staged art check at actual gameplay scale. Use 100% viewing size. Engine integration is pending.",
+      "status": "PROPOSED",
+      "sha256": "28c74b532e35c0b6ec2121076c97db1b9c01c2090b4c27c882e30a1bbd53f101"
+    }
+  ]
+}

@@ -1,0 +1,374 @@
+{
+  "order": "A-001",
+  "subject": "Herkus the Smith",
+  "status": "PROPOSED",
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "bodyFrame": [
+    24,
+    24,
+    80,
+    80
+  ],
+  "bodyAnchor": [
+    40,
+    72
+  ],
+  "scale": "One pixel per screen pixel at 1280 × 720",
+  "facing": "right",
+  "timing": "Suggested review intervals in ms. Poses are visual references. Combat timing remains undecided.",
+  "grid": [
+    5,
+    1
+  ],
+  "registration": "Each strip has five cells. Coordinates in points are local pixel indices from the top left of each 160 × 112 cell. Rectangles are x, y, width, height. Anchor is the foot pivot. Mirror both layers and the hand points together, using x = 159 - x for pixel indices. Angles are already drawn.",
+  "usage": "Choose equipped for the combined Herkus reference. Whole shows the uninterrupted silhouette. Held leaves the fingers clear. Use the revised hands in these poses, especially for the ferry pole. Do not combine with the old sweep body or stack Held on Equipped.",
+  "actions": [
+    {
+      "id": "sweep",
+      "name": "Boat Pole Sweep",
+      "prop": "Ferry pole",
+      "method": "Two hands",
+      "armouryRow": 2,
+      "start": 0,
+      "count": 5,
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "layers": {
+        "whole": "sweep-whole.png",
+        "held": "sweep-held.png",
+        "equipped": "sweep-equipped.png"
+      },
+      "frames": [
+        {
+          "pose": "Plant",
+          "rect": [
+            0,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              57,
+              63
+            ],
+            "front": [
+              81,
+              45
+            ]
+          },
+          "wholeBounds": [
+            28,
+            13,
+            98,
+            73
+          ],
+          "angleDegrees": -36,
+          "handSpacingPx": 30,
+          "axialExtentPx": 119
+        },
+        {
+          "pose": "Coil",
+          "rect": [
+            160,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              47,
+              59
+            ],
+            "front": [
+              73,
+              46
+            ]
+          },
+          "wholeBounds": [
+            15,
+            21,
+            108,
+            56
+          ],
+          "angleDegrees": -26,
+          "handSpacingPx": 29.1,
+          "axialExtentPx": 119
+        },
+        {
+          "pose": "Sweep",
+          "rect": [
+            320,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              66,
+              62
+            ],
+            "front": [
+              98,
+              64
+            ]
+          },
+          "wholeBounds": [
+            31,
+            58,
+            119,
+            16
+          ],
+          "angleDegrees": 4,
+          "handSpacingPx": 32.1,
+          "axialExtentPx": 119
+        },
+        {
+          "pose": "Carry",
+          "rect": [
+            480,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              71,
+              64
+            ],
+            "front": [
+              99,
+              73
+            ]
+          },
+          "wholeBounds": [
+            37,
+            52,
+            114,
+            41
+          ],
+          "angleDegrees": 18,
+          "handSpacingPx": 29.4,
+          "axialExtentPx": 120
+        },
+        {
+          "pose": "Return",
+          "rect": [
+            640,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              63,
+              64
+            ],
+            "front": [
+              91,
+              58
+            ]
+          },
+          "wholeBounds": [
+            29,
+            44,
+            116,
+            30
+          ],
+          "angleDegrees": -12,
+          "handSpacingPx": 28.6,
+          "axialExtentPx": 119
+        }
+      ]
+    },
+    {
+      "id": "fork",
+      "name": "Pitchfork",
+      "prop": "Two-tined fork",
+      "method": "Two hands",
+      "armouryRow": 9,
+      "start": 0,
+      "count": 5,
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "layers": {
+        "whole": "fork-whole.png",
+        "held": "fork-held.png",
+        "equipped": "fork-equipped.png"
+      },
+      "frames": [
+        {
+          "pose": "Set",
+          "rect": [
+            0,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              62,
+              62
+            ],
+            "front": [
+              79,
+              58
+            ]
+          },
+          "wholeBounds": [
+            44,
+            37,
+            92,
+            32
+          ],
+          "angleDegrees": -14,
+          "handSpacingPx": 17.5,
+          "axialExtentPx": 94
+        },
+        {
+          "pose": "Brace",
+          "rect": [
+            160,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              52,
+              66
+            ],
+            "front": [
+              71,
+              64
+            ]
+          },
+          "wholeBounds": [
+            34,
+            49,
+            94,
+            22
+          ],
+          "angleDegrees": -7,
+          "handSpacingPx": 19.1,
+          "axialExtentPx": 94
+        },
+        {
+          "pose": "Jab",
+          "rect": [
+            320,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              75,
+              66
+            ],
+            "front": [
+              95,
+              68
+            ]
+          },
+          "wholeBounds": [
+            57,
+            62,
+            95,
+            20
+          ],
+          "angleDegrees": 5,
+          "handSpacingPx": 20.1,
+          "axialExtentPx": 95
+        },
+        {
+          "pose": "Lift",
+          "rect": [
+            480,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              77,
+              61
+            ],
+            "front": [
+              97,
+              58
+            ]
+          },
+          "wholeBounds": [
+            59,
+            42,
+            95,
+            25
+          ],
+          "angleDegrees": -9,
+          "handSpacingPx": 20.2,
+          "axialExtentPx": 95
+        },
+        {
+          "pose": "Withdraw",
+          "rect": [
+            640,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              66,
+              62
+            ],
+            "front": [
+              82,
+              56
+            ]
+          },
+          "wholeBounds": [
+            48,
+            32,
+            90,
+            38
+          ],
+          "angleDegrees": -19,
+          "handSpacingPx": 17.1,
+          "axialExtentPx": 92
+        }
+      ]
+    }
+  ]
+}

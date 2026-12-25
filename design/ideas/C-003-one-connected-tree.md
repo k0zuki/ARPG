@@ -9,7 +9,7 @@ STATUS: APPROVED to build (decisions 44 to 46). Programmed, not built or played 
 - **The tree knows no heroes** (45). There is one tree for all of them. You begin at one of six gates, one for each region and way of playing, with any hero. While the tree is empty you may choose another gate. A hero added later changes nothing in it.
 - **The tree knows no single weapon** (46). Its steps ask for a kind, such as *a singing or drumming weapon* or *a weapon with minions*. A weapon added later says which kinds it is, and the steps and their "Only works with" text take it in. Its own attack and pictures still have to be made.
 - The shortest road to a keystone never needs a weapon step. A keystone in the region of your gate costs 6 points, the farthest 14, the same from every gate.
-- At most 40 points and three keystones. One point at every third level, instead of every fourth.
+- At most 40 points and three keystones. One point at every third level, instead of every fourth. **Changed later by decision 49:** steps cost amber.
 - Point at a distant step and the game shows the road and its price. One click learns the whole road.
 - Points earned so far stay, and are free to spend again. The old saved file is left alone, so playtest 02 keeps working.
 

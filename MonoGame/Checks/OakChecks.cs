@@ -151,6 +151,7 @@ static class OakChecks
         Check(web.Nodes.Where(n => n.Stats != null).All(n => n.Stats!.Keys.All(stats.Contains)), "tree stats");
         Check(web.Nodes.Where(n => n.Kind == "Small").All(n => n.Stats != null && n.Needs == null), "small steps always help");
         Check(web.Nodes.Where(n => n.Needs != null).All(n => n.Needs!.All(g => g.All(e => Grove.Sources(e).Any())) && Grove.Wants(n).Length > 3), "a step that nothing can wake");
+        Check(Grove.Cost(0, 1) == web.Price && Grove.Cost(0, 2) == 2 * web.Price + web.PriceGrowth && Grove.Cost(5, 3) == 0, "price of steps");
         int farthest = 0;
         Check(Grove.Gates.Length == 6 && !B.Heroes.Any(h => Grove.Steps.ContainsKey(h.Id)), "the tree knows no heroes");
         foreach (string gate in Grove.Gates)
@@ -223,6 +224,7 @@ static class OakChecks
         drop.Reroll(); Check(drop.Amber == 5, "first redraw free");
         drop.Reroll(); Check(drop.Amber == 0 && drop.Options.All(x => x.Kind != "skill"), "paid redraw");
         var options = drop.Options.ToArray(); drop.Reroll(); Check(drop.Options.SequenceEqual(options), "cannot overdraw");
+        drop.Amber = 10; drop.Reroll(); Check(drop.Amber == 0 && drop.RollCost == 20, "each redraw in one choice costs twice as much");
         var nav = new Terrain();
         foreach (var center in Enumerable.Range(0, Map.Sites.Length).Select(Pos).Concat(new[] { navPoint(0, 0), navPoint(199, 134) }))
         {

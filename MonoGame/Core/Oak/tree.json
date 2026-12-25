@@ -1,7 +1,8 @@
 {
   "points": 40,
   "keystones": 3,
-  "levelsPerPoint": 3,
+  "price": 20,
+  "priceGrowth": 5,
   "regions": [
     {"name": "Song", "x": 245, "y": 253},
     {"name": "Forge", "x": 479, "y": 203},
@@ -175,7 +176,7 @@
     {"id": "graves-8", "name": "Health", "kind": "Small", "branch": "Graves", "effect": "+3 maximum health.", "stats": {"health": 3}, "links": ["55"], "x": 144, "y": 351},
     {"id": "55", "name": "Undertow", "kind": "Notable", "branch": "Graves", "effect": "Corpse pulses gain 1 tile of reach.", "needs": [["curse"], ["=wake", "@54"]], "links": ["56"], "x": 137, "y": 318},
     {"id": "56", "name": "Short Wake", "kind": "Notable", "branch": "Graves", "effect": "A kill within 2 tiles reduces Break Away cooldown by 0.2 s, once per cast.", "links": ["57", "59"], "x": 191, "y": 310},
-    {"id": "57", "name": "Heavy Purse", "kind": "Notable", "branch": "Graves", "effect": "Killing a marked elite grants 10 extra amber once per enemy.", "needs": [["mark"]], "links": ["graves-9"], "x": 221, "y": 341},
+    {"id": "57", "name": "Heavy Purse", "kind": "Notable", "branch": "Graves", "effect": "Killing a marked elite grants 4 extra amber once per enemy.", "needs": [["mark"]], "links": ["graves-9"], "x": 221, "y": 341},
     {"id": "graves-9", "name": "Ward", "kind": "Small", "branch": "Graves", "effect": "Take 1% less damage of every type.", "stats": {"ward": 1}, "links": ["graves-5"], "x": 227, "y": 363},
     {"id": "59", "name": "The Late Verse", "kind": "Crossing", "branch": "Graves", "effect": "The first cursed death each phrase marks the nearest enemy.", "needs": [["curse"]], "links": ["01"], "x": 177, "y": 277},
     {"id": "graves-10", "name": "Damage", "kind": "Small", "branch": "Graves", "effect": "+2% damage for every weapon.", "stats": {"power": 2}, "links": ["54"], "x": 283, "y": 408},

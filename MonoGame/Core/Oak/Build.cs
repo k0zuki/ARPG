@@ -112,14 +112,19 @@ public sealed partial class Run
     }
     public int Need => Round(R.FirstCost * Math.Pow(R.CostGrowth, Level - 1));
     public bool Arming => Mode == State.Draft && Options.Count > 0 && Options[0].Kind == "weapon";
-    public int RollCost => Shuffled ? 5 : 0;
+    // The first redraw of a fight is free. After that each one within the same choice costs twice as much as the last.
+    int redraws;
+    public int RollCost => Shuffled ? T.RedrawPrice << redraws : 0;
     public void Reroll()
     {
         if (Mode != State.Draft || Arming || Amber < RollCost) return;
-        Amber -= RollCost; Shuffled = true; Deal(true);
+        Amber -= RollCost;
+        if (Shuffled) redraws++;
+        Shuffled = true; Deal(true);
     }
     void Deal(bool shuffle = false)
     {
+        if (!shuffle) redraws = 0;
         Mode = State.Draft; Options.Clear();
         var path = Hero.Path;
         var best = new List<(int order, Option card)>();

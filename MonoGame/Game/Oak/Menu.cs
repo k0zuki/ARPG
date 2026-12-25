@@ -79,7 +79,7 @@ public sealed partial class CrossingGame
             if (on) Diamond(new(r.Center.X, r.Y), 5, Gold, 2);
         }
         if (examples) Wrap("Use left and right to change builds.", 1015, 527, 180, 1, Sand, 23);
-        Button(new(51, 623, 231, 53), $"T    GROVE   {memory.Points - memory.Learned.Count} FREE");
+        Button(new(51, 623, 231, 53), "T    GROVE   " + (memory.Points > memory.Learned.Count ? $"{memory.Points - memory.Learned.Count} FREE" : $"{memory.Amber} AMBER"));
         Button(new(291, 623, 219, 53), examples ? "B    HEROES" : "B    BUILD TRIALS");
         Button(new(520, 623, 309, 53), span switch { 0 => "TAB    SPLIT OAK   ·   15 MIN", 1 => "TAB    FOUR FIGHTS   ·   16 MIN", _ => "TAB    SPLIT OAK   ·   4 MIN" });
         Button(new(850, 619, 378, 62), "ENTER     INTO THE FOREST", true);
@@ -112,11 +112,12 @@ public sealed partial class CrossingGame
     void GroveScreen()
     {
         var web = Grove.Web; var n = Grove.Steps[step]; var list = memory.Learned; int free = memory.Points - list.Count;
-        var road = Grove.Road(memory.Gate, list, step);
+        var road = Grove.Road(memory.Gate, list, step); int cost = Grove.Cost(memory.Points, list.Count + road.Count);
         batch.Draw(Picture("grove"), new Rectangle(0, 0, 1280, 720), Color.White * .24f);
         Text("The sacred grove", 42, 48, 4, Paper);
         Label("One tree for all heroes", 42, 82, Gold);
-        Label($"{free} free of {memory.Points}", 850, 68, Gold);
+        Label($"{memory.Amber} amber", 850, 52, Gold);
+        Label(free > 0 ? $"{free} paid steps free" : $"{list.Count} of {web.Points} steps", 850, 78, Fog);
         Button(new(1050, 38, 190, 49), "ESC   RETURN");
         bool Own(string k) => k == memory.Gate || list.Contains(k);
         bool Ahead(string k) => Own(k) || road.Contains(k);
@@ -154,8 +155,9 @@ public sealed partial class CrossingGame
         string hint = n.Kind == "Start" ? n.Id == memory.Gate ? "Your road begins here" : list.Count == 0 ? "Enter to begin here" : "Clear the tree to begin here" :
             list.Contains(step) ? Grove.Connected(memory.Gate, [.. list.Where(k => k != step)]) ? "Enter to give it back" : "Other steps hang on this one" :
             n.Kind == "Keystone" && Grove.Keystones(list) >= web.Keystones ? $"{web.Keystones} keystones are the limit" :
-            road.Count > free ? $"{road.Count} steps away. You have {free} free" :
-            road.Count == 1 ? "Enter to learn" : $"Enter to learn the road, {road.Count} steps";
+            list.Count + road.Count > web.Points ? $"{road.Count} steps away. {web.Points} are the limit" :
+            cost > memory.Amber ? (road.Count == 1 ? "" : $"{road.Count} steps away. ") + $"Costs {cost} amber" :
+            (road.Count == 1 ? "Enter to learn" : $"Enter to learn {road.Count} steps") + (cost > 0 ? $" for {cost} amber" : "");
         Text(hint, 874, 415, 1, Gold);
         var spec = memory.Spec[pick] < 0 ? null : People[Chosen.Id].Masteries[memory.Spec[pick]];
         var god = Plan.Blessings[memory.Patron];
@@ -163,7 +165,7 @@ public sealed partial class CrossingGame
         Label("H    " + (spec?.Name ?? "No mastery"), 868, 469, Gold);
         Text(Chosen.Name, 868, 487, 0, Fog);
         Label("G    Patron    /    " + god.Name, 868, 573, Gold);
-        Wrap(memory.Points > 0 ? spec?.Effect ?? "Cycle this hero’s three masteries. Each comes at a cost." : "Earn a first point in a regular run to unlock masteries.", 868, 507, 345, 0, Paper, 18);
+        Wrap(memory.Points > 0 ? spec?.Effect ?? "Cycle this hero’s three masteries. Each comes at a cost." : "Learn a first step in the grove to unlock masteries.", 868, 507, 345, 0, Paper, 18);
         Wrap(god.Effect, 868, 598, 345, 0, Paper, 18);
         Text("Arrows or mouse   Inspect    ·    Enter or click   Learn or give back    ·    X   Clear", 640, 705, 0, Fog, 1);
     }

@@ -21,7 +21,7 @@ Pick a character, inspect their starter and optional mastery, choose a patron or
 | PROPOSED | Split Oak, 15 minutes | One hero, starter weapon, optional profile choices. The first choice in the menu | Alive after 900 s. One unbroken fight is APPROVED (41), its schedule is not. | Zero HP without a rescue ends the run. No rest, no healing between phases, no added weapon power. |
 | PROPOSED | Split Oak, 4 minutes | One hero, starter weapon, optional profile choices | Alive after 240 s. Killing the standard bearer is optional. | Zero HP without a rescue ends the run. |
 | PROPOSED | Four fights | Oak, ford, western road, platform | Four 240 s fights. Rest between fights restores 30% maximum HP. Each cleared fight adds 12% of base weapon power. | Dying before the fourth timer ends loses the attempt. Loose drops and active effects clear at transitions. |
-| PROPOSED | Build trials | Eight prebuilt combinations, B at selection | Use the selected survival duration. Prebuilt gear is retained. | No grove points. Carriers do not add weapons. |
+| PROPOSED | Build trials | Eight prebuilt combinations, B at selection | Use the selected survival duration. Prebuilt gear is retained. | No amber for the grove. Carriers do not add weapons. |
 | PROPOSED | The Last Crossing | C at selection, separate legacy rules and four test loadouts | Hold the ford for 90 s. | See the full [legacy rules](../MonoGame/CLASSIC.md). |
 | PROPOSED | Campaign | Branching world proposal | Final win condition and ending undecided. | Persistent and lost resources beyond the test are undecided. |
 
@@ -44,7 +44,7 @@ The active game uses 60 simulation steps per second. The controls below apply to
 | PROPOSED | Combat | E | Eat Žemyna’s bread if still available. |
 | PROPOSED | Combat | Hold Tab or V | Map or boundary inspection. Combat continues. |
 | PROPOSED | Combat | P, Escape or focus loss | Pause. Inspect weapons and current traits. Arrow keys select a link, digits 1–4 move it when legal. |
-| PROPOSED | Draft | 1–3, click, arrows and Enter | Choose one reward. R redraws. Tab banks earned grove points and exits. |
+| PROPOSED | Draft | 1–3, click, arrows and Enter | Choose one reward. R redraws. Tab brings the amber home and exits. |
 | PROPOSED | Pause | R or Tab | Restart the same seed or return to selection. |
 | PROPOSED | Rest or results | Enter, R, Tab | Enter continues at rest or starts a fresh attempt at the result. R retries a result seed. Tab returns to selection. |
 | PROPOSED | General | F, F11, M, Q | Toggle lightning flashes, fullscreen or sound. Q exits at selection. |
@@ -82,7 +82,7 @@ Trial values come from [balance.json](../MonoGame/Core/Oak/balance.json), [Loot.
 
 ### Masteries · PROPOSED
 
-One choice per hero or none. The first grove point opens mastery selection. The following descriptions preserve the planner’s terms. Implementation details and any discrepancies can be traced through the hero ID in the combat code.
+One choice per hero or none. The first step paid for in the grove opens mastery selection. The following descriptions preserve the planner’s terms. Implementation details and any discrepancies can be traced through the hero ID in the combat code.
 
 | Status | Hero | Mastery ID | Mastery | Effect and tradeoff |
 |---|---|---|---|---|
@@ -480,16 +480,16 @@ Arrows spend bees. Hot wax bursts, poison spreads, and every third genuine poiso
 |---|---|---|---|
 | PROPOSED | Acorn XP | Per-enemy amount in unit table | Collected by proximity or the rake. Spend the current threshold and retain excess. |
 | PROPOSED | Next level | 8 × 1.25^(current level − 1) XP, rounded | Exponential growth is APPROVED (35), the numbers are not. 8, 10, 13, 16, 20, 24, 31, 38, 48, 60, 75, 93 and so on. Level 20 to 21 costs 555. Each level restores 2 HP. |
-| PROPOSED | Amber | 2 from an elite, otherwise 1 on a one-in-five roll | Heavy Purse adds 10 for an eligible marked elite. Collect to spend. |
+| PROPOSED | Amber | 2 from an elite, otherwise 1 on a one-in-five roll | Heavy Purse adds 4 for an eligible marked elite. Collect to spend. What is left after the run is kept (APPROVED, 49). |
 | PROPOSED | Draft | One of three options | Links are fitted automatically to the named weapon. Run traits last through the road. |
-| PROPOSED | Redraw | First free per fight, then 5 amber each | The draw is refused if the purse is too light. |
+| PROPOSED | Redraw | First free per fight. Then 5 amber, and twice as much for each further one in the same choice: 5, 10, 20 | The draw is refused if the purse is too light. |
 | PROPOSED | Weapon | No amber price. Walk within 1.6 tiles. | Opens a choice of three random weapons the hero does not hold (three is APPROVED, 37). One must be taken, without redraw. Leave the drop on the ground to refuse. With four weapons, carriers and leftover drops give 5 amber. |
 | PROPOSED | Weapon carrier | First at 14 s. Subsequent interval 49–57 s. | Drops one weapon choice while a place is free. The test does not offer normal active-skill drafts. |
 | PROPOSED | Rest | 30% maximum HP | End an intermediate road fight and continue. |
 | PROPOSED | Linen dressing | One reward choice for 15 HP | Conditional after the first room, once per fight, at up to 65% HP, eligible even levels 14–28. |
-| PROPOSED | Profile | One point at every third level: 3, 6, 9 and so on | Return via Tab or finish. At most 40 points. Build trials award none. |
-| PROPOSED | Grove | One point per step. One tree for all heroes | Up to three keystones. A step can be given back when nothing hangs on it. Clearing the tree returns all points and lets you begin at another gate. |
-| PROPOSED | Mastery | Requires one earned grove point | Choose one of three per hero or none. No separate spend in the test. |
+| PROPOSED | Profile | All amber left at the end of a run | Also after a lost or abandoned run. Closing the game during a run loses it. Build trials bring none. |
+| PROPOSED | Grove | The first step costs 20 amber, each further one 5 more: 20, 25, 30 and so on. All 40 cost 4,700. One tree for all heroes | Paying with amber is APPROVED (49), the prices are not. Up to 40 steps and three keystones. A step can be given back when nothing hangs on it. It stays paid for and can be placed elsewhere for free. Clearing the tree lets you begin at another gate. Points from older builds count as steps paid for. |
+| PROPOSED | Mastery | Requires one step paid for in the grove | Choose one of three per hero or none. No separate spend in the test. |
 | PROPOSED | Death | Run progression lost | A chosen rescue can intervene. Earned grove progress and profile choices persist locally. |
 
 ### Caches · PROPOSED
@@ -538,7 +538,7 @@ The current menu offers one bargain or no patron. The text below describes the t
 
 One web of 150 steps on one screen (decisions 44 to 46, [the plan and a picture](../design/ideas/C-003-one-connected-tree.md)). All heroes share one tree, and nothing in it depends on a hero. The player begins at one of six gates on the rim, one in each region. Another gate can be chosen while no step is learned. A step can be learned when it touches a learned step or the chosen gate. It can be given back when nothing else hangs on it. Choosing a distant step learns the shortest road to it.
 
-At most 40 points and 3 keystones. A run earns one point at every third level. 98 steps always help. The other 52 need a certain weapon, support or effect, and the screen names it. The shortest road to a keystone never leads through such a step. A keystone in the region of the chosen gate is 6 points away, the farthest 14.
+At most 40 steps and 3 keystones, paid for with amber (49). The prices are `price` and `priceGrowth` in `tree.json`. 98 steps always help. The other 52 need a certain weapon, support or effect, and the screen names it. The shortest road to a keystone never leads through such a step. A keystone in the region of the chosen gate is 6 steps away, the farthest 14.
 
 **Weapons added later fit in by themselves (46).** A step never asks for one weapon. It asks for a kind, which each weapon states in `rules.json`: *wave* sings or drums, *melee*, *impact*, *minion* sends out a swarm. Or it asks for what a weapon or support brings, such as *curse*, *mark*, *push*, *impale*, *burn*, *hearth* (a standing fire) or *puddle*. The examples below and in the game are taken from that data. A few steps depend on one support, such as Overcharge, and that support fits every weapon that meets its own needs.
 
@@ -654,7 +654,7 @@ Masteries belong to a hero and patrons to a run. Both are chosen outside the tre
 | PROPOSED | 54 | Open Graves | Keystone | Cursed deaths send a 50% spirit pulse once per cast. Curses can stack only twice. The pulse cannot spawn another pulse. | Something that curses, such as Omens or Evil Eye |
 | PROPOSED | 55 | Undertow | Notable | Corpse pulses gain 1 tile of reach. | Something that curses, such as Omens or Evil Eye, and Last Word or Open Graves |
 | PROPOSED | 56 | Short Wake | Notable | A kill within 2 tiles reduces Break Away cooldown by 0.2 s, once per cast. | — |
-| PROPOSED | 57 | Heavy Purse | Notable | Killing a marked elite grants 10 extra amber once per enemy. | Something that marks, such as Omens or Red Thread |
+| PROPOSED | 57 | Heavy Purse | Notable | Killing a marked elite grants 4 extra amber once per enemy. | Something that marks, such as Omens or Red Thread |
 | PROPOSED | 58 | The Parish Collects | Keystone | Pay for Blood Price with your oldest living minion if available. If none is alive, pay double HP. Both cases grant the usual bonus. | Blood Price |
 | PROPOSED | 59 | The Late Verse | Crossing | The first cursed death each phrase marks the nearest enemy. | Something that curses, such as Omens or Evil Eye |
 | PROPOSED | 70 | Blood tithe | Notable | 0.5% lifesteal on direct hits of every type. Limit 2 HP per second. | — |

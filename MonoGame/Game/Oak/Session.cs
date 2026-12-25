@@ -12,6 +12,8 @@ public sealed partial class CrossingGame
 {
     sealed class Memory
     {
+        // Amber waits to be spent in the grove. Points are the steps paid for, learned or given back.
+        public int Amber { get; set; }
         public int Points { get; set; }
         // One tree for all heroes: the gate it begins at, and its learned steps.
         public string Gate { get; set; } = Grove.Gates[0];
@@ -56,16 +58,16 @@ public sealed partial class CrossingGame
             bool old = !File.Exists(profile); string file = old ? SaveFile(1) : profile;
             if (!File.Exists(file)) return;
             var m = JsonSerializer.Deserialize<Memory>(File.ReadAllText(file))!;
-            if (m.Learned == null || m.Spec == null || m.Spec.Any(k => k < -1 || k > 2) || m.Patron is < 0 or > 4 || m.Points < 0) throw new InvalidDataException();
+            if (m.Learned == null || m.Spec == null || m.Spec.Any(k => k < -1 || k > 2) || m.Patron is < 0 or > 4 || m.Points < 0 || m.Amber < 0) throw new InvalidDataException();
             m.Points = Math.Min(m.Points, Grove.Web.Points);
             // Heroes added since the last save begin without a mastery.
             m.Spec = [.. m.Spec, .. Enumerable.Repeat(-1, Math.Max(0, B.Heroes.Length - m.Spec.Length))];
             if (!Grove.Gates.Contains(m.Gate)) m.Gate = Grove.Gates[0];
-            // The steps of the old grove come back as free points. So does a tree that no longer fits the web.
+            // The steps of the old grove stay paid for and are free to place again. So does a tree that no longer fits the web.
             bool lost = !Grove.Valid(m.Gate, m.Learned, m.Points);
             if (lost) m.Learned.Clear();
             memory = m;
-            if (old && m.Points > 0 || lost) warning = "The grove has changed. Your points are free to spend again.";
+            if (old && m.Points > 0 || lost) warning = "The grove has changed. Your steps stay paid for and are free to place again.";
         }
         catch (Exception) { warning = "Could not read the grove save. Started with an empty grove."; }
     }
@@ -83,7 +85,7 @@ public sealed partial class CrossingGame
         var s = oak!;
         if (recorded || s.Mode is not (State.Lost or State.Won)) return;
         recorded = true; if (s.Showcase) return;
-        RewardPoints();
+        BankAmber();
         if (capture != null || args.Contains("--oak-check")) return;
         try
         {
@@ -122,13 +124,14 @@ public sealed partial class CrossingGame
         }
         catch (Exception) { warning = "Could not save this run."; }
     }
-    void RewardPoints()
+    // What is left of the amber comes home from every run, also from a lost or abandoned one.
+    void BankAmber()
     {
         if (oak == null || oak.Showcase) return;
-        int n = Math.Min(Grove.Web.Points - memory.Points, Math.Max(0, oak.Level / Grove.Web.LevelsPerPoint - earned));
-        earned += n; memory.Points += n; if (n > 0) Save();
+        int n = Math.Max(0, oak.Amber - earned);
+        earned += n; memory.Amber += n; if (n > 0) Save();
     }
-    // Learn the whole road to a step, or give one step back if nothing hangs on it. An empty tree may begin at any gate.
+    // Pay for the whole road to a step, or give one step back if nothing hangs on it. What was paid for once can be placed again for free. An empty tree may begin at any gate.
     void ToggleStep()
     {
         var n = Grove.Steps[step]; var list = memory.Learned;
@@ -144,8 +147,9 @@ public sealed partial class CrossingGame
         else
         {
             var road = Grove.Road(memory.Gate, list, step);
-            if (road.Count == 0 || list.Count + road.Count > memory.Points || n.Kind == "Keystone" && Grove.Keystones(list) >= Grove.Web.Keystones) return;
-            list.UnionWith(road);
+            int wanted = list.Count + road.Count, cost = Grove.Cost(memory.Points, wanted);
+            if (road.Count == 0 || wanted > Grove.Web.Points || cost > memory.Amber || n.Kind == "Keystone" && Grove.Keystones(list) >= Grove.Web.Keystones) return;
+            memory.Amber -= cost; memory.Points = Math.Max(memory.Points, wanted); list.UnionWith(road);
         }
         Save();
     }
@@ -261,7 +265,7 @@ public sealed partial class CrossingGame
         var s = oak;
         if (s.Mode == State.Draft)
         {
-            if (tab) { RewardPoints(); oak = null; return; }
+            if (tab) { BankAmber(); oak = null; return; }
             int count = s.Options.Count; roll = Cycle(roll + delta, count);
             for (int j = 0; j < count; j++) if (digit == j || At(ChoiceCard(j))) { roll = j; ok = true; }
             if (Tap(Keys.R) || At(new(493, 578, 294, 49))) { s.Reroll(); roll = 0; }
@@ -271,14 +275,14 @@ public sealed partial class CrossingGame
         if (s.Mode != State.Fight)
         {
             if (s.Mode == State.Rest && (ok || click)) { s.Cross(); Jump(); return; }
-            if (back || tab) { RewardPoints(); oak = null; return; }
+            if (back || tab) { BankAmber(); oak = null; return; }
             if (ok || click || Tap(Keys.R)) StartOak(Tap(Keys.R));
             return;
         }
         if (pausedOak)
         {
-            if (tab) { RewardPoints(); oak = null; pausedOak = false; return; }
-            if (Tap(Keys.R)) { StartOak(true); return; }
+            if (tab) { BankAmber(); oak = null; pausedOak = false; return; }
+            if (Tap(Keys.R)) { BankAmber(); StartOak(true); return; }
             var links = AllLinks();
             if (links.Length > 0)
             {

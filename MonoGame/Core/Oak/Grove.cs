@@ -6,7 +6,8 @@ namespace Skuodas;
 public record Step(string Id, string Name, string Effect, string Kind, string Branch, string[] Links, int X, int Y,
     string[][]? Needs = null, Dictionary<string, double>? Stats = null);
 public record Place(string Name, int X, int Y);
-public record Web(int Points, int Keystones, int LevelsPerPoint, Place[] Regions, Dictionary<string, string> Kinds, Step[] Nodes);
+// Points is the largest number of steps. They are paid for with amber, each one a little dearer than the one before.
+public record Web(int Points, int Keystones, int Price, int PriceGrowth, Place[] Regions, Dictionary<string, string> Kinds, Step[] Nodes);
 
 // The lasting tree, shared by all heroes and independent of them (decision 45). A new hero changes nothing here.
 // The player begins at one of the gates on the rim, and learned steps must form one piece with it.
@@ -61,6 +62,8 @@ public static class Grove
         });
         return string.Join(", and ", parts);
     }
+    // The amber for having so many steps when some are paid for already. A step given back stays paid for.
+    public static int Cost(int paid, int wanted) => Enumerable.Range(paid, Math.Max(0, wanted - paid)).Sum(k => Web.Price + Web.PriceGrowth * k);
     public static int Keystones(IEnumerable<string> learned) => learned.Count(k => Steps[k].Kind == "Keystone");
     public static bool Valid(string gate, HashSet<string> learned, int points) => learned.Count <= points &&
         learned.All(k => Steps.TryGetValue(k, out var n) && n.Kind != "Start") && Keystones(learned) <= Web.Keystones && Connected(gate, learned);

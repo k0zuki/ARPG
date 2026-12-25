@@ -7,7 +7,7 @@ The RTS starts on paper, because it has no game yet. This game can already be pl
 | Stage | What happens | Finished when |
 |---|---|---|
 | **1. The 15-minute playtest** ← now | Harder, fuller, with every enemy type and every skill worth choosing. See the [milestone](MILESTONE.md) | The director wants to press "retry" |
-| **2. Reasons to come back** | The lasting tree, rewards, amber, heroes to earn, what one carries over from run to run. First idea: [C-006](../design/ideas/C-006-heroes-to-earn-and-amber-to-keep.md) | The director has finished a run and started another for a different build |
+| **2. Reasons to come back** | The lasting tree, rewards, heroes to earn, what one carries over from run to run. Amber for the tree is already programmed (49). Heroes: [C-006](../design/ideas/C-006-heroes-to-earn-and-amber-to-keep.md) | The director has finished a run and started another for a different build |
 | **3. Look and sound** | Final style, animation, voices and music, first for the heroes and enemies that the playtest proved | The director approves them in the game |
 | **4. The campaign** | The village between runs, more regions, bosses, story events, an ending | To be planned later (decision 33) |
 

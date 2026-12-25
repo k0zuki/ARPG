@@ -2,6 +2,16 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-25 · Claude · Amber pays for the lasting tree
+
+- The director: "lock in amber for skills" (49). All amber left after a run comes home, also from a lost or abandoned one. The first step costs 20, each further one 5 more. Points from levels are gone.
+- A step given back stays paid for. Points earned before count as steps already paid for.
+- New offers in the same choice now cost 5, 10, 20 and so on. The first one in a fight is still free.
+- Heavy Purse gives 4 extra amber instead of 10, because amber now lasts.
+- **Saved progress:** `oak-v2.json` gets one new line for amber. No released build has written that file yet. `oak-v1.json` is still read once and never changed.
+- Earning heroes is parked. The director leans towards completing levels or achievements.
+- **Checked, without running the game:** data files, texts and their width on the screen. New checks for prices, saving amber and paying wait with the others. **Not built, run or played.**
+
 ## 2026-12-25 · Claude · Weaker strong builds, crossbowmen, spirit waves
 
 - **Weaker (47):** Pierce costs 15% damage, Chain and Split Shot 20%. A song or drum front hits its first three enemies in full instead of four, then fades faster and further. The answer has 60% instead of 72%, supporting fronts 50% instead of 65%. The drum's stagger, the seventh voice and the bonus of a crossing now fade in a crowd too. Before, they did not.

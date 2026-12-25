@@ -19,7 +19,7 @@ Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself 
 |---|---|---|
 | Heroes | Left / right, 1–9 or 0, mouse | Pick among ten heroes. Enter or Space starts. |
 | Heroes | Tab | Switch between the 15-minute fight at the Split Oak, the 16-minute road and the 4-minute fight. |
-| Heroes | B | Try eight prebuilt combinations. Left / right selects one. Enter starts. These runs give no grove points. |
+| Heroes | B | Try eight prebuilt combinations. Left / right selects one. Enter starts. These runs bring no amber home. |
 | Heroes | T | Open the sacred grove. Point with the mouse or arrows. Click or Enter learns the whole road to a step, or gives a learned step back. In an empty tree, choose one of six gates to begin at. X clears the tree. H changes mastery after the first earned point. G opens the patron screen. Browse with arrows and press Enter to select. |
 | Heroes | J | Study the four factions. Up / down changes faction. Left / right changes rank. Tab opens the arsenal. |
 | Arsenal | Left / right, up / down | Compare skills and supports. The hint tests the skill alone, without talents or another source. |
@@ -29,7 +29,7 @@ Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself 
 | Combat | Hold Tab or V | Show the forest map or the movement boundaries. Neither pauses combat. |
 | Combat | E | Eat Žemyna’s bread before the first crossing to heal and give up her roots. |
 | Combat | Esc or P | Pause and inspect your build. Losing focus also pauses live combat. |
-| Reward | 1–3, click or arrows and Enter | Take a card. R redraws free once per fight, then for 5 amber. Tab ends the attempt. |
+| Reward | 1–3, click or arrows and Enter | Take a card. R redraws free once per fight, then for 5 amber, and twice as much for each further one in the same choice. Tab ends the attempt. |
 | Pause | Arrows, then 1–4 | Inspect a support and move it to a compatible skill. The panel warns about Velnias’s maximum HP cost. |
 | Pause or result | R / Tab | Retry this seed from the start or return to hero selection. At the final result Enter starts a new seed. |
 | Rest | Enter | Go on to the next fight. Entering a new clearing ends temporary effects. |
@@ -43,9 +43,9 @@ Each hero starts with their own weapon. In normal runs, hunt the larger sword-ca
 
 Gather acorns to earn experience. Eight XP earn the first choice, and every following level costs 25% more. There are more enemies with every minute, through all four fights of the road. Each level restores 2 HP. Pick a compatible link or a run trait. General lifesteal grants 0.5% per rank from primary damage after defences, ignoring overkill, ailments and repeat fire ticks. It accumulates fractions and caps recovery at two HP per rolling second. P shows current rates and HP stolen.
 
-Move or dash through a barrel, pot or crate. Bread heals, amber pays for redraws, an empty container can provoke a stunning shout and Velnias’s rake gathers acorns from the whole forest. Tab shows gold carrier diamonds, green diamonds for weapon choices and sand-coloured cache markers.
+Move or dash through a barrel, pot or crate. Bread heals, amber pays for redraws and later for the grove, an empty container can provoke a stunning shout and Velnias’s rake gathers acorns from the whole forest. Tab shows gold carrier diamonds, green diamonds for weapon choices and sand-coloured cache markers.
 
-The grove is one web of 150 steps. All heroes share one tree, which begins at one of six gates. It takes at most 40 points and three keystones. A regular attempt earns one point at every third level. Finish the attempt or return to the menu through Tab to bank points. Patrons are available immediately through G. The first point unlocks mastery. Each hero can use one of three masteries or keep the unmodified passive. Points and settings live in the local application data folder under **VelnioNesti/oak-v2.json**. Points earned in an older build are read from **oak-v1.json**, which is never changed, so the older build keeps working. Completed attempts also append a local summary to **oak-v2.runs.ndjson**. No network service is required. There is no mid-run save.
+The grove is one web of 150 steps. All heroes share one tree, which begins at one of six gates. It takes at most 40 steps and three keystones. Steps cost amber: 20 for the first and 5 more for each one after. All amber left after an attempt comes home, also after a lost one or when you leave through Tab. A step given back stays paid for. Patrons are available immediately through G. The first step unlocks mastery. Each hero can use one of three masteries or keep the unmodified passive. Amber, steps and settings live in the local application data folder under **VelnioNesti/oak-v2.json**. Points earned in an older build are read from **oak-v1.json** and count as steps already paid for. That file is never changed, so the older build keeps working. Completed attempts also append a local summary to **oak-v2.runs.ndjson**. No network service is required. There is no mid-run save.
 
 ## What to watch for
 

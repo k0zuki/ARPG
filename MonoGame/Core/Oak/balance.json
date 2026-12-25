@@ -122,6 +122,7 @@
       "limitPerMinute": 8
     },
     "weaponChoices": 3,
+    "redrawPrice": 5,
     "habits": {
       "strikers": 4,
       "minutesPerStriker": 3,

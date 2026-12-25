@@ -1,0 +1,1074 @@
+{
+  "order": "Roster-B-02",
+  "status": "PROPOSED",
+  "base": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "source": [
+    {
+      "name": "Vaidilutė",
+      "revision": "cc48256b85ee647e54c5a017993b444211994f90",
+      "book": "art/concepts/Vaidilute-Artbook-01"
+    },
+    {
+      "name": "Herkus the Smith",
+      "revision": "239d9c1dc6a064088d01ba0cd9d5727a6a685006",
+      "book": "art/concepts/Herkus-Artbook-01"
+    },
+    {
+      "name": "Ferryman Skirgaila",
+      "revision": "b9dc4a7a78d4391c668e93b5099064212ca18041",
+      "book": "art/concepts/Skirgaila-Artbook-02"
+    },
+    {
+      "name": "Krivis",
+      "revision": "8726008aeb4880b137b1e26f2bf0c0abd190c87a",
+      "book": "art/concepts/Krivis-Artbook-01"
+    },
+    {
+      "name": "Beekeeper Birutė",
+      "revision": "3f3edd95dc186325d3a9ade846eb01cce6081c96",
+      "book": "art/concepts/Birute-Artbook-02"
+    },
+    {
+      "name": "Vingaudas the Guardian",
+      "revision": "9d13a8929727a6574f188ee3a347866d811fc661",
+      "book": "art/concepts/Vingaudas-Artbook-01"
+    },
+    {
+      "name": "Seer Rimgaila",
+      "revision": "57f2cdb762f47d2ccb2722d6db48ba1d2b0d0aab",
+      "book": "art/concepts/Rimgaila-Artbook-01"
+    },
+    {
+      "name": "The Huntress Austėja",
+      "revision": "28e134e4641e297462715c8b749616fd5f371fb2",
+      "book": "art/concepts/Austeja-Artbook-01"
+    },
+    {
+      "name": "Ragana",
+      "revision": "f245b4ab3228b1e84214040b516c2d0bb5954d7c",
+      "book": "art/concepts/Ragana-Artbook-01"
+    },
+    {
+      "name": "Butautas of the Village",
+      "revision": "08e06fe38f33db1e6f76dc373df891320552546f",
+      "book": "art/concepts/Butautas-Artbook-01"
+    }
+  ],
+  "equipment": {
+    "source": "art/source/A-001",
+    "revision": "5e9f34c767270ee1776ffed0048cc6e16102e726",
+    "changes": "Pole retained. Shorter pitchfork head on the same grips."
+  },
+  "items": [
+    {
+      "file": "Gameplay/Vaidilute/Vaidilute-72.png",
+      "subject": "Vaidilutė",
+      "view": "72 frame atlas, eight columns",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "The wider oat-coloured wrap frames the slim green dress. A strip of shadow keeps the braid away from her jaw and brooch. She walks upright and draws one hand to her ear before the call. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "89ad4920a1819343c388944f702dfe047a954bfbe63615029559d862f51fe0aa"
+    },
+    {
+      "file": "Gameplay/Vaidilute/Vaidilute-72.json",
+      "subject": "Vaidilutė",
+      "view": "Cell rectangles, poses, grip points and preview intervals",
+      "size": null,
+      "prompt": null,
+      "notes": "The wider oat-coloured wrap frames the slim green dress. A strip of shadow keeps the braid away from her jaw and brooch. She walks upright and draws one hand to her ear before the call. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "5ca9d5d4b8226076b9d4558cde3b6659b75efeb44aba963b87ea1d0c25894f8d"
+    },
+    {
+      "file": "Gameplay/Vaidilute/attacks.png",
+      "subject": "Vaidilutė",
+      "view": "12 rows, five equipped poses per action",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "The wider oat-coloured wrap frames the slim green dress. A strip of shadow keeps the braid away from her jaw and brooch. She walks upright and draws one hand to her ear before the call. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "cd2678d5d7cc2efc3374fc064fd7a3cbb594bb83bda78aa92df0ff26b43af1f7"
+    },
+    {
+      "file": "Gameplay/Vaidilute/idle.png",
+      "subject": "Vaidilutė",
+      "view": "Four idle poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "The wider oat-coloured wrap frames the slim green dress. A strip of shadow keeps the braid away from her jaw and brooch. She walks upright and draws one hand to her ear before the call. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "605c819e1e832dfcbb7017224449d391f8d957c85653ca2957502998989cc424"
+    },
+    {
+      "file": "Gameplay/Vaidilute/walk.png",
+      "subject": "Vaidilutė",
+      "view": "Eight walking poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "The wider oat-coloured wrap frames the slim green dress. A strip of shadow keeps the braid away from her jaw and brooch. She walks upright and draws one hand to her ear before the call. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "1b5d3eb8b292bc39d8aafeb9f4266e82867c9e0e223afa482fe370f9c7ca7955"
+    },
+    {
+      "file": "Gameplay/Vaidilute/gear.png",
+      "subject": "Vaidilutė",
+      "view": "Foreground equipment, with cutouts for fingers",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "The wider oat-coloured wrap frames the slim green dress. A strip of shadow keeps the braid away from her jaw and brooch. She walks upright and draws one hand to her ear before the call. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "d691199b77626f6c1c244350256b20e2a62df01a366b0d30ff747e5bd1d3b729"
+    },
+    {
+      "file": "Gameplay/Vaidilute/figure.png",
+      "subject": "Vaidilutė",
+      "view": "Figure layer under equipment",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "The wider oat-coloured wrap frames the slim green dress. A strip of shadow keeps the braid away from her jaw and brooch. She walks upright and draws one hand to her ear before the call. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "4fcb2b224ceda3df5f7d990ad34145ed79930ccab9534f84c439b1344abd295b"
+    },
+    {
+      "file": "Dialogue/Vaidilute.png",
+      "subject": "Vaidilutė",
+      "view": "Additional dialogue portrait · Doubt",
+      "size": [
+        881,
+        881
+      ],
+      "prompt": "Paint a horizontal 2:1 wide diptych for our original Lithuanian historical dark fantasy graphic novel. Two completely separate edge-to-edge SQUARE portraits of two different people, exactly equal widths, left/right, straight hard cut exactly down the centre x=50%, no gutter, no border, no lettering. Match the two supplied finished reference portraits exactly in likenesses, age, features, clothing, palette, rain backgrounds and ink style. New facial acting only. Each face has natural proportions centred within its own square, full top of hair or hood safely in, head and shoulders to upper chest at same scale as supplied portraits. They do NOT share a scene. LEFT HALF, person from first reference only: Vaidilutė, an instant of uncertainty breaks her resolve. Slightly lift her inner eyebrows, her gaze shifting sideways past us, lips just parting. Keep long flax plait and bronze clasp. RIGHT HALF, person from second reference only: Herkus the tired smith is holding back one last cutting remark after too many hours at the fire. Deep-set eyes still open and looking up under the brow, muscle tight at the angle of his clenched jaw, lips pressed flat. Keep his receding wet hair and plain leather apron. Very high detail ink on muted oil colours, fine black hatching, damp wrinkled skin, tactile wool, cool dim rainy forest, shadow masses and restrained glints, same gritty painterly realism with graphic novel edges as the references. No cartoon mugging, no hands, no text. High resolution.",
+      "notes": "Left study from the pair. Compare with the four earlier expressions.",
+      "status": "PROPOSED",
+      "sha256": "3bad420eb13cd541beba91291e971c7abcd8755b9e4421c930fbb326b49f956e"
+    },
+    {
+      "file": "Gameplay/Herkus/Herkus-72.png",
+      "subject": "Herkus the Smith",
+      "view": "72 frame atlas, eight columns",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "A larger head, broader shoulders and rolled sleeves sit over a patched apron with fewer, larger shapes. The sole stays level as he starts moving. He drops his weight through the blow and comes back up with the hammer. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "aaa3d40db7c1c236efa913bc62c038e2859014f94f2cf5e7c118d7678b0da383"
+    },
+    {
+      "file": "Gameplay/Herkus/Herkus-72.json",
+      "subject": "Herkus the Smith",
+      "view": "Cell rectangles, poses, grip points and preview intervals",
+      "size": null,
+      "prompt": null,
+      "notes": "A larger head, broader shoulders and rolled sleeves sit over a patched apron with fewer, larger shapes. The sole stays level as he starts moving. He drops his weight through the blow and comes back up with the hammer. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "0a2bb9391bc2f797455fd838d3017ff9c94c355b2eef854755d6e7f0a890f7a9"
+    },
+    {
+      "file": "Gameplay/Herkus/attacks.png",
+      "subject": "Herkus the Smith",
+      "view": "12 rows, five equipped poses per action",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "A larger head, broader shoulders and rolled sleeves sit over a patched apron with fewer, larger shapes. The sole stays level as he starts moving. He drops his weight through the blow and comes back up with the hammer. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "92df3fe1a787fe086fbd613f731af7b0896c51461c401e761328fd36bceb0289"
+    },
+    {
+      "file": "Gameplay/Herkus/idle.png",
+      "subject": "Herkus the Smith",
+      "view": "Four idle poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "A larger head, broader shoulders and rolled sleeves sit over a patched apron with fewer, larger shapes. The sole stays level as he starts moving. He drops his weight through the blow and comes back up with the hammer. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "98b0397d8afbcbf1b0f25930fe5b8c0051481eb3f7b405e8d9f217ae95389d0a"
+    },
+    {
+      "file": "Gameplay/Herkus/walk.png",
+      "subject": "Herkus the Smith",
+      "view": "Eight walking poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "A larger head, broader shoulders and rolled sleeves sit over a patched apron with fewer, larger shapes. The sole stays level as he starts moving. He drops his weight through the blow and comes back up with the hammer. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "3ff910496035c13846b534c9c5110a885778bc3a170937cbb427237988d9eb73"
+    },
+    {
+      "file": "Gameplay/Herkus/gear.png",
+      "subject": "Herkus the Smith",
+      "view": "Foreground equipment, with cutouts for fingers",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "A larger head, broader shoulders and rolled sleeves sit over a patched apron with fewer, larger shapes. The sole stays level as he starts moving. He drops his weight through the blow and comes back up with the hammer. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "2cd973a283296f014fca5ea679721d3c3b9bf4dacbddbcf9264eb7b88677fc5f"
+    },
+    {
+      "file": "Gameplay/Herkus/figure.png",
+      "subject": "Herkus the Smith",
+      "view": "Figure layer under equipment",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "A larger head, broader shoulders and rolled sleeves sit over a patched apron with fewer, larger shapes. The sole stays level as he starts moving. He drops his weight through the blow and comes back up with the hammer. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "4cde6939bc3bd75bbbc06880b115b1d63cfb78eab9265834f48a77a69cac2cb7"
+    },
+    {
+      "file": "Dialogue/Herkus.png",
+      "subject": "Herkus the Smith",
+      "view": "Additional dialogue portrait · Last nerve",
+      "size": [
+        881,
+        881
+      ],
+      "prompt": "Paint a horizontal 2:1 wide diptych for our original Lithuanian historical dark fantasy graphic novel. Two completely separate edge-to-edge SQUARE portraits of two different people, exactly equal widths, left/right, straight hard cut exactly down the centre x=50%, no gutter, no border, no lettering. Match the two supplied finished reference portraits exactly in likenesses, age, features, clothing, palette, rain backgrounds and ink style. New facial acting only. Each face has natural proportions centred within its own square, full top of hair or hood safely in, head and shoulders to upper chest at same scale as supplied portraits. They do NOT share a scene. LEFT HALF, person from first reference only: Vaidilutė, an instant of uncertainty breaks her resolve. Slightly lift her inner eyebrows, her gaze shifting sideways past us, lips just parting. Keep long flax plait and bronze clasp. RIGHT HALF, person from second reference only: Herkus the tired smith is holding back one last cutting remark after too many hours at the fire. Deep-set eyes still open and looking up under the brow, muscle tight at the angle of his clenched jaw, lips pressed flat. Keep his receding wet hair and plain leather apron. Very high detail ink on muted oil colours, fine black hatching, damp wrinkled skin, tactile wool, cool dim rainy forest, shadow masses and restrained glints, same gritty painterly realism with graphic novel edges as the references. No cartoon mugging, no hands, no text. High resolution.",
+      "notes": "Right study from the pair. Compare with the four earlier expressions.",
+      "status": "PROPOSED",
+      "sha256": "3cf128c830c88daba964fae530357a6661e8f13f378f682e92aec830830b040f"
+    },
+    {
+      "file": "Gameplay/Skirgaila/Skirgaila-72.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "72 frame atlas, eight columns",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "The hanging rope has a darker inner turn and a longer oval opening beside the satchel. He rocks from foot to foot and lets the mantle follow through the sweep. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "7574aa7026e69b5afea28e560d858ef105b889999dddeeddb73529d00b35f5b4"
+    },
+    {
+      "file": "Gameplay/Skirgaila/Skirgaila-72.json",
+      "subject": "Ferryman Skirgaila",
+      "view": "Cell rectangles, poses, grip points and preview intervals",
+      "size": null,
+      "prompt": null,
+      "notes": "The hanging rope has a darker inner turn and a longer oval opening beside the satchel. He rocks from foot to foot and lets the mantle follow through the sweep. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "25d72b66f44c5363f73b89403183827adce1f424af0e9e3df7451d2ea6afad03"
+    },
+    {
+      "file": "Gameplay/Skirgaila/attacks.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "12 rows, five equipped poses per action",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "The hanging rope has a darker inner turn and a longer oval opening beside the satchel. He rocks from foot to foot and lets the mantle follow through the sweep. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "333360416094015c6aa5c0cde38719eea113b3e9c2c88d5ec6e3aa4ce0cb2656"
+    },
+    {
+      "file": "Gameplay/Skirgaila/idle.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Four idle poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "The hanging rope has a darker inner turn and a longer oval opening beside the satchel. He rocks from foot to foot and lets the mantle follow through the sweep. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "545d6919aa5d8a1a0e654ead1535372799f7fb00d86dcfcd5679a31485de7e94"
+    },
+    {
+      "file": "Gameplay/Skirgaila/walk.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Eight walking poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "The hanging rope has a darker inner turn and a longer oval opening beside the satchel. He rocks from foot to foot and lets the mantle follow through the sweep. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "51a3919fe78b1d88ad691a2fbac0266f2564d92498c856a26f55ac9b5d0aabfb"
+    },
+    {
+      "file": "Gameplay/Skirgaila/gear.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Foreground equipment, with cutouts for fingers",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "The hanging rope has a darker inner turn and a longer oval opening beside the satchel. He rocks from foot to foot and lets the mantle follow through the sweep. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "11eb77808c3f83b41e4e4bedbac006fe170822d139a5f30bc78a487337813e9c"
+    },
+    {
+      "file": "Gameplay/Skirgaila/figure.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Figure layer under equipment",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "The hanging rope has a darker inner turn and a longer oval opening beside the satchel. He rocks from foot to foot and lets the mantle follow through the sweep. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "b1ce2d57ce8721f52a383fbdb76d0c5c7f1845542750861c6ea7bc9290c35a4e"
+    },
+    {
+      "file": "Dialogue/Skirgaila.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Additional dialogue portrait · Quiet warning",
+      "size": [
+        881,
+        881
+      ],
+      "prompt": "Paint a horizontal 2:1 wide diptych for our original Lithuanian historical dark fantasy graphic novel. Two completely separate edge-to-edge SQUARE portraits of two different people, exactly equal widths, left/right, straight hard cut exactly down the centre x=50%, no gutter, no border, no lettering. Match the two supplied finished reference portraits exactly in likenesses, age, features, clothing, palette, rain backgrounds and ink style. New facial acting only. Each face has natural proportions centred within its own square, full top of hair or hood safely in, head and shoulders to upper chest at same scale as supplied portraits. They do NOT share a scene. LEFT HALF, person from first reference only: Skirgaila warns someone in a low voice without turning his head, a level unblinking deadpan under those brows. Just the smallest gap between pressed lips beneath the hanging black moustache. Keep his red hood and round brass clasp. RIGHT HALF, person from second reference only: Krivis in eloquent disbelief. ONE enormous white eyebrow has gone up like a heavy curtain to reveal just one small intent dark eye. The other absurdly long eyebrow still completely conceals the second eye as before, moustache mouth closed. The tiniest dry curl of the lip. Very high detail ink on muted oil colours, fine black hatching, damp wrinkled skin, tactile wool, cool dim rainy forest, shadow masses and restrained glints, same gritty painterly realism with graphic novel edges as the references. No cartoon mugging, no hands, no text. High resolution.",
+      "notes": "Left study from the pair. Compare with the four earlier expressions.",
+      "status": "PROPOSED",
+      "sha256": "4f2dba50f69e91e41c0350563d1d45075e1e9a06e7cb00727c783003051175ce"
+    },
+    {
+      "file": "Gameplay/Krivis/Krivis-72.png",
+      "subject": "Krivis",
+      "view": "72 frame atlas, eight columns",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "Both brows stay enormous. The raised lots move three pixels forward with the hand to clear the nearer brow. He takes short steps and barely turns his shoulders as he raises the lots. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "580f37a102aba4db86724e041a85f7a08120611df1a4115298be4d4290f4df3f"
+    },
+    {
+      "file": "Gameplay/Krivis/Krivis-72.json",
+      "subject": "Krivis",
+      "view": "Cell rectangles, poses, grip points and preview intervals",
+      "size": null,
+      "prompt": null,
+      "notes": "Both brows stay enormous. The raised lots move three pixels forward with the hand to clear the nearer brow. He takes short steps and barely turns his shoulders as he raises the lots. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "9e78fc7c981e0410fac1562c223831a0bb6baa6d074089f4fa1c816d696799ca"
+    },
+    {
+      "file": "Gameplay/Krivis/attacks.png",
+      "subject": "Krivis",
+      "view": "12 rows, five equipped poses per action",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Both brows stay enormous. The raised lots move three pixels forward with the hand to clear the nearer brow. He takes short steps and barely turns his shoulders as he raises the lots. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "72cb6e38d6b303359f7cbc96d6371f928c0647995d8c44c9ffb4449098d65475"
+    },
+    {
+      "file": "Gameplay/Krivis/idle.png",
+      "subject": "Krivis",
+      "view": "Four idle poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "Both brows stay enormous. The raised lots move three pixels forward with the hand to clear the nearer brow. He takes short steps and barely turns his shoulders as he raises the lots. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "f22b04ab179fcbe644068fc5bb08935c8ef9fc4d7a60b6cc5b062349507dd1a2"
+    },
+    {
+      "file": "Gameplay/Krivis/walk.png",
+      "subject": "Krivis",
+      "view": "Eight walking poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "Both brows stay enormous. The raised lots move three pixels forward with the hand to clear the nearer brow. He takes short steps and barely turns his shoulders as he raises the lots. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "da2f863a819eb963a585a3f463b22682f0404f776f880647cf75778447d055e2"
+    },
+    {
+      "file": "Gameplay/Krivis/gear.png",
+      "subject": "Krivis",
+      "view": "Foreground equipment, with cutouts for fingers",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Both brows stay enormous. The raised lots move three pixels forward with the hand to clear the nearer brow. He takes short steps and barely turns his shoulders as he raises the lots. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "67339a5bfccbd50b92ddb38bfa9ce642f3bd0f211855fc7b647bc4955ec0e905"
+    },
+    {
+      "file": "Gameplay/Krivis/figure.png",
+      "subject": "Krivis",
+      "view": "Figure layer under equipment",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Both brows stay enormous. The raised lots move three pixels forward with the hand to clear the nearer brow. He takes short steps and barely turns his shoulders as he raises the lots. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "ea33134b577c8030885027d66d887351c78adeb63b1a6ef0f18ddc59344b4555"
+    },
+    {
+      "file": "Dialogue/Krivis.png",
+      "subject": "Krivis",
+      "view": "Additional dialogue portrait · One brow",
+      "size": [
+        881,
+        881
+      ],
+      "prompt": "Paint a horizontal 2:1 wide diptych for our original Lithuanian historical dark fantasy graphic novel. Two completely separate edge-to-edge SQUARE portraits of two different people, exactly equal widths, left/right, straight hard cut exactly down the centre x=50%, no gutter, no border, no lettering. Match the two supplied finished reference portraits exactly in likenesses, age, features, clothing, palette, rain backgrounds and ink style. New facial acting only. Each face has natural proportions centred within its own square, full top of hair or hood safely in, head and shoulders to upper chest at same scale as supplied portraits. They do NOT share a scene. LEFT HALF, person from first reference only: Skirgaila warns someone in a low voice without turning his head, a level unblinking deadpan under those brows. Just the smallest gap between pressed lips beneath the hanging black moustache. Keep his red hood and round brass clasp. RIGHT HALF, person from second reference only: Krivis in eloquent disbelief. ONE enormous white eyebrow has gone up like a heavy curtain to reveal just one small intent dark eye. The other absurdly long eyebrow still completely conceals the second eye as before, moustache mouth closed. The tiniest dry curl of the lip. Very high detail ink on muted oil colours, fine black hatching, damp wrinkled skin, tactile wool, cool dim rainy forest, shadow masses and restrained glints, same gritty painterly realism with graphic novel edges as the references. No cartoon mugging, no hands, no text. High resolution.",
+      "notes": "Right study from the pair. Compare with the four earlier expressions.",
+      "status": "PROPOSED",
+      "sha256": "d4e9fd342b85e4e5a4c70aefcfddc325906dab46ab2c3706b828ff399299e7c1"
+    },
+    {
+      "file": "Gameplay/Birute/Birute-72.png",
+      "subject": "Beekeeper Birutė",
+      "view": "72 frame atlas, eight columns",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "A dark fold separates the headcloth from the straw. A single skep moves from her back into her arms. One arm stays close to the strap as she walks under the load. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "a593a362a90533196ad648390722be2b7f108a216e030adeada11c4f5fe8563a"
+    },
+    {
+      "file": "Gameplay/Birute/Birute-72.json",
+      "subject": "Beekeeper Birutė",
+      "view": "Cell rectangles, poses, grip points and preview intervals",
+      "size": null,
+      "prompt": null,
+      "notes": "A dark fold separates the headcloth from the straw. A single skep moves from her back into her arms. One arm stays close to the strap as she walks under the load. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "e0a434286e4175112d6df4115bf792aded6ffed4efe98fe48a3a40e84403c5b1"
+    },
+    {
+      "file": "Gameplay/Birute/attacks.png",
+      "subject": "Beekeeper Birutė",
+      "view": "12 rows, five equipped poses per action",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "A dark fold separates the headcloth from the straw. A single skep moves from her back into her arms. One arm stays close to the strap as she walks under the load. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "7286b85379490ac41046bb0e5bbb58daff228275b5e67d2516a2b4edb4753aa8"
+    },
+    {
+      "file": "Gameplay/Birute/idle.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Four idle poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "A dark fold separates the headcloth from the straw. A single skep moves from her back into her arms. One arm stays close to the strap as she walks under the load. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "7750c1a2c08f653aa0ac40dbfc2e797c2019b72c88480ed352534dddd93d0b03"
+    },
+    {
+      "file": "Gameplay/Birute/walk.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Eight walking poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "A dark fold separates the headcloth from the straw. A single skep moves from her back into her arms. One arm stays close to the strap as she walks under the load. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "3aca13212778dca0231f27209e6e2d7ed13009ec1468561b61e3f5d8aff6e48e"
+    },
+    {
+      "file": "Gameplay/Birute/gear.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Foreground equipment, with cutouts for fingers",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "A dark fold separates the headcloth from the straw. A single skep moves from her back into her arms. One arm stays close to the strap as she walks under the load. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "90983c804c97fd2535b469e513af12d2db7917b01faf2b7626379429e170f966"
+    },
+    {
+      "file": "Gameplay/Birute/figure.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Figure layer under equipment",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "A dark fold separates the headcloth from the straw. A single skep moves from her back into her arms. One arm stays close to the strap as she walks under the load. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "78cfef6cae59b102b9c566bdc28309247ed70e192bef1b95a6b7b2fe88d5d445"
+    },
+    {
+      "file": "Dialogue/Birute.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Additional dialogue portrait · Reproach",
+      "size": [
+        881,
+        881
+      ],
+      "prompt": "Paint a horizontal 2:1 wide diptych for our original Lithuanian historical dark fantasy graphic novel. Two completely separate edge-to-edge SQUARE portraits of two different people, exactly equal widths, left/right, straight hard cut exactly down the centre x=50%, no gutter, no border, no lettering. Match the two supplied finished reference portraits exactly in likenesses, age, features, clothing, palette, rain backgrounds and ink style. New facial acting only. Each face has natural proportions centred within its own square, full top of hair or hood safely in, head and shoulders to upper chest at same scale as supplied portraits. They do NOT share a scene. LEFT HALF, person from first reference only: Birutė silently admonishes someone. Disappointed maternal stare down the nose to the viewer, one raised brow, slightly pursed lips. Preserve softer older features, cream embroidered headcloth fully covering her crown and the skep over her shoulder. RIGHT HALF, person from second reference only: Vingaudas is coldly furious and absolutely still. A level stare directly into the viewer with jaw set, lips closed, eyes tight. Retain the plain riveted conical helmet, bare throat and ears, NO mail under helmet and navy wool. Very high detail ink on muted oil colours, fine black hatching, damp wrinkled skin, tactile wool, cool dim rainy forest, shadow masses and restrained glints, same gritty painterly realism with graphic novel edges as the references. No cartoon mugging, no hands, no text. High resolution.",
+      "notes": "Left study from the pair. Compare with the four earlier expressions.",
+      "status": "PROPOSED",
+      "sha256": "2a55d05ee291bce3303aaf03905e6ad6b119378416bbd8a47be1558e8191c292"
+    },
+    {
+      "file": "Gameplay/Vingaudas/Vingaudas-72.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "72 frame atlas, eight columns",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "The crest is a darker oxblood red. The bare throat stays visible above the hauberk. He plants his feet wide and keeps the stance through the recovery. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "e161ae0a965d376b236deed6af5fb6db0f9aa4f6a9e481ccc144d6cd5b1b417d"
+    },
+    {
+      "file": "Gameplay/Vingaudas/Vingaudas-72.json",
+      "subject": "Vingaudas the Guardian",
+      "view": "Cell rectangles, poses, grip points and preview intervals",
+      "size": null,
+      "prompt": null,
+      "notes": "The crest is a darker oxblood red. The bare throat stays visible above the hauberk. He plants his feet wide and keeps the stance through the recovery. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "c8388acacac97f330dc22d69fbe43973678dbd19e6cd6b138d1d473353d632f0"
+    },
+    {
+      "file": "Gameplay/Vingaudas/attacks.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "12 rows, five equipped poses per action",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "The crest is a darker oxblood red. The bare throat stays visible above the hauberk. He plants his feet wide and keeps the stance through the recovery. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "62b468ef8e306605dd4964e14881ee02df3eb8fa876405d260cbf868ca106702"
+    },
+    {
+      "file": "Gameplay/Vingaudas/idle.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Four idle poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "The crest is a darker oxblood red. The bare throat stays visible above the hauberk. He plants his feet wide and keeps the stance through the recovery. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "5fca3a06af1722181132a4b12d3a4989e52b6c3d7df3711faa709a6b177d196a"
+    },
+    {
+      "file": "Gameplay/Vingaudas/walk.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Eight walking poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "The crest is a darker oxblood red. The bare throat stays visible above the hauberk. He plants his feet wide and keeps the stance through the recovery. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "e67f258b1e626a28606cf7683d7c669f62e3291d1b0f2ff0fa7db3ecbf6066a6"
+    },
+    {
+      "file": "Gameplay/Vingaudas/gear.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Foreground equipment, with cutouts for fingers",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "The crest is a darker oxblood red. The bare throat stays visible above the hauberk. He plants his feet wide and keeps the stance through the recovery. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "1301c8c00a4f0c76c6082c774adacff8b342eed1770c40cd7ea2df5b9e0e408a"
+    },
+    {
+      "file": "Gameplay/Vingaudas/figure.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Figure layer under equipment",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "The crest is a darker oxblood red. The bare throat stays visible above the hauberk. He plants his feet wide and keeps the stance through the recovery. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "598728ae4e3a145fa96072fe1c2899c05712db49ab63edc551d125bbe2f38284"
+    },
+    {
+      "file": "Dialogue/Vingaudas.png",
+      "subject": "Vingaudas the Guardian",
+      "view": "Additional dialogue portrait · Cold anger",
+      "size": [
+        881,
+        881
+      ],
+      "prompt": "Paint a horizontal 2:1 wide diptych for our original Lithuanian historical dark fantasy graphic novel. Two completely separate edge-to-edge SQUARE portraits of two different people, exactly equal widths, left/right, straight hard cut exactly down the centre x=50%, no gutter, no border, no lettering. Match the two supplied finished reference portraits exactly in likenesses, age, features, clothing, palette, rain backgrounds and ink style. New facial acting only. Each face has natural proportions centred within its own square, full top of hair or hood safely in, head and shoulders to upper chest at same scale as supplied portraits. They do NOT share a scene. LEFT HALF, person from first reference only: Birutė silently admonishes someone. Disappointed maternal stare down the nose to the viewer, one raised brow, slightly pursed lips. Preserve softer older features, cream embroidered headcloth fully covering her crown and the skep over her shoulder. RIGHT HALF, person from second reference only: Vingaudas is coldly furious and absolutely still. A level stare directly into the viewer with jaw set, lips closed, eyes tight. Retain the plain riveted conical helmet, bare throat and ears, NO mail under helmet and navy wool. Very high detail ink on muted oil colours, fine black hatching, damp wrinkled skin, tactile wool, cool dim rainy forest, shadow masses and restrained glints, same gritty painterly realism with graphic novel edges as the references. No cartoon mugging, no hands, no text. High resolution.",
+      "notes": "Right study from the pair. Compare with the four earlier expressions.",
+      "status": "PROPOSED",
+      "sha256": "b629c3721aa9e10509b8e39dcf68667bf5685c54136ba195f172ce3ab45d966a"
+    },
+    {
+      "file": "Gameplay/Rimgaila/Rimgaila-72.png",
+      "subject": "Seer Rimgaila",
+      "view": "72 frame atlas, eight columns",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "A quieter hem keeps attention on the palm, loose lots and bronze pin. The bound fan belongs to Omens. He walks palm up. The fabric trails his forearm as he lowers it. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "a770f1180a7d9fbe7ca17ff834e7955f7ad56edfca1a898b4eee16cce2d2af03"
+    },
+    {
+      "file": "Gameplay/Rimgaila/Rimgaila-72.json",
+      "subject": "Seer Rimgaila",
+      "view": "Cell rectangles, poses, grip points and preview intervals",
+      "size": null,
+      "prompt": null,
+      "notes": "A quieter hem keeps attention on the palm, loose lots and bronze pin. The bound fan belongs to Omens. He walks palm up. The fabric trails his forearm as he lowers it. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "41fdd61495b1ab03396a055be0078d7eaeead655d3f08728036ec9d12316c3f8"
+    },
+    {
+      "file": "Gameplay/Rimgaila/attacks.png",
+      "subject": "Seer Rimgaila",
+      "view": "12 rows, five equipped poses per action",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "A quieter hem keeps attention on the palm, loose lots and bronze pin. The bound fan belongs to Omens. He walks palm up. The fabric trails his forearm as he lowers it. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "8797a495e47472e749bc7458b29a6f3cde09cba47df49eb242169469ae838ff6"
+    },
+    {
+      "file": "Gameplay/Rimgaila/idle.png",
+      "subject": "Seer Rimgaila",
+      "view": "Four idle poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "A quieter hem keeps attention on the palm, loose lots and bronze pin. The bound fan belongs to Omens. He walks palm up. The fabric trails his forearm as he lowers it. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "ebd61169a50df582e456f1071c571a1fad5eed0e3d39de493fcc7249e597ed29"
+    },
+    {
+      "file": "Gameplay/Rimgaila/walk.png",
+      "subject": "Seer Rimgaila",
+      "view": "Eight walking poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "A quieter hem keeps attention on the palm, loose lots and bronze pin. The bound fan belongs to Omens. He walks palm up. The fabric trails his forearm as he lowers it. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "11f8c6f96f771493a94489d76b1635494423cd88dbbfa32bbd9df376c76a54cb"
+    },
+    {
+      "file": "Gameplay/Rimgaila/gear.png",
+      "subject": "Seer Rimgaila",
+      "view": "Foreground equipment, with cutouts for fingers",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "A quieter hem keeps attention on the palm, loose lots and bronze pin. The bound fan belongs to Omens. He walks palm up. The fabric trails his forearm as he lowers it. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "fc5bb872a6ab05c82037fef6d09366c8e3c39d70b9f983d6ea40e16fd9c9ae4c"
+    },
+    {
+      "file": "Gameplay/Rimgaila/figure.png",
+      "subject": "Seer Rimgaila",
+      "view": "Figure layer under equipment",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "A quieter hem keeps attention on the palm, loose lots and bronze pin. The bound fan belongs to Omens. He walks palm up. The fabric trails his forearm as he lowers it. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "6dcbabc550674d521cf1eeb845c08ef5a092c49486492082e39ef6c9fb0e0f65"
+    },
+    {
+      "file": "Dialogue/Rimgaila.png",
+      "subject": "Seer Rimgaila",
+      "view": "Additional dialogue portrait · Apparition",
+      "size": [
+        881,
+        881
+      ],
+      "prompt": "Paint a horizontal 2:1 wide diptych for our original Lithuanian historical dark fantasy graphic novel. Two completely separate edge-to-edge SQUARE portraits of two different people, exactly equal widths, left/right, straight hard cut exactly down the centre x=50%, no gutter, no border, no lettering. Match the two supplied finished reference portraits exactly in likenesses, age, features, clothing, palette, rain backgrounds and ink style. New facial acting only. Each face has natural proportions centred within its own square, full top of hair or hood safely in, head and shoulders to upper chest at same scale as supplied portraits. They do NOT share a scene. LEFT HALF, person from first reference only: Rimgaila is transfixed by an apparition only he can see, one eyebrow lifted and chin slightly up, gaze high past our right shoulder, lips suspended mid-word. Retain his swept grey hair, one cloudy blind eye as in reference and the other healthy dark eye. No magic FX. RIGHT HALF, person from second reference only: Austėja the older huntress tries to conceal her amusement. Caught in profile, eyes crinkled, lips firmly pressed together almost losing a lopsided smile, one amused eyebrow. Preserve wool cap, silver fringe, weathered face and moss mantle. Very high detail ink on muted oil colours, fine black hatching, damp wrinkled skin, tactile wool, cool dim rainy forest, shadow masses and restrained glints, same gritty painterly realism with graphic novel edges as the references. No cartoon mugging, no hands, no text. High resolution.",
+      "notes": "Left study from the pair. Compare with the four earlier expressions.",
+      "status": "PROPOSED",
+      "sha256": "df4acb26b1187afb7c20fa9b5e69cb3daffd7452b5bd5650d1ec76003a1d0c01"
+    },
+    {
+      "file": "Gameplay/Austeja/Austeja-72.png",
+      "subject": "The Huntress Austėja",
+      "view": "72 frame atlas, eight columns",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "A dark edge separates her elbow and quiver at full draw. The cap leaves the silver fringe visible. She reaches forward from a lower stance and springs into the next step. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "1d3677a989a74da4feb279f140b9259fcf38d54172f97ed367b968adaf050aa9"
+    },
+    {
+      "file": "Gameplay/Austeja/Austeja-72.json",
+      "subject": "The Huntress Austėja",
+      "view": "Cell rectangles, poses, grip points and preview intervals",
+      "size": null,
+      "prompt": null,
+      "notes": "A dark edge separates her elbow and quiver at full draw. The cap leaves the silver fringe visible. She reaches forward from a lower stance and springs into the next step. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "d6e1c25ca07155f06e30eb9635bf6e2f1c60f0d90f5130c0c38a82f1a7302435"
+    },
+    {
+      "file": "Gameplay/Austeja/attacks.png",
+      "subject": "The Huntress Austėja",
+      "view": "12 rows, five equipped poses per action",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "A dark edge separates her elbow and quiver at full draw. The cap leaves the silver fringe visible. She reaches forward from a lower stance and springs into the next step. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "ec9e8a58ca459ac0988833987d069370c006c3d1d9c851d54802ef2c7f982083"
+    },
+    {
+      "file": "Gameplay/Austeja/idle.png",
+      "subject": "The Huntress Austėja",
+      "view": "Four idle poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "A dark edge separates her elbow and quiver at full draw. The cap leaves the silver fringe visible. She reaches forward from a lower stance and springs into the next step. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "c1e4ea28601fdf4106f652e030aa733776f0992c4d597b1c321a42a1f4aa8855"
+    },
+    {
+      "file": "Gameplay/Austeja/walk.png",
+      "subject": "The Huntress Austėja",
+      "view": "Eight walking poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "A dark edge separates her elbow and quiver at full draw. The cap leaves the silver fringe visible. She reaches forward from a lower stance and springs into the next step. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "b7cc0f1c86d708c58d5690b906d4fb1316d8728135d6f4fe64a48053ecf350bc"
+    },
+    {
+      "file": "Gameplay/Austeja/gear.png",
+      "subject": "The Huntress Austėja",
+      "view": "Foreground equipment, with cutouts for fingers",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "A dark edge separates her elbow and quiver at full draw. The cap leaves the silver fringe visible. She reaches forward from a lower stance and springs into the next step. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "0fb8ae55d7dcaf6638451835ecb928e09b2c8ee08e2f01e1219169146dcbbd30"
+    },
+    {
+      "file": "Gameplay/Austeja/figure.png",
+      "subject": "The Huntress Austėja",
+      "view": "Figure layer under equipment",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "A dark edge separates her elbow and quiver at full draw. The cap leaves the silver fringe visible. She reaches forward from a lower stance and springs into the next step. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "3322bfe8cbf5ea1fcfe84768e06133f58fe500177bf6f04f0cd2d66ee94c05ae"
+    },
+    {
+      "file": "Dialogue/Austeja.png",
+      "subject": "The Huntress Austėja",
+      "view": "Additional dialogue portrait · Private joke",
+      "size": [
+        881,
+        881
+      ],
+      "prompt": "Paint a horizontal 2:1 wide diptych for our original Lithuanian historical dark fantasy graphic novel. Two completely separate edge-to-edge SQUARE portraits of two different people, exactly equal widths, left/right, straight hard cut exactly down the centre x=50%, no gutter, no border, no lettering. Match the two supplied finished reference portraits exactly in likenesses, age, features, clothing, palette, rain backgrounds and ink style. New facial acting only. Each face has natural proportions centred within its own square, full top of hair or hood safely in, head and shoulders to upper chest at same scale as supplied portraits. They do NOT share a scene. LEFT HALF, person from first reference only: Rimgaila is transfixed by an apparition only he can see, one eyebrow lifted and chin slightly up, gaze high past our right shoulder, lips suspended mid-word. Retain his swept grey hair, one cloudy blind eye as in reference and the other healthy dark eye. No magic FX. RIGHT HALF, person from second reference only: Austėja the older huntress tries to conceal her amusement. Caught in profile, eyes crinkled, lips firmly pressed together almost losing a lopsided smile, one amused eyebrow. Preserve wool cap, silver fringe, weathered face and moss mantle. Very high detail ink on muted oil colours, fine black hatching, damp wrinkled skin, tactile wool, cool dim rainy forest, shadow masses and restrained glints, same gritty painterly realism with graphic novel edges as the references. No cartoon mugging, no hands, no text. High resolution.",
+      "notes": "Right study from the pair. Compare with the four earlier expressions.",
+      "status": "PROPOSED",
+      "sha256": "7d90e2dd56c76bf067f87e707fbf1b0b448b957f812d0e690d2d4384ee311e9f"
+    },
+    {
+      "file": "Gameplay/Ragana/Ragana-72.png",
+      "subject": "Ragana",
+      "view": "72 frame atlas, eight columns",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "The hair breaks into stronger locks behind the pale streak. The spindle holds a bright amber centre and a length of red thread. Her head lifts on the wind-up. The mantle and hair follow the turn. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "02e1b6b9dea3ebfec25c7969f4194d3b0cde0c2975cca6edd35da1bfd6f8599a"
+    },
+    {
+      "file": "Gameplay/Ragana/Ragana-72.json",
+      "subject": "Ragana",
+      "view": "Cell rectangles, poses, grip points and preview intervals",
+      "size": null,
+      "prompt": null,
+      "notes": "The hair breaks into stronger locks behind the pale streak. The spindle holds a bright amber centre and a length of red thread. Her head lifts on the wind-up. The mantle and hair follow the turn. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "cb9de4b665627f40b7f4a06e9f8bd6c31a90bc376b65224ef7de72b077039aca"
+    },
+    {
+      "file": "Gameplay/Ragana/attacks.png",
+      "subject": "Ragana",
+      "view": "12 rows, five equipped poses per action",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "The hair breaks into stronger locks behind the pale streak. The spindle holds a bright amber centre and a length of red thread. Her head lifts on the wind-up. The mantle and hair follow the turn. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "38d61add32f1fb0da8e57d0a52d0dba03805f5f2a438ca8a3b94fb3d2da5f6f1"
+    },
+    {
+      "file": "Gameplay/Ragana/idle.png",
+      "subject": "Ragana",
+      "view": "Four idle poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "The hair breaks into stronger locks behind the pale streak. The spindle holds a bright amber centre and a length of red thread. Her head lifts on the wind-up. The mantle and hair follow the turn. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "89514f66b0448b6b35b919cab1bcb7c8ba4e8e7d6e6b943270da1c50c3ff08ea"
+    },
+    {
+      "file": "Gameplay/Ragana/walk.png",
+      "subject": "Ragana",
+      "view": "Eight walking poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "The hair breaks into stronger locks behind the pale streak. The spindle holds a bright amber centre and a length of red thread. Her head lifts on the wind-up. The mantle and hair follow the turn. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "89032d4ee99e0e461b1ea4eca5c6e350acdd82ccb8a606f73a1dbdedb23f612c"
+    },
+    {
+      "file": "Gameplay/Ragana/gear.png",
+      "subject": "Ragana",
+      "view": "Foreground equipment, with cutouts for fingers",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "The hair breaks into stronger locks behind the pale streak. The spindle holds a bright amber centre and a length of red thread. Her head lifts on the wind-up. The mantle and hair follow the turn. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "b0204e66dff825309a4b39df082fbc89f56338666a1b96fd2cadbf85112a0aa8"
+    },
+    {
+      "file": "Gameplay/Ragana/figure.png",
+      "subject": "Ragana",
+      "view": "Figure layer under equipment",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "The hair breaks into stronger locks behind the pale streak. The spindle holds a bright amber centre and a length of red thread. Her head lifts on the wind-up. The mantle and hair follow the turn. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "fb796a193e8b8a66752504ddbcc4c71bad82a2a10b1ad09ea990daf39c75c5c0"
+    },
+    {
+      "file": "Dialogue/Ragana.png",
+      "subject": "Ragana",
+      "view": "Additional dialogue portrait · Delight",
+      "size": [
+        881,
+        881
+      ],
+      "prompt": "Paint a horizontal 2:1 wide diptych for our original Lithuanian historical dark fantasy graphic novel. Two completely separate edge-to-edge SQUARE portraits of two different people, exactly equal widths, left/right, straight hard cut exactly down the centre x=50%, no gutter, no border, no lettering. Match the two supplied finished reference portraits exactly in likenesses, age, features, clothing, palette, rain backgrounds and ink style. New facial acting only. Each face has natural proportions centred within its own square, full top of hair or hood safely in, head and shoulders to upper chest at same scale as supplied portraits. They do NOT share a scene. LEFT HALF, person from first reference only: Ragana is suddenly and sincerely delighted by some horrible news, her lips open in a real, small, almost tender laugh, eyes unusually soft and bright. Disturbing only because she means it. Retain the chalk-white forelock and dark wild hair, dark plum mantle and red dress. RIGHT HALF, person from second reference only: Butautas is astonished he survived. He looks down and sideways with both eyes wide OPEN, both brows lifted, exhaling through parted lips with a trace of a relieved laugh. Keep swept hair and narrow moustache, red-brown mantle over woven flax tunic. Very high detail ink on muted oil colours, fine black hatching, damp wrinkled skin, tactile wool, cool dim rainy forest, shadow masses and restrained glints, same gritty painterly realism with graphic novel edges as the references. No cartoon mugging, no hands, no text. High resolution.",
+      "notes": "Left study from the pair. Compare with the four earlier expressions.",
+      "status": "PROPOSED",
+      "sha256": "12b968c307531001727be197b35d44c86b78d919cfdc67d512247746de785af2"
+    },
+    {
+      "file": "Gameplay/Butautas/Butautas-72.png",
+      "subject": "Butautas of the Village",
+      "view": "72 frame atlas, eight columns",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "The double sash stands out against the quieter cuff and hem. The repaired clothing keeps him distinct from the smith. An even stride and a slight tug of the mantle carry him into the jab. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "daa60a3cdae6c0f676d8b8625d032276415499cf26807f1110e563949484e5cf"
+    },
+    {
+      "file": "Gameplay/Butautas/Butautas-72.json",
+      "subject": "Butautas of the Village",
+      "view": "Cell rectangles, poses, grip points and preview intervals",
+      "size": null,
+      "prompt": null,
+      "notes": "The double sash stands out against the quieter cuff and hem. The repaired clothing keeps him distinct from the smith. An even stride and a slight tug of the mantle carry him into the jab. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "8052f7adddf5c7ddc94a5dda4dd64864826d8c53a831522e7c91ad74ffe639f4"
+    },
+    {
+      "file": "Gameplay/Butautas/attacks.png",
+      "subject": "Butautas of the Village",
+      "view": "12 rows, five equipped poses per action",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "The double sash stands out against the quieter cuff and hem. The repaired clothing keeps him distinct from the smith. An even stride and a slight tug of the mantle carry him into the jab. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "a70680568af05a20af8021ec6b48f039fcb60def669c971cd64bf08c5ad4c094"
+    },
+    {
+      "file": "Gameplay/Butautas/idle.png",
+      "subject": "Butautas of the Village",
+      "view": "Four idle poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "The double sash stands out against the quieter cuff and hem. The repaired clothing keeps him distinct from the smith. An even stride and a slight tug of the mantle carry him into the jab. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "23bf58adbde8629d43b10dcf71b592c87969ca6ca40870da9bae46c81b075a87"
+    },
+    {
+      "file": "Gameplay/Butautas/walk.png",
+      "subject": "Butautas of the Village",
+      "view": "Eight walking poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "The double sash stands out against the quieter cuff and hem. The repaired clothing keeps him distinct from the smith. An even stride and a slight tug of the mantle carry him into the jab. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "61e7143cf31e717600c7cd7450b9492a025a06ab0ef1845f5ae9433421b885d0"
+    },
+    {
+      "file": "Gameplay/Butautas/gear.png",
+      "subject": "Butautas of the Village",
+      "view": "Foreground equipment, with cutouts for fingers",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "The double sash stands out against the quieter cuff and hem. The repaired clothing keeps him distinct from the smith. An even stride and a slight tug of the mantle carry him into the jab. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "5a8822372cabce812f65b5256d9f7d994c6cbe5647f1a1a0c4b48e6e925f668e"
+    },
+    {
+      "file": "Gameplay/Butautas/figure.png",
+      "subject": "Butautas of the Village",
+      "view": "Figure layer under equipment",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "The double sash stands out against the quieter cuff and hem. The repaired clothing keeps him distinct from the smith. An even stride and a slight tug of the mantle carry him into the jab. Keep full 160 × 112 cells.",
+      "status": "PROPOSED",
+      "sha256": "0231ccacdaa9bc0036512bea52505c5cf109f18110fd8da63580c4a235243222"
+    },
+    {
+      "file": "Dialogue/Butautas.png",
+      "subject": "Butautas of the Village",
+      "view": "Additional dialogue portrait · Still alive",
+      "size": [
+        881,
+        881
+      ],
+      "prompt": "Paint a horizontal 2:1 wide diptych for our original Lithuanian historical dark fantasy graphic novel. Two completely separate edge-to-edge SQUARE portraits of two different people, exactly equal widths, left/right, straight hard cut exactly down the centre x=50%, no gutter, no border, no lettering. Match the two supplied finished reference portraits exactly in likenesses, age, features, clothing, palette, rain backgrounds and ink style. New facial acting only. Each face has natural proportions centred within its own square, full top of hair or hood safely in, head and shoulders to upper chest at same scale as supplied portraits. They do NOT share a scene. LEFT HALF, person from first reference only: Ragana is suddenly and sincerely delighted by some horrible news, her lips open in a real, small, almost tender laugh, eyes unusually soft and bright. Disturbing only because she means it. Retain the chalk-white forelock and dark wild hair, dark plum mantle and red dress. RIGHT HALF, person from second reference only: Butautas is astonished he survived. He looks down and sideways with both eyes wide OPEN, both brows lifted, exhaling through parted lips with a trace of a relieved laugh. Keep swept hair and narrow moustache, red-brown mantle over woven flax tunic. Very high detail ink on muted oil colours, fine black hatching, damp wrinkled skin, tactile wool, cool dim rainy forest, shadow masses and restrained glints, same gritty painterly realism with graphic novel edges as the references. No cartoon mugging, no hands, no text. High resolution.",
+      "notes": "Right study from the pair. Compare with the four earlier expressions.",
+      "status": "PROPOSED",
+      "sha256": "c8f65937e9f1a6fbf748743411ada19790e7d3242512240b9cf7ca34152e87c5"
+    }
+  ]
+}

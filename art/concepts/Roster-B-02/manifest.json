@@ -1,0 +1,139 @@
+{
+  "order": "Roster-B-02",
+  "status": "PROPOSED",
+  "base": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "source": [
+    {
+      "name": "Vaidilutė",
+      "revision": "cc48256b85ee647e54c5a017993b444211994f90",
+      "book": "art/concepts/Vaidilute-Artbook-01"
+    },
+    {
+      "name": "Herkus the Smith",
+      "revision": "239d9c1dc6a064088d01ba0cd9d5727a6a685006",
+      "book": "art/concepts/Herkus-Artbook-01"
+    },
+    {
+      "name": "Ferryman Skirgaila",
+      "revision": "b9dc4a7a78d4391c668e93b5099064212ca18041",
+      "book": "art/concepts/Skirgaila-Artbook-02"
+    },
+    {
+      "name": "Krivis",
+      "revision": "8726008aeb4880b137b1e26f2bf0c0abd190c87a",
+      "book": "art/concepts/Krivis-Artbook-01"
+    },
+    {
+      "name": "Beekeeper Birutė",
+      "revision": "3f3edd95dc186325d3a9ade846eb01cce6081c96",
+      "book": "art/concepts/Birute-Artbook-02"
+    },
+    {
+      "name": "Vingaudas the Guardian",
+      "revision": "9d13a8929727a6574f188ee3a347866d811fc661",
+      "book": "art/concepts/Vingaudas-Artbook-01"
+    },
+    {
+      "name": "Seer Rimgaila",
+      "revision": "57f2cdb762f47d2ccb2722d6db48ba1d2b0d0aab",
+      "book": "art/concepts/Rimgaila-Artbook-01"
+    },
+    {
+      "name": "The Huntress Austėja",
+      "revision": "28e134e4641e297462715c8b749616fd5f371fb2",
+      "book": "art/concepts/Austeja-Artbook-01"
+    },
+    {
+      "name": "Ragana",
+      "revision": "f245b4ab3228b1e84214040b516c2d0bb5954d7c",
+      "book": "art/concepts/Ragana-Artbook-01"
+    },
+    {
+      "name": "Butautas of the Village",
+      "revision": "08e06fe38f33db1e6f76dc373df891320552546f",
+      "book": "art/concepts/Butautas-Artbook-01"
+    }
+  ],
+  "equipment": {
+    "source": "art/source/A-001",
+    "revision": "5e9f34c767270ee1776ffed0048cc6e16102e726",
+    "changes": "Pole retained. Shorter pitchfork head on the same grips."
+  },
+  "items": [
+    {
+      "file": "Boards/Cast.jpg",
+      "subject": "Roster B-02",
+      "view": "Revised cast with existing full figures",
+      "size": [
+        2096,
+        2148
+      ],
+      "prompt": null,
+      "notes": "Comparison only. Gameplay lighting and final acceptance remain open.",
+      "status": "PROPOSED",
+      "sha256": "6bf6ad789eb45ed60b93751bc0577393460d23c3f1d960bae5e20c33923b8b0f"
+    },
+    {
+      "file": "Boards/Dialogue.jpg",
+      "subject": "Roster B-02",
+      "view": "Ten new expressions in roster order",
+      "size": [
+        1560,
+        624
+      ],
+      "prompt": null,
+      "notes": "Comparison only. Gameplay lighting and final acceptance remain open.",
+      "status": "PROPOSED",
+      "sha256": "115c4b4d14c2c7ad00bd42eb1ef13af20f56e81e5d61b38091f6e538c5761900"
+    },
+    {
+      "file": "Boards/Field.png",
+      "subject": "Roster B-02",
+      "view": "Staged signature poses on Split Oak terrain at 1×",
+      "size": [
+        1600,
+        1164
+      ],
+      "prompt": null,
+      "notes": "Comparison only. Gameplay lighting and final acceptance remain open.",
+      "status": "PROPOSED",
+      "sha256": "b8e49e961253b7ab080a7a173a070a5b77e4ee3bb0336939347e00cad4867e85"
+    },
+    {
+      "file": "Boards/Herkus-Vaidilute.png",
+      "subject": "Roster B-02",
+      "view": "Original and revised idle and signature poses",
+      "size": [
+        1672,
+        1230
+      ],
+      "prompt": null,
+      "notes": "Comparison only. Gameplay lighting and final acceptance remain open.",
+      "status": "PROPOSED",
+      "sha256": "d627f4e7d224a8ccd474fc535828e6e4f8db6e47a7200a6f0e86263265b4cd34"
+    },
+    {
+      "file": "Boards/Fork.png",
+      "subject": "Roster B-02",
+      "view": "Two head lengths against the revised smith",
+      "size": [
+        1590,
+        1130
+      ],
+      "prompt": null,
+      "notes": "Comparison only. Gameplay lighting and final acceptance remain open.",
+      "status": "PROPOSED",
+      "sha256": "19e8876cc721438b61131006508e4170b91510e4343c79d728a9321981e69077"
+    },
+    {
+      "file": "README.md",
+      "subject": "Roster B-02",
+      "view": "Art handover and validation",
+      "size": null,
+      "prompt": null,
+      "notes": "Preview timings only.",
+      "status": "PROPOSED",
+      "sha256": "03b35faba6bff9f67a151185350ef65b343a7ea7edb93b4d24ee5d58419b3d86"
+    }
+  ]
+}

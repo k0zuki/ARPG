@@ -44,4 +44,13 @@ Each row records a direction the creator requested or explicitly accepted in con
 | APPROVED | Reward exploration with breakable objects, supplies and lore-linked powerups. | Give the player reasons to move around the map and leave room for restrained dark humour. |
 | APPROVED | Make patron selection more obvious. | The earlier selection was too easy to overlook. |
 
+## Decisions since 25 December 2026
+
+New decisions go here, with a number, a date and a reason. The 27 rows above count as 1 to 27. If two entries disagree, the newest one wins.
+
+| No. | Date | Decision | Reason given |
+|---|---|---|---|
+| 28 | 2026-12-25 | Work on this game follows the same structure as the director's RTS game. | The director's request when the project was set up. The details in `AI_WORKFLOW.md` are a draft until the director approves them. |
+| 29 | 2026-12-25 | The game's checks run only when the director says so, also on GitHub. No automatic run on each change. | The director chose this over automatic checks. It is the same rule as in the RTS. No separate reason was given. |
+
 The [open questions](OPEN_QUESTIONS.md) distinguish choices still under discussion from the decisions above.

@@ -1,0 +1,31 @@
+# Builds the game and runs its rule checks (MonoGame/Checks).
+#
+# Decision 29: it runs only when the director allows it. So it starts only by hand
+# (Actions > Game checks > Run workflow) and must not get an automatic trigger.
+name: Game checks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: MonoGame
+    steps:
+      # Only the live game. The rest of the repository is over 1 GB.
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: MonoGame
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - name: Build the game
+        run: dotnet build VelnioNesti.sln -c Release
+      - name: Run the rule checks
+        run: dotnet run --project Checks -c Release --no-build

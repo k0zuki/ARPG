@@ -1,15 +1,16 @@
 <h1 align="center">VELNIO NEŠTI</h1>
 
-<p align="center"><b>A dark action roguelite set in medieval Lithuania · the horror comes first, the humour is dry</b></p>
+<p align="center"><b>A dark action roguelite set in medieval Lithuania · the horror comes first, the humour is dry</b><br>
+Made by a director, Claude (code) and ChatGPT (art)</p>
 
-<p align="center"><img src="evidence/playtest-02/frame-05.png" alt="A night fight at the Split Oak: Herkus the Smith brings his hammer down among crusaders" width="100%"></p>
+<p align="center"><img src="art/showcase/split-oak-night.png" alt="A night fight at the Split Oak: Herkus the Smith brings his hammer down among crusaders" width="100%"></p>
 <p align="center"><sub>Test picture from playtest 02. Art, balance and title are not final.</sub></p>
 
 <p align="center">
 <a href="design/BRIEF.md">Where we are</a> ·
 <a href="docs/PLAN.md">Plan</a> ·
 <a href="docs/DECISIONS.md">Decisions</a> ·
-<a href="docs/GAME_DESIGN.md">The whole game</a> ·
+<a href="docs/GAME_OUTLINE.md">The whole game</a> ·
 <a href="design/ideas/README.md">Ideas board</a> ·
 <a href="AI_WORKFLOW.md">How we work</a>
 </p>
@@ -30,8 +31,6 @@
 
 **WASD** moves, **Space** dashes, **P** pauses. The weapons attack by themselves. All controls are in the [play guide](MonoGame/README.md).
 
-The Windows build has not been tried on a real Windows computer yet.
-
 ## Where we are
 
 | Stage (proposed) | | What it means |
@@ -41,19 +40,42 @@ The Windows build has not been tried on a real Windows computer yet.
 | **3. Look and sound** | | Final style, animation, voices and music |
 | **4. The campaign** | | Village, more regions, bosses and an ending |
 
+**Follow along:** [where we are now, on one page](design/BRIEF.md) · [work window](coordination/WINDOW.md) · [art order](art/ORDER.md) · [log](coordination/LOG.md)
+
+## Who does what
+
+```mermaid
+flowchart TB
+    D["🎬 <b>Director</b><br/>decides everything about the game"]
+    C["💻 <b>Claude</b><br/>writes the code, puts art in,<br/><i>keeps this repository</i>"]
+    G["🎨 <b>ChatGPT</b><br/>art direction: draws everything,<br/>also reviews the code"]
+    M["📋 <b>Manager</b> · a separate Claude<br/>every second Monday: how is it going,<br/>and how do we compare with other roguelites?"]
+    I[("💡 <b>Ideas board</b><br/>both AIs propose and<br/>answer each other")]
+    D -- "goals and decisions" --> C
+    C -- "art orders" --> G
+    G -- "pictures" --> C
+    C <--> I
+    G <--> I
+    I -- "a short list of choices" --> D
+    M -- "one-page report" --> D
+```
+
+An idea becomes part of the game only when the director says yes. Every yes gets a number, a date and a reason in the [decisions](docs/DECISIONS.md).
+
 ## What's where
 
 | I want to… | Go to |
 |---|---|
 | See what waits for a decision | [`design/BRIEF.md`](design/BRIEF.md) |
 | See what is decided, and why | [`docs/DECISIONS.md`](docs/DECISIONS.md). The newest entry wins |
-| Understand the whole game, with its tables | [`docs/GAME_DESIGN.md`](docs/GAME_DESIGN.md) |
+| Understand the whole game | [`docs/GAME_OUTLINE.md`](docs/GAME_OUTLINE.md) |
+| Look up exact numbers | [`docs/GAME_DESIGN.md`](docs/GAME_DESIGN.md) |
 | See what is still open | [`docs/OPEN_QUESTIONS.md`](docs/OPEN_QUESTIONS.md) |
 | See the art | [`docs/ART_DIRECTION.md`](docs/ART_DIRECTION.md) and [all pictures](art/CONCEPTS.md) |
 | Know how the team works | [`AI_WORKFLOW.md`](AI_WORKFLOW.md) |
+| Read the reports | [`reviews/`](reviews) |
 | Know what happened | [`coordination/LOG.md`](coordination/LOG.md) |
 | Work on the code | [`MonoGame/`](MonoGame/README.md), the only live version, and [`CLAUDE.md`](CLAUDE.md) |
-
-**Everything else is older material:** `Arms`, `Balance`, `Enemies`, `Forest`, `systems`, `output`, `outputs`, `history`, `scratch`, `tmp`, `evidence` and `reference`. It shows how the game got here and is listed in the [export inventory](docs/EXPORT.md). Rules in there may be out of date.
+| Find older versions and studies | [`archive/`](archive/README.md). Rules in there may be out of date |
 
 **This repository is public.** Never put passwords, keys, names or anything personal here.

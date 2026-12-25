@@ -2,6 +2,16 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-25 · Claude · The same workflow as in the RTS, and an archive
+
+- The director approved the way of working and wants it exactly as in the RTS (decision 30). The workflow, Claude's instructions and the guides for the manager and the code reviewer are now the RTS texts, changed only where this game differs. Added: an outline of the whole game, version 0.1, and the pictures folders of the RTS.
+- Old material moved to `archive/` (decision 32). Nothing deleted. The repository stays public (31).
+- **The director has played the 4-minute fight several times: it works and is playable.**
+- **Checked, with permission, one run on GitHub:** the game builds and all rule checks pass. The results are the same as the saved ones, number for number.
+- **Checked in the files:** all 1,471 files matched the checksums of the export before the move. All links work. The tables for heroes, enemies, attacks and weapons match the game's data, except the Wake Drum: the data says 55 stagger, the game uses 36. That was already known, see [open questions](../docs/OPEN_QUESTIONS.md). No passwords or e-mail addresses were found in readable files. All 17 old packages can still be rebuilt.
+- **Not checked:** the automated player that dodges, the graphics, and the game on Windows were not run by Claude.
+- **Open:** what comes first, ChatGPT's scheduled task, and how the fight felt.
+
 ## 2026-12-25 · Claude · The RTS workflow, first version
 
 - Written, as a draft for the director: the shared workflow, instructions for Claude and ChatGPT, plan, first milestone, director's page, ideas board, window, art order, guides for the manager and the code reviewer, the pull request form and a check that GitHub can run when someone starts it by hand.
@@ -9,8 +19,7 @@ Newest first. What was done, how it was checked, what is still open.
 - **Not changed:** the game, its numbers, its art, and all old material. Nothing is scheduled.
 - **Checked:** links between the documents.
 - **Not checked:** the game was not built and its checks were not run, because testing needs the director's yes. The new GitHub check has therefore never run.
-- **Open:** the questions in the [brief](../design/BRIEF.md).
 
 ## 2026-12-25 · The project comes to GitHub
 
-- Playtest 02, its source, the design record and all original art were exported in one commit, `d4fbcbc`. Older history is in [`history/`](../history/packages.tsv) and [docs/EXPORT.md](../docs/EXPORT.md).
+- Playtest 02, its source, the design record and all original art were exported in one commit, `d4fbcbc`. Older history is in [`history/`](../archive/history/packages.tsv) and [docs/EXPORT.md](../archive/EXPORT.md).

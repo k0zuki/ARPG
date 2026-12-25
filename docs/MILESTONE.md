@@ -26,4 +26,4 @@ New heroes, weapons, regions, bosses, the village, story events, final animation
 
 ## The largest risk
 
-**Nobody has reported playing it yet.** Everything we know comes from automated players, who do not get bored, confused or annoyed. The first play by the director may change this whole list.
+**We do not know yet what feels right and wrong.** The director has played the fight several times and says it works. What was fun, unfair or unclear is not written down yet. Everything else we know comes from automated players, who do not get bored, confused or annoyed.

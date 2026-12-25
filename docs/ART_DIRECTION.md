@@ -1,6 +1,6 @@
 # Art direction · VELNIO NEŠTI
 
-[Full-size image catalogue](../art/CONCEPTS.md) · [Earlier art direction](../output/Art-Direction/ART-DIRECTION.md) · [Cast II](../output/Cast-II/Gallery.html) · [Weapon and effect art](../output/Arsenal/Sprites.md) · [Latest game captures](../evidence/playtest-02/)
+[Full-size image catalogue](../art/CONCEPTS.md) · [Earlier art direction](../archive/output/Art-Direction/ART-DIRECTION.md) · [Cast II](../archive/output/Cast-II/Gallery.html) · [Weapon and effect art](../archive/output/Arsenal/Sprites.md) · [Latest game captures](../art/screenshots/playtest-02/)
 
 ## The two viewing distances
 
@@ -46,7 +46,7 @@
 
 **APPROVED** · Keep modest texture contrast in the ground. Fires should belong to the illumination of the scene. Shadows in the woods belong to the same black range as the trees. An occasional glint or suggestion of a body is enough.
 
-**PROPOSED** · The treeline watcher now has a tapered body fading at the feet. It is rendered beneath the weather, fog and dusk pass. The eyes blink. Fire uses ochre cores, flicker, a small light pool and rising smoke. The treatment can be compared in the [earlier forest study](../output/Skuodas/Light-and-terrain.png) and the [updated cottage view](../evidence/playtest-02/frame-24.png).
+**PROPOSED** · The treeline watcher now has a tapered body fading at the feet. It is rendered beneath the weather, fog and dusk pass. The eyes blink. Fire uses ochre cores, flicker, a small light pool and rising smoke. The treatment can be compared in the [earlier forest study](../archive/output/Skuodas/Light-and-terrain.png) and the [updated cottage view](../art/screenshots/playtest-02/frame-24.png).
 
 ## Camera and scale
 
@@ -60,7 +60,7 @@
 | PROPOSED | Standing figure plates | Cast II studies are 760 × 1040 with soles aligned near y = 1000. These are static studies. |
 | PROPOSED | Hero atlas | Ten rows, five 40 × 40 cells, foot anchor (20, 36). Ready, lift, contact, follow-through and recovery. Hand coordinates vary by pose. |
 | PROPOSED | Singer | Eight columns of 56 × 48, three rows, foot anchor (28, 42). Listening, walking, singing. Single facing mirrored in game. |
-| PROPOSED | Weapons and seals | Twelve 32 × 32 objects. Forty-two 24 × 24 support marks. Sheet coordinates and grip data in [atlas.json](../Arms/atlas.json). |
+| PROPOSED | Weapons and seals | Twelve 32 × 32 objects. Forty-two 24 × 24 support marks. Sheet coordinates and grip data in [atlas.json](../archive/Arms/atlas.json). |
 | PROPOSED | Enemy atlas | The two Orders share role silhouettes and have separate liveries. Normal scale varies by role, commander scale increases and weapon carriers use a 1.55 multiplier. |
 | UNDECIDED | Final animation budget | Eight-direction movement and 6–10 drawn walking frames are targets from the brief. The live sprites still use limited poses, mirroring and procedural movement. |
 
@@ -70,7 +70,7 @@
 
 **PROPOSED** · The hammer breaks earth. The pole pulls a wet crescent. A spear leaves one seam and a fork two. The singer’s brooch represents the voice in the inventory. In combat she sings empty-handed. A call and an answer carry different marks. A knot appears when the two reach the same foe in time. Keep a thin ivory foot ellipse visible beneath the action. Give hostile lanes, arcs, circles and locked positions distinct movement. The main game uses a pale call and green reply. The earlier palette trial used amber and blue-green.
 
-**PROPOSED** · Livonian madder and a split pennant distinguish the looser patrols from chalk mantles, black crosses and square standards. Spears lower into the lane. Twin crossbow lines and a single fast shot need different sidesteps. A shield edge leads the shove. Knight crests, a marshal’s mace, the banner’s rally and the priest’s healing threads should remain readable through a pack. The full cue list and 42 reference builds are in [Support-guide.csv](../output/Arsenal/Support-guide.csv). The [sprite notes](../output/Arsenal/Sprites.md) give the 76-clip atlas, frame origins, timing and compositing rules.
+**PROPOSED** · Livonian madder and a split pennant distinguish the looser patrols from chalk mantles, black crosses and square standards. Spears lower into the lane. Twin crossbow lines and a single fast shot need different sidesteps. A shield edge leads the shove. Knight crests, a marshal’s mace, the banner’s rally and the priest’s healing threads should remain readable through a pack. The full cue list and 42 reference builds are in [Support-guide.csv](../archive/output/Arsenal/Support-guide.csv). The [sprite notes](../archive/output/Arsenal/Sprites.md) give the 76-clip atlas, frame origins, timing and compositing rules.
 
 **PROPOSED** · Acorns read as capped seeds, amber as warm angular fragments and rye bread as a small loaf. A gold marker distinguishes a weapon carrier. The loose weapon has a beam and a ground ring. The rake gathers XP in a short spinning pass. The empty container produces a shout and two expanding rings. The final icon palette and animation timing are undecided.
 
@@ -78,7 +78,7 @@
 
 **APPROVED** · Keep wind, ravens, smoke and burning fires subtle. Drop the rider silhouette. Retain the treeline as the place for rare shadows or watching eyes. Show physical reasons for collision. A lower branch should remain visible while the player stands in front.
 
-**PROPOSED** · The trial samples the character against the actual opaque part of each foreground sprite and checks its foot position. Occluding scenery eases toward 58% visibility for the player, 80% for enemies. Ferns, boulders, reeds and fallen timber follow the solid side of the terrain contour. Compare [behind the Split Oak](../evidence/playtest-02/frame-22.png) with [in front](../evidence/playtest-02/frame-23.png).
+**PROPOSED** · The trial samples the character against the actual opaque part of each foreground sprite and checks its foot position. Occluding scenery eases toward 58% visibility for the player, 80% for enemies. Ferns, boulders, reeds and fallen timber follow the solid side of the terrain contour. Compare [behind the Split Oak](../art/screenshots/playtest-02/frame-22.png) with [in front](../art/screenshots/playtest-02/frame-23.png).
 
 **PROPOSED** · The 60-step simulation is independent of the lower ambient cadence. Wind and related forest drawing use a five-tick step for a 12 Hz look. Rain can briefly brighten the landscape. F toggles lightning flashes. The 24 Hz alternative remains undecided. The weather schedule and damage effects appear in [game design](GAME_DESIGN.md).
 

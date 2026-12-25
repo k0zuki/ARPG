@@ -2,27 +2,24 @@
 
 *Updated 25 December 2026. One page, always current.*
 
-**The way of working is ready as a draft. The game itself has not been touched.**
+**The way of working is now the same as in the RTS, and the old material is in the archive. The game itself is unchanged, builds, and passes all its checks.**
 
 ## Questions for you
 
-Answer in one line, for example: `1 yes · 2 yes · 3 yes · 4 A · 5 private`.
-
-1. **Is this way of working right?** Yes, or say what to change.
-2. **May Claude run the game's checks once now?** They have not run since the project came to GitHub. One run on GitHub shows whether the starting point is sound. Claude recommends yes.
-3. **Does ChatGPT work on this game too,** as art department and code reviewer? Claude guessed yes. It needs a second scheduled task on your computer.
-4. **What comes first?**
-   - **A · One great 4-minute fight (Claude recommends).** The village and campaign stand on it.
+1. **What comes first?**
+   - **A · One great 4-minute fight (Claude recommends).** The village and the campaign stand on it.
    - **B · Build towards the campaign.**
-5. **Should this repository be public?** It is now, with all art and source, and without a licence for the game.
+2. **How did the 4-minute fight feel?** You have played it several times. Two or three sentences are enough: what was fun, what was unfair or unclear, which hero did you like? This decides what is changed first.
 
 | Area | Where we are | Waiting for |
 |---|---|---|
-| **Game** | Playtest 02: ten heroes, one forest, a 4-minute fight and a 16-minute road | You: play it on Windows |
-| **Plan** | [Four stages and an ordered list](../docs/PLAN.md), proposed | You: question 4 |
-| **Rules of the game** | 29 decisions, and [many open questions](../docs/OPEN_QUESTIONS.md) | Later, after you have played |
+| **Game** | Playtest 02: ten heroes, one forest, a 4-minute fight and a 16-minute road. It works | You: question 2 |
+| **Plan** | [Four stages and an ordered list](../docs/PLAN.md), proposed | You: question 1 |
+| **Outline** | [Version 0.1](../docs/GAME_OUTLINE.md), 12 chapters like in the RTS | You: approve it chapter by chapter, when you like |
+| **How we work** | [The same as the RTS](../AI_WORKFLOW.md), in force (30) | Nobody |
+| **ChatGPT** | Its instructions are ready. It has no scheduled task for this game yet | You: [set it up once](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) |
+| **Manager** | [Guide](../docs/MANAGER.md) ready. Reports every second Monday | Nobody |
 | **Art** | A clear direction, no picture approved as final. No order is running | Nobody |
-| **Old material** | About 1.2 of 1.3 GB is not the live game: [C-001](ideas/C-001-where-old-material-goes.md) | You, when you like. Nothing moves before that |
-| **Manager** | [Guide written](../docs/MANAGER.md), not scheduled | You: say when it should start |
+| **Code** | Never reviewed by ChatGPT. First review is on the plan | An open window |
 
-**Biggest risk now:** nobody has reported playing this build. All results come from automated players.
+**Biggest risk now:** what feels good and bad in the fight is not written down, so tuning would be guesswork.

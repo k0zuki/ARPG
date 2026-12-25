@@ -1,6 +1,6 @@
 # Builds the game and runs its rule checks (MonoGame/Checks).
 #
-# Decision 29: it runs only when the director allows it. So it starts only by hand
+# Decision 29: it runs only when the director allows it, each time. So it starts only by hand
 # (Actions > Game checks > Run workflow) and must not get an automatic trigger.
 name: Game checks
 

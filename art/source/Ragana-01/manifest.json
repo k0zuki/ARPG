@@ -1,0 +1,109 @@
+{
+  "order": "Director request · Ragana. Character Studies 09 with all twelve basic weapons and rites, current weapon corrections and matching gameplay art. Use the same book and B scale as the previous delivery.",
+  "status": "PROPOSED",
+  "subject": "Ragana",
+  "definingFeature": "APPROVED · B scale only. PROPOSED · White forelock in windblown black hair, a mole beside the lip, dark plum wool, a madder gown, a small amber drop and a thorn spindle wrapped in red yarn. Her amusement shows in one raised brow and an uneven smile.",
+  "sourceRevision": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "artbook": "art/concepts/Ragana-Artbook-01",
+  "usage": "B source sheets for later integration. The live renderer still reads the existing actor atlas. No replacement atlas or game build is included. Here Gameplay/ refers to this folder.",
+  "directions": [
+    "In idle the hand lifts a knot and pulls the thread taut before letting it fall slack. In Evil Eye, grip the bare wood below the thorns. At Sight the amber centre and pupil share row 35 in the native cell. The loose thread trails the wrist through Curse. The separate Evil Eye study pairs a profile painting with the five stages.",
+    "The ash stave curves toward the target. At rest the string runs straight between its tips. The string follows the arrow tail back to her cheek during the draw, then returns straight on release. The released arrow is still part of the held layer on Loose and is gone on Lower.",
+    "At the proposed 1280 × 720 scale, one screen pixel corresponds to one source pixel. The first idle is 74 pixels tall including its outline. Use the complete 160 × 112 cell with foot pivot (64,96). The 80 × 80 guide is for the body only. Do not crop weapons to the guide.",
+    "Read Ragana-72.png in rows of eight starting at zero. Ragana-72.json gives preview intervals in milliseconds and local anchors. Use row for these attack sheets and armouryRow for the earlier Armoury.",
+    "Draw gear.png over figure.png at matching coordinates. All 60 composites match attacks.png. The jar leaves the frame on recovery. Released objects share the prop layer.",
+    "Right-facing originals. Mirror the entire pose including the arrow and costume for left. A horizontally flipped 160 px PNG has its foot pivot at (96,96). For zero-based pixel indices, mirror x as 159 minus x.",
+    "The A-001 pole and fork corrections are present in every pose. The two fork prongs stay apart beyond a curved shoulder. The ferry pole has a short red tie and rope near the tip.",
+    "UNDECIDED · Final sign-off, transition frames, combat timing, support visuals and engine integration."
+  ],
+  "items": [
+    {
+      "file": "Ragana-72.png",
+      "subject": "Ragana",
+      "view": "All poses · 8 columns and 9 rows",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "Transparent pixel art drawn on the B grid with white forelock, loose hair, dark cloak, patterned madder hem and amber pin.",
+      "status": "PROPOSED",
+      "sha256": "bb62a35f6e6ceaed499f681313e8ae2fb3883c6dfae70861d6716327a0367d74"
+    },
+    {
+      "file": "Ragana-72.json",
+      "subject": "Ragana",
+      "view": "Pose map",
+      "size": null,
+      "prompt": null,
+      "notes": "Zero-based rectangles and local anchors. Timing is for review only. The spindle includes hand, amber, point and thread anchors. The bow includes grip, string, both limb tips and arrow anchors while the shaft is visible.",
+      "status": "PROPOSED",
+      "sha256": "d819bc0a7ade19376749b989a83a1ba22c4cde7271ca8d583d90875a0bbd9e22"
+    },
+    {
+      "file": "idle.png",
+      "subject": "Ragana",
+      "view": "Idle · 4 poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "Gather, lift, pull taut and ease. The thread is part of the idle poses.",
+      "status": "PROPOSED",
+      "sha256": "8e3f8d8027e6879b261360e990c92d3eaa8e83299466654a4edba987184fa6d8"
+    },
+    {
+      "file": "walk.png",
+      "subject": "Ragana",
+      "view": "Walk · 8 poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "Two alternating steps with motion in the hair, cloak and hem.",
+      "status": "PROPOSED",
+      "sha256": "77ef4e75d6cd3ce694f40d00a555144508a65014e1b7db0a044583d69e6e653b"
+    },
+    {
+      "file": "attacks.png",
+      "subject": "Ragana",
+      "view": "Attack reference · 5 columns and 12 rows",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "One action per row. Hammer Blow, Boat Pole Sweep, Spear Thrust, Pitchfork, Hunting Bow, Rain Jar, Sutartinė, Aukuras, Angry Swarm, Omens, Evil Eye, Wake Drum.",
+      "status": "PROPOSED",
+      "sha256": "90f1ee23c3cd51a52081791565d30a337008a11d9122913bbc479aa8270bf4d7"
+    },
+    {
+      "file": "figure.png",
+      "subject": "Ragana",
+      "view": "Attack base layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Includes hands, finger overlaps and loose sleeves for each action.",
+      "status": "PROPOSED",
+      "sha256": "fc85b82ebf68e722d75076cd20a6ae7882b97193a9b7958eaf0610e51682afd3"
+    },
+    {
+      "file": "gear.png",
+      "subject": "Ragana",
+      "view": "Fitted prop layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Hand gaps match figure.png. Every composite was verified against attacks.png.",
+      "status": "PROPOSED",
+      "sha256": "810db0a1d6ea1e8aeff3a1b440317027d1140c7835837633ed8fdf10cce6624d"
+    }
+  ]
+}

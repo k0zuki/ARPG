@@ -1,0 +1,400 @@
+{
+  "order": "Director request · Ragana. Character Studies 09 with all twelve basic weapons and rites, current weapon corrections and matching gameplay art. Use the same book and B scale as the previous delivery.",
+  "subject": "Ragana",
+  "status": "PROPOSED",
+  "scope": "Eight plates, four expressions, 72 poses and a separate Evil Eye study. B scale only. No engine changes.",
+  "definingFeature": "APPROVED · B scale only. PROPOSED · White forelock in windblown black hair, a mole beside the lip, dark plum wool, a madder gown, a small amber drop and a thorn spindle wrapped in red yarn. Her amusement shows in one raised brow and an uneven smile.",
+  "sources": {
+    "main": "46ccade481db91932057cab2ea2a5420d56121b4",
+    "previous": {
+      "revision": "28e134e4641e297462715c8b749616fd5f371fb2",
+      "folder": "art/concepts/Austeja-Artbook-01",
+      "use": "Previous layout, B pose conventions and bow corrections."
+    },
+    "omens": {
+      "revision": "57f2cdb762f47d2ccb2722d6db48ba1d2b0d0aab",
+      "folder": "art/concepts/Rimgaila-Artbook-01",
+      "use": "Previous layout, hand positions for Omens and pose conventions."
+    },
+    "portrait": "art/concepts/Cast-II/Portraits/09-Ragana.png",
+    "clothing": "art/concepts/Cast-II/Figures/09-Ragana.png",
+    "currentSprites": "art/source/Ragana-01",
+    "herkus": {
+      "revision": "239d9c1dc6a064088d01ba0cd9d5727a6a685006",
+      "folder": "art/concepts/Herkus-Artbook-01",
+      "use": "Eight-page design, B figure scale, anchor, attack order and the Split Oak staging."
+    },
+    "armoury": {
+      "revision": "d918d0ccb3f9708adb5f8cce5b239cd124164bfc",
+      "folder": "art/concepts/Arms/Armoury-01",
+      "use": "Twelve weapons and rites. The equipment plate uses Art/eye.png. The new Evil Eye painting also used a reduced copy of the thorn spindle as a visual reference."
+    },
+    "revisions": {
+      "revision": "5e9f34c767270ee1776ffed0048cc6e16102e726",
+      "folder": "art/source/A-001",
+      "use": "Both complete silhouettes were compared pixel for pixel in all five phases before applying hand masks. All rear and front hand points match grips.json."
+    },
+    "splitOak": "Staged at tile (100, 68) with existing art from the game. Lighting and enemy positions are illustrative. No live captures."
+  },
+  "directions": [
+    "Use the original Cast II portrait for character selection and the cover. The same portrait and Cast II figure were supplied as visual references for the four new paintings.",
+    "In idle the hand lifts a knot and pulls the thread taut before letting it fall slack. In Evil Eye, grip the bare wood below the thorns. At Sight the amber centre and pupil share row 35 in the native cell. The loose thread trails the wrist through Curse. The separate Evil Eye study pairs a profile painting with the five stages.",
+    "The ash stave curves toward the target. At rest the string runs straight between its tips. The string follows the arrow tail back to her cheek during the draw, then returns straight on release. The released arrow is still part of the held layer on Loose and is gone on Lower.",
+    "At the proposed 1280 × 720 scale, one screen pixel corresponds to one source pixel. The first idle is 74 pixels tall including its outline. Use the complete 160 × 112 cell with foot pivot (64,96). The 80 × 80 guide is for the body only. Do not crop weapons to the guide.",
+    "Read Ragana-72.png in rows of eight starting at zero. Ragana-72.json gives preview intervals in milliseconds and local anchors. Use row for these attack sheets and armouryRow for the earlier Armoury.",
+    "Draw gear.png over figure.png at matching coordinates. All 60 composites match attacks.png. The jar leaves the frame on recovery. Released objects share the prop layer.",
+    "Right-facing originals. Mirror the entire pose including the arrow and costume for left. A horizontally flipped 160 px PNG has its foot pivot at (96,96). For zero-based pixel indices, mirror x as 159 minus x.",
+    "The A-001 pole and fork corrections are present in every pose. The two fork prongs stay apart beyond a curved shoulder. The ferry pole has a short red tie and rope near the tip.",
+    "UNDECIDED · Final sign-off, transition frames, combat timing, support visuals and engine integration."
+  ],
+  "items": [
+    {
+      "file": "Ragana.pdf",
+      "subject": "Ragana",
+      "view": "Eight-page illustrated character reference",
+      "size": [
+        720,
+        450
+      ],
+      "prompt": null,
+      "notes": "Landscape book with bookmarks. The individual 2560 × 1600 PNG plates preserve the original pixels.",
+      "status": "PROPOSED",
+      "sha256": "90272fc7e32a47c0e1e4982b26a6f47fa39c16003a46a6e275fa51246152c8f4"
+    },
+    {
+      "file": "Ragana-All-Poses.png",
+      "subject": "Ragana",
+      "view": "Complete contact sheet · 72 poses",
+      "size": [
+        3040,
+        5120
+      ],
+      "prompt": null,
+      "notes": "Nearest-neighbour detail at three times the intended screen size. The atlas holds native-size frames.",
+      "status": "PROPOSED",
+      "sha256": "b15e56759432bbf26c5a98ee11af16b4d1894a38e4f79059842ae67d067f3eb1"
+    },
+    {
+      "file": "Ragana-Evil-Eye.png",
+      "subject": "Ragana",
+      "view": "Through the amber · Evil Eye study",
+      "size": [
+        2640,
+        1810
+      ],
+      "prompt": null,
+      "notes": "Profile painting at original resolution, sighting pose at 10× and the complete action at 4×.",
+      "status": "PROPOSED",
+      "sha256": "01047144678ae4efd57204fb875fecbda5adb7ded309778a0e768318eefe1c71"
+    },
+    {
+      "file": "Plates/01-Ragana.png",
+      "subject": "Ragana",
+      "view": "Plate 1",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Ragana in the rain.",
+      "status": "PROPOSED",
+      "sha256": "5e4929d7fd043c8ec0e312a5bb7f1ef3907fbe3b5c274f6404bf094973bd5a66"
+    },
+    {
+      "file": "Plates/02-Figure.png",
+      "subject": "Ragana",
+      "view": "Plate 2",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Resting stance and front T-pose.",
+      "status": "PROPOSED",
+      "sha256": "e8e2625458ec4b2a62e6b278755216d1df7f6cd78a876e5fdc996ccb98544d21"
+    },
+    {
+      "file": "Plates/03-Expressions.png",
+      "subject": "Ragana",
+      "view": "Plate 3",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Appraisal, amusement, fury and sorrow.",
+      "status": "PROPOSED",
+      "sha256": "ac31b70600d16fac16968c74487be74e5a15d4e95c39b93a52f7e916bbf310a4"
+    },
+    {
+      "file": "Plates/04-Thorn-Spindle.png",
+      "subject": "Ragana",
+      "view": "Plate 4",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "The thorn spindle, sight line and five colour swatches.",
+      "status": "PROPOSED",
+      "sha256": "705c1e04c30ca50389517b7c71719dab685b8feebfe6ca0188b32bc356af2bb5"
+    },
+    {
+      "file": "Plates/05-Movement.png",
+      "subject": "Ragana",
+      "view": "Plate 5",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Four idle and eight walking poses.",
+      "status": "PROPOSED",
+      "sha256": "3e03507a398e486aa0014943d86318e4ca44872616bf26529db9d07b83749ef8"
+    },
+    {
+      "file": "Plates/06-Weapons.png",
+      "subject": "Ragana",
+      "view": "Plate 6",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Five poses each for hammer, ferry pole, spear, fork, bow and jar.",
+      "status": "PROPOSED",
+      "sha256": "cec0e2bcfa40ca3cdf02696efe476c08b56a7431aaa6a00e1a019244706dd73c"
+    },
+    {
+      "file": "Plates/07-Rites.png",
+      "subject": "Ragana",
+      "view": "Plate 7",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Five poses each for voice, offering bowl, skep, bone lots, spindle and drum.",
+      "status": "PROPOSED",
+      "sha256": "f75f20a678271f70c23515926dffc071e6799831fb2b29976ccd38ac9f2ae249"
+    },
+    {
+      "file": "Plates/08-The-Clearing.png",
+      "subject": "Ragana",
+      "view": "Plate 8",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Staged day and night examples with the current enemies. View at 100%.",
+      "status": "PROPOSED",
+      "sha256": "d72dc46fdba5bbc2b404e21eb5ee68a3b59625b7471d22640adc7db591ce66ba"
+    },
+    {
+      "file": "Masters/Ragana-Marsh.png",
+      "subject": "Ragana",
+      "view": "Selection and cover portrait",
+      "size": [
+        1672,
+        941
+      ],
+      "prompt": null,
+      "notes": "Unchanged Cast II portrait. Original prompt unavailable.",
+      "status": "PROPOSED",
+      "sha256": "2337deada1858e7d0c39db211b823aaacdbf964c5f10e6c0ae2ab0032c1dbe7a"
+    },
+    {
+      "file": "Masters/Ragana-Idle.png",
+      "subject": "Ragana",
+      "view": "Full-height rest pose",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Ragana, a woman of pagan medieval Lithuania. Exact same woman and style as portrait reference 1. In her late forties, formidable, lean, very angular long face, wiry neck, high hollow cheeks, sharp straight long nose, thin pressed mobile lips, small single dark mole just above the lip on viewer's RIGHT, wary grey eyes under severe angled dark brows, weather-lined prominent forehead and sun-freckled weather-worn skin. Fierce and human. Her own unruly long near-black windblown wavy hair, centre part, ONE striking off-white forelock on viewer's right streaming from temple into the hair, bare head. Thick dark peat-black plum wool cloak folded across her shoulders, fastened mid chest with a small bronze ring pin and tiny honey amber drop, over a long madder oxblood wool gown, pale natural linen underdress. Reference 2 for costume only. Use reference 1 for face, age, aspect and technique. Paint in rich, meticulous dark gritty historical ink-and-paint graphic novel realism, fine hand-hatched planes, lived-in skin, believable natural proportions, raking overcast light, tactile fabric. No text, no glow, no makeup, no pointed hats, no modern fantasy items. A new tall 2:3 transparent production cutout. A single life-like full-length figure standing with weight on one foot, facing slightly towards viewer's left, watching a small thread knot between her fingers with narrowed eyes. Keep the whole silhouette, margin all round from top of windswept hair down to both muddy boots. Recreate the imposing standing gesture of the second reference precisely in the painterly technique of the first. Her right hand (on image LEFT) held out at shoulder height, bare thumb and index finger gently pinching a small knot on a single madder red wool thread, three other fingers loosely curled. The red thread leads diagonally across her torso to her opposite hand (image RIGHT) down near her waist. A little slack red thread dangles below. Only a thread, no spindle or other objects. Both forearms flow naturally into the wrists, hands and slender crooked fingers. Loose falling medieval sleeves edged in natural linen, ochre cord belt with two hanging ends, full-length oxblood wool gown, narrow ochre woven Baltic diamond band at the bottom, oat linen hem peeking out, two worn brown boots. Isolated figure, no ground, no scenery, transparent alpha.",
+      "notes": "A knot held between thumb and forefinger. Red wool drawn across the cloak.",
+      "status": "PROPOSED",
+      "sha256": "9c0bf3900eb0f9771e1f2187a782faa4ae7c5783a14666633d993cca1da03e6c"
+    },
+    {
+      "file": "Masters/Ragana-Front-T.png",
+      "subject": "Ragana",
+      "view": "Full-height T-pose",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Ragana, a woman of pagan medieval Lithuania. Exact same woman and style as portrait reference 1. In her late forties, formidable, lean, very angular long face, wiry neck, high hollow cheeks, sharp straight long nose, thin pressed mobile lips, small single dark mole just above the lip on viewer's RIGHT, wary grey eyes under severe angled dark brows, weather-lined prominent forehead and sun-freckled weather-worn skin. Fierce and human. Her own unruly long near-black windblown wavy hair, centre part, ONE striking off-white forelock on viewer's right streaming from temple into the hair, bare head. Thick dark peat-black plum wool cloak folded across her shoulders, fastened mid chest with a small bronze ring pin and tiny honey amber drop, over a long madder oxblood wool gown, pale natural linen underdress. Reference 2 for costume only. Use reference 1 for face, age, aspect and technique. Paint in rich, meticulous dark gritty historical ink-and-paint graphic novel realism, fine hand-hatched planes, lived-in skin, believable natural proportions, raking overcast light, tactile fabric. No text, no glow, no makeup, no pointed hats, no modern fantasy items. Square transparent production model cutout. One whole living human in a perfectly frontal orthographic T-pose, straight on. Level head looking forward. Her arms are stretched out horizontally to the sides at shoulder height, elbows straight, both relaxed empty bare hands level with wrists palm down, four fingers together and thumbs resting towards camera. Carefully articulated natural fingers and knuckles. Both feet parallel and slightly separated. Show everything from top of her dark hair to boots and fingertip to fingertip with a narrow margin. Her dark plum cloak pushed behind her shoulders, over the back of the arms to show both roomy oxblood sleeves, natural gathered oat linen at her wrists. Tied ochre rope belt hanging two ends. Ankle-length madder red wool gown with narrow ochre woven Baltic diamond border at bottom, pale linen hem showing below it, worn short dark brown boots. No thread in hands. No objects, scenery, ground or background, transparent alpha.",
+      "notes": "Front view, arms level with empty hands and gathered linen cuffs.",
+      "status": "PROPOSED",
+      "sha256": "9f6d585b91114271366698ad062e830328afcc912b9536a9dc7352e61cc0fa31"
+    },
+    {
+      "file": "Masters/Ragana-Evil-Eye.png",
+      "subject": "Ragana",
+      "view": "Evil Eye in profile",
+      "size": [
+        1536,
+        1024
+      ],
+      "prompt": "Ragana, a woman of pagan medieval Lithuania. Exact same woman and style as portrait reference 1. In her late forties, formidable, lean, very angular long face, wiry neck, high hollow cheeks, sharp straight long nose, thin pressed mobile lips, small single dark mole just above the lip on viewer's RIGHT, wary grey eyes under severe angled dark brows, weather-lined prominent forehead and sun-freckled weather-worn skin. Fierce and human. Her own unruly long near-black windblown wavy hair, centre part, ONE striking off-white forelock on viewer's right streaming from temple into the hair, bare head. Thick dark peat-black plum wool cloak folded across her shoulders, fastened mid chest with a small bronze ring pin and tiny honey amber drop, over a long madder oxblood wool gown, pale natural linen underdress. Reference 2 for costume only. Use reference 1 for face, age, aspect and technique. Paint in rich, meticulous dark gritty historical ink-and-paint graphic novel realism, fine hand-hatched planes, lived-in skin, believable natural proportions, raking overcast light, tactile fabric. No text, no glow, no makeup, no pointed hats, no modern fantasy items. A new landscape 3:2 intimate action painting in profile. Tight crop to the witch from chest up in side profile, at the edge of a dark slate storm marsh. Wind blows loose hair back towards left. On the LEFT half of the image, Ragana looks intensely to the RIGHT at a victim beyond the picture. Her shoulder and forearm lead out towards the right. With ONE hand she holds a SMALL red thorn spindle at eye level in front of her in the RIGHT half. Keep her face, spindle, and one visible bare hand all in focus, within frame and separated. EXACT prop from reference image 3: a handspan-long rough dark brown thorny wooden twig with a thick winding of red wool, one round tiny honey amber bead like an eye peeping out of the middle of the yarn. Hold upright with pointed thorny tip UP and blunt bare handle DOWN, pinched firmly between thumb and fingers by the bare bottom handle only, the red wrapping and amber are above her fingertips, a tail of red yarn trails down. No other objects, no staff, no spool, no spell effects, no light rays. A single hand only with believable thumb opposing four naturally curled fingers, continuity with the forearm. Keep the spindle's entire upper end in frame. A strong composition with her near eye, the amber and the unseen target all along a horizontal line. The amber catches just a pin of natural light. Dark rain streaked sky. Full bleed illustration for an art book, no typography or border.",
+      "notes": "A single hand grips the bare end of the thorn spindle, held to the line of sight.",
+      "status": "PROPOSED",
+      "sha256": "522f46cc7e15ed3284733f413d8bd60b4e8eafd0d99d1978c215196d39a85804"
+    },
+    {
+      "file": "Masters/Ragana-Expressions.png",
+      "subject": "Ragana",
+      "view": "Four dialogue expressions",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Ragana, a woman of pagan medieval Lithuania. Exact same woman and style as portrait reference 1. In her late forties, formidable, lean, very angular long face, wiry neck, high hollow cheeks, sharp straight long nose, thin pressed mobile lips, small single dark mole just above the lip on viewer's RIGHT, wary grey eyes under severe angled dark brows, weather-lined prominent forehead and sun-freckled weather-worn skin. Fierce and human. Her own unruly long near-black windblown wavy hair, centre part, ONE striking off-white forelock on viewer's right streaming from temple into the hair, bare head. Thick dark peat-black plum wool cloak folded across her shoulders, fastened mid chest with a small bronze ring pin and tiny honey amber drop, over a long madder oxblood wool gown, pale natural linen underdress. Reference 2 for costume only. Use reference 1 for face, age, aspect and technique. Paint in rich, meticulous dark gritty historical ink-and-paint graphic novel realism, fine hand-hatched planes, lived-in skin, believable natural proportions, raking overcast light, tactile fabric. No text, no glow, no makeup, no pointed hats, no modern fantasy items. A precise square 2 by 2 sheet of FOUR EQUAL SQUARE narrative portrait paintings painted edge to edge, no borders or gaps, no lettering. Each quadrant is a different close head and upper shoulders against its own smoky blue grey rain streaked Baltic marshland at dusk. Keep her face including chin and crown inside each quadrant. No hands, no thread in frame. Focus on her face. Exact same face shape, age, cheekbones, thin white forelock, mole just beside upper lip on viewer's RIGHT and plum cloak in every panel. Emotions and angles significantly different. TOP LEFT: piercing cold appraisal, looking straight at us, chin slightly lowered, eyes very sharp under lowered brows. TOP RIGHT: a very dry knowing smirk, one brow arched, head turned three quarters toward viewer's left but eyes slyly glancing sideways back at us, the joke is the look. LOWER LEFT: snarling a furious curse, turning sharply in three-quarter view toward viewer's right, teeth showing in an open mouth, brows knotted, black hair whipping. LOWER RIGHT: unexpected private sorrow, eyes closed, brow pinched, head tilted down, lips tightened. Finely hatched dramatic realism of a northern European graphic novel.",
+      "notes": "Row by row, appraisal, amusement, fury and sorrow.",
+      "status": "PROPOSED",
+      "sha256": "373e789e6f78174083e0aff121aee4e5ed9921b3a4d8bf421a87a22e443ba520"
+    },
+    {
+      "file": "Masters/1-Appraisal.png",
+      "subject": "Ragana",
+      "view": "Dialogue · Appraisal",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Ragana-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "5c3db19ddbcaf0116fc954ff726f1876aeb0af3feb4e8cd6e32a577718e60826"
+    },
+    {
+      "file": "Masters/2-Amusement.png",
+      "subject": "Ragana",
+      "view": "Dialogue · Amusement",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Ragana-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "be298bdb5bcde698b3a6b20c1d9e6dfdd4dbfe8af9a944df2e9c1728de0415d1"
+    },
+    {
+      "file": "Masters/3-Fury.png",
+      "subject": "Ragana",
+      "view": "Dialogue · Fury",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Ragana-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "ce441f9e3bc5c74adecb73230771d364361c340e51d707c60d479dee77680f2f"
+    },
+    {
+      "file": "Masters/4-Sorrow.png",
+      "subject": "Ragana",
+      "view": "Dialogue · Sorrow",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Ragana-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "91b0c19aeaf956295f7c98c14a8140e6b64d3d229a6ea36fbc4dac496cd08d52"
+    },
+    {
+      "file": "Gameplay/Ragana-72.png",
+      "subject": "Ragana",
+      "view": "All poses · 8 columns and 9 rows",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "Transparent pixel art drawn on the B grid with white forelock, loose hair, dark cloak, patterned madder hem and amber pin.",
+      "status": "PROPOSED",
+      "sha256": "bb62a35f6e6ceaed499f681313e8ae2fb3883c6dfae70861d6716327a0367d74"
+    },
+    {
+      "file": "Gameplay/Ragana-72.json",
+      "subject": "Ragana",
+      "view": "Pose map",
+      "size": null,
+      "prompt": null,
+      "notes": "Zero-based rectangles and local anchors. Timing is for review only. The spindle includes hand, amber, point and thread anchors. The bow includes grip, string, both limb tips and arrow anchors while the shaft is visible.",
+      "status": "PROPOSED",
+      "sha256": "d819bc0a7ade19376749b989a83a1ba22c4cde7271ca8d583d90875a0bbd9e22"
+    },
+    {
+      "file": "Gameplay/idle.png",
+      "subject": "Ragana",
+      "view": "Idle · 4 poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "Gather, lift, pull taut and ease. The thread is part of the idle poses.",
+      "status": "PROPOSED",
+      "sha256": "8e3f8d8027e6879b261360e990c92d3eaa8e83299466654a4edba987184fa6d8"
+    },
+    {
+      "file": "Gameplay/walk.png",
+      "subject": "Ragana",
+      "view": "Walk · 8 poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "Two alternating steps with motion in the hair, cloak and hem.",
+      "status": "PROPOSED",
+      "sha256": "77ef4e75d6cd3ce694f40d00a555144508a65014e1b7db0a044583d69e6e653b"
+    },
+    {
+      "file": "Gameplay/attacks.png",
+      "subject": "Ragana",
+      "view": "Attack reference · 5 columns and 12 rows",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "One action per row. Hammer Blow, Boat Pole Sweep, Spear Thrust, Pitchfork, Hunting Bow, Rain Jar, Sutartinė, Aukuras, Angry Swarm, Omens, Evil Eye, Wake Drum.",
+      "status": "PROPOSED",
+      "sha256": "90f1ee23c3cd51a52081791565d30a337008a11d9122913bbc479aa8270bf4d7"
+    },
+    {
+      "file": "Gameplay/figure.png",
+      "subject": "Ragana",
+      "view": "Attack base layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Includes hands, finger overlaps and loose sleeves for each action.",
+      "status": "PROPOSED",
+      "sha256": "fc85b82ebf68e722d75076cd20a6ae7882b97193a9b7958eaf0610e51682afd3"
+    },
+    {
+      "file": "Gameplay/gear.png",
+      "subject": "Ragana",
+      "view": "Fitted prop layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Hand gaps match figure.png. Every composite was verified against attacks.png.",
+      "status": "PROPOSED",
+      "sha256": "810db0a1d6ea1e8aeff3a1b440317027d1140c7835837633ed8fdf10cce6624d"
+    }
+  ]
+}

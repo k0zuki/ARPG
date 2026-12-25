@@ -12,7 +12,7 @@
 - Levels come fast at the start and are an event at the end (35).
 - A bigger enemy gives a choice of three weapons (37).
 - Every weapon can carry a run, and no single build is clearly the best. Wave builds (Sutartinė, the drum and the supports that add waves) no longer clear everything too easily.
-- Supports that contradict each other follow one clear rule.
+- Supports that contradict each other are never offered for the same weapon (40).
 - The hero and the enemy's warnings can be seen at night, in the largest crowd, and the game runs smoothly on the director's Windows PC.
 
 Which of these are checked by automatic tests is asked before each test.

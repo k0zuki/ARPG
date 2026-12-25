@@ -67,7 +67,7 @@ An interlocking system of skills and supports, inspired by Path of Exile. ✔ La
 - **42 supports** in six families: Flight, Impact, Storm, Chorus, Hearth, Debt. ◇ At most five on each weapon, and each support only once in a build. ◇
 - A support changes how a weapon behaves, and has a price. ◇
 - The weapon stays recognisable whatever is added to it. ✔
-- Two supports that contradict each other, such as physical to cold and physical to lightning, need one clear rule. Open, see [C-002](../design/ideas/C-002-when-conversions-meet.md).
+- A weapon can convert its damage only once. After physical to cold, physical to lightning is no longer offered for it. ✔
 - **Wave builds are too strong and must be reduced:** Sutartinė, the drum and supports that add waves. ✔ How is open.
 
 ## 5. Enemies

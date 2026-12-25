@@ -9,7 +9,7 @@ Newest first. What was done, how it was checked, what is still open.
 - The numbers are in `balance.json` and are Claude's guesses. Calculated, not measured: a first fight ends near level 15 instead of 21, a whole road near level 25 instead of 46. Lower levels also mean fewer points for the lasting tree.
 - **Smallest version chosen:** one of the three weapons must be taken, without a redraw. To refuse, leave the drop on the ground.
 - **Stand-in picture:** the drop on the ground shows the possible weapons in turn. No new art was needed.
-- Three proposals written: conversions, the tree, distinct enemies.
+- Three proposals written: conversions, the tree, distinct enemies. The director answered the first the same day (decision 40): a weapon converts its damage only once, as today.
 - **Not checked:** nothing was built, run or played. The saved results in `MonoGame/TESTS.txt` and the build in `playtest/` are still from playtest 02.
 
 ## 2026-12-25 · Claude · The same workflow as in the RTS, and an archive

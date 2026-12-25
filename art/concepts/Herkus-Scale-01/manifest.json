@@ -1,0 +1,216 @@
+{
+  "order": "Direct request · Herkus at gameplay scale, day and night",
+  "status": "PROPOSED",
+  "subject": "Herkus the Smith",
+  "scope": "One right-facing ready pose. Static art references only. No animation, engine change or playable build. This trial includes both a redraw and a change to the equipped weapon.",
+  "base": "ef93a512b0502f7709219d9154c3ecb80af498a8",
+  "references": {
+    "figure": "art/concepts/Cast-II/Figures/02-Herkus.png",
+    "portrait": "art/concepts/Cast-II/Portraits/02-Herkus.png",
+    "gameplay": "art/concepts/Cast-II/Cast-Ford.png",
+    "weaponsStudy": {
+      "revision": "2bc7de50384fa120a93975bce82d5e75c709a9d2",
+      "painting": "art/concepts/Arms/Hammer-01/Art/hammer.png",
+      "icon": "art/concepts/Arms/Hammer-01/Sprites/hammer-64.png",
+      "grip": [
+        18,
+        48
+      ]
+    },
+    "atlas": "MonoGame/Game/Assets/Oak/atlas.json",
+    "body": "MonoGame/Game/Assets/Oak/actors.png",
+    "weapon": "MonoGame/Game/Assets/Oak/weapons.png",
+    "forest": [
+      "MonoGame/Core/Oak/scene.json",
+      "MonoGame/Game/Assets/Oak/floor.png",
+      "MonoGame/Game/Assets/Oak/timber.png",
+      "MonoGame/Game/Assets/Oak/undergrowth.png",
+      "MonoGame/Game/Assets/Oak/alder.png"
+    ],
+    "cameraAndLighting": [
+      "MonoGame/Game/Oak/Battle.cs",
+      "MonoGame/Game/Oak/Forest.cs",
+      "MonoGame/Game/CrossingGame.cs"
+    ]
+  },
+  "setup": {
+    "camera": [
+      1280,
+      720
+    ],
+    "fieldTiles": [
+      40,
+      22.5
+    ],
+    "location": "Split Oak",
+    "centerTile": [
+      100,
+      68
+    ],
+    "feetOnScreen": [
+      640,
+      360
+    ],
+    "visibleBodyHeightPx": 66,
+    "current": {
+      "key": "A",
+      "hero": "smith",
+      "frame": [
+        0,
+        40,
+        40,
+        40
+      ],
+      "pivot": [
+        20,
+        36
+      ],
+      "hand": [
+        28,
+        23
+      ],
+      "actorScale": 1.08,
+      "hammer": [
+        32,
+        0,
+        32,
+        32
+      ],
+      "hammerGrip": [
+        9,
+        24
+      ],
+      "hammerScaleRelativeToBody": 0.89,
+      "world": [
+        640,
+        360
+      ],
+      "displayScale": 2
+    },
+    "proposal": "An 80 × 80 actor at one output pixel per sprite pixel, placed over the same enlarged forest. The 1.08 live size adjustment is already accounted for. The D comparison uses extra margins for the weapon.",
+    "forest": "Static reconstruction of the map from its tiles, positions and prop sheets. Identical framing and foot ring. Shadows, fog, ribbons, edge vegetation and fire are approximations. No HUD, enemies, weather events, movement or active skills.",
+    "lighting": "Dry day and full night. Forest wash RGB (8,21,43) at 7.5% and 55.5%. The live drawing order puts the hero after the world tint. Both characters keep the same colours across day and night.",
+    "delivery": "These are flattened idle poses. Art for a moving weapon would require a separate held prop and hand mask for each pose. Test the medium hammer in motion and in a crowd before adopting this scale."
+  },
+  "items": [
+    {
+      "file": "01-Split-Oak.png",
+      "subject": "Herkus the Smith",
+      "status": "PROPOSED",
+      "view": "Playtest 02 beside the proposed combat hammer in daylight and at night",
+      "size": [
+        1280,
+        824
+      ],
+      "prompt": null,
+      "notes": "Four 606 × 312 unscaled crops. Open at 100%.",
+      "sha256": "3cd021762ad17b1fa4f86dd0b8eaf9a312d9e2a08c8fa5324a1c15a65f7bb945"
+    },
+    {
+      "file": "02-Cast-II.png",
+      "subject": "Herkus the Smith",
+      "status": "PROPOSED",
+      "view": "Likeness and scale",
+      "size": [
+        1760,
+        1096
+      ],
+      "prompt": null,
+      "notes": "Cast II, painted pose, 5× nearest-neighbour detail, portrait, original Alder Ford crop and a 66 px comparison. The earlier figure faces the other way.",
+      "sha256": "49e069fcf4f0ad3d52ed3d558f5dcdde2d01657ae1ffe4394905d24dfb245625"
+    },
+    {
+      "file": "03-Hammer-Sizes.png",
+      "subject": "Herkus the Smith",
+      "status": "PROPOSED",
+      "view": "Playtest 02, smith’s tool, combat hammer, full icon",
+      "size": [
+        1440,
+        670
+      ],
+      "prompt": null,
+      "notes": "The three new figures share the same stance. C follows the reference proportions most closely. B is the proposed compromise for combat. D uses the large inventory artwork without reducing it.",
+      "sha256": "d9ed041467ccad49e25b66a0bed4551302456789352286893ed8d97a7dc527d5"
+    },
+    {
+      "file": "04-Full-Camera.png",
+      "subject": "Herkus the Smith",
+      "status": "PROPOSED",
+      "view": "Four complete 1280 × 720 frames at 1×",
+      "size": [
+        2560,
+        1440
+      ],
+      "prompt": null,
+      "notes": "Current left, proposed right. Day above, night below. The type in the upper left identifies the panels.",
+      "sha256": "990111514ad9baf373805509461285423b124fd31fc9171d02ab8b49308d4fb2"
+    },
+    {
+      "file": "Herkus-Study.png",
+      "subject": "Herkus the Smith",
+      "status": "PROPOSED",
+      "view": "Painted ready pose, transparent",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Create one exquisitely crafted 2D pixel-art game character sprite cutout for a dark medieval Baltic action RPG. Herkus the Smith in a standing combat-ready idle, FULL BODY including feet and entire hammer. Transparent background. A SINGLE figure. First reference is the exact man, posture and costume, second confirms his weathered face, third his signature hammer. Turn him so he now faces towards the RIGHT side of the screen in three-quarter view. He is a regular rough tired Lithuanian craftsman, late 40s, lean and sinewy with broad working shoulders, a forward stoop, heavy uneven eyebrows, large nose, dark short stubble and a high receding hairline with uneven messy brown hair and a stray forelock. A weary stern scowl. Keep it natural. One sturdy planted boot forward, the other slightly back and out, knees soft, weight carried through hips, the slight overhead perspective of an old dark fantasy ARPG game character. One bare forearm is bent, with his free hand on his hip on screen left, as in the reference. On screen right his other hand clenches the handle of ONE working blacksmith’s cross-peen hammer just out in front of his waist. The hammer’s short haft rises diagonally toward the upper right, with a forged iron block head at about shoulder height to his right, broad flat face on the right, peen to the left, worn dark ash wood shaft, dark leather grip with two faded red thread rings. Clear gap between weapon head and face. Rolled dirty ivory linen sleeves, thin straps and square bib of a dark warm russet leather apron that extends to his knees, small square patch on apron hem, knotted belt, peasant dark trousers and wrapped muddy boots. No other objects, no effects, no armor, no magic. True painstaking hand-placed square pixel clusters, chunky stepped edges on silhouette, coarse native resolution as if a sprite just 68 pixels tall enlarged with nearest-neighbor. About 5 heads tall with boots and expressive readable face; no chibi, no huge head. Use a dark outline and sculptural clusters of light on his head, rolled-sleeves, fists, apron folds and the worn bright upper edge of hammer. Desaturated brown-gold, soot, cold slate, cream linen, limited palette with deep near-black shadows and warm edge lights. Grounded gritty graphic pixel art. Transparent outside silhouette. No ground or shadow, no typography, no borders, no scenery. Center in a square canvas, as large as possible with minimal breathing room around all edges.",
+      "notes": "New likeness study based on the Cast II figure, portrait and hammer painting. The small sprites use independent pixel clusters for the brow, apron, grips and steel.",
+      "sha256": "e9373ef5b9abe1f57e402872151f021f2cd98b2b60c8176d5ca77faf4ccbded8"
+    },
+    {
+      "file": "Sprites/B-Combat.png",
+      "subject": "Herkus the Smith",
+      "status": "PROPOSED",
+      "view": "B · Proposed combat size",
+      "size": [
+        80,
+        80
+      ],
+      "prompt": null,
+      "notes": "New palette and pixel drawing based on the ready pose. The head of the hammer stops below the hairline.",
+      "sha256": "6c276d014480953862b9c386e96a9d114615fc1a8e5318b12c822e2f19eaafe1",
+      "foot": [
+        40,
+        72
+      ],
+      "sourceStudy": "Herkus-Study.png"
+    },
+    {
+      "file": "Sprites/C-Tool.png",
+      "subject": "Herkus the Smith",
+      "status": "PROPOSED",
+      "view": "C · Short working tool",
+      "size": [
+        80,
+        80
+      ],
+      "prompt": null,
+      "notes": "Variant closest to the length of the working hammer in Cast II.",
+      "sha256": "c3d47aee3bbc425ce036539af2d46fee73a7d366c5cc71be3f2264d55f7c078c",
+      "foot": [
+        40,
+        72
+      ],
+      "sourceStudy": "Herkus-Study.png"
+    },
+    {
+      "file": "Sprites/D-Full.png",
+      "subject": "Herkus the Smith",
+      "status": "PROPOSED",
+      "view": "D · 64 × 64 icon at full size in hand",
+      "size": [
+        112,
+        96
+      ],
+      "prompt": null,
+      "notes": "The same body in a padded canvas. The weapon is the prior inventory study with the grip behind his fingers.",
+      "sha256": "6f4f211e17cbbb472e2b9433cf3ef2019db2d39833c24346028340481b7ecfbf",
+      "foot": [
+        40,
+        84
+      ],
+      "sourceStudy": "Herkus-Study.png"
+    }
+  ]
+}

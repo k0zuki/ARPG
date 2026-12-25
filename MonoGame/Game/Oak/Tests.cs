@@ -36,7 +36,7 @@ public sealed partial class CrossingGame
     {
         void Sim(int hero, int until, bool protect = true, int demo = -1)
         {
-            pick = hero; examples = demo >= 0; example = Math.Max(0, demo); seed = 5001; StartOak(true);
+            pick = hero; span = 2; examples = demo >= 0; example = Math.Max(0, demo); seed = 5001; StartOak(true);
             var s = oak!; var start = s.P;
             if (protect) s.Safe = until + 1;
             while (s.Tick < until && s.Mode is State.Fight or State.Draft)
@@ -73,6 +73,7 @@ public sealed partial class CrossingGame
             case 22: Sim(0, 0); oak!.P = oak.Nav.Reachable(new(94, 63)); Jump(); for (int j = 0; j < 20; j++) StepOak(Vec.Zero, false); break;
             case 23: Sim(0, 0); oak!.P = oak.Nav.Reachable(new(94, 68)); Jump(); for (int j = 0; j < 20; j++) StepOak(Vec.Zero, false); break;
             case 24: Sim(1, 0); oak!.P = Pos(1); Jump(); for (int j = 0; j < 20; j++) StepOak(Vec.Zero, false); break;
+            case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }
 }

@@ -20,7 +20,8 @@ public sealed partial class CrossingGame
     readonly string profile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "VelnioNesti", "oak-v1.json");
     Memory memory = new();
     bool pact; int vow;
-    bool classic, oakLoaded, fullRoad, grove, examples, overview, pausedOak, inspect, flashes = true, recorded;
+    bool classic, oakLoaded, grove, examples, overview, pausedOak, inspect, flashes = true, recorded;
+    int span; // 0 the long fight, 1 the road, 2 the short fight
     int pick, example, branch, node, roll, swap, seed, pointerX, pointerY, earned;
     string warning = "";
     Run? oak;
@@ -69,7 +70,7 @@ public sealed partial class CrossingGame
     void StartOak(bool repeat = false)
     {
         if (!repeat) seed = Random.Shared.Next(1, 9999999);
-        oak = new(pick, seed, fullRoad, memory.Nodes, memory.Spec[pick], Plan.Blessings[memory.Patron].Id, examples ? Demo : null);
+        oak = new(pick, seed, span == 1, memory.Nodes, memory.Spec[pick], Plan.Blessings[memory.Patron].Id, examples ? Demo : null, span == 0);
         roll = swap = earned = 0; recorded = pausedOak = overview = inspect = false;
         audio.Stop(); if (!muted) audio.Play("start", .36f);
         Jump();
@@ -89,6 +90,7 @@ public sealed partial class CrossingGame
                 hero = s.Hero.Id,
                 s.Seed,
                 s.Route,
+                s.Long,
                 s.Room,
                 s.Tick,
                 s.Level,
@@ -229,7 +231,7 @@ public sealed partial class CrossingGame
             if (Tap(Keys.J) || At(new(1048, 76, 195, 43))) { journal = true; return; }
             if (Tap(Keys.T) || At(new(51, 623, 231, 53))) { grove = true; examples = false; return; }
             if (Tap(Keys.B) || At(new(291, 623, 219, 53))) examples = !examples;
-            if (tab || At(new(520, 623, 309, 53))) fullRoad = !fullRoad;
+            if (tab || At(new(520, 623, 309, 53))) span = Cycle(span + 1, 3);
             if (examples) example = Cycle(example + delta, 8); else pick = digit >= 0 ? digit : Cycle(pick + delta, 10);
             for (int j = 0; j < (examples ? 8 : 10); j++) if (At(HeroCard(j))) { if (examples) example = j; else pick = j; }
             if (ok || Tap(Keys.Space) || At(new(850, 619, 378, 62))) StartOak();

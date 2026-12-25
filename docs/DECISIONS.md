@@ -63,5 +63,6 @@ New decisions go here, with a number, a date and a reason. The 27 rows above cou
 | 38 | 2026-12-25 | The skill tree becomes more like the one in Path of Exile. | The director: it "still needs work". What it looks like is not decided, see [C-003](../design/ideas/C-003-one-connected-tree.md). |
 | 39 | 2026-12-25 | Enemies must become more distinct from each other. | The director's request. It continues the earlier wish for crusader roles that are easier to tell apart. How is not decided, see [C-004](../design/ideas/C-004-every-enemy-asks-something-else.md). |
 | 40 | 2026-12-25 | When a weapon has one conversion of its damage, such as physical to cold, another one, such as physical to lightning, is no longer offered for that weapon. | The director chose this from four ways in [C-002](../design/ideas/C-002-when-conversions-meet.md). It is how the game already works. No reason was given. |
+| 41 | 2026-12-25 | The 15-minute playtest is one unbroken fight, without rests. | The director chose it over four fights with rests. No separate reason was given. |
 
 The [open questions](OPEN_QUESTIONS.md) distinguish choices still under discussion from the decisions above.

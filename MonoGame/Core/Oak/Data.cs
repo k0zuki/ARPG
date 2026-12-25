@@ -19,7 +19,10 @@ public record Stage(string Name, double Hp, double Hit, double Teutonic, string 
 public record Gates(int NightStart, int NightEnd, double NightShare, double PlagueChance, int PlagueEarliestSeconds);
 // Pauses are in ticks. The limit stops reinforcements and the growing part of patrols, never commanders or carriers.
 public record Crowd(int Group, int GroupPerMinute, int PatrolPerMinute, int PauseMin, int PauseMax, int Limit, int LimitPerMinute);
-public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices);
+// The long fight: one place, no rests. Its phases share the time equally. Commands bring a named enemy at a fixed second.
+public record Command(int Second, string Enemy);
+public record LongFight(int Duration, int ArrivalEvery, double NightShare, Stage[] Phases, Command[] Commands);
+public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices, LongFight Long);
 public record Constants(int ArmourK, int MinResistPct, int MaxResistPct, double HitGrace, int LevelHeal, int RestHealPct, int RemedyHP,
     int RemedyAtPct, int[] RemedyLevels, int FirstCost, double CostGrowth, int DayFirePct, int NightSpiritPct, int RainColdLightningPct, int DaySeconds);
 public record Book(Fighter[] Heroes, Fighter[] Enemies, Art[] Skills, Link[] Supports, Schedule Trial, Constants Rules);
@@ -43,6 +46,10 @@ public static class Data
     public static readonly Dictionary<string, Trait> Talents = Plan.Nodes.ToDictionary(x => x.Id);
     public static readonly Dictionary<string, Persona> People = Plan.Heroes.ToDictionary(x => x.Id);
     public static readonly Dictionary<string, Fighter> Ranks = B.Enemies.ToDictionary(x => x.Id);
+    // The first 200 seconds follow the short fight. The last patrol leaves eight seconds to play.
+    public static readonly int[] LongArrivals = [.. B.Trial.Arrivals.Where(s => s < 200)
+        .Concat(Enumerable.Range(0, (B.Trial.Long.Duration - 208) / B.Trial.Long.ArrivalEvery + 1).Select(i => 200 + i * B.Trial.Long.ArrivalEvery))
+        .Concat(B.Trial.Long.Commands.Select(c => c.Second)).Distinct().Order()];
     public static Constants R => B.Rules;
     public static Schedule T => B.Trial;
     public static int Round(double n) => (int)Math.Floor(n + .500000001);

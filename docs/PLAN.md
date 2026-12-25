@@ -17,8 +17,8 @@ Nothing from a later stage is built early. A good idea for later goes to the [id
 
 | | Task | Who | Waits for |
 |---|---|---|---|
-| 1 | Steeper levels, more enemies every minute, a choice of three weapons (35, 36, 37) | Claude | Programmed. The director's yes to a check run |
-| 2 | The 15-minute mode, with every enemy type in it | Claude | The director's choice: one unbroken fight or four with rests |
+| 1 | Steeper levels, more enemies every minute, a choice of three weapons (35, 36, 37) | Claude | Programmed. The director's yes to build and check it |
+| 2 | The unbroken 15-minute fight with every enemy type in it (33, 41) | Claude | Programmed. The same yes |
 | 3 | More distinct enemies, [C-004](../design/ideas/C-004-every-enemy-asks-something-else.md) | Claude, later ChatGPT for the look | The director's yes |
 | 4 | A more Path of Exile-like tree, [C-003](../design/ideas/C-003-one-connected-tree.md) | Claude | The director's yes |
 | 5 | Balance of all 12 weapons and 42 supports, in the 15-minute mode. Wave builds first, they are known to be too strong | Claude | 1 and 2, and a yes to testing |

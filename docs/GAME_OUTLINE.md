@@ -26,11 +26,12 @@ It is played in English, with Lithuanian names and letters. ✔
 
 | Mode ◇ | Length | Goal |
 |---|---|---|
-| **Split Oak** | 4 minutes | Survive |
+| **Split Oak, long** | 15 minutes without a rest ✔ | Survive. Every enemy type comes ✔ |
+| **Split Oak, short** | 4 minutes | Survive |
 | **The road** | Four fights of 4 minutes, with rests | Survive all four |
 | **Build trials** | As above | Try eight prepared builds. No lasting reward |
 
-**Next goal:** a fuller playtest of 15 minutes, with all enemy types. ✔ One unbroken fight or several is open.
+The long fight is the next playtest. ✔ It is programmed, but not built or tried yet.
 
 1. Choose a hero, and perhaps a patron god. ✔ The choice of patron is easy to see. ◇ the details
 2. Fight, collect acorns and choose one of three gifts at each level. ◇ Each level needs much more experience than the last. ✔

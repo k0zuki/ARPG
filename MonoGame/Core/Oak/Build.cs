@@ -20,7 +20,7 @@ public sealed partial class Run
     public readonly HashSet<string> Nodes;
     public readonly string God;
     public readonly int Mastery, Seed;
-    public readonly bool Route, Showcase;
+    public readonly bool Route, Showcase, Long;
     public bool N(string key) => Nodes.Contains(key);
     public bool Is(string id, int spec = -1) => Hero.Id == id && (spec < 0 || Mastery == spec);
     public List<Option> Options = [];
@@ -31,9 +31,9 @@ public sealed partial class Run
     public string Source = "";
     public List<string> History = [];
     readonly Random draft;
-    public Run(int hero, int seed = 1259, bool route = false, IEnumerable<string>? nodes = null, int mastery = -1, string god = "none", Example? example = null)
+    public Run(int hero, int seed = 1259, bool route = false, IEnumerable<string>? nodes = null, int mastery = -1, string god = "none", Example? example = null, bool longFight = false)
     {
-        Seed = seed; Route = route; Showcase = example != null;
+        Seed = seed; Route = route; Long = longFight; Showcase = example != null;
         Hero = example == null ? B.Heroes[hero] : B.Heroes.Single(h => h.Id == example.Hero);
         Mastery = example?.Choice ?? mastery; God = example?.God ?? god;
         Nodes = new(example?.Nodes ?? nodes ?? []);
@@ -130,7 +130,7 @@ public sealed partial class Run
                 best.Add((weight, new("link", l.Id, i, l.Name, l.Effect, l.Cost)));
             }
         }
-        if (Room > 0 && !Dressing && R.RemedyLevels.Contains(Level) && Hp <= MaxHp * R.RemedyAtPct / 100 && !path.Any(x => x.More.ContainsKey(Level)))
+        if ((Room > 0 || Long && Minute >= 4) && !Dressing && R.RemedyLevels.Contains(Level) && Hp <= MaxHp * R.RemedyAtPct / 100 && !path.Any(x => x.More.ContainsKey(Level)))
             Options.Add(new("heal", "", 0, "Linen dressing", "Restore 15 health. Sickness reduces the heal.", "Once per fight. Uses this choice."));
         foreach (var q in best.OrderBy(p => p.order).DistinctBy(p => p.card.Id).Take(2 - Options.Count)) Options.Add(q.card);
         foreach (var t in Training.Where(t => t.Id is "health" or "power" || Stock(t.Id) < 3)

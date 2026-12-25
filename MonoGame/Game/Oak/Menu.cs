@@ -81,7 +81,7 @@ public sealed partial class CrossingGame
         if (examples) Wrap("Use left and right to change builds.", 1015, 527, 180, 1, Sand, 23);
         Button(new(51, 623, 231, 53), $"T    GROVE   {memory.Points - memory.Nodes.Count} / 18");
         Button(new(291, 623, 219, 53), examples ? "B    HEROES" : "B    BUILD TRIALS");
-        Button(new(520, 623, 309, 53), fullRoad ? "TAB    FOUR FIGHTS   ·   16 MIN" : "TAB    SPLIT OAK   ·   4 MIN");
+        Button(new(520, 623, 309, 53), span switch { 0 => "TAB    SPLIT OAK   ·   15 MIN", 1 => "TAB    FOUR FIGHTS   ·   16 MIN", _ => "TAB    SPLIT OAK   ·   4 MIN" });
         Button(new(850, 619, 378, 62), "ENTER     INTO THE FOREST", true);
         Text(warning != "" ? warning : "Move with WASD or arrows    ·    Space to dash    ·    P to pause    ·    F11 fullscreen    ·    M sound", 54, 700, 0, Fog);
         Text(flashes ? "F   LIGHTNING FLASH ON" : "F   LIGHTNING FLASH OFF", 1226, 700, 0, Fog, 2);

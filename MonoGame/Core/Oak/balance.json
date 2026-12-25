@@ -123,6 +123,63 @@
       "limitPerMinute": 8
     },
     "weaponChoices": 3,
+    "long": {
+      "duration": 900,
+      "arrivalEvery": 9,
+      "nightShare": 0.5,
+      "phases": [
+        {
+          "name": "Split Oak",
+          "teutonic": 0.23,
+          "hp": 1,
+          "hit": 1
+        },
+        {
+          "name": "Split Oak",
+          "teutonic": 0.42,
+          "hp": 1.08,
+          "hit": 1.03
+        },
+        {
+          "name": "Split Oak",
+          "teutonic": 0.58,
+          "hp": 1.16,
+          "hit": 1.06
+        },
+        {
+          "name": "Split Oak",
+          "teutonic": 0.72,
+          "hp": 1.25,
+          "hit": 1.1
+        }
+      ],
+      "commands": [
+        {
+          "second": 240,
+          "enemy": "livonian.marshal"
+        },
+        {
+          "second": 330,
+          "enemy": "plague.sheet"
+        },
+        {
+          "second": 420,
+          "enemy": "teutonic.marshal"
+        },
+        {
+          "second": 540,
+          "enemy": "plague.grain"
+        },
+        {
+          "second": 690,
+          "enemy": "livonian.master"
+        },
+        {
+          "second": 780,
+          "enemy": "teutonic.master"
+        }
+      ]
+    },
     "arrivals": [
       0,
       17,

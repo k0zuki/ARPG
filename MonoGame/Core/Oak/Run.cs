@@ -87,8 +87,9 @@ public sealed partial class Run
     int still, castId, poisoned, sacrificed, offerCount, lastHeal, firstCurse, firstArc, firstWave, bread, rollExtra, finds;
     Vector2? priorAnswer;
     int nextBee, globalHits, DashEnd;
-    public int Limit => Frames(T.Duration);
-    public Stage Stage => T.Phases[Room];
+    public int Limit => Frames(Long ? T.Long.Duration : T.Duration);
+    public int[] Arrivals => Long ? LongArrivals : T.Arrivals;
+    public Stage Stage => Long ? T.Long.Phases[Math.Min(Tick * T.Long.Phases.Length / Limit, T.Long.Phases.Length - 1)] : T.Phases[Room];
     public double Hour => (T.StartHour + (Room * T.Duration + Tick / 60d) * 24 / R.DaySeconds) % 24;
     public bool Night => Hour >= T.Encounters.NightStart || Hour < T.Encounters.NightEnd;
     public double Sun => Night ? 0 : Math.Clamp(Math.Min((Hour - 5) / 3, (20 - Hour) / 3), 0, 1);
@@ -113,7 +114,7 @@ public sealed partial class Run
         Shuffled = Dressing = Moving = false; priorAnswer = null; bank = null; Momentum = 0;
         SiteIndex = new[] { 0, 2, 1, 4 }[Room]; P = Pos(SiteIndex); Nav.Fill(P); Scatter(); nextPush = 90; nextBearer = 14 * 60;
         foreach (var s in Slots) { s.Due = 20; s.Previous = null; s.Count = 0; }
-        deck = new(Seed + Room * 5189); visit = deck.NextDouble() < T.Encounters.PlagueChance;
+        deck = new(Seed + Room * 5189); visit = deck.NextDouble() < T.Encounters.PlagueChance && !Long;
         if (God == "devil" && Room == 0 && !Showcase) rollExtra = 2;
     }
     public void Cross()
@@ -193,7 +194,7 @@ public sealed partial class Run
         Tick++; Sounds.Clear(); Fx.RemoveAll(f => f.Start + f.Life <= Tick);
         if (ShieldUntil <= Tick) Shield = 0;
         WalkStep(move, dash); Gather(); Pressure();
-        if (WaveIndex < T.Arrivals.Length && Tick >= T.Arrivals[WaveIndex] * 60) { Nav.Fill(P); Patrol(T.Arrivals[WaveIndex++]); }
+        if (WaveIndex < Arrivals.Length && Tick >= Arrivals[WaveIndex] * 60) { Nav.Fill(P); Patrol(Arrivals[WaveIndex++]); }
         if (Rain && Tick / 60 % 112 == 48 && Tick % 60 == 12) Cue("thunder");
         while (events.TryPeek(out _, out var at) && at.Item1 <= Tick && Mode == State.Fight) events.Dequeue()();
         if (Mode != State.Fight) return;

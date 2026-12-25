@@ -3,7 +3,7 @@ using System.Numerics;
 using System.Diagnostics;
 using static Crossing.Balance;
 using static Crossing.Arena;
-if (args.Length==2 && args[0]=="--travel") { Traveller.Trials(int.Parse(args[1])); return; }
+if (args.Length==2 && args[0] is "--travel" or "--travel-long") { Traveller.Trials(int.Parse(args[1]),args[0]=="--travel-long"); return; }
 int passed=0;
 void Check(bool ok,string name)
 {

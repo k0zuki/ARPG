@@ -38,11 +38,11 @@ static class Traveller
         }
         return best;
     }
-    public static void Trials(int seed)
+    public static void Trials(int seed, bool longFight = false)
     {
         for (int i = 0; i < 10; i++)
         {
-            Run r = new(i, seed);
+            Run r = new(i, seed, longFight: longFight);
             Vector2 dir = Vector2.UnitX;
             while (r.Mode is State.Fight or State.Draft)
             {

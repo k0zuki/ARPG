@@ -2,6 +2,13 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-25 · Claude · A harder game, part 2: the 15-minute fight
+
+- The director chose one unbroken fight (decision 41). It is now the first choice in the menu. **Tab** switches to the road and the 4-minute fight, which keep their own schedules.
+- Every one of the 24 enemy types has a place in it, also the Marshal of the Livonian Order, who never appeared before. The two masters come last.
+- **Guesses:** who comes when, half of the night patrols bring a spirit, enemies end 25% tougher, and there is no healing or added weapon power between the phases.
+- **Not checked:** the director answered "not now" to a test, so nothing was built or run. A rule check that counts all 24 types is written and waits.
+
 ## 2026-12-25 · Claude · A harder game, part 1
 
 - The director's direction is recorded as decisions 33 to 39. Plan, milestone, outline, brief and open questions follow it.

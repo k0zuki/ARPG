@@ -20,11 +20,11 @@ STATUS: OPEN
 | **Standard bearer** | Now and then sends others at you | Everyone near the standard is faster and does not stagger | Kill the standard, not the crowd |
 | **Priest** | Heals once | Keeps a visible thread of healing to the strongest soldier | Cut the thread, by killing or standing between |
 | **Wraith, vėlė, kaukas, žaltys** | Four attacks, short visits | At night they come as their own wave, not as one replaced soldier | Night feels like another game |
-| **Plague visitors** | 3% chance in each fight | One visit is certain in the 15-minute playtest | |
+| **Plague visitors** | 3% chance in each fight. In the 15-minute fight each comes once | Keep it, and make the sickness matter more | Leave the path, or interrupt the rite |
 
 **Found in the code while writing this**
 
-- **One enemy never appears.** The marshal of the Livonian Order is in the game's data and in the field guide, but no fight ever brings him. The 15-minute mode should.
+- **One enemy never appears.** The marshal of the Livonian Order is in the game's data and in the field guide, but no fight in playtest 02 ever brings him. The new 15-minute fight does.
 - **At most four footmen can prepare a blow at the same time,** however large the crowd is. That keeps warnings readable, but it is probably one reason why playtest 02 was too easy. I would let the number rise slowly with the minutes.
 
 ## ChatGPT

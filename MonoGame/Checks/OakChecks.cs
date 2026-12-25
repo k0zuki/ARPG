@@ -81,6 +81,17 @@ static class OakChecks
             Console.WriteLine($"PASS  {route.Stage.Name}  t={route.Tick / 60}  L{route.Level}  spawned {route.Spawned}  kills {route.Kills}  peak {route.Peak}  immunity enabled");
             route.Cross();
         }
+        var vigil = new Run(1, 5001, longFight: true); HashSet<string> met = [];
+        while (vigil.Mode is State.Fight or State.Draft)
+        {
+            if (vigil.Mode == State.Draft) { vigil.Choose(0); continue; }
+            vigil.Safe = vigil.Limit + 1;
+            vigil.Advance(Unit(Pos(0) + new Vector2(6 * MathF.Cos(vigil.Tick * .0105f), 4 * MathF.Sin(vigil.Tick * .0105f)) - vigil.P));
+            met.UnionWith(vigil.Mobs.Select(e => e.D.Id));
+        }
+        Check(vigil.Mode == State.Won && vigil.Tick == 54000 && vigil.WaveIndex == vigil.Arrivals.Length, "long fight");
+        Check(met.Count == B.Enemies.Length, "long fight misses " + string.Join(",", B.Enemies.Select(e => e.Id).Except(met)));
+        Console.WriteLine($"PASS  long fight  t={vigil.Tick / 60}  L{vigil.Level}  spawned {vigil.Spawned}  kills {vigil.Kills}  peak {vigil.Peak}  all {met.Count} enemy types, immunity enabled");
     }
     static void Rewards()
     {

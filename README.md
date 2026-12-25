@@ -21,7 +21,7 @@ Made by a director, Claude (code) and ChatGPT (art)</p>
 
 **APPROVED · Direction.** Baltic pagan belief shapes the world, the weapons and the people. The horror comes first. The humour might be a priest whose eyebrows have nearly swallowed his eyes.
 
-**PROPOSED · The current game.** In Žemaitija, in 1259, the road to the afterlife is congested. Pick one of ten survivors. Run between the Split Oak, the ford and the outer roads. Draw the crusaders across your last position so that Vaidilutė’s answering voice strikes the same soldiers as her call. Collect acorns for experience, spend amber on new offers and hunt the big soldiers who carry a choice of three weapons. There are more enemies with every minute. Survive four minutes or take the four-fight road.
+**PROPOSED · The current game.** In Žemaitija, in 1259, the road to the afterlife is congested. Pick one of ten survivors. Run between the Split Oak, the ford and the outer roads. Draw the crusaders across your last position so that Vaidilutė’s answering voice strikes the same soldiers as her call. Collect acorns for experience, spend amber on new offers and hunt the big soldiers who carry a choice of three weapons. There are more enemies with every minute. Survive fifteen minutes in one unbroken fight, or take the shorter ones.
 
 **UNDECIDED · Release.** The title, final art, balance and campaign remain open.
 

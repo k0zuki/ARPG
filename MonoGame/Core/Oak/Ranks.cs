@@ -49,7 +49,13 @@ public sealed partial class Run
         bool commanded = Mobs.Any(e => e.Role is "master" or "marshal"), plague = Mobs.Any(e => e.D.Faction == "plague");
         int army = deck.NextDouble() < Stage.Teutonic ? 1 : 0;
         List<int> units = [];
-        if (sec == 200) units = [Room switch { 0 => 14, 1 => 16, 2 => 8, _ => 17 }, army * 9 + 3, army * 9 + 1, army * 9];
+        if (Long && T.Long.Commands.FirstOrDefault(c => c.Second == sec) is { } command)
+        {
+            int lead = Array.FindIndex(B.Enemies, e => e.Id == command.Enemy), side = B.Enemies[lead].Faction == "teutonic" ? 9 : 0;
+            units = B.Enemies[lead].Faction == "plague" ? [lead] : [lead, side + 3, side + 1, side];
+            Notify(B.Enemies[lead].Name + "   /   Approaching");
+        }
+        else if (sec == 200 && !Long) units = [Room switch { 0 => 14, 1 => 16, 2 => 8, _ => 17 }, army * 9 + 3, army * 9 + 1, army * 9];
         else if (Room == 0 && sec < 45) units = sec switch { 0 => [0, 0, 0, 1, 2], 17 => [0, 0, 1, 0, 1], _ => [0, 0, 1, 2, 3] };
         else if (visit && !commanded && !plague && sec >= T.Encounters.PlagueEarliestSeconds)
         {
@@ -58,7 +64,13 @@ public sealed partial class Run
         else
         {
             units = Armies[army][deck.Next(3)].Select(i => army * 9 + i).ToList();
-            if (Night && !commanded && !plague && deck.NextDouble() < T.Encounters.NightShare) units[4] = deck.Next(Mobs.Any(e => e.Role == "wraith") ? 19 : 18, 22);
+            // The long fight takes the spirits in turn, so that a night brings all four.
+            if (Long && Night && deck.NextDouble() < T.Long.NightShare)
+            {
+                int kind = 18 + Spirits % 4;
+                units[4] = kind == 18 && Mobs.Any(e => e.Role == "wraith") ? 19 : kind;
+            }
+            else if (!Long && Night && !commanded && !plague && deck.NextDouble() < T.Encounters.NightShare) units[4] = deck.Next(Mobs.Any(e => e.Role == "wraith") ? 19 : 18, 22);
             int extra = Math.Min(T.Crowd.PatrolPerMinute * Minute, CrowdLimit - Mobs.Count - units.Count);
             for (int j = 0; j < extra; j++) units.Add(9 * army + (j % 3 == 2 ? 1 : 0));
         }

@@ -2,7 +2,7 @@
 
 **PROPOSED** · The numbers and rules below describe this playable experiment.
 
-**Žemaitija, 1259.** The boatman will take whoever remains at the Split Oak. Survive four minutes. The Teutonic standard arrives with forty seconds left. You can leave the bearer alive.
+**Žemaitija, 1259.** The boatman will take whoever remains at the Split Oak. Survive fifteen minutes. Every kind of enemy comes for you, and the two masters come last. You can leave them alive.
 
 ## Get into the game
 
@@ -18,7 +18,7 @@ Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself 
 | Where | Input | Action |
 |---|---|---|
 | Heroes | Left / right, 1–9 or 0, mouse | Pick among ten heroes. Enter or Space starts. |
-| Heroes | Tab | Switch between the 4-minute Split Oak fight and the 16-minute road. |
+| Heroes | Tab | Switch between the 15-minute fight at the Split Oak, the 16-minute road and the 4-minute fight. |
 | Heroes | B | Try eight prebuilt combinations. Left / right selects one. Enter starts. These runs give no grove points. |
 | Heroes | T | Open the sacred grove. Use up / down for a branch and left / right for a talent. Enter spends or refunds a point. X refunds the tree. H changes mastery after the first earned point. G opens the patron screen. Browse with arrows and press Enter to select. |
 | Heroes | J | Study the four factions. Up / down changes faction. Left / right changes rank. Tab opens the arsenal. |
@@ -68,6 +68,7 @@ The source archive includes a .NET 8 solution, the checked-in JSON tables, the g
 dotnet build VelnioNesti.sln -c Release
 dotnet run --project Checks -c Release
 dotnet run --project Checks -c Release -- --travel 5001
+dotnet run --project Checks -c Release -- --travel-long 5001
 dotnet run --project Game -c Release
 dotnet run --project Game -c Release -- --oak-check
 dotnet run --project Game -c Release -- --oak-shots captures

@@ -41,7 +41,7 @@ jobs:
         if: inputs.travel != ''
         env:
           SEEDS: ${{ inputs.travel }}
-        run: for seed in $SEEDS; do echo "== seed $seed"; dotnet run --project Checks -c Release --no-build -- --travel "$seed"; done
+        run: for seed in $SEEDS; do echo "== seed $seed"; dotnet run --project Checks -c Release --no-build -- --travel "$seed"; echo "== long fight, seed $seed"; dotnet run --project Checks -c Release --no-build -- --travel-long "$seed"; done
       - uses: actions/checkout@v7
         if: inputs.travel != '' && inputs.before != ''
         with:

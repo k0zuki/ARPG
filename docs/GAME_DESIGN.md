@@ -18,7 +18,8 @@ Pick a character, inspect their starter and optional mastery, choose a patron or
 
 | Status | Mode | Opening | Win or transition | Loss or cost |
 |---|---|---|---|---|
-| PROPOSED | Split Oak | One hero, starter weapon, optional profile choices | Alive after 240 s. Killing the standard bearer is optional. | Zero HP without a rescue ends the run. |
+| PROPOSED | Split Oak, 15 minutes | One hero, starter weapon, optional profile choices. The first choice in the menu | Alive after 900 s. One unbroken fight is APPROVED (41), its schedule is not. | Zero HP without a rescue ends the run. No rest, no healing between phases, no added weapon power. |
+| PROPOSED | Split Oak, 4 minutes | One hero, starter weapon, optional profile choices | Alive after 240 s. Killing the standard bearer is optional. | Zero HP without a rescue ends the run. |
 | PROPOSED | Four fights | Oak, ford, western road, platform | Four 240 s fights. Rest between fights restores 30% maximum HP. Each cleared fight adds 12% of base weapon power. | Dying before the fourth timer ends loses the attempt. Loose drops and active effects clear at transitions. |
 | PROPOSED | Build trials | Eight prebuilt combinations, B at selection | Use the selected survival duration. Prebuilt gear is retained. | No grove points. Carriers do not add weapons. |
 | PROPOSED | The Last Crossing | C at selection, separate legacy rules and four test loadouts | Hold the ford for 90 s. | See the full [legacy rules](../MonoGame/CLASSIC.md). |
@@ -706,7 +707,29 @@ Room multipliers stack with unit base values. Bonus weapon power is measured aga
 
 **PROPOSED · Scheduled arrivals in seconds.** 0, 17, 28, 37, 48, 59, 69, 79, 89, 99, 108, 117, 126, 134, 142, 150, 158, 166, 174, 182, 190, 200, 208, 216, 224, 232. The first arrival resolves on the first update. The original patrol groups remain. Steady reinforcements approach from outside the viewport on connected floor, and distant mobile ranks can be repositioned offscreen. Each group uses a reachable point beyond the camera margin. The special command patrol and plague replacement rules are independent of the additional group cap.
 
-More enemies with every minute is APPROVED (36). The numbers are not. They are in `trial.crowd` of [balance.json](../MonoGame/Core/Oak/balance.json). **Minute** counts from the start of the road, through all its fights, and starts at 0.
+### The long fight · PROPOSED
+
+One unbroken fight of 900 s at the Split Oak (decision 41). The numbers are in `trial.long` of [balance.json](../MonoGame/Core/Oak/balance.json). The first 200 s use the arrivals above, without the commander. After that a patrol comes every 9 s, the last one at 884 s. Two nights fall, at 80–260 s and 560–740 s. In the dark, half of the patrols bring a spirit (short fight: a quarter), and the four kinds take turns. The Linen dressing can be offered once, from 4:00.
+
+| Status | From | HP × | Enemy hit × | Teutonic draw |
+|---|---|---|---|---|
+| PROPOSED | 0:00 | 1 | 1 | 23% |
+| PROPOSED | 3:45 | 1.08 | 1.03 | 42% |
+| PROPOSED | 7:30 | 1.16 | 1.06 | 58% |
+| PROPOSED | 11:15 | 1.25 | 1.1 | 72% |
+
+| Status | Time | Who comes |
+|---|---|---|
+| PROPOSED | 4:00 | Marshal of the Livonian Order, with three soldiers |
+| PROPOSED | 5:30 | The Sheet Keeper, alone |
+| PROPOSED | 7:00 | Teutonic Marshal, with three soldiers |
+| PROPOSED | 9:00 | The Grain Widow, alone |
+| PROPOSED | 11:30 | Master of Livonia, with three soldiers |
+| PROPOSED | 13:00 | Grand Master, with three soldiers |
+
+### The growing crowd · PROPOSED
+
+More enemies with every minute is APPROVED (36). The numbers are not. They are in `trial.crowd` of [balance.json](../MonoGame/Core/Oak/balance.json). **Minute** counts from the start of the run, on the road through all its fights, and starts at 0.
 
 | Status | Part | Rule | Minute 0 | Minute 3 | Minute 7 | Minute 15 |
 |---|---|---|---|---|---|---|

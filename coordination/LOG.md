@@ -12,6 +12,14 @@ Newest first. What was done, how it was checked, what is still open.
 - **Not checked:** the automated player that dodges, the graphics, and the game on Windows were not run by Claude.
 - **Open:** what comes first, ChatGPT's scheduled task, and how the fight felt.
 
+## 2026-12-25 · Claude · First art order: three corrections
+
+- ChatGPT delivered two artbooks on its own branches, Herkus and the twelve weapons. They are not merged yet.
+- The director said yes to three corrections: a longer, thinner ferry pole, enemies as finely drawn as Herkus, and thicker prongs on the pitchfork. They are order A-001 in [`art/ORDER.md`](../art/ORDER.md).
+- **Guesses:** the sizes in the order, and that the enemies follow Herkus instead of the other way round. Only one enemy is ordered, as a sample.
+- **Checked:** the pictures were looked at and the weapons measured. **Not checked:** finer enemies in the running game.
+- **Open:** full poses for every weapon, or only for each hero's starting weapon.
+
 ## 2026-12-25 · Claude · The RTS workflow, first version
 
 - Written, as a draft for the director: the shared workflow, instructions for Claude and ChatGPT, plan, first milestone, director's page, ideas board, window, art order, guides for the manager and the code reviewer, the pull request form and a check that GitHub can run when someone starts it by hand.

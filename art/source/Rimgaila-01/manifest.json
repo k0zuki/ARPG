@@ -1,0 +1,87 @@
+{
+  "order": "Director request · Seer Rimgaila. Seventh character artbook with all twelve basic weapons and rites, current weapon corrections and matching gameplay art. Pay particular attention to the hand, fingers and natural flow of the gesture.",
+  "status": "PROPOSED",
+  "subject": "Seer Rimgaila",
+  "definingFeature": "APPROVED · Compose hand, arm, shoulder and line of sight as a single gesture. PROPOSED · Three loose lots over the right palm, a cloudy left eye, jaw-length ash-grey hair, folded charcoal wool, a flax diamond border and a bronze spiral pin.",
+  "sourceRevision": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "artbook": "art/concepts/Rimgaila-Artbook-01",
+  "usage": "Place Rimgaila-40.png at (0,240) in actors.png for the seer row. The renderer attaches each weapon separately. Prefer the strip if other characters have changed since Vingaudas-01. The 72 poses in the book are a larger-scale study.",
+  "originalAtlasSha256": "7d49a080d1e411a55da5df6b800802de65f9e9fcb362ca0c716f617ab1f1b235",
+  "previousAtlas": {
+    "revision": "9d13a8929727a6574f188ee3a347866d811fc661",
+    "path": "art/source/Vingaudas-01/actors.png",
+    "sha256": "0df7f286d467833ceb5f952934be6d702c4821c344238e47e0a59998267e569d"
+  },
+  "originalPortraitSha256": "6da37e42f65d3acb6e196bcbb61e88998eac9bfd1a17cb3efa5ad630f60e7071",
+  "portrait": "The revised 07-Rimgaila.png for MonoGame/Game/Assets/Oak matches the new selection painting. The old portrait remains on main.",
+  "actor": "seer",
+  "row": 6,
+  "size": 40,
+  "pivot": [
+    20,
+    36
+  ],
+  "hand": [
+    [
+      28,
+      23
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      32,
+      20
+    ],
+    [
+      29,
+      24
+    ],
+    [
+      28,
+      22
+    ]
+  ],
+  "items": [
+    {
+      "file": "actors.png",
+      "subject": "Seer Rimgaila",
+      "view": "Ten rows of five frames",
+      "size": [
+        200,
+        400
+      ],
+      "prompt": null,
+      "notes": "Only row 6 changes from Vingaudas-01. Relative to the listed main revision, rows 2 to 5 retain the revised Skirgaila, Krivis, Birutė and Vingaudas.",
+      "status": "PROPOSED",
+      "sha256": "0746101731f7d7c0baf934328c62ec9cd2aee0c7c6fa8349377b40a2d6144e98"
+    },
+    {
+      "file": "Rimgaila-40.png",
+      "subject": "Seer Rimgaila",
+      "view": "Ready, lift, contact, follow-through and recovery",
+      "size": [
+        200,
+        40
+      ],
+      "prompt": null,
+      "notes": "Five 40 × 40 cells with the original seer pivot and grip points. The weapon is drawn separately at each original hand position.",
+      "status": "PROPOSED",
+      "sha256": "b7e4b03f760b0634fafdd68a46d197e090b258e843a5ecd5b76343b71abdae70"
+    },
+    {
+      "file": "07-Rimgaila.png",
+      "subject": "Seer Rimgaila",
+      "view": "Revised selection portrait",
+      "size": [
+        1672,
+        941
+      ],
+      "prompt": "Wide 16:9 horizontal selection portrait painting. Repaint the entire gesture in the first reference, seamless integrated new extended half-length figure from head to waist. Keep the man in the right 47% of the landscape, including his face on the right third, the outstretched palm at horizontal centre with lots just above. Frame WIDE enough to see the whole casting arm, from the shoulder to the elbow and the hand. Near-empty left 40% is an expansive dark Baltic reed marsh in driving fine rain with a dead alder, a few distant black ravens, old nest on a bare pole, dark ripples and a faint grey dawn below a heavy cloud. This is SEER RIMGAILA in an original medieval Lithuanian setting. First image gives his exact likeness, materials and rain-soaked visual style. Second image only gives the clothing silhouette. Preserve identity with a long, gaunt, lived-in adult male face around fifty, sunken temples and severe high cheekbones, thin hard mouth, clean-shaven narrow jaw, long slightly hooked straight nose, heavy level dark brows, vertical furrow, weather-creased forehead. His anatomical LEFT eye on viewer RIGHT has a pale milky iris like the reference and the other eye is slate gray, no light emission. His distinctive wet ash-grey hair is parted off center, straight, ear tucked back with uneven chin-length blunt ends, a loose grey strand crossing the brow. No beard or moustache, no hat or hood over head. Rain-dark peat charcoal wool mantle folded low across upper chest with a single narrow woven flax and charcoal diamond twill border, one small warm bronze flat spiral pin on his LEFT shoulder (viewer right), no other jewelry. Realistic anatomy and natural vertical facial proportions. Sophisticated grim northern graphic novel realism with textured hand-painted pigments, crisp engraved ink hatching, damp highlights in cool slate light, warm weathered skin and deep textured folds as in reference 1. Restrained, unsentimental. No glow, light effects or magic trails. No text, labels, watermarks, borders, extra figures. Draw the arm and hand in a single motion as part of the entire figure from shoulder to fingertips. REPOSE his right arm entirely, do not preserve or trace the reference's hand. His own right elbow (screen left) stays close to the right ribs, bent. His right forearm comes out of a wide sleeve and leads diagonally up and left in one uninterrupted line into a softly upturned, shallowly CUPPED bare right palm just below chest height. Show a generous length of forearm, narrowing gently at wrist, sleeve hanging below the elbow by gravity. Hand viewed obliquely from the little finger side, fingertips pointing left. A lived-in articulated hand, slightly turned up after a tiny toss. Relaxed knuckles and unforced curves. Four adjacent fingers on a staggered arc, middle and index almost parallel, ring and short pinky bending a little more. One naturally opposed thumb sits back above palm. Anatomically correct lengths, exactly five digits on that hand, consistent size (hand length about three quarters of face), no posed splay, no extra digits, no disconnected shapes. Three small separate pale BONE divination lots caught at the apex of a tiny toss just above the palm. Each is a short, tapered, finger-length piece of old ivory, with one or two incised dark tally marks, a dot of red ochre, and a chipped end. All three are free in air, not tied, at different angles, distinct from fingers. His head is inclined toward them, his eyes fixed on the centre lot. His gaze, the toss and the fingers are one composition. Leave his other arm lowered out of frame. Keep the lots just inside the dark area to the left of the face for contrast.",
+      "notes": "Marsh painting with a new casting arm and hand. Use the complete composition at the original aspect ratio.",
+      "status": "PROPOSED",
+      "sha256": "c1de2a445f85d53bfc6908cecbaca67ec02d4062765d44c7e84fd721a2a1a1a2"
+    }
+  ]
+}

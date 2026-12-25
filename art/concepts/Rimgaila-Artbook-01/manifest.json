@@ -1,0 +1,409 @@
+{
+  "order": "Director request · Seer Rimgaila. Seventh character artbook with all twelve basic weapons and rites, current weapon corrections and matching gameplay art. Pay particular attention to the hand, fingers and natural flow of the gesture.",
+  "subject": "Seer Rimgaila",
+  "status": "PROPOSED",
+  "scope": "Character Studies 07. Eight plates, four expressions, 72 poses and a separate gesture comparison. The companion 40 px strip is for the current renderer. No engine changes.",
+  "definingFeature": "APPROVED · Compose hand, arm, shoulder and line of sight as a single gesture. PROPOSED · Three loose lots over the right palm, a cloudy left eye, jaw-length ash-grey hair, folded charcoal wool, a flax diamond border and a bronze spiral pin.",
+  "sources": {
+    "main": "46ccade481db91932057cab2ea2a5420d56121b4",
+    "previous": {
+      "revision": "9d13a8929727a6574f188ee3a347866d811fc661",
+      "folder": "art/concepts/Vingaudas-Artbook-01",
+      "use": "Previous layout, pose and anchor conventions. The companion atlas builds on art/source/Vingaudas-01/actors.png and keeps the open helmet."
+    },
+    "portrait": "art/concepts/Cast-II/Portraits/07-Rimgaila.png",
+    "clothing": "art/concepts/Cast-II/Figures/07-Rimgaila.png",
+    "handStudies": [
+      "art/concepts/Cast/Portraits/07-Rimgaila.png",
+      "art/concepts/Alternatives/Rimgaila-curved.png",
+      "art/concepts/Alternatives/Rimgaila-palm.png",
+      "art/concepts/Alternatives/Rimgaila-raised.png",
+      "art/concepts/Cast-II/Rimgaila.png"
+    ],
+    "currentSprites": "art/source/Rimgaila-01",
+    "skirgaila": {
+      "revision": "b9dc4a7a78d4391c668e93b5099064212ca18041",
+      "folder": "art/concepts/Skirgaila-Artbook-02",
+      "use": "Skirgaila’s rope and satchel remain in row 2."
+    },
+    "krivis": {
+      "revision": "8726008aeb4880b137b1e26f2bf0c0abd190c87a",
+      "folder": "art/concepts/Krivis-Artbook-01",
+      "use": "Previous layout, pose and anchor conventions. Row 3 retains the small sprites from art/source/Krivis-01/actors.png."
+    },
+    "herkus": {
+      "revision": "239d9c1dc6a064088d01ba0cd9d5727a6a685006",
+      "folder": "art/concepts/Herkus-Artbook-01",
+      "use": "Eight-page design, B figure scale, anchor, attack order and the Split Oak staging."
+    },
+    "vaidilute": {
+      "revision": "cc48256b85ee647e54c5a017993b444211994f90",
+      "folder": "art/concepts/Vaidilute-Artbook-01",
+      "use": "Page structure, pose layout, weapon and rite reference, hand masks and timing conventions."
+    },
+    "birute": {
+      "revision": "3f3edd95dc186325d3a9ade846eb01cce6081c96",
+      "folder": "art/concepts/Birute-Artbook-02",
+      "use": "Previous layout, pose and anchor conventions. The companion atlas builds on art/source/Birute-02/actors.png and keeps Birutė’s tied headcloth."
+    },
+    "armoury": {
+      "revision": "d918d0ccb3f9708adb5f8cce5b239cd124164bfc",
+      "folder": "art/concepts/Arms/Armoury-01",
+      "use": "Twelve weapons and rites. Omens is the signature action. The equipment plate uses Art/omen.png."
+    },
+    "revisions": {
+      "revision": "5e9f34c767270ee1776ffed0048cc6e16102e726",
+      "folder": "art/source/A-001",
+      "use": "Both complete silhouettes were compared pixel for pixel in all five phases before applying hand masks. All rear and front hand points match grips.json."
+    },
+    "splitOak": "Staged at tile (100, 68) with existing art from the game. Lighting and enemy positions are illustrative. No live captures."
+  },
+  "directions": [
+    "Use the marsh portrait for the cloudy left eye, the unfurled palm and the line of sight. The Cast II portrait and figure were supplied as visual references for all four paintings. Compare both views and native gameplay in Rimgaila-Gesture.png.",
+    "Let the sleeve fall away below the elbow. Follow the bare right forearm toward the palm, which rolls upward. The thumb sits beyond the fingers and the little finger bends first. The eyes follow the middle lot.",
+    "The portrait and idle cycle show three separate lots aloft. The combat version uses the bound Armoury fan. Grip it at the cord. In the large sheet four Omens hand positions differ from the shared reference to keep the bundle clear of the face. The Mark anchor and the other eleven actions retain their previous coordinates.",
+    "At 1280 × 720, one screen pixel corresponds to one source pixel. The first idle is 73 pixels tall including its outline. Use the complete 160 × 112 cell with foot pivot (64,96). The 80 × 80 guide is for the body only. Do not crop weapons to the guide.",
+    "Read Rimgaila-72.png in rows of eight starting at zero. Rimgaila-72.json gives preview intervals in milliseconds and local anchors. Use row for these attack sheets and armouryRow for the earlier Armoury.",
+    "Draw gear.png over figure.png at matching coordinates. All 60 composites match attacks.png. The jar leaves the frame on recovery. Released objects share the prop layer.",
+    "Right-facing originals. The viewer mirrors the costume with the pose. Mirror the bow and arrow together, with the string nearest the cheek.",
+    "The long ferry pole spans 119–120 pixels including the outline. The shorter red tie and rope sit near the tip. Hand spacing is 28.6–32.1 pixels. The two fork prongs stay apart beyond a curved shoulder.",
+    "UNDECIDED · Character and equipment sign-off, transition frames, combat timing, separate reverse views, production sprite resolution and support visuals."
+  ],
+  "items": [
+    {
+      "file": "Rimgaila.pdf",
+      "subject": "Seer Rimgaila",
+      "view": "Eight-page illustrated character reference",
+      "size": [
+        720,
+        450
+      ],
+      "prompt": null,
+      "notes": "Landscape book with bookmarks. The individual 2560 × 1600 PNG plates preserve the original pixels.",
+      "status": "PROPOSED",
+      "sha256": "6025f3db2d39379157b69b8936b4c049374d8b3131c2786301fb36a982dfe2ed"
+    },
+    {
+      "file": "Rimgaila-All-Poses.png",
+      "subject": "Seer Rimgaila",
+      "view": "Complete contact sheet · 72 poses",
+      "size": [
+        3040,
+        5120
+      ],
+      "prompt": null,
+      "notes": "Nearest-neighbour detail at three times the intended screen size. The atlas holds native-size frames.",
+      "status": "PROPOSED",
+      "sha256": "3226d55d6c12c2352f43c618830684440e7482fa8b4e7bc61a38fd8d9eea4dd6"
+    },
+    {
+      "file": "Rimgaila-Gesture.png",
+      "subject": "Seer Rimgaila",
+      "view": "Casting gesture comparison",
+      "size": [
+        2340,
+        1520
+      ],
+      "prompt": null,
+      "notes": "Shoulder to fingertips in the two painted views. Four loose-lot idle frames and five bound-lot Omens frames at 3×.",
+      "status": "PROPOSED",
+      "sha256": "191885af32cf76eb501979ab4a66cab1a14430fadcc411c380081bccb548f56c"
+    },
+    {
+      "file": "Plates/01-Seer-Rimgaila.png",
+      "subject": "Seer Rimgaila",
+      "view": "Plate 1",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Rimgaila tossing carved bone lots in a reed marsh.",
+      "status": "PROPOSED",
+      "sha256": "4fd9d517aa9e672f71066939f447cfb7731286ecdb1415098d7ecc5fccf80d38"
+    },
+    {
+      "file": "Plates/02-Figure.png",
+      "subject": "Seer Rimgaila",
+      "view": "Plate 2",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Resting stance and front T-pose.",
+      "status": "PROPOSED",
+      "sha256": "57a4df783e13d776bc7b4e18104ba000319556682e784ed1dd4c592f4b17d24a"
+    },
+    {
+      "file": "Plates/03-Expressions.png",
+      "subject": "Seer Rimgaila",
+      "view": "Plate 3",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Listening, doubt, dread and resignation.",
+      "status": "PROPOSED",
+      "sha256": "5e75aca0d5be1f28183b2c9d77ff165220f3eab662250296b36c005db32d6fbd"
+    },
+    {
+      "file": "Plates/04-Omens.png",
+      "subject": "Seer Rimgaila",
+      "view": "Plate 4",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Bound bone lots, the grip and five colour swatches.",
+      "status": "PROPOSED",
+      "sha256": "7e11b98f33037d28be787d4dbc4a44ca16b5aad1a738914bf2c8cc2165403c54"
+    },
+    {
+      "file": "Plates/05-Movement.png",
+      "subject": "Seer Rimgaila",
+      "view": "Plate 5",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Four idle and eight walking poses.",
+      "status": "PROPOSED",
+      "sha256": "a63edb933cf1dc47b43e9abbc58766dadd0066d8522b1080941a9c00ebcfb92e"
+    },
+    {
+      "file": "Plates/06-Weapons.png",
+      "subject": "Seer Rimgaila",
+      "view": "Plate 6",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Five poses each for hammer, ferry pole, spear, fork, bow and jar.",
+      "status": "PROPOSED",
+      "sha256": "1a5ec9dcb4a09c54b0761d12041ad46a6a94136ebcd52ef57b4780cb8b81b8bf"
+    },
+    {
+      "file": "Plates/07-Rites.png",
+      "subject": "Seer Rimgaila",
+      "view": "Plate 7",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Five poses each for voice, offering bowl, skep, bone lots, spindle and drum.",
+      "status": "PROPOSED",
+      "sha256": "32383807acac3ee73f7cb89f5e8055664e2a615056f76ff883f5eb65a997c600"
+    },
+    {
+      "file": "Plates/08-The-Clearing.png",
+      "subject": "Seer Rimgaila",
+      "view": "Plate 8",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Staged day and night examples with the current enemies. View at 100%.",
+      "status": "PROPOSED",
+      "sha256": "af437880e55ddfff34ba71330dcfed4f4fc192b71054e81c6a5f43e0eac5df92"
+    },
+    {
+      "file": "Masters/Rimgaila-Marsh.png",
+      "subject": "Seer Rimgaila",
+      "view": "Selection and cover portrait",
+      "size": [
+        1672,
+        941
+      ],
+      "prompt": "Wide 16:9 horizontal selection portrait painting. Repaint the entire gesture in the first reference, seamless integrated new extended half-length figure from head to waist. Keep the man in the right 47% of the landscape, including his face on the right third, the outstretched palm at horizontal centre with lots just above. Frame WIDE enough to see the whole casting arm, from the shoulder to the elbow and the hand. Near-empty left 40% is an expansive dark Baltic reed marsh in driving fine rain with a dead alder, a few distant black ravens, old nest on a bare pole, dark ripples and a faint grey dawn below a heavy cloud. This is SEER RIMGAILA in an original medieval Lithuanian setting. First image gives his exact likeness, materials and rain-soaked visual style. Second image only gives the clothing silhouette. Preserve identity with a long, gaunt, lived-in adult male face around fifty, sunken temples and severe high cheekbones, thin hard mouth, clean-shaven narrow jaw, long slightly hooked straight nose, heavy level dark brows, vertical furrow, weather-creased forehead. His anatomical LEFT eye on viewer RIGHT has a pale milky iris like the reference and the other eye is slate gray, no light emission. His distinctive wet ash-grey hair is parted off center, straight, ear tucked back with uneven chin-length blunt ends, a loose grey strand crossing the brow. No beard or moustache, no hat or hood over head. Rain-dark peat charcoal wool mantle folded low across upper chest with a single narrow woven flax and charcoal diamond twill border, one small warm bronze flat spiral pin on his LEFT shoulder (viewer right), no other jewelry. Realistic anatomy and natural vertical facial proportions. Sophisticated grim northern graphic novel realism with textured hand-painted pigments, crisp engraved ink hatching, damp highlights in cool slate light, warm weathered skin and deep textured folds as in reference 1. Restrained, unsentimental. No glow, light effects or magic trails. No text, labels, watermarks, borders, extra figures. Draw the arm and hand in a single motion as part of the entire figure from shoulder to fingertips. REPOSE his right arm entirely, do not preserve or trace the reference's hand. His own right elbow (screen left) stays close to the right ribs, bent. His right forearm comes out of a wide sleeve and leads diagonally up and left in one uninterrupted line into a softly upturned, shallowly CUPPED bare right palm just below chest height. Show a generous length of forearm, narrowing gently at wrist, sleeve hanging below the elbow by gravity. Hand viewed obliquely from the little finger side, fingertips pointing left. A lived-in articulated hand, slightly turned up after a tiny toss. Relaxed knuckles and unforced curves. Four adjacent fingers on a staggered arc, middle and index almost parallel, ring and short pinky bending a little more. One naturally opposed thumb sits back above palm. Anatomically correct lengths, exactly five digits on that hand, consistent size (hand length about three quarters of face), no posed splay, no extra digits, no disconnected shapes. Three small separate pale BONE divination lots caught at the apex of a tiny toss just above the palm. Each is a short, tapered, finger-length piece of old ivory, with one or two incised dark tally marks, a dot of red ochre, and a chipped end. All three are free in air, not tied, at different angles, distinct from fingers. His head is inclined toward them, his eyes fixed on the centre lot. His gaze, the toss and the fingers are one composition. Leave his other arm lowered out of frame. Keep the lots just inside the dark area to the left of the face for contrast.",
+      "notes": "New right arm with a cupped hand integrated into the whole pose. Compare with the earlier gesture studies.",
+      "status": "PROPOSED",
+      "sha256": "c1de2a445f85d53bfc6908cecbaca67ec02d4062765d44c7e84fd721a2a1a1a2"
+    },
+    {
+      "file": "Masters/Rimgaila-Idle.png",
+      "subject": "Seer Rimgaila",
+      "view": "Full-height rest pose",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "2:3 portrait format. One isolated full-length full-height painting from crown through shoes, on transparent background. Slight three-quarter view from the front facing frame left, chest almost forward. This is SEER RIMGAILA in an original medieval Lithuanian setting. First image gives his exact likeness, materials and rain-soaked visual style. Second image only gives the clothing silhouette. Preserve identity with a long, gaunt, lived-in adult male face around fifty, sunken temples and severe high cheekbones, thin hard mouth, clean-shaven narrow jaw, long slightly hooked straight nose, heavy level dark brows, vertical furrow, weather-creased forehead. His anatomical LEFT eye on viewer RIGHT has a pale milky iris like the reference and the other eye is slate gray, no light emission. His distinctive wet ash-grey hair is parted off center, straight, ear tucked back with uneven chin-length blunt ends, a loose grey strand crossing the brow. No beard or moustache, no hat or hood over head. Rain-dark peat charcoal wool mantle folded low across upper chest with a single narrow woven flax and charcoal diamond twill border, one small warm bronze flat spiral pin on his LEFT shoulder (viewer right), no other jewelry. Realistic anatomy and natural vertical facial proportions. Sophisticated grim northern graphic novel realism with textured hand-painted pigments, crisp engraved ink hatching, damp highlights in cool slate light, warm weathered skin and deep textured folds as in reference 1. Restrained, unsentimental. No glow, light effects or magic trails. No text, labels, watermarks, borders, extra figures. Long, slender, wiry adult with real proportions (7.5 heads tall) and long limbs. Long charcoal wool robe to the ankles under his heavy shoulder mantle. The narrow cream diamond-pattern tablet-woven band runs down the robe centre front, across the hem, around the opening of each generous bell sleeve and across the cloak. Plain rope belt knotted with two uneven tasselled ends, old stitched brown leather shoes visible beneath robe. No armour, staff, or added trinkets. Clear margin around the entire figure including the shoes. True alpha background, no ground or shadow. Draw the arm and hand in a single motion as part of the entire figure from shoulder to fingertips. REPOSE his right arm entirely, do not preserve or trace the reference's hand. His own right elbow (screen left) stays close to the right ribs, bent. His right forearm comes out of a wide sleeve and leads diagonally up and left in one uninterrupted line into a softly upturned, shallowly CUPPED bare right palm just below chest height. Show a generous length of forearm, narrowing gently at wrist, sleeve hanging below the elbow by gravity. Hand viewed obliquely from the little finger side, fingertips pointing left. A lived-in articulated hand, slightly turned up after a tiny toss. Relaxed knuckles and unforced curves. Four adjacent fingers on a staggered arc, middle and index almost parallel, ring and short pinky bending a little more. One naturally opposed thumb sits back above palm. Anatomically correct lengths, exactly five digits on that hand, consistent size (hand length about three quarters of face), no posed splay, no extra digits, no disconnected shapes. Three small separate pale BONE divination lots caught at the apex of a tiny toss just above the palm. Each is a short, tapered, finger-length piece of old ivory, with one or two incised dark tally marks, a dot of red ochre, and a chipped end. All three are free in air, not tied, at different angles, distinct from fingers. His head is inclined toward them, his eyes fixed on the centre lot. His gaze, the toss and the fingers are one composition. His other arm (viewer right) hangs by his side with a relaxed naturally curled hand, fingers toward the ground. Keep the pose poised and understated.",
+      "notes": "Standing with three loose lots turned in the air just above his palm.",
+      "status": "PROPOSED",
+      "sha256": "bb664313054c500f76289bf5cbba574ca25b268d40fbbe8ce7106c4d42aaeaa6"
+    },
+    {
+      "file": "Masters/Rimgaila-Front-T.png",
+      "subject": "Seer Rimgaila",
+      "view": "Full-height T-pose",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Square, 1:1, transparent PNG. Single, large, perfectly FRONTAL full-body technical T-POSE of the man, looking directly forward with a neutral expression. Both bare empty hands are in frame and EMPTY. Shoulders, elbows, wrists and straight fingertips in one long horizontal line to both sides, palms down, thumbs toward us, both arms absolutely horizontal and straight. Sleeves droop from the arms, revealing both wrists. Feet shoulder width. Leave small margin beyond fingertips. No lots or objects, no magic. This is SEER RIMGAILA in an original medieval Lithuanian setting. First image gives his exact likeness, materials and rain-soaked visual style. Second image only gives the clothing silhouette. Preserve identity with a long, gaunt, lived-in adult male face around fifty, sunken temples and severe high cheekbones, thin hard mouth, clean-shaven narrow jaw, long slightly hooked straight nose, heavy level dark brows, vertical furrow, weather-creased forehead. His anatomical LEFT eye on viewer RIGHT has a pale milky iris like the reference and the other eye is slate gray, no light emission. His distinctive wet ash-grey hair is parted off center, straight, ear tucked back with uneven chin-length blunt ends, a loose grey strand crossing the brow. No beard or moustache, no hat or hood over head. Rain-dark peat charcoal wool mantle folded low across upper chest with a single narrow woven flax and charcoal diamond twill border, one small warm bronze flat spiral pin on his LEFT shoulder (viewer right), no other jewelry. Realistic anatomy and natural vertical facial proportions. Sophisticated grim northern graphic novel realism with textured hand-painted pigments, crisp engraved ink hatching, damp highlights in cool slate light, warm weathered skin and deep textured folds as in reference 1. Restrained, unsentimental. No glow, light effects or magic trails. No text, labels, watermarks, borders, extra figures. Long, slender, wiry adult with real proportions (7.5 heads tall) and long limbs. Long charcoal wool robe to the ankles under his heavy shoulder mantle. The narrow cream diamond-pattern tablet-woven band runs down the robe centre front, across the hem, around the opening of each generous bell sleeve and across the cloak. Plain rope belt knotted with two uneven tasselled ends, old stitched brown leather shoes visible beneath robe. No armour, staff, or added trinkets. Clear margin around the entire figure including the shoes. True alpha background, no ground or shadow.",
+      "notes": "Front view, arms out with empty hands and hanging bell sleeves.",
+      "status": "PROPOSED",
+      "sha256": "6930cb174815f0f3503f63df7681ba711c599d94f1abc0fbe5b4844209a3a980"
+    },
+    {
+      "file": "Masters/Rimgaila-Expressions.png",
+      "subject": "Seer Rimgaila",
+      "view": "Four dialogue expressions",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Make a square 1:1 dialogue art sheet containing FOUR different close portrait paintings of this same seer. Exactly a two by two grid of equal square paintings meeting at absolute center with NO gutters, gaps, margins or dividers, no type. Crop EACH as a tight cinematic head-and-shoulders bust, show whole face, hairline, neck, a little mantle and spiral brooch. No hands, lots, weapons or props. Backdrop of each square is atmospheric dark, blurred slate blue marsh reeds in mist and rain. Consistent face structure, same milky eye on the viewer's right, light and scale across all four panels, each a distinct emotion. TOP LEFT: Listening. Thoughtful, still, looking down and to frame left in three-quarter view with his lips pressed. TOP RIGHT: A wry appraisal, almost frontal, subtle ironic upward twitch at just one corner of his closed mouth, one eyebrow lifted, looks off toward frame right. BOTTOM LEFT: Startled by a dreadful omen, both eyes abruptly wider, head drawn back, his lips parted mid-breath, no shouting. BOTTOM RIGHT: Resignation. Head bowed deeply, eyes closed, brow creased, a small downward pull at his mouth. This is SEER RIMGAILA in an original medieval Lithuanian setting. First image gives his exact likeness, materials and rain-soaked visual style. Second image only gives the clothing silhouette. Preserve identity with a long, gaunt, lived-in adult male face around fifty, sunken temples and severe high cheekbones, thin hard mouth, clean-shaven narrow jaw, long slightly hooked straight nose, heavy level dark brows, vertical furrow, weather-creased forehead. His anatomical LEFT eye on viewer RIGHT has a pale milky iris like the reference and the other eye is slate gray, no light emission. His distinctive wet ash-grey hair is parted off center, straight, ear tucked back with uneven chin-length blunt ends, a loose grey strand crossing the brow. No beard or moustache, no hat or hood over head. Rain-dark peat charcoal wool mantle folded low across upper chest with a single narrow woven flax and charcoal diamond twill border, one small warm bronze flat spiral pin on his LEFT shoulder (viewer right), no other jewelry. Realistic anatomy and natural vertical facial proportions. Sophisticated grim northern graphic novel realism with textured hand-painted pigments, crisp engraved ink hatching, damp highlights in cool slate light, warm weathered skin and deep textured folds as in reference 1. Restrained, unsentimental. No glow, light effects or magic trails. No text, labels, watermarks, borders, extra figures.",
+      "notes": "Clockwise from top left, listening, doubt, resignation and dread.",
+      "status": "PROPOSED",
+      "sha256": "3d508a1f7abdacb440b1b099d9db3cf5fe6773f3b419bfc60a85fd92dc011f4b"
+    },
+    {
+      "file": "Masters/1-Listening.png",
+      "subject": "Seer Rimgaila",
+      "view": "Dialogue · Listening",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Rimgaila-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "f0c85a1abd725237e8035bd0eef5d5520cb48ee24981eed9e37493ee721265e7"
+    },
+    {
+      "file": "Masters/2-Doubt.png",
+      "subject": "Seer Rimgaila",
+      "view": "Dialogue · Doubt",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Rimgaila-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "f1b1db02393273b895b43624a6fcf49dca20c9f19dbf8201dd317761ad719c35"
+    },
+    {
+      "file": "Masters/3-Dread.png",
+      "subject": "Seer Rimgaila",
+      "view": "Dialogue · Dread",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Rimgaila-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "d4efef7141bc975948c58651c32cb3e078faabf99e83dc5d55c15304f4f6c0ab"
+    },
+    {
+      "file": "Masters/4-Resignation.png",
+      "subject": "Seer Rimgaila",
+      "view": "Dialogue · Resignation",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Rimgaila-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "633fdd27e1faa10281d4b32f7595d03efbe587f6450655857034312bca35c34c"
+    },
+    {
+      "file": "Gameplay/Rimgaila-72.png",
+      "subject": "Seer Rimgaila",
+      "view": "All poses · 8 columns and 9 rows",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "Transparent pixel art drawn on the B grid with grey bob, clouded eye, bronze spiral pin and long sleeves.",
+      "status": "PROPOSED",
+      "sha256": "0efc4342c04db7a4d46391d0c38e7f764dfd343e3ab16cf42243b32cbd3e2f52"
+    },
+    {
+      "file": "Gameplay/Rimgaila-72.json",
+      "subject": "Seer Rimgaila",
+      "view": "Pose map",
+      "size": null,
+      "prompt": null,
+      "notes": "Zero-based rectangles and local anchors. Timing is for review only.",
+      "status": "PROPOSED",
+      "sha256": "9a0648085324fe41dea8c23e42e15cad2fe3f1c45a2fbd5497d13ff9a3a88546"
+    },
+    {
+      "file": "Gameplay/idle.png",
+      "subject": "Seer Rimgaila",
+      "view": "Idle · 4 poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "Cup, toss, read and catch. Three loose lots move with the palm.",
+      "status": "PROPOSED",
+      "sha256": "4d9facd0c0c95187b218c79306010ffde26e4f8bcaecedf7f2537824494f8672"
+    },
+    {
+      "file": "Gameplay/walk.png",
+      "subject": "Seer Rimgaila",
+      "view": "Walk · 8 poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "Two alternating steps with motion in the cloak, belt cords and hem.",
+      "status": "PROPOSED",
+      "sha256": "0bba430957a3ed40d4e5df8d46ed1d325ad4cb93ced86e7f52d6a41236c37517"
+    },
+    {
+      "file": "Gameplay/attacks.png",
+      "subject": "Seer Rimgaila",
+      "view": "Attack reference · 5 columns and 12 rows",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "One action per row. Hammer Blow, Boat Pole Sweep, Spear Thrust, Pitchfork, Hunting Bow, Rain Jar, Sutartinė, Aukuras, Angry Swarm, Omens, Evil Eye, Wake Drum.",
+      "status": "PROPOSED",
+      "sha256": "41bab0624d9504b147d96760a9fca041f00584bcf9ece3d0241db5228f5bbe36"
+    },
+    {
+      "file": "Gameplay/figure.png",
+      "subject": "Seer Rimgaila",
+      "view": "Attack base layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Includes hands, finger overlaps and bell sleeves for each action.",
+      "status": "PROPOSED",
+      "sha256": "cb83378372ac54ece37b55f0cede0d1996843d0afd31d462a33308a44c2b5678"
+    },
+    {
+      "file": "Gameplay/gear.png",
+      "subject": "Seer Rimgaila",
+      "view": "Fitted prop layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Hand gaps match figure.png. Every composite was verified against attacks.png.",
+      "status": "PROPOSED",
+      "sha256": "7b6e30540521423a713e2c76b7607f1496bab405a82d5c6270eb79976a35a9ba"
+    }
+  ]
+}

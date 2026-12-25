@@ -1,0 +1,385 @@
+{
+  "order": "Director request · Apply headcloth study 03 and slightly soften Birutė’s facial features throughout the artbook and gameplay sprites.",
+  "subject": "Beekeeper Birutė",
+  "status": "PROPOSED",
+  "scope": "Character Studies 05, second edition. Supersedes Birute-Artbook-01. Four acting studies, 72 poses including all twelve basic weapons and rites, and a revised selection portrait. The 40 px frames for integration are supplied separately. No engine changes.",
+  "definingFeature": "APPROVED · Option 03, a tied linen headcloth with red stitching and slightly softer features. The individual renderings are PROPOSED.",
+  "sources": {
+    "previous": {
+      "revision": "f50a59e3d3c67504a56bd1308eb0ca8d2a5e71f3",
+      "folder": "art/concepts/Birute-Artbook-01",
+      "use": "Each revised illustration uses its corresponding first edition master as a reference. The small sprites build on art/source/Birute-01/actors.png."
+    },
+    "krivis": {
+      "revision": "8726008aeb4880b137b1e26f2bf0c0abd190c87a",
+      "folder": "art/concepts/Krivis-Artbook-01",
+      "use": "Previous layout, pose and anchor conventions. Row 3 retains the small sprites from art/source/Krivis-01/actors.png."
+    },
+    "skirgaila": {
+      "revision": "b9dc4a7a78d4391c668e93b5099064212ca18041",
+      "folder": "art/concepts/Skirgaila-Artbook-02",
+      "use": "Skirgaila’s rope and satchel remain in row 2."
+    },
+    "currentSprites": "art/source/Birute-02",
+    "main": "46ccade481db91932057cab2ea2a5420d56121b4",
+    "portrait": "art/concepts/Cast-II/Portraits/05-Birute.png",
+    "clothing": "art/concepts/Cast-II/Figures/05-Birute.png",
+    "herkus": {
+      "revision": "239d9c1dc6a064088d01ba0cd9d5727a6a685006",
+      "folder": "art/concepts/Herkus-Artbook-01",
+      "use": "Eight-page design, B figure scale, anchor, attack order and the Split Oak staging."
+    },
+    "armoury": {
+      "revision": "d918d0ccb3f9708adb5f8cce5b239cd124164bfc",
+      "folder": "art/concepts/Arms/Armoury-01",
+      "use": "Twelve weapons and rites, including the painting from Art/swarm.png. The straw skep uses the same silhouette on the back and in both hands."
+    },
+    "vaidilute": {
+      "revision": "cc48256b85ee647e54c5a017993b444211994f90",
+      "folder": "art/concepts/Vaidilute-Artbook-01",
+      "use": "Page structure, pose layout, weapon and rite reference, hand masks and timing conventions."
+    },
+    "revisions": {
+      "revision": "5e9f34c767270ee1776ffed0048cc6e16102e726",
+      "folder": "art/source/A-001",
+      "use": "Both complete silhouettes were compared pixel for pixel in all five phases before applying hand masks. All rear and front hand points match grips.json."
+    },
+    "splitOak": "Staged at tile (100, 68) with existing art from the game. Lighting and enemy positions are illustrative. No live captures."
+  },
+  "directions": [
+    "Her chin lifts slightly toward a single bee perched on her finger. Keep the skeptical squint, with a gentler brow, cheek shadow and jawline.",
+    "Tied ivory linen frames the temples. Two loose ends and a madder-red stitched edge distinguish the cloth from her greying hair. Refer to the T-pose for the wide flax sleeves, madder sash with two fringed ends, two stitched skirt patches and plain wrapped shoes.",
+    "The skep rides high behind her left shoulder in the cover and standing portrait. In the right-facing gameplay poses its flight hole reads against the straw behind her.",
+    "During Angry Swarm, take the skep off her back. All five poses show one skep held forward. The Present and Send grips extend six pixels farther forward than the shared pose so the rim clears her nose. The hand points in this book account for the difference.",
+    "At 1280 × 720, one screen pixel corresponds to one source pixel. The first idle is 73 pixels high including its outline. Each 160 × 112 cell contains an 80 × 80 body guide and a fixed foot pivot at (64,96).",
+    "Read Birute-72.png in rows of eight starting at zero. Birute-72.json gives preview intervals in milliseconds and local anchors. Use row for these attack sheets and armouryRow for the earlier Armoury.",
+    "Draw gear.png over figure.png at matching coordinates. All 60 composites match attacks.png. The jar leaves the frame on recovery. Released objects share the prop layer.",
+    "Right-facing originals. The viewer mirrors the costume with the pose. Mirror the bow and arrow together, with the string nearest the cheek.",
+    "The long ferry pole spans 119–120 pixels including the outline. The shorter red tie and rope sit near the tip. Hand spacing is 28.6–32.1 pixels. The two fork prongs stay apart beyond a curved shoulder.",
+    "UNDECIDED · Character and equipment sign-off, transition frames, combat timing, separate reverse views, production sprite resolution and support visuals."
+  ],
+  "items": [
+    {
+      "file": "Birute.pdf",
+      "subject": "Beekeeper Birutė",
+      "view": "Eight-page illustrated character reference",
+      "size": [
+        720,
+        450
+      ],
+      "prompt": null,
+      "notes": "Landscape book, 720 × 450 points with bookmarks. The individual 2560 × 1600 PNG plates preserve the original pixels.",
+      "status": "PROPOSED",
+      "sha256": "4206b24157b8b0fb7d6946695f701ea1647645bfd55fcf9c0588f50afac2bfab"
+    },
+    {
+      "file": "Birute-All-Poses.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Complete contact sheet · 72 poses",
+      "size": [
+        3040,
+        5120
+      ],
+      "prompt": null,
+      "notes": "Nearest-neighbour detail at three times the intended screen size. The atlas holds native-size frames.",
+      "status": "PROPOSED",
+      "sha256": "695fe5f766e00bb7a006eef00738feb6f88eeddf655533b70db04c11875d0a71"
+    },
+    {
+      "file": "Plates/01-Beekeeper-Birute.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Plate 1",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Birutė judging a bee at a woodland apiary.",
+      "status": "PROPOSED",
+      "sha256": "6a8dc743435553dad72021df8615af6673e7d0a772e277be6c9ba49e609abbb1"
+    },
+    {
+      "file": "Plates/02-Figure.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Plate 2",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Resting stance and front T-pose.",
+      "status": "PROPOSED",
+      "sha256": "3403ec74f69b702a6773b5acdb9486210c274a58093ccbd7ca82fffe88cc1009"
+    },
+    {
+      "file": "Plates/03-Expressions.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Plate 3",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Vigilance, approval, warning and loss.",
+      "status": "PROPOSED",
+      "sha256": "049e3f6b0ab71928457d330b2205eb7d9d207faf108e7532e162943afea35732"
+    },
+    {
+      "file": "Plates/04-Angry-Swarm.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Plate 4",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Angry Swarm skep painting, presentation pose and five colour swatches.",
+      "status": "PROPOSED",
+      "sha256": "36f9e81ef40c1c55395c29b2820ebfbc29ad9150e566d77671433d9a89664f3b"
+    },
+    {
+      "file": "Plates/05-Movement.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Plate 5",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Four idle and eight walking poses.",
+      "status": "PROPOSED",
+      "sha256": "3a645604e29f1d7d22c627358d0534a12d8ebad8b8a8fd4b025f39d12d9abd21"
+    },
+    {
+      "file": "Plates/06-Weapons.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Plate 6",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Five poses each for hammer, ferry pole, spear, fork, bow and jar.",
+      "status": "PROPOSED",
+      "sha256": "cd08b7d63fee4d090443241958fb18b616a6cebd12696c8ca6b27a5d663eea6d"
+    },
+    {
+      "file": "Plates/07-Rites.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Plate 7",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Five poses each for voice, offering bowl, skep, bone lots, spindle and drum.",
+      "status": "PROPOSED",
+      "sha256": "2df20024c04c3193fca6bd74baa7e3e7be5e3fad0bfdc469139564adfb0b9a26"
+    },
+    {
+      "file": "Plates/08-The-Clearing.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Plate 8",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Staged day and night examples with and without enemies. View at 100%.",
+      "status": "PROPOSED",
+      "sha256": "86f7fc7077acf15d886d0ccb3e31873257c11e43aa9ae4c9f88ef09f5ee46cb0"
+    },
+    {
+      "file": "Masters/Birute-Apiary.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Cover portrait",
+      "size": [
+        1672,
+        941
+      ],
+      "prompt": "Landscape 16:9 woodland portrait painting of her studying the one bee on her extended finger. Keep all of the rainy forest apiary to the left half, the bee at centre, her face and the single straw skep to the right exactly as supplied. No smile. Keep both of her hands, their anatomy and the gesture unchanged.\nMake a precise, almost invisible production revision of this same illustration of Beekeeper Birutė, an older medieval Lithuanian woman in her late sixties. Preserve the reference painting’s exact composition, lighting, poses, proportions, natural anatomy, size and medium, aged skin, wisps of greying hair, deep expressive lines, cheekbones, thin lips, nose and unmistakeable personality. Two subtle local changes only. First, keep the warm ivory flax head kerchief but give the folded outer hem directly above her forehead a SINGLE NARROW band of tiny faded madder-red repeating lozenge stitches woven into the linen, about 5 mm wide in life. Continue the trim along the free ends where visible. The textile is a plain working woman's linen scarf wrapped over the whole head, creased with a small tied knot at the nape and two irregular pointed cloth tails draped behind her ear. Muted brick red thread echoes her cuff embroidery. No ribbons, no bow, no forehead jewelry, no added accessories. Second, soften her facial features VERY SLIGHTLY by relaxing the pinch between her brows and rounding the corner of the jaw just a hair, reducing the deepest crease shadow by one value, preserving her age and the same recognisable weathered, watchful face. Maintain her sharp, skeptical intelligence and dry humor. No makeover, no smoothing the skin. Preserve the gritty hand-inked fine hatching, textured oil illustration with a restrained graphic novel influence. Keep the existing muted palette, amount of detail and optical clarity of the reference. No titles, type, border, watermarks or callouts.",
+      "notes": "Second edition apiary painting with study 03 linen and a softer expression. Also supplied as the selection portrait.",
+      "status": "PROPOSED",
+      "sha256": "696dfb4b9abdeec87e5856e852fda505e52bded43efa1fa254e6ba0741a4f556"
+    },
+    {
+      "file": "Masters/Birute-Idle.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Full-height rest pose",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "One tall 2:3 isolated COMPLETE FULL-BODY standing figure on transparent alpha. Feet and shoes entirely in frame with a tiny clear margin. Preserve the raised finger with one bee and the thoughtful squint at it, and the other hand on the twisted cord across her chest. A single hive behind her shoulder. Keep both natural five-fingered hands, two little square skirt patches, red sash with two fringed ends, neckline and everything below the chin exactly as supplied. Neutral daylight. No floor or shadow, no outline.\nMake a precise, almost invisible production revision of this same illustration of Beekeeper Birutė, an older medieval Lithuanian woman in her late sixties. Preserve the reference painting’s exact composition, lighting, poses, proportions, natural anatomy, size and medium, aged skin, wisps of greying hair, deep expressive lines, cheekbones, thin lips, nose and unmistakeable personality. Two subtle local changes only. First, keep the warm ivory flax head kerchief but give the folded outer hem directly above her forehead a SINGLE NARROW band of tiny faded madder-red repeating lozenge stitches woven into the linen, about 5 mm wide in life. Continue the trim along the free ends where visible. The textile is a plain working woman's linen scarf wrapped over the whole head, creased with a small tied knot at the nape and two irregular pointed cloth tails draped behind her ear. Muted brick red thread echoes her cuff embroidery. No ribbons, no bow, no forehead jewelry, no added accessories. Second, soften her facial features VERY SLIGHTLY by relaxing the pinch between her brows and rounding the corner of the jaw just a hair, reducing the deepest crease shadow by one value, preserving her age and the same recognisable weathered, watchful face. Maintain her sharp, skeptical intelligence and dry humor. No makeover, no smoothing the skin. Preserve the gritty hand-inked fine hatching, textured oil illustration with a restrained graphic novel influence. Keep the existing muted palette, amount of detail and optical clarity of the reference. No titles, type, border, watermarks or callouts.",
+      "notes": "One hand holds the rope. A single bee rests on the raised finger.",
+      "status": "PROPOSED",
+      "sha256": "d2b7bb5a1cc6d878f9ee75cd52ced23662083f633cc035a7bf422819208b8c66"
+    },
+    {
+      "file": "Masters/Birute-Front-T.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Full-height T-pose",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "SQUARE single front T-pose isolated on transparent alpha. Keep her EXACTLY facing forward, upright, both arms outstretched straight and horizontal from shoulders to fingertips with hands palm down. Both hands in full view, all fingertips, the top of the headcloth and both shoe soles entirely in frame with a little breathing room on all sides. Preserve original costume from the neck down, two square mends, sash, cuffs, absence of equipment. No bees, no hive, no rope. No ground or shadow, no outline.\nMake a precise, almost invisible production revision of this same illustration of Beekeeper Birutė, an older medieval Lithuanian woman in her late sixties. Preserve the reference painting’s exact composition, lighting, poses, proportions, natural anatomy, size and medium, aged skin, wisps of greying hair, deep expressive lines, cheekbones, thin lips, nose and unmistakeable personality. Two subtle local changes only. First, keep the warm ivory flax head kerchief but give the folded outer hem directly above her forehead a SINGLE NARROW band of tiny faded madder-red repeating lozenge stitches woven into the linen, about 5 mm wide in life. Continue the trim along the free ends where visible. The textile is a plain working woman's linen scarf wrapped over the whole head, creased with a small tied knot at the nape and two irregular pointed cloth tails draped behind her ear. Muted brick red thread echoes her cuff embroidery. No ribbons, no bow, no forehead jewelry, no added accessories. Second, soften her facial features VERY SLIGHTLY by relaxing the pinch between her brows and rounding the corner of the jaw just a hair, reducing the deepest crease shadow by one value, preserving her age and the same recognisable weathered, watchful face. Maintain her sharp, skeptical intelligence and dry humor. No makeover, no smoothing the skin. Preserve the gritty hand-inked fine hatching, textured oil illustration with a restrained graphic novel influence. Keep the existing muted palette, amount of detail and optical clarity of the reference. No titles, type, border, watermarks or callouts.",
+      "notes": "The same costume seen from the front without the hive and harness.",
+      "status": "PROPOSED",
+      "sha256": "273111f8998760fe9868273f70436998397c97c6d68f289b8c3f8999dfb62132"
+    },
+    {
+      "file": "Masters/Birute-Expressions.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Four dialogue expressions",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Keep the exact SQUARE 1:1 contact sheet, four distinct square head portraits aligned on a two by two grid with no margins, exactly meeting at the canvas midlines with no rules or gutters. Preserve the varied angles, acting, framing and identity in the four paintings and add the same delicate red embroidered edging to the same headcloth in all four. Keep upper left wary squint to our left, upper right one raised eyebrow and faint crooked smile looking to our right, lower left angry urgent shouted warning in near profile with open mouth, lower right eyes closed chin down in mourning. Behind them the same dark rainy oak branches, the same costume and straw hive. No hands, no insects.\nMake a precise, almost invisible production revision of this same illustration of Beekeeper Birutė, an older medieval Lithuanian woman in her late sixties. Preserve the reference painting’s exact composition, lighting, poses, proportions, natural anatomy, size and medium, aged skin, wisps of greying hair, deep expressive lines, cheekbones, thin lips, nose and unmistakeable personality. Two subtle local changes only. First, keep the warm ivory flax head kerchief but give the folded outer hem directly above her forehead a SINGLE NARROW band of tiny faded madder-red repeating lozenge stitches woven into the linen, about 5 mm wide in life. Continue the trim along the free ends where visible. The textile is a plain working woman's linen scarf wrapped over the whole head, creased with a small tied knot at the nape and two irregular pointed cloth tails draped behind her ear. Muted brick red thread echoes her cuff embroidery. No ribbons, no bow, no forehead jewelry, no added accessories. Second, soften her facial features VERY SLIGHTLY by relaxing the pinch between her brows and rounding the corner of the jaw just a hair, reducing the deepest crease shadow by one value, preserving her age and the same recognisable weathered, watchful face. Maintain her sharp, skeptical intelligence and dry humor. No makeover, no smoothing the skin. Preserve the gritty hand-inked fine hatching, textured oil illustration with a restrained graphic novel influence. Keep the existing muted palette, amount of detail and optical clarity of the reference. No titles, type, border, watermarks or callouts.",
+      "notes": "Clockwise from top left, vigilance, approval, loss and warning.",
+      "status": "PROPOSED",
+      "sha256": "6d27b394caba4f5dc519e17901ceea2eae6f743a50dce38a0991a9b942c77bdd"
+    },
+    {
+      "file": "Masters/1-Vigilance.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Dialogue · Vigilance",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Birute-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "f9e3b688413a61825badefc2c3e84e7a8085c44d950da7ee38d05855dda6b850"
+    },
+    {
+      "file": "Masters/2-Approval.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Dialogue · Approval",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Birute-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "1362df1e37e9bc2bd5313ca5855492a0890b66cde250527ac28a32c046adf798"
+    },
+    {
+      "file": "Masters/3-Warning.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Dialogue · Warning",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Birute-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "fc89003c7309acbe47903774f1518c619a6474d48fd27b59e127f5202b90172d"
+    },
+    {
+      "file": "Masters/4-Loss.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Dialogue · Loss",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Birute-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "989214b6d554f424aee2860597cf14690075eeed515b2dade83c42eda67fb101"
+    },
+    {
+      "file": "Gameplay/Birute-72.png",
+      "subject": "Beekeeper Birutė",
+      "view": "All poses · 8 columns and 9 rows",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "Transparent pixel art drawn on the B grid with new figure, facial, cloth and hand drawings.",
+      "status": "PROPOSED",
+      "sha256": "0b9584c21d3d63314baeef51ce17ba8efe06fa612ac598c3d252a3a9519be31a"
+    },
+    {
+      "file": "Gameplay/Birute-72.json",
+      "subject": "Beekeeper Birutė",
+      "view": "Pose map",
+      "size": null,
+      "prompt": null,
+      "notes": "Zero-based rectangles and local anchors. Timing is for review only.",
+      "status": "PROPOSED",
+      "sha256": "b2d1077d8ab8b3908d07f5cc26950e33071087356be9b069dfe47722e1b9b4c9"
+    },
+    {
+      "file": "Gameplay/idle.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Idle · 4 poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "A small bee lifts off her finger as her brow rises.",
+      "status": "PROPOSED",
+      "sha256": "db38c4c411aa0e544b620c20e07dafca3132848684e73ac741f071dbe712f02e"
+    },
+    {
+      "file": "Gameplay/walk.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Walk · 8 poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "Two alternating steps with movement in the sash, straw hive and hem.",
+      "status": "PROPOSED",
+      "sha256": "6222f6eaada85667cdafdc7378098c7fceda7960147ba7b108675a701c967601"
+    },
+    {
+      "file": "Gameplay/attacks.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Attack reference · 5 columns and 12 rows",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "One action per row. Hammer Blow, Boat Pole Sweep, Spear Thrust, Pitchfork, Hunting Bow, Rain Jar, Sutartinė, Aukuras, Angry Swarm, Omens, Evil Eye, Wake Drum.",
+      "status": "PROPOSED",
+      "sha256": "1efda1af7b0ddcca9bb0cfa43067e9cf7d3d645f6138be5b09b22ed6cae4ca97"
+    },
+    {
+      "file": "Gameplay/figure.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Attack base layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Includes the hand and finger shapes for each action.",
+      "status": "PROPOSED",
+      "sha256": "a1dea219c36aa0ee5daf70144e53f2a13286ceedc9331c6966582e5ebfe5a7eb"
+    },
+    {
+      "file": "Gameplay/gear.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Fitted prop layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Hand gaps match figure.png. Every composite was verified against attacks.png.",
+      "status": "PROPOSED",
+      "sha256": "40e7e06c3f82cd62bc3ff1ebff26734cd00accaa47f36fc3f3dff9be85a1eaf8"
+    }
+  ]
+}

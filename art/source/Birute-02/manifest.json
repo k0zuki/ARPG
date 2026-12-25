@@ -1,0 +1,100 @@
+{
+  "order": "Director request · Apply headcloth study 03 and slightly soften Birutė’s facial features throughout the artbook and gameplay sprites.",
+  "status": "PROPOSED",
+  "subject": "Beekeeper Birutė",
+  "definingFeature": "APPROVED · Option 03, a tied linen headcloth with red stitching and slightly softer features. The individual renderings are PROPOSED.",
+  "sourceRevision": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "artbook": "art/concepts/Birute-Artbook-02",
+  "usage": "The current renderer already draws a skep in her hand for swarm. Use Birute-40.png in the keeper row at y = 160. For the other weapons, the optional Birute-40-Carry.png puts the hive on her back. Switching strips by weapon needs integration. For a single static row, the full actors.png uses the swarm body. Prefer the strips if other heroes have changed since the previous atlas. The 72-pose sheets use the larger artbook scale.",
+  "originalAtlasSha256": "7d49a080d1e411a55da5df6b800802de65f9e9fcb362ca0c716f617ab1f1b235",
+  "previousAtlas": {
+    "revision": "f50a59e3d3c67504a56bd1308eb0ca8d2a5e71f3",
+    "path": "art/source/Birute-01/actors.png",
+    "sha256": "b37bed5740ac13d2629341332ecfb952af507dfabb3fa39dc7dfa25ab98fae80"
+  },
+  "originalPortraitSha256": "84c6c3ca0f6573fdac3ae165216ef2dd924bf9aad64e039bd60d2f78dc2652a6",
+  "portrait": "05-Birute.png is the new selection portrait for MonoGame/Game/Assets/Oak. It matches the second edition cover painting.",
+  "actor": "keeper",
+  "row": 4,
+  "size": 40,
+  "pivot": [
+    20,
+    36
+  ],
+  "hand": [
+    [
+      28,
+      23
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      32,
+      20
+    ],
+    [
+      29,
+      24
+    ],
+    [
+      28,
+      22
+    ]
+  ],
+  "items": [
+    {
+      "file": "actors.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Ten rows of five frames",
+      "size": [
+        200,
+        400
+      ],
+      "prompt": null,
+      "notes": "Only row 4 changes from the previous atlas. Relative to the listed main revision, row 2 retains Skirgaila’s rope and satchel, and row 3 retains Krivis’s revised figure.",
+      "status": "PROPOSED",
+      "sha256": "2c2384ae44e1b4869aa4667ce994c9f213a802b3c9e44949add5ceb989642d53"
+    },
+    {
+      "file": "Birute-40.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Ready, lift, contact, follow-through and recovery",
+      "size": [
+        200,
+        40
+      ],
+      "prompt": null,
+      "notes": "Five 40 × 40 cells without a back load for use with the existing handheld skep. Her head shifts back in the lift so the skep clears her eye.",
+      "status": "PROPOSED",
+      "sha256": "fdbc1f79d1355ec6ccb5a67e483ea4c8d75aa8b2398cee91a24bd3c06168f75b"
+    },
+    {
+      "file": "Birute-40-Carry.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Same five poses with the skep on her back",
+      "size": [
+        200,
+        40
+      ],
+      "prompt": null,
+      "notes": "For use with weapons other than Angry Swarm. Both strips use the existing keeper pivot and hand points.",
+      "status": "PROPOSED",
+      "sha256": "56ac082fef20fb268a0cecc93b5e3615fe32dd360c3f5ddc14ccfb40ab53656e"
+    },
+    {
+      "file": "05-Birute.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Revised selection portrait",
+      "size": [
+        1672,
+        941
+      ],
+      "prompt": "Landscape 16:9 woodland portrait painting of her studying the one bee on her extended finger. Keep all of the rainy forest apiary to the left half, the bee at centre, her face and the single straw skep to the right exactly as supplied. No smile. Keep both of her hands, their anatomy and the gesture unchanged.\nMake a precise, almost invisible production revision of this same illustration of Beekeeper Birutė, an older medieval Lithuanian woman in her late sixties. Preserve the reference painting’s exact composition, lighting, poses, proportions, natural anatomy, size and medium, aged skin, wisps of greying hair, deep expressive lines, cheekbones, thin lips, nose and unmistakeable personality. Two subtle local changes only. First, keep the warm ivory flax head kerchief but give the folded outer hem directly above her forehead a SINGLE NARROW band of tiny faded madder-red repeating lozenge stitches woven into the linen, about 5 mm wide in life. Continue the trim along the free ends where visible. The textile is a plain working woman's linen scarf wrapped over the whole head, creased with a small tied knot at the nape and two irregular pointed cloth tails draped behind her ear. Muted brick red thread echoes her cuff embroidery. No ribbons, no bow, no forehead jewelry, no added accessories. Second, soften her facial features VERY SLIGHTLY by relaxing the pinch between her brows and rounding the corner of the jaw just a hair, reducing the deepest crease shadow by one value, preserving her age and the same recognisable weathered, watchful face. Maintain her sharp, skeptical intelligence and dry humor. No makeover, no smoothing the skin. Preserve the gritty hand-inked fine hatching, textured oil illustration with a restrained graphic novel influence. Keep the existing muted palette, amount of detail and optical clarity of the reference. No titles, type, border, watermarks or callouts.",
+      "notes": "Full woodland apiary painting with the red-edged headcloth from study 03.",
+      "status": "PROPOSED",
+      "sha256": "696dfb4b9abdeec87e5856e852fda505e52bded43efa1fa254e6ba0741a4f556"
+    }
+  ]
+}

@@ -1,0 +1,1384 @@
+{
+  "order": "Director request · Finish the full set of weapons and rites",
+  "subject": "Weapons & rites · Armoury I",
+  "status": "PROPOSED",
+  "selected": "APPROVED for visual reference · Herkus B with the combat hammer. The new equipment studies, pose timing and game use remain proposed.",
+  "scope": "Twelve base actions. Herkus demonstrates the grip for every prop. Character associations follow starting skills. Jar and drum have no exclusive starter. Other bodies, effects from supports, animation transitions, damage timing and production files are outside this study.",
+  "sources": {
+    "main": "ef93a512b0502f7709219d9154c3ecb80af498a8",
+    "actions": "MonoGame/Core/Oak/balance.json",
+    "atlas": "MonoGame/Game/Assets/Oak/atlas.json",
+    "originalSheets": [
+      "art/concepts/Arms/oak.png",
+      "art/concepts/Arms/ash.png",
+      "art/concepts/Arms/rye.png"
+    ],
+    "previous": {
+      "revision": "2bc7de50384fa120a93975bce82d5e75c709a9d2",
+      "folder": "art/concepts/Arms/Hammer-01",
+      "use": "Carry over the hammer and corrected ash bow paintings and both icon sizes unchanged. The early bow on the four-item sheet is obsolete."
+    },
+    "herkus": {
+      "revision": "7995377ba550e09f96a37cef84a6f484e648ecee",
+      "body": "art/concepts/Herkus-Scale-01/Sprites/B-Combat.png"
+    },
+    "handling": {
+      "revision": "239d9c1dc6a064088d01ba0cd9d5727a6a685006",
+      "attacks": "art/concepts/Herkus-Artbook-01/Gameplay/attacks.png",
+      "use": "Retain B poses, separate the equipment layers, align the trim on the pole, drum and jar with the paintings, and pin the brooch to the chest. The rows here follow the game weapon atlas."
+    },
+    "splitOak": "Staged at tile (100, 68) using the existing Split Oak study and the floor, vegetation and unit sheets. Light and enemy positions are illustrative. No live captures."
+  },
+  "directions": [
+    "Select an object on page one of the PDF to open its plate. Select the upper left heading to return. Review the final plate at 100% in the PNG to see the crowded scene at one screen pixel per source pixel.",
+    "The painted and pixel views have different purposes. The inventory icons accent the working ends. Use the poses to judge reach, grip and motion. Do not copy the existing weapon rotations onto these drawings.",
+    "The body fits an 80 × 80 frame in a 160 × 112 cell. Align the foot pivot to (64,96). Use nearest neighbour. Each row has five drawings. See Poses/grips.json for pose names, anchor points and preview intervals.",
+    "Use Whole for the isolated object. Held has gaps for the fingers. Held over Herkus in the same cell reproduces Equipped exactly. For another character, redraw the hand mask to fit the new grip. Do not stack Whole and Held.",
+    "The string faces the archer. Mirror the complete bow pose with the arrow. The loose arrow and airborne jar are part of the corresponding prop frames. The jar leaves the hand on frame three, is in flight on four and is out of frame on five. The brooch stays pinned through the song.",
+    "One illustrated prop per master. The source paintings retain the original PNG dimensions. Any dimensions given for the PDF are in points. Coordinates for sprites are pixels from the top left.",
+    "UNDECIDED · Final sign-off for each item, runtime layering, character-specific exceptions, and the timing of strikes and releases."
+  ],
+  "index": [
+    {
+      "id": "song",
+      "name": "Ribbon brooch",
+      "action": "Sutartinė",
+      "association": "Vaidilutė",
+      "art": "Art/song.png",
+      "plate": "Plates/01-song.png",
+      "icon32": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "icon64": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "poseRow": 0,
+      "method": "Chest pin",
+      "handling": "Keep the brooch on the chest and leave both hands free."
+    },
+    {
+      "id": "hammer",
+      "name": "Smith’s hammer",
+      "action": "Hammer Blow",
+      "association": "Herkus the Smith",
+      "art": "Art/hammer.png",
+      "plate": "Plates/02-hammer.png",
+      "icon32": [
+        32,
+        0,
+        32,
+        32
+      ],
+      "icon64": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "poseRow": 1,
+      "method": "One hand",
+      "handling": "Grip below the red binding and let the head fall past the fist."
+    },
+    {
+      "id": "sweep",
+      "name": "Ferry pole",
+      "action": "Boat Pole Sweep",
+      "association": "Ferryman Skirgaila",
+      "art": "Art/sweep.png",
+      "plate": "Plates/03-sweep.png",
+      "icon32": [
+        64,
+        0,
+        32,
+        32
+      ],
+      "icon64": [
+        128,
+        0,
+        64,
+        64
+      ],
+      "poseRow": 2,
+      "method": "Two hands",
+      "handling": "Keep both hands on the shaft as the blade crosses the body."
+    },
+    {
+      "id": "altar",
+      "name": "Offering bowl",
+      "action": "Aukuras",
+      "association": "Krivis",
+      "art": "Art/altar.png",
+      "plate": "Plates/04-altar.png",
+      "icon32": [
+        96,
+        0,
+        32,
+        32
+      ],
+      "icon64": [
+        192,
+        0,
+        64,
+        64
+      ],
+      "poseRow": 3,
+      "method": "Two hands",
+      "handling": "Support the foot with both hands. The embers rise as the bowl lifts."
+    },
+    {
+      "id": "swarm",
+      "name": "Straw skep",
+      "action": "Angry Swarm",
+      "association": "Beekeeper Birutė",
+      "art": "Art/swarm.png",
+      "plate": "Plates/05-swarm.png",
+      "icon32": [
+        0,
+        32,
+        32,
+        32
+      ],
+      "icon64": [
+        0,
+        64,
+        64,
+        64
+      ],
+      "poseRow": 4,
+      "method": "Two hands",
+      "handling": "Lift at the base with the flight hole facing out."
+    },
+    {
+      "id": "spear",
+      "name": "Leaf spear",
+      "action": "Spear Thrust",
+      "association": "Vingaudas the Guardian",
+      "art": "Art/spear.png",
+      "plate": "Plates/06-spear.png",
+      "icon32": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "icon64": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "poseRow": 5,
+      "method": "Two hands",
+      "handling": "Drive the shaft through the forward hand in a straight line."
+    },
+    {
+      "id": "omen",
+      "name": "Bone lots",
+      "action": "Omens",
+      "association": "Seer Rimgaila",
+      "art": "Art/omen.png",
+      "plate": "Plates/07-omen.png",
+      "icon32": [
+        64,
+        32,
+        32,
+        32
+      ],
+      "icon64": [
+        128,
+        64,
+        64,
+        64
+      ],
+      "poseRow": 6,
+      "method": "One hand",
+      "handling": "Grip the bound ends. Leave all three tips clear of the fingers."
+    },
+    {
+      "id": "bow",
+      "name": "Ash bow",
+      "action": "Hunting Bow",
+      "association": "The Huntress Austėja",
+      "art": "Art/ash-bow.png",
+      "plate": "Plates/08-bow.png",
+      "icon32": [
+        96,
+        32,
+        32,
+        32
+      ],
+      "icon64": [
+        192,
+        64,
+        64,
+        64
+      ],
+      "poseRow": 7,
+      "method": "Bow and string",
+      "handling": "Keep the string nearest the archer. Mirror the arrow with the whole pose."
+    },
+    {
+      "id": "eye",
+      "name": "Thorn spindle",
+      "action": "Evil Eye",
+      "association": "Ragana",
+      "art": "Art/eye.png",
+      "plate": "Plates/09-eye.png",
+      "icon32": [
+        0,
+        64,
+        32,
+        32
+      ],
+      "icon64": [
+        0,
+        128,
+        64,
+        64
+      ],
+      "poseRow": 8,
+      "method": "One hand",
+      "handling": "Hold the bare end. Let the loose thread lag behind the wrist."
+    },
+    {
+      "id": "fork",
+      "name": "Two-tined fork",
+      "action": "Pitchfork",
+      "association": "Butautas of the Village",
+      "art": "Art/fork.png",
+      "plate": "Plates/10-fork.png",
+      "icon32": [
+        32,
+        64,
+        32,
+        32
+      ],
+      "icon64": [
+        64,
+        128,
+        64,
+        64
+      ],
+      "poseRow": 9,
+      "method": "Two hands",
+      "handling": "Push low with both hands and lift the tines together."
+    },
+    {
+      "id": "jar",
+      "name": "Rain jar",
+      "action": "Rain Jar",
+      "association": "Shared",
+      "art": "Art/jar.png",
+      "plate": "Plates/11-jar.png",
+      "icon32": [
+        64,
+        64,
+        32,
+        32
+      ],
+      "icon64": [
+        128,
+        128,
+        64,
+        64
+      ],
+      "poseRow": 10,
+      "method": "Thrown",
+      "handling": "Cradle, lift and release. The jar leaves the hand on the third pose."
+    },
+    {
+      "id": "drum",
+      "name": "Hide drum",
+      "action": "Wake Drum",
+      "association": "Shared",
+      "art": "Art/drum.png",
+      "plate": "Plates/12-drum.png",
+      "icon32": [
+        96,
+        64,
+        32,
+        32
+      ],
+      "icon64": [
+        192,
+        128,
+        64,
+        64
+      ],
+      "poseRow": 11,
+      "method": "Frame and stick",
+      "handling": "Brace the frame with one hand and strike with the other."
+    }
+  ],
+  "items": [
+    {
+      "file": "Weapons-and-Rites.pdf",
+      "subject": "Weapons & rites · Armoury I",
+      "view": "Artbook · 14 landscape pages",
+      "size": [
+        720,
+        450
+      ],
+      "prompt": null,
+      "notes": "Index, twelve object studies and the staged forest comparison. Internal navigation and bookmarks.",
+      "status": "PROPOSED",
+      "sha256": "b2367382b32259eaeb369aac37c22781afe22e2275670be2e2a7920d4720e805"
+    },
+    {
+      "file": "Plates/00-Armoury.png",
+      "subject": "Weapons & rites · Armoury I",
+      "view": "Illustrated index",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Twelve paintings alongside the matching small inventory icons.",
+      "status": "PROPOSED",
+      "sha256": "72dc5dea57b5947238fa0bc3653a1f7b3ae969bab695486bf3f34f31b728bf9d"
+    },
+    {
+      "file": "Icons/Armoury-32.png",
+      "subject": "Weapons & rites · Armoury I",
+      "view": "32 px inventory atlas",
+      "size": [
+        128,
+        96
+      ],
+      "prompt": null,
+      "notes": "Four columns and three rows. Read left to right, then down. Transparent, with no interpolation.",
+      "status": "PROPOSED",
+      "sha256": "fc20d3d6efde31fdb19b81b430ea6205bf7975b0551a482e0e5eb6cafe6364bc"
+    },
+    {
+      "file": "Icons/Armoury-64.png",
+      "subject": "Weapons & rites · Armoury I",
+      "view": "64 px inventory atlas",
+      "size": [
+        256,
+        192
+      ],
+      "prompt": null,
+      "notes": "Four columns and three rows. Read left to right, then down. Transparent, with no interpolation.",
+      "status": "PROPOSED",
+      "sha256": "74c2a8f40df025f90f577fe30fa05ba906f815264d1ce16e2396fbea08d6ad1c"
+    },
+    {
+      "file": "Plates/01-song.png",
+      "subject": "Ribbon brooch",
+      "view": "Study 01 · Sutartinė",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "A single bronze pin crosses the open ring. The loose ends of the wool move with each breath. Keep the brooch on the chest and leave both hands free.",
+      "status": "PROPOSED",
+      "sha256": "95873dc11d6837668cb96530c61c90a406b7112e1f0abf2275443e731bad6c43"
+    },
+    {
+      "file": "Art/song.png",
+      "subject": "Ribbon brooch",
+      "view": "Transparent painting · Coiled bronze and Madder wool",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Make ONE exceptional, isolated game inventory prop painting on a transparent ground. Supplied reference is a four-item concept sheet. Re-illustrate and refine ONLY the TOP LEFT object, the penannular bronze BROOCH of a Baltic singer. Preserve that beautiful open circular bronze horseshoe shape with exactly two inward coiled spiral terminals which curl toward each other across a narrow gap above. One functional diagonal straight bronze pin fixed by a loop around the right shoulder crosses the opening, goes under a fold of cloth, and protrudes on the lower left. Two frayed short madder-red wool ribbon tails tucked around the lower left arm of the ring, woven small cream lozenges at the ends. One simple eight-ray sun punch on the lower right metal. Tarnished golden bronze with charcoal pits, subtle traces of green verdigris in the recesses. Heavier, irregular metal with a few almost white edge highlights. Frame close, nearly frontal as in source. Square format. A single object composition, using nearly the entire canvas and a small clear 5% safety margin ON ALL SIDES. ABSOLUTELY NO OTHER QUADRANTS or other items from the source sheet in the output. Preserve this project's dark grounded medieval Lithuanian aesthetic. Old everyday materials handled for years, realistic historic craft, tactile imperfections, thin dark edges like a painstakingly inked, hand painted eastern European graphic novel illustration. Clear, beautiful graphic silhouette and strong light-dark separation even at a very small size. One rake of cold daylight from upper left, restrained warm reflection in shadow. No bloom, aura, fantasy filigree, special effects or floating particles. No character, no hands, no display stand, no scenery or ground shadow, no label, no writing, no caption, no border or framing, no swastikas. High resolution non-pixel painted master, straight alpha transparent cutout, fully visible.",
+      "notes": "New study. A single bronze pin crosses the open ring. The loose ends of the wool move with each breath.",
+      "status": "PROPOSED",
+      "sha256": "a694094e52825a02596d28d2cad3fa2de6a9107288a4c26ff4c1c51718235c39"
+    },
+    {
+      "file": "Icons/song-32.png",
+      "subject": "Ribbon brooch",
+      "view": "Inventory · 32 px",
+      "size": [
+        32,
+        32
+      ],
+      "prompt": null,
+      "notes": "Pixel art drawn on a native grid. Compare with Art/song.png.",
+      "status": "PROPOSED",
+      "sha256": "6ba4f486884bf38940d1fff3f2b613064bdc15c1a89030604ab461d55db0444b"
+    },
+    {
+      "file": "Icons/song-64.png",
+      "subject": "Ribbon brooch",
+      "view": "Inventory · 64 px",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": null,
+      "notes": "Pixel art drawn on a native grid. Compare with Art/song.png.",
+      "status": "PROPOSED",
+      "sha256": "6d7ec05030aae1a7dd6473ac75596bf5bd2064005ae6f44ae8091e9534c5492a"
+    },
+    {
+      "file": "Poses/Strips/song-whole.png",
+      "subject": "Ribbon brooch",
+      "view": "Five poses · whole",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Breathe / Gather / Call / Answer / Fall quiet. Unmasked for silhouette checks.",
+      "status": "PROPOSED",
+      "sha256": "8cd86794d68b7302adfd19fbd8e1170e950cfce5d29139c3a0114829ffc7cd9a"
+    },
+    {
+      "file": "Poses/Strips/song-held.png",
+      "subject": "Ribbon brooch",
+      "view": "Five poses · held",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Breathe / Gather / Call / Answer / Fall quiet. Use over the matching Herkus row.",
+      "status": "PROPOSED",
+      "sha256": "21c803dd6f34897c03588edb11429479ae3c7e45c7ed0ac755c06cbeab975abb"
+    },
+    {
+      "file": "Plates/02-hammer.png",
+      "subject": "Smith’s hammer",
+      "view": "Study 02 · Hammer Blow",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Three punch marks sit on the cheek. The broad striking face catches the light before the narrow peen. Grip below the red binding and let the head fall past the fist.",
+      "status": "PROPOSED",
+      "sha256": "54e38b87eb7625899736bea10f779feabf0cf91e51763b742a663ac9ceb060e8"
+    },
+    {
+      "file": "Art/hammer.png",
+      "subject": "Smith’s hammer",
+      "view": "Transparent painting · Forged iron and Ash and leather",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Create ONE beautiful isolated game inventory prop painting on a transparent background. A single medieval Lithuanian blacksmith's hammer, as the master prop for Herkus. Use the hammer in the attached image of the blacksmith for the heavy weathered pitted iron head and amber glint and the small prop at position 02 in the supplied arsenal sheet for the exact DIAGONAL orientation and whole form. Only the single hammer should be present. No character, no hand, no letters, no environment, no shadow under the object, no border, no labels, no vignettes or effects. Square asset canvas. The handle butt is at lower left and rises at 45 degrees up-right to the head at upper right. Its head is set EXACTLY perpendicular to the handle and runs diagonally from the TOP LEFT thin cross peen to the LOWER RIGHT broad blunt striking face. Show the top, side and a hint of the striking face in three-quarter view. Leave enough margins to fit the complete hammer inside the square canvas.\nAn utterly believable workman's one-hand forging hammer inherited and used for generations, brutal simple silhouette. Compact, heavy, slightly asymmetric iron head, with a square, battered, chamfered bright-edged face, a chunky center and a short tapered wedge cross-peen opposite. NO claw, no spike, no axe, no modern fixtures. The eye is wedged to a short stout ash handle. The head spans slightly under half the overall tool length. It is the hero of the illustration. Deep iron blue-black fire scale, moonlight catching worn silver facets along the upper ridge, three tiny punched dimples in a triangle in the cheek as a maker's mark. Tiny rust pits and a little reflected warm forge light on the lower bevel. A bare honey darkened ash wood handle with tactile split and stained wood grain, with worn dark umber overlapping leather wrapping on the bottom third, fastened at the upper end of the leather grip with only TWO turns of faded deep madder red linen thread for easy recognition, bare wooden pommel. No loose ribbons. No jewels, no runes, no fantasy embellishments. Draw with exceptional fidelity as a sober Eastern European dark historical graphic novel, fine black hand-inked contours, dry brush crosshatching in the darks, strongly grouped angular painted planes of light, muted earthy ochre and charcoal. Tactile, weather-beaten, almost realistic comic art. Keep a crisp outer ink silhouette. The material textures and sculptural form must read well both close up and reduced.",
+      "notes": "Carried over unchanged. Three punch marks sit on the cheek. The broad striking face catches the light before the narrow peen.",
+      "status": "PROPOSED",
+      "sha256": "c22a928c05833d76b3ad484faf4327904da4378208d7e731af175f1b7540fc80"
+    },
+    {
+      "file": "Icons/hammer-32.png",
+      "subject": "Smith’s hammer",
+      "view": "Inventory · 32 px",
+      "size": [
+        32,
+        32
+      ],
+      "prompt": null,
+      "notes": "Retained from the revised hammer and bow study.",
+      "status": "PROPOSED",
+      "sha256": "3d645a828b6b20cbb11aef4e6073e781da086516e3c7e127da187f5687f259c9"
+    },
+    {
+      "file": "Icons/hammer-64.png",
+      "subject": "Smith’s hammer",
+      "view": "Inventory · 64 px",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": null,
+      "notes": "Retained from the revised hammer and bow study.",
+      "status": "PROPOSED",
+      "sha256": "efb50872b989a10f88734fc6e8482114888f6973f18a8bd168b1ad5f313ab226"
+    },
+    {
+      "file": "Poses/Strips/hammer-whole.png",
+      "subject": "Smith’s hammer",
+      "view": "Five poses · whole",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Raise / Load / Drive / Strike / Return. Unmasked for silhouette checks.",
+      "status": "PROPOSED",
+      "sha256": "e7ba85651951f41b9888b3fd3c5e0a79259d74fd9ced335b8b669d2c2760a27b"
+    },
+    {
+      "file": "Poses/Strips/hammer-held.png",
+      "subject": "Smith’s hammer",
+      "view": "Five poses · held",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Raise / Load / Drive / Strike / Return. Use over the matching Herkus row.",
+      "status": "PROPOSED",
+      "sha256": "74facec77b8fb974c49923f11782cbce8cfb70db3dd2cffd4865a14999d77bdd"
+    },
+    {
+      "file": "Plates/03-sweep.png",
+      "subject": "Ferry pole",
+      "view": "Study 03 · Boat Pole Sweep",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "A dark ferrule sits at the neck of the paddle. A loop of hemp and a short red tie hang clear of the grip. Keep both hands on the shaft as the blade crosses the body.",
+      "status": "PROPOSED",
+      "sha256": "a202736854192f09e02c02d8bf622816453c505d57298cc3f390afb20774b424"
+    },
+    {
+      "file": "Art/sweep.png",
+      "subject": "Ferry pole",
+      "view": "Transparent painting · Wet timber and Hemp loop",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Make ONE exceptional, isolated game inventory prop painting on a transparent ground. Supplied reference is a four-item concept sheet. Re-illustrate and refine ONLY the BOTTOM LEFT object, the whole long wooden FERRY POLE of a Lithuanian river ferryman. Please EXTEND the end beyond its plain dark iron ferrule into a slim flattened slightly wider water-worn paddle blade at its upper right, in keeping with the later in-game design. Entire single straight wooden shaft with weathered visible grain, runs diagonally from the rounded heel in the lower left of the canvas to the slim straight-sided flat blade in the upper right, a narrow punt pole which doubles as an oar. Slim, utilitarian, ash wood with darkened endgrain, a narrow worn iron collar at the transition into the short blade. Near this collar is a small knot of hemp rope with a hanging loop and a short frayed dark red ribbon tied only there. Make sure BOTH ends fully visible. No spearpoint. Square format. A single object composition, using nearly the entire canvas and a small clear 5% safety margin ON ALL SIDES. ABSOLUTELY NO OTHER QUADRANTS or other items from the source sheet in the output. Preserve this project's dark grounded medieval Lithuanian aesthetic. Old everyday materials handled for years, realistic historic craft, tactile imperfections, thin dark edges like a painstakingly inked, hand painted eastern European graphic novel illustration. Clear, beautiful graphic silhouette and strong light-dark separation even at a very small size. One rake of cold daylight from upper left, restrained warm reflection in shadow. No bloom, aura, fantasy filigree, special effects or floating particles. No character, no hands, no display stand, no scenery or ground shadow, no label, no writing, no caption, no border or framing, no swastikas. High resolution non-pixel painted master, straight alpha transparent cutout, fully visible.",
+      "notes": "New study. A dark ferrule sits at the neck of the paddle. A loop of hemp and a short red tie hang clear of the grip.",
+      "status": "PROPOSED",
+      "sha256": "d0f45892d172468b9dda60ed986eaeff095f8a6ff780483850959b0ea3a0b097"
+    },
+    {
+      "file": "Icons/sweep-32.png",
+      "subject": "Ferry pole",
+      "view": "Inventory · 32 px",
+      "size": [
+        32,
+        32
+      ],
+      "prompt": null,
+      "notes": "Pixel art drawn on a native grid. Compare with Art/sweep.png.",
+      "status": "PROPOSED",
+      "sha256": "1b7535b727152625dbf7cbfe4e0e020aeea12823f304f02eef4f5cc2a37c021c"
+    },
+    {
+      "file": "Icons/sweep-64.png",
+      "subject": "Ferry pole",
+      "view": "Inventory · 64 px",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": null,
+      "notes": "Pixel art drawn on a native grid. Compare with Art/sweep.png.",
+      "status": "PROPOSED",
+      "sha256": "65aba3c1bf341fb708090780bbd747f8c38d510209496182a5023b6d85d16113"
+    },
+    {
+      "file": "Poses/Strips/sweep-whole.png",
+      "subject": "Ferry pole",
+      "view": "Five poses · whole",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Plant / Coil / Sweep / Carry / Return. Unmasked for silhouette checks.",
+      "status": "PROPOSED",
+      "sha256": "87078c46c67c3ae6247a6d7541f59e4f53dfc21fc41331795abbe8258c8364ea"
+    },
+    {
+      "file": "Poses/Strips/sweep-held.png",
+      "subject": "Ferry pole",
+      "view": "Five poses · held",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Plant / Coil / Sweep / Carry / Return. Use over the matching Herkus row.",
+      "status": "PROPOSED",
+      "sha256": "c26042609463562e5ea9ef9b0c0fef8ab639f646ecb4fcf59ed2be0116b80244"
+    },
+    {
+      "file": "Plates/04-altar.png",
+      "subject": "Offering bowl",
+      "view": "Study 04 · Aukuras",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "A band of stamped triangles follows the lip. Black ash surrounds a few points of live fire. Support the foot with both hands. The embers rise as the bowl lifts.",
+      "status": "PROPOSED",
+      "sha256": "4f1cff8a9ae9bcbc0beb649ebbbb14610959b71a39d4b7fb50389d0179c51cfa"
+    },
+    {
+      "file": "Art/altar.png",
+      "subject": "Offering bowl",
+      "view": "Transparent painting · Sooted bronze and Live coals",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Make ONE exceptional, isolated game inventory prop painting on a transparent ground. Supplied reference is a four-item concept sheet. Re-illustrate and refine ONLY the BOTTOM RIGHT object, a low patinated bronze OFFERING BOWL / Aukuras for a Baltic keeper of the sacred flame. Chest-height view slightly from above, exactly as shown in the lower right. The bronze is ancient warm dark ochre with verdigris deep in worn fluting, soot on underside, a rounded lip with touches of pale gold, a narrow band of incised repeating open triangles below lip, and one short integral foot with three arched cutouts. A nest of charred twigs and flecks of muted vermilion and carmine live coals resting in black ash, a single faint thin wispy curl of blue-grey smoke, no flames. Restrained embers, no magical light. Compact square format. A single object composition, using nearly the entire canvas and a small clear 5% safety margin ON ALL SIDES. ABSOLUTELY NO OTHER QUADRANTS or other items from the source sheet in the output. Preserve this project's dark grounded medieval Lithuanian aesthetic. Old everyday materials handled for years, realistic historic craft, tactile imperfections, thin dark edges like a painstakingly inked, hand painted eastern European graphic novel illustration. Clear, beautiful graphic silhouette and strong light-dark separation even at a very small size. One rake of cold daylight from upper left, restrained warm reflection in shadow. No bloom, aura, fantasy filigree, special effects or floating particles. No character, no hands, no display stand, no scenery or ground shadow, no label, no writing, no caption, no border or framing, no swastikas. High resolution non-pixel painted master, straight alpha transparent cutout, fully visible.",
+      "notes": "New study. A band of stamped triangles follows the lip. Black ash surrounds a few points of live fire.",
+      "status": "PROPOSED",
+      "sha256": "de35689c0495812c042f879bcf74bb1fbb4fc19f35bff2a85fe8a3e26dfe685c"
+    },
+    {
+      "file": "Icons/altar-32.png",
+      "subject": "Offering bowl",
+      "view": "Inventory · 32 px",
+      "size": [
+        32,
+        32
+      ],
+      "prompt": null,
+      "notes": "Pixel art drawn on a native grid. Compare with Art/altar.png.",
+      "status": "PROPOSED",
+      "sha256": "7ceff2fa77ec7808f25fd8f128f34be319dbf2276c5b1c87984c82eb54f9a94b"
+    },
+    {
+      "file": "Icons/altar-64.png",
+      "subject": "Offering bowl",
+      "view": "Inventory · 64 px",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": null,
+      "notes": "Pixel art drawn on a native grid. Compare with Art/altar.png.",
+      "status": "PROPOSED",
+      "sha256": "dd0f1bae91ea027b3c87e0f66198b7a3b8c2fe4357167ed0d45862d6f4d9d5c0"
+    },
+    {
+      "file": "Poses/Strips/altar-whole.png",
+      "subject": "Offering bowl",
+      "view": "Five poses · whole",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Cradle / Lift / Kindle / Offer / Lower. Unmasked for silhouette checks.",
+      "status": "PROPOSED",
+      "sha256": "11819a75c1e1303caad491787747cbd4e4a039e066817403c8c756a31978b45a"
+    },
+    {
+      "file": "Poses/Strips/altar-held.png",
+      "subject": "Offering bowl",
+      "view": "Five poses · held",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Cradle / Lift / Kindle / Offer / Lower. Use over the matching Herkus row.",
+      "status": "PROPOSED",
+      "sha256": "9e2f062f2b4117a76d8a81963a8e3b6849d4247a46ed38a2bf29df99b93069b5"
+    },
+    {
+      "file": "Plates/05-swarm.png",
+      "subject": "Straw skep",
+      "view": "Study 05 · Angry Swarm",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Coiled rye straw forms a low dome. The dark opening must stay visible between the bindings. Lift at the base with the flight hole facing out.",
+      "status": "PROPOSED",
+      "sha256": "db101968d5ec222a59f50ee16c4d969f8e938f791f27ac7fc0bc0902e01235f7"
+    },
+    {
+      "file": "Art/swarm.png",
+      "subject": "Straw skep",
+      "view": "Transparent painting · Rye straw and Binding cord",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Make ONE exceptional, isolated game inventory prop painting on a transparent ground. Supplied reference is a four-item concept sheet. Re-illustrate and refine ONLY the TOP LEFT object, one medieval Baltic beekeeper’s traditional STRAW SKEP. Keep the low domed beehive made of many concentric horizontal coils of bound weathered golden rye straw with dark fine vertical bindings and plaited rope loop on the very top. Near bottom one open dark small arched flight hole, one or two bees crawling around it, tiny drip of wax near the entrance. Central little straw plaque sewn into the coils with an interrupted red zigzag thread. Keep it handmade and slightly grimy on the lower edges. Square format. A single object composition, using nearly the entire canvas and a small clear 5% safety margin ON ALL SIDES. ABSOLUTELY NO OTHER QUADRANTS or other items from the source sheet in the output. Preserve this project's dark grounded medieval Lithuanian aesthetic. Old everyday materials handled for years, realistic historic craft, tactile imperfections, thin dark edges like a painstakingly inked, hand painted eastern European graphic novel illustration. Clear, beautiful graphic silhouette and strong light-dark separation even at a very small size. One rake of cold daylight from upper left, restrained warm reflection in shadow. No bloom, aura, fantasy filigree, special effects or floating particles. No character, no hands, no display stand, no scenery or ground shadow, no label, no writing, no caption, no border or framing, no swastikas. High resolution non-pixel painted master, straight alpha transparent cutout, fully visible.",
+      "notes": "New study. Coiled rye straw forms a low dome. The dark opening must stay visible between the bindings.",
+      "status": "PROPOSED",
+      "sha256": "60d5439e9fd3b6ba07519d2b538190b05cf185a86c7e0cdeb140f5c44459e250"
+    },
+    {
+      "file": "Icons/swarm-32.png",
+      "subject": "Straw skep",
+      "view": "Inventory · 32 px",
+      "size": [
+        32,
+        32
+      ],
+      "prompt": null,
+      "notes": "Pixel art drawn on a native grid. Compare with Art/swarm.png.",
+      "status": "PROPOSED",
+      "sha256": "165055f5bdda5ce32d18da02cd06d431307ed3ccb454cd7078f8db62ce4a4700"
+    },
+    {
+      "file": "Icons/swarm-64.png",
+      "subject": "Straw skep",
+      "view": "Inventory · 64 px",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": null,
+      "notes": "Pixel art drawn on a native grid. Compare with Art/swarm.png.",
+      "status": "PROPOSED",
+      "sha256": "67e7f353f33d91b950d6f105b144fc0e7f73e74fdc0549460e477df70aa7140d"
+    },
+    {
+      "file": "Poses/Strips/swarm-whole.png",
+      "subject": "Straw skep",
+      "view": "Five poses · whole",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Hold / Lift / Present / Send / Lower. Unmasked for silhouette checks.",
+      "status": "PROPOSED",
+      "sha256": "9188654ca75712c9eefdd2e2d0ebe97b421d848eeaf00ff1c30723533bb31c00"
+    },
+    {
+      "file": "Poses/Strips/swarm-held.png",
+      "subject": "Straw skep",
+      "view": "Five poses · held",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Hold / Lift / Present / Send / Lower. Use over the matching Herkus row.",
+      "status": "PROPOSED",
+      "sha256": "74ded679c3748057c94d411634b5a8957adb90854cf94548c10266b5a66b883b"
+    },
+    {
+      "file": "Plates/06-spear.png",
+      "subject": "Leaf spear",
+      "view": "Study 06 · Spear Thrust",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "A bright ridge divides the leaf blade. Blue cord holds the socket wrap above a short red tassel. Drive the shaft through the forward hand in a straight line.",
+      "status": "PROPOSED",
+      "sha256": "45dc561ef2992387d92510c356b619295e073559deeaf6c821027e6196b070d2"
+    },
+    {
+      "file": "Art/spear.png",
+      "subject": "Leaf spear",
+      "view": "Transparent painting · Forged iron and Blue winding",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Make ONE exceptional, isolated game inventory prop painting on a transparent ground. Supplied reference is a four-item concept sheet. Re-illustrate and refine ONLY the TOP RIGHT object, a Baltic militia LEAF SPEAR. Draw the COMPLETE spear from the lower left corner of the image to the upper right on a diagonal with the entire wooden haft present down to a plain rounded butt. Long, straight ash shaft, roughly four fifths of total length, worn from use. Slender forged iron leaf shaped spearhead with a high polished medial ridge, blackened recesses, little pits and nicks along the cold silver edges. Short steel socket over the shaft. Distinct blue-grey cord winding just below its socket and two short frayed dark madder ties at socket. Keep the beautiful head detailed and eye catching. One straight unbroken slim spear. Square format.  A single object composition, using nearly the entire canvas and a small clear 5% safety margin ON ALL SIDES. ABSOLUTELY NO OTHER QUADRANTS or other items from the source sheet in the output. Preserve this project's dark grounded medieval Lithuanian aesthetic. Old everyday materials handled for years, realistic historic craft, tactile imperfections, thin dark edges like a painstakingly inked, hand painted eastern European graphic novel illustration. Clear, beautiful graphic silhouette and strong light-dark separation even at a very small size. One rake of cold daylight from upper left, restrained warm reflection in shadow. No bloom, aura, fantasy filigree, special effects or floating particles. No character, no hands, no display stand, no scenery or ground shadow, no label, no writing, no caption, no border or framing, no swastikas. High resolution non-pixel painted master, straight alpha transparent cutout, fully visible.",
+      "notes": "New study. A bright ridge divides the leaf blade. Blue cord holds the socket wrap above a short red tassel.",
+      "status": "PROPOSED",
+      "sha256": "298f228842da02c6774487e27a1143e5a087751a25ae595a882d4dcba8f5aeb6"
+    },
+    {
+      "file": "Icons/spear-32.png",
+      "subject": "Leaf spear",
+      "view": "Inventory · 32 px",
+      "size": [
+        32,
+        32
+      ],
+      "prompt": null,
+      "notes": "Pixel art drawn on a native grid. Compare with Art/spear.png.",
+      "status": "PROPOSED",
+      "sha256": "f17e26eadc3dc56970856658ff616486ebe7567e1c942c21007a5c98595c86eb"
+    },
+    {
+      "file": "Icons/spear-64.png",
+      "subject": "Leaf spear",
+      "view": "Inventory · 64 px",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": null,
+      "notes": "Pixel art drawn on a native grid. Compare with Art/spear.png.",
+      "status": "PROPOSED",
+      "sha256": "0f0cad67be62411a4d074908ddc59108d73fd3e07295f01f9e93f5b40df8479c"
+    },
+    {
+      "file": "Poses/Strips/spear-whole.png",
+      "subject": "Leaf spear",
+      "view": "Five poses · whole",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Set / Draw / Thrust / Extend / Withdraw. Unmasked for silhouette checks.",
+      "status": "PROPOSED",
+      "sha256": "484717323a90424195a675fc42fb1a3a01e766a81c0686572c1133219b4c7c0e"
+    },
+    {
+      "file": "Poses/Strips/spear-held.png",
+      "subject": "Leaf spear",
+      "view": "Five poses · held",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Set / Draw / Thrust / Extend / Withdraw. Use over the matching Herkus row.",
+      "status": "PROPOSED",
+      "sha256": "d1e3cd8d8c7cc00a21f760bdc2b6732d23b38b8a277fe3d0398492173a057430"
+    },
+    {
+      "file": "Plates/07-omen.png",
+      "subject": "Bone lots",
+      "view": "Study 07 · Omens",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Three irregular tips rise at different heights. Shallow cuts and red dots separate the pale faces. Grip the bound ends. Leave all three tips clear of the fingers.",
+      "status": "PROPOSED",
+      "sha256": "df78f706635868da06f43535f809699418180c20a80682fc0e9415e4d5318a79"
+    },
+    {
+      "file": "Art/omen.png",
+      "subject": "Bone lots",
+      "view": "Transparent painting · Aged bone and Dark binding",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Make ONE exceptional, isolated game inventory prop painting on a transparent ground. Supplied reference is a four-item concept sheet. Re-illustrate and refine ONLY the BOTTOM LEFT object, the seer's fan of THREE DIVINATION LOTS of old bone bound together at one end. Keep the elegant graphic fan with separate irregular tips, exactly three flat, tapered, chipped cream-coloured bone slivers, polished smooth where held, subtle pores. Middle piece tallest, left shorter, right shortest. Lower ends bound together with an X of worn dark gray linen twine. Carved details: three small red ochre dots high on the middle bone and a single sparse scratched fir twig lower down, three short tally notches and red ochre dots on the two outer bones. Not runic text, no writing. Single bundle only, vertical with tips up, square format. A single object composition, using nearly the entire canvas and a small clear 5% safety margin ON ALL SIDES. ABSOLUTELY NO OTHER QUADRANTS or other items from the source sheet in the output. Preserve this project's dark grounded medieval Lithuanian aesthetic. Old everyday materials handled for years, realistic historic craft, tactile imperfections, thin dark edges like a painstakingly inked, hand painted eastern European graphic novel illustration. Clear, beautiful graphic silhouette and strong light-dark separation even at a very small size. One rake of cold daylight from upper left, restrained warm reflection in shadow. No bloom, aura, fantasy filigree, special effects or floating particles. No character, no hands, no display stand, no scenery or ground shadow, no label, no writing, no caption, no border or framing, no swastikas. High resolution non-pixel painted master, straight alpha transparent cutout, fully visible.",
+      "notes": "New study. Three irregular tips rise at different heights. Shallow cuts and red dots separate the pale faces.",
+      "status": "PROPOSED",
+      "sha256": "fb6077f5df9df9aa6b864a2c94d15bcb8ae4a63a502431a67caf86cfe2b2151c"
+    },
+    {
+      "file": "Icons/omen-32.png",
+      "subject": "Bone lots",
+      "view": "Inventory · 32 px",
+      "size": [
+        32,
+        32
+      ],
+      "prompt": null,
+      "notes": "Pixel art drawn on a native grid. Compare with Art/omen.png.",
+      "status": "PROPOSED",
+      "sha256": "7c8270bad29c83050702899b7890f3efc389d7a6cf115f55174ff98c68b865e3"
+    },
+    {
+      "file": "Icons/omen-64.png",
+      "subject": "Bone lots",
+      "view": "Inventory · 64 px",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": null,
+      "notes": "Pixel art drawn on a native grid. Compare with Art/omen.png.",
+      "status": "PROPOSED",
+      "sha256": "9c63fc1ee4083d909c8a773bf1a89433b71d0b0f27fc4030d94667431c98c957"
+    },
+    {
+      "file": "Poses/Strips/omen-whole.png",
+      "subject": "Bone lots",
+      "view": "Five poses · whole",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Hold / Gather / Raise / Mark / Lower. Unmasked for silhouette checks.",
+      "status": "PROPOSED",
+      "sha256": "3bd2917935f8744c9cf86da593d0c26af4baf4f4bd40a7ef0bc1f52dd1bfd427"
+    },
+    {
+      "file": "Poses/Strips/omen-held.png",
+      "subject": "Bone lots",
+      "view": "Five poses · held",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Hold / Gather / Raise / Mark / Lower. Use over the matching Herkus row.",
+      "status": "PROPOSED",
+      "sha256": "db4122469500fc3f770377bbdc6ecb126416e8a46445095d7ab34044768cab7e"
+    },
+    {
+      "file": "Plates/08-bow.png",
+      "subject": "Ash bow",
+      "view": "Study 08 · Hunting Bow",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "The stave curves toward the target. Green wraps mark the nocks and the edges of the leather grip. Keep the string nearest the archer. Mirror the arrow with the whole pose.",
+      "status": "PROPOSED",
+      "sha256": "a315d4d6914c02c12ecd61e665dd787b0c30373621c840384c47204af8107865"
+    },
+    {
+      "file": "Art/ash-bow.png",
+      "subject": "Ash bow",
+      "view": "Transparent painting · Ash stave and Green wraps",
+      "size": [
+        887,
+        1774
+      ],
+      "prompt": "Create a single highly detailed artbook cutout on a transparent background. A historical Baltic crafts study, one elegant traditional wooden archery bow resting upright, at rest with its straight linen cord. No arrow. No figures. No scenes. Tall portrait canvas. This is a material and silhouette reference drawing. Side elevation. The straight taut linen cord running vertically on the LEFT between the two tips of the wood, and the wooden arc on the RIGHT. The shape reads like a tall slender uppercase D. At the middle of the right-hand curved side there is a dark brown wrapped leather grip with two bands of moss-green flax at its ends. There should be clearly visible transparent air between the straight vertical cord and this grip. Graceful smooth continuous sweep to the limbs, dark honey-coloured ash wood, tapered ends bound in green twine. Keep it very simple. Realistic Eastern European hand-inked graphic novel drawing with engraved lines, natural knots and flaws in the ash grain, fine iron black stroke contour, rich sepia shadow, thin flax-gold edge lighting, leather patina and fine worn crosshatched textures. Really draw the wood grain. The silhouette is legible even as a tiny thumbnail. Visible cream linen cord. Show the complete object to both tips with a slim empty margin top and bottom. Only this object. No text, no decorations, no cast shadow, no typography or background.",
+      "notes": "Carried over unchanged. The stave curves toward the target. Green wraps mark the nocks and the edges of the leather grip.",
+      "status": "PROPOSED",
+      "sha256": "315809b50c7c77d526fbe094908308529cd0653645d7bce14d20ddbc4ad37ec0"
+    },
+    {
+      "file": "Icons/bow-32.png",
+      "subject": "Ash bow",
+      "view": "Inventory · 32 px",
+      "size": [
+        32,
+        32
+      ],
+      "prompt": null,
+      "notes": "Retained from the revised hammer and bow study.",
+      "status": "PROPOSED",
+      "sha256": "043f0a41872a368443694c6f9bdbca3d7f77dc29e29027e7b2c1369e55e50d6c"
+    },
+    {
+      "file": "Icons/bow-64.png",
+      "subject": "Ash bow",
+      "view": "Inventory · 64 px",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": null,
+      "notes": "Retained from the revised hammer and bow study.",
+      "status": "PROPOSED",
+      "sha256": "e2f789c8b27f8b2eeb5fdf3d2f8033b1dd0ff901bc923c8a26b2565454cc727a"
+    },
+    {
+      "file": "Poses/Strips/bow-whole.png",
+      "subject": "Ash bow",
+      "view": "Five poses · whole",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Nock / Raise / Draw / Loose / Lower. Unmasked for silhouette checks.",
+      "status": "PROPOSED",
+      "sha256": "6889a792e34ec857025d1c2bc7afaea877be86b84d19056345699e8c658b4703"
+    },
+    {
+      "file": "Poses/Strips/bow-held.png",
+      "subject": "Ash bow",
+      "view": "Five poses · held",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Nock / Raise / Draw / Loose / Lower. Use over the matching Herkus row.",
+      "status": "PROPOSED",
+      "sha256": "0258d40c4cd0a9c5ef6bdc128874f8357198e83c23e18b92d11682dfbb7ca894"
+    },
+    {
+      "file": "Plates/09-eye.png",
+      "subject": "Thorn spindle",
+      "view": "Study 09 · Evil Eye",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Dark red yarn winds around a blackthorn stick. One amber bead peers through the gap. Hold the bare end. Let the loose thread lag behind the wrist.",
+      "status": "PROPOSED",
+      "sha256": "b53ff2fc3f4ac23a2393fbccbc4764655c3c484d0e16be98bdba4eaab0e5506f"
+    },
+    {
+      "file": "Art/eye.png",
+      "subject": "Thorn spindle",
+      "view": "Transparent painting · Blackthorn and Amber bead",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Make ONE exceptional, isolated game inventory prop painting on a transparent ground. Supplied reference is a four-item concept sheet. Re-illustrate and refine ONLY the TOP LEFT object, Baltic witch’s dark THORN SPINDLE. Exactly one thick, hand-carved rough dark blackthorn twig tapered to a point at one end, diagonal lower left to upper right, two real small dark thorns. It is tightly bound with many strands of worn, braided madder-red wool thread around the middle, leaving one eye-shaped opening where a single polished honey amber bead with a dark inclusion catches the light like an eye. Amber stone, not an actual eyeball. A single loose red yarn end falls to the right in a crooked hanging S curve, ending with a frayed tip. No other objects. Restrained cold highlights on the thorn tips and a single small glint reflected from the amber. Square composition. A single object composition, using nearly the entire canvas and a small clear 5% safety margin ON ALL SIDES. ABSOLUTELY NO OTHER QUADRANTS or other items from the source sheet in the output. Preserve this project's dark grounded medieval Lithuanian aesthetic. Old everyday materials handled for years, realistic historic craft, tactile imperfections, thin dark edges like a painstakingly inked, hand painted eastern European graphic novel illustration. Clear, beautiful graphic silhouette and strong light-dark separation even at a very small size. One rake of cold daylight from upper left, restrained warm reflection in shadow. No bloom, aura, fantasy filigree, special effects or floating particles. No character, no hands, no display stand, no scenery or ground shadow, no label, no writing, no caption, no border or framing, no swastikas. High resolution non-pixel painted master, straight alpha transparent cutout, fully visible.",
+      "notes": "New study. Dark red yarn winds around a blackthorn stick. One amber bead peers through the gap.",
+      "status": "PROPOSED",
+      "sha256": "4fe0c0daa263338cf8a46213eaed485a62b70be8cb0d18f5c4f735bdf5264660"
+    },
+    {
+      "file": "Icons/eye-32.png",
+      "subject": "Thorn spindle",
+      "view": "Inventory · 32 px",
+      "size": [
+        32,
+        32
+      ],
+      "prompt": null,
+      "notes": "Pixel art drawn on a native grid. Compare with Art/eye.png.",
+      "status": "PROPOSED",
+      "sha256": "e9a23a79466aa0c12fddd9d655c115a3c0d1109adefbb584fbd3ffe978e41a48"
+    },
+    {
+      "file": "Icons/eye-64.png",
+      "subject": "Thorn spindle",
+      "view": "Inventory · 64 px",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": null,
+      "notes": "Pixel art drawn on a native grid. Compare with Art/eye.png.",
+      "status": "PROPOSED",
+      "sha256": "14ecb3f2970186e2965bb5b7be5cad01a1b6f4610757e44afa6f6505457873d8"
+    },
+    {
+      "file": "Poses/Strips/eye-whole.png",
+      "subject": "Thorn spindle",
+      "view": "Five poses · whole",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Hold / Turn / Sight / Curse / Lower. Unmasked for silhouette checks.",
+      "status": "PROPOSED",
+      "sha256": "bdfdd13ad717290c5d0b448327048091b5396d43642f918bdcb28a1e2bf702b8"
+    },
+    {
+      "file": "Poses/Strips/eye-held.png",
+      "subject": "Thorn spindle",
+      "view": "Five poses · held",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Hold / Turn / Sight / Curse / Lower. Use over the matching Herkus row.",
+      "status": "PROPOSED",
+      "sha256": "e53708ecfb596ad5cca8fbc720b94850799b129fdf448749cfb99dd5a2bed250"
+    },
+    {
+      "file": "Plates/10-fork.png",
+      "subject": "Two-tined fork",
+      "view": "Study 10 · Pitchfork",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Two dark iron tines share a curved shoulder. Scraped metal shows along their inside edges. Push low with both hands and lift the tines together.",
+      "status": "PROPOSED",
+      "sha256": "377e9dca2f8274f2768edefd1d87694c75f9c648d8ab7aa423b2124d51a24995"
+    },
+    {
+      "file": "Art/fork.png",
+      "subject": "Two-tined fork",
+      "view": "Transparent painting · Dark iron and Leather socket",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Make ONE exceptional, isolated game inventory prop painting on a transparent ground. Supplied reference is a four-item concept sheet. Re-illustrate and refine ONLY the TOP RIGHT object: a poor Lithuanian villager’s rustic TWO-TINED hay fork. Full length shaft, entire fork, from lower left butt to upper right tips. Two slim, dark hand-forged iron tines with bright scraped inside edges and clearly defined open space between them, exactly TWO sharp points, just like the reference. Broad smooth U-shaped curved shoulder at socket. Worn leather strip neatly crossed around the socket neck binding the head to the honey-brown weathered wooden shaft, a few old dents and splinters. Plain, unadorned. Simple work tool. Keep the end of the handle a little darker and more polished by the palm. Clearly longer wooden shaft (about 70 percent of total length), perfectly straight. Square composition. A single object composition, using nearly the entire canvas and a small clear 5% safety margin ON ALL SIDES. ABSOLUTELY NO OTHER QUADRANTS or other items from the source sheet in the output. Preserve this project's dark grounded medieval Lithuanian aesthetic. Old everyday materials handled for years, realistic historic craft, tactile imperfections, thin dark edges like a painstakingly inked, hand painted eastern European graphic novel illustration. Clear, beautiful graphic silhouette and strong light-dark separation even at a very small size. One rake of cold daylight from upper left, restrained warm reflection in shadow. No bloom, aura, fantasy filigree, special effects or floating particles. No character, no hands, no display stand, no scenery or ground shadow, no label, no writing, no caption, no border or framing, no swastikas. High resolution non-pixel painted master, straight alpha transparent cutout, fully visible.",
+      "notes": "New study. Two dark iron tines share a curved shoulder. Scraped metal shows along their inside edges.",
+      "status": "PROPOSED",
+      "sha256": "275aa915d0cddf2ecd51d317cb5b498036128597b3dbbcc00d220337dfd14b8e"
+    },
+    {
+      "file": "Icons/fork-32.png",
+      "subject": "Two-tined fork",
+      "view": "Inventory · 32 px",
+      "size": [
+        32,
+        32
+      ],
+      "prompt": null,
+      "notes": "Pixel art drawn on a native grid. Compare with Art/fork.png.",
+      "status": "PROPOSED",
+      "sha256": "fde5c098dde534b0a2f0f2ddc9c77abd15a627afc687389e635e1d5a9a62f756"
+    },
+    {
+      "file": "Icons/fork-64.png",
+      "subject": "Two-tined fork",
+      "view": "Inventory · 64 px",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": null,
+      "notes": "Pixel art drawn on a native grid. Compare with Art/fork.png.",
+      "status": "PROPOSED",
+      "sha256": "778b694aae74621d8739e1130675671700a235ec90dabf0b889f9a1205979ae3"
+    },
+    {
+      "file": "Poses/Strips/fork-whole.png",
+      "subject": "Two-tined fork",
+      "view": "Five poses · whole",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Set / Brace / Jab / Lift / Withdraw. Unmasked for silhouette checks.",
+      "status": "PROPOSED",
+      "sha256": "df8d31ec52edc44931ef4017e6abd579cd71e2d968fccde384d622ad76fda10e"
+    },
+    {
+      "file": "Poses/Strips/fork-held.png",
+      "subject": "Two-tined fork",
+      "view": "Five poses · held",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Set / Brace / Jab / Lift / Withdraw. Use over the matching Herkus row.",
+      "status": "PROPOSED",
+      "sha256": "481e2ffcf486b147d104950ec4ebc4ebbb537f1fb792fea02f8ec1f995b00936"
+    },
+    {
+      "file": "Plates/11-jar.png",
+      "subject": "Rain jar",
+      "view": "Study 11 · Rain Jar",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Blue cord cinches linen under the stopper. A pale rope net crosses the dark clay belly. Cradle, lift and release. The jar leaves the hand on the third pose.",
+      "status": "PROPOSED",
+      "sha256": "9c267c9bb777b3a5fdec9d675cfb27698e4b0129f7e83ec1de61a6a62665d477"
+    },
+    {
+      "file": "Art/jar.png",
+      "subject": "Rain jar",
+      "view": "Transparent painting · Glazed clay and Cork and linen",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Make ONE exceptional, isolated game inventory prop painting on a transparent ground. Supplied reference is a four-item concept sheet. Re-illustrate and refine ONLY the BOTTOM LEFT object: Rain Jar. Single squat Baltic medieval grey-blue dark clay water vessel with a cork stopper, a short frayed linen collar drawn tight with a loop of deep blue cord hanging at left, fitted tan knotted rope net surrounding the lower belly and an incised horizontal wave motif high on shoulder. Keep the two small droplets on the cool blue-grey glaze intact. Upright, square composition. A single object composition, using nearly the entire canvas and a small clear 5% safety margin ON ALL SIDES. ABSOLUTELY NO OTHER QUADRANTS or other items from the source sheet in the output. Preserve this project's dark grounded medieval Lithuanian aesthetic. Old everyday materials handled for years, realistic historic craft, tactile imperfections, thin dark edges like a painstakingly inked, hand painted eastern European graphic novel illustration. Clear, beautiful graphic silhouette and strong light-dark separation even at a very small size. One rake of cold daylight from upper left, restrained warm reflection in shadow. No bloom, aura, fantasy filigree, special effects or floating particles. No character, no hands, no display stand, no scenery or ground shadow, no label, no writing, no caption, no border or framing, no swastikas. High resolution non-pixel painted master, straight alpha transparent cutout, fully visible.",
+      "notes": "New study. Blue cord cinches linen under the stopper. A pale rope net crosses the dark clay belly.",
+      "status": "PROPOSED",
+      "sha256": "4148e8d03dcb817847c17a4008b1730c1604500d8aba9b383395fae24d502a77"
+    },
+    {
+      "file": "Icons/jar-32.png",
+      "subject": "Rain jar",
+      "view": "Inventory · 32 px",
+      "size": [
+        32,
+        32
+      ],
+      "prompt": null,
+      "notes": "Pixel art drawn on a native grid. Compare with Art/jar.png.",
+      "status": "PROPOSED",
+      "sha256": "80c4d018e95a633cb9104b48fd58b847416c022d8813fbf611df501c5995d687"
+    },
+    {
+      "file": "Icons/jar-64.png",
+      "subject": "Rain jar",
+      "view": "Inventory · 64 px",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": null,
+      "notes": "Pixel art drawn on a native grid. Compare with Art/jar.png.",
+      "status": "PROPOSED",
+      "sha256": "7991af2ba412d5e9b0c00d5530b87e70c333e7ac8db163494b4b700a4c85db65"
+    },
+    {
+      "file": "Poses/Strips/jar-whole.png",
+      "subject": "Rain jar",
+      "view": "Five poses · whole",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Cradle / Wind up / Release / Flight / Recover. Unmasked for silhouette checks.",
+      "status": "PROPOSED",
+      "sha256": "0b3e770bb5ae1c920f0d79081a01953c0317153f586f9efcb4cdde9a4e835a1b"
+    },
+    {
+      "file": "Poses/Strips/jar-held.png",
+      "subject": "Rain jar",
+      "view": "Five poses · held",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Cradle / Wind up / Release / Flight / Recover. Use over the matching Herkus row.",
+      "status": "PROPOSED",
+      "sha256": "af37db4fde1425caef5939823a6e4a7f59bea1f5434922e3990580e9e9946b4d"
+    },
+    {
+      "file": "Plates/12-drum.png",
+      "subject": "Hide drum",
+      "view": "Study 12 · Wake Drum",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "A red lozenge sits on a pale skin. Hide lacing follows the rim of the bentwood shell. Brace the frame with one hand and strike with the other.",
+      "status": "PROPOSED",
+      "sha256": "78a1f47d1919f0ecf806e8df4065389a812c35194f2e633765650b78da3a712f"
+    },
+    {
+      "file": "Art/drum.png",
+      "subject": "Hide drum",
+      "view": "Transparent painting · Stretched hide and Padded beater",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Make ONE exceptional, isolated game inventory prop painting on a transparent ground. Supplied reference is a four-item concept sheet. Re-illustrate and refine ONLY the BOTTOM RIGHT object, a Baltic hide frame drum and its beater, one connected composition. Slightly oblique like the original. Circular old ivory rawhide skin stretched over dark bentwood frame, tensioned with worn thongs and bone toggles on the sides, small faded dark madder single diamond-in-diamond motif with short straight decorative ticks on the hide. No hooked crosses. A single beater resting diagonally across the drum from lower left to upper right, light wooden handle, dark leather padded ball stitched in pale flax with a little red binding. Arrange so motif is visible. Square format. A single object composition, using nearly the entire canvas and a small clear 5% safety margin ON ALL SIDES. ABSOLUTELY NO OTHER QUADRANTS or other items from the source sheet in the output. Preserve this project's dark grounded medieval Lithuanian aesthetic. Old everyday materials handled for years, realistic historic craft, tactile imperfections, thin dark edges like a painstakingly inked, hand painted eastern European graphic novel illustration. Clear, beautiful graphic silhouette and strong light-dark separation even at a very small size. One rake of cold daylight from upper left, restrained warm reflection in shadow. No bloom, aura, fantasy filigree, special effects or floating particles. No character, no hands, no display stand, no scenery or ground shadow, no label, no writing, no caption, no border or framing, no swastikas. High resolution non-pixel painted master, straight alpha transparent cutout, fully visible.",
+      "notes": "New study. A red lozenge sits on a pale skin. Hide lacing follows the rim of the bentwood shell.",
+      "status": "PROPOSED",
+      "sha256": "6ed15a143e85453fd2d0ed7e37b290f9b692d5b8ddd1c106ca0789cad45f8bf6"
+    },
+    {
+      "file": "Icons/drum-32.png",
+      "subject": "Hide drum",
+      "view": "Inventory · 32 px",
+      "size": [
+        32,
+        32
+      ],
+      "prompt": null,
+      "notes": "Pixel art drawn on a native grid. Compare with Art/drum.png.",
+      "status": "PROPOSED",
+      "sha256": "c976be4c8b90df4f123ef8f641fd91a3416f7d12581d7a8d3059dbe7450bc929"
+    },
+    {
+      "file": "Icons/drum-64.png",
+      "subject": "Hide drum",
+      "view": "Inventory · 64 px",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": null,
+      "notes": "Pixel art drawn on a native grid. Compare with Art/drum.png.",
+      "status": "PROPOSED",
+      "sha256": "7692363d60bd8e0474101d4179a77c0c48fb99e00ded5a42c4515b4aeb54b2ad"
+    },
+    {
+      "file": "Poses/Strips/drum-whole.png",
+      "subject": "Hide drum",
+      "view": "Five poses · whole",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Set / Lift / Strike / Rebound / Settle. Unmasked for silhouette checks.",
+      "status": "PROPOSED",
+      "sha256": "fcdc79e2f4f6fc1201eda727f5573a2b3f4a6b3fdf6b3d02eb2938db0929751d"
+    },
+    {
+      "file": "Poses/Strips/drum-held.png",
+      "subject": "Hide drum",
+      "view": "Five poses · held",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "notes": "Set / Lift / Strike / Rebound / Settle. Use over the matching Herkus row.",
+      "status": "PROPOSED",
+      "sha256": "d87b5702da87d73569de8704eeaebe22be8ad603f1c8f944862730a72859e82e"
+    },
+    {
+      "file": "Poses/01-Whole.png",
+      "subject": "Weapons & rites · Armoury I",
+      "view": "Five poses per row · Whole props",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Unmasked objects including the airborne jar and arrow.",
+      "status": "PROPOSED",
+      "sha256": "bfb314ec98d32eed39309c5ba4fe58734c2de0b24106b23c4df4fac21f1b32fd"
+    },
+    {
+      "file": "Poses/02-Held.png",
+      "subject": "Weapons & rites · Armoury I",
+      "view": "Five poses per row · Held props",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Mask cut around each grip for Herkus.",
+      "status": "PROPOSED",
+      "sha256": "f9c51e8555e2ffb7624e8af40f5c3e16389a68d0b2f3fc118cb9d7f651cff88d"
+    },
+    {
+      "file": "Poses/03-Herkus.png",
+      "subject": "Weapons & rites · Armoury I",
+      "view": "Five poses per row · Herkus B",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Use as the base for Held.",
+      "status": "PROPOSED",
+      "sha256": "574d19d71b40852a226f1358b0520ec625e91b1f02431898463069301f30338d"
+    },
+    {
+      "file": "Poses/04-Equipped.png",
+      "subject": "Weapons & rites · Armoury I",
+      "view": "Five poses per row · Equipped Herkus B",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Combined reference with the hands in front of the equipment.",
+      "status": "PROPOSED",
+      "sha256": "affe886af85ed1a968b59ae6e0bc2835e91d8f6645cbf090c850a0cc7a3fb287"
+    },
+    {
+      "file": "Poses/grips.json",
+      "subject": "Weapons & rites · Armoury I",
+      "view": "Registration and timing",
+      "size": null,
+      "prompt": null,
+      "notes": "Each cell has a local origin. Points identify the hands, chest pin, moving beater and released objects. Intervals in milliseconds are for review only.",
+      "status": "PROPOSED",
+      "sha256": "733e4d52fcb50322a95aa96d3ebf54802dfe3ed586383d4977644080cae81ac1"
+    },
+    {
+      "file": "Plates/13-Split-Oak.png",
+      "subject": "Weapons & rites · Armoury I",
+      "view": "Crowd check · day above and night below",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Twelve cropped pairs at the B study scale. View the original PNG at 100%.",
+      "status": "PROPOSED",
+      "sha256": "06349a77af80892906543cae93f63a8023b062ba25b632f7c344ca2cdf63d6fb"
+    }
+  ]
+}

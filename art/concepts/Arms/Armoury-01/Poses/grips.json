@@ -1,0 +1,1755 @@
+{
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "bodyFrame": [
+    24,
+    24,
+    80,
+    80
+  ],
+  "bodyAnchor": [
+    40,
+    72
+  ],
+  "facing": "right",
+  "scale": "One pixel per screen pixel at 1280 × 720",
+  "timing": "Suggested review intervals in ms. Poses are visual references. Combat timing remains undecided.",
+  "actions": [
+    {
+      "id": "song",
+      "name": "Sutartinė",
+      "start": 0,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Breathe",
+        "Gather",
+        "Call",
+        "Answer",
+        "Fall quiet"
+      ],
+      "row": 0,
+      "prop": "Ribbon brooch",
+      "association": "Vaidilutė",
+      "method": "Chest pin",
+      "frames": [
+        {
+          "pose": "Breathe",
+          "rect": [
+            0,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "pin": [
+              70,
+              51
+            ]
+          },
+          "wholeBounds": [
+            66,
+            47,
+            9,
+            14
+          ]
+        },
+        {
+          "pose": "Gather",
+          "rect": [
+            160,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "pin": [
+              67,
+              49
+            ]
+          },
+          "wholeBounds": [
+            63,
+            45,
+            9,
+            14
+          ]
+        },
+        {
+          "pose": "Call",
+          "rect": [
+            320,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "pin": [
+              66,
+              47
+            ]
+          },
+          "wholeBounds": [
+            61,
+            43,
+            10,
+            14
+          ]
+        },
+        {
+          "pose": "Answer",
+          "rect": [
+            480,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "pin": [
+              72,
+              50
+            ]
+          },
+          "wholeBounds": [
+            66,
+            46,
+            11,
+            14
+          ]
+        },
+        {
+          "pose": "Fall quiet",
+          "rect": [
+            640,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "pin": [
+              70,
+              52
+            ]
+          },
+          "wholeBounds": [
+            66,
+            48,
+            9,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hammer",
+      "name": "Hammer Blow",
+      "start": 5,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "row": 1,
+      "prop": "Smith’s hammer",
+      "association": "Herkus the Smith",
+      "method": "One hand",
+      "frames": [
+        {
+          "pose": "Raise",
+          "rect": [
+            0,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              73,
+              50
+            ]
+          },
+          "wholeBounds": [
+            69,
+            23,
+            24,
+            39
+          ]
+        },
+        {
+          "pose": "Load",
+          "rect": [
+            160,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              74,
+              32
+            ]
+          },
+          "wholeBounds": [
+            56,
+            3,
+            27,
+            39
+          ]
+        },
+        {
+          "pose": "Drive",
+          "rect": [
+            320,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              99,
+              49
+            ]
+          },
+          "wholeBounds": [
+            90,
+            32,
+            39,
+            25
+          ]
+        },
+        {
+          "pose": "Strike",
+          "rect": [
+            480,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              96,
+              72
+            ]
+          },
+          "wholeBounds": [
+            86,
+            67,
+            37,
+            31
+          ]
+        },
+        {
+          "pose": "Return",
+          "rect": [
+            640,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              86,
+              67
+            ]
+          },
+          "wholeBounds": [
+            77,
+            51,
+            39,
+            25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sweep",
+      "name": "Boat Pole Sweep",
+      "start": 10,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "row": 2,
+      "prop": "Ferry pole",
+      "association": "Ferryman Skirgaila",
+      "method": "Two hands",
+      "frames": [
+        {
+          "pose": "Plant",
+          "rect": [
+            0,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              58,
+              63
+            ],
+            "front": [
+              74,
+              51
+            ]
+          },
+          "wholeBounds": [
+            42,
+            28,
+            62,
+            48
+          ]
+        },
+        {
+          "pose": "Coil",
+          "rect": [
+            160,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              47,
+              59
+            ],
+            "front": [
+              65,
+              50
+            ]
+          },
+          "wholeBounds": [
+            30,
+            32,
+            68,
+            37
+          ]
+        },
+        {
+          "pose": "Sweep",
+          "rect": [
+            320,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              71,
+              62
+            ],
+            "front": [
+              93,
+              64
+            ]
+          },
+          "wholeBounds": [
+            53,
+            58,
+            75,
+            21
+          ]
+        },
+        {
+          "pose": "Carry",
+          "rect": [
+            480,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              77,
+              67
+            ],
+            "front": [
+              97,
+              73
+            ]
+          },
+          "wholeBounds": [
+            60,
+            59,
+            71,
+            32
+          ]
+        },
+        {
+          "pose": "Return",
+          "rect": [
+            640,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              67,
+              64
+            ],
+            "front": [
+              86,
+              60
+            ]
+          },
+          "wholeBounds": [
+            49,
+            48,
+            71,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "id": "altar",
+      "name": "Aukuras",
+      "start": 15,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Cradle",
+        "Lift",
+        "Kindle",
+        "Offer",
+        "Lower"
+      ],
+      "row": 3,
+      "prop": "Offering bowl",
+      "association": "Krivis",
+      "method": "Two hands",
+      "frames": [
+        {
+          "pose": "Cradle",
+          "rect": [
+            0,
+            336,
+            160,
+            112
+          ],
+          "points": {
+            "near": [
+              69,
+              70
+            ],
+            "far": [
+              83,
+              70
+            ]
+          },
+          "wholeBounds": [
+            63,
+            57,
+            27,
+            19
+          ]
+        },
+        {
+          "pose": "Lift",
+          "rect": [
+            160,
+            336,
+            160,
+            112
+          ],
+          "points": {
+            "near": [
+              69,
+              64
+            ],
+            "far": [
+              86,
+              63
+            ]
+          },
+          "wholeBounds": [
+            65,
+            46,
+            27,
+            23
+          ]
+        },
+        {
+          "pose": "Kindle",
+          "rect": [
+            320,
+            336,
+            160,
+            112
+          ],
+          "points": {
+            "near": [
+              76,
+              57
+            ],
+            "far": [
+              95,
+              53
+            ]
+          },
+          "wholeBounds": [
+            73,
+            28,
+            27,
+            31
+          ]
+        },
+        {
+          "pose": "Offer",
+          "rect": [
+            480,
+            336,
+            160,
+            112
+          ],
+          "points": {
+            "near": [
+              78,
+              62
+            ],
+            "far": [
+              97,
+              58
+            ]
+          },
+          "wholeBounds": [
+            75,
+            37,
+            27,
+            27
+          ]
+        },
+        {
+          "pose": "Lower",
+          "rect": [
+            640,
+            336,
+            160,
+            112
+          ],
+          "points": {
+            "near": [
+              71,
+              68
+            ],
+            "far": [
+              88,
+              68
+            ]
+          },
+          "wholeBounds": [
+            67,
+            55,
+            27,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swarm",
+      "name": "Angry Swarm",
+      "start": 20,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Hold",
+        "Lift",
+        "Present",
+        "Send",
+        "Lower"
+      ],
+      "row": 4,
+      "prop": "Straw skep",
+      "association": "Beekeeper Birutė",
+      "method": "Two hands",
+      "frames": [
+        {
+          "pose": "Hold",
+          "rect": [
+            0,
+            448,
+            160,
+            112
+          ],
+          "points": {
+            "near": [
+              69,
+              70
+            ],
+            "far": [
+              83,
+              70
+            ]
+          },
+          "wholeBounds": [
+            63,
+            49,
+            27,
+            28
+          ]
+        },
+        {
+          "pose": "Lift",
+          "rect": [
+            160,
+            448,
+            160,
+            112
+          ],
+          "points": {
+            "near": [
+              69,
+              64
+            ],
+            "far": [
+              86,
+              63
+            ]
+          },
+          "wholeBounds": [
+            65,
+            42,
+            27,
+            28
+          ]
+        },
+        {
+          "pose": "Present",
+          "rect": [
+            320,
+            448,
+            160,
+            112
+          ],
+          "points": {
+            "near": [
+              76,
+              57
+            ],
+            "far": [
+              95,
+              53
+            ]
+          },
+          "wholeBounds": [
+            73,
+            32,
+            27,
+            28
+          ]
+        },
+        {
+          "pose": "Send",
+          "rect": [
+            480,
+            448,
+            160,
+            112
+          ],
+          "points": {
+            "near": [
+              78,
+              62
+            ],
+            "far": [
+              97,
+              58
+            ]
+          },
+          "wholeBounds": [
+            75,
+            37,
+            27,
+            28
+          ]
+        },
+        {
+          "pose": "Lower",
+          "rect": [
+            640,
+            448,
+            160,
+            112
+          ],
+          "points": {
+            "near": [
+              71,
+              68
+            ],
+            "far": [
+              88,
+              68
+            ]
+          },
+          "wholeBounds": [
+            67,
+            47,
+            27,
+            28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spear",
+      "name": "Spear Thrust",
+      "start": 25,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "row": 5,
+      "prop": "Leaf spear",
+      "association": "Vingaudas the Guardian",
+      "method": "Two hands",
+      "frames": [
+        {
+          "pose": "Set",
+          "rect": [
+            0,
+            560,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              61,
+              61
+            ],
+            "front": [
+              80,
+              54
+            ]
+          },
+          "wholeBounds": [
+            43,
+            35,
+            85,
+            35
+          ]
+        },
+        {
+          "pose": "Draw",
+          "rect": [
+            160,
+            560,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              48,
+              60
+            ],
+            "front": [
+              69,
+              55
+            ]
+          },
+          "wholeBounds": [
+            30,
+            42,
+            90,
+            25
+          ]
+        },
+        {
+          "pose": "Thrust",
+          "rect": [
+            320,
+            560,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              80,
+              54
+            ],
+            "front": [
+              98,
+              52
+            ]
+          },
+          "wholeBounds": [
+            62,
+            44,
+            88,
+            21
+          ]
+        },
+        {
+          "pose": "Extend",
+          "rect": [
+            480,
+            560,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              81,
+              56
+            ],
+            "front": [
+              100,
+              55
+            ]
+          },
+          "wholeBounds": [
+            63,
+            48,
+            89,
+            21
+          ]
+        },
+        {
+          "pose": "Withdraw",
+          "rect": [
+            640,
+            560,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              61,
+              62
+            ],
+            "front": [
+              82,
+              57
+            ]
+          },
+          "wholeBounds": [
+            43,
+            43,
+            90,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "id": "omen",
+      "name": "Omens",
+      "start": 30,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Hold",
+        "Gather",
+        "Raise",
+        "Mark",
+        "Lower"
+      ],
+      "row": 6,
+      "prop": "Bone lots",
+      "association": "Seer Rimgaila",
+      "method": "One hand",
+      "frames": [
+        {
+          "pose": "Hold",
+          "rect": [
+            0,
+            672,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              80,
+              62
+            ]
+          },
+          "wholeBounds": [
+            64,
+            41,
+            25,
+            31
+          ]
+        },
+        {
+          "pose": "Gather",
+          "rect": [
+            160,
+            672,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              76,
+              48
+            ]
+          },
+          "wholeBounds": [
+            62,
+            26,
+            25,
+            32
+          ]
+        },
+        {
+          "pose": "Raise",
+          "rect": [
+            320,
+            672,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              89,
+              41
+            ]
+          },
+          "wholeBounds": [
+            77,
+            19,
+            25,
+            32
+          ]
+        },
+        {
+          "pose": "Mark",
+          "rect": [
+            480,
+            672,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              98,
+              50
+            ]
+          },
+          "wholeBounds": [
+            88,
+            28,
+            25,
+            32
+          ]
+        },
+        {
+          "pose": "Lower",
+          "rect": [
+            640,
+            672,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              86,
+              62
+            ]
+          },
+          "wholeBounds": [
+            78,
+            41,
+            25,
+            31
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bow",
+      "name": "Hunting Bow",
+      "start": 35,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Nock",
+        "Raise",
+        "Draw",
+        "Loose",
+        "Lower"
+      ],
+      "row": 7,
+      "prop": "Ash bow",
+      "association": "The Huntress Austėja",
+      "method": "Bow and string",
+      "frames": [
+        {
+          "pose": "Nock",
+          "rect": [
+            0,
+            784,
+            160,
+            112
+          ],
+          "points": {
+            "grip": [
+              91,
+              63
+            ],
+            "string": [
+              78,
+              63
+            ]
+          },
+          "wholeBounds": [
+            75,
+            34,
+            51,
+            59
+          ]
+        },
+        {
+          "pose": "Raise",
+          "rect": [
+            160,
+            784,
+            160,
+            112
+          ],
+          "points": {
+            "grip": [
+              90,
+              49
+            ],
+            "string": [
+              73,
+              49
+            ]
+          },
+          "wholeBounds": [
+            70,
+            21,
+            51,
+            57
+          ]
+        },
+        {
+          "pose": "Draw",
+          "rect": [
+            320,
+            784,
+            160,
+            112
+          ],
+          "points": {
+            "grip": [
+              94,
+              43
+            ],
+            "string": [
+              63,
+              43
+            ]
+          },
+          "wholeBounds": [
+            60,
+            18,
+            51,
+            51
+          ]
+        },
+        {
+          "pose": "Loose",
+          "rect": [
+            480,
+            784,
+            160,
+            112
+          ],
+          "points": {
+            "grip": [
+              95,
+              44
+            ],
+            "arrowTail": [
+              106,
+              44
+            ]
+          },
+          "wholeBounds": [
+            79,
+            14,
+            77,
+            61
+          ]
+        },
+        {
+          "pose": "Lower",
+          "rect": [
+            640,
+            784,
+            160,
+            112
+          ],
+          "points": {
+            "grip": [
+              92,
+              58
+            ]
+          },
+          "wholeBounds": [
+            77,
+            29,
+            18,
+            59
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eye",
+      "name": "Evil Eye",
+      "start": 40,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Hold",
+        "Turn",
+        "Sight",
+        "Curse",
+        "Lower"
+      ],
+      "row": 8,
+      "prop": "Thorn spindle",
+      "association": "Ragana",
+      "method": "One hand",
+      "frames": [
+        {
+          "pose": "Hold",
+          "rect": [
+            0,
+            896,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              80,
+              62
+            ]
+          },
+          "wholeBounds": [
+            61,
+            41,
+            26,
+            29
+          ]
+        },
+        {
+          "pose": "Turn",
+          "rect": [
+            160,
+            896,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              76,
+              48
+            ]
+          },
+          "wholeBounds": [
+            63,
+            23,
+            18,
+            34
+          ]
+        },
+        {
+          "pose": "Sight",
+          "rect": [
+            320,
+            896,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              89,
+              41
+            ]
+          },
+          "wholeBounds": [
+            84,
+            14,
+            22,
+            36
+          ]
+        },
+        {
+          "pose": "Curse",
+          "rect": [
+            480,
+            896,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              98,
+              50
+            ]
+          },
+          "wholeBounds": [
+            92,
+            26,
+            28,
+            32
+          ]
+        },
+        {
+          "pose": "Lower",
+          "rect": [
+            640,
+            896,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              86,
+              62
+            ]
+          },
+          "wholeBounds": [
+            80,
+            35,
+            21,
+            36
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fork",
+      "name": "Pitchfork",
+      "start": 45,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "row": 9,
+      "prop": "Two-tined fork",
+      "association": "Butautas of the Village",
+      "method": "Two hands",
+      "frames": [
+        {
+          "pose": "Set",
+          "rect": [
+            0,
+            1008,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              62,
+              62
+            ],
+            "front": [
+              79,
+              58
+            ]
+          },
+          "wholeBounds": [
+            44,
+            40,
+            84,
+            29
+          ]
+        },
+        {
+          "pose": "Brace",
+          "rect": [
+            160,
+            1008,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              52,
+              66
+            ],
+            "front": [
+              71,
+              64
+            ]
+          },
+          "wholeBounds": [
+            34,
+            51,
+            86,
+            20
+          ]
+        },
+        {
+          "pose": "Jab",
+          "rect": [
+            320,
+            1008,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              75,
+              66
+            ],
+            "front": [
+              95,
+              68
+            ]
+          },
+          "wholeBounds": [
+            57,
+            62,
+            87,
+            17
+          ]
+        },
+        {
+          "pose": "Lift",
+          "rect": [
+            480,
+            1008,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              77,
+              61
+            ],
+            "front": [
+              97,
+              58
+            ]
+          },
+          "wholeBounds": [
+            59,
+            44,
+            87,
+            23
+          ]
+        },
+        {
+          "pose": "Withdraw",
+          "rect": [
+            640,
+            1008,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              66,
+              62
+            ],
+            "front": [
+              82,
+              56
+            ]
+          },
+          "wholeBounds": [
+            48,
+            36,
+            82,
+            34
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jar",
+      "name": "Rain Jar",
+      "start": 50,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Cradle",
+        "Wind up",
+        "Release",
+        "Flight",
+        "Recover"
+      ],
+      "row": 10,
+      "prop": "Rain jar",
+      "association": "Shared",
+      "method": "Thrown",
+      "frames": [
+        {
+          "pose": "Cradle",
+          "rect": [
+            0,
+            1120,
+            160,
+            112
+          ],
+          "points": {
+            "rim": [
+              81,
+              62
+            ]
+          },
+          "wholeBounds": [
+            63,
+            48,
+            21,
+            24
+          ]
+        },
+        {
+          "pose": "Wind up",
+          "rect": [
+            160,
+            1120,
+            160,
+            112
+          ],
+          "points": {
+            "rim": [
+              54,
+              31
+            ]
+          },
+          "wholeBounds": [
+            35,
+            14,
+            21,
+            24
+          ]
+        },
+        {
+          "pose": "Release",
+          "rect": [
+            320,
+            1120,
+            160,
+            112
+          ],
+          "points": {
+            "center": [
+              105,
+              30
+            ]
+          },
+          "wholeBounds": [
+            94,
+            17,
+            21,
+            24
+          ]
+        },
+        {
+          "pose": "Flight",
+          "rect": [
+            480,
+            1120,
+            160,
+            112
+          ],
+          "points": {
+            "center": [
+              138,
+              35
+            ]
+          },
+          "wholeBounds": [
+            127,
+            22,
+            21,
+            24
+          ]
+        },
+        {
+          "pose": "Recover",
+          "rect": [
+            640,
+            1120,
+            160,
+            112
+          ],
+          "points": {},
+          "wholeBounds": null
+        }
+      ]
+    },
+    {
+      "id": "drum",
+      "name": "Wake Drum",
+      "start": 55,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Set",
+        "Lift",
+        "Strike",
+        "Rebound",
+        "Settle"
+      ],
+      "row": 11,
+      "prop": "Hide drum",
+      "association": "Shared",
+      "method": "Frame and stick",
+      "frames": [
+        {
+          "pose": "Set",
+          "rect": [
+            0,
+            1232,
+            160,
+            112
+          ],
+          "points": {
+            "rim": [
+              94,
+              67
+            ],
+            "stick": [
+              63,
+              66
+            ],
+            "beater": [
+              76,
+              54
+            ]
+          },
+          "wholeBounds": [
+            57,
+            44,
+            42,
+            37
+          ]
+        },
+        {
+          "pose": "Lift",
+          "rect": [
+            160,
+            1232,
+            160,
+            112
+          ],
+          "points": {
+            "rim": [
+              92,
+              66
+            ],
+            "stick": [
+              55,
+              54
+            ],
+            "beater": [
+              43,
+              36
+            ]
+          },
+          "wholeBounds": [
+            38,
+            31,
+            59,
+            49
+          ]
+        },
+        {
+          "pose": "Strike",
+          "rect": [
+            320,
+            1232,
+            160,
+            112
+          ],
+          "points": {
+            "rim": [
+              96,
+              69
+            ],
+            "stick": [
+              74,
+              68
+            ],
+            "beater": [
+              88,
+              56
+            ]
+          },
+          "wholeBounds": [
+            67,
+            46,
+            34,
+            37
+          ]
+        },
+        {
+          "pose": "Rebound",
+          "rect": [
+            480,
+            1232,
+            160,
+            112
+          ],
+          "points": {
+            "rim": [
+              95,
+              67
+            ],
+            "stick": [
+              67,
+              65
+            ],
+            "beater": [
+              68,
+              45
+            ]
+          },
+          "wholeBounds": [
+            63,
+            40,
+            37,
+            41
+          ]
+        },
+        {
+          "pose": "Settle",
+          "rect": [
+            640,
+            1232,
+            160,
+            112
+          ],
+          "points": {
+            "rim": [
+              94,
+              68
+            ],
+            "stick": [
+              63,
+              68
+            ],
+            "beater": [
+              78,
+              54
+            ]
+          },
+          "wholeBounds": [
+            57,
+            45,
+            42,
+            37
+          ]
+        }
+      ]
+    }
+  ],
+  "status": "PROPOSED",
+  "grid": [
+    5,
+    12
+  ],
+  "layers": [
+    "01-Whole.png",
+    "02-Held.png",
+    "03-Herkus.png",
+    "04-Equipped.png"
+  ],
+  "registration": "Coordinates in each cell, counted from the upper left. Anchor is the foot pivot. Pixel positions in points mirror as x = 159 - x. Mirror all layers together. Draw Held over Herkus with no additional transformation to reproduce Equipped. Whole is the unmasked reference. Airborne items use object coordinates. The fifth jar tile is empty after release."
+}

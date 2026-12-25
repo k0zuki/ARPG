@@ -1,0 +1,73 @@
+{
+  "order": "Director request · Krivis, the fourth character artbook. Include all basic weapons and rites with the latest corrections.",
+  "status": "PROPOSED",
+  "subject": "Krivis",
+  "definingFeature": "APPROVED · Oversized eyebrows almost cover his eyes. The new treatments of that feature are proposals.",
+  "sourceRevision": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "artbook": "art/concepts/Krivis-Artbook-01",
+  "usage": "For the current MonoGame system, copy Krivis-40.png into the priest row at y = 120. Alternatively, when starting from the listed main atlas, actors.png contains the revised Krivis and the preceding Skirgaila. Preserve other heroes if they have changed in the meantime. Weapons are drawn separately in the game. The 72-pose sheets use the larger artbook scale.",
+  "originalAtlasSha256": "7d49a080d1e411a55da5df6b800802de65f9e9fcb362ca0c716f617ab1f1b235",
+  "previousAtlas": {
+    "revision": "b9dc4a7a78d4391c668e93b5099064212ca18041",
+    "path": "art/source/Skirgaila-02/actors.png",
+    "sha256": "5f81702afcea4ba55eb3b65887f047e58e436739c75a3d3a16d9f2822de227fd"
+  },
+  "portrait": "The existing 04-Krivis.png matches the oak portrait in the artbook. No change.",
+  "actor": "priest",
+  "row": 3,
+  "size": 40,
+  "pivot": [
+    20,
+    36
+  ],
+  "hand": [
+    [
+      28,
+      23
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      32,
+      20
+    ],
+    [
+      29,
+      24
+    ],
+    [
+      28,
+      22
+    ]
+  ],
+  "items": [
+    {
+      "file": "actors.png",
+      "subject": "Krivis",
+      "view": "Ten rows of five frames",
+      "size": [
+        200,
+        400
+      ],
+      "prompt": null,
+      "notes": "Only row 3 changes from the previous atlas. Relative to the listed main revision, row 2 also preserves the ferry rope and leather satchel from Skirgaila-02.",
+      "status": "PROPOSED",
+      "sha256": "8c800c9ac17a9846bb900b56bdab138ced0a1e3e74519c29f391d7f8ab90b860"
+    },
+    {
+      "file": "Krivis-40.png",
+      "subject": "Krivis",
+      "view": "Ready, lift, contact, follow-through and recovery",
+      "size": [
+        200,
+        40
+      ],
+      "prompt": null,
+      "notes": "Five 40 × 40 cells without held weapons. All five hand positions and the foot pivot match the existing priest atlas.",
+      "status": "PROPOSED",
+      "sha256": "797cd461fa1d60c23f66e9011ecbce1836f2c2563fb59ab0521046997df59f49"
+    }
+  ]
+}

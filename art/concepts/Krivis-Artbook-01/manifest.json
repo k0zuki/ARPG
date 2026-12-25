@@ -1,0 +1,375 @@
+{
+  "order": "Director request · Krivis, the fourth character artbook. Include all basic weapons and rites with the latest corrections.",
+  "subject": "Krivis",
+  "status": "PROPOSED",
+  "scope": "Character Studies 04. The subtitle Keeper of the Fire is a working plate title. The expression captions are acting cues. The five 40 px frames are supplied separately for integration. No engine changes.",
+  "definingFeature": "APPROVED · Oversized eyebrows almost cover his eyes. The new treatments of that feature are proposals.",
+  "sources": {
+    "previous": {
+      "revision": "b9dc4a7a78d4391c668e93b5099064212ca18041",
+      "folder": "art/concepts/Skirgaila-Artbook-02",
+      "use": "Most recent sheet layout, grip corrections, and the accompanying atlas with Skirgaila’s new rope and satchel."
+    },
+    "currentSprites": "art/source/Krivis-01",
+    "main": "46ccade481db91932057cab2ea2a5420d56121b4",
+    "portrait": "art/concepts/Cast-II/Portraits/04-Krivis.png",
+    "clothing": "art/concepts/Cast-II/Figures/04-Krivis.png",
+    "herkus": {
+      "revision": "239d9c1dc6a064088d01ba0cd9d5727a6a685006",
+      "folder": "art/concepts/Herkus-Artbook-01",
+      "use": "Eight-page design, B figure scale, anchor, attack order and the Split Oak staging."
+    },
+    "armoury": {
+      "revision": "d918d0ccb3f9708adb5f8cce5b239cd124164bfc",
+      "folder": "art/concepts/Arms/Armoury-01",
+      "use": "Twelve weapons and rites, including the painting from Art/altar.png. The character, clothing, brows and gesture studies belong to Krivis."
+    },
+    "vaidilute": {
+      "revision": "cc48256b85ee647e54c5a017993b444211994f90",
+      "folder": "art/concepts/Vaidilute-Artbook-01",
+      "use": "Page structure, pose layout, weapon and rite reference, hand masks and timing conventions."
+    },
+    "revisions": {
+      "revision": "5e9f34c767270ee1776ffed0048cc6e16102e726",
+      "folder": "art/source/A-001",
+      "use": "Both complete silhouettes were compared pixel for pixel in all five phases before applying hand masks. All rear and front hand points match grips.json."
+    },
+    "splitOak": "Staged at tile (100, 68) with existing art from the game. Lighting and enemy positions are illustrative. No live captures."
+  },
+  "directions": [
+    "Two heavy fans of white hair almost hide his eyes. His chin lifts when listening. In disbelief he raises one brow just enough to expose one eye.",
+    "The crown is bare above a narrow fringe of grey hair. A pair of narrow plaits hang beside the pale beard. Keep the two bronze discs and their chain visible against dark wool.",
+    "Use the front T-pose for the madder weave, sleeve width and fringe. Keep the cream of his eyebrows a step lighter than the linen.",
+    "Aukuras rests in both hands for the standing painting. Use the unarmed cycle for locomotion. Hold the bowl forward during the offering. The small flame stays clear of his beard.",
+    "At 1280 × 720, one screen pixel corresponds to one source pixel. The first idle is 71 pixels high including its outline. Each 160 × 112 cell contains an 80 × 80 body guide and a fixed foot pivot at (64,96).",
+    "Read Krivis-72.png in rows of eight starting at zero. Krivis-72.json gives preview intervals in milliseconds and local anchors. Use row for these attack sheets and armouryRow for the earlier Armoury.",
+    "Draw gear.png over figure.png at matching coordinates. All 60 composites match attacks.png. The jar leaves the frame on recovery. Released objects share the prop layer.",
+    "Right-facing originals. The viewer mirrors the costume with the pose. Mirror the bow and arrow together, with the string nearest the cheek.",
+    "The long ferry pole spans 119–120 pixels including the outline. The shorter red tie and rope sit near the tip. Hand spacing is 28.6–32.1 pixels. The two fork prongs stay apart beyond a curved shoulder.",
+    "UNDECIDED · Character and equipment sign-off, transition frames, combat timing, separate reverse views, production sprite resolution and support visuals."
+  ],
+  "items": [
+    {
+      "file": "Krivis.pdf",
+      "subject": "Krivis",
+      "view": "Eight-page illustrated character reference",
+      "size": [
+        720,
+        450
+      ],
+      "prompt": null,
+      "notes": "Landscape book, 720 × 450 points with bookmarks. The individual 2560 × 1600 PNG plates preserve the original pixels.",
+      "status": "PROPOSED",
+      "sha256": "54c8b6a55e1de93e66390373b3916f2db46bcd0ba230cb30f3daaa88ae9b92a4"
+    },
+    {
+      "file": "Krivis-All-Poses.png",
+      "subject": "Krivis",
+      "view": "Complete contact sheet · 72 poses",
+      "size": [
+        3040,
+        5120
+      ],
+      "prompt": null,
+      "notes": "Nearest-neighbour detail at three times the intended screen size. The atlas holds native-size frames.",
+      "status": "PROPOSED",
+      "sha256": "c0be4fdbe63320d90829d11a0090469467d94be7c9c4882b581f384d9c4476ee"
+    },
+    {
+      "file": "Plates/01-Krivis.png",
+      "subject": "Krivis",
+      "view": "Plate 1",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Krivis under the oak in the rain.",
+      "status": "PROPOSED",
+      "sha256": "5d5b228976e4aa7345a3b332349ab166bf488a775085f453b60f32f05405c2f2"
+    },
+    {
+      "file": "Plates/02-Figure.png",
+      "subject": "Krivis",
+      "view": "Plate 2",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Resting stance and front T-pose.",
+      "status": "PROPOSED",
+      "sha256": "38424d4beb1bdbf2907200982a863966b10d117a7786eb6982897541f1367bfb"
+    },
+    {
+      "file": "Plates/03-Expressions.png",
+      "subject": "Krivis",
+      "view": "Plate 3",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Listening, disbelief, warning and grief.",
+      "status": "PROPOSED",
+      "sha256": "032bee21f535462c5cbcb87b532fbce7e61d8e5bb451439d75d3576dfb1319e3"
+    },
+    {
+      "file": "Plates/04-Aukuras.png",
+      "subject": "Krivis",
+      "view": "Plate 4",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Aukuras ember bowl painting, kindling pose and five colour swatches.",
+      "status": "PROPOSED",
+      "sha256": "6a7b81da110f189b8fb985d5988ef25aa7d302af000c66aa8ab5ca4b27e70ee0"
+    },
+    {
+      "file": "Plates/05-Movement.png",
+      "subject": "Krivis",
+      "view": "Plate 5",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Four idle and eight walking poses.",
+      "status": "PROPOSED",
+      "sha256": "ead8dfda663a1ae953395a01891abccfa5297ee21d9fe5fb8c993114dbfe9a38"
+    },
+    {
+      "file": "Plates/06-Weapons.png",
+      "subject": "Krivis",
+      "view": "Plate 6",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Five poses each for hammer, ferry pole, spear, fork, bow and jar.",
+      "status": "PROPOSED",
+      "sha256": "dcd184d9d383da2bc32a643e0d474f51b84e15b7b90dc9ed7dcaa333ec988bd0"
+    },
+    {
+      "file": "Plates/07-Rites.png",
+      "subject": "Krivis",
+      "view": "Plate 7",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Five poses each for voice, offering bowl, skep, bone lots, spindle and drum.",
+      "status": "PROPOSED",
+      "sha256": "069e6add1e3e896ef28b7fc851c44441c341bf97bacc6d31a9b1b2a29a5e2fd9"
+    },
+    {
+      "file": "Plates/08-The-Clearing.png",
+      "subject": "Krivis",
+      "view": "Plate 8",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Staged day and night examples with and without enemies. View at 100%.",
+      "status": "PROPOSED",
+      "sha256": "3929f3c93bf1a3b333c35c133ce4a9c3db7ac79969ce373567690e17a85d7885"
+    },
+    {
+      "file": "Masters/Krivis-Oak.png",
+      "subject": "Krivis",
+      "view": "Cover portrait",
+      "size": [
+        1672,
+        941
+      ],
+      "prompt": null,
+      "notes": "Unchanged Cast-II portrait. The original prompt is unavailable.",
+      "status": "PROPOSED",
+      "sha256": "19c370ec5781ef1cf3c45e1a72be2f22057afd5a7f63282a7b2ff61f110eea1d"
+    },
+    {
+      "file": "Masters/Krivis-Idle.png",
+      "subject": "Krivis",
+      "view": "Full-height rest pose",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "A finely detailed full height character painting of ONE man isolated on pure TRANSPARENCY. Tall 2:3 portrait format. Krivis, an old pagan fire priest of medieval Lithuania, the weather-beaten Baltic elder from the portrait. The SINGLE most important feature: his two ENORMOUS bushy ivory-white EYEBROWS, each like a great heavy drooping thatch of unruly coarse hair. A pair of separate white tufts starting at the bridge of his nose, flowing out beyond both temples, trailing down over his eyes, ALMOST COMPLETELY HIDING THE EYES. Only a pinprick of dark eye under each dense fringe. Keep the brows as exceptionally large as in the reference or even shaggier. All the dry humour comes from his brows. Thin high wrinkled forehead, ruddy hooked long nose, brown windburnt chiselled cheeks, resolute mouth beneath separate white moustache, pointed long silver white beard hanging to the chest, wispy receding shoulder-length grey hair parted high and TWO thin grey side braids tied off in bronze rings on either side of the beard. Bare head. No hat or hood over head. A soot-dark, almost black, wet brown coarse wool cloak fastened by TWO ROUND BRONZE DISC BROOCHES joined by a short heavy chain draping just below the point of his beard. A band of brick-red and flax diamond weaving on undyed linen. In the exact gritty, inked historical graphic novel realism of the portrait, strong ink silhouette, close crosshatching like woodcut and richly modelled natural colour. Restrained cold highlights against deep earthy shadows, barely warm ember bounce, tangible rough old cloth and tarnished metal. No writing or symbols except plain geometric weaving. No glitter, flashy effects, crowns, religious crosses, antlers, wizard clichés, broad gags, polished high fantasy or obvious digital gradients. The first reference dictates the identity and painterly style. The second reference supplies clothes and stance ONLY. Do not copy its cartoon body proportions, and do not render pixel art. He stands full height, nearly front with his body turned a little to our LEFT. Realistically proportioned lean elderly adult, seven heads tall, long wiry limbs, a little stooped through the shoulders, chin held up with a quiet priestly dignity. His hands carefully cradle the small smouldering offering bowl in front of his lower sternum, just below the beard. Model the bowl on reference 3, with its low bronze foot, carved triangle border, two or three charred sticks and a few very dim coals inside. His hands support it naturally from below with two thumbs along the sides; make both wrists and their corresponding sleeves anatomically plausible. Bowl a little wider than his face. Only a single thread of smoke that stays clear of his face. Both bronze brooches visible. Heavy black-brown fringed wool mantle swept back at the elbows opening onto a long undyed oatmeal linen tunic with a continuous narrow brick-red diamond woven vertical band down the centre from the neck to the shin. The same trim at both generous cuffs and along a hem above the ankles. Underlying pale linen hem, worn dark soft leather boots. Feet apart, both planted, one foot slightly ahead, resting stance. Keep WHOLE figure and every edge of robe visible, including the top of the hair and both soles, a little clear space at all edges. No ground shadow, background, vignettes or captions.",
+      "notes": "He cups the bronze bowl close to his woven tunic.",
+      "status": "PROPOSED",
+      "sha256": "a3bab971dfff6d82b702a56d5ef1fab2a92b8c340d3ceb296c374e3df31ec319"
+    },
+    {
+      "file": "Masters/Krivis-Front-T.png",
+      "subject": "Krivis",
+      "view": "Full-height T-pose",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Revise the pose of the single full-length character in the first reference into a straight-on front T POSE for an artist model sheet. A single square 1:1 image of one full-height man standing centered, on a perfectly transparent background. Hands empty. REMOVE the bowl and all smoke. Both arms fully outstretched to either side, horizontal at shoulder height to form a perfectly straight capital T, empty hands flat palms DOWN, fingers naturally extended, thumbs toward us. Show both hands in full all the way to fingertips. Spine vertical, looking straight at the camera from the front. Feet a shoulder width apart, pointing straight ahead, boots both fully in view. Keep the entire height from crown to soles, keep clear margin on all four sides. Krivis, an old pagan fire priest of medieval Lithuania, the weather-beaten Baltic elder from the portrait. The SINGLE most important feature: his two ENORMOUS bushy ivory-white EYEBROWS, each like a great heavy drooping thatch of unruly coarse hair. A pair of separate white tufts starting at the bridge of his nose, flowing out beyond both temples, trailing down over his eyes, ALMOST COMPLETELY HIDING THE EYES. Only a pinprick of dark eye under each dense fringe. Keep the brows as exceptionally large as in the reference or even shaggier. All the dry humour comes from his brows. Thin high wrinkled forehead, ruddy hooked long nose, brown windburnt chiselled cheeks, resolute mouth beneath separate white moustache, pointed long silver white beard hanging to the chest, wispy receding shoulder-length grey hair parted high and TWO thin grey side braids tied off in bronze rings on either side of the beard. Bare head. No hat or hood over head. A soot-dark, almost black, wet brown coarse wool cloak fastened by TWO ROUND BRONZE DISC BROOCHES joined by a short heavy chain draping just below the point of his beard. A band of brick-red and flax diamond weaving on undyed linen. In the exact gritty, inked historical graphic novel realism of the portrait, strong ink silhouette, close crosshatching like woodcut and richly modelled natural colour. Restrained cold highlights against deep earthy shadows, barely warm ember bounce, tangible rough old cloth and tarnished metal. No writing or symbols except plain geometric weaving. No glitter, flashy effects, crowns, religious crosses, antlers, wizard clichés, broad gags, polished high fantasy or obvious digital gradients. The first reference dictates proportions, garments and rendering. His two gigantic white eyebrows must hang right down over both eyes and past the outer corners. Keep ordinary lean long adult proportions. Show the big soot brown fringed wool cloak draped back behind his arms down to the ankles and the matching open bell-shaped linen sleeves, red woven diamond trim at both wrists and bottom hem. Single vertical band of red woven diamonds down the centre of an undyed oatmeal linen tunic to the ankles, tall and narrow. Exactly two small bronze disc brooches at upper chest linked by one short chain. No belt. Keep a little space around his silhouette. NO bowl, NO weapon, NO smoke, NO hands in front of body, NO cast shadows, NO ground, NO text. FRONT T POSE ONLY.",
+      "notes": "The resting costume seen from the front.",
+      "status": "PROPOSED",
+      "sha256": "9b1e52a07de2393a81da1030fea12b770706c7ca6037f9c5fbc30ef2c7671868"
+    },
+    {
+      "file": "Masters/Krivis-Expressions.png",
+      "subject": "Krivis",
+      "view": "Four dialogue expressions",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Create one SQUARE 1:1 artbook expression study, divided into four SQUARE close-up paintings in a precise two by two grid from edge to edge, equal panels butted directly against each other, split exactly in the centre horizontally and vertically. No margins, gutters, frames, labels or lettering. Krivis, an old pagan fire priest of medieval Lithuania, the weather-beaten Baltic elder from the portrait. The SINGLE most important feature: his two ENORMOUS bushy ivory-white EYEBROWS, each like a great heavy drooping thatch of unruly coarse hair. A pair of separate white tufts starting at the bridge of his nose, flowing out beyond both temples, trailing down over his eyes, ALMOST COMPLETELY HIDING THE EYES. Only a pinprick of dark eye under each dense fringe. Keep the brows as exceptionally large as in the reference or even shaggier. All the dry humour comes from his brows. Thin high wrinkled forehead, ruddy hooked long nose, brown windburnt chiselled cheeks, resolute mouth beneath separate white moustache, pointed long silver white beard hanging to the chest, wispy receding shoulder-length grey hair parted high and TWO thin grey side braids tied off in bronze rings on either side of the beard. Bare head. No hat or hood over head. A soot-dark, almost black, wet brown coarse wool cloak fastened by TWO ROUND BRONZE DISC BROOCHES joined by a short heavy chain draping just below the point of his beard. A band of brick-red and flax diamond weaving on undyed linen. In the exact gritty, inked historical graphic novel realism of the portrait, strong ink silhouette, close crosshatching like woodcut and richly modelled natural colour. Restrained cold highlights against deep earthy shadows, barely warm ember bounce, tangible rough old cloth and tarnished metal. No writing or symbols except plain geometric weaving. No glitter, flashy effects, crowns, religious crosses, antlers, wizard clichés, broad gags, polished high fantasy or obvious digital gradients. Each square is an intimate head and shoulders dialogue portrait with the same face and age, beard and cloak clasps, bare crown, enough air around the tips of the oversized brows, a dark atmospheric background of damp oak boughs, smoke and fine cold rain. No hands, bowls or weapons. Exactly four distinct emotions in a restrained adult dramatic register. UPPER LEFT: grave, utterly still, listening closely, angled three quarters toward our left with chin up and the white brows both pouring down over the eyes like in the reference. UPPER RIGHT: sardonic disbelief, facing almost forward with head cocked a few degrees, ONE vast shaggy tuft sits a little higher, revealing just one tiny dark, sceptical eye peering at us from under that immense white mass, the other still buried completely. Lips tightly shut. LOWER LEFT: bellowing a warning, mouth distinctly open, believable few yellowed teeth just showing beneath his moustache, nose wrinkled, both huge eyebrows bunch down and meet in an angry sharp V, head three quarters to our right. LOWER RIGHT: grief, face turned down toward dying coals out of frame, shoulders dropped, his bowed head catches a little reflected amber on the underside of his beard, both bushy eyebrows absolutely obscure the downcast eyes. Keep natural face proportions, force, character and humanity. This is four acting performances by exactly the same man. No panel may have normal, short eyebrows.",
+      "notes": "Clockwise from top left, listening, disbelief, grief and warning.",
+      "status": "PROPOSED",
+      "sha256": "8c413a1d615e98fedda89b044972729736cfec155dd3927c57385b85c33be4ce"
+    },
+    {
+      "file": "Masters/1-Listening.png",
+      "subject": "Krivis",
+      "view": "Dialogue · Listening",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Krivis-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "7afb07257d42c423a871a7a7f0a25d7b9f53473e4f49a6b0bb486e07641e1ce8"
+    },
+    {
+      "file": "Masters/2-Disbelief.png",
+      "subject": "Krivis",
+      "view": "Dialogue · Disbelief",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Krivis-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "50222b50d2f13a3826f657e381759df6ad6648821371146a3e7c1c1c5307c154"
+    },
+    {
+      "file": "Masters/3-Warning.png",
+      "subject": "Krivis",
+      "view": "Dialogue · Warning",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Krivis-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "0702cd636fe0a66b35639ab2d6ea7df0095cbf2993eafcf7ba5009b69e9fb29a"
+    },
+    {
+      "file": "Masters/4-Grief.png",
+      "subject": "Krivis",
+      "view": "Dialogue · Grief",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Krivis-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "51d7369bb3fbc2c4d905848ab9f3545ef5127cb75693b66f1a13bcc3b90b7c66"
+    },
+    {
+      "file": "Gameplay/Krivis-72.png",
+      "subject": "Krivis",
+      "view": "All poses · 8 columns and 9 rows",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "Transparent pixel art drawn on the B grid with new figure, facial, cloth and hand drawings.",
+      "status": "PROPOSED",
+      "sha256": "78708ab1ca03352193a9c811920ca85330b6b054a547e73005a1ec5b4286d2eb"
+    },
+    {
+      "file": "Gameplay/Krivis-72.json",
+      "subject": "Krivis",
+      "view": "Pose map",
+      "size": null,
+      "prompt": null,
+      "notes": "Zero-based rectangles and local anchors. Timing is for review only.",
+      "status": "PROPOSED",
+      "sha256": "2a0689bb19212b540ebfc86dbd2594e03d113860b6b3852d60444db6feb100b1"
+    },
+    {
+      "file": "Gameplay/idle.png",
+      "subject": "Krivis",
+      "view": "Idle · 4 poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "One raised brow between breaths.",
+      "status": "PROPOSED",
+      "sha256": "f22b04ab179fcbe644068fc5bb08935c8ef9fc4d7a60b6cc5b062349507dd1a2"
+    },
+    {
+      "file": "Gameplay/walk.png",
+      "subject": "Krivis",
+      "view": "Walk · 8 poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "Two alternating steps with movement in his plaits, cloak and hem.",
+      "status": "PROPOSED",
+      "sha256": "85652734dc8f357ce3efcd5cfe84746ef83d1e144c6627363bd19771847473c5"
+    },
+    {
+      "file": "Gameplay/attacks.png",
+      "subject": "Krivis",
+      "view": "Attack reference · 5 columns and 12 rows",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "One action per row. Hammer Blow, Boat Pole Sweep, Spear Thrust, Pitchfork, Hunting Bow, Rain Jar, Sutartinė, Aukuras, Angry Swarm, Omens, Evil Eye, Wake Drum.",
+      "status": "PROPOSED",
+      "sha256": "7a3bd6f258df2d9350efa99365f25aa38446af80a7c086cf46248203bd23dad0"
+    },
+    {
+      "file": "Gameplay/figure.png",
+      "subject": "Krivis",
+      "view": "Attack base layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Includes the hand and finger shapes for each action.",
+      "status": "PROPOSED",
+      "sha256": "5fe05af2a9dd867dde583829e557ba7c9203e44958119dc0aebb75e1d7d0b62c"
+    },
+    {
+      "file": "Gameplay/gear.png",
+      "subject": "Krivis",
+      "view": "Fitted prop layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Hand gaps match figure.png. Every composite was verified against attacks.png.",
+      "status": "PROPOSED",
+      "sha256": "c97df95dec083d23e20453b6ea590828b57d08452e7a4878e1b36a6b2d92c48b"
+    }
+  ]
+}

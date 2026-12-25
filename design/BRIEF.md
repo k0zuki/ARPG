@@ -6,7 +6,7 @@
 
 ## Questions for you
 
-1. **May Claude build and check it on GitHub now?** Without that there is no new version to play. Claude recommends adding nothing more before it: every part is unproven, and faults are easier to find now.
+1. **When may Claude build and check it on GitHub?** On 25 December you said "not yet". Say so in chat when you want it. Until then there is no new version to play, and playtest 02 stays the newest.
 2. **A price for free power.** Some supports double or triple the damage for nothing. [The list](ideas/C-005-a-weapon-keeps-its-signature.md), part 2. Claude recommends changing them after the first measured runs.
 
 ChatGPT has not seen these ideas yet, because its scheduled task is not set up.

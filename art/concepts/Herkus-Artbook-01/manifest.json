@@ -1,0 +1,316 @@
+{
+  "order": "Direct request · Herkus the Smith character artbook",
+  "subject": "Herkus the Smith",
+  "status": "PROPOSED",
+  "selected": "APPROVED for this artbook · B / combat hammer and the higher-resolution Herkus look. This decision covers the reference direction only.",
+  "scope": "New poses, dialogue acting, timing and full-height studies are proposed. This review pack does not change the live game or its resolution. Character studies follow the established cast order, where Herkus is 02.",
+  "sources": {
+    "main": "ef93a512b0502f7709219d9154c3ecb80af498a8",
+    "face": "art/concepts/Cast-II/Portraits/02-Herkus.png",
+    "priorStudy": {
+      "revision": "7995377ba550e09f96a37cef84a6f484e648ecee",
+      "look": "art/concepts/Herkus-Scale-01/Herkus-Study.png",
+      "idle": "art/concepts/Herkus-Scale-01/Sprites/B-Combat.png"
+    },
+    "arsenal": {
+      "revision": "2bc7de50384fa120a93975bce82d5e75c709a9d2",
+      "hammer": "art/concepts/Arms/Hammer-01/Art/hammer.png",
+      "bow": "art/concepts/Arms/Hammer-01/Sprites/ash-bow-64.png",
+      "other": "art/concepts/Arms/"
+    },
+    "splitOak": "Staged at tile (100, 68) with the earlier Split Oak scale study. Uses MonoGame/Core/Oak/scene.json and the floor, vegetation and units sheets in MonoGame/Game/Assets/Oak. Light and enemy positions are illustrative. No live captures."
+  },
+  "directions": [
+    "Use the same weathered face, retreating hairline, rolled sleeves, apron repair, wrap boots and knotted waist tie in each view.",
+    "The painted resting pose has a high hand on the haft. At combat scale the fist sits below the red binding. Flat face leads the downswing.",
+    "The bowstring is nearest the archer. Mirror the entire pose, including its projectile, when checking the other facing.",
+    "The 80 × 80 body frame is padded to 160 × 112 to make room for the sweeps and releases. Keep the foot origin at (64,96). In the selected idle the body is 66 screen pixels tall at 1280 × 720.",
+    "Read Herkus-72.png in rows of eight starting at zero. Herkus-72.json gives action offsets, labels and proposed preview intervals. The separate attack atlas uses one action per row.",
+    "All poses are right-facing, with equipment and any depicted projectile flattened into the figure. Mirroring is a preview convenience. Character effects, detachable weapons, production timing and final in-engine approval remain open."
+  ],
+  "items": [
+    {
+      "file": "Herkus-the-Smith.pdf",
+      "subject": "Herkus the Smith",
+      "view": "Eight-page illustrated reference book",
+      "size": [
+        720,
+        450
+      ],
+      "prompt": null,
+      "notes": "Landscape pages of 720 × 450 points, with bookmarks. Source plates are 2560 × 1600 pixels.",
+      "status": "PROPOSED",
+      "sha256": "e1278f20399060f0a4071415d0ebaaa7b353d90d899b81ef29d9a6584434a3dd"
+    },
+    {
+      "file": "Herkus-All-Poses.png",
+      "subject": "Herkus the Smith",
+      "view": "All 72 poses on a single sheet",
+      "size": [
+        3040,
+        5120
+      ],
+      "prompt": null,
+      "notes": "Nearest-neighbour detail at three times the intended screen size. For true pixel dimensions use the transparent atlas.",
+      "status": "PROPOSED",
+      "sha256": "1988d46984519231aea0f640a00ce6afe0effabb5146d04a36e006e228ded54e"
+    },
+    {
+      "file": "Plates/01-The-Smith.png",
+      "subject": "Herkus the Smith",
+      "view": "Cover",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Original Cast II painting with new book typography.",
+      "status": "PROPOSED",
+      "sha256": "9f4e42e2a50fad6140a741666db3574802196aedb87f60088556906f6423e142"
+    },
+    {
+      "file": "Plates/02-Figure.png",
+      "subject": "Herkus the Smith",
+      "view": "Idle and T-pose",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "The front pose is a costume reference.",
+      "status": "PROPOSED",
+      "sha256": "3b4b3cb84d4decc0329ab38ea559ee814c04cfe9ca3183d671ebb4bfe2ee9900"
+    },
+    {
+      "file": "Plates/03-Expressions.png",
+      "subject": "Herkus the Smith",
+      "view": "Dialogue expressions",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Same portrait crop for each expression.",
+      "status": "PROPOSED",
+      "sha256": "c5b9dfb1103d7850fa38ffc242f547ad22e14292bc1f47b8b992e1621bb48777"
+    },
+    {
+      "file": "Plates/04-Hammer.png",
+      "subject": "Herkus the Smith",
+      "view": "Combat hammer and colour samples",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "B is the chosen combat reference.",
+      "status": "PROPOSED",
+      "sha256": "cfe4e47eb4b950ddc9ee22838bfb04cd75b49758078404dd744657ed01047e18"
+    },
+    {
+      "file": "Plates/05-Movement.png",
+      "subject": "Herkus the Smith",
+      "view": "Idle and walk",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Four idle poses and eight walking poses.",
+      "status": "PROPOSED",
+      "sha256": "1f68e818ac2f8fff15e7ef7073e386767a682e1055e3c4da7fec41f5a9a63627"
+    },
+    {
+      "file": "Plates/06-Weapons.png",
+      "subject": "Herkus the Smith",
+      "view": "Physical actions",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Five poses each for hammer, boat pole, spear, fork, bow and jar.",
+      "status": "PROPOSED",
+      "sha256": "eb4b73ea1b735a63745d69d6e1675a86a73902d88c5b071442303d5c5880ffbd"
+    },
+    {
+      "file": "Plates/07-Rites.png",
+      "subject": "Herkus the Smith",
+      "view": "Rites",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Five poses each for the voice, altar, skep, lots, spindle and drum.",
+      "status": "PROPOSED",
+      "sha256": "a91cc0de9f5059c08c8660a558419a90227d04ac6c94bf274d3ac0a0bbdecc70"
+    },
+    {
+      "file": "Plates/08-The-Clearing.png",
+      "subject": "Herkus the Smith",
+      "view": "Day and night in the clearing",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Static mockups with and without the current enemies. Inspect the original PNG at 100%.",
+      "status": "PROPOSED",
+      "sha256": "64d71921bb33726adbe27086250fcaf87b53fcb3fc40b672ea6bb52ad8d07068"
+    },
+    {
+      "file": "Masters/Herkus-Idle.png",
+      "subject": "Herkus the Smith",
+      "view": "Full-height rest pose with hammer",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Create one definitive full-height out-of-game character illustration of Herkus the Smith in his natural idle stance. High-end painterly dark medieval Lithuanian historical graphic novel, vivid but grounded lifelike anatomy, inked contours, deep black graphic masses, fine engraved hatching on the skin and cloth, subtle dark dry brush. This is the large dialogue and artbook design, no pixelation at all. The first supplied reference (Cast II rain portrait) is the EXACT face and painterly finish to match, the second is the costume and overall silhouette of the gameplay design. Rebuild him with true-to-life tall proportions, about SEVEN heads in height, like a rough sinewy working man, no squeezing. A gaunt weatherbeaten Lithuanian man in his late forties with uneven deep-set tired eyes, massive furrowed brow, long prominent nose, stubbled jaw and a high receding hairline with irregular stringy damp dark-brown strands over the forehead. He looks right in three quarter profile with the same slight forward stoop and profoundly unimpressed, quiet stare. One ink-stained bare hand rests at his hip on screen left, the other hand on screen right grips the handle of ONE working blacksmith’s cross-peen hammer just out in front of his waist. The straight ash haft rises diagonally toward the upper right, with a forged iron block head level with his upper chest to his right, broad flat face on the right, peen to the left, brown leather grip bound with two thin dull red cords. Clear empty space between the weapon and his face. Strong veined forearms. Exact plain unbleached linen shirt sleeves rolled under elbows, dark russet leather square bib apron with worn patches of soot and thin shoulder straps with two little brass rivets. Leather tie knotted in front with two loose ends. ONE small square visible tan stitched repair patch near lower hem on viewer's RIGHT. Brown trousers loosely bloused above the calf, muddy wrapped leather boots, both feet planted slightly apart. No adornment, magic, fantasy armour, or other objects. Restrained cold rim on his hair, a glint of warm forge light on his cheek, metal and linen. Large isolated figure on transparent background. Portrait format, 2:3 or narrower, fill height, full hair and both soles and entire hammer inside frame with small margin on all sides. No ground or shadow, no panels, no lettering.",
+      "notes": "Transparent illustration. The loose apron tie and patch identify the outfit.",
+      "status": "PROPOSED",
+      "sha256": "3b8c46d999e5a81b7aa681b3f63943fefb647789a9919724a3d3e1a3d2f7a4d9"
+    },
+    {
+      "file": "Masters/Herkus-Front-T.png",
+      "subject": "Herkus the Smith",
+      "view": "Front T-pose",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Character model sheet, ONE single full body figure on transparent background. Put this exact same Herkus the Smith in a straight symmetrical anatomical T pose, now looking directly at the viewer, as a companion illustration to his idle reference. Transpose the identical face, realistic proportions, costume and intricate ink and paint rendering. A dark medieval Lithuanian historical graphic novel, fine hatching on skin and fabric with a warm raking light and cool edge light. Square format. Feet planted parallel, one foot of space apart. Head level; shoulders relaxed; both muscular workman's arms straight and fully extended HORIZONTALLY in a straight line at shoulder height to either side. Both bare hands open and held flat palms down, thumbs point toward viewer, fingers straight out left and right with correct anatomy. Unarmed, empty hands. A precise orthographic front view from top of hair to both complete boot soles, both sets of fingertips and entire body comfortably inside the frame. Use as much of the square as possible, keeping 4 percent safety margin on all sides. No perspective foreshortening. Keep him tall, sinewy, realistic, the exact same lean rough man late 40s, furrowed brow, high receding hairline with uneven dark damp strands over forehead, deep set eyes, sunken cheeks and dark graying stubble. The same dirty ivory split-neck linen shirt rolled just below both elbows, square bib dark worn russet smith's apron with 2 slim leather shoulder straps fixed with two small brass rivets, waist tie and two hanging leather ends and a single small square stitched tan leather repair low near hem on VIEWER'S RIGHT, loose brown trousers, wrapped shins and mud-brown low boots. Simple practical working clothes. Preserve facial likeness, body width, anatomy, length and proportions. No armor, no weapon, no crossed arms, no action pose, no diagram, no text, no glow, no background or ground, no panels, no other views.",
+      "notes": "Transparent illustration, no weapon.",
+      "status": "PROPOSED",
+      "sha256": "0144464d6c74097f3249cfcc037a906ff2c5015bc6629988a776fa54be6597f2"
+    },
+    {
+      "file": "Masters/Herkus-Expressions.png",
+      "subject": "Herkus the Smith",
+      "view": "Four expressions for dialogue",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "One large square digital painting formatted as an exact edge-to-edge 2 by 2 square grid of FOUR SEPARATE head-and-shoulders dialogue portraits of the SAME historical Lithuanian smith. Equal squares meet precisely at center. No gutters, no text, no drawn panel borders. Each fills its own quadrant, opaque dark backgrounds. All four are this identical specific man, Herkus, from the two reference images. Match the first image's weatherbeaten, late 40s, lean face, receding brown hair, loose wet forelock, long bent nose, thin lip, deep tired brown eyes, stubble and uneven eyebrows, and keep the open collar of the same soot-stained natural linen shirt and russet leather straps. Gritty high-end illustrated realistic graphic novel, crisp modeled skin with expressive fine black hatching, dramatic near-black shadows and a cool blue edge against soft charcoal blue forest and smoke with the light of hot iron from the same direction in every cell. Authentic raw, dark and grave. Have the four heads level and close to life, some subtle variation in angle, 3/4 facing viewer left, whole hair visible with a little headroom and the bottom of every square cuts mid chest, no hands or weapons. The acting must be clearly distinct in each frame, never cartoon buffoonery. UPPER LEFT: guarded, stone-faced, quietly appraising the listener, lips closed and steady direct stare. UPPER RIGHT: sardonic disbelief, giving someone a side-eye, raising ONE eyebrow conspicuously with the faintest crooked smirk at one corner. LOWER LEFT: intense flaring anger, lunging forward with jaws wide open mid-shout, gritted upper teeth, knitted brows, neck tendons strained. LOWER RIGHT: grief held back, head bowed, eyes closed, brow pinched high in the middle, mouth pressed into an anguished thin line. Use full square 1:1 format. No typography, speech bubbles, lines, or ornaments.",
+      "notes": "Original painted set. First row guarded and skeptical. Second row anger and grief.",
+      "status": "PROPOSED",
+      "sha256": "1691672e81e4c2bdd86bd9a506f64d1911787ef06db1f78fe8f022ce4266a287"
+    },
+    {
+      "file": "Masters/1-Guarded.png",
+      "subject": "Herkus the Smith",
+      "view": "Dialogue · Guarded",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Individual native-size cell, with two edge pixels inset to avoid the seam. Source prompt recorded with Herkus-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "7c5de5a930d1aa914575be7be849b1e43fcaaac126545e3dcea4781177decf63"
+    },
+    {
+      "file": "Masters/2-Disbelief.png",
+      "subject": "Herkus the Smith",
+      "view": "Dialogue · Disbelief",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Individual native-size cell, with two edge pixels inset to avoid the seam. Source prompt recorded with Herkus-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "961753840c20663827978b7614ad7f2f822fa1cc2dd14d55a1ee489c78cbfed0"
+    },
+    {
+      "file": "Masters/3-Anger.png",
+      "subject": "Herkus the Smith",
+      "view": "Dialogue · Anger",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Individual native-size cell, with two edge pixels inset to avoid the seam. Source prompt recorded with Herkus-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "3c95dc7e22bedb506744e009ebf92f175ea2dca83fb44b5e04fe044f123fd9b4"
+    },
+    {
+      "file": "Masters/4-Grief.png",
+      "subject": "Herkus the Smith",
+      "view": "Dialogue · Grief",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Individual native-size cell, with two edge pixels inset to avoid the seam. Source prompt recorded with Herkus-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "1f132297cca21f59bb3311f48ba5e7654f49a580b6c94c9389564949d94f984b"
+    },
+    {
+      "file": "Gameplay/Herkus-72.png",
+      "subject": "Herkus the Smith",
+      "view": "All gameplay poses, 8 columns and 9 rows",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "Transparent reference atlas. Authored on a pixel grid from the selected B figure. No new generation prompt.",
+      "status": "PROPOSED",
+      "sha256": "6de93aa0564ed19fd171977f55c5d2e879503f47133d6d6f8d363a51220b67fd"
+    },
+    {
+      "file": "Gameplay/Herkus-72.json",
+      "subject": "Herkus the Smith",
+      "view": "Pose map",
+      "size": null,
+      "prompt": null,
+      "notes": "Zero-based offsets for Herkus-72.png. Time values are for review playback in milliseconds.",
+      "status": "PROPOSED",
+      "sha256": "0b963cfb112f44f9378a45c00c6724e82bc94ef7e29d59afcf7b177feade7a7b"
+    },
+    {
+      "file": "Gameplay/idle.png",
+      "subject": "Herkus the Smith",
+      "view": "Idle · 4 poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "First pose matches the selected B pixels in the original body frame.",
+      "status": "PROPOSED",
+      "sha256": "5e334d60fb8de559cdfc78054e99860e6201c47f17189047301c6d31c9135cc1"
+    },
+    {
+      "file": "Gameplay/walk.png",
+      "subject": "Herkus the Smith",
+      "view": "Walk · 8 poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "Two alternating steps with the hammer carried in front.",
+      "status": "PROPOSED",
+      "sha256": "8e2eb800ee878b01a2c5454619bf8d287bd9b7ef48b4bc461f6015e80a0e282e"
+    },
+    {
+      "file": "Gameplay/attacks.png",
+      "subject": "Herkus the Smith",
+      "view": "Attack reference · 5 columns and 12 rows",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "One row per action, top to bottom. Hammer Blow, Boat Pole Sweep, Spear Thrust, Pitchfork, Hunting Bow, Rain Jar, Sutartinė, Aukuras, Angry Swarm, Omens, Evil Eye, Wake Drum.",
+      "status": "PROPOSED",
+      "sha256": "c25aa45747b8dd06f2c6a698d5b9a2146dd743a037b1598fc7da48a0ce672d03"
+    }
+  ]
+}

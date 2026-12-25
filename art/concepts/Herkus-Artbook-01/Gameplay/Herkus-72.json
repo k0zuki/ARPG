@@ -1,0 +1,309 @@
+{
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "bodyFrame": [
+    24,
+    24,
+    80,
+    80
+  ],
+  "bodyAnchor": [
+    40,
+    72
+  ],
+  "facing": "right",
+  "scale": "One pixel per screen pixel at 1280 × 720",
+  "timing": "Suggested review intervals in ms. Poses are visual references. Combat timing remains undecided.",
+  "actions": [
+    {
+      "id": "idle",
+      "name": "Idle",
+      "start": 0,
+      "count": 4,
+      "intervals": [
+        480,
+        240,
+        350,
+        120
+      ],
+      "poses": [
+        "Rest",
+        "Inhale",
+        "Hold",
+        "Blink"
+      ]
+    },
+    {
+      "id": "walk",
+      "name": "Walk",
+      "start": 4,
+      "count": 8,
+      "intervals": [
+        105,
+        105,
+        95,
+        95,
+        105,
+        105,
+        95,
+        95
+      ],
+      "poses": [
+        "Contact",
+        "Weight",
+        "Pass",
+        "Lift",
+        "Contact",
+        "Weight",
+        "Pass",
+        "Lift"
+      ]
+    },
+    {
+      "id": "hammer",
+      "name": "Hammer Blow",
+      "start": 12,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ]
+    },
+    {
+      "id": "sweep",
+      "name": "Boat Pole Sweep",
+      "start": 17,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ]
+    },
+    {
+      "id": "spear",
+      "name": "Spear Thrust",
+      "start": 22,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ]
+    },
+    {
+      "id": "fork",
+      "name": "Pitchfork",
+      "start": 27,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ]
+    },
+    {
+      "id": "bow",
+      "name": "Hunting Bow",
+      "start": 32,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Nock",
+        "Raise",
+        "Draw",
+        "Loose",
+        "Lower"
+      ]
+    },
+    {
+      "id": "jar",
+      "name": "Rain Jar",
+      "start": 37,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Cradle",
+        "Wind up",
+        "Release",
+        "Flight",
+        "Recover"
+      ]
+    },
+    {
+      "id": "song",
+      "name": "Sutartinė",
+      "start": 42,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Breathe",
+        "Gather",
+        "Call",
+        "Answer",
+        "Fall quiet"
+      ]
+    },
+    {
+      "id": "altar",
+      "name": "Aukuras",
+      "start": 47,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Cradle",
+        "Lift",
+        "Kindle",
+        "Offer",
+        "Lower"
+      ]
+    },
+    {
+      "id": "swarm",
+      "name": "Angry Swarm",
+      "start": 52,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Hold",
+        "Lift",
+        "Present",
+        "Send",
+        "Lower"
+      ]
+    },
+    {
+      "id": "omen",
+      "name": "Omens",
+      "start": 57,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Hold",
+        "Gather",
+        "Raise",
+        "Mark",
+        "Lower"
+      ]
+    },
+    {
+      "id": "eye",
+      "name": "Evil Eye",
+      "start": 62,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Hold",
+        "Turn",
+        "Sight",
+        "Curse",
+        "Lower"
+      ]
+    },
+    {
+      "id": "drum",
+      "name": "Wake Drum",
+      "start": 67,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Set",
+        "Lift",
+        "Strike",
+        "Rebound",
+        "Settle"
+      ]
+    }
+  ]
+}

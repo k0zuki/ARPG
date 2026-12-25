@@ -2,6 +2,14 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-25 · Claude · A harder game, part 3: clashes, imitations and distinct enemies
+
+- **The director was right about the two conversions.** The game only looked at one weapon at a time, so the second conversion could still be offered for another weapon. Now there is one conversion in a run (42).
+- **Weapon abilities without the weapon:** six causes found and changed, the largest being the keystone Wrong Choir, which let every striking weapon sing. All 42 supports and 72 tree steps were read through: [C-005](../design/ideas/C-005-a-weapon-keeps-its-signature.md).
+- **Six ranks behave differently (43):** footmen close a circle, spearmen hold you at the point, shields stop arrows and thrusts from the front, knights charge and are open afterwards, standards drive the soldiers around them, priests heal through a thread that you can cut.
+- **Guesses:** all numbers of these behaviours. They are in `trial.habits` of `balance.json`.
+- **Not checked:** nothing was built, run or played. New rule checks for all of this are written and wait.
+
 ## 2026-12-25 · Claude · A harder game, part 2: the 15-minute fight
 
 - The director chose one unbroken fight (decision 41). It is now the first choice in the menu. **Tab** switches to the road and the 4-minute fight, which keep their own schedules.

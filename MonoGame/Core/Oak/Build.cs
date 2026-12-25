@@ -22,6 +22,8 @@ public sealed partial class Run
     public readonly int Mastery, Seed;
     public readonly bool Route, Showcase, Long;
     public bool N(string key) => Nodes.Contains(key);
+    // Wrong Choir sleeps until a weapon with a voice is carried. Waves belong to those two weapons.
+    bool Choir => N("04") && Slots.Any(s => s.Id is "song" or "drum");
     public bool Is(string id, int spec = -1) => Hero.Id == id && (spec < 0 || Mastery == spec);
     public List<Option> Options = [];
     public bool Shuffled, Dressing;
@@ -47,7 +49,10 @@ public sealed partial class Run
     {
         HashSet<string> global = [], used = [];
         if (N("27") || N("28") || Is("boatman", 1)) global.Add("wet");
-        if (Is("singer") && Slots.Any(s => s.Id == "song")) global.Add("curse");
+        if (Is("singer") && Level >= 5 && Slots.Any(s => s.Id == "song")) global.Add("curse");
+        // One conversion of damage in the whole build (decision 42).
+        if (Slots.Sum(s => s.Links.Count(k => Links[k].Group == "element")) > 1) return false;
+        if (Slots.Any(s => s.Has("homing") && s.Has("orbit") || s.Has("hive") && (Is("keeper", 0) || N("38")))) return false;
         if (Is("rider", 1)) global.Add("stun");
         var local = new List<(Slot slot, HashSet<string> facts, HashSet<string> tags)>();
         foreach (var s in Slots)
@@ -56,7 +61,7 @@ public sealed partial class Run
             var form = Forms[s.Id];
             HashSet<string> f = [.. form.Facts], tags = [.. form.Tags], groups = [];
             foreach (string k in s.Links) if (!used.Add(k) || Links[k].Group is { Length: > 0 } g && !groups.Add(g)) return false;
-            if (N("04") && tags.Contains("impact")) { tags.Add("wave"); f.Add("crossing"); }
+            if (Choir && tags.Contains("impact")) { tags.Add("wave"); f.Add("crossing"); }
             if (N("38") && tags.Contains("minion")) tags.Add("projectile");
             if (N("48") && tags.Contains("minion")) tags.Add("impact");
             if (N("14") && tags.Contains("impact")) f.Add("aftershock");
@@ -82,7 +87,8 @@ public sealed partial class Run
             if (N("49") && global.Contains("sacrifice")) more |= global.Add("curse");
             if (N("58") && active.Contains("blood") && Slots.Any(s => s.Id == "swarm")) more |= global.Add("sacrifice");
         } while (more);
-        return active.Count == used.Count;
+        // Water puts out fire. One weapon never brings both.
+        return active.Count == used.Count && !local.Any(x => x.facts.Contains("wet") && x.facts.Contains("burn"));
     }
     public bool Fits(int at, string id)
     {

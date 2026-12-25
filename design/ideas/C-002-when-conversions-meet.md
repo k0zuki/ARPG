@@ -1,5 +1,5 @@
 # C-002 · What happens when two conversions meet?
-STATUS: APPROVED, way C (decision 40). The game already works this way
+STATUS: APPROVED, way C, for the whole run (decisions 40 and 42)
 
 - **Problem:** the director asked what happens when one support turns physical damage into cold and another turns it into lightning. The game needs one rule, also for later conversions.
 - **What you see:** you take Winter Debt for the hammer, and later Perkūnas' Favour comes up. What the card says must be true, and you must understand the result at a glance.
@@ -29,4 +29,4 @@ The other exclusive groups stay as they are: an arrow cannot both fork and retur
 
 ## Director
 
-Chose C on 25 December 2026.
+Chose C on 25 December 2026. Later the same day: in a playtest the second conversion was still offered, for another weapon. Now it is one conversion in a whole run (decision 42).

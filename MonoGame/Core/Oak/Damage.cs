@@ -51,6 +51,7 @@ public sealed partial class Run
     void Force(Soldier e, int points)
     {
         if (points == 0 || !e.Alive || e.Boss && e.Immune > Tick) return;
+        if (e.Standard > Tick) points = Round(points * Ways.BannerStagger);
         e.Stagger += points; e.LastForce = Tick;
         if (e.Stagger < 100) return;
         e.Stagger = 0; e.Wind = 0; e.Stunned = Tick + (e.Boss ? 120 : N("11") ? 84 : 72);
@@ -87,7 +88,7 @@ public sealed partial class Run
     public void Damage(Soldier e, double raw, string type, Cast? c, int guard = 0, bool pulse = false, bool direct = false)
     {
         if (!e.Alive || raw <= 0) return;
-        double power = (N("37") && type == "lightning" && e.Wet > Tick ? 1.1 : 1);
+        double power = (e.Spent > Tick ? 1 + Ways.SpentPct / 100d : 1) * (N("37") && type == "lightning" && e.Wet > Tick ? 1.1 : 1);
         int hit = Packet(raw, type, e.D, e.Armour, power, Sky(type), guard, e.Shock > Tick, e.Curse > Tick ? e.Stacks : 0);
         if (direct) Siphon(Math.Min(e.Hp, hit));
         e.Hp -= hit; e.Flash = Tick + 5;
@@ -174,6 +175,8 @@ public sealed partial class Run
         }
         Chains++; BestChain = Math.Max(BestChain, count + 1);
     }
+    // A raised shield covers the front only. Stagger, ice and his own bash open it.
+    public bool Guards(Soldier e, Vector2 from) => e.Role == "shield" && e.Stunned <= Tick && e.Ice <= Tick && Vector2.Dot(e.Face, Unit(from - e.P)) > .38f;
     void Fragments(Soldier e, Cast c, int count, int power)
     {
         var at = e.P; float reach = (N("15") ? 9 : 7) * (Is("smith", 2) ? .5f : 1);
@@ -217,7 +220,8 @@ public sealed partial class Run
         if (has("crit")) mult *= c.Crit ? 1.5 : .9;
         if (k == "omen" && Is("seer", 0)) mult = 0;
         if (first && has("coals")) { Burn(e, c); Areas.Add(new("coals", e.P, 2, Tick, 120, c)); Show("coals", e.P, 120); }
-        int guard = k is "spear" or "fork" or "hammer" or "bow" && Vector2.Dot(e.Face, Unit(c.Origin - e.P)) > .38f ? e.D.Attack.FrontReductionPct : 0;
+        int guard = k is "spear" or "fork" or "hammer" or "sweep" or "bow" or "jar" && Guards(e, c.Origin) ? e.D.Attack.FrontReductionPct : 0;
+        if (guard > 0) Show("chip", e.P + e.Face * .5f, 18);
         var raw = (slam ? 60 : s.Raw) * c.Power * mult;
         Damage(e, raw, type, c, guard, direct: primary && (k != "altar" || c.Victims.Add(e.Id)));
         if (k is "eye" or "omen") Curse(e);
@@ -246,7 +250,7 @@ public sealed partial class Run
         if (type == "cold" && e.Wet > Tick && e.CoolIce <= Tick) { e.Wet = 0; e.CoolIce = Tick + 180; if (e.Boss) Force(e, 25); else e.Ice = Tick + 60; Show("ice", e.P, 50); }
         if (has("slow")) e.Slow = Tick + 60;
         Steam(e);
-        if (raw > 0) Show("hit-" + (type switch { "fire" => "fire", "lightning" => "bolt", "cold" => "frost", "spirit" => k == "song" ? "song" : "eye", _ => k == "swarm" ? "honey" : k == "bow" ? "bow" : "iron" }), e.P, 18);
+        if (raw > 0) Show("hit-" + (type switch { "fire" => "fire", "lightning" => "bolt", "cold" => "frost", "spirit" => k switch { "song" => "song", "drum" => "drum", "omen" => "bone", _ => "eye" }, _ => k switch { "swarm" => "honey", "bow" => "bow", "jar" => "water", _ => "iron" } }), e.P, 18);
         if (!e.Alive) return;
         int points = (slam ? 45 : k == "drum" ? 36 : s.Stagger) + (melee ? (Is("smith") ? 15 : 0) + (N("10") ? 10 : 0) : 0) + (has("heavy") && !repeat ? 60 : 0) + (impact && N("13") ? 30 : 0) + (N("19") && melee && e.Wet > Tick ? 50 : 0);
         Force(e, Round(points * (repeat ? mult : 1) * (c.Primed && !Is("rider", 1) ? 2 : 1)));

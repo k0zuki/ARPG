@@ -129,21 +129,20 @@ public sealed partial class Run
             var e = Mobs[i]; if (!e.Alive) continue;
             bool spirit = e.D.Faction == "night";
             if (spirit && !Night) { e.Hp = 0; Show("steam", e.P); continue; }
-            if (e.Stunned > Tick || e.Ice > Tick) { e.Wind = 0; continue; }
-            if (e.Role == "banner" && (Tick - e.Born) % 300 == 150 && Dist(e.P, P) < 14)
-            {
-                foreach (var ally in Mobs.Where(z => z != e && z.D.Faction == e.D.Faction && Dist(e.P, z.P) < 7))
-                { ally.Order = Tick + 105; ally.OrderPoint = P; }
-                Show("rally", e.P, 38);
-            }
+            if (e.Stunned > Tick || e.Ice > Tick) { e.Wind = e.Rush = 0; e.Thread.Clear(); continue; }
+            if (e.Rush > Tick) { Rush(e); continue; }
+            if (e.Spent > Tick) { e.Moving = false; continue; }
+            if (e.Role == "banner" && Tick % 15 == e.Id % 15)
+                foreach (var ally in Near(e.P, Ways.BannerRadius)) if (ally != e && ally.D.Faction == e.D.Faction) ally.Standard = Tick + 30;
+            if (e.Role == "priest") Tend(e);
             if (e.Wind > 0)
             {
                 // Aim follows during the wind-up. The final bright warning is fixed in world space.
                 int left = e.Wind - Tick;
-                if (left > Lock(e) && Moving && e.Role is not ("wraith" or "vele" or "kaukas" or "zaltys" or "grain" or "sheet"))
+                if (left > Lock(e) && Moving && !e.Charging && e.Role is not ("shield" or "wraith" or "vele" or "kaukas" or "zaltys" or "grain" or "sheet"))
                 {
                     float travel = e.Role == "bow" ? Dist(e.P, P) / 18 : 0;
-                    var target = Terrain.Slide(P, Face * ((e.Role is "levy" or "shield" ? 2.45f : 5.2f) * (left / 60f + travel)), .08f);
+                    var target = Terrain.Slide(P, Face * ((e.Role == "levy" ? 2.45f : 5.2f) * (left / 60f + travel)), .08f);
                     e.Face = Unit(target - e.P);
                     e.Aim = e.Role == "priest" ? target : e.P + e.Face * (e.Role == "bow" ? 15 : Reach(e.Role));
                 }
@@ -159,10 +158,18 @@ public sealed partial class Run
             bool home = e.Settled && e.Role is "zaltys" or "kaukas" && Dist(e.Home, P) > 15;
             var a = e.D.Attack;
             // Keep a readable number of simultaneous close-range warnings in dense packs.
-            if (e.Role == "levy" && d < range && e.Ready <= Tick && Mobs.Count(z => z.Wind > Tick && z.Role == "levy") >= 4) e.Ready = Tick + 22;
-            bool healing = e.Prayers > 0 && Tick >= e.Ready && Mobs.Any(z => z != e && z.Alive && z.Hp < z.Max && z.D.Faction == e.D.Faction && Dist(z.P, e.P) < 7);
-            if (!home && Tick >= e.Ready && (d <= range - .1f && Terrain.Sight(e.P, P) || healing))
+            if (e.Role == "levy" && d < range && e.Ready <= Tick && Mobs.Count(z => z.Wind > Tick && z.Role == "levy") >= Ways.Strikers + Minute / Ways.MinutesPerStriker) e.Ready = Tick + 22;
+            if (e.Role == "knight" && Tick >= e.Ready && d >= Ways.ChargeFrom && d <= Ways.ChargeTo && Terrain.Sight(e.P, P, .3f))
             {
+                e.Charging = true; e.Struck = e.Second = e.Moving = false;
+                e.Face = Unit(P - e.P); e.Aim = e.P + e.Face * Ways.ChargeTo;
+                e.Wind = Tick + Frames(Ways.ChargeTell); e.Ready = Tick + Frames(a.Period + Ways.ChargeTell); Cue("start");
+                continue;
+            }
+            // A shield strikes only where it faces. Everyone else turns with the blow.
+            if (!home && Tick >= e.Ready && e.Thread.Count == 0 && d <= range - .1f && Terrain.Sight(e.P, P) && (e.Role != "shield" || Vector2.Dot(e.Face, Unit(P - e.P)) > .6f))
+            {
+                e.Charging = false;
                 // Ranged ranks lead a running hero, then commit. A change of direction beats the shot.
                 Vector2 lead = P;
                 if (Moving && e.Role is "bow" or "priest" or "grain" or "sheet" or "kaukas")
@@ -171,7 +178,7 @@ public sealed partial class Run
                     lead = Terrain.Slide(P, Face * (delay * 5.4f), .1f);
                     if (!Terrain.Sight(e.P, lead)) lead = P;
                 }
-                e.Face = Unit(lead - e.P);
+                if (e.Role != "shield") e.Face = Unit(lead - e.P);
                 e.Aim = SpotAttack(e.Role) || e.Role == "sheet" ? lead : e.P + e.Face * range;
                 if (e.Role == "bow") e.Aim = e.P + e.Face * 15;
                 e.Moving = false; e.Wind = Tick + Frames(a.Tell); e.Ready = Tick + Frames(a.Period); e.Second = false;
@@ -188,13 +195,21 @@ public sealed partial class Run
             Vector2 to = Unit(e.Seek - e.P);
             if (home) to = Dist(e.P, e.Home) < 1 ? Vector2.Zero : Unit(e.Home - e.P);
             else if (e.Order > Tick && Dist(e.P, e.OrderPoint) > 1 && Terrain.Sight(e.P, e.OrderPoint, .37f)) to = Unit(e.OrderPoint - e.P);
+            else if (e.Thread.Count > 0) to = d < 6 ? Unit(e.P - P) : Vector2.Zero;
+            else if (e.Role == "spear" && d < range && Terrain.Sight(e.P, P)) to = d < 3 ? Unit(e.P - P) * .7f : d < 3.9f ? Vector2.Zero : to;
+            else if (e.Role == "banner" && d < 7 && Terrain.Sight(e.P, P) && Mobs.Any(z => z.Standard > Tick && z.D.Faction == e.D.Faction && Dist(z.P, e.P) < Ways.BannerRadius)) to = d < 5.5f ? Unit(e.P - P) : Vector2.Zero;
             else if (d < range && range >= 7 && Terrain.Sight(e.P, P)) to = d < 5 ? Unit(e.P - P) : Cross(Unit(P - e.P)) * (i % 2 == 0 ? .58f : -.58f);
             else if (e.Role == "shield" && d < 7 && Tick % 10 == 0)
             {
                 var archer = Closest(e.P, 4, x => x.Role == "bow" && x.D.Faction == e.D.Faction);
                 if (archer != null) to = Unit(archer.P + Unit(P - archer.P) * 1.5f - e.P);
             }
-            else if (e.Role == "levy" && e.D.Faction == "livonian" && d > 4 && d < 9) to = Unit(to + Cross(to) * (e.Id % 2 == 0 ? .44f : -.44f));
+            else if (e.Role == "levy" && !e.Bearer && d > 2.6f && d < 9)
+            {
+                // Each footman heads for his own side of the hero. Together they close the circle.
+                var place = P + Dir(e.Id * 2.39996f) * 2;
+                if (Terrain.Free(place) && Terrain.Sight(e.P, place, .36f)) to = Unit(place - e.P);
+            }
             Vector2 repel = Vector2.Zero;
             for (int j = 0; j < Mobs.Count; j++)
             {
@@ -205,30 +220,54 @@ public sealed partial class Run
             if (e.Poison.Count >= 5) slow += .4f;
             if (N("26") && e.Wet > Tick) slow += .15f;
             if (N("36") && e.Shock > Tick) slow += .1f;
-            float speed = Pace(e) * (d > 13 ? 1.12f : 1) * (e.Role == "spear" && d is > 4 and < 7 ? 1.24f : 1) * (1 - Math.Min(.6f, slow)) * (e.Order > Tick ? 1.32f : 1);
+            float speed = Pace(e) * (d > 13 ? 1.12f : 1) * (e.Role == "spear" && d is > 4 and < 7 ? 1.24f : 1) * (1 - Math.Min(.6f, slow)) * (e.Order > Tick ? 1.32f : 1) * (e.Standard > Tick ? Ways.BannerPace : 1);
             var prior = e.P; var motion = to + repel;
             e.P = Terrain.Slide(e.P, motion / Math.Max(1, motion.Length()) * speed / 30, .35f);
-            e.Walk += Dist(prior, e.P); e.Moving = Dist(prior, e.P) > .01f; e.Face = Unit(P - e.P);
+            e.Walk += Dist(prior, e.P); e.Moving = Dist(prior, e.P) > .01f;
+            e.Face = e.Role == "shield" ? Turn(e.Face, Unit(P - e.P), (float)Ways.ShieldTurn * MathF.PI / 5400) : Unit(P - e.P);
         }
+    }
+    static Vector2 Turn(Vector2 from, Vector2 to, float most)
+    {
+        float gap = MathF.IEEERemainder(Angle(to) - Angle(from), MathF.Tau);
+        return Dir(Angle(from) + Math.Clamp(gap, -most, most));
+    }
+    // The knight cannot steer. He runs until his time is up, his man is struck and passed, or something solid stops him.
+    void Rush(Soldier e)
+    {
+        var prior = e.P; float step = Ways.ChargePace / 60;
+        e.P = Terrain.Slide(e.P, e.Face * step, .35f); e.Walk += step; e.Moving = true;
+        if (Tick % 3 == 0) Show("dust", prior, 15);
+        if (!e.Struck && Dist(e.P, P) < 1.15f) { e.Struck = true; Attacks++; Impact(e, e.D.Attack.Raw); }
+        if (Vector2.Dot(e.P - prior, e.Face) < step * .4f)
+        {
+            e.Rush = 0; e.Stunned = Math.Max(e.Stunned, Tick + Frames(Ways.WallStun)); Show("shatter", e.P); Cue("impact");
+        }
+        else if (e.Rush <= Tick + 1) e.Spent = Tick + Frames(Ways.SpentSeconds);
+    }
+    // A priest heals as long as his thread holds. Walking through it cuts it, and so does staggering him.
+    void Tend(Soldier e)
+    {
+        if (e.Cut > Tick) return;
+        if (e.Thread.Any(z => z.Alive && Segment(P, e.P, z.P) < .9f))
+        {
+            e.Thread.Clear(); e.Cut = Tick + Frames(Ways.ThreadCut); Show("shatter", e.P); Cue("crack"); return;
+        }
+        if (Tick % 30 != e.Id % 30) return;
+        var a = e.D.Attack;
+        e.Thread.Clear();
+        if (e.Wind <= 0) e.Thread.AddRange(Mobs.Where(z => z != e && z.Alive && z.Hp < z.Max && z.D.Faction == e.D.Faction && Dist(z.P, e.P) < Ways.ThreadReach && Terrain.Sight(e.P, z.P))
+            .OrderByDescending(z => z.Max).ThenBy(z => z.Id).Take(a.Targets));
+        foreach (var z in e.Thread) z.Hp = Math.Min(z.Max, z.Hp + a.Heal);
     }
     void Release(Soldier e)
     {
+        if (e.Charging) { e.Charging = false; e.Rush = Tick + Round(Ways.ChargeTo / Ways.ChargePace * 60); return; }
         var a = e.D.Attack; string k = e.Role;
         if (e.Confuse > Tick)
         {
             if (Closest(e.P, 4, t => t != e) is { } ally) Damage(ally, a.Raw, a.Type, null);
             e.Confuse = 0; return;
-        }
-        if (e.Prayers > 0)
-        {
-            var group = Mobs.Where(z => z != e && z.Alive && z.Hp < z.Max && z.D.Faction == e.D.Faction && Dist(z.P, e.P) < 7 && Terrain.Sight(e.P, z.P))
-                .OrderBy(z => z.Hp / (float)z.Max).Take(a.Targets).ToList();
-            if (group.Count > 0)
-            {
-                e.Prayers--;
-                foreach (var z in group) { z.Hp = Math.Min(z.Max, z.Hp + a.Heal); Show("prayer", e.P, 27, end: z.P); }
-                return;
-            }
         }
         if (k is "banner" or "marshal" or "master")
         {

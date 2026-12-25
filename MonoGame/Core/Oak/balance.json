@@ -123,6 +123,23 @@
       "limitPerMinute": 8
     },
     "weaponChoices": 3,
+    "habits": {
+      "strikers": 4,
+      "minutesPerStriker": 3,
+      "shieldTurn": 100,
+      "bannerRadius": 7,
+      "bannerPace": 1.25,
+      "bannerStagger": 0.5,
+      "chargeFrom": 5,
+      "chargeTo": 10,
+      "chargeTell": 1.1,
+      "chargePace": 15,
+      "spentSeconds": 1.5,
+      "spentPct": 25,
+      "wallStun": 2,
+      "threadReach": 8,
+      "threadCut": 4
+    },
     "long": {
       "duration": 900,
       "arrivalEvery": 9,
@@ -865,7 +882,7 @@
         "raw": 11,
         "period": 3.6,
         "tell": 0.7,
-        "frontReductionPct": 25
+        "frontReductionPct": 60
       }
     },
     {
@@ -938,9 +955,8 @@
         "raw": 11,
         "period": 6.4,
         "tell": 1.6,
-        "heal": 25,
-        "targets": 1,
-        "charges": 1
+        "heal": 8,
+        "targets": 1
       }
     },
     {
@@ -1085,7 +1101,7 @@
         "raw": 12,
         "period": 3.9,
         "tell": 0.7,
-        "frontReductionPct": 35
+        "frontReductionPct": 70
       }
     },
     {
@@ -1160,9 +1176,8 @@
         "raw": 13,
         "period": 7.2,
         "tell": 1.6,
-        "heal": 16,
-        "targets": 3,
-        "charges": 1
+        "heal": 4,
+        "targets": 3
       }
     },
     {
@@ -1514,7 +1529,7 @@
   "supports": [
     {
       "id": "split",
-      "name": "Fork",
+      "name": "Split Shot",
       "fit": [
         "projectile"
       ],
@@ -1572,7 +1587,9 @@
         "minion"
       ],
       "needs": [],
-      "gives": [],
+      "gives": [
+        "seeks"
+      ],
       "effect": "Seek marked enemies first and bend toward them each tick.",
       "cost": "20% slower flight or pursuit.",
       "group": "",
@@ -1727,7 +1744,7 @@
       "gives": [
         "wet"
       ],
-      "effect": "Before the primary hit, wet its footprint for 3 s. The original delivery still hits.",
+      "effect": "Rain falls on the target. Everyone in the footprint is wet before the hit. It leaves no puddle.",
       "cost": "15% less hit damage.",
       "group": "",
       "family": "Storm"
@@ -2098,11 +2115,13 @@
       "fit": [
         "*"
       ],
-      "needs": [],
+      "needs": [
+        "+seeks"
+      ],
       "gives": [
         "mark"
       ],
-      "effect": "Mark the first two targets per primary cast for the bow or seeking attacks.",
+      "effect": "Mark the first two targets per primary cast. The bow hits marked foes 50% harder, bees and Homing seek them.",
       "cost": "10% less hit damage.",
       "group": "",
       "family": "Debt"

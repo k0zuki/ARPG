@@ -6,10 +6,10 @@ public record PathStep(string Skill, int Level, string Link, int LinkLevel, Dict
 public record Fighter(string Id, string Name, int Hp, int Armour, Dictionary<string, int> Resist, string Starter, PathStep[] Path,
     string Faction, string Role, int Mass, int Amber, Strike Attack);
 public record Strike(string Name, string Type, int Raw, double Period, double Tell, int FrontReductionPct, int SecondRaw, double Delay,
-    int Heal, int Targets, int Charges, int SlowPct, double SlowSeconds, int EchoRaw, double[] EchoAt, double MarkSeconds, bool Sickness, int Life, int Patches);
+    int Heal, int Targets, int SlowPct, double SlowSeconds, int EchoRaw, double[] EchoAt, double MarkSeconds, bool Sickness, int Life, int Patches);
 public record Art(string Id, string Name, int Raw, double Period, string Type, int Stagger, string Effect);
 public record Link(string Id, string Name, string Effect, string Cost, string Family, string Group, string[] Fit, string[] Needs, string[] Gives);
-public record Trait(string Id, string Name, string Effect, string Kind, string Branch, string[] Parents);
+public record Trait(string Id, string Name, string Effect, string Kind, string Branch, string[] Parents, string? With = null);
 public record Form(string Id, string[] Tags, string[] Facts);
 public record Persona(string Id, string Passive, Trait[] Masteries);
 public record KitSlot(string Skill, string[] Links);
@@ -22,7 +22,10 @@ public record Crowd(int Group, int GroupPerMinute, int PatrolPerMinute, int Paus
 // The long fight: one place, no rests. Its phases share the time equally. Commands bring a named enemy at a fixed second.
 public record Command(int Second, string Enemy);
 public record LongFight(int Duration, int ArrivalEvery, double NightShare, Stage[] Phases, Command[] Commands);
-public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices, LongFight Long);
+// How the ranks behave. ShieldTurn is degrees per second, paces are tiles per second, except BannerPace, which multiplies.
+public record Habits(int Strikers, int MinutesPerStriker, double ShieldTurn, float BannerRadius, float BannerPace, double BannerStagger, float ChargeFrom, float ChargeTo,
+    double ChargeTell, float ChargePace, double SpentSeconds, int SpentPct, double WallStun, float ThreadReach, double ThreadCut);
+public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices, LongFight Long, Habits Habits);
 public record Constants(int ArmourK, int MinResistPct, int MaxResistPct, double HitGrace, int LevelHeal, int RestHealPct, int RemedyHP,
     int RemedyAtPct, int[] RemedyLevels, int FirstCost, double CostGrowth, int DayFirePct, int NightSpiritPct, int RainColdLightningPct, int DaySeconds);
 public record Book(Fighter[] Heroes, Fighter[] Enemies, Art[] Skills, Link[] Supports, Schedule Trial, Constants Rules);
@@ -50,6 +53,7 @@ public static class Data
     public static readonly int[] LongArrivals = [.. B.Trial.Arrivals.Where(s => s < 200)
         .Concat(Enumerable.Range(0, (B.Trial.Long.Duration - 208) / B.Trial.Long.ArrivalEvery + 1).Select(i => 200 + i * B.Trial.Long.ArrivalEvery))
         .Concat(B.Trial.Long.Commands.Select(c => c.Second)).Distinct().Order()];
+    public static Habits Ways => B.Trial.Habits;
     public static Constants R => B.Rules;
     public static Schedule T => B.Trial;
     public static int Round(double n) => (int)Math.Floor(n + .500000001);

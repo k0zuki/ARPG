@@ -162,6 +162,7 @@ public sealed partial class CrossingGame
         Text(n.Name, 874, 182, Width(n.Name, 3) > 325 ? 2 : 3, Paper);
         Rule(875, 215, 325);
         Wrap(n.Effect, 874, 245, 325, 1, Sand, 23);
+        if (n.With != null) Wrap("Only works with: " + n.With, 874, 360, 325, 0, Paper, 19);
         string hint = list.Contains(n.Id) ? list.Any(k => Talents[k].Parents.Contains(n.Id)) ? "Refund children first" : "Enter to refund" :
             !n.Parents.All(list.Contains) ? "Needs " + string.Join(" + ", n.Parents.Where(a => !list.Contains(a)).Select(k => Talents[k].Kind == "Root" ? Talents[k].Branch + " root" : Talents[k].Name)) :
             list.Count >= memory.Points ? "Earn another point" : n.Kind == "Keystone" && list.Count(k => Talents[k].Kind == "Keystone") >= 2 ? "Two keystones equipped" : "Enter to learn";

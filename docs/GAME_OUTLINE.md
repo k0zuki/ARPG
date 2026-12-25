@@ -68,7 +68,8 @@ An interlocking system of skills and supports, inspired by Path of Exile. ✔ La
 - **42 supports** in six families: Flight, Impact, Storm, Chorus, Hearth, Debt. ◇ At most five on each weapon, and each support only once in a build. ◇
 - A support changes how a weapon behaves, and has a price. ◇
 - The weapon stays recognisable whatever is added to it. ✔
-- A weapon can convert its damage only once. After physical to cold, physical to lightning is no longer offered for it. ✔
+- Damage can be converted only once in a run. After physical to cold, physical to lightning is no longer offered for any weapon. ✔
+- What makes a weapon special belongs to that weapon: sung waves, bees, a holy fire. A support or a step in the tree does not imitate it. ◇
 - **Wave builds are too strong and must be reduced:** Sutartinė, the drum and supports that add waves. ✔ How is open.
 
 ## 5. Enemies
@@ -80,7 +81,7 @@ An interlocking system of skills and supports, inspired by Path of Exile. ✔ La
 | Night Spirits | Only at night | Wraiths, vėlės, kaukai, žalčiai |
 | Deities of Plague | Very rare | One visitor who brings sickness |
 
-Both Orders have nine ranks, from footman to master. ◇ You can tell the roles apart by attack, behaviour and shape. ✔ They must become more distinct than they are now. ✔ Every enemy type has its own health, armour, resistances and attack. ✔
+Both Orders have nine ranks, from footman to master. ◇ You can tell the roles apart by attack, behaviour and shape. ✔ They must become more distinct than they are now. ✔ Each asks something else of you: break the circle, go round the shield, bait the charge, kill the standard, cut the thread. ◇ Every enemy type has its own health, armour, resistances and attack. ✔
 
 ## 6. Fighting
 

@@ -64,5 +64,7 @@ New decisions go here, with a number, a date and a reason. The 27 rows above cou
 | 39 | 2026-12-25 | Enemies must become more distinct from each other. | The director's request. It continues the earlier wish for crusader roles that are easier to tell apart. How is not decided, see [C-004](../design/ideas/C-004-every-enemy-asks-something-else.md). |
 | 40 | 2026-12-25 | When a weapon has one conversion of its damage, such as physical to cold, another one, such as physical to lightning, is no longer offered for that weapon. | The director chose this from four ways in [C-002](../design/ideas/C-002-when-conversions-meet.md). It is how the game already works. No reason was given. |
 | 41 | 2026-12-25 | The 15-minute playtest is one unbroken fight, without rests. | The director chose it over four fights with rests. No separate reason was given. |
+| 42 | 2026-12-25 | One conversion of damage in a whole run. After the first, no other is offered for any weapon. It makes decision 40 stricter. | In a playtest the director took one conversion, and later the other was offered in the same run. The old rule only looked at one weapon at a time. |
+| 43 | 2026-12-25 | Work on more distinct enemies begins. | The director: "work on the enemies too please", in answer to C-004. How each rank behaves is still to be judged in play. |
 
 The [open questions](OPEN_QUESTIONS.md) distinguish choices still under discussion from the decisions above.

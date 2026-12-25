@@ -36,6 +36,8 @@ static class OakChecks
         Check(new Terrain().Fill(Pos(0)) == 14689, "forest connectivity");
         Console.WriteLine($"PASS  {tests.Skills.Length + tests.Enemies.Length} damage fixtures and 14,689 walkable tiles");
         Specials();
+        Clashes();
+        Habits();
         Rewards();
         var gate = new Run(0);
         var sheet = gate.Spawn(Ranks["plague.sheet"], gate.P + Vector2.UnitX);
@@ -92,6 +94,38 @@ static class OakChecks
         Check(vigil.Mode == State.Won && vigil.Tick == 54000 && vigil.WaveIndex == vigil.Arrivals.Length, "long fight");
         Check(met.Count == B.Enemies.Length, "long fight misses " + string.Join(",", B.Enemies.Select(e => e.Id).Except(met)));
         Console.WriteLine($"PASS  long fight  t={vigil.Tick / 60}  L{vigil.Level}  spawned {vigil.Spawned}  kills {vigil.Kills}  peak {vigil.Peak}  all {met.Count} enemy types, immunity enabled");
+    }
+    static void Clashes()
+    {
+        var r = new Run(1); r.Slots[0].Links = ["bolt"]; r.Slots.Add(new("bow"));
+        Check(r.Legal() && r.Fits(1, "pierce") && !r.Fits(1, "frost") && !r.Fits(0, "frost"), "one conversion in the whole build");
+        r = new Run(3); Check(!r.Fits(0, "rain") && r.Fits(0, "coals"), "fire and rain on one weapon");
+        r = new Run(7); r.Slots[0].Links = ["homing"]; Check(r.Fits(0, "pierce") && !r.Fits(0, "orbit"), "homing cannot orbit");
+        r = new Run(1); Check(!r.Fits(0, "mark"), "a mark nobody uses");
+        r.Slots.Add(new("bow")); Check(r.Fits(0, "mark"), "a mark for the bow");
+        r = new Run(1, nodes: ["00", "01", "02", "03", "04"]); Check(!r.Fits(0, "aidas"), "Wrong Choir without a voice");
+        r.Slots.Add(new("drum")); Check(r.Fits(0, "aidas"), "Wrong Choir with the drum");
+        Console.WriteLine("PASS  one conversion, fire against rain, homing, marks and Wrong Choir");
+    }
+    static void Habits()
+    {
+        Vector2 Open(Run r) => Enumerable.Range(0, 64).Select(i => Dir(i * MathF.Tau / 64)).First(v => Terrain.Sight(r.P, r.P + v * 10, .5f));
+        void Wait(Run r, int ticks) { for (int i = 0; i < ticks && r.Mode == State.Fight; i++) r.Advance(default); }
+        var a = new Run(1) { WaveIndex = 26 }; var way = Open(a);
+        var shield = a.Spawn(Ranks["livonian.shield"], a.P + way * 6); shield.Face = -way;
+        Check(a.Guards(shield, a.P) && !a.Guards(shield, a.P + way * 9), "shield covers only the front");
+        shield.Stunned = a.Tick + 60; Check(!a.Guards(shield, a.P), "stagger opens the shield");
+        a.Mobs.Clear();
+        a.Spawn(Ranks["teutonic.banner"], a.P + way * 9); var led = a.Spawn(Ranks["teutonic.levy"], a.P + way * 8); var other = a.Spawn(Ranks["livonian.levy"], a.P + way * 8);
+        Wait(a, 16); Check(led.Standard > a.Tick && other.Standard == 0, "standard drives its own side");
+        var b = new Run(1) { WaveIndex = 26 }; int full = b.Hp;
+        var knight = b.Spawn(Ranks["livonian.knight"], b.P + way * 7); knight.Ready = 0;
+        Wait(b, 3); Check(knight.Charging && knight.Wind > b.Tick, "knight announces his charge");
+        Wait(b, 105); Check(knight.Struck && b.Hp < full, "charge strikes a standing hero");
+        var c = new Run(1) { WaveIndex = 26 };
+        c.Spawn(Ranks["livonian.priest"], c.P + way * 9); var hurt = c.Spawn(Ranks["livonian.shield"], c.P + way * 7); hurt.Hp = 50;
+        Wait(c, 32); Check(hurt.Hp > 50, "thread heals");
+        Console.WriteLine("PASS  shield front, standard, knight's charge and the healing thread");
     }
     static void Rewards()
     {
@@ -193,6 +227,7 @@ static class OakChecks
         var beam = new Run(5); beam.Slots[0].Links = ["bolt", "charge", "release"];
         Check(beam.Legal(), "charge chain"); links.UnionWith(beam.Slots[0].Links);
         var cross = new Run(0); cross.Slots.Add(new("swarm") { Links = ["heir"] });
+        Check(!cross.Legal(), "curse offered before the fifth voice"); cross.Level = 5;
         Check(cross.Legal(), "global curse"); links.Add("heir");
         Check(links.Count == 42, "missing support " + string.Join(",", B.Supports.Select(l => l.Id).Except(links)));
         Console.WriteLine("PASS  12 skills cast, all 42 supports reachable");

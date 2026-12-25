@@ -92,6 +92,7 @@ public sealed partial class CrossingGame
             Text(o.Name, x + 67, r.Y + 83, Width(o.Name, 3) > 240 ? 2 : 3, Paper);
             Box(x, r.Y + 126, r.Width - 50, 1, Bronze);
             Wrap(o.Detail, x, r.Y + 157, 316, 1, Paper, 24);
+            if (o.Kind == "link" && Links[o.Id].Group == "element") Text("The only conversion in this run.", x, r.Y + 292, 0, Fog);
             Wrap(o.Cost, x, r.Y + (o.Kind == "weapon" ? 278 : 254), 318, 0, Gold, 19);
         }
         if (!s.Arming) Button(new(493, 578, 294, 49), s.RollCost == 0 ? "R    REDRAW   /   FREE" : $"R    5 AMBER    /    {s.Amber} HELD");

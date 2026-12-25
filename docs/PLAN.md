@@ -19,8 +19,8 @@ Nothing from a later stage is built early. A good idea for later goes to the [id
 |---|---|---|---|
 | 1 | Steeper levels, more enemies every minute, a choice of three weapons (35, 36, 37) | Claude | Programmed. The director's yes to build and check it |
 | 2 | The unbroken 15-minute fight with every enemy type in it (33, 41) | Claude | Programmed. The same yes |
-| 3 | More distinct enemies, [C-004](../design/ideas/C-004-every-enemy-asks-something-else.md) | Claude, later ChatGPT for the look | The director's yes |
-| 4 | A more Path of Exile-like tree, [C-003](../design/ideas/C-003-one-connected-tree.md) | Claude | The director's yes |
+| 3 | More distinct enemies, [C-004](../design/ideas/C-004-every-enemy-asks-something-else.md) | Claude, later ChatGPT for the look | Behaviour of six ranks programmed. The same yes |
+| 4 | A more Path of Exile-like tree, [C-003](../design/ideas/C-003-one-connected-tree.md), and prices for supports that are free today, [C-005](../design/ideas/C-005-a-weapon-keeps-its-signature.md) | Claude | The director's yes |
 | 5 | Balance of all 12 weapons and 42 supports, in the 15-minute mode. Wave builds first, they are known to be too strong | Claude | 1 and 2, and a yes to testing |
 | 6 | A new build for the director to play | Claude | 1 and 2 |
 | 7 | Set up ChatGPT's scheduled task for this game, [section 8](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) | Director | |

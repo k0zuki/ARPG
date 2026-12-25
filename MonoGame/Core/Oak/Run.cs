@@ -12,9 +12,13 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     public bool Alive => Hp > 0;
     public readonly int Id = id, Max = hp, Born = born;
     public Vector2 P = p, Home = p, Aim, Face = -Vector2.UnitX, Seek, OrderPoint;
-    public int Hp = hp, Armour = kind.Armour, Stagger, Stunned, Immune, LastForce, Flash, Wind, Ready = born + 40, Prayers = kind.Attack.Charges;
+    public int Hp = hp, Armour = kind.Armour, Stagger, Stunned, Immune, LastForce, Flash, Wind, Ready = born + 40;
     public int Pin, Ice, CoolIce, Slow, Confuse, Order, Wet, Shock, Burn, Bleed, Mark, Curse, Stacks, Doom, Impale, Stored, Charges, ChargeEnd, LastCharge;
     public List<int> Poison = [];
+    // Standard: until when a banner drives him. Rush and Spent: a knight's charge and the opening after it. Cut: a priest's broken thread.
+    public int Standard, Rush, Spent, Cut;
+    public bool Charging, Struck;
+    public readonly List<Soldier> Thread = [];
     public bool Moving, Second, EverCursed, Settled;
     public float Walk;
     public Cast? Wound;

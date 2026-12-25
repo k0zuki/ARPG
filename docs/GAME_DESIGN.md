@@ -168,19 +168,19 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 | PROPOSED | livonian.levy | Hatchet | physical | 10 | 2.4 | 0.55 | 24 | — |
 | PROPOSED | livonian.spear | Thrust | physical | 14 | 3.2 | 0.8 | 23 | — |
 | PROPOSED | livonian.bow | Bolt | physical | 12 | 4.7 | 1.1 | 23 | — |
-| PROPOSED | livonian.shield | Bash | physical | 11 | 3.6 | 0.7 | 24 | frontReductionPct 25 |
+| PROPOSED | livonian.shield | Bash | physical | 11 | 3.6 | 0.7 | 24 | frontReductionPct 60 |
 | PROPOSED | livonian.knight | Sword cut | physical | 21 | 4.2 | 0.9 | 23 | — |
 | PROPOSED | livonian.banner | Staff strike | physical | 13 | 5.2 | 1.25 | 27 | — |
-| PROPOSED | livonian.priest | Rebuke | spirit | 11 | 6.4 | 1.6 | 23 | heal 25, targets 1, charges 1 |
+| PROPOSED | livonian.priest | Rebuke | spirit | 11 | 6.4 | 1.6 | 23 | heal 8 every 0.5 s, targets 1 |
 | PROPOSED | livonian.marshal | Mace | physical | 23 | 5.5 | 1.35 | 27 | — |
 | PROPOSED | livonian.master | Sword sweep | physical | 28 | 6.2 | 1.8 | 27 | — |
 | PROPOSED | teutonic.levy | Hatchet | physical | 11 | 2.7 | 0.55 | 24 | — |
 | PROPOSED | teutonic.spear | Thrust | physical | 15 | 3.5 | 0.8 | 23 | — |
 | PROPOSED | teutonic.bow | Bolt | physical | 14 | 5.1 | 1.1 | 23 | — |
-| PROPOSED | teutonic.shield | Bash | physical | 12 | 3.9 | 0.7 | 24 | frontReductionPct 35 |
+| PROPOSED | teutonic.shield | Bash | physical | 12 | 3.9 | 0.7 | 24 | frontReductionPct 70 |
 | PROPOSED | teutonic.knight | Sword cut | physical | 15 | 4.9 | 0.9 | 23 | secondRaw 12, delay 0.9 |
 | PROPOSED | teutonic.banner | Staff strike | physical | 15 | 5.6 | 1.25 | 27 | — |
-| PROPOSED | teutonic.priest | Rebuke | spirit | 13 | 7.2 | 1.6 | 23 | heal 16, targets 3, charges 1 |
+| PROPOSED | teutonic.priest | Rebuke | spirit | 13 | 7.2 | 1.6 | 23 | heal 4 every 0.5 s, targets 3 |
 | PROPOSED | teutonic.marshal | Mace | physical | 25 | 5.9 | 1.35 | 27 | — |
 | PROPOSED | teutonic.master | Sword sweep | physical | 30 | 6.7 | 1.8 | 27 | — |
 | PROPOSED | night.wraith | Reach | spirit | 12 | 6 | 1 | 27 | echoRaw 7, echoType spirit, echoAt [1.1, 3.1], markSeconds 4 |
@@ -192,13 +192,13 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 
 | Status | Role | Visual or audio cue from field guide | Intended response |
 |---|---|---|---|
-| PROPOSED | Footman / Levy | The elbow goes back before a short hatchet cut. | Pass the axe shoulder while the swing is committed. |
-| PROPOSED | Spearman | The spear drops to hip height and the rear heel plants. | Step across the point. The shaft cannot turn once level. |
+| PROPOSED | Footman / Levy | The elbow goes back before a short hatchet cut. | Leave through the widest gap before the circle closes. |
+| PROPOSED | Spearman | He stops at spear length and gives ground when you come closer. The spear drops to hip height before the thrust. | Step across the point, then stay close. The shaft cannot turn once level. |
 | PROPOSED | Crossbowman | A winding click, then a short pale line locks onto the ground. | Move after the aim settles. A trunk stops the bolt. Close in during reload. |
-| PROPOSED | Shield Bearer | A rim strikes earth. The painted face of the shield squares up. | Circle, push him sideways or let an area pulse reach the rear. A shield never protects the whole formation. |
-| PROPOSED | Brother Knight | A still visor and a raised sword precede the step. | Walk through the inside turn. Stagger the knight before the blade drops. |
-| PROPOSED | Standard Bearer | The cloth lifts and a wooden ferrule taps twice. | Displace the bearer. A rally moves existing soldiers and can never create reinforcements. |
-| PROPOSED | Priest | A red book opens. A thread of pale light runs to the wounded. | Break sight or interrupt the prayer. Neither the priest nor his allies can restore the dead. |
+| PROPOSED | Shield Bearer | A rim strikes earth. The bright edge shows the side he covers. | Get to his side, he turns slowly. Or stagger him, and the shield drops. |
+| PROPOSED | Brother Knight | From a distance he levels his sword along a long lane, then runs it without steering. Close by he cuts. | Step out of the lane, best with a tree behind you. After the run he stands open and takes more damage. |
+| PROPOSED | Standard Bearer | Soldiers near the cloth carry a small pennon. | Kill the standard first. Without it the others slow down and stagger again. |
+| PROPOSED | Priest | A thread of pale light runs to the strongest wounded soldier and keeps healing him. | Walk through the thread to cut it, or stagger the priest. He cannot tie a new one at once. |
 | PROPOSED | Marshal | An iron mace rises, holds and points down a single lane. | Slip through the lane the order empties. Stagger cancels the command. |
 | PROPOSED | Grand Master | A planted sword and an audible call announce the next order. | Break a flank during the order. The recovery after the sweep opens a stagger window. No endless summons. |
 | PROPOSED | Wraith | The hood turns. A thin hollow ring closes around your last footfall. | Keep moving or interrupt the reach. The echoes cannot apply Nightmare themselves. |
@@ -210,14 +210,15 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 
 | Status | Trial variation | Numbers | Action |
 |---|---|---|---|
-| PROPOSED | Ordinary levy | 76% raw multiplier, up to 4 levy wind-ups at a time | Livonians fan around the approach. The axe commits before the cut. |
+| PROPOSED | Ordinary levy | 76% raw multiplier. Up to 4 levy wind-ups at a time, one more every 3 minutes | From 9 tiles each footman heads for his own place around the hero, 2 tiles away. Together they close the circle. |
 | PROPOSED | Weapon carrier | Levy HP ×2.45 before rounding. Split Oak HP 176 Livonian or 206 Teutonic. Pace 5.2, full levy hit. | Larger silhouette with sword and gold marker. Elite drops and a weapon while slots remain. |
-| PROPOSED | Spear | 1.24× approach speed at 4–7 tiles | The spear turns into the thrust lane. |
+| PROPOSED | Spear | 1.24× approach speed at 4–7 tiles. Holds at 3–3.9 tiles, steps back below 3 | The spear turns into the thrust lane. He keeps you at the point of it. |
 | PROPOSED | Crossbow | Livonian pair at ±0.095 radians and 18 tiles/s. Teutonic single at 21.6 tiles/s. | Two lanes or one quick shot. Ground blocks bolts. |
-| PROPOSED | Shield | 1.55 tiles of shove, 2.3 Teutonic | Shoves on an unprotected hit. Turns to screen a nearby crossbowman. Guard applies to eligible frontal direct hits. |
-| PROPOSED | Knight and marshal | Forward step up to 1.9 and 4.2 tiles respectively | Close distance after the committed attack. Teutonic knights have a second cut. |
-| PROPOSED | Banner | First rally after 2.5 s, then every 5 s, radius 7 | A raised standard redirects nearby allies toward the player for 105 ticks. |
-| PROPOSED | Priest | One healing charge. See individual attack rows. | Visible threads mark injured allies within sight. Otherwise uses rebuke. |
+| PROPOSED | Shield | Front arc of about 68° to each side. Turns 100° per second. Takes 60% less from the front, Teutonic 70%. 1.55 tiles of shove, 2.3 Teutonic | Arrows and thrusts stop at the shield. Bees, waves, fire and hexes pass. Stagger or ice opens it. He strikes only where he faces, and turns to screen a nearby crossbowman. |
+| PROPOSED | Knight | Charges from 5–10 tiles: 1.1 s warning along a lane, then 10 tiles at 15 tiles/s. Afterwards open for 1.5 s, taking 25% more damage. A wall or tree stuns him for 2 s | He cannot steer. Below 5 tiles he uses the sword as before, with a step of up to 1.9 tiles. Teutonic knights have a second cut. |
+| PROPOSED | Marshal | Forward step up to 4.2 tiles | Closes distance after the committed attack. |
+| PROPOSED | Banner | Radius 7. Soldiers of his own order inside it move 25% faster and take half the stagger | Keeps 5.5–7 tiles away while he has followers. Driven soldiers carry a small pennon. |
+| PROPOSED | Priest | Reach 8 for the thread. Healing in the attack rows. A cut thread cannot be tied again for 4 s | Heals the largest wounded soldiers as long as the thread holds, and keeps away meanwhile. Crossing the thread or staggering him cuts it. Otherwise he uses rebuke. |
 | PROPOSED | Command | 10-tile command radius, 135 ticks of orders, 1.32× ordered movement | Banner, marshal or master can order allies on release. The master has a broad sweep and boss stun rules. |
 | PROPOSED | Night visitors | 20:00–05:00. Eligible patrol replacement probability 25%. | Wraith echoes, vėlė hem, kaukas bound and žaltys lunge. These units leave at dawn in the test. |
 | PROPOSED | Plague visitors | 3% roll per fight. At most one visit, first eligible patrol from 45 s. | The Sheet Keeper lays a strip. The Grain Widow plants sequential patches. Sickness applies on contact. |
@@ -296,13 +297,13 @@ A real enemy death within four tiles of a ritual fire can award Auka once. A mas
 
 ### All support links · PROPOSED
 
-Four active slots, five support slots per active, one copy per support across the character. A support accepts a matching form or a wildcard. Unprefixed requirements apply to the host skill. A plus prefix means any valid source in the build. Exclusive groups apply on a single skill. Conversion changes physical eligibility. The resolver adds granted facts until no more can be established. A proposed move must keep every existing link legal. A draft can offer at most two supports alongside run traits or treatment. The compatibility CSV records the older planner’s neutral test and cannot predict every live keystone or character case.
+Four active slots, five support slots per active, one copy per support across the character. A support accepts a matching form or a wildcard. Unprefixed requirements apply to the host skill. A plus prefix means any valid source in the build. Exclusive groups apply on a single skill, except the element group: a build converts damage only once (APPROVED, 42). A weapon never brings both water and fire. Homing and Orbit exclude each other. Brood Comb is not offered where the number of bees is fixed at one or two. Red Thread needs a bow, bees or Homing. Vaidilutė’s song counts as a curse from level 5. Conversion changes physical eligibility. The resolver adds granted facts until no more can be established. A proposed move must keep every existing link legal. A draft can offer at most two supports alongside run traits or treatment. The compatibility CSV records the older planner’s neutral test and cannot predict every live keystone or character case.
 
 #### Flight · PROPOSED
 
 | Status | Support | ID | Fits | Requires | Grants | Exclusive group | Effect | Cost or tradeoff |
 |---|---|---|---|---|---|---|---|---|
-| PROPOSED | Fork | split | projectile | — | — | path | Split on the first hit into two 55% shots at fresh targets. | The original shot ends there. |
+| PROPOSED | Split Shot | split | projectile | — | — | path | Split on the first hit into two 55% shots at fresh targets. | The original shot ends there. |
 | PROPOSED | Pierce | pierce | projectile | — | — | path | Pass through three more bodies. | Lose 15% damage per body crossed. |
 | PROPOSED | Chain | chain | projectile | — | — | path | Bounce twice to new foes within 5 tiles. | Each jump retains 70% of the previous hit. |
 | PROPOSED | Orbit | orbit | projectile | — | — | path | Circle the caster at radius 3 for 2 s, hitting each target once. | Lose straight flight. |
@@ -326,7 +327,7 @@ Four active slots, five support slots per active, one copy per support across th
 
 | Status | Support | ID | Fits | Requires | Grants | Exclusive group | Effect | Cost or tradeoff |
 |---|---|---|---|---|---|---|---|---|
-| PROPOSED | Raincaller | rain | area | — | wet | — | Before the primary hit, wet its footprint for 3 s. The original delivery still hits. | 15% less hit damage. |
+| PROPOSED | Raincaller | rain | area | — | wet | — | Rain falls on the target. Everyone in the footprint is wet before the hit. It leaves no puddle. | 15% less hit damage. |
 | PROPOSED | Perkūnas’ Favour | bolt | * | physical | lightning, shock | element | Convert all base physical damage to lightning. Lightning hits shock. | Lose physical-only effects. |
 | PROPOSED | Conduction | conduct | * | lightning, +wet | — | — | On first wet hit per cast, jump to up to three other wet targets within 5 tiles of the last. Each arc hits for 45% and shocks. | 15% less hit damage. |
 | PROPOSED | Overcharge | charge | * | lightning | charge | — | On shocking grant one charge per target per cast, up to three. Includes arcs. | Shock expires 1 s sooner. |
@@ -366,7 +367,7 @@ Four active slots, five support slots per active, one copy per support across th
 | PROPOSED | Serration | bleed | melee, projectile | physical | bleed | — | Apply bleed. A moving victim takes twice its normal bleed damage. | 15% less hit damage. |
 | PROPOSED | Black Honey | plague | hex, minion | — | poison | — | Apply two poison stacks per hit. At five stacks slow by 40%. | 20% less direct damage. |
 | PROPOSED | Last Word | wake | * | +curse | — | — | On killing a cursed foe, deal a 70% spirit pulse around the corpse once per cast. | 10% less direct damage. |
-| PROPOSED | Red Thread | mark | * | — | mark | — | Mark the first two targets per primary cast for the bow or seeking attacks. | 10% less hit damage. |
+| PROPOSED | Red Thread | mark | * | +seeks | mark | — | Mark the first two targets per primary cast. The bow hits marked foes 50% harder, bees and Homing seek them. | 10% less hit damage. |
 | PROPOSED | Flint | crit | * | — | fragment | — | Every fourth primary cast that connects is a critical for 150% and fires two 30% physical shards from its first target. | Other casts deal 10% less. |
 | PROPOSED | Hasty Hands | haste | projectile, melee, hex, minion | — | — | — | Shorten the interval by 30%. | 25% less hit damage. Summon caps still apply. |
 
@@ -453,8 +454,9 @@ Butautas of the Village · Field Hand · No patron · Nodes 00, 01, 02, 03, 04, 
 |---|---|---|
 | PROPOSED | Pitchfork | Darnumas, Aidas, Heavy Impact |
 | PROPOSED | Evil Eye | Last Word |
+| PROPOSED | Wake Drum | — |
 
-Wrong Choir gives the fork an answering pair every second jab. Each jab also sheds shards. Leaving two active slots empty lengthens the tines. Crowds are your orchestra. A lone archer is not.
+The drum wakes the Wrong Choir, and the fork gives an answering pair every second jab. Each jab also sheds shards. Leaving one active slot empty lengthens the tines. Crowds are your orchestra. A lone archer is not.
 
 #### The parish apiary · PROPOSED
 
@@ -534,7 +536,7 @@ The current menu offers one bargain or no patron. The text below describes the t
 
 ### The connected grove · PROPOSED
 
-All 72 nodes are visible on one screen. Each of six roots has two four-step talent paths, a two-step body path and a bridge shared with the next root. The last bridge joins Graves back to Song. Both roots are necessary for the shared node. A dash in the parent column means the node is a starting point. The controller checks every listed parent. Masteries and patrons use separate selections.
+All 72 nodes are visible on one screen. Each of six roots has two four-step talent paths, a two-step body path and a bridge shared with the next root. The last bridge joins Graves back to Song. Both roots are necessary for the shared node. A dash in the parent column means the node is a starting point. The controller checks every listed parent. Masteries and patrons use separate selections. 52 of the 60 talents do nothing until a certain weapon, support or effect is in the build. The screen now names it under "Only works with".
 
 #### Song · PROPOSED
 
@@ -544,7 +546,7 @@ All 72 nodes are visible on one screen. Each of six roots has two four-step tale
 | PROPOSED | 01 | Near Harmony | Talent | 00 | Crossing tolerance increases by 0.05 s. | 1 point |
 | PROPOSED | 02 | Second Row | Talent | 01 | Crossings mark one foe per pair. | 1 point |
 | PROPOSED | 03 | Hold Still | Talent | 02 | Stagger from crossings lasts 0.2 s longer. | 1 point |
-| PROPOSED | 04 | Wrong Choir | Keystone | 03 | Natural impact skills also accept wave supports. Send a half-power answering pair every second impact cast. Impact hits lose 30%. | 1 point |
+| PROPOSED | 04 | Wrong Choir | Keystone | 03 | While you carry Sutartinė or the Wake Drum, impact weapons accept wave supports and send a half-power answering pair every second cast. Impact hits then lose 30%. | 1 point |
 | PROPOSED | 05 | Long Note | Talent | 00 | Returning fronts travel 20% faster. | 1 point |
 | PROPOSED | 06 | Flax Thread | Talent | 05 | Marks last 1 s longer. | 1 point |
 | PROPOSED | 07 | Hard Refrain | Talent | 06 | First crossing per phrase adds 50 stagger. | 1 point |

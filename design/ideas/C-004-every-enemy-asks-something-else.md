@@ -1,5 +1,7 @@
 # C-004 · Every enemy asks something else of you
-STATUS: OPEN
+STATUS: BEGUN (decision 43)
+
+**Programmed on 25 December 2026, not built or played yet:** footman, spearman, shield bearer, brother knight, standard bearer and priest as in the table, twice as many spirits at night in the long fight, both plague visitors in it, and a slowly growing number of footmen who strike at once. Exact numbers: [the rules](../../docs/GAME_DESIGN.md), "Trial variation". **Not done yet:** crossbowmen who look for open ground, spirits as their own wave, and larger differences in outline, which need art.
 
 - **Problem:** decision 39. The ranks differ in numbers, but most of them do the same thing: walk up in a straight line, warn, strike. In a crowd the answer to nearly all of them is "keep walking".
 - **What you see:** a shield wall closes a path and your arrows stop in it. Behind it a standard bearer makes everyone faster. You decide: round the side, or through the gap by the river to the standard.
@@ -25,7 +27,7 @@ STATUS: OPEN
 **Found in the code while writing this**
 
 - **One enemy never appears.** The marshal of the Livonian Order is in the game's data and in the field guide, but no fight in playtest 02 ever brings him. The new 15-minute fight does.
-- **At most four footmen can prepare a blow at the same time,** however large the crowd is. That keeps warnings readable, but it is probably one reason why playtest 02 was too easy. I would let the number rise slowly with the minutes.
+- **At most four footmen can prepare a blow at the same time,** however large the crowd is. That keeps warnings readable, but it is probably one reason why playtest 02 was too easy. Now one more may do so every three minutes.
 
 ## ChatGPT
 

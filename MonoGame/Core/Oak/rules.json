@@ -59,7 +59,8 @@
       ],
       "facts": [
         "physical",
-        "poison"
+        "poison",
+        "seeks"
       ],
       "power": 18,
       "seconds": 3,
@@ -108,7 +109,8 @@
         "line"
       ],
       "facts": [
-        "physical"
+        "physical",
+        "seeks"
       ],
       "power": 90,
       "seconds": 2,
@@ -204,7 +206,7 @@
   "supports": [
     {
       "id": "split",
-      "name": "Fork",
+      "name": "Split Shot",
       "fit": [
         "projectile"
       ],
@@ -262,7 +264,9 @@
         "minion"
       ],
       "needs": [],
-      "gives": [],
+      "gives": [
+        "seeks"
+      ],
       "effect": "Seek marked enemies first and bend toward them each tick.",
       "cost": "20% slower flight or pursuit.",
       "group": "",
@@ -417,7 +421,7 @@
       "gives": [
         "wet"
       ],
-      "effect": "Before the primary hit, wet its footprint for 3 s. The original delivery still hits.",
+      "effect": "Rain falls on the target. Everyone in the footprint is wet before the hit. It leaves no puddle.",
       "cost": "15% less hit damage.",
       "group": "",
       "family": "Storm"
@@ -788,11 +792,13 @@
       "fit": [
         "*"
       ],
-      "needs": [],
+      "needs": [
+        "+seeks"
+      ],
       "gives": [
         "mark"
       ],
-      "effect": "Mark the first two targets per primary cast for the bow or seeking attacks.",
+      "effect": "Mark the first two targets per primary cast. The bow hits marked foes 50% harder, bees and Homing seek them.",
       "cost": "10% less hit damage.",
       "group": "",
       "family": "Debt"
@@ -1084,7 +1090,8 @@
       "id": "00",
       "branch": "Song",
       "kind": "Root",
-      "parents": []
+      "parents": [],
+      "with": "Sutartinė or the Wake Drum"
     },
     {
       "name": "Near Harmony",
@@ -1094,7 +1101,8 @@
       "kind": "Talent",
       "parents": [
         "00"
-      ]
+      ],
+      "with": "Sutartinė or the Wake Drum"
     },
     {
       "name": "Second Row",
@@ -1104,7 +1112,8 @@
       "kind": "Talent",
       "parents": [
         "01"
-      ]
+      ],
+      "with": "Sutartinė or the Wake Drum"
     },
     {
       "name": "Hold Still",
@@ -1114,17 +1123,19 @@
       "kind": "Talent",
       "parents": [
         "02"
-      ]
+      ],
+      "with": "Sutartinė or the Wake Drum"
     },
     {
       "name": "Wrong Choir",
-      "effect": "Natural impact skills also accept wave supports. Send a half-power answering pair every second impact cast. Impact hits lose 30%.",
+      "effect": "While you carry Sutartinė or the Wake Drum, impact weapons accept wave supports and send a half-power answering pair every second cast. Impact hits then lose 30%.",
       "id": "04",
       "branch": "Song",
       "kind": "Keystone",
       "parents": [
         "03"
-      ]
+      ],
+      "with": "Sutartinė or the Wake Drum, and an impact weapon"
     },
     {
       "name": "Long Note",
@@ -1134,7 +1145,8 @@
       "kind": "Talent",
       "parents": [
         "00"
-      ]
+      ],
+      "with": "Aidas"
     },
     {
       "name": "Flax Thread",
@@ -1144,7 +1156,8 @@
       "kind": "Talent",
       "parents": [
         "05"
-      ]
+      ],
+      "with": "A mark: Omens, Red Thread, Sutartinė sung by Vaidilutė, or the Huntress"
     },
     {
       "name": "Hard Refrain",
@@ -1154,7 +1167,8 @@
       "kind": "Talent",
       "parents": [
         "06"
-      ]
+      ],
+      "with": "Sutartinė or the Wake Drum"
     },
     {
       "name": "The Empty Chair",
@@ -1164,7 +1178,8 @@
       "kind": "Keystone",
       "parents": [
         "07"
-      ]
+      ],
+      "with": "Sutartinė or the Wake Drum"
     },
     {
       "name": "Hammer Song",
@@ -1175,7 +1190,8 @@
       "parents": [
         "00",
         "10"
-      ]
+      ],
+      "with": "Sutartinė or the Wake Drum"
     },
     {
       "name": "Tempered",
@@ -1183,7 +1199,8 @@
       "id": "10",
       "branch": "Forge",
       "kind": "Root",
-      "parents": []
+      "parents": [],
+      "with": "A melee weapon: Hammer, Sweep, Spear or Pitchfork"
     },
     {
       "name": "Deep Dent",
@@ -1203,7 +1220,8 @@
       "kind": "Talent",
       "parents": [
         "11"
-      ]
+      ],
+      "with": "Spear Thrust or Iron Tines"
     },
     {
       "name": "One Good Blow",
@@ -1213,7 +1231,8 @@
       "kind": "Talent",
       "parents": [
         "12"
-      ]
+      ],
+      "with": "An impact weapon: Hammer, Sweep, Spear, Pitchfork or Wake Drum"
     },
     {
       "name": "All Nails",
@@ -1223,7 +1242,8 @@
       "kind": "Keystone",
       "parents": [
         "13"
-      ]
+      ],
+      "with": "An impact weapon: Hammer, Sweep, Spear, Pitchfork or Wake Drum"
     },
     {
       "name": "Burr",
@@ -1233,7 +1253,8 @@
       "kind": "Talent",
       "parents": [
         "10"
-      ]
+      ],
+      "with": "Shrapnel, Flint or Penny Mint"
     },
     {
       "name": "Split Rivet",
@@ -1243,7 +1264,8 @@
       "kind": "Talent",
       "parents": [
         "15"
-      ]
+      ],
+      "with": "Fracture"
     },
     {
       "name": "Anvil",
@@ -1263,7 +1285,8 @@
       "kind": "Keystone",
       "parents": [
         "17"
-      ]
+      ],
+      "with": "A melee weapon: Hammer, Sweep, Spear or Pitchfork"
     },
     {
       "name": "Cold Quench",
@@ -1274,7 +1297,8 @@
       "parents": [
         "10",
         "20"
-      ]
+      ],
+      "with": "A melee weapon: Hammer, Sweep, Spear or Pitchfork"
     },
     {
       "name": "Reed Shoes",
@@ -1292,7 +1316,8 @@
       "kind": "Talent",
       "parents": [
         "20"
-      ]
+      ],
+      "with": "A puddle: Rain Jar, Oarlock, Pallbearer or the Pilot"
     },
     {
       "name": "Keel",
@@ -1302,7 +1327,8 @@
       "kind": "Talent",
       "parents": [
         "21"
-      ]
+      ],
+      "with": "Something that pushes: Sweep, Pitchfork or Battering Ram"
     },
     {
       "name": "Low Bridge",
@@ -1312,7 +1338,8 @@
       "kind": "Talent",
       "parents": [
         "22"
-      ]
+      ],
+      "with": "Something that pushes: Sweep, Pitchfork or Battering Ram"
     },
     {
       "name": "Everyone Aboard",
@@ -1322,7 +1349,8 @@
       "kind": "Keystone",
       "parents": [
         "23"
-      ]
+      ],
+      "with": "Something that pushes: Sweep, Pitchfork or Battering Ram"
     },
     {
       "name": "Silt",
@@ -1373,7 +1401,8 @@
       "parents": [
         "20",
         "30"
-      ]
+      ],
+      "with": "Something that pushes: Sweep, Pitchfork or Battering Ram"
     },
     {
       "name": "Tin Ring",
@@ -1381,7 +1410,8 @@
       "id": "30",
       "branch": "Storm",
       "kind": "Root",
-      "parents": []
+      "parents": [],
+      "with": "Lightning: Perkūnas’ Favour, Perkūnija or the patron Perkūnas"
     },
     {
       "name": "Two Prongs",
@@ -1391,7 +1421,8 @@
       "kind": "Talent",
       "parents": [
         "30"
-      ]
+      ],
+      "with": "Conduction"
     },
     {
       "name": "Tall Pine",
@@ -1401,7 +1432,8 @@
       "kind": "Talent",
       "parents": [
         "31"
-      ]
+      ],
+      "with": "Overcharge"
     },
     {
       "name": "Storm Cell",
@@ -1411,7 +1443,8 @@
       "kind": "Talent",
       "parents": [
         "32"
-      ]
+      ],
+      "with": "Overcharge"
     },
     {
       "name": "Bad Weather",
@@ -1421,7 +1454,8 @@
       "kind": "Keystone",
       "parents": [
         "33"
-      ]
+      ],
+      "with": "Conduction"
     },
     {
       "name": "Cold Iron",
@@ -1431,7 +1465,8 @@
       "kind": "Talent",
       "parents": [
         "30"
-      ]
+      ],
+      "with": "Winter Debt and an impact weapon"
     },
     {
       "name": "White Sky",
@@ -1441,7 +1476,8 @@
       "kind": "Talent",
       "parents": [
         "35"
-      ]
+      ],
+      "with": "Lightning: Perkūnas’ Favour, Perkūnija or the patron Perkūnas"
     },
     {
       "name": "Copper Wire",
@@ -1451,7 +1487,8 @@
       "kind": "Talent",
       "parents": [
         "36"
-      ]
+      ],
+      "with": "Lightning: Perkūnas’ Favour, Perkūnija or the patron Perkūnas"
     },
     {
       "name": "The Wrong Rod",
@@ -1461,7 +1498,8 @@
       "kind": "Keystone",
       "parents": [
         "37"
-      ]
+      ],
+      "with": "Angry Swarm"
     },
     {
       "name": "Amber Wings",
@@ -1472,7 +1510,8 @@
       "parents": [
         "30",
         "40"
-      ]
+      ],
+      "with": "Angry Swarm, and Overcharge"
     },
     {
       "name": "A Little Smoke",
@@ -1480,7 +1519,8 @@
       "id": "40",
       "branch": "Hive",
       "kind": "Root",
-      "parents": []
+      "parents": [],
+      "with": "Angry Swarm"
     },
     {
       "name": "Pollen",
@@ -1490,7 +1530,8 @@
       "kind": "Talent",
       "parents": [
         "40"
-      ]
+      ],
+      "with": "Angry Swarm"
     },
     {
       "name": "Full Comb",
@@ -1500,7 +1541,8 @@
       "kind": "Talent",
       "parents": [
         "41"
-      ]
+      ],
+      "with": "Angry Swarm"
     },
     {
       "name": "Wax Seal",
@@ -1510,7 +1552,8 @@
       "kind": "Talent",
       "parents": [
         "42"
-      ]
+      ],
+      "with": "Angry Swarm with Living Tithe"
     },
     {
       "name": "Every Man a Hive",
@@ -1520,7 +1563,8 @@
       "kind": "Keystone",
       "parents": [
         "43"
-      ]
+      ],
+      "with": "Angry Swarm"
     },
     {
       "name": "Smoker",
@@ -1530,7 +1574,8 @@
       "kind": "Talent",
       "parents": [
         "40"
-      ]
+      ],
+      "with": "Fire: Aukuras, Burning Wax or Walking Coals"
     },
     {
       "name": "Warm Wax",
@@ -1540,7 +1585,8 @@
       "kind": "Talent",
       "parents": [
         "45"
-      ]
+      ],
+      "with": "Angry Swarm and Aukuras"
     },
     {
       "name": "Drone",
@@ -1550,7 +1596,8 @@
       "kind": "Talent",
       "parents": [
         "46"
-      ]
+      ],
+      "with": "Angry Swarm with Living Tithe, and Aukuras"
     },
     {
       "name": "Last Rites",
@@ -1560,7 +1607,8 @@
       "kind": "Keystone",
       "parents": [
         "47"
-      ]
+      ],
+      "with": "Angry Swarm"
     },
     {
       "name": "Wax Effigy",
@@ -1571,7 +1619,8 @@
       "parents": [
         "40",
         "50"
-      ]
+      ],
+      "with": "Angry Swarm with Living Tithe"
     },
     {
       "name": "Clean Linen",
@@ -1579,7 +1628,8 @@
       "id": "50",
       "branch": "Graves",
       "kind": "Root",
-      "parents": []
+      "parents": [],
+      "with": "A curse: Evil Eye, Omens or Sutartinė sung by Vaidilutė from level 5"
     },
     {
       "name": "Shroud",
@@ -1589,7 +1639,8 @@
       "kind": "Talent",
       "parents": [
         "50"
-      ]
+      ],
+      "with": "A curse: Evil Eye, Omens or Sutartinė sung by Vaidilutė from level 5"
     },
     {
       "name": "Old Names",
@@ -1599,7 +1650,8 @@
       "kind": "Talent",
       "parents": [
         "51"
-      ]
+      ],
+      "with": "A curse: Evil Eye, Omens or Sutartinė sung by Vaidilutė from level 5"
     },
     {
       "name": "Pallbearer",
@@ -1609,7 +1661,8 @@
       "kind": "Talent",
       "parents": [
         "52"
-      ]
+      ],
+      "with": "A curse: Evil Eye, Omens or Sutartinė sung by Vaidilutė from level 5"
     },
     {
       "name": "Open Graves",
@@ -1619,7 +1672,8 @@
       "kind": "Keystone",
       "parents": [
         "53"
-      ]
+      ],
+      "with": "A curse: Evil Eye, Omens or Sutartinė sung by Vaidilutė from level 5"
     },
     {
       "name": "Undertow",
@@ -1629,7 +1683,8 @@
       "kind": "Talent",
       "parents": [
         "50"
-      ]
+      ],
+      "with": "A curse, and Last Word or Open Graves"
     },
     {
       "name": "Short Wake",
@@ -1649,7 +1704,8 @@
       "kind": "Talent",
       "parents": [
         "56"
-      ]
+      ],
+      "with": "A mark: Omens, Red Thread, Sutartinė sung by Vaidilutė, or the Huntress"
     },
     {
       "name": "The Parish Collects",
@@ -1659,7 +1715,8 @@
       "kind": "Keystone",
       "parents": [
         "57"
-      ]
+      ],
+      "with": "Blood Price"
     },
     {
       "name": "The Late Verse",
@@ -1670,7 +1727,8 @@
       "parents": [
         "50",
         "00"
-      ]
+      ],
+      "with": "A curse: Evil Eye, Omens or Sutartinė sung by Vaidilutė from level 5"
     },
     {
       "name": "Long echo",
@@ -2087,7 +2145,7 @@
       "hero": "farmer",
       "choice": 0,
       "god": "none",
-      "demo": "Wrong Choir gives the fork an answering pair every second jab. Each jab also sheds shards. Leaving two active slots empty lengthens the tines.",
+      "demo": "The drum wakes the Wrong Choir, and the fork gives an answering pair every second jab. Each jab also sheds shards. Leaving one active slot empty lengthens the tines.",
       "risk": "Crowds are your orchestra. A lone archer is not.",
       "slots": [
         {
@@ -2103,6 +2161,10 @@
           "links": [
             "wake"
           ]
+        },
+        {
+          "skill": "drum",
+          "links": []
         }
       ],
       "nodes": [

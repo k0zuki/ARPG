@@ -2,6 +2,12 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-25 · Claude · The tree is no longer tied to heroes
+
+- The director wants to add heroes later (45). The ten hero starts and the separate trees are gone. There is one tree for all heroes, and six gates to begin at. No step names a hero any more.
+- **Saved progress:** nothing is lost. The version with separate trees was never built, so no such save exists. Points still come from `oak-v1.json`. A save also survives when heroes are added later, if they are added at the end of the list.
+- **Checked, without running the game:** in the data file every gate reaches all 150 steps, and no shortest road to a keystone needs a weapon step. **Not built, run or played.**
+
 ## 2026-12-25 · Claude · A harder game, part 4: one connected tree
 
 - The director chose the new tree before a build (44). The six branches are now one web of 150 steps, with a start for each hero: [picture and details](../design/ideas/C-003-one-connected-tree.md). The tree has its own data file, `tree.json`.

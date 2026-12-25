@@ -135,21 +135,21 @@ static class OakChecks
         Check(web.Nodes.Where(n => n.Stats != null).All(n => n.Stats!.Keys.All(stats.Contains)), "tree stats");
         Check(web.Nodes.Where(n => n.Kind == "Small").All(n => n.Stats != null && n.With == null), "small steps always help");
         int farthest = 0;
-        foreach (var h in B.Heroes)
+        Check(Grove.Gates.Length == 6 && !B.Heroes.Any(h => Grove.Steps.ContainsKey(h.Id)), "the tree knows no heroes");
+        foreach (string gate in Grove.Gates)
         {
-            Check(Grove.Steps[h.Id].Kind == "Start", h.Id + " has no start");
             foreach (var n in web.Nodes.Where(n => n.Kind != "Start"))
             {
-                var road = Grove.Road(h.Id, [], n.Id); farthest = Math.Max(farthest, road.Count);
-                Check(road.Count > 0 && road[^1] == n.Id && Grove.Connected(h.Id, [.. road]), $"no road from {h.Id} to {n.Id}");
+                var road = Grove.Road(gate, [], n.Id); farthest = Math.Max(farthest, road.Count);
+                Check(road.Count > 0 && road[^1] == n.Id && Grove.Connected(gate, [.. road]), $"no road from {gate} to {n.Id}");
                 if (n.Kind == "Keystone") Check(road.SkipLast(1).All(k => Grove.Steps[k].With == null), "weapon step on the road to " + n.Name);
             }
         }
-        foreach (var b in Plan.Builds) Check(Grove.Valid(b.Hero, [.. b.Nodes], web.Points), b.Name + " tree");
-        Check(!Grove.Connected("smith", ["song-1"]), "a step without a road");
+        foreach (var b in Plan.Builds) Check(Grove.Gates.Any(gate => Grove.Valid(gate, [.. b.Nodes], web.Points)), b.Name + " tree");
+        Check(!Grove.Connected("gate-forge", ["song-1"]), "a step without a road");
         var plain = new Run(1); var taught = new Run(1, nodes: web.Nodes.Where(n => n.Kind == "Small").Select(n => n.Id));
         Check(taught.MaxHp > plain.MaxHp && taught.Armour > plain.Armour && taught.Ward > 0 && taught.BonusPower > 0 && taught.DashWait < plain.DashWait && taught.Stats.Speed > plain.Stats.Speed, "small steps count");
-        Console.WriteLine($"PASS  {web.Nodes.Length} steps, ten starts, longest road {farthest}, eight prepared trees");
+        Console.WriteLine($"PASS  {web.Nodes.Length} steps and gates, longest road {farthest}, eight prepared trees");
     }
     static void Rewards()
     {

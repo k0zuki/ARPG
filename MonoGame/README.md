@@ -20,7 +20,7 @@ Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself 
 | Heroes | Left / right, 1–9 or 0, mouse | Pick among ten heroes. Enter or Space starts. |
 | Heroes | Tab | Switch between the 15-minute fight at the Split Oak, the 16-minute road and the 4-minute fight. |
 | Heroes | B | Try eight prebuilt combinations. Left / right selects one. Enter starts. These runs give no grove points. |
-| Heroes | T | Open the sacred grove. Point with the mouse or arrows. Click or Enter learns the whole road to a step, or gives a learned step back. 1 – 0 changes the hero, X clears this hero’s tree. H changes mastery after the first earned point. G opens the patron screen. Browse with arrows and press Enter to select. |
+| Heroes | T | Open the sacred grove. Point with the mouse or arrows. Click or Enter learns the whole road to a step, or gives a learned step back. In an empty tree, choose one of six gates to begin at. X clears the tree. H changes mastery after the first earned point. G opens the patron screen. Browse with arrows and press Enter to select. |
 | Heroes | J | Study the four factions. Up / down changes faction. Left / right changes rank. Tab opens the arsenal. |
 | Arsenal | Left / right, up / down | Compare skills and supports. The hint tests the skill alone, without talents or another source. |
 | Heroes | C | Play the original 90-second prototype. Press Tab from its loadout menu to return. See CLASSIC.md. |
@@ -45,7 +45,7 @@ Gather acorns to earn experience. Eight XP earn the first choice, and every foll
 
 Move or dash through a barrel, pot or crate. Bread heals, amber pays for redraws, an empty container can provoke a stunning shout and Velnias’s rake gathers acorns from the whole forest. Tab shows gold carrier diamonds, green diamonds for weapon choices and sand-coloured cache markers.
 
-The grove is one web of 150 steps. Each hero has its own start and its own tree, and all share the earned points: at most 40, with at most three keystones in a tree. A regular attempt earns one point at every third level. Finish the attempt or return to the menu through Tab to bank points. Patrons are available immediately through G. The first point unlocks mastery. Each hero can use one of three masteries or keep the unmodified passive. Points and settings live in the local application data folder under **VelnioNesti/oak-v2.json**. Points earned in an older build are read from **oak-v1.json**, which is never changed, so the older build keeps working. Completed attempts also append a local summary to **oak-v2.runs.ndjson**. No network service is required. There is no mid-run save.
+The grove is one web of 150 steps. All heroes share one tree, which begins at one of six gates. It takes at most 40 points and three keystones. A regular attempt earns one point at every third level. Finish the attempt or return to the menu through Tab to bank points. Patrons are available immediately through G. The first point unlocks mastery. Each hero can use one of three masteries or keep the unmodified passive. Points and settings live in the local application data folder under **VelnioNesti/oak-v2.json**. Points earned in an older build are read from **oak-v1.json**, which is never changed, so the older build keeps working. Completed attempts also append a local summary to **oak-v2.runs.ndjson**. No network service is required. There is no mid-run save.
 
 ## What to watch for
 

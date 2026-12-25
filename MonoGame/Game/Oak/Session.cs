@@ -13,9 +13,11 @@ public sealed partial class CrossingGame
     sealed class Memory
     {
         public int Points { get; set; }
-        // Learned steps of each hero, by hero. All heroes share the points, and each may spend them all.
-        public Dictionary<string, HashSet<string>> Trees { get; set; } = [];
-        public int[] Spec { get; set; } = Enumerable.Repeat(-1, 10).ToArray();
+        // One tree for all heroes: the gate it begins at, and its learned steps.
+        public string Gate { get; set; } = Grove.Gates[0];
+        public HashSet<string> Learned { get; set; } = [];
+        // The mastery of each hero, in the order of the hero list. New heroes go to the end of that list.
+        public int[] Spec { get; set; } = Enumerable.Repeat(-1, B.Heroes.Length).ToArray();
         public int Patron { get; set; }
     }
     // Version 1 held the old grove. It is read once for its points and never changed, so the older build still works.
@@ -26,7 +28,7 @@ public sealed partial class CrossingGame
     bool classic, oakLoaded, grove, examples, overview, pausedOak, inspect, flashes = true, recorded;
     int span; // 0 the long fight, 1 the road, 2 the short fight
     int pick, example, roll, swap, seed, pointerX, pointerY, hoverX, hoverY, earned;
-    string warning = "", step = "singer";
+    string warning = "", step = Grove.Gates[0];
     Run? oak;
     Fighter Chosen => B.Heroes[pick];
     Example Demo => Plan.Builds[example];
@@ -35,15 +37,6 @@ public sealed partial class CrossingGame
     static Rectangle ChoiceCard(int j) => new(73 + j * 385, 224, 364, 317);
     static readonly Rectangle MasteryCard = new(850, 446, 378, 94), PatronCard = new(850, 550, 378, 126);
     static int StepSize(Step n) => n.Kind switch { "Small" => 6, "Notable" => 10, "Crossing" => 9, "Keystone" => 15, _ => 13 };
-    // Each hero has a tree of its own, grown from the hero's start.
-    HashSet<string> Learned
-    {
-        get
-        {
-            if (!memory.Trees.TryGetValue(Chosen.Id, out var list)) memory.Trees[Chosen.Id] = list = [];
-            return list;
-        }
-    }
     static Rectangle VowCard(int j) => new(82, 149 + j * 93, 1116, 82);
     void Save()
     {
@@ -63,20 +56,23 @@ public sealed partial class CrossingGame
             bool old = !File.Exists(profile); string file = old ? SaveFile(1) : profile;
             if (!File.Exists(file)) return;
             var m = JsonSerializer.Deserialize<Memory>(File.ReadAllText(file))!;
-            if (m.Trees == null || m.Spec.Length != 10 || m.Spec.Any(k => k < -1 || k > 2) || m.Patron is < 0 or > 4 || m.Points < 0) throw new InvalidDataException();
+            if (m.Learned == null || m.Spec == null || m.Spec.Any(k => k < -1 || k > 2) || m.Patron is < 0 or > 4 || m.Points < 0) throw new InvalidDataException();
             m.Points = Math.Min(m.Points, Grove.Web.Points);
-            // The old grove holds no trees, so its learned steps come back as free points. So does a tree that no longer fits the web.
-            var lost = m.Trees.Where(t => t.Value == null || !People.ContainsKey(t.Key) || !Grove.Valid(t.Key, t.Value, m.Points)).Select(t => t.Key).ToArray();
-            foreach (string hero in lost) m.Trees.Remove(hero);
+            // Heroes added since the last save begin without a mastery.
+            m.Spec = [.. m.Spec, .. Enumerable.Repeat(-1, Math.Max(0, B.Heroes.Length - m.Spec.Length))];
+            if (!Grove.Gates.Contains(m.Gate)) m.Gate = Grove.Gates[0];
+            // The steps of the old grove come back as free points. So does a tree that no longer fits the web.
+            bool lost = !Grove.Valid(m.Gate, m.Learned, m.Points);
+            if (lost) m.Learned.Clear();
             memory = m;
-            if (old && m.Points > 0 || lost.Length > 0) warning = "The grove has changed. Your points are free to spend again.";
+            if (old && m.Points > 0 || lost) warning = "The grove has changed. Your points are free to spend again.";
         }
         catch (Exception) { warning = "Could not read the grove save. Started with an empty grove."; }
     }
     void StartOak(bool repeat = false)
     {
         if (!repeat) seed = Random.Shared.Next(1, 9999999);
-        oak = new(pick, seed, span == 1, Learned, memory.Spec[pick], Plan.Blessings[memory.Patron].Id, examples ? Demo : null, span == 0);
+        oak = new(pick, seed, span == 1, memory.Learned, memory.Spec[pick], Plan.Blessings[memory.Patron].Id, examples ? Demo : null, span == 0);
         roll = swap = earned = 0; recorded = pausedOak = overview = inspect = false;
         audio.Stop(); if (!muted) audio.Play("start", .36f);
         Jump();
@@ -132,17 +128,22 @@ public sealed partial class CrossingGame
         int n = Math.Min(Grove.Web.Points - memory.Points, Math.Max(0, oak.Level / Grove.Web.LevelsPerPoint - earned));
         earned += n; memory.Points += n; if (n > 0) Save();
     }
-    // Learn the whole road to a step, or give one step back if nothing hangs on it.
+    // Learn the whole road to a step, or give one step back if nothing hangs on it. An empty tree may begin at any gate.
     void ToggleStep()
     {
-        var n = Grove.Steps[step]; var list = Learned;
-        if (list.Remove(step))
+        var n = Grove.Steps[step]; var list = memory.Learned;
+        if (n.Kind == "Start")
         {
-            if (!Grove.Connected(Chosen.Id, list)) { list.Add(step); return; }
+            if (list.Count > 0) return;
+            memory.Gate = step;
+        }
+        else if (list.Remove(step))
+        {
+            if (!Grove.Connected(memory.Gate, list)) { list.Add(step); return; }
         }
         else
         {
-            var road = Grove.Road(Chosen.Id, list, step);
+            var road = Grove.Road(memory.Gate, list, step);
             if (road.Count == 0 || list.Count + road.Count > memory.Points || n.Kind == "Keystone" && Grove.Keystones(list) >= Grove.Web.Keystones) return;
             list.UnionWith(road);
         }
@@ -234,12 +235,11 @@ public sealed partial class CrossingGame
             if (grove)
             {
                 if (back || tab || Tap(Keys.T) || At(new(1050, 38, 190, 49))) { grove = false; return; }
-                if (digit >= 0) { pick = digit; step = Chosen.Id; }
                 MoveStep(delta, vert);
                 bool moved = pointerX != hoverX || pointerY != hoverY; hoverX = pointerX; hoverY = pointerY;
                 if ((moved || click) && StepUnder() is { } under) { step = under.Id; ok |= click; }
                 if (ok) ToggleStep();
-                if (Tap(Keys.X)) { Learned.Clear(); Save(); }
+                if (Tap(Keys.X)) { memory.Learned.Clear(); Save(); }
                 if (memory.Points > 0)
                 {
                     if (Tap(Keys.H) || At(MasteryCard)) { memory.Spec[pick] = (memory.Spec[pick] + 2) % 4 - 1; Save(); }
@@ -250,7 +250,7 @@ public sealed partial class CrossingGame
             if (back || Tap(Keys.Q)) { Exit(); return; }
             if (Tap(Keys.C) || At(new(1048, 23, 195, 43))) { classic = true; return; }
             if (Tap(Keys.J) || At(new(1048, 76, 195, 43))) { journal = true; return; }
-            if (Tap(Keys.T) || At(new(51, 623, 231, 53))) { grove = true; examples = false; step = Chosen.Id; return; }
+            if (Tap(Keys.T) || At(new(51, 623, 231, 53))) { grove = true; examples = false; step = memory.Gate; return; }
             if (Tap(Keys.B) || At(new(291, 623, 219, 53))) examples = !examples;
             if (tab || At(new(520, 623, 309, 53))) span = Cycle(span + 1, 3);
             if (examples) example = Cycle(example + delta, 8); else pick = digit >= 0 ? digit : Cycle(pick + delta, 10);

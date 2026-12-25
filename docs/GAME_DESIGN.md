@@ -37,7 +37,7 @@ The active game uses 60 simulation steps per second. The controls below apply to
 | PROPOSED | Title | C | Open the original crossing. Tab from its loadout screen returns. |
 | PROPOSED | Title or grove | G or patron button | Inspect all five options. Arrows browse. Enter, 1–5 or click chooses. Escape cancels. |
 | PROPOSED | Title | T | Open the grove. |
-| PROPOSED | Grove | Up or down, left or right, Enter, X, H | Select a branch and node. Learn or refund. X clears allocations. H cycles mastery after the first point. Click once to focus a different node, again to buy or refund it. |
+| PROPOSED | Grove | Mouse, arrows, Enter, 1–0, X, H | Pointing at a step shows it and the road to it. Click or Enter learns the whole road, or gives a learned step back. 1–0 changes the hero. X clears this hero’s tree. H cycles mastery after the first point. |
 | PROPOSED | Title | J | Inspect the field guide. Vertical changes faction, horizontal changes rank. Tab opens the arsenal. Horizontal selects the skill, vertical selects its support. |
 | PROPOSED | Combat | WASD, arrows, left stick | Move at normalised speed. Attacks acquire targets automatically. |
 | PROPOSED | Combat | Space | Break Away in facing direction. Five tiles over 12 ticks, normally available every 7 s, with 17 ticks of protection. Terrain stops the dash. |
@@ -377,7 +377,7 @@ The example loadouts use the listed character, mastery, patron, node IDs and soc
 
 #### The bailiff’s hailstorm · PROPOSED
 
-Herkus the Smith · Forgemaster · Perkūnas · Nodes 10, 11, 12, 13, 14, 15, 16, 17, 18.
+Herkus the Smith · Forgemaster · Perkūnas · 17 steps: 62, 63, 10, 11, 12, 13, 15, 16, 17, 14, 18 and 6 small ones.
 
 | Status | Host | Socket order |
 |---|---|---|
@@ -388,7 +388,7 @@ First stun an armoured man. Breaking mail fires four shards with Forgemaster. Pe
 
 #### A spoonful of thunder · PROPOSED
 
-Herkus the Smith · Ironclad · No patron · Nodes 30, 31, 32, 33, 34, 35, 36, 37, 38, 40, 39.
+Herkus the Smith · Ironclad · No patron · 29 steps: 64, 25, 26, 29, 66, 67, 30, 31, 32, 33, 35, 36, 37, 39, 34, 38, 40, 41 and 11 small ones.
 
 | Status | Host | Socket order |
 |---|---|---|
@@ -400,7 +400,7 @@ Make rain fall before the hammer lands. The same hit shocks, chains across the p
 
 #### A very heavy lullaby · PROPOSED
 
-Vaidilutė · The Weaver · Žemyna · Nodes 00, 05, 06, 07, 08, 10, 11, 12, 13, 14, 09.
+Vaidilutė · The Weaver · Žemyna · 22 steps: 60, 61, 00, 05, 06, 07, 09, 08, 63, 10, 11, 12, 13, 14 and 8 small ones.
 
 | Status | Host | Socket order |
 |---|---|---|
@@ -412,7 +412,7 @@ Leave a hammer blow in the earth. Move six tiles between call and answer. A cros
 
 #### Beekeeping in a thunderstorm · PROPOSED
 
-Beekeeper Birutė · The Smoker · Perkūnas · Nodes 30, 35, 36, 37, 38, 20, 25, 26, 27, 28, 29.
+Beekeeper Birutė · The Smoker · Perkūnas · 27 steps: 64, 65, 20, 25, 26, 27, 29, 28, 66, 67, 30, 31, 35, 36, 37, 38 and 11 small ones.
 
 | Status | Host | Socket order |
 |---|---|---|
@@ -424,7 +424,7 @@ The Wrong Rod makes two bees into projectile carriers. A sting bounces twice. A 
 
 #### Mass for the very small · PROPOSED
 
-Krivis · The Keeper · Giltinė · Nodes 40, 45, 46, 47, 48, 10, 11, 12, 13, 50, 49.
+Krivis · The Keeper · Giltinė · 29 steps: 63, 10, 11, 12, 13, 68, 69, 40, 45, 46, 47, 49, 48, 50, 51 and 14 small ones.
 
 | Status | Host | Socket order |
 |---|---|---|
@@ -436,7 +436,7 @@ Last Rites turns a lost bee into a hammer. It can stun, break armour and leave a
 
 #### The unpaid ferryman · PROPOSED
 
-Ferryman Skirgaila · Pilot · Žemyna · Nodes 20, 21, 22, 23, 24, 10, 11, 12, 13, 19.
+Ferryman Skirgaila · Pilot · Žemyna · 21 steps: 62, 10, 11, 12, 13, 15, 16, 19, 64, 65, 20, 21, 22, 23, 24 and 6 small ones.
 
 | Status | Host | Socket order |
 |---|---|---|
@@ -448,7 +448,7 @@ Drive two levies into a bank. Their borrowed mass makes the collision hurt. Frac
 
 #### A choir of farm tools · PROPOSED
 
-Butautas of the Village · Field Hand · No patron · Nodes 00, 01, 02, 03, 04, 10, 15, 16, 17, 18, 09.
+Butautas of the Village · Field Hand · No patron · 27 steps: 60, 61, 00, 01, 02, 03, 05, 06, 09, 04, 62, 63, 10, 11, 15, 16, 17, 18 and 9 small ones.
 
 | Status | Host | Socket order |
 |---|---|---|
@@ -460,7 +460,7 @@ The drum wakes the Wrong Choir, and the fork gives an answering pair every secon
 
 #### The parish apiary · PROPOSED
 
-Ragana · The Aunt · Velnias · Nodes 50, 55, 56, 57, 58, 40, 41, 42, 43, 44, 49.
+Ragana · The Aunt · Velnias · 27 steps: 68, 69, 40, 41, 42, 43, 45, 46, 49, 44, 70, 71, 50, 51, 55, 56, 57, 58 and 9 small ones.
 
 | Status | Host | Socket order |
 |---|---|---|
@@ -487,8 +487,8 @@ Arrows spend bees. Hot wax bursts, poison spreads, and every third genuine poiso
 | PROPOSED | Weapon carrier | First at 14 s. Subsequent interval 49–57 s. | Drops one weapon choice while a place is free. The test does not offer normal active-skill drafts. |
 | PROPOSED | Rest | 30% maximum HP | End an intermediate road fight and continue. |
 | PROPOSED | Linen dressing | One reward choice for 15 HP | Conditional after the first room, once per fight, at up to 65% HP, eligible even levels 14–28. |
-| PROPOSED | Profile | One point at 3, 7, 11 and every four levels thereafter | Return via Tab or finish. At most 18 points. Build trials award none. |
-| PROPOSED | Grove | One point per node | Up to two keystones. Refund dependents before parents. Clearing the tree returns all points. |
+| PROPOSED | Profile | One point at every third level: 3, 6, 9 and so on | Return via Tab or finish. At most 40 points. Build trials award none. |
+| PROPOSED | Grove | One point per step. All heroes share the points, each has its own tree | Up to three keystones. A step can be given back when nothing hangs on it. Clearing a tree returns its points. |
 | PROPOSED | Mastery | Requires one earned grove point | Choose one of three per hero or none. No separate spend in the test. |
 | PROPOSED | Death | Run progression lost | A chosen rescue can intervene. Earned grove progress and profile choices persist locally. |
 
@@ -536,109 +536,139 @@ The current menu offers one bargain or no patron. The text below describes the t
 
 ### The connected grove · PROPOSED
 
-All 72 nodes are visible on one screen. Each of six roots has two four-step talent paths, a two-step body path and a bridge shared with the next root. The last bridge joins Graves back to Song. Both roots are necessary for the shared node. A dash in the parent column means the node is a starting point. The controller checks every listed parent. Masteries and patrons use separate selections. 52 of the 60 talents do nothing until a certain weapon, support or effect is in the build. The screen now names it under "Only works with".
+One web of 150 steps on one screen (decision 44, [the plan and a picture](../design/ideas/C-003-one-connected-tree.md)). Each of the ten heroes has a start on the rim and a tree of its own. Earned points are shared, so every hero may spend them all. A step can be learned when it touches a learned step or the hero’s start. It can be given back when nothing else hangs on it. Choosing a distant step learns the shortest road to it.
+
+At most 40 points and 3 keystones. A run earns one point at every third level. 98 steps always help. The other 52 need a certain weapon, support or effect, and the screen names it. The shortest road to a keystone never leads through such a step. A keystone of a hero’s own region is 6 points away, the farthest 14.
+
+Masteries and patrons are chosen separately.
+
+#### Small steps · PROPOSED
+
+| Status | Effect | Song | Forge | River | Storm | Hive | Graves | All |
+|---|---|---|---|---|---|---|---|---|
+| PROPOSED | +2% damage for every weapon. | 2 | 5 | — | 4 | 2 | 3 | 16 |
+| PROPOSED | +3 maximum health. | 2 | 1 | 3 | 1 | 4 | 4 | 15 |
+| PROPOSED | +2% attack speed for every weapon. | 2 | 2 | — | 4 | 2 | — | 10 |
+| PROPOSED | +2% area radius and thrust width. | 5 | 1 | 2 | — | — | 1 | 9 |
+| PROPOSED | +2 armour. | — | 4 | 2 | — | — | 1 | 7 |
+| PROPOSED | +1% walking speed. | 1 | — | 4 | 1 | — | — | 6 |
+| PROPOSED | Take 1% less damage of every type. | — | — | — | — | 2 | 4 | 6 |
+| PROPOSED | +0.3 tiles of pickup reach. | 1 | — | — | 1 | 3 | — | 5 |
+| PROPOSED | Dash recovers 0.1 seconds sooner. | — | — | 2 | 2 | — | — | 4 |
 
 #### Song · PROPOSED
 
-| Status | ID | Name | Kind | Parents | Effect | Cost |
-|---|---|---|---|---|---|---|
-| PROPOSED | 00 | First Breath | Root | — | Your first wave in each fight reaches two tiles farther. | 1 point |
-| PROPOSED | 01 | Near Harmony | Talent | 00 | Crossing tolerance increases by 0.05 s. | 1 point |
-| PROPOSED | 02 | Second Row | Talent | 01 | Crossings mark one foe per pair. | 1 point |
-| PROPOSED | 03 | Hold Still | Talent | 02 | Stagger from crossings lasts 0.2 s longer. | 1 point |
-| PROPOSED | 04 | Wrong Choir | Keystone | 03 | While you carry Sutartinė or the Wake Drum, impact weapons accept wave supports and send a half-power answering pair every second cast. Impact hits then lose 30%. | 1 point |
-| PROPOSED | 05 | Long Note | Talent | 00 | Returning fronts travel 20% faster. | 1 point |
-| PROPOSED | 06 | Flax Thread | Talent | 05 | Marks last 1 s longer. | 1 point |
-| PROPOSED | 07 | Hard Refrain | Talent | 06 | First crossing per phrase adds 50 stagger. | 1 point |
-| PROPOSED | 08 | The Empty Chair | Keystone | 07 | The call starts at your previous answer. The answer stays with you. Crossings deal one extra hit, but the first pair starts at your feet. | 1 point |
-| PROPOSED | 09 | Hammer Song | Bridge | 00, 10 | A crossing adds 40 stagger to the nearest other foe. | 1 point |
-| PROPOSED | 60 | Long echo | Trait | 00 | +8% area radius and thrust width. | 1 point |
-| PROPOSED | 61 | Hilltop voice | Trait | 60 | +8% area radius and thrust width. | 1 point |
+| Status | ID | Name | Kind | Effect | Only works with |
+|---|---|---|---|---|---|
+| PROPOSED | 00 | First Breath | Notable | Your first wave in each fight reaches two tiles farther. | Sutartinė or the Wake Drum |
+| PROPOSED | 01 | Near Harmony | Notable | Crossing tolerance increases by 0.05 s. | Sutartinė or the Wake Drum |
+| PROPOSED | 02 | Second Row | Notable | Crossings mark one foe per pair. | Sutartinė or the Wake Drum |
+| PROPOSED | 03 | Hold Still | Notable | Stagger from crossings lasts 0.2 s longer. | Sutartinė or the Wake Drum |
+| PROPOSED | 04 | Wrong Choir | Keystone | While you carry Sutartinė or the Wake Drum, impact weapons accept wave supports and send a half-power answering pair every second cast. Impact hits then lose 30%. | Sutartinė or the Wake Drum, and an impact weapon |
+| PROPOSED | 05 | Long Note | Notable | Returning fronts travel 20% faster. | Aidas |
+| PROPOSED | 06 | Flax Thread | Notable | Marks last 1 s longer. | A mark: Omens, Red Thread, Sutartinė sung by Vaidilutė, or the Huntress |
+| PROPOSED | 07 | Hard Refrain | Notable | First crossing per phrase adds 50 stagger. | Sutartinė or the Wake Drum |
+| PROPOSED | 08 | The Empty Chair | Keystone | The call starts at your previous answer. The answer stays with you. Crossings deal one extra hit, but the first pair starts at your feet. | Sutartinė or the Wake Drum |
+| PROPOSED | 09 | Hammer Song | Crossing | A crossing adds 40 stagger to the nearest other foe. | Sutartinė or the Wake Drum |
+| PROPOSED | 60 | Long echo | Notable | +8% area radius and thrust width. | — |
+| PROPOSED | 61 | Hilltop voice | Notable | +8% area radius and thrust width. | — |
+
+Starts here: Vaidilutė.
 
 #### Forge · PROPOSED
 
-| Status | ID | Name | Kind | Parents | Effect | Cost |
-|---|---|---|---|---|---|---|
-| PROPOSED | 10 | Tempered | Root | — | Melee adds 10 stagger. | 1 point |
-| PROPOSED | 11 | Deep Dent | Talent | 10 | Stuns last 0.2 s longer on infantry. | 1 point |
-| PROPOSED | 12 | Crooked Nail | Talent | 11 | Impales store 10 more physical power. | 1 point |
-| PROPOSED | 13 | One Good Blow | Talent | 12 | Impact hits add 30 more stagger. | 1 point |
-| PROPOSED | 14 | All Nails | Keystone | 13 | Every impact has a built-in 60% aftershock. Lose 25% primary impact damage. Equipping Aftershock adds 20 percentage points instead of another repeat. | 1 point |
-| PROPOSED | 15 | Burr | Talent | 10 | Shards fly 2 tiles farther. | 1 point |
-| PROPOSED | 16 | Split Rivet | Talent | 15 | Breaking armour inflicts bleed. | 1 point |
-| PROPOSED | 17 | Anvil | Talent | 16 | Gain 10% damage reduction while within 2 tiles of a stunned foe. | 1 point |
-| PROPOSED | 18 | Penny Mint | Keystone | 17 | Every melee cast’s first hit fires two 30% physical shards. Your melee wind-up increases by 0.35 s. | 1 point |
-| PROPOSED | 19 | Cold Quench | Bridge | 10, 20 | Hitting a wet enemy with a melee attack adds 50 stagger. | 1 point |
-| PROPOSED | 62 | Bellows | Trait | 10 | +6% attack speed for every weapon. | 1 point |
-| PROPOSED | 63 | Quenching heat | Trait | 62 | +6% attack speed for every weapon. | 1 point |
+| Status | ID | Name | Kind | Effect | Only works with |
+|---|---|---|---|---|---|
+| PROPOSED | 10 | Tempered | Notable | Melee adds 10 stagger. | A melee weapon: Hammer, Sweep, Spear or Pitchfork |
+| PROPOSED | 11 | Deep Dent | Notable | Stuns last 0.2 s longer on infantry. | — |
+| PROPOSED | 12 | Crooked Nail | Notable | Impales store 10 more physical power. | Spear Thrust or Iron Tines |
+| PROPOSED | 13 | One Good Blow | Notable | Impact hits add 30 more stagger. | An impact weapon: Hammer, Sweep, Spear, Pitchfork or Wake Drum |
+| PROPOSED | 14 | All Nails | Keystone | Every impact has a built-in 60% aftershock. Lose 25% primary impact damage. Equipping Aftershock adds 20 percentage points instead of another repeat. | An impact weapon: Hammer, Sweep, Spear, Pitchfork or Wake Drum |
+| PROPOSED | 15 | Burr | Notable | Shards fly 2 tiles farther. | Shrapnel, Flint or Penny Mint |
+| PROPOSED | 16 | Split Rivet | Notable | Breaking armour inflicts bleed. | Fracture |
+| PROPOSED | 17 | Anvil | Notable | Gain 10% damage reduction while within 2 tiles of a stunned foe. | — |
+| PROPOSED | 18 | Penny Mint | Keystone | Every melee cast’s first hit fires two 30% physical shards. Your melee wind-up increases by 0.35 s. | A melee weapon: Hammer, Sweep, Spear or Pitchfork |
+| PROPOSED | 19 | Cold Quench | Crossing | Hitting a wet enemy with a melee attack adds 50 stagger. | A melee weapon: Hammer, Sweep, Spear or Pitchfork |
+| PROPOSED | 62 | Bellows | Notable | +6% attack speed for every weapon. | — |
+| PROPOSED | 63 | Quenching heat | Notable | +6% attack speed for every weapon. | — |
+
+Starts here: Herkus the Smith, Butautas of the Village.
 
 #### River · PROPOSED
 
-| Status | ID | Name | Kind | Parents | Effect | Cost |
-|---|---|---|---|---|---|---|
-| PROPOSED | 20 | Reed Shoes | Root | — | Ignore movement penalties from shallow water. | 1 point |
-| PROPOSED | 21 | Canal | Talent | 20 | Puddles last 1 s longer. | 1 point |
-| PROPOSED | 22 | Keel | Talent | 21 | Push 1 tile farther. | 1 point |
-| PROPOSED | 23 | Low Bridge | Talent | 22 | Collisions add 25 stagger. | 1 point |
-| PROPOSED | 24 | Everyone Aboard | Keystone | 23 | One pushed body can carry a second body for the rest of its push. Both count as mass 3. Push distance halves. | 1 point |
-| PROPOSED | 25 | Silt | Talent | 20 | Wet lasts 1 s longer after leaving water. | 1 point |
-| PROPOSED | 26 | Ford | Talent | 25 | Wet enemies move 15% slower. | 1 point |
-| PROPOSED | 27 | Oarlock | Talent | 26 | Break Away leaves a 2 s puddle at its origin. | 1 point |
-| PROPOSED | 28 | Inland Sea | Keystone | 27 | Every primary hit wets its target before damage. Move 12% slower outside wet ground. | 1 point |
-| PROPOSED | 29 | Ferry Wire | Bridge | 20, 30 | A wet collision shocks its victim for 3 s. | 1 point |
-| PROPOSED | 64 | Bare feet | Trait | 20 | +5% walking speed. | 1 point |
-| PROPOSED | 65 | Shallow ford | Trait | 64 | +5% walking speed. | 1 point |
+| Status | ID | Name | Kind | Effect | Only works with |
+|---|---|---|---|---|---|
+| PROPOSED | 20 | Reed Shoes | Notable | Ignore movement penalties from shallow water. | — |
+| PROPOSED | 21 | Canal | Notable | Puddles last 1 s longer. | A puddle: Rain Jar, Oarlock, Pallbearer or the Pilot |
+| PROPOSED | 22 | Keel | Notable | Push 1 tile farther. | Something that pushes: Sweep, Pitchfork or Battering Ram |
+| PROPOSED | 23 | Low Bridge | Notable | Collisions add 25 stagger. | Something that pushes: Sweep, Pitchfork or Battering Ram |
+| PROPOSED | 24 | Everyone Aboard | Keystone | One pushed body can carry a second body for the rest of its push. Both count as mass 3. Push distance halves. | Something that pushes: Sweep, Pitchfork or Battering Ram |
+| PROPOSED | 25 | Silt | Notable | Wet lasts 1 s longer after leaving water. | — |
+| PROPOSED | 26 | Ford | Notable | Wet enemies move 15% slower. | — |
+| PROPOSED | 27 | Oarlock | Notable | Break Away leaves a 2 s puddle at its origin. | — |
+| PROPOSED | 28 | Inland Sea | Keystone | Every primary hit wets its target before damage. Move 12% slower outside wet ground. | — |
+| PROPOSED | 29 | Ferry Wire | Crossing | A wet collision shocks its victim for 3 s. | Something that pushes: Sweep, Pitchfork or Battering Ram |
+| PROPOSED | 64 | Bare feet | Notable | +5% walking speed. | — |
+| PROPOSED | 65 | Shallow ford | Notable | +5% walking speed. | — |
+
+Starts here: Ferryman Skirgaila, Vingaudas the Guardian.
 
 #### Storm · PROPOSED
 
-| Status | ID | Name | Kind | Parents | Effect | Cost |
-|---|---|---|---|---|---|---|
-| PROPOSED | 30 | Tin Ring | Root | — | Shock lasts 1 s longer. | 1 point |
-| PROPOSED | 31 | Two Prongs | Talent | 30 | Arcs may travel 2 tiles farther. | 1 point |
-| PROPOSED | 32 | Tall Pine | Talent | 31 | First lightning hit each encounter gives one bonus charge with Overcharge. | 1 point |
-| PROPOSED | 33 | Storm Cell | Talent | 32 | Charge lifetime increases by 2 s. | 1 point |
-| PROPOSED | 34 | Bad Weather | Keystone | 33 | Lightning hits on dry targets count as wet for Conduction. Dry arcs jump back once for 2 HP per cast, stopping at 1. | 1 point |
-| PROPOSED | 35 | Cold Iron | Talent | 30 | Frozen enemies take 15% extra impact damage. | 1 point |
-| PROPOSED | 36 | White Sky | Talent | 35 | Shock also slows infantry by 10%. | 1 point |
-| PROPOSED | 37 | Copper Wire | Talent | 36 | Wet targets take 10% extra lightning damage. | 1 point |
-| PROPOSED | 38 | The Wrong Rod | Keystone | 37 | Your minion stings also count as projectile hits and accept projectile supports. Only two bees may live per skill, overriding all cap bonuses. | 1 point |
-| PROPOSED | 39 | Amber Wings | Bridge | 30, 40 | One sting per cast adds one charge to a shocked target if Overcharge is in the build. | 1 point |
-| PROPOSED | 66 | Storm heart | Trait | 30 | +8 maximum health. | 1 point |
-| PROPOSED | 67 | Second wind | Trait | 66 | Dash recovers 1 second sooner. | 1 point |
+| Status | ID | Name | Kind | Effect | Only works with |
+|---|---|---|---|---|---|
+| PROPOSED | 30 | Tin Ring | Notable | Shock lasts 1 s longer. | Lightning: Perkūnas’ Favour, Perkūnija or the patron Perkūnas |
+| PROPOSED | 31 | Two Prongs | Notable | Arcs may travel 2 tiles farther. | Conduction |
+| PROPOSED | 32 | Tall Pine | Notable | First lightning hit each encounter gives one bonus charge with Overcharge. | Overcharge |
+| PROPOSED | 33 | Storm Cell | Notable | Charge lifetime increases by 2 s. | Overcharge |
+| PROPOSED | 34 | Bad Weather | Keystone | Lightning hits on dry targets count as wet for Conduction. Dry arcs jump back once for 2 HP per cast, stopping at 1. | Conduction |
+| PROPOSED | 35 | Cold Iron | Notable | Frozen enemies take 15% extra impact damage. | Winter Debt and an impact weapon |
+| PROPOSED | 36 | White Sky | Notable | Shock also slows infantry by 10%. | Lightning: Perkūnas’ Favour, Perkūnija or the patron Perkūnas |
+| PROPOSED | 37 | Copper Wire | Notable | Wet targets take 10% extra lightning damage. | Lightning: Perkūnas’ Favour, Perkūnija or the patron Perkūnas |
+| PROPOSED | 38 | The Wrong Rod | Keystone | Your minion stings also count as projectile hits and accept projectile supports. Only two bees may live per skill, overriding all cap bonuses. | Angry Swarm |
+| PROPOSED | 39 | Amber Wings | Crossing | One sting per cast adds one charge to a shocked target if Overcharge is in the build. | Angry Swarm, and Overcharge |
+| PROPOSED | 66 | Storm heart | Notable | +8 maximum health. | — |
+| PROPOSED | 67 | Second wind | Notable | Dash recovers 1 second sooner. | — |
+
+Starts here: The Huntress Austėja.
 
 #### Hive · PROPOSED
 
-| Status | ID | Name | Kind | Parents | Effect | Cost |
-|---|---|---|---|---|---|---|
-| PROPOSED | 40 | A Little Smoke | Root | — | Bee pursuit speed increases 15%. | 1 point |
-| PROPOSED | 41 | Pollen | Talent | 40 | Bee poison lasts 1 s longer. | 1 point |
-| PROPOSED | 42 | Full Comb | Talent | 41 | Raise each colony cap by one. | 1 point |
-| PROPOSED | 43 | Wax Seal | Talent | 42 | Bee sacrifice bursts pin for 1 s. | 1 point |
-| PROPOSED | 44 | Every Man a Hive | Keystone | 43 | Every third poisoned enemy death hatches two bees for 3 s with your swarm supports. Natural hatching loses one bee. Requires a swarm. | 1 point |
-| PROPOSED | 45 | Smoker | Talent | 40 | Burn duration increases by 1 s. | 1 point |
-| PROPOSED | 46 | Warm Wax | Talent | 45 | Your nearest fire attracts idle bees from 6 tiles away. | 1 point |
-| PROPOSED | 47 | Drone | Talent | 46 | Sacrificing a bee refreshes the nearest fire by 0.5 s, capped at +2 s per fire. | 1 point |
-| PROPOSED | 48 | Last Rites | Keystone | 47 | Minions accept impact supports. Each lost bee slams for 60 physical and 45 stagger in radius 2. Stings lose half damage. | 1 point |
-| PROPOSED | 49 | Wax Effigy | Bridge | 40, 50 | Every second sacrificed bee curses one nearby foe. | 1 point |
-| PROPOSED | 68 | Forager | Trait | 40 | +0.8 tiles of pickup reach. | 1 point |
-| PROPOSED | 69 | Waxed thread | Trait | 68 | +1.2 tiles of pickup reach. | 1 point |
+| Status | ID | Name | Kind | Effect | Only works with |
+|---|---|---|---|---|---|
+| PROPOSED | 40 | A Little Smoke | Notable | Bee pursuit speed increases 15%. | Angry Swarm |
+| PROPOSED | 41 | Pollen | Notable | Bee poison lasts 1 s longer. | Angry Swarm |
+| PROPOSED | 42 | Full Comb | Notable | Raise each colony cap by one. | Angry Swarm |
+| PROPOSED | 43 | Wax Seal | Notable | Bee sacrifice bursts pin for 1 s. | Angry Swarm with Living Tithe |
+| PROPOSED | 44 | Every Man a Hive | Keystone | Every third poisoned enemy death hatches two bees for 3 s with your swarm supports. Natural hatching loses one bee. Requires a swarm. | Angry Swarm |
+| PROPOSED | 45 | Smoker | Notable | Burn duration increases by 1 s. | Fire: Aukuras, Burning Wax or Walking Coals |
+| PROPOSED | 46 | Warm Wax | Notable | Your nearest fire attracts idle bees from 6 tiles away. | Angry Swarm and Aukuras |
+| PROPOSED | 47 | Drone | Notable | Sacrificing a bee refreshes the nearest fire by 0.5 s, capped at +2 s per fire. | Angry Swarm with Living Tithe, and Aukuras |
+| PROPOSED | 48 | Last Rites | Keystone | Minions accept impact supports. Each lost bee slams for 60 physical and 45 stagger in radius 2. Stings lose half damage. | Angry Swarm |
+| PROPOSED | 49 | Wax Effigy | Crossing | Every second sacrificed bee curses one nearby foe. | Angry Swarm with Living Tithe |
+| PROPOSED | 68 | Forager | Notable | +0.8 tiles of pickup reach. | — |
+| PROPOSED | 69 | Waxed thread | Notable | +1.2 tiles of pickup reach. | — |
+
+Starts here: Beekeeper Birutė, Krivis.
 
 #### Graves · PROPOSED
 
-| Status | ID | Name | Kind | Parents | Effect | Cost |
-|---|---|---|---|---|---|---|
-| PROPOSED | 50 | Clean Linen | Root | — | Curses last 1 s longer. | 1 point |
-| PROPOSED | 51 | Shroud | Talent | 50 | First curse on a fresh enemy inflicts a mark. | 1 point |
-| PROPOSED | 52 | Old Names | Talent | 51 | The first cursed kill in a fight heals 5 HP. | 1 point |
-| PROPOSED | 53 | Pallbearer | Talent | 52 | Cursed deaths wet the ground for 2 s. | 1 point |
-| PROPOSED | 54 | Open Graves | Keystone | 53 | Cursed deaths send a 50% spirit pulse once per cast. Curses can stack only twice. The pulse cannot spawn another pulse. | 1 point |
-| PROPOSED | 55 | Undertow | Talent | 50 | Corpse pulses gain 1 tile of reach. | 1 point |
-| PROPOSED | 56 | Short Wake | Talent | 55 | A kill within 2 tiles reduces Break Away cooldown by 0.2 s, once per cast. | 1 point |
-| PROPOSED | 57 | Heavy Purse | Talent | 56 | Killing a marked elite grants 10 extra amber once per enemy. | 1 point |
-| PROPOSED | 58 | The Parish Collects | Keystone | 57 | Pay for Blood Price with your oldest living bee if available. If no bee is alive, pay double HP. Both cases grant the usual bonus. | 1 point |
-| PROPOSED | 59 | The Late Verse | Bridge | 50, 00 | The first cursed death each phrase marks the nearest enemy. | 1 point |
-| PROPOSED | 70 | Blood tithe | Trait | 50 | 0.5% lifesteal on direct hits of every type. Limit 2 HP per second. | 1 point |
-| PROPOSED | 71 | Red roots | Trait | 70 | +0.5% lifesteal. Overkill, lingering damage and triggered effects give no life. | 1 point |
+| Status | ID | Name | Kind | Effect | Only works with |
+|---|---|---|---|---|---|
+| PROPOSED | 50 | Clean Linen | Notable | Curses last 1 s longer. | A curse: Evil Eye, Omens or Sutartinė sung by Vaidilutė from level 5 |
+| PROPOSED | 51 | Shroud | Notable | First curse on a fresh enemy inflicts a mark. | A curse: Evil Eye, Omens or Sutartinė sung by Vaidilutė from level 5 |
+| PROPOSED | 52 | Old Names | Notable | The first cursed kill in a fight heals 5 HP. | A curse: Evil Eye, Omens or Sutartinė sung by Vaidilutė from level 5 |
+| PROPOSED | 53 | Pallbearer | Notable | Cursed deaths wet the ground for 2 s. | A curse: Evil Eye, Omens or Sutartinė sung by Vaidilutė from level 5 |
+| PROPOSED | 54 | Open Graves | Keystone | Cursed deaths send a 50% spirit pulse once per cast. Curses can stack only twice. The pulse cannot spawn another pulse. | A curse: Evil Eye, Omens or Sutartinė sung by Vaidilutė from level 5 |
+| PROPOSED | 55 | Undertow | Notable | Corpse pulses gain 1 tile of reach. | A curse, and Last Word or Open Graves |
+| PROPOSED | 56 | Short Wake | Notable | A kill within 2 tiles reduces Break Away cooldown by 0.2 s, once per cast. | — |
+| PROPOSED | 57 | Heavy Purse | Notable | Killing a marked elite grants 10 extra amber once per enemy. | A mark: Omens, Red Thread, Sutartinė sung by Vaidilutė, or the Huntress |
+| PROPOSED | 58 | The Parish Collects | Keystone | Pay for Blood Price with your oldest living bee if available. If no bee is alive, pay double HP. Both cases grant the usual bonus. | Blood Price |
+| PROPOSED | 59 | The Late Verse | Crossing | The first cursed death each phrase marks the nearest enemy. | A curse: Evil Eye, Omens or Sutartinė sung by Vaidilutė from level 5 |
+| PROPOSED | 70 | Blood tithe | Notable | 0.5% lifesteal on direct hits of every type. Limit 2 HP per second. | — |
+| PROPOSED | 71 | Red roots | Notable | +0.5% lifesteal. Overkill, lingering damage and triggered effects give no life. | — |
+
+Starts here: Ragana, Seer Rimgaila.
 
 ### Proposed village and buildings · PROPOSED
 

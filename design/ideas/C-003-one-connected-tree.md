@@ -1,5 +1,21 @@
 # C-003 · A more Path of Exile-like tree
-STATUS: OPEN
+STATUS: APPROVED to build (decision 44). Programmed, not built or played yet
+
+![The web, drawn from the game's data file. It is not a screenshot.](pictures/C-003-tree.png)
+
+**What was made on 25 December 2026**
+
+- 150 steps to learn: the 72 of before, and 78 new small ones. **98 always help.** The 52 that need a certain weapon stand in side groups.
+- The shortest road to a keystone never needs a weapon step. A keystone in your own region costs 6 points, the farthest 14.
+- At most 40 points and three keystones. One point at every third level, instead of every fourth.
+- **Each hero has a tree of its own**, and all share the earned points. Before, all heroes used one tree.
+- Point at a distant step and the game shows the road and its price. One click learns the whole road.
+- Points earned so far stay, and are free to spend again. The old saved file is left alone, so playtest 02 keeps working.
+
+**Guesses to judge in play:** the strength of the small steps (such as 2% damage or 3 health), the number of points, and the pace of earning them. **Cut for now:** masteries as part of the web.
+
+## The proposal, as it was
+
 
 - **Problem:** decision 38. Today's grove is six separate branches of 12 steps. Everyone enters every branch at its root, the way to a keystone is always four steps in a straight line, and at most 18 points are used. There is little to plan. **And 52 of the 60 talents need a certain weapon or support:** unless your starting weapon fits, they do nothing until you find it. For most heroes the whole Song branch waits for a singing or drumming weapon, the Hive for the bees. You pay for them before the run, without knowing what you will find.
 - **What you see:** you open one large web. Your hero stands at its own place on the edge. You see a keystone far away and plan the road there, and every step you take is one you do not take elsewhere.

@@ -57,7 +57,7 @@ public sealed partial class CrossingGame
             Text($"{skill.Raw} {skill.Type}   ·   {skill.Period * 100 / a.Speed:0.##} s", 128, 338, 1, Gold);
             Wrap(person.Passive, 56, 380, 548, 1, Paper, 24);
             string mastery = memory.Spec[pick] < 0 ? "No mastery" : person.Masteries[memory.Spec[pick]].Name;
-            Text(mastery + "    ·    " + Plan.Blessings[memory.Patron].Name + "    ·    " + memory.Nodes.Count + " talents", 56, 460, 0, Fog);
+            Text(mastery + "    ·    " + Plan.Blessings[memory.Patron].Name + "    ·    " + Learned.Count + " steps in the grove", 56, 460, 0, Fog);
         }
         else
         {
@@ -79,7 +79,7 @@ public sealed partial class CrossingGame
             if (on) Diamond(new(r.Center.X, r.Y), 5, Gold, 2);
         }
         if (examples) Wrap("Use left and right to change builds.", 1015, 527, 180, 1, Sand, 23);
-        Button(new(51, 623, 231, 53), $"T    GROVE   {memory.Points - memory.Nodes.Count} / 18");
+        Button(new(51, 623, 231, 53), $"T    GROVE   {memory.Points - Learned.Count} FREE");
         Button(new(291, 623, 219, 53), examples ? "B    HEROES" : "B    BUILD TRIALS");
         Button(new(520, 623, 309, 53), span switch { 0 => "TAB    SPLIT OAK   ·   15 MIN", 1 => "TAB    FOUR FIGHTS   ·   16 MIN", _ => "TAB    SPLIT OAK   ·   4 MIN" });
         Button(new(850, 619, 378, 62), "ENTER     INTO THE FOREST", true);
@@ -105,77 +105,66 @@ public sealed partial class CrossingGame
         }
         Text("Arrows to inspect    ·    Enter to pledge    ·    1 – 5 or click to choose", 640, 664, 1, Paper, 1);
     }
+    void Disc(Vec p, int r, Color color)
+    {
+        for (int y = -r; y <= r; y++) { int w = (int)MathF.Sqrt(r * r - y * y); Box((int)p.X - w, (int)p.Y + y, 2 * w + 1, 1, color); }
+    }
     void GroveScreen()
     {
-        var hero = People[Chosen.Id]; var list = memory.Nodes;
-        batch.Draw(Picture("grove"), new Rectangle(0, 0, 1280, 720), Color.White * .28f);
+        var web = Grove.Web; var n = Grove.Steps[step]; var list = Learned; int free = memory.Points - list.Count;
+        var road = Grove.Road(Chosen.Id, list, step);
+        batch.Draw(Picture("grove"), new Rectangle(0, 0, 1280, 720), Color.White * .24f);
         Text("The sacred grove", 42, 48, 4, Paper);
-        Label($"{memory.Points - list.Count} unspent    /    {memory.Points} earned    /    18 max", 477, 52, Gold);
+        Label(Chosen.Name, 42, 82, Gold);
+        Label($"{free} free of {memory.Points}", 850, 68, Gold);
         Button(new(1050, 38, 190, 49), "ESC   RETURN");
-        Label("Body", 42, 87, Fog); Label("Roots", 249, 87, Fog);
-        Label("Talents", 378, 87, Fog); Label("Keystones", 721, 87, Fog);
-        Vec Center(int b, int j) { var pt = TalentRect(b, j).Center; return new(pt.X, pt.Y); }
-        for (int b = 0; b < 6; b++)
+        bool Own(string k) => k == Chosen.Id || list.Contains(k);
+        bool Ahead(string k) => Own(k) || road.Contains(k);
+        foreach (var a in web.Nodes) foreach (string k in a.Links)
+            {
+                // Roads into another hero's start are not yours to walk.
+                var b = Grove.Steps[k]; if (a.Kind == "Start" && a.Id != Chosen.Id) continue;
+                bool own = Own(a.Id) && Own(k), ahead = !own && Ahead(a.Id) && Ahead(k);
+                Line(new(a.X, a.Y), new(b.X, b.Y), own ? Green : ahead ? Gold : Bronze * .62f, own || ahead ? 3 : 2);
+            }
+        foreach (var region in web.Regions) Label(region.Name, region.X, region.Y, Fog, 1);
+        foreach (var a in web.Nodes)
         {
-            for (int j = 1; j <= 11; j++)
+            Vec at = new(a.X, a.Y); int r = StepSize(a); bool own = Own(a.Id), focus = a.Id == step;
+            if (a.Kind == "Start")
             {
-                var a = Center(b, j is 1 or 5 or 9 or 10 ? 0 : j - 1); var w = Center(b, j);
-                var color = list.Contains(Plan.Nodes[TreeIndex(b, j)].Id) ? Green : Bronze;
-                Line(a, w, color, 2);
-                if (j == 9 && b < 5) Line(w, Center(b + 1, 0), color, 2);
-                if (j == 9 && b == 5)
-                {
-                    Line(w, new(239, w.Y), color, 2);
-                    Line(new(239, w.Y), new(239, 131), color, 2);
-                    Line(new(239, 131), Center(0, 0), color, 2);
-                }
+                var hero = B.Heroes.First(h => h.Id == a.Id);
+                Disc(at, r, Ink); if (own) Glow(at, 34, Gold * .3f);
+                TileIcon(hero.Starter, a.X - 10, a.Y - 10, 20);
+                Ring(at, r, focus ? Paper : own ? Gold : Bronze * .7f, 1, 24, width: own ? 3 : 1);
+                continue;
             }
+            var color = own ? Green : road.Contains(a.Id) ? Gold : a.Kind switch { "Keystone" => Warn, "Notable" => Sand, "Crossing" => Teal, _ => Fog * .8f };
+            Disc(at, r, own ? new Color(45, 76, 58) : Ink);
+            Ring(at, r, color, 1, a.Kind == "Small" ? 12 : 24, width: 2);
+            if (a.Kind == "Keystone") { Ring(at, r - 5, color * .8f, 1, 20); Diamond(at, 5, color, 2); }
+            else if (a.With == null && a.Kind != "Small") Diamond(at, 4, color, 2);
+            if (focus) Ring(at, r + 4, Paper, 1, 28, width: 2);
         }
-        string[] shortNames = ["Area I", "Area II", "Attack I", "Attack II", "Walk I", "Walk II", "Health", "Dash", "Pickup I", "Pickup II", "Lifesteal I", "Lifesteal II"];
-        string[] compact = ["Breath","Harmony","Second Row","Hold Still","Wrong Choir","Long Note","Flax Thread","Hard Refrain","Empty Chair","",
-            "Temper","Deep Dent","Crooked Nail","Good Blow","All Nails","Burr","Split Rivet","Anvil","Penny Mint","",
-            "Shoes","Canal","Keel","Low Bridge","All Aboard","Silt","Ford","Oarlock","Inland Sea","",
-            "Ring","Two Prongs","Tall Pine","Storm Cell","Bad Weather","Cold Iron","White Sky","Copper Wire","Wrong Rod","",
-            "Smoke","Pollen","Full Comb","Wax Seal","Walking Hive","Smoker","Warm Wax","Drone","Last Rites","",
-            "Linen","Shroud","Old Names","Pallbearer","Open Graves","Undertow","Short Wake","Heavy Purse","Parish Dues",""];
-        for (int b = 0; b < 6; b++) for (int j = 0; j < 12; j++)
-            {
-                int id = TreeIndex(b, j);
-                var r = TalentRect(b, j); var q = Plan.Nodes[id]; bool owned = list.Contains(q.Id), focus = b == branch && j == node;
-                Color color = focus ? Gold : owned ? Green : r.Contains(pointerX, pointerY) ? Paper : Bronze;
-                if (j == 9)
-                {
-                    var pos = Center(b, j);
-                    Box(r.X + 4, r.Y + 3, 20, 20, Ink);
-                    Diamond(pos, 11, color, 2); Diamond(pos, 4, owned ? Green : Gold);
-                    if (focus) Diamond(pos, 15, Paper);
-                    continue;
-                }
-                Box(r.X, r.Y, r.Width, r.Height, focus ? Gold : owned ? new Color(45, 76, 58) : Bark);
-                Border(r, color, focus || owned ? 2 : 1);
-                var name = j == 0 ? Upper(Plan.Branches[b]) : j >= 10 ? shortNames[id - 60] : compact[id];
-                Text(name, r.Center.X, r.Center.Y, 0, focus ? Ink : owned ? Green : j == 0 || q.Kind == "Keystone" ? Gold : Paper, 1);
-            }
-        var n = Plan.Nodes[TreeIndex(branch, node)];
-        Panel(new(850, 103, 378, 412));
-        Label(n.Branch + "   /   " + n.Kind, 874, 139, Gold);
-        Text(n.Name, 874, 182, Width(n.Name, 3) > 325 ? 2 : 3, Paper);
-        Rule(875, 215, 325);
-        Wrap(n.Effect, 874, 245, 325, 1, Sand, 23);
-        if (n.With != null) Wrap("Only works with: " + n.With, 874, 360, 325, 0, Paper, 19);
-        string hint = list.Contains(n.Id) ? list.Any(k => Talents[k].Parents.Contains(n.Id)) ? "Refund children first" : "Enter to refund" :
-            !n.Parents.All(list.Contains) ? "Needs " + string.Join(" + ", n.Parents.Where(a => !list.Contains(a)).Select(k => Talents[k].Kind == "Root" ? Talents[k].Branch + " root" : Talents[k].Name)) :
-            list.Count >= memory.Points ? "Earn another point" : n.Kind == "Keystone" && list.Count(k => Talents[k].Kind == "Keystone") >= 2 ? "Two keystones equipped" : "Enter to learn";
-        Wrap(hint, 874, 425, 318, 1, Gold, 21);
-        Text("Gain a point at levels 3, 7, 11 and onward.", 874, 488, 0, Fog);
-        var spec = memory.Spec[pick] < 0 ? null : hero.Masteries[memory.Spec[pick]];
+        Panel(new(850, 100, 378, 336));
+        Label(n.Branch + "   /   " + n.Kind, 874, 131, Gold);
+        Text(n.Name, 874, 168, Width(n.Name, 3) > 325 ? 2 : 3, Paper);
+        Rule(875, 192, 325);
+        Wrap(n.Effect, 874, 222, 330, 1, Sand, 23);
+        if (n.With != null) Wrap("Only works with: " + n.With, 874, 341, 330, 0, Paper, 18);
+        string hint = n.Kind == "Start" ? n.Id == Chosen.Id ? "Your roads begin here" : "Another hero's start" :
+            list.Contains(step) ? Grove.Connected(Chosen.Id, [.. list.Where(k => k != step)]) ? "Enter to give it back" : "Other steps hang on this one" :
+            n.Kind == "Keystone" && Grove.Keystones(list) >= web.Keystones ? $"{web.Keystones} keystones are the limit" :
+            road.Count > free ? $"{road.Count} steps away. You have {free} free" :
+            road.Count == 1 ? "Enter to learn" : $"Enter to learn the road, {road.Count} steps";
+        Text(hint, 874, 415, 1, Gold);
+        var spec = memory.Spec[pick] < 0 ? null : People[Chosen.Id].Masteries[memory.Spec[pick]];
         var god = Plan.Blessings[memory.Patron];
-        Panel(new(62, 538, 560, 125)); Panel(new(647, 538, 560, 125));
-        Label("H    " + (spec?.Name ?? "No mastery") + "    /    " + Chosen.Name, 80, 560, Gold);
-        Label("G    Patron    /    " + god.Name, 667, 560, Gold);
-        Wrap(memory.Points > 0 ? spec?.Effect ?? "Cycle this hero’s three masteries. Each comes at a cost." : "Reach level 3 in a regular run to unlock masteries.", 80, 589, 521, 0, Paper, 19);
-        Wrap(god.Effect, 667, 589, 511, 0, Paper, 19);
-        Text("Arrows   Inspect    ·    Enter   Learn or refund    ·    X   Clear tree    ·    Diamonds join two roots    ·    Equip up to two keystones", 640, 694, 0, Fog, 1);
+        Panel(MasteryCard); Panel(PatronCard);
+        Label("H    " + (spec?.Name ?? "No mastery"), 868, 469, Gold);
+        Label("G    Patron    /    " + god.Name, 868, 573, Gold);
+        Wrap(memory.Points > 0 ? spec?.Effect ?? "Cycle this hero’s three masteries. Each comes at a cost." : "Earn a first point in a regular run to unlock masteries.", 868, 495, 345, 0, Paper, 18);
+        Wrap(god.Effect, 868, 598, 345, 0, Paper, 18);
+        Text("Arrows or mouse   Inspect    ·    Enter or click   Learn or give back    ·    1 – 0   Hero    ·    X   Clear", 640, 705, 0, Fog, 1);
     }
 }
-

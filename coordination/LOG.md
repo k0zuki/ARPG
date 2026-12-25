@@ -2,6 +2,14 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-25 · Claude · A harder game, part 4: one connected tree
+
+- The director chose the new tree before a build (44). The six branches are now one web of 150 steps, with a start for each hero: [picture and details](../design/ideas/C-003-one-connected-tree.md). The tree has its own data file, `tree.json`.
+- The prepared builds have new trees with the same talents, now with the small steps on the way.
+- **Saved progress:** the new version writes `oak-v2.json` and reads the points of `oak-v1.json` once. Learned steps come back as free points. The old file is not changed.
+- **Checked, without running the game:** in the data file every hero reaches all 150 steps, and no shortest road to a keystone needs a weapon step.
+- **Not checked:** nothing was built, run or played. The screen was only drawn from the data. New rule checks wait.
+
 ## 2026-12-25 · Claude · A harder game, part 3: clashes, imitations and distinct enemies
 
 - **The director was right about the two conversions.** The game only looked at one weapon at a time, so the second conversion could still be offered for another weapon. Now there is one conversion in a run (42).

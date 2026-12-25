@@ -49,7 +49,7 @@ public sealed partial class CrossingGame
         int cx = 33 + 64 * s.Slots.Count;
         Box(cx, 654, 170, 44, Ink * .88f);
         Text(s.Dash > s.Tick ? $"Dash    {(s.Dash - s.Tick) / 60f:0.0} s" : "Space    Break Away", cx + 85, 670, 0, s.Dash > s.Tick ? Sand : Paper, 1);
-        Meter(cx + 10, 684, 150, 8, 1 - (s.Dash - s.Tick) / ((s.Is("smith", 1) ? 540f : 420f) - (s.N("67") ? 60 : 0)), Teal);
+        Meter(cx + 10, 684, 150, 8, 1 - (s.Dash - s.Tick) / (float)s.DashWait, Teal);
         string tip = s.NoticeUntil > s.Tick ? s.Notice : s.Tick < 340 ? "Walk through pots and barrels to break them" : s.Tick < 660 ? "Acorns give XP. Amber buys redraws." : s.Tick is > 850 and < 1240 && !s.Showcase ? "Hunt the large swordsman for a choice of three weapons." : "";
         if (tip != "")
         {
@@ -102,7 +102,7 @@ public sealed partial class CrossingGame
     {
         Box(0, 0, 1280, 720, Ink * .95f);
         Text(s.Hero.Name, 61, 58, 4, Paper); Label("Paused   /   " + s.Stage.Name + "    ·    " + Clock(s.Tick), 1216, 58, Gold, 2);
-        Text($"{s.Hp} / {s.MaxHp} HP     ·     {s.Hero.Armour} armour     ·     " + string.Join("     ", s.Hero.Resist.Select(k => k.Key + " " + k.Value + "%")), 64, 116, 1, Sand);
+        Text($"{s.Hp} / {s.MaxHp} HP     ·     {s.Armour} armour     ·     " + string.Join("     ", s.Hero.Resist.Select(k => k.Key + " " + k.Value + "%")), 64, 116, 1, Sand);
         Text($"Walk {s.Stats.Walk}%    ·    Attack {s.Stats.Speed}%    ·    Area {s.Stats.Area}%    ·    Pickup {s.Stats.Reach:0.0} tiles    ·    Lifesteal {s.Lifesteal:0.#}%   ({s.Leached} HP)    ·    {s.Amber} amber", 64, 139, 0, Green);
         var links = AllLinks();
         for (int j = 0; j < s.Slots.Count; j++)

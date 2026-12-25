@@ -49,15 +49,21 @@ public sealed partial class Run
     public int LifeSteps { get; private set; }
     public double Lifesteal => LifeSteps * .5;
     int Stock(string id) => TrainingRanks.GetValueOrDefault(id);
-    int HasNode(string id) => N(id) ? 1 : 0;
+    // What the learned steps add. Armour and Ward protect the hero, Haste shortens the dash, in ticks.
+    double Learned(string stat) => Nodes.Sum(k => Grove.Steps[k].Stats?.GetValueOrDefault(stat) ?? 0);
+    public int Armour { get; private set; }
+    public int Ward { get; private set; }
+    int Haste;
+    public int DashWait => (Is("smith", 1) ? 540 : 420) - Haste;
     void Recalculate()
     {
         var a = Aptitude.Of(Hero.Id);
-        Stats = new(a.Walk + 5 * (Stock("stride") + HasNode("64") + HasNode("65")),
-            a.Speed + 8 * Stock("speed") + 6 * (HasNode("62") + HasNode("63")),
-            a.Area + 8 * (Stock("area") + HasNode("60") + HasNode("61")),
-            a.Reach + .8f * HasNode("68") + 1.2f * (Stock("reach") + HasNode("69")));
-        LifeSteps = Stock("life") + HasNode("70") + HasNode("71");
+        Stats = new(a.Walk + 5 * Stock("stride") + Round(Learned("walk")),
+            a.Speed + 8 * Stock("speed") + Round(Learned("speed")),
+            a.Area + 8 * Stock("area") + Round(Learned("area")),
+            a.Reach + 1.2f * Stock("reach") + (float)Learned("reach"));
+        LifeSteps = Stock("life") + Round(Learned("leech"));
+        Armour = Hero.Armour + Round(Learned("armour")); Ward = Round(Learned("ward")); Haste = Frames(Learned("dash"));
     }
     void Train(string id)
     {

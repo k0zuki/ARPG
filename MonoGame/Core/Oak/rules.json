@@ -1075,782 +1075,6 @@
       ]
     }
   ],
-  "branches": [
-    "Song",
-    "Forge",
-    "River",
-    "Storm",
-    "Hive",
-    "Graves"
-  ],
-  "nodes": [
-    {
-      "name": "First Breath",
-      "effect": "Your first wave in each fight reaches two tiles farther.",
-      "id": "00",
-      "branch": "Song",
-      "kind": "Root",
-      "parents": [],
-      "with": "Sutartinė or the Wake Drum"
-    },
-    {
-      "name": "Near Harmony",
-      "effect": "Crossing tolerance increases by 0.05 s.",
-      "id": "01",
-      "branch": "Song",
-      "kind": "Talent",
-      "parents": [
-        "00"
-      ],
-      "with": "Sutartinė or the Wake Drum"
-    },
-    {
-      "name": "Second Row",
-      "effect": "Crossings mark one foe per pair.",
-      "id": "02",
-      "branch": "Song",
-      "kind": "Talent",
-      "parents": [
-        "01"
-      ],
-      "with": "Sutartinė or the Wake Drum"
-    },
-    {
-      "name": "Hold Still",
-      "effect": "Stagger from crossings lasts 0.2 s longer.",
-      "id": "03",
-      "branch": "Song",
-      "kind": "Talent",
-      "parents": [
-        "02"
-      ],
-      "with": "Sutartinė or the Wake Drum"
-    },
-    {
-      "name": "Wrong Choir",
-      "effect": "While you carry Sutartinė or the Wake Drum, impact weapons accept wave supports and send a half-power answering pair every second cast. Impact hits then lose 30%.",
-      "id": "04",
-      "branch": "Song",
-      "kind": "Keystone",
-      "parents": [
-        "03"
-      ],
-      "with": "Sutartinė or the Wake Drum, and an impact weapon"
-    },
-    {
-      "name": "Long Note",
-      "effect": "Returning fronts travel 20% faster.",
-      "id": "05",
-      "branch": "Song",
-      "kind": "Talent",
-      "parents": [
-        "00"
-      ],
-      "with": "Aidas"
-    },
-    {
-      "name": "Flax Thread",
-      "effect": "Marks last 1 s longer.",
-      "id": "06",
-      "branch": "Song",
-      "kind": "Talent",
-      "parents": [
-        "05"
-      ],
-      "with": "A mark: Omens, Red Thread, Sutartinė sung by Vaidilutė, or the Huntress"
-    },
-    {
-      "name": "Hard Refrain",
-      "effect": "First crossing per phrase adds 50 stagger.",
-      "id": "07",
-      "branch": "Song",
-      "kind": "Talent",
-      "parents": [
-        "06"
-      ],
-      "with": "Sutartinė or the Wake Drum"
-    },
-    {
-      "name": "The Empty Chair",
-      "effect": "The call starts at your previous answer. The answer stays with you. Crossings deal one extra hit, but the first pair starts at your feet.",
-      "id": "08",
-      "branch": "Song",
-      "kind": "Keystone",
-      "parents": [
-        "07"
-      ],
-      "with": "Sutartinė or the Wake Drum"
-    },
-    {
-      "name": "Hammer Song",
-      "effect": "A crossing adds 40 stagger to the nearest other foe.",
-      "id": "09",
-      "branch": "Song",
-      "kind": "Bridge",
-      "parents": [
-        "00",
-        "10"
-      ],
-      "with": "Sutartinė or the Wake Drum"
-    },
-    {
-      "name": "Tempered",
-      "effect": "Melee adds 10 stagger.",
-      "id": "10",
-      "branch": "Forge",
-      "kind": "Root",
-      "parents": [],
-      "with": "A melee weapon: Hammer, Sweep, Spear or Pitchfork"
-    },
-    {
-      "name": "Deep Dent",
-      "effect": "Stuns last 0.2 s longer on infantry.",
-      "id": "11",
-      "branch": "Forge",
-      "kind": "Talent",
-      "parents": [
-        "10"
-      ]
-    },
-    {
-      "name": "Crooked Nail",
-      "effect": "Impales store 10 more physical power.",
-      "id": "12",
-      "branch": "Forge",
-      "kind": "Talent",
-      "parents": [
-        "11"
-      ],
-      "with": "Spear Thrust or Iron Tines"
-    },
-    {
-      "name": "One Good Blow",
-      "effect": "Impact hits add 30 more stagger.",
-      "id": "13",
-      "branch": "Forge",
-      "kind": "Talent",
-      "parents": [
-        "12"
-      ],
-      "with": "An impact weapon: Hammer, Sweep, Spear, Pitchfork or Wake Drum"
-    },
-    {
-      "name": "All Nails",
-      "effect": "Every impact has a built-in 60% aftershock. Lose 25% primary impact damage. Equipping Aftershock adds 20 percentage points instead of another repeat.",
-      "id": "14",
-      "branch": "Forge",
-      "kind": "Keystone",
-      "parents": [
-        "13"
-      ],
-      "with": "An impact weapon: Hammer, Sweep, Spear, Pitchfork or Wake Drum"
-    },
-    {
-      "name": "Burr",
-      "effect": "Shards fly 2 tiles farther.",
-      "id": "15",
-      "branch": "Forge",
-      "kind": "Talent",
-      "parents": [
-        "10"
-      ],
-      "with": "Shrapnel, Flint or Penny Mint"
-    },
-    {
-      "name": "Split Rivet",
-      "effect": "Breaking armour inflicts bleed.",
-      "id": "16",
-      "branch": "Forge",
-      "kind": "Talent",
-      "parents": [
-        "15"
-      ],
-      "with": "Fracture"
-    },
-    {
-      "name": "Anvil",
-      "effect": "Gain 10% damage reduction while within 2 tiles of a stunned foe.",
-      "id": "17",
-      "branch": "Forge",
-      "kind": "Talent",
-      "parents": [
-        "16"
-      ]
-    },
-    {
-      "name": "Penny Mint",
-      "effect": "Every melee cast’s first hit fires two 30% physical shards. Your melee wind-up increases by 0.35 s.",
-      "id": "18",
-      "branch": "Forge",
-      "kind": "Keystone",
-      "parents": [
-        "17"
-      ],
-      "with": "A melee weapon: Hammer, Sweep, Spear or Pitchfork"
-    },
-    {
-      "name": "Cold Quench",
-      "effect": "Hitting a wet enemy with a melee attack adds 50 stagger.",
-      "id": "19",
-      "branch": "Forge",
-      "kind": "Bridge",
-      "parents": [
-        "10",
-        "20"
-      ],
-      "with": "A melee weapon: Hammer, Sweep, Spear or Pitchfork"
-    },
-    {
-      "name": "Reed Shoes",
-      "effect": "Ignore movement penalties from shallow water.",
-      "id": "20",
-      "branch": "River",
-      "kind": "Root",
-      "parents": []
-    },
-    {
-      "name": "Canal",
-      "effect": "Puddles last 1 s longer.",
-      "id": "21",
-      "branch": "River",
-      "kind": "Talent",
-      "parents": [
-        "20"
-      ],
-      "with": "A puddle: Rain Jar, Oarlock, Pallbearer or the Pilot"
-    },
-    {
-      "name": "Keel",
-      "effect": "Push 1 tile farther.",
-      "id": "22",
-      "branch": "River",
-      "kind": "Talent",
-      "parents": [
-        "21"
-      ],
-      "with": "Something that pushes: Sweep, Pitchfork or Battering Ram"
-    },
-    {
-      "name": "Low Bridge",
-      "effect": "Collisions add 25 stagger.",
-      "id": "23",
-      "branch": "River",
-      "kind": "Talent",
-      "parents": [
-        "22"
-      ],
-      "with": "Something that pushes: Sweep, Pitchfork or Battering Ram"
-    },
-    {
-      "name": "Everyone Aboard",
-      "effect": "One pushed body can carry a second body for the rest of its push. Both count as mass 3. Push distance halves.",
-      "id": "24",
-      "branch": "River",
-      "kind": "Keystone",
-      "parents": [
-        "23"
-      ],
-      "with": "Something that pushes: Sweep, Pitchfork or Battering Ram"
-    },
-    {
-      "name": "Silt",
-      "effect": "Wet lasts 1 s longer after leaving water.",
-      "id": "25",
-      "branch": "River",
-      "kind": "Talent",
-      "parents": [
-        "20"
-      ]
-    },
-    {
-      "name": "Ford",
-      "effect": "Wet enemies move 15% slower.",
-      "id": "26",
-      "branch": "River",
-      "kind": "Talent",
-      "parents": [
-        "25"
-      ]
-    },
-    {
-      "name": "Oarlock",
-      "effect": "Break Away leaves a 2 s puddle at its origin.",
-      "id": "27",
-      "branch": "River",
-      "kind": "Talent",
-      "parents": [
-        "26"
-      ]
-    },
-    {
-      "name": "Inland Sea",
-      "effect": "Every primary hit wets its target before damage. Move 12% slower outside wet ground.",
-      "id": "28",
-      "branch": "River",
-      "kind": "Keystone",
-      "parents": [
-        "27"
-      ]
-    },
-    {
-      "name": "Ferry Wire",
-      "effect": "A wet collision shocks its victim for 3 s.",
-      "id": "29",
-      "branch": "River",
-      "kind": "Bridge",
-      "parents": [
-        "20",
-        "30"
-      ],
-      "with": "Something that pushes: Sweep, Pitchfork or Battering Ram"
-    },
-    {
-      "name": "Tin Ring",
-      "effect": "Shock lasts 1 s longer.",
-      "id": "30",
-      "branch": "Storm",
-      "kind": "Root",
-      "parents": [],
-      "with": "Lightning: Perkūnas’ Favour, Perkūnija or the patron Perkūnas"
-    },
-    {
-      "name": "Two Prongs",
-      "effect": "Arcs may travel 2 tiles farther.",
-      "id": "31",
-      "branch": "Storm",
-      "kind": "Talent",
-      "parents": [
-        "30"
-      ],
-      "with": "Conduction"
-    },
-    {
-      "name": "Tall Pine",
-      "effect": "First lightning hit each encounter gives one bonus charge with Overcharge.",
-      "id": "32",
-      "branch": "Storm",
-      "kind": "Talent",
-      "parents": [
-        "31"
-      ],
-      "with": "Overcharge"
-    },
-    {
-      "name": "Storm Cell",
-      "effect": "Charge lifetime increases by 2 s.",
-      "id": "33",
-      "branch": "Storm",
-      "kind": "Talent",
-      "parents": [
-        "32"
-      ],
-      "with": "Overcharge"
-    },
-    {
-      "name": "Bad Weather",
-      "effect": "Lightning hits on dry targets count as wet for Conduction. Dry arcs jump back once for 2 HP per cast, stopping at 1.",
-      "id": "34",
-      "branch": "Storm",
-      "kind": "Keystone",
-      "parents": [
-        "33"
-      ],
-      "with": "Conduction"
-    },
-    {
-      "name": "Cold Iron",
-      "effect": "Frozen enemies take 15% extra impact damage.",
-      "id": "35",
-      "branch": "Storm",
-      "kind": "Talent",
-      "parents": [
-        "30"
-      ],
-      "with": "Winter Debt and an impact weapon"
-    },
-    {
-      "name": "White Sky",
-      "effect": "Shock also slows infantry by 10%.",
-      "id": "36",
-      "branch": "Storm",
-      "kind": "Talent",
-      "parents": [
-        "35"
-      ],
-      "with": "Lightning: Perkūnas’ Favour, Perkūnija or the patron Perkūnas"
-    },
-    {
-      "name": "Copper Wire",
-      "effect": "Wet targets take 10% extra lightning damage.",
-      "id": "37",
-      "branch": "Storm",
-      "kind": "Talent",
-      "parents": [
-        "36"
-      ],
-      "with": "Lightning: Perkūnas’ Favour, Perkūnija or the patron Perkūnas"
-    },
-    {
-      "name": "The Wrong Rod",
-      "effect": "Your minion stings also count as projectile hits and accept projectile supports. Only two bees may live per skill, overriding all cap bonuses.",
-      "id": "38",
-      "branch": "Storm",
-      "kind": "Keystone",
-      "parents": [
-        "37"
-      ],
-      "with": "Angry Swarm"
-    },
-    {
-      "name": "Amber Wings",
-      "effect": "One sting per cast adds one charge to a shocked target if Overcharge is in the build.",
-      "id": "39",
-      "branch": "Storm",
-      "kind": "Bridge",
-      "parents": [
-        "30",
-        "40"
-      ],
-      "with": "Angry Swarm, and Overcharge"
-    },
-    {
-      "name": "A Little Smoke",
-      "effect": "Bee pursuit speed increases 15%.",
-      "id": "40",
-      "branch": "Hive",
-      "kind": "Root",
-      "parents": [],
-      "with": "Angry Swarm"
-    },
-    {
-      "name": "Pollen",
-      "effect": "Bee poison lasts 1 s longer.",
-      "id": "41",
-      "branch": "Hive",
-      "kind": "Talent",
-      "parents": [
-        "40"
-      ],
-      "with": "Angry Swarm"
-    },
-    {
-      "name": "Full Comb",
-      "effect": "Raise each colony cap by one.",
-      "id": "42",
-      "branch": "Hive",
-      "kind": "Talent",
-      "parents": [
-        "41"
-      ],
-      "with": "Angry Swarm"
-    },
-    {
-      "name": "Wax Seal",
-      "effect": "Bee sacrifice bursts pin for 1 s.",
-      "id": "43",
-      "branch": "Hive",
-      "kind": "Talent",
-      "parents": [
-        "42"
-      ],
-      "with": "Angry Swarm with Living Tithe"
-    },
-    {
-      "name": "Every Man a Hive",
-      "effect": "Every third poisoned enemy death hatches two bees for 3 s with your swarm supports. Natural hatching loses one bee. Requires a swarm.",
-      "id": "44",
-      "branch": "Hive",
-      "kind": "Keystone",
-      "parents": [
-        "43"
-      ],
-      "with": "Angry Swarm"
-    },
-    {
-      "name": "Smoker",
-      "effect": "Burn duration increases by 1 s.",
-      "id": "45",
-      "branch": "Hive",
-      "kind": "Talent",
-      "parents": [
-        "40"
-      ],
-      "with": "Fire: Aukuras, Burning Wax or Walking Coals"
-    },
-    {
-      "name": "Warm Wax",
-      "effect": "Your nearest fire attracts idle bees from 6 tiles away.",
-      "id": "46",
-      "branch": "Hive",
-      "kind": "Talent",
-      "parents": [
-        "45"
-      ],
-      "with": "Angry Swarm and Aukuras"
-    },
-    {
-      "name": "Drone",
-      "effect": "Sacrificing a bee refreshes the nearest fire by 0.5 s, capped at +2 s per fire.",
-      "id": "47",
-      "branch": "Hive",
-      "kind": "Talent",
-      "parents": [
-        "46"
-      ],
-      "with": "Angry Swarm with Living Tithe, and Aukuras"
-    },
-    {
-      "name": "Last Rites",
-      "effect": "Minions accept impact supports. Each lost bee slams for 60 physical and 45 stagger in radius 2. Stings lose half damage.",
-      "id": "48",
-      "branch": "Hive",
-      "kind": "Keystone",
-      "parents": [
-        "47"
-      ],
-      "with": "Angry Swarm"
-    },
-    {
-      "name": "Wax Effigy",
-      "effect": "Every second sacrificed bee curses one nearby foe.",
-      "id": "49",
-      "branch": "Hive",
-      "kind": "Bridge",
-      "parents": [
-        "40",
-        "50"
-      ],
-      "with": "Angry Swarm with Living Tithe"
-    },
-    {
-      "name": "Clean Linen",
-      "effect": "Curses last 1 s longer.",
-      "id": "50",
-      "branch": "Graves",
-      "kind": "Root",
-      "parents": [],
-      "with": "A curse: Evil Eye, Omens or Sutartinė sung by Vaidilutė from level 5"
-    },
-    {
-      "name": "Shroud",
-      "effect": "First curse on a fresh enemy inflicts a mark.",
-      "id": "51",
-      "branch": "Graves",
-      "kind": "Talent",
-      "parents": [
-        "50"
-      ],
-      "with": "A curse: Evil Eye, Omens or Sutartinė sung by Vaidilutė from level 5"
-    },
-    {
-      "name": "Old Names",
-      "effect": "The first cursed kill in a fight heals 5 HP.",
-      "id": "52",
-      "branch": "Graves",
-      "kind": "Talent",
-      "parents": [
-        "51"
-      ],
-      "with": "A curse: Evil Eye, Omens or Sutartinė sung by Vaidilutė from level 5"
-    },
-    {
-      "name": "Pallbearer",
-      "effect": "Cursed deaths wet the ground for 2 s.",
-      "id": "53",
-      "branch": "Graves",
-      "kind": "Talent",
-      "parents": [
-        "52"
-      ],
-      "with": "A curse: Evil Eye, Omens or Sutartinė sung by Vaidilutė from level 5"
-    },
-    {
-      "name": "Open Graves",
-      "effect": "Cursed deaths send a 50% spirit pulse once per cast. Curses can stack only twice. The pulse cannot spawn another pulse.",
-      "id": "54",
-      "branch": "Graves",
-      "kind": "Keystone",
-      "parents": [
-        "53"
-      ],
-      "with": "A curse: Evil Eye, Omens or Sutartinė sung by Vaidilutė from level 5"
-    },
-    {
-      "name": "Undertow",
-      "effect": "Corpse pulses gain 1 tile of reach.",
-      "id": "55",
-      "branch": "Graves",
-      "kind": "Talent",
-      "parents": [
-        "50"
-      ],
-      "with": "A curse, and Last Word or Open Graves"
-    },
-    {
-      "name": "Short Wake",
-      "effect": "A kill within 2 tiles reduces Break Away cooldown by 0.2 s, once per cast.",
-      "id": "56",
-      "branch": "Graves",
-      "kind": "Talent",
-      "parents": [
-        "55"
-      ]
-    },
-    {
-      "name": "Heavy Purse",
-      "effect": "Killing a marked elite grants 10 extra amber once per enemy.",
-      "id": "57",
-      "branch": "Graves",
-      "kind": "Talent",
-      "parents": [
-        "56"
-      ],
-      "with": "A mark: Omens, Red Thread, Sutartinė sung by Vaidilutė, or the Huntress"
-    },
-    {
-      "name": "The Parish Collects",
-      "effect": "Pay for Blood Price with your oldest living bee if available. If no bee is alive, pay double HP. Both cases grant the usual bonus.",
-      "id": "58",
-      "branch": "Graves",
-      "kind": "Keystone",
-      "parents": [
-        "57"
-      ],
-      "with": "Blood Price"
-    },
-    {
-      "name": "The Late Verse",
-      "effect": "The first cursed death each phrase marks the nearest enemy.",
-      "id": "59",
-      "branch": "Graves",
-      "kind": "Bridge",
-      "parents": [
-        "50",
-        "00"
-      ],
-      "with": "A curse: Evil Eye, Omens or Sutartinė sung by Vaidilutė from level 5"
-    },
-    {
-      "name": "Long echo",
-      "effect": "+8% area radius and thrust width.",
-      "id": "60",
-      "branch": "Song",
-      "kind": "Trait",
-      "parents": [
-        "00"
-      ]
-    },
-    {
-      "name": "Hilltop voice",
-      "effect": "+8% area radius and thrust width.",
-      "id": "61",
-      "branch": "Song",
-      "kind": "Trait",
-      "parents": [
-        "60"
-      ]
-    },
-    {
-      "name": "Bellows",
-      "effect": "+6% attack speed for every weapon.",
-      "id": "62",
-      "branch": "Forge",
-      "kind": "Trait",
-      "parents": [
-        "10"
-      ]
-    },
-    {
-      "name": "Quenching heat",
-      "effect": "+6% attack speed for every weapon.",
-      "id": "63",
-      "branch": "Forge",
-      "kind": "Trait",
-      "parents": [
-        "62"
-      ]
-    },
-    {
-      "name": "Bare feet",
-      "effect": "+5% walking speed.",
-      "id": "64",
-      "branch": "River",
-      "kind": "Trait",
-      "parents": [
-        "20"
-      ]
-    },
-    {
-      "name": "Shallow ford",
-      "effect": "+5% walking speed.",
-      "id": "65",
-      "branch": "River",
-      "kind": "Trait",
-      "parents": [
-        "64"
-      ]
-    },
-    {
-      "name": "Storm heart",
-      "effect": "+8 maximum health.",
-      "id": "66",
-      "branch": "Storm",
-      "kind": "Trait",
-      "parents": [
-        "30"
-      ]
-    },
-    {
-      "name": "Second wind",
-      "effect": "Dash recovers 1 second sooner.",
-      "id": "67",
-      "branch": "Storm",
-      "kind": "Trait",
-      "parents": [
-        "66"
-      ]
-    },
-    {
-      "name": "Forager",
-      "effect": "+0.8 tiles of pickup reach.",
-      "id": "68",
-      "branch": "Hive",
-      "kind": "Trait",
-      "parents": [
-        "40"
-      ]
-    },
-    {
-      "name": "Waxed thread",
-      "effect": "+1.2 tiles of pickup reach.",
-      "id": "69",
-      "branch": "Hive",
-      "kind": "Trait",
-      "parents": [
-        "68"
-      ]
-    },
-    {
-      "name": "Blood tithe",
-      "effect": "0.5% lifesteal on direct hits of every type. Limit 2 HP per second.",
-      "id": "70",
-      "branch": "Graves",
-      "kind": "Trait",
-      "parents": [
-        "50"
-      ]
-    },
-    {
-      "name": "Red roots",
-      "effect": "+0.5% lifesteal. Overkill, lingering damage and triggered effects give no life.",
-      "id": "71",
-      "branch": "Graves",
-      "kind": "Trait",
-      "parents": [
-        "70"
-      ]
-    }
-  ],
   "blessings": [
     {
       "id": "none",
@@ -1906,14 +1130,22 @@
         }
       ],
       "nodes": [
+        "forge-2",
+        "62",
+        "forge-5",
+        "63",
+        "forge-6",
         "10",
         "11",
         "12",
         "13",
-        "14",
+        "forge-8",
         "15",
         "16",
         "17",
+        "forge-10",
+        "14",
+        "forge-11",
         "18"
       ]
     },
@@ -1949,17 +1181,35 @@
         }
       ],
       "nodes": [
+        "forge-2",
+        "forge-3",
+        "forge-4",
+        "river-1",
+        "river-2",
+        "64",
+        "river-8",
+        "25",
+        "26",
+        "29",
+        "66",
+        "storm-5",
+        "67",
+        "storm-6",
         "30",
         "31",
         "32",
         "33",
-        "34",
+        "storm-8",
         "35",
         "36",
         "37",
+        "39",
+        "storm-10",
+        "34",
+        "storm-11",
         "38",
         "40",
-        "39"
+        "41"
       ]
     },
     {
@@ -1993,17 +1243,28 @@
         }
       ],
       "nodes": [
+        "song-2",
+        "60",
+        "song-5",
+        "61",
+        "song-6",
         "00",
+        "song-8",
         "05",
         "06",
         "07",
+        "09",
+        "song-11",
         "08",
+        "forge-5",
+        "63",
         "10",
         "11",
         "12",
         "13",
-        "14",
-        "09"
+        "forge-7",
+        "forge-10",
+        "14"
       ]
     },
     {
@@ -2038,17 +1299,33 @@
         }
       ],
       "nodes": [
-        "30",
-        "35",
-        "36",
-        "37",
-        "38",
+        "64",
+        "river-5",
+        "65",
+        "river-6",
         "20",
+        "river-8",
         "25",
         "26",
         "27",
+        "29",
+        "river-11",
         "28",
-        "29"
+        "storm-3",
+        "storm-4",
+        "66",
+        "storm-5",
+        "67",
+        "storm-6",
+        "30",
+        "31",
+        "storm-8",
+        "35",
+        "36",
+        "37",
+        "storm-11",
+        "38",
+        "hive-1"
       ]
     },
     {
@@ -2083,17 +1360,35 @@
         }
       ],
       "nodes": [
-        "40",
-        "45",
-        "46",
-        "47",
-        "48",
+        "song-12",
+        "song-13",
+        "forge-5",
+        "63",
+        "forge-12",
         "10",
         "11",
         "12",
         "13",
+        "forge-7",
+        "hive-3",
+        "68",
+        "hive-5",
+        "69",
+        "hive-12",
+        "hive-13",
+        "hive-6",
+        "40",
+        "hive-8",
+        "45",
+        "46",
+        "47",
+        "49",
+        "hive-11",
+        "48",
+        "graves-12",
+        "graves-13",
         "50",
-        "49"
+        "51"
       ]
     },
     {
@@ -2128,16 +1423,27 @@
         }
       ],
       "nodes": [
-        "20",
-        "21",
-        "22",
-        "23",
-        "24",
+        "62",
+        "forge-6",
         "10",
         "11",
         "12",
         "13",
-        "19"
+        "forge-8",
+        "15",
+        "16",
+        "19",
+        "river-2",
+        "64",
+        "river-5",
+        "65",
+        "river-6",
+        "20",
+        "21",
+        "22",
+        "23",
+        "river-10",
+        "24"
       ]
     },
     {
@@ -2168,17 +1474,33 @@
         }
       ],
       "nodes": [
+        "60",
+        "song-5",
+        "61",
+        "song-6",
         "00",
         "01",
         "02",
         "03",
+        "song-8",
+        "05",
+        "06",
+        "09",
+        "song-10",
         "04",
+        "forge-3",
+        "62",
+        "forge-5",
+        "63",
+        "forge-6",
         "10",
+        "11",
+        "forge-8",
         "15",
         "16",
         "17",
-        "18",
-        "09"
+        "forge-11",
+        "18"
       ]
     },
     {
@@ -2212,17 +1534,33 @@
         }
       ],
       "nodes": [
-        "50",
-        "55",
-        "56",
-        "57",
-        "58",
+        "68",
+        "hive-5",
+        "69",
+        "hive-6",
         "40",
         "41",
         "42",
         "43",
+        "hive-8",
+        "45",
+        "46",
+        "49",
+        "hive-10",
         "44",
-        "49"
+        "graves-2",
+        "70",
+        "graves-5",
+        "71",
+        "graves-6",
+        "50",
+        "51",
+        "graves-8",
+        "55",
+        "56",
+        "57",
+        "graves-11",
+        "58"
       ]
     }
   ]

@@ -66,5 +66,6 @@ New decisions go here, with a number, a date and a reason. The 27 rows above cou
 | 41 | 2026-12-25 | The 15-minute playtest is one unbroken fight, without rests. | The director chose it over four fights with rests. No separate reason was given. |
 | 42 | 2026-12-25 | One conversion of damage in a whole run. After the first, no other is offered for any weapon. It makes decision 40 stricter. | In a playtest the director took one conversion, and later the other was offered in the same run. The old rule only looked at one weapon at a time. |
 | 43 | 2026-12-25 | Work on more distinct enemies begins. | The director: "work on the enemies too please", in answer to C-004. How each rank behaves is still to be judged in play. |
+| 44 | 2026-12-25 | Build the new tree next: one connected web in which most steps always help ([C-003](../design/ideas/C-003-one-connected-tree.md)). Only after that is the next version built and checked. | The director chose "Not yet, do the new tree first" when asked about building the version. No separate reason was given. |
 
 The [open questions](OPEN_QUESTIONS.md) distinguish choices still under discussion from the decisions above.

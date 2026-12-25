@@ -14,11 +14,13 @@ public sealed partial class CrossingGame
             if (!ok) throw new InvalidOperationException(name);
             Console.WriteLine("PASS  " + name);
         }
-        Press(Keys.T); memory.Points = 12; Press(Keys.Enter); Press(Keys.Right); Press(Keys.Enter);
-        Test(memory.Nodes.SetEquals(["00", "01"]), "Grove navigation and learning");
-        Press(Keys.Left); Press(Keys.Enter); Test(memory.Nodes.Count == 2, "Dependent talent prevents refund");
-        Press(Keys.Up); Press(Keys.Enter); Press(Keys.Left); Press(); Press(Keys.Left); Press(Keys.Enter);
-        Test(memory.Nodes.Contains("70"), "Grove lifesteal trait");
+        Press(Keys.T); memory.Points = 12; Press(Keys.Down); Test(Grove.Steps[step].Kind != "Start", "Grove navigation");
+        step = "60"; Press(Keys.Enter); Test(Learned.Count == 2 && Learned.Contains("60"), "Learning a whole road");
+        step = Learned.First(k => k != "60"); Press(); Press(Keys.Enter); Test(Learned.Count == 2, "Dependent step prevents refund");
+        step = "34"; Press(); Press(Keys.Enter); Test(Learned.Count == 2, "A road longer than the points is refused");
+        Press(); Press(Keys.D2); Test(pick == 1 && step == "smith" && Learned.Count == 0, "Each hero has a tree");
+        Press(); Press(Keys.D1); memory.Points = 40; step = "70"; Press(); Press(Keys.Enter); Test(Learned.Contains("70"), "Grove lifesteal trait");
+        memory.Trees["smith"] = [.. Grove.Road("smith", [], "70")];
         Press(Keys.H); Press(Keys.G); Press(Keys.D2); Test(memory.Spec[0] == 0 && memory.Patron == 1, "Mastery and patron");
         Press(Keys.Escape); Press(Keys.Tab, Keys.D2); Press(Keys.Enter);
         Test(oak!.Route && oak.Hero.Id == "smith" && oak.Lifesteal == .5, "Road and hero selection");
@@ -55,7 +57,7 @@ public sealed partial class CrossingGame
             case 4: Sim(4, 6810); break;
             case 5: Sim(1, 8300, true, 0); break;
             case 6: pausedOak = true; break;
-            case 7: oak = null; grove = true; memory.Points = 12; memory.Nodes = ["00", "05", "06", "07", "08"]; branch = 5; node = 10; break;
+            case 7: oak = null; grove = true; memory.Points = 24; memory.Trees["singer"] = [.. Grove.Road("singer", [], "08")]; pick = 0; step = "14"; break;
             case 8: grove = false; memory = new(); Sim(6, 14400, false); break;
             case 9: Sim(0, 14400, false); break;
             case 10: Sim(8, 12197); overview = true; break;

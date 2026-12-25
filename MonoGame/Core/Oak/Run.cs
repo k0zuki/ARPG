@@ -142,7 +142,7 @@ public sealed partial class Run
     {
         if (Tick < Safe || Mode != State.Fight) return;
         var a = source.D.Attack;
-        int n = Packet(raw, type ?? a.Type, Hero, power: Stage.Hit * (source.Role == "levy" && !source.Bearer ? .76 : 1) * (N("17") && Mobs.Any(e => e.Alive && e.Stunned > Tick && Dist(e.P, P) <= 2) ? .90 : 1));
+        int n = Packet(raw, type ?? a.Type, Hero, Armour, Stage.Hit * (1 - Ward / 100d) * (source.Role == "levy" && !source.Bearer ? .76 : 1) * (N("17") && Mobs.Any(e => e.Alive && e.Stunned > Tick && Dist(e.P, P) <= 2) ? .90 : 1));
         if (Shield > 0) { int spent = Math.Min(n, Shield); Shield -= spent; n -= spent; }
         Hp = Math.Max(0, Hp - n); Safe = Tick + Frames(R.HitGrace); Hits++; Hurt = Tick + 13;
         LastSource = source.D.Id;
@@ -180,7 +180,7 @@ public sealed partial class Run
         if (Moving) { Face = Unit(move); if (Math.Abs(Face.X) > .01f) Left = Face.X < 0; still = 0; } else if (++still >= 60) Momentum = 0;
         if (dodge && Tick >= Dash)
         {
-            DashDir = Face; Dash = Tick + (Is("smith", 1) ? 540 : 420) - (N("67") ? 60 : 0); DashEnd = Tick + 12; Safe = Math.Max(Safe, Tick + 17);
+            DashDir = Face; Dash = Tick + DashWait; DashEnd = Tick + 12; Safe = Math.Max(Safe, Tick + 17);
             if (N("27")) Pool(P, 1.8f, 120); Show("dust", P); Cue("dash");
         }
         bool wet = Terrain.Water(P) || Areas.Any(z => z.Kind == "wet" && z.Includes(P));

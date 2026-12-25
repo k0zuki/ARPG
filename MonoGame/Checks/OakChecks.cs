@@ -39,6 +39,7 @@ static class OakChecks
         Clashes();
         Habits();
         Rewards();
+        Roads();
         var gate = new Run(0);
         var sheet = gate.Spawn(Ranks["plague.sheet"], gate.P + Vector2.UnitX);
         gate.Tick = 1; gate.Impact(sheet, 10); int hp = gate.Hp; gate.Impact(sheet, 10); Check(gate.Hp == hp && gate.Sick > 0, "grace");
@@ -127,6 +128,29 @@ static class OakChecks
         Wait(c, 32); Check(hurt.Hp > 50, "thread heals");
         Console.WriteLine("PASS  shield front, standard, knight's charge and the healing thread");
     }
+    static void Roads()
+    {
+        var web = Grove.Web; string[] stats = ["area", "speed", "walk", "power", "health", "armour", "dash", "reach", "ward", "leech"];
+        Check(web.Nodes.All(n => n.Links.All(Grove.Steps.ContainsKey)), "tree links");
+        Check(web.Nodes.Where(n => n.Stats != null).All(n => n.Stats!.Keys.All(stats.Contains)), "tree stats");
+        Check(web.Nodes.Where(n => n.Kind == "Small").All(n => n.Stats != null && n.With == null), "small steps always help");
+        int farthest = 0;
+        foreach (var h in B.Heroes)
+        {
+            Check(Grove.Steps[h.Id].Kind == "Start", h.Id + " has no start");
+            foreach (var n in web.Nodes.Where(n => n.Kind != "Start"))
+            {
+                var road = Grove.Road(h.Id, [], n.Id); farthest = Math.Max(farthest, road.Count);
+                Check(road.Count > 0 && road[^1] == n.Id && Grove.Connected(h.Id, [.. road]), $"no road from {h.Id} to {n.Id}");
+                if (n.Kind == "Keystone") Check(road.SkipLast(1).All(k => Grove.Steps[k].With == null), "weapon step on the road to " + n.Name);
+            }
+        }
+        foreach (var b in Plan.Builds) Check(Grove.Valid(b.Hero, [.. b.Nodes], web.Points), b.Name + " tree");
+        Check(!Grove.Connected("smith", ["song-1"]), "a step without a road");
+        var plain = new Run(1); var taught = new Run(1, nodes: web.Nodes.Where(n => n.Kind == "Small").Select(n => n.Id));
+        Check(taught.MaxHp > plain.MaxHp && taught.Armour > plain.Armour && taught.Ward > 0 && taught.BonusPower > 0 && taught.DashWait < plain.DashWait && taught.Stats.Speed > plain.Stats.Speed, "small steps count");
+        Console.WriteLine($"PASS  {web.Nodes.Length} steps, ten starts, longest road {farthest}, eight prepared trees");
+    }
     static void Rewards()
     {
         Run r = new Run(0, 5001, nodes: ["50", "70", "71"]) { WaveIndex = 26 };
@@ -180,10 +204,9 @@ static class OakChecks
             }
         }
         Vector2 navPoint(int x, int y) { nav.Fill(Pos(0)); return nav.Reachable(new(x, y)); }
-        Check(Plan.Nodes.Length == 72 && Plan.Nodes.All(n => n.Parents.All(Talents.ContainsKey)), "connected grove references");
         var steps = new Run(0); int[] costs = [.. Enumerable.Range(1, 30).Select(l => { steps.Level = l; return steps.Need; })];
         Check(costs[0] == 8 && costs.Zip(costs.Skip(1), (a, b) => b / (double)a).All(x => x is > 1.15 and < 1.35), "exponential levels");
-        Console.WriteLine("PASS  pooled lifesteal, rolling cap, overkill, carrier loot, XP, redraws, roar, rake, 432 spawn checks and 72 grove nodes");
+        Console.WriteLine("PASS  pooled lifesteal, rolling cap, overkill, carrier loot, XP, redraws, roar, rake, and 432 spawn checks");
     }
     static void Specials()
     {

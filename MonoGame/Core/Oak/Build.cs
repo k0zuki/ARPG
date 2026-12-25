@@ -39,7 +39,7 @@ public sealed partial class Run
         Hero = example == null ? B.Heroes[hero] : B.Heroes.Single(h => h.Id == example.Hero);
         Mastery = example?.Choice ?? mastery; God = example?.God ?? god;
         Nodes = new(example?.Nodes ?? nodes ?? []);
-        Recalculate(); MaxHp = Hp = Hero.Hp + 8 * HasNode("66");
+        Recalculate(); MaxHp = Hp = Hero.Hp + Round(Learned("health")); BonusPower = Round(Learned("power"));
         if (example == null) Slots.Add(new(Hero.Starter)); else foreach (var s in example.Slots) Slots.Add(new(s.Skill) { Links = [.. s.Links] });
         if (!Legal()) throw new InvalidOperationException("Incompatible loadout");
         draft = new(seed ^ 12921); StartRoom();

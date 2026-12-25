@@ -31,7 +31,7 @@ STATUS: OPEN. Part 1 is programmed, part 2 waits for the director
 | Brood Comb where the number of bees is fixed (The Queen, The Wrong Rod) | Not offered |
 | Red Thread when nothing uses marks | Offered only with a bow, bees or Homing |
 | Supports that need a curse, for Vaidilutė before level 5, when her song does not curse yet | Offered from level 5 |
-| **52 of the 60 talents** wait for a certain weapon or support, and the screen did not say so | The screen names it: "Only works with …". The real cure is the new tree, [C-003](C-003-one-connected-tree.md) |
+| **52 of the 60 talents** wait for a certain weapon or support, and the screen did not say so | The screen names it: "Only works with …". The new tree, [C-003](C-003-one-connected-tree.md), moves these steps to side groups, off the main roads |
 
 ## Part 2 · Proposed: a price for free power
 

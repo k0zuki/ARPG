@@ -9,12 +9,12 @@ public record Strike(string Name, string Type, int Raw, double Period, double Te
     int Heal, int Targets, int SlowPct, double SlowSeconds, int EchoRaw, double[] EchoAt, double MarkSeconds, bool Sickness, int Life, int Patches);
 public record Art(string Id, string Name, int Raw, double Period, string Type, int Stagger, string Effect);
 public record Link(string Id, string Name, string Effect, string Cost, string Family, string Group, string[] Fit, string[] Needs, string[] Gives);
-public record Trait(string Id, string Name, string Effect, string Kind, string Branch, string[] Parents, string? With = null);
+public record Trait(string Id, string Name, string Effect);
 public record Form(string Id, string[] Tags, string[] Facts);
 public record Persona(string Id, string Passive, Trait[] Masteries);
 public record KitSlot(string Skill, string[] Links);
 public record Example(string Name, string Demo, string Risk, string Hero, int Choice, string God, string[] Nodes, KitSlot[] Slots);
-public record Planner(Form[] Skills, Persona[] Heroes, Trait[] Nodes, Trait[] Blessings, Example[] Builds, string[] Branches);
+public record Planner(Form[] Skills, Persona[] Heroes, Trait[] Blessings, Example[] Builds);
 public record Stage(string Name, double Hp, double Hit, double Teutonic, string Boss);
 public record Gates(int NightStart, int NightEnd, double NightShare, double PlagueChance, int PlagueEarliestSeconds);
 // Pauses are in ticks. The limit stops reinforcements and the growing part of patrols, never commanders or carriers.
@@ -46,7 +46,6 @@ public static class Data
     public static readonly Dictionary<string, Art> Arts = B.Skills.ToDictionary(x => x.Id);
     public static readonly Dictionary<string, Form> Forms = Plan.Skills.ToDictionary(x => x.Id);
     public static readonly Dictionary<string, Link> Links = B.Supports.ToDictionary(x => x.Id);
-    public static readonly Dictionary<string, Trait> Talents = Plan.Nodes.ToDictionary(x => x.Id);
     public static readonly Dictionary<string, Persona> People = Plan.Heroes.ToDictionary(x => x.Id);
     public static readonly Dictionary<string, Fighter> Ranks = B.Enemies.ToDictionary(x => x.Id);
     // The first 200 seconds follow the short fight. The last patrol leaves eight seconds to play.

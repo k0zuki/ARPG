@@ -142,7 +142,7 @@ public sealed partial class CrossingGame
             Disc(at, r, own ? new Color(45, 76, 58) : Ink);
             Ring(at, r, color, 1, a.Kind == "Small" ? 12 : 24, width: 2);
             if (a.Kind == "Keystone") { Ring(at, r - 5, color * .8f, 1, 20); Diamond(at, 5, color, 2); }
-            else if (a.With == null && a.Kind != "Small") Diamond(at, 4, color, 2);
+            else if (a.Needs == null && a.Kind != "Small") Diamond(at, 4, color, 2);
             if (focus) Ring(at, r + 4, Paper, 1, 28, width: 2);
         }
         Panel(new(850, 100, 378, 336));
@@ -150,7 +150,7 @@ public sealed partial class CrossingGame
         Text(n.Name, 874, 168, Width(n.Name, 3) > 325 ? 2 : 3, Paper);
         Rule(875, 192, 325);
         Wrap(n.Effect, 874, 222, 330, 1, Sand, 23);
-        if (n.With != null) Wrap("Only works with: " + n.With, 874, 341, 330, 0, Paper, 18);
+        if (n.Needs != null) Wrap("Only works with: " + Grove.Wants(n), 874, 341, 330, 0, Paper, 18);
         string hint = n.Kind == "Start" ? n.Id == memory.Gate ? "Your road begins here" : list.Count == 0 ? "Enter to begin here" : "Clear the tree to begin here" :
             list.Contains(step) ? Grove.Connected(memory.Gate, [.. list.Where(k => k != step)]) ? "Enter to give it back" : "Other steps hang on this one" :
             n.Kind == "Keystone" && Grove.Keystones(list) >= web.Keystones ? $"{web.Keystones} keystones are the limit" :

@@ -22,8 +22,12 @@ public sealed partial class Run
     public readonly int Mastery, Seed;
     public readonly bool Route, Showcase, Long;
     public bool N(string key) => Nodes.Contains(key);
-    // Wrong Choir sleeps until a weapon with a voice is carried. Waves belong to those two weapons.
-    bool Choir => N("04") && Slots.Any(s => s.Id is "song" or "drum");
+    // The tree and the supports ask for a kind of weapon, never for one weapon, so a weapon added later fits in (decision 46).
+    // Tags and facts of each weapon are in rules.json. wave sings or drums, minion sends out a swarm, hearth leaves a standing fire.
+    static bool Tag(string weapon, string tag) => Forms[weapon].Tags.Contains(tag);
+    static bool Fact(string weapon, string fact) => Forms[weapon].Facts.Contains(fact);
+    // Wrong Choir sleeps until a weapon with a voice is carried.
+    bool Choir => N("04") && Slots.Any(s => Tag(s.Id, "wave"));
     public bool Is(string id, int spec = -1) => Hero.Id == id && (spec < 0 || Mastery == spec);
     public List<Option> Options = [];
     public bool Shuffled, Dressing;
@@ -85,7 +89,7 @@ public sealed partial class Run
                 }
             if (N("53") && global.Contains("curse")) more |= global.Add("wet");
             if (N("49") && global.Contains("sacrifice")) more |= global.Add("curse");
-            if (N("58") && active.Contains("blood") && Slots.Any(s => s.Id == "swarm")) more |= global.Add("sacrifice");
+            if (N("58") && active.Contains("blood") && Slots.Any(s => Tag(s.Id, "minion"))) more |= global.Add("sacrifice");
         } while (more);
         // Water puts out fire. One weapon never brings both.
         return active.Count == used.Count && !local.Any(x => x.facts.Contains("wet") && x.facts.Contains("burn"));

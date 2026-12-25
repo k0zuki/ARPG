@@ -1,5 +1,5 @@
 # C-003 · A more Path of Exile-like tree
-STATUS: APPROVED to build (decisions 44 and 45). Programmed, not built or played yet
+STATUS: APPROVED to build (decisions 44 to 46). Programmed, not built or played yet
 
 ![The web, drawn from the game's data file. It is not a screenshot.](pictures/C-003-tree.png)
 
@@ -7,6 +7,7 @@ STATUS: APPROVED to build (decisions 44 and 45). Programmed, not built or played
 
 - 150 steps to learn: the 72 of before, and 78 new small ones. **98 always help.** The 52 that need a certain weapon stand in side groups.
 - **The tree knows no heroes** (45). There is one tree for all of them. You begin at one of six gates, one for each region and way of playing, with any hero. While the tree is empty you may choose another gate. A hero added later changes nothing in it.
+- **The tree knows no single weapon** (46). Its steps ask for a kind, such as *a singing or drumming weapon* or *a weapon with minions*. A weapon added later says which kinds it is, and the steps and their "Only works with" text take it in. Its own attack and pictures still have to be made.
 - The shortest road to a keystone never needs a weapon step. A keystone in the region of your gate costs 6 points, the farthest 14, the same from every gate.
 - At most 40 points and three keystones. One point at every third level, instead of every fourth.
 - Point at a distant step and the game shows the road and its price. One click learns the whole road.

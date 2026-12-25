@@ -68,5 +68,6 @@ New decisions go here, with a number, a date and a reason. The 27 rows above cou
 | 43 | 2026-12-25 | Work on more distinct enemies begins. | The director: "work on the enemies too please", in answer to C-004. How each rank behaves is still to be judged in play. |
 | 44 | 2026-12-25 | Build the new tree next: one connected web in which most steps always help ([C-003](../design/ideas/C-003-one-connected-tree.md)). Only after that is the next version built and checked. | The director chose "Not yet, do the new tree first" when asked about building the version. No separate reason was given. |
 | 45 | 2026-12-25 | The lasting tree is not tied to heroes. Adding a hero later must need no change to it. | The director: "what if we introduce more unlockable heroes later?" It replaces the start and the separate tree that Claude had made for each hero. |
+| 46 | 2026-12-25 | The lasting tree must also accept weapons added later without a change. Its steps ask for a kind of weapon, not for one weapon. | The director asked: "and if we add more weapons later?" It continues decision 45. |
 
 The [open questions](OPEN_QUESTIONS.md) distinguish choices still under discussion from the decisions above.

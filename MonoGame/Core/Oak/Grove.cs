@@ -1,10 +1,12 @@
 namespace Skuodas;
 
-// One step of the web. Links name its neighbours, each road is written once. With names what it needs to do anything.
+// One step of the web. Links name its neighbours, each road is written once.
+// Needs says what it takes to do anything. Every group must be met, by any one of its entries: a kind of weapon by tag (#melee),
+// a fact that weapons and supports bring (curse), one support (=aidas) or another step (@18).
 public record Step(string Id, string Name, string Effect, string Kind, string Branch, string[] Links, int X, int Y,
-    string? With = null, Dictionary<string, double>? Stats = null);
+    string[][]? Needs = null, Dictionary<string, double>? Stats = null);
 public record Place(string Name, int X, int Y);
-public record Web(int Points, int Keystones, int LevelsPerPoint, Place[] Regions, Step[] Nodes);
+public record Web(int Points, int Keystones, int LevelsPerPoint, Place[] Regions, Dictionary<string, string> Kinds, Step[] Nodes);
 
 // The lasting tree, shared by all heroes and independent of them (decision 45). A new hero changes nothing here.
 // The player begins at one of the gates on the rim, and learned steps must form one piece with it.
@@ -14,7 +16,7 @@ public static class Grove
     public static readonly Dictionary<string, Step> Steps = Web.Nodes.ToDictionary(n => n.Id);
     // Neighbours in both directions. Steps that always help come first, so equal roads prefer them.
     public static readonly Dictionary<string, string[]> Next = Web.Nodes.ToDictionary(n => n.Id,
-        n => n.Links.Concat(Web.Nodes.Where(o => o.Links.Contains(n.Id)).Select(o => o.Id)).Distinct().OrderBy(k => Steps[k].With != null).ToArray());
+        n => n.Links.Concat(Web.Nodes.Where(o => o.Links.Contains(n.Id)).Select(o => o.Id)).Distinct().OrderBy(k => Steps[k].Needs != null).ToArray());
     public static readonly string[] Gates = [.. Web.Nodes.Where(n => n.Kind == "Start").Select(n => n.Id)];
 
     // The shortest road from the learned steps to a goal, in order. Empty when it is learned already or is a start.
@@ -37,6 +39,27 @@ public static class Grove
         Queue<string> line = new(seen);
         while (line.TryDequeue(out var a)) foreach (string b in Next[a]) if (learned.Contains(b) && seen.Add(b)) line.Enqueue(b);
         return seen.Count == learned.Count + 1;
+    }
+    // Everything that meets one entry today, weapons first. A new weapon or support joins by its tags and facts.
+    public static IEnumerable<string> Sources(string entry) => entry[0] switch
+    {
+        '#' => Data.B.Skills.Where(a => Data.Forms[a.Id].Tags.Contains(entry[1..])).Select(a => a.Name),
+        '=' => [Data.Links[entry[1..]].Name],
+        '@' => [Steps[entry[1..]].Name],
+        _ => Data.B.Skills.Where(a => Data.Forms[a.Id].Facts.Contains(entry)).Select(a => a.Name)
+            .Concat(Data.B.Supports.Where(l => l.Gives.Contains(entry)).Select(l => l.Name))
+    };
+    // The needs of a step in words, with a few examples from the weapon data.
+    public static string Wants(Step n)
+    {
+        int most = n.Needs!.Length > 1 ? 2 : 4;
+        var parts = n.Needs.Select(need =>
+        {
+            string[] names = [.. need.SelectMany(e => Sources(e)).Distinct()];
+            string some = names.Length == 1 ? names[0] : string.Join(", ", names[..Math.Min(most, names.Length)][..^1]) + " or " + names[Math.Min(most, names.Length) - 1];
+            return Web.Kinds.TryGetValue(need[0], out var kind) ? kind + ", such as " + some : some;
+        });
+        return string.Join(", and ", parts);
     }
     public static int Keystones(IEnumerable<string> learned) => learned.Count(k => Steps[k].Kind == "Keystone");
     public static bool Valid(string gate, HashSet<string> learned, int points) => learned.Count <= points &&

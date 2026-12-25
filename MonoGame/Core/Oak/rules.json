@@ -44,7 +44,8 @@
       ],
       "facts": [
         "fire",
-        "burn"
+        "burn",
+        "hearth"
       ],
       "power": 32,
       "seconds": 4,
@@ -177,7 +178,8 @@
       ],
       "facts": [
         "physical",
-        "wet"
+        "wet",
+        "puddle"
       ],
       "power": 35,
       "seconds": 3.2,

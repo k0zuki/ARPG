@@ -2,6 +2,14 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-25 · Claude · The tree also accepts new weapons
+
+- The director asked what happens when weapons are added later (46). 98 steps need no weapon. Of the other 52, about a dozen looked for Angry Swarm, Sutartinė, the Wake Drum, Spear Thrust or Aukuras by name in the code, and all of them named weapons in their texts.
+- Now every step asks for a kind of weapon, or for something that a weapon or support brings. The "Only works with" text is put together from the weapon data. Texts about bees in the tree now say minions.
+- Two weapons with minions would now each have their own limit of living minions. With one, as today, nothing changes.
+- A new weapon still needs its own attack in the code, numbers, a picture and a sound. Its kinds go into `rules.json`.
+- **Checked, without running the game:** every step has at least one weapon or support that wakes it, and the changed lines were read against today's twelve weapons, which should behave as before. A new rule check adds two made-up weapons and waits with the others. **Not built, run or played.**
+
 ## 2026-12-25 · Claude · The tree is no longer tied to heroes
 
 - The director wants to add heroes later (45). The ten hero starts and the separate trees are gone. There is one tree for all heroes, and six gates to begin at. No step names a hero any more.

@@ -536,11 +536,13 @@ The current menu offers one bargain or no patron. The text below describes the t
 
 ### The connected grove · PROPOSED
 
-One web of 150 steps on one screen (decisions 44 and 45, [the plan and a picture](../design/ideas/C-003-one-connected-tree.md)). All heroes share one tree, and nothing in it depends on a hero. The player begins at one of six gates on the rim, one in each region. Another gate can be chosen while no step is learned. A step can be learned when it touches a learned step or the chosen gate. It can be given back when nothing else hangs on it. Choosing a distant step learns the shortest road to it.
+One web of 150 steps on one screen (decisions 44 to 46, [the plan and a picture](../design/ideas/C-003-one-connected-tree.md)). All heroes share one tree, and nothing in it depends on a hero. The player begins at one of six gates on the rim, one in each region. Another gate can be chosen while no step is learned. A step can be learned when it touches a learned step or the chosen gate. It can be given back when nothing else hangs on it. Choosing a distant step learns the shortest road to it.
 
 At most 40 points and 3 keystones. A run earns one point at every third level. 98 steps always help. The other 52 need a certain weapon, support or effect, and the screen names it. The shortest road to a keystone never leads through such a step. A keystone in the region of the chosen gate is 6 points away, the farthest 14.
 
-Masteries belong to a hero and patrons to a run. Both are chosen outside the tree. 6 gates: Gate of the Song (wide strikes and songs); Gate of the Forge (heavy blows and armour); Gate of the River (walking, water and shoving); Gate of the Storm (fast attacks and lightning); Gate of the Hive (health, bees and fire); Gate of the Graves (protection, lifesteal and curses).
+**Weapons added later fit in by themselves (46).** A step never asks for one weapon. It asks for a kind, which each weapon states in `rules.json`: *wave* sings or drums, *melee*, *impact*, *minion* sends out a swarm. Or it asks for what a weapon or support brings, such as *curse*, *mark*, *push*, *impale*, *burn*, *hearth* (a standing fire) or *puddle*. The examples below and in the game are taken from that data. A few steps depend on one support, such as Overcharge, and that support fits every weapon that meets its own needs.
+
+Masteries belong to a hero and patrons to a run. Both are chosen outside the tree. 6 gates: Gate of the Song (wide strikes and songs); Gate of the Forge (heavy blows and armour); Gate of the River (walking, water and shoving); Gate of the Storm (fast attacks and lightning); Gate of the Hive (health, swarms and fire); Gate of the Graves (protection, lifesteal and curses).
 
 #### Small steps · PROPOSED
 
@@ -560,16 +562,16 @@ Masteries belong to a hero and patrons to a run. Both are chosen outside the tre
 
 | Status | ID | Name | Kind | Effect | Only works with |
 |---|---|---|---|---|---|
-| PROPOSED | 00 | First Breath | Notable | Your first wave in each fight reaches two tiles farther. | Sutartinė or the Wake Drum |
-| PROPOSED | 01 | Near Harmony | Notable | Crossing tolerance increases by 0.05 s. | Sutartinė or the Wake Drum |
-| PROPOSED | 02 | Second Row | Notable | Crossings mark one foe per pair. | Sutartinė or the Wake Drum |
-| PROPOSED | 03 | Hold Still | Notable | Stagger from crossings lasts 0.2 s longer. | Sutartinė or the Wake Drum |
-| PROPOSED | 04 | Wrong Choir | Keystone | While you carry Sutartinė or the Wake Drum, impact weapons accept wave supports and send a half-power answering pair every second cast. Impact hits then lose 30%. | Sutartinė or the Wake Drum, and an impact weapon |
+| PROPOSED | 00 | First Breath | Notable | Your first wave in each fight reaches two tiles farther. | A singing or drumming weapon, such as Sutartinė or Wake Drum |
+| PROPOSED | 01 | Near Harmony | Notable | Crossing tolerance increases by 0.05 s. | A singing or drumming weapon, such as Sutartinė or Wake Drum |
+| PROPOSED | 02 | Second Row | Notable | Crossings mark one foe per pair. | A singing or drumming weapon, such as Sutartinė or Wake Drum |
+| PROPOSED | 03 | Hold Still | Notable | Stagger from crossings lasts 0.2 s longer. | A singing or drumming weapon, such as Sutartinė or Wake Drum |
+| PROPOSED | 04 | Wrong Choir | Keystone | While you carry a singing or drumming weapon, impact weapons accept wave supports and send a half-power answering pair every second cast. Impact hits then lose 30%. | A singing or drumming weapon, such as Sutartinė or Wake Drum, and an impact weapon, such as Hammer Blow or Boat Pole Sweep |
 | PROPOSED | 05 | Long Note | Notable | Returning fronts travel 20% faster. | Aidas |
 | PROPOSED | 06 | Flax Thread | Notable | Marks last 1 s longer. | Something that marks, such as Omens or Red Thread |
-| PROPOSED | 07 | Hard Refrain | Notable | First crossing per phrase adds 50 stagger. | Sutartinė or the Wake Drum |
-| PROPOSED | 08 | The Empty Chair | Keystone | The call starts at your previous answer. The answer stays with you. Crossings deal one extra hit, but the first pair starts at your feet. | Sutartinė or the Wake Drum |
-| PROPOSED | 09 | Hammer Song | Crossing | A crossing adds 40 stagger to the nearest other foe. | Sutartinė or the Wake Drum |
+| PROPOSED | 07 | Hard Refrain | Notable | First crossing per phrase adds 50 stagger. | A singing or drumming weapon, such as Sutartinė or Wake Drum |
+| PROPOSED | 08 | The Empty Chair | Keystone | The call starts at your previous answer. The answer stays with you. Crossings deal one extra hit, but the first pair starts at your feet. | A singing or drumming weapon, such as Sutartinė or Wake Drum |
+| PROPOSED | 09 | Hammer Song | Crossing | A crossing adds 40 stagger to the nearest other foe. | A singing or drumming weapon, such as Sutartinė or Wake Drum |
 | PROPOSED | 60 | Long echo | Notable | +8% area radius and thrust width. | — |
 | PROPOSED | 61 | Hilltop voice | Notable | +8% area radius and thrust width. | — |
 
@@ -577,16 +579,16 @@ Masteries belong to a hero and patrons to a run. Both are chosen outside the tre
 
 | Status | ID | Name | Kind | Effect | Only works with |
 |---|---|---|---|---|---|
-| PROPOSED | 10 | Tempered | Notable | Melee adds 10 stagger. | A melee weapon: Hammer, Sweep, Spear or Pitchfork |
+| PROPOSED | 10 | Tempered | Notable | Melee adds 10 stagger. | A melee weapon, such as Hammer Blow, Boat Pole Sweep, Spear Thrust or Pitchfork |
 | PROPOSED | 11 | Deep Dent | Notable | Stuns last 0.2 s longer on infantry. | — |
-| PROPOSED | 12 | Crooked Nail | Notable | Impales store 10 more physical power. | Spear Thrust or Iron Tines |
-| PROPOSED | 13 | One Good Blow | Notable | Impact hits add 30 more stagger. | An impact weapon: Hammer, Sweep, Spear, Pitchfork or Wake Drum |
-| PROPOSED | 14 | All Nails | Keystone | Every impact has a built-in 60% aftershock. Lose 25% primary impact damage. Equipping Aftershock adds 20 percentage points instead of another repeat. | An impact weapon: Hammer, Sweep, Spear, Pitchfork or Wake Drum |
-| PROPOSED | 15 | Burr | Notable | Shards fly 2 tiles farther. | Shrapnel, Flint or Penny Mint |
+| PROPOSED | 12 | Crooked Nail | Notable | Impales store 10 more physical power. | Something that impales, such as Spear Thrust or Iron Tines |
+| PROPOSED | 13 | One Good Blow | Notable | Impact hits add 30 more stagger. | An impact weapon, such as Hammer Blow, Boat Pole Sweep, Spear Thrust or Pitchfork |
+| PROPOSED | 14 | All Nails | Keystone | Every impact has a built-in 60% aftershock. Lose 25% primary impact damage. Equipping Aftershock adds 20 percentage points instead of another repeat. | An impact weapon, such as Hammer Blow, Boat Pole Sweep, Spear Thrust or Pitchfork |
+| PROPOSED | 15 | Burr | Notable | Shards fly 2 tiles farther. | Something that throws shards, such as Shrapnel, Flint or Penny Mint |
 | PROPOSED | 16 | Split Rivet | Notable | Breaking armour inflicts bleed. | Fracture |
 | PROPOSED | 17 | Anvil | Notable | Gain 10% damage reduction while within 2 tiles of a stunned foe. | — |
-| PROPOSED | 18 | Penny Mint | Keystone | Every melee cast’s first hit fires two 30% physical shards. Your melee wind-up increases by 0.35 s. | A melee weapon: Hammer, Sweep, Spear or Pitchfork |
-| PROPOSED | 19 | Cold Quench | Crossing | Hitting a wet enemy with a melee attack adds 50 stagger. | A melee weapon: Hammer, Sweep, Spear or Pitchfork |
+| PROPOSED | 18 | Penny Mint | Keystone | Every melee cast’s first hit fires two 30% physical shards. Your melee wind-up increases by 0.35 s. | A melee weapon, such as Hammer Blow, Boat Pole Sweep, Spear Thrust or Pitchfork |
+| PROPOSED | 19 | Cold Quench | Crossing | Hitting a wet enemy with a melee attack adds 50 stagger. | A melee weapon, such as Hammer Blow, Boat Pole Sweep, Spear Thrust or Pitchfork |
 | PROPOSED | 62 | Bellows | Notable | +6% attack speed for every weapon. | — |
 | PROPOSED | 63 | Quenching heat | Notable | +6% attack speed for every weapon. | — |
 
@@ -595,15 +597,15 @@ Masteries belong to a hero and patrons to a run. Both are chosen outside the tre
 | Status | ID | Name | Kind | Effect | Only works with |
 |---|---|---|---|---|---|
 | PROPOSED | 20 | Reed Shoes | Notable | Ignore movement penalties from shallow water. | — |
-| PROPOSED | 21 | Canal | Notable | Puddles last 1 s longer. | A puddle, such as from Rain Jar, Oarlock or Pallbearer |
-| PROPOSED | 22 | Keel | Notable | Push 1 tile farther. | Something that pushes: Sweep, Pitchfork or Battering Ram |
-| PROPOSED | 23 | Low Bridge | Notable | Collisions add 25 stagger. | Something that pushes: Sweep, Pitchfork or Battering Ram |
-| PROPOSED | 24 | Everyone Aboard | Keystone | One pushed body can carry a second body for the rest of its push. Both count as mass 3. Push distance halves. | Something that pushes: Sweep, Pitchfork or Battering Ram |
+| PROPOSED | 21 | Canal | Notable | Puddles last 1 s longer. | Something that leaves puddles, such as Rain Jar, Oarlock or Pallbearer |
+| PROPOSED | 22 | Keel | Notable | Push 1 tile farther. | Something that pushes, such as Boat Pole Sweep, Pitchfork or Battering Ram |
+| PROPOSED | 23 | Low Bridge | Notable | Collisions add 25 stagger. | Something that pushes, such as Boat Pole Sweep, Pitchfork or Battering Ram |
+| PROPOSED | 24 | Everyone Aboard | Keystone | One pushed body can carry a second body for the rest of its push. Both count as mass 3. Push distance halves. | Something that pushes, such as Boat Pole Sweep, Pitchfork or Battering Ram |
 | PROPOSED | 25 | Silt | Notable | Wet lasts 1 s longer after leaving water. | — |
 | PROPOSED | 26 | Ford | Notable | Wet enemies move 15% slower. | — |
 | PROPOSED | 27 | Oarlock | Notable | Break Away leaves a 2 s puddle at its origin. | — |
 | PROPOSED | 28 | Inland Sea | Keystone | Every primary hit wets its target before damage. Move 12% slower outside wet ground. | — |
-| PROPOSED | 29 | Ferry Wire | Crossing | A wet collision shocks its victim for 3 s. | Something that pushes: Sweep, Pitchfork or Battering Ram |
+| PROPOSED | 29 | Ferry Wire | Crossing | A wet collision shocks its victim for 3 s. | Something that pushes, such as Boat Pole Sweep, Pitchfork or Battering Ram |
 | PROPOSED | 64 | Bare feet | Notable | +5% walking speed. | — |
 | PROPOSED | 65 | Shallow ford | Notable | +5% walking speed. | — |
 
@@ -611,16 +613,16 @@ Masteries belong to a hero and patrons to a run. Both are chosen outside the tre
 
 | Status | ID | Name | Kind | Effect | Only works with |
 |---|---|---|---|---|---|
-| PROPOSED | 30 | Tin Ring | Notable | Shock lasts 1 s longer. | Lightning, such as from Perkūnas’ Favour or Perkūnija |
+| PROPOSED | 30 | Tin Ring | Notable | Shock lasts 1 s longer. | Something that shocks, such as Perkūnas’ Favour or Perkūnija |
 | PROPOSED | 31 | Two Prongs | Notable | Arcs may travel 2 tiles farther. | Conduction |
 | PROPOSED | 32 | Tall Pine | Notable | First lightning hit each encounter gives one bonus charge with Overcharge. | Overcharge |
 | PROPOSED | 33 | Storm Cell | Notable | Charge lifetime increases by 2 s. | Overcharge |
 | PROPOSED | 34 | Bad Weather | Keystone | Lightning hits on dry targets count as wet for Conduction. Dry arcs jump back once for 2 HP per cast, stopping at 1. | Conduction |
-| PROPOSED | 35 | Cold Iron | Notable | Frozen enemies take 15% extra impact damage. | Winter Debt and an impact weapon |
-| PROPOSED | 36 | White Sky | Notable | Shock also slows infantry by 10%. | Lightning, such as from Perkūnas’ Favour or Perkūnija |
-| PROPOSED | 37 | Copper Wire | Notable | Wet targets take 10% extra lightning damage. | Lightning, such as from Perkūnas’ Favour or Perkūnija |
-| PROPOSED | 38 | The Wrong Rod | Keystone | Your minion stings also count as projectile hits and accept projectile supports. Only two bees may live per skill, overriding all cap bonuses. | Angry Swarm |
-| PROPOSED | 39 | Amber Wings | Crossing | One sting per cast adds one charge to a shocked target if Overcharge is in the build. | Angry Swarm, and Overcharge |
+| PROPOSED | 35 | Cold Iron | Notable | Frozen enemies take 15% extra impact damage. | Something cold, such as Winter Debt, and an impact weapon, such as Hammer Blow or Boat Pole Sweep |
+| PROPOSED | 36 | White Sky | Notable | Shock also slows infantry by 10%. | Something that shocks, such as Perkūnas’ Favour or Perkūnija |
+| PROPOSED | 37 | Copper Wire | Notable | Wet targets take 10% extra lightning damage. | Something that shocks, such as Perkūnas’ Favour or Perkūnija |
+| PROPOSED | 38 | The Wrong Rod | Keystone | Minion stings also count as projectile hits and accept projectile supports. Only two minions may live per weapon, overriding all cap bonuses. | A weapon with minions, such as Angry Swarm |
+| PROPOSED | 39 | Amber Wings | Crossing | One sting per cast adds one charge to a shocked target if Overcharge is in the build. | A weapon with minions, such as Angry Swarm, and Overcharge |
 | PROPOSED | 66 | Storm heart | Notable | +8 maximum health. | — |
 | PROPOSED | 67 | Second wind | Notable | Dash recovers 1 second sooner. | — |
 
@@ -628,16 +630,16 @@ Masteries belong to a hero and patrons to a run. Both are chosen outside the tre
 
 | Status | ID | Name | Kind | Effect | Only works with |
 |---|---|---|---|---|---|
-| PROPOSED | 40 | A Little Smoke | Notable | Bee pursuit speed increases 15%. | Angry Swarm |
-| PROPOSED | 41 | Pollen | Notable | Bee poison lasts 1 s longer. | Angry Swarm |
-| PROPOSED | 42 | Full Comb | Notable | Raise each colony cap by one. | Angry Swarm |
-| PROPOSED | 43 | Wax Seal | Notable | Bee sacrifice bursts pin for 1 s. | Angry Swarm with Living Tithe |
-| PROPOSED | 44 | Every Man a Hive | Keystone | Every third poisoned enemy death hatches two bees for 3 s with your swarm supports. Natural hatching loses one bee. Requires a swarm. | Angry Swarm |
-| PROPOSED | 45 | Smoker | Notable | Burn duration increases by 1 s. | Fire: Aukuras, Burning Wax or Walking Coals |
-| PROPOSED | 46 | Warm Wax | Notable | Your nearest fire attracts idle bees from 6 tiles away. | Angry Swarm and Aukuras |
-| PROPOSED | 47 | Drone | Notable | Sacrificing a bee refreshes the nearest fire by 0.5 s, capped at +2 s per fire. | Angry Swarm with Living Tithe, and Aukuras |
-| PROPOSED | 48 | Last Rites | Keystone | Minions accept impact supports. Each lost bee slams for 60 physical and 45 stagger in radius 2. Stings lose half damage. | Angry Swarm |
-| PROPOSED | 49 | Wax Effigy | Crossing | Every second sacrificed bee curses one nearby foe. | Angry Swarm with Living Tithe |
+| PROPOSED | 40 | A Little Smoke | Notable | Minions pursue 15% faster. | A weapon with minions, such as Angry Swarm |
+| PROPOSED | 41 | Pollen | Notable | Poison from minions lasts 1 s longer. | A weapon with minions, such as Angry Swarm |
+| PROPOSED | 42 | Full Comb | Notable | Each weapon with minions may keep one more alive. | A weapon with minions, such as Angry Swarm |
+| PROPOSED | 43 | Wax Seal | Notable | A sacrificed minion pins the enemies around it for 1 s. | A weapon with minions, such as Angry Swarm, and Living Tithe |
+| PROPOSED | 44 | Every Man a Hive | Keystone | Every third poisoned enemy death hatches two minions for 3 s with their weapon’s supports. Natural hatching loses one minion. | A weapon with minions, such as Angry Swarm |
+| PROPOSED | 45 | Smoker | Notable | Burn duration increases by 1 s. | Something that burns, such as Aukuras, Burning Wax or Walking Coals |
+| PROPOSED | 46 | Warm Wax | Notable | Your nearest fire attracts idle minions from 6 tiles away. | A weapon with minions, such as Angry Swarm, and a standing fire, such as Aukuras |
+| PROPOSED | 47 | Drone | Notable | Sacrificing a minion refreshes the nearest fire by 0.5 s, capped at +2 s per fire. | Living Tithe, and a standing fire, such as Aukuras |
+| PROPOSED | 48 | Last Rites | Keystone | Minions accept impact supports. Each lost minion slams for 60 physical and 45 stagger in radius 2. Stings lose half damage. | A weapon with minions, such as Angry Swarm |
+| PROPOSED | 49 | Wax Effigy | Crossing | Every second sacrificed minion curses one nearby foe. | A weapon with minions, such as Angry Swarm, and Living Tithe |
 | PROPOSED | 68 | Forager | Notable | +0.8 tiles of pickup reach. | — |
 | PROPOSED | 69 | Waxed thread | Notable | +1.2 tiles of pickup reach. | — |
 
@@ -645,16 +647,16 @@ Masteries belong to a hero and patrons to a run. Both are chosen outside the tre
 
 | Status | ID | Name | Kind | Effect | Only works with |
 |---|---|---|---|---|---|
-| PROPOSED | 50 | Clean Linen | Notable | Curses last 1 s longer. | Something that curses, such as Evil Eye or Omens |
-| PROPOSED | 51 | Shroud | Notable | First curse on a fresh enemy inflicts a mark. | Something that curses, such as Evil Eye or Omens |
-| PROPOSED | 52 | Old Names | Notable | The first cursed kill in a fight heals 5 HP. | Something that curses, such as Evil Eye or Omens |
-| PROPOSED | 53 | Pallbearer | Notable | Cursed deaths wet the ground for 2 s. | Something that curses, such as Evil Eye or Omens |
-| PROPOSED | 54 | Open Graves | Keystone | Cursed deaths send a 50% spirit pulse once per cast. Curses can stack only twice. The pulse cannot spawn another pulse. | Something that curses, such as Evil Eye or Omens |
-| PROPOSED | 55 | Undertow | Notable | Corpse pulses gain 1 tile of reach. | A curse, and Last Word or Open Graves |
+| PROPOSED | 50 | Clean Linen | Notable | Curses last 1 s longer. | Something that curses, such as Omens or Evil Eye |
+| PROPOSED | 51 | Shroud | Notable | First curse on a fresh enemy inflicts a mark. | Something that curses, such as Omens or Evil Eye |
+| PROPOSED | 52 | Old Names | Notable | The first cursed kill in a fight heals 5 HP. | Something that curses, such as Omens or Evil Eye |
+| PROPOSED | 53 | Pallbearer | Notable | Cursed deaths wet the ground for 2 s. | Something that curses, such as Omens or Evil Eye |
+| PROPOSED | 54 | Open Graves | Keystone | Cursed deaths send a 50% spirit pulse once per cast. Curses can stack only twice. The pulse cannot spawn another pulse. | Something that curses, such as Omens or Evil Eye |
+| PROPOSED | 55 | Undertow | Notable | Corpse pulses gain 1 tile of reach. | Something that curses, such as Omens or Evil Eye, and Last Word or Open Graves |
 | PROPOSED | 56 | Short Wake | Notable | A kill within 2 tiles reduces Break Away cooldown by 0.2 s, once per cast. | — |
 | PROPOSED | 57 | Heavy Purse | Notable | Killing a marked elite grants 10 extra amber once per enemy. | Something that marks, such as Omens or Red Thread |
-| PROPOSED | 58 | The Parish Collects | Keystone | Pay for Blood Price with your oldest living bee if available. If no bee is alive, pay double HP. Both cases grant the usual bonus. | Blood Price |
-| PROPOSED | 59 | The Late Verse | Crossing | The first cursed death each phrase marks the nearest enemy. | Something that curses, such as Evil Eye or Omens |
+| PROPOSED | 58 | The Parish Collects | Keystone | Pay for Blood Price with your oldest living minion if available. If none is alive, pay double HP. Both cases grant the usual bonus. | Blood Price |
+| PROPOSED | 59 | The Late Verse | Crossing | The first cursed death each phrase marks the nearest enemy. | Something that curses, such as Omens or Evil Eye |
 | PROPOSED | 70 | Blood tithe | Notable | 0.5% lifesteal on direct hits of every type. Limit 2 HP per second. | — |
 | PROPOSED | 71 | Red roots | Notable | +0.5% lifesteal. Overkill, lingering damage and triggered effects give no life. | — |
 

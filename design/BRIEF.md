@@ -2,7 +2,7 @@
 
 *Updated 25 December 2026. One page, always current.*
 
-**The next version is programmed, but not built or tried by anyone.** You chose to have the new tree in it first (44), and it is in now. The version holds: the unbroken 15-minute fight, steeper levels, more enemies every minute, a choice of three weapons, one conversion in a run (42), six ranks of enemies that behave differently (43), supports that no longer imitate other weapons, and [one connected tree](ideas/C-003-one-connected-tree.md) in which 98 of 150 steps always help. The tree is the same for all heroes, so new heroes can be added later without changing it (45).
+**The next version is programmed, but not built or tried by anyone.** You chose to have the new tree in it first (44), and it is in now. The version holds: the unbroken 15-minute fight, steeper levels, more enemies every minute, a choice of three weapons, one conversion in a run (42), six ranks of enemies that behave differently (43), supports that no longer imitate other weapons, and [one connected tree](ideas/C-003-one-connected-tree.md) in which 98 of 150 steps always help. The tree is the same for all heroes, and its steps ask for kinds of weapons, so new heroes and new weapons can be added later without changing it (45, 46).
 
 ## Questions for you
 

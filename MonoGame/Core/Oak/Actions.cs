@@ -5,7 +5,7 @@ public sealed partial class Run
 {
     (Cast c, int until, double power)? bank;
     float Width(Slot s) => Stats.Area * .01f * (s.Has("widen") ? 1.45f : s.Has("focus") ? .65f : 1);
-    public double Interval(Slot s) => (s.Interval * (Is("hunt", 0) && s.Id == "bow" ? 1.2 : 1) + (N("18") && Forms[s.Id].Tags.Contains("melee") ? .35 : 0)) * 100 / Stats.Speed;
+    public double Interval(Slot s) => (s.Interval * (Is("hunt", 0) && s.Id == "bow" ? 1.2 : 1) + (N("18") && Tag(s.Id, "melee") ? .35 : 0)) * 100 / Stats.Speed;
     public double Power(Slot s)
     {
         double mult = 1 + (T.WeaponUpgradePct * Room + BonusPower) / 100d;
@@ -18,33 +18,31 @@ public sealed partial class Run
             "focus" => 1.5,
             _ => 1
         };
-        if (Is("keeper") && s.Id != "swarm") mult *= .85;
-        if (Is("smith", 0) && Forms[s.Id].Tags.Contains("melee")) mult *= .9;
-        if (Choir && Forms[s.Id].Tags.Contains("impact") && s.Id != "drum") mult *= .7;
+        if (Is("keeper") && !Tag(s.Id, "minion")) mult *= .85;
+        if (Is("smith", 0) && Tag(s.Id, "melee")) mult *= .9;
+        if (Choir && Tag(s.Id, "impact") && !Tag(s.Id, "wave")) mult *= .7;
         return mult;
     }
     void Use(Slot s)
     {
         string k = s.Id; float w = Width(s);
         bool has(string link) => s.Has(link);
-        bool melee = Forms[k].Tags.Contains("melee"), impact = Forms[k].Tags.Contains("impact");
+        bool melee = Tag(k, "melee"), impact = Tag(k, "impact"), wave = Tag(k, "wave"), minion = Tag(k, "minion");
         float range = k switch
         {
             "hammer" => 3,
             "fork" => 3 + (Is("farmer", 0) ? 4 - Slots.Count : 0),
             "spear" => 5,
             "sweep" => 4,
-            "song" or "drum" => 7.5f,
             "bow" => 15,
             "eye" => 9,
-            "swarm" => 12,
-            _ => 10
+            _ => wave ? 7.5f : minion ? 12 : 10
         };
-        if (k is "hammer" or "sweep" or "song" or "drum") range *= w;
-        if (k == "swarm" && Bees.Count >= BeeCap(s)) { s.Due = Tick + 10; return; }
+        if (wave || k is "hammer" or "sweep") range *= w;
+        if (minion && Colony(s) >= BeeCap(s)) { s.Due = Tick + 10; return; }
         var nearest = Closest(P, range + .3f, z => Terrain.Sight(P, z.P));
         if (nearest == null) { s.Due = Tick + 4; return; }
-        if (k is "bow" or "swarm" || has("homing")) nearest = Closest(P, range, z => z.Mark > Tick && Terrain.Sight(P, z.P)) ?? nearest;
+        if (Fact(k, "seeks") || has("homing")) nearest = Closest(P, range, z => z.Mark > Tick && Terrain.Sight(P, z.P)) ?? nearest;
         if (k is "eye" or "omen") nearest = Near(P, range + .3f).Where(z => Terrain.Sight(P, z.P)).MaxBy(z => z.Hp) ?? nearest;
         if (k is "altar" or "jar" or "sweep") nearest = Near(P, range + .3f).Where(z => Terrain.Sight(P, z.P)).MaxBy(z => Near(z.P, 2.7f).Count()) ?? nearest;
         Primary++; s.Count++; CastTick = Tick; Weapon = k;
@@ -74,13 +72,13 @@ public sealed partial class Run
             Repeat(c, at => Melee(c, at, dir, range, After(s), true));
             Cue("impact");
         }
-        if (k is "song" or "drum" || impact && Choir && s.Count % 2 == 0)
+        if (wave || impact && Choir && s.Count % 2 == 0)
         {
-            float r = (melee ? 7.5f * w : range) + (N("00") && firstWave++ == 0 ? 2 : 0) - (has("slow") ? 2 : 0);
-            double mult = melee ? .5 : 1;
+            float r = (wave ? range : 7.5f * w) + (N("00") && firstWave++ == 0 ? 2 : 0) - (has("slow") ? 2 : 0);
+            double mult = wave ? 1 : .5;
             var at = N("08") ? priorAnswer ?? origin : origin;
             Front(c, at, 0, r, mult * (Is("singer", 0) && k == "song" ? 1.6 : 1));
-            if (k == "drum" || Level >= 2 || melee) Later(60, () =>
+            if (k == "drum" || Level >= 2 || !wave) Later(60, () =>
             {
                 priorAnswer = P; Front(c, P, 1, r, Is("singer", 0) && k == "song" ? 0 : mult);
             });
@@ -89,7 +87,7 @@ public sealed partial class Run
             if (k == "drum") Repeat(c, q => Front(c, q, 2, r, After(s)));
             s.Previous = at;
         }
-        if (k == "altar")
+        if (Fact(k, "hearth"))
         {
             int cap = Is("priest", 0) || Is("priest", 2) ? 1 : 2;
             if (Areas.Count(x => x.Kind == "altar") >= cap) Areas.Remove(Areas.First(x => x.Kind == "altar"));
@@ -97,7 +95,7 @@ public sealed partial class Run
             Areas.Add(new("altar", Is("priest", 2) ? P : focus, (Is("priest", 2) ? 2 : 3) * w * (has("slow") ? .75f : 1), Tick, life, c));
             Cue("crack");
         }
-        if (k == "swarm")
+        if (minion)
         {
             int extra = Is("keeper") ? (nearest.Poison.Count > 0 ? 1 : 0) + (nearest.Burn > Tick ? 1 : 0) + (nearest.Bleed > Tick ? 1 : 0) : 0;
             var fire = Areas.Where(z => z.Kind == "altar").MinBy(z => Dist(z.P, P));
@@ -226,9 +224,10 @@ public sealed partial class Run
         }
     }
     int BeeCap(Slot s) => Is("keeper", 0) ? 1 : N("38") ? 2 : 6 + (N("42") ? 1 : 0) + (s.Has("hive") ? 2 : 0);
+    int Colony(Slot s) => Bees.Count(b => b.C.Slot == s);
     void Hatch(Cast c, Vector2 p, int n, int life)
     {
-        for (int i = 0; i < n && Bees.Count < BeeCap(c.Slot); i++) Bees.Add(new(p + Dir(i * 2.39f) * .65f, Tick + life, c) { Next = Tick + 5 + i * 4 });
+        for (int i = 0; i < n && Colony(c.Slot) < BeeCap(c.Slot); i++) Bees.Add(new(p + Dir(i * 2.39f) * .65f, Tick + life, c) { Next = Tick + 5 + i * 4 });
     }
     void LoseBee(Insect b, bool sacrifice)
     {
@@ -254,7 +253,7 @@ public sealed partial class Run
     void Swarm()
     {
         if (Bees.Count == 0) return;
-        if (Tick >= nextBee && Bees[0].C.Has("tithe")) { nextBee = Tick + 120; LoseBee(Bees[0], true); }
+        if (Tick >= nextBee && Bees.Find(b => b.C.Has("tithe")) is { } offered) { nextBee = Tick + 120; LoseBee(offered, true); }
         for (int i = Bees.Count - 1; i >= 0; i--)
         {
             var b = Bees[i]; var c = b.C;
@@ -334,9 +333,9 @@ public sealed partial class Run
                         else q.Life = 0;
                     }
                     else if (Is("hunt", 0) && !q.Skipped && e.Mark <= Tick) q.Skipped = true;
-                    else if (q.Returning || c.Id == "swarm" || c.Victims.Add(e.Id))
+                    else if (q.Returning || Tag(c.Id, "minion") || c.Victims.Add(e.Id))
                     {
-                        bool stopped = c.Id != "swarm" && !q.Returning && Guards(e, before);
+                        bool stopped = !Tag(c.Id, "minion") && !q.Returning && Guards(e, before);
                         Hit(e, c, q.Power, !q.Returning);
                         if (stopped) { q.Life = 0; Cue("crack"); }
                         else

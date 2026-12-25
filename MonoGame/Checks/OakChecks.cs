@@ -40,6 +40,7 @@ static class OakChecks
         Habits();
         Rewards();
         Roads();
+        Newcomers();
         var gate = new Run(0);
         var sheet = gate.Spawn(Ranks["plague.sheet"], gate.P + Vector2.UnitX);
         gate.Tick = 1; gate.Impact(sheet, 10); int hp = gate.Hp; gate.Impact(sheet, 10); Check(gate.Hp == hp && gate.Sick > 0, "grace");
@@ -133,7 +134,8 @@ static class OakChecks
         var web = Grove.Web; string[] stats = ["area", "speed", "walk", "power", "health", "armour", "dash", "reach", "ward", "leech"];
         Check(web.Nodes.All(n => n.Links.All(Grove.Steps.ContainsKey)), "tree links");
         Check(web.Nodes.Where(n => n.Stats != null).All(n => n.Stats!.Keys.All(stats.Contains)), "tree stats");
-        Check(web.Nodes.Where(n => n.Kind == "Small").All(n => n.Stats != null && n.With == null), "small steps always help");
+        Check(web.Nodes.Where(n => n.Kind == "Small").All(n => n.Stats != null && n.Needs == null), "small steps always help");
+        Check(web.Nodes.Where(n => n.Needs != null).All(n => n.Needs!.All(g => g.All(e => Grove.Sources(e).Any())) && Grove.Wants(n).Length > 3), "a step that nothing can wake");
         int farthest = 0;
         Check(Grove.Gates.Length == 6 && !B.Heroes.Any(h => Grove.Steps.ContainsKey(h.Id)), "the tree knows no heroes");
         foreach (string gate in Grove.Gates)
@@ -142,7 +144,7 @@ static class OakChecks
             {
                 var road = Grove.Road(gate, [], n.Id); farthest = Math.Max(farthest, road.Count);
                 Check(road.Count > 0 && road[^1] == n.Id && Grove.Connected(gate, [.. road]), $"no road from {gate} to {n.Id}");
-                if (n.Kind == "Keystone") Check(road.SkipLast(1).All(k => Grove.Steps[k].With == null), "weapon step on the road to " + n.Name);
+                if (n.Kind == "Keystone") Check(road.SkipLast(1).All(k => Grove.Steps[k].Needs == null), "weapon step on the road to " + n.Name);
             }
         }
         foreach (var b in Plan.Builds) Check(Grove.Gates.Any(gate => Grove.Valid(gate, [.. b.Nodes], web.Points)), b.Name + " tree");
@@ -150,6 +152,20 @@ static class OakChecks
         var plain = new Run(1); var taught = new Run(1, nodes: web.Nodes.Where(n => n.Kind == "Small").Select(n => n.Id));
         Check(taught.MaxHp > plain.MaxHp && taught.Armour > plain.Armour && taught.Ward > 0 && taught.BonusPower > 0 && taught.DashWait < plain.DashWait && taught.Stats.Speed > plain.Stats.Speed, "small steps count");
         Console.WriteLine($"PASS  {web.Nodes.Length} steps and gates, longest road {farthest}, eight prepared trees");
+    }
+    // Stand-ins for weapons that do not exist yet. The tree must take them by their kind alone (decision 46).
+    static void Newcomers()
+    {
+        Arts["reed"] = Arts["song"] with { Id = "reed" }; Forms["reed"] = new("reed", ["wave", "area"], ["spirit", "crossing"]);
+        Arts["rats"] = Arts["swarm"] with { Id = "rats" }; Forms["rats"] = new("rats", ["minion"], ["physical", "poison"]);
+        var r = new Run(1, nodes: ["04"]); Check(!r.Fits(0, "aidas"), "Wrong Choir without a voice");
+        r.Slots.Add(new("reed")); Check(r.Fits(0, "aidas"), "Wrong Choir with a new voice");
+        r = new Run(1, nodes: ["38", "48"]) { WaveIndex = 26 }; r.Slots.Clear(); r.Slots.Add(new("rats"));
+        Check(r.Fits(0, "pierce") && r.Fits(0, "heavy"), "a new swarm takes the keystones of the Hive and the Storm");
+        r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 2); Play(r, 245, true, false);
+        Check(r.Bees.Count is > 0 and <= 2, "a new swarm keeps the limit of The Wrong Rod");
+        foreach (string id in new[] { "reed", "rats" }) { Arts.Remove(id); Forms.Remove(id); }
+        Console.WriteLine("PASS  a new voice and a new swarm fit the tree");
     }
     static void Rewards()
     {

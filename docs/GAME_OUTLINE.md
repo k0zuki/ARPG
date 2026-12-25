@@ -108,7 +108,7 @@ One forest near Skuodas, seven landmarks, two loops of paths. ◇ A mix of open 
 | **Acorns** ◇ | Experience: a gift at each level | |
 | **Amber** | Separate from experience ✔ Pays for new offers ◇ | Open |
 | **Weapons** | From big enemies, one of three ✔ | |
-| **The grove** | | A tree of lasting upgrades in the main menu, more like Path of Exile ✔ One connected web, where most steps always help ✔ Not tied to heroes, so that new ones can be added ✔ One tree for all heroes, 150 steps, six gates to begin at, 40 points, three keystones ◇ |
+| **The grove** | | A tree of lasting upgrades in the main menu, more like Path of Exile ✔ One connected web, where most steps always help ✔ Not tied to heroes or to single weapons, so that new ones can be added ✔ One tree for all heroes, 150 steps, six gates to begin at, 40 points, three keystones ◇ |
 | **Patrons** | Perkūnas, Velnias, Žemyna or Giltinė: a gift with a price ◇ | |
 
 ## 9. Campaign

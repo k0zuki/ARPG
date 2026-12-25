@@ -224,7 +224,7 @@ public sealed partial class CrossingGame
         {
             var p = Screen(q.P) - new Vec(0, 7); bool hostile = q.Owner != null;
             Line(p - Unit(q.V) * 10, p, hostile ? Red : Gold, 2); Dot(p, Paper, 2);
-            if (q.C != null) ArtFx(q.C.Id switch { "jar" => "jar", "swarm" => "bee", _ => "arrow" }, p, 0, Angle(q.V));
+            if (q.C != null) ArtFx(q.C.Id switch { "jar" => "jar", _ when Forms[q.C.Id].Tags.Contains("minion") => "bee", _ => "arrow" }, p, 0, Angle(q.V));
         }
         foreach (var v in s.Fx)
         {

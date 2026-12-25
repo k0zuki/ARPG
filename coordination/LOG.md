@@ -2,6 +2,16 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-25 · Claude · A harder game, part 1
+
+- The director's direction is recorded as decisions 33 to 39. Plan, milestone, outline, brief and open questions follow it.
+- **Changed in the game:** experience per level grows by 25% each time, starting at 8 (before: 6, then 3 more each time). Reinforcements and patrols grow every minute through the whole road (before: only until the fourth minute). A big soldier drops a choice of three weapons the hero does not hold (before: one random weapon).
+- The numbers are in `balance.json` and are Claude's guesses. Calculated, not measured: a first fight ends near level 15 instead of 21, a whole road near level 25 instead of 46. Lower levels also mean fewer points for the lasting tree.
+- **Smallest version chosen:** one of the three weapons must be taken, without a redraw. To refuse, leave the drop on the ground.
+- **Stand-in picture:** the drop on the ground shows the possible weapons in turn. No new art was needed.
+- Three proposals written: conversions, the tree, distinct enemies.
+- **Not checked:** nothing was built, run or played. The saved results in `MonoGame/TESTS.txt` and the build in `playtest/` are still from playtest 02.
+
 ## 2026-12-25 · Claude · The same workflow as in the RTS, and an archive
 
 - The director approved the way of working and wants it exactly as in the RTS (decision 30). The workflow, Claude's instructions and the guides for the manager and the code reviewer are now the RTS texts, changed only where this game differs. Added: an outline of the whole game, version 0.1, and the pictures folders of the RTS.

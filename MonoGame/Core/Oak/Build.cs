@@ -100,11 +100,12 @@ public sealed partial class Run
         else if (debt) { MaxHp -= 5; Hp = Math.Min(MaxHp, Hp); }
         return valid;
     }
-    public int Need => R.FirstCost + (Level - 1) * R.CostStep;
+    public int Need => Round(R.FirstCost * Math.Pow(R.CostGrowth, Level - 1));
+    public bool Arming => Mode == State.Draft && Options.Count > 0 && Options[0].Kind == "weapon";
     public int RollCost => Shuffled ? 5 : 0;
     public void Reroll()
     {
-        if (Mode != State.Draft || Amber < RollCost) return;
+        if (Mode != State.Draft || Arming || Amber < RollCost) return;
         Amber -= RollCost; Shuffled = true; Deal(true);
     }
     void Deal(bool shuffle = false)
@@ -136,10 +137,25 @@ public sealed partial class Run
             .OrderBy(t => draft.Next()).Take(3 - Options.Count)) Options.Add(t);
         if (Options.Count < 3) Options.Add(new("heal", "", 0, "Linen dressing", "Restore 15 health.", "Recovery"));
     }
+    // A carrier's weapon is chosen when it is picked up, so weapons already held are never offered.
+    void Arm()
+    {
+        Mode = State.Draft; Options.Clear();
+        var pool = B.Skills.Where(a => Slots.All(s => s.Id != a.Id)).ToArray();
+        loot.Shuffle(pool);
+        foreach (var a in pool.Take(T.WeaponChoices))
+            Options.Add(new("weapon", a.Id, Slots.Count, a.Name, a.Effect, FormattableString.Invariant($"{a.Raw} {a.Type} damage every {a.Period} s")));
+    }
     public void Choose(int i)
     {
         if (Mode != State.Draft || i < 0 || i >= Options.Count) return;
         var b = Options[i];
+        if (b.Kind == "weapon")
+        {
+            Slots.Add(new(b.Id) { Due = Tick + 4 });
+            History.Add("Found  " + b.Name); Notify("Recovered   /   " + b.Name);
+            Options.Clear(); Mode = State.Fight; return;
+        }
         if (b.Kind == "trait") Train(b.Id);
         if (b.Kind == "link") Slots[b.Slot].Links.Add(b.Id);
         if (b.Kind == "heal") { Heal(R.RemedyHP); Dressing = true; }

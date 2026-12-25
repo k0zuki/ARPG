@@ -84,7 +84,7 @@ public sealed partial class Run
     public string Weapon = "", LastSource = "";
     public Soldier? Quarry;
     public float Walk, Momentum;
-    int still, castId, poisoned, sacrificed, offerCount, lastHeal, firstCurse, firstArc, firstWave, bread, rollExtra;
+    int still, castId, poisoned, sacrificed, offerCount, lastHeal, firstCurse, firstArc, firstWave, bread, rollExtra, finds;
     Vector2? priorAnswer;
     int nextBee, globalHits, DashEnd;
     public int Limit => Frames(T.Duration);
@@ -211,6 +211,7 @@ public sealed partial class Run
         if (Tick == 5400) Hp90 = Hp; if (Tick == 10800) Hp180 = Hp;
         if (Mode != State.Fight) return;
         if (Tick >= Limit) { Mode = Route && Room < 3 ? State.Rest : State.Won; return; }
+        if (finds > 0) { finds--; Arm(); return; }
         if (rollExtra > 0) { rollExtra--; Deal(); return; }
         LevelUp();
     }

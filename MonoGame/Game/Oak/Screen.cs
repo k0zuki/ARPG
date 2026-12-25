@@ -50,7 +50,7 @@ public sealed partial class CrossingGame
         Box(cx, 654, 170, 44, Ink * .88f);
         Text(s.Dash > s.Tick ? $"Dash    {(s.Dash - s.Tick) / 60f:0.0} s" : "Space    Break Away", cx + 85, 670, 0, s.Dash > s.Tick ? Sand : Paper, 1);
         Meter(cx + 10, 684, 150, 8, 1 - (s.Dash - s.Tick) / ((s.Is("smith", 1) ? 540f : 420f) - (s.N("67") ? 60 : 0)), Teal);
-        string tip = s.NoticeUntil > s.Tick ? s.Notice : s.Tick < 340 ? "Walk through pots and barrels to break them" : s.Tick < 660 ? "Acorns give XP. Amber buys redraws." : s.Tick is > 850 and < 1240 && !s.Showcase ? "Hunt the large swordsman for a weapon." : "";
+        string tip = s.NoticeUntil > s.Tick ? s.Notice : s.Tick < 340 ? "Walk through pots and barrels to break them" : s.Tick < 660 ? "Acorns give XP. Amber buys redraws." : s.Tick is > 850 and < 1240 && !s.Showcase ? "Hunt the large swordsman for a choice of three weapons." : "";
         if (tip != "")
         {
             int w = Width(tip, 0) + 44;
@@ -81,20 +81,20 @@ public sealed partial class CrossingGame
     {
         Box(0, 0, 1280, 720, Ink * .84f);
         Label($"Level {s.Level}    /    {s.Hp} health    /    {s.Kills} slain", 640, 106, Gold, 1);
-        Text("Choose a gift", 640, 159, 4, Paper, 1);
+        Text(s.Arming ? "Choose a weapon" : "Choose a gift", 640, 159, 4, Paper, 1);
         for (int j = 0; j < s.Options.Count; j++)
         {
             var o = s.Options[j]; var r = ChoiceCard(j); Panel(r, j == roll);
             int x = r.X + 25;
-            Label((j + 1) + "    /    " + (o.Kind == "link" ? "Link to " + s.Slots[o.Slot].Skill.Name : o.Kind == "trait" ? "Run trait" : "Provision"), x, r.Y + 32, Gold);
-            if (o.Kind == "link") TileIcon(o.Id, x, r.Y + 58, 53);
+            Label((j + 1) + "    /    " + (o.Kind == "weapon" ? $"Weapon {s.Slots.Count + 1} of 4" : o.Kind == "link" ? "Link to " + s.Slots[o.Slot].Skill.Name : o.Kind == "trait" ? "Run trait" : "Provision"), x, r.Y + 32, Gold);
+            if (o.Kind is "link" or "weapon") TileIcon(o.Id, x, r.Y + 58, 53);
             else { Diamond(new(x + 26, r.Y + 83), 23, Gold, 2); Diamond(new(x + 26, r.Y + 83), 17, Bronze); Text("+", x + 26, r.Y + 83, 3, o.Id == "life" ? Warn : Green, 1); }
             Text(o.Name, x + 67, r.Y + 83, Width(o.Name, 3) > 240 ? 2 : 3, Paper);
             Box(x, r.Y + 126, r.Width - 50, 1, Bronze);
             Wrap(o.Detail, x, r.Y + 157, 316, 1, Paper, 24);
-            Wrap(o.Cost, x, r.Y + 254, 318, 0, Gold, 19);
+            Wrap(o.Cost, x, r.Y + (o.Kind == "weapon" ? 278 : 254), 318, 0, Gold, 19);
         }
-        Button(new(493, 578, 294, 49), s.RollCost == 0 ? "R    REDRAW   /   FREE" : $"R    5 AMBER    /    {s.Amber} HELD");
+        if (!s.Arming) Button(new(493, 578, 294, 49), s.RollCost == 0 ? "R    REDRAW   /   FREE" : $"R    5 AMBER    /    {s.Amber} HELD");
         Label("1 – 3    Choose    /    Arrows and Enter    /    Tab    End run", 640, 666, Sand, 1);
     }
     void PauseOak(Run s)

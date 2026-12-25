@@ -1,6 +1,6 @@
 # The whole game on a few pages
 
-> **Version 0.1, 25 December 2026.** Written by Claude from the existing documents, in the form of the RTS outline. Where it disagrees with [DECISIONS.md](DECISIONS.md), the decisions win.
+> **Version 0.2, 25 December 2026.** Written by Claude from the existing documents, in the form of the RTS outline. Where it disagrees with [DECISIONS.md](DECISIONS.md), the decisions win.
 > **✔** decided by the director. **◇** proposal, nothing decided, **even when it can already be played**. Exact numbers are in [GAME_DESIGN.md](GAME_DESIGN.md).
 > When a chapter is approved, its ◇ become ✔.
 
@@ -30,13 +30,15 @@ It is played in English, with Lithuanian names and letters. ✔
 | **The road** | Four fights of 4 minutes, with rests | Survive all four |
 | **Build trials** | As above | Try eight prepared builds. No lasting reward |
 
+**Next goal:** a fuller playtest of 15 minutes, with all enemy types. ✔ One unbroken fight or several is open.
+
 1. Choose a hero, and perhaps a patron god. ✔ The choice of patron is easy to see. ◇ the details
-2. Fight, collect acorns and choose one of three gifts at each level. ◇
-3. Hunt big enemies: only they carry new weapons. ✔
+2. Fight, collect acorns and choose one of three gifts at each level. ◇ Each level needs much more experience than the last. ✔
+3. Hunt big enemies: only they carry new weapons, and you choose one of three. ✔
 4. Break pots and crates, and find supplies and strange powers. ✔ Exploring pays.
 5. Win or die. Points for the lasting tree stay with you. ◇
 
-Even a fresh start is under pressure: many tough enemies, a modest beginning. ✔
+Even a fresh start is under pressure: many tough enemies, a modest beginning. ✔ There are more enemies with every minute. ✔
 
 ## 3. Heroes
 
@@ -65,6 +67,7 @@ An interlocking system of skills and supports, inspired by Path of Exile. ✔ La
 - **42 supports** in six families: Flight, Impact, Storm, Chorus, Hearth, Debt. ◇ At most five on each weapon, and each support only once in a build. ◇
 - A support changes how a weapon behaves, and has a price. ◇
 - The weapon stays recognisable whatever is added to it. ✔
+- Two supports that contradict each other, such as physical to cold and physical to lightning, need one clear rule. Open, see [C-002](../design/ideas/C-002-when-conversions-meet.md).
 - **Wave builds are too strong and must be reduced:** Sutartinė, the drum and supports that add waves. ✔ How is open.
 
 ## 5. Enemies
@@ -76,7 +79,7 @@ An interlocking system of skills and supports, inspired by Path of Exile. ✔ La
 | Night Spirits | Only at night | Wraiths, vėlės, kaukai, žalčiai |
 | Deities of Plague | Very rare | One visitor who brings sickness |
 
-Both Orders have nine ranks, from footman to master. ◇ You can tell the roles apart by attack, behaviour and shape. ✔ Every enemy type has its own health, armour, resistances and attack. ✔
+Both Orders have nine ranks, from footman to master. ◇ You can tell the roles apart by attack, behaviour and shape. ✔ They must become more distinct than they are now. ✔ Every enemy type has its own health, armour, resistances and attack. ✔
 
 ## 6. Fighting
 
@@ -102,13 +105,13 @@ One forest near Skuodas, seven landmarks, two loops of paths. ◇ A mix of open 
 |---|---|---|
 | **Acorns** ◇ | Experience: a gift at each level | |
 | **Amber** | Separate from experience ✔ Pays for new offers ◇ | Open |
-| **Weapons** | From big enemies ✔ | |
-| **The grove** | | A tree of lasting upgrades in the main menu ✔ 72 steps, at most 18 used at once ◇ |
+| **Weapons** | From big enemies, one of three ✔ | |
+| **The grove** | | A tree of lasting upgrades in the main menu, more like Path of Exile ✔ 72 steps, at most 18 used at once ◇ |
 | **Patrons** | Perkūnas, Velnias, Žemyna or Giltinė: a gift with a price ◇ | |
 
 ## 9. Campaign
 
-Nothing here is decided. ◇ A village rebuilt between runs (forge, apiary, tavern, market, ferry), more regions, story choices, bosses and an ending, in 20 to 40 minutes a run. Ideas for bosses: Brother Heinrich the Unreasonably Wide, the Holy Relic, Bog Mother, the Tax Collector.
+Not now, it comes later. ✔ Nothing else here is decided. ◇ A village rebuilt between runs (forge, apiary, tavern, market, ferry), more regions, story choices, bosses and an ending, in 20 to 40 minutes a run. Ideas for bosses: Brother Heinrich the Unreasonably Wide, the Holy Relic, Bog Mother, the Tax Collector.
 
 ## 10. The art list
 

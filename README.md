@@ -21,7 +21,7 @@ Made by a director, Claude (code) and ChatGPT (art)</p>
 
 **APPROVED · Direction.** Baltic pagan belief shapes the world, the weapons and the people. The horror comes first. The humour might be a priest whose eyebrows have nearly swallowed his eyes.
 
-**PROPOSED · The current game.** In Žemaitija, in 1259, the road to the afterlife is congested. Pick one of ten survivors. Run between the Split Oak, the ford and the outer roads. Draw the crusaders across your last position so that Vaidilutė’s answering voice strikes the same soldiers as her call. Collect acorns for experience, spend amber on new offers and hunt weapon carriers. Survive four minutes or take the four-fight road.
+**PROPOSED · The current game.** In Žemaitija, in 1259, the road to the afterlife is congested. Pick one of ten survivors. Run between the Split Oak, the ford and the outer roads. Draw the crusaders across your last position so that Vaidilutė’s answering voice strikes the same soldiers as her call. Collect acorns for experience, spend amber on new offers and hunt the big soldiers who carry a choice of three weapons. There are more enemies with every minute. Survive four minutes or take the four-fight road.
 
 **UNDECIDED · Release.** The title, final art, balance and campaign remain open.
 
@@ -35,8 +35,8 @@ Made by a director, Claude (code) and ChatGPT (art)</p>
 
 | Stage (proposed) | | What it means |
 |---|---|---|
-| **1. One good fight** | ◀ now | The 4-minute fight becomes fun, fair and readable |
-| **2. A whole run** | | The four-fight road, rewards and lasting upgrades |
+| **1. The 15-minute playtest** | ◀ now | Harder and fuller, with every enemy type and every skill worth choosing |
+| **2. Reasons to come back** | | The lasting tree and rewards |
 | **3. Look and sound** | | Final style, animation, voices and music |
 | **4. The campaign** | | Village, more regions, bosses and an ending |
 

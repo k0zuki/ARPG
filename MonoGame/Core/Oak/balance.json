@@ -27,8 +27,8 @@
       26,
       28
     ],
-    "firstCost": 6,
-    "costStep": 3,
+    "firstCost": 8,
+    "costGrowth": 1.25,
     "dayFirePct": 8,
     "nightSpiritPct": 8,
     "rainColdLightningPct": 10,
@@ -113,6 +113,16 @@
       "nightShare": 0.25,
       "nightmareCap": 1
     },
+    "crowd": {
+      "group": 3,
+      "groupPerMinute": 1,
+      "patrolPerMinute": 2,
+      "pauseMin": 98,
+      "pauseMax": 142,
+      "limit": 60,
+      "limitPerMinute": 8
+    },
+    "weaponChoices": 3,
     "arrivals": [
       0,
       17,

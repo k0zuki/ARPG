@@ -476,12 +476,12 @@ Arrows spend bees. Hot wax bursts, poison spreads, and every third genuine poiso
 | Status | Resource or action | Amount or cost | When it applies |
 |---|---|---|---|
 | PROPOSED | Acorn XP | Per-enemy amount in unit table | Collected by proximity or the rake. Spend the current threshold and retain excess. |
-| PROPOSED | Next level | 6 + 3 × (current level − 1) XP | Level 2 costs 6. Level 3 costs 9 more. Each level restores 2 HP. |
+| PROPOSED | Next level | 8 × 1.25^(current level − 1) XP, rounded | Exponential growth is APPROVED (35), the numbers are not. 8, 10, 13, 16, 20, 24, 31, 38, 48, 60, 75, 93 and so on. Level 20 to 21 costs 555. Each level restores 2 HP. |
 | PROPOSED | Amber | 2 from an elite, otherwise 1 on a one-in-five roll | Heavy Purse adds 10 for an eligible marked elite. Collect to spend. |
 | PROPOSED | Draft | One of three options | Links are fitted automatically to the named weapon. Run traits last through the road. |
 | PROPOSED | Redraw | First free per fight, then 5 amber each | The draw is refused if the purse is too light. |
-| PROPOSED | Weapon | No amber price. Walk within 1.6 tiles. | Auto-equip a new skill if a slot is available. Additional carrier rewards at capacity give 5 amber instead. |
-| PROPOSED | Weapon carrier | First at 14 s. Subsequent interval 49–57 s. | Kills can leave a unique available skill. The test does not offer normal active-skill drafts. |
+| PROPOSED | Weapon | No amber price. Walk within 1.6 tiles. | Opens a choice of three random weapons the hero does not hold (three is APPROVED, 37). One must be taken, without redraw. Leave the drop on the ground to refuse. With four weapons, carriers and leftover drops give 5 amber. |
+| PROPOSED | Weapon carrier | First at 14 s. Subsequent interval 49–57 s. | Drops one weapon choice while a place is free. The test does not offer normal active-skill drafts. |
 | PROPOSED | Rest | 30% maximum HP | End an intermediate road fight and continue. |
 | PROPOSED | Linen dressing | One reward choice for 15 HP | Conditional after the first room, once per fight, at up to 65% HP, eligible even levels 14–28. |
 | PROPOSED | Profile | One point at 3, 7, 11 and every four levels thereafter | Return via Tab or finish. At most 18 points. Build trials award none. |
@@ -706,14 +706,15 @@ Room multipliers stack with unit base values. Bonus weapon power is measured aga
 
 **PROPOSED · Scheduled arrivals in seconds.** 0, 17, 28, 37, 48, 59, 69, 79, 89, 99, 108, 117, 126, 134, 142, 150, 158, 166, 174, 182, 190, 200, 208, 216, 224, 232. The first arrival resolves on the first update. The original patrol groups remain. Steady reinforcements approach from outside the viewport on connected floor, and distant mobile ranks can be repositioned offscreen. Each group uses a reachable point beyond the camera margin. The special command patrol and plague replacement rules are independent of the additional group cap.
 
-| Status | Reinforcement band | Interval in ticks | Group size | Population stop for extra groups |
-|---|---|---|---|---|
-| PROPOSED | 0 | 119–162 | 2 (one fewer before 20 s) | 52 |
-| PROPOSED | 1 | 111–154 | 3 (one fewer before 20 s) | 63 |
-| PROPOSED | 2 | 103–146 | 4 (one fewer before 20 s) | 74 |
-| PROPOSED | 3 | 95–138 | 5 (one fewer before 20 s) | 85 |
+More enemies with every minute is APPROVED (36). The numbers are not. They are in `trial.crowd` of [balance.json](../MonoGame/Core/Oak/balance.json). **Minute** counts from the start of the road, through all its fights, and starts at 0.
 
-The additional stream begins at 90 ticks. The band rises each minute and starts one band higher after the first fight, up to three. The group limit applies to this stream, not to commanders, scheduled patrols or carriers. A representative full first fight at seed 5001 spawned 601 enemies in the supplied test. This is a measurement, not a required count.
+| Status | Part | Rule | Minute 0 | Minute 3 | Minute 7 | Minute 15 |
+|---|---|---|---|---|---|---|
+| PROPOSED | Reinforcement group | 3 + 1 per minute, every 98–142 ticks (one fewer in the first 20 s of a fight) | 3 | 6 | 10 | 18 |
+| PROPOSED | Extra soldiers in a patrol | 2 per minute | 0 | 6 | 14 | 30 |
+| PROPOSED | Crowd on the map where both stop growing | 60 + 8 per minute | 60 | 84 | 116 | 180 |
+
+The reinforcement stream begins at 90 ticks. The crowd limit does not apply to commanders, the five base soldiers of a patrol or carriers. Playtest 02 grew only until its fourth minute: groups of 2 to 5, up to 6 or 7 extra soldiers, and a limit of 52 to 85. Its first fight at seed 5001 spawned 601 enemies. The new schedule has not been measured.
 
 ## 8 · Campaign, bosses and event branches · PROPOSED
 

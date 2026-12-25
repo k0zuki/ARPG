@@ -9,6 +9,9 @@ public sealed partial class Run
         [[3,3,1,1,2],[3,4,1,2,5],[3,3,1,2,6]]];
     Random deck = null!; bool visit;
     int nextPush, nextBearer;
+    // Minutes since the road began. The crowd keeps growing from one fight to the next.
+    public int Minute => Room * T.Duration / 60 + Tick / 3600;
+    int CrowdLimit => T.Crowd.Limit + T.Crowd.LimitPerMinute * Minute;
     void Pressure()
     {
         if (Tick < nextPush && Tick < nextBearer) return;
@@ -20,15 +23,14 @@ public sealed partial class Run
             Spawn(B.Enemies[deck.NextDouble() < Stage.Teutonic ? 9 : 0], at, true);
         }
         if (Tick < nextPush) return;
-        int band = Math.Min(3, Tick / 3600 + Math.Min(Room, 1));
-        nextPush = Tick + deck.Next(119, 163) - band * 8;
-        int count = 2 + band - (Tick < 1200 ? 1 : 0);
+        nextPush = Tick + deck.Next(T.Crowd.PauseMin, T.Crowd.PauseMax + 1);
+        int count = T.Crowd.Group + T.Crowd.GroupPerMinute * Minute - (Tick < 1200 ? 1 : 0);
         float angle = deck.NextSingle() * MathF.Tau;
-        for (int i = 0; i < count && Mobs.Count < 52 + band * 11; i++)
+        for (int i = 0; i < count && Mobs.Count < CrowdLimit; i++)
         {
             int rank = deck.NextDouble() < Stage.Teutonic ? 9 : 0;
-            if (i == 2 && deck.Next(2) == 0) rank += 1;
-            if (i == 3 && deck.Next(3) == 0) rank += 3;
+            if (i % 4 == 2 && deck.Next(2) == 0) rank += 1;
+            if (i % 4 == 3 && deck.Next(3) == 0) rank += 3;
             var at = Nav.Spawn(P, angle + i * 2.4f, 20 + deck.NextSingle() * 2);
             Spawn(B.Enemies[rank], at);
         }
@@ -57,7 +59,8 @@ public sealed partial class Run
         {
             units = Armies[army][deck.Next(3)].Select(i => army * 9 + i).ToList();
             if (Night && !commanded && !plague && deck.NextDouble() < T.Encounters.NightShare) units[4] = deck.Next(Mobs.Any(e => e.Role == "wraith") ? 19 : 18, 22);
-            if (sec >= 60) for (int j = 0; j < (sec < 120 ? 2 : sec < 175 ? 4 : 6) + Math.Min(Room, 1); j++) units.Add(9 * army + (j % 3 == 2 ? 1 : 0));
+            int extra = Math.Min(T.Crowd.PatrolPerMinute * Minute, CrowdLimit - Mobs.Count - units.Count);
+            for (int j = 0; j < extra; j++) units.Add(9 * army + (j % 3 == 2 ? 1 : 0));
         }
         float baseAngle = deck.NextSingle() * MathF.Tau;
         for (int i = 0; i < units.Count; i++)

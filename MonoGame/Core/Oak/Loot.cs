@@ -25,7 +25,7 @@ public sealed class Drop(string kind, Vector2 at, int amount, int tick)
     public readonly int Amount = amount, Born = tick;
     public Vector2 P = at;
     public bool Flying;
-    public bool Weapon => Arts.ContainsKey(Kind);
+    public bool Weapon => Kind == "weapon";
 }
 public record Cache(Vector2 P, int Kind, string Prize);
 
@@ -106,10 +106,7 @@ public sealed partial class Run
         int value = (e.Elite ? 2 : loot.Next(5) == 0 ? 1 : 0) + (N("57") && e.Elite && e.Mark > Tick ? 10 : 0);
         if (value > 0) Drops.Add(new("amber", Terrain.Slide(e.P, Dir(e.Id) * .7f, .12f), value, Tick));
         if (!e.Bearer || Showcase) return;
-        var options = B.Skills.Where(s => Slots.All(t => t.Id != s.Id) && Drops.All(d => d.Kind != s.Id)).ToArray();
-        if (Slots.Count < 4 && options.Length > 0)
-            Drops.Add(new(options[loot.Next(options.Length)].Id, e.P, 1, Tick));
-        else Drops.Add(new("amber", e.P, 5, Tick));
+        Drops.Add(Slots.Count < 4 ? new("weapon", e.P, 1, Tick) : new("amber", e.P, 5, Tick));
     }
     void Break(Cache c)
     {
@@ -161,11 +158,7 @@ public sealed partial class Run
                 case "bread": Heal(d.Amount); Notify("Rye bread"); break;
                 case "amber": Amber += d.Amount; break;
                 default:
-                    if (Slots.Count < 4 && Slots.All(s => s.Id != d.Kind))
-                    {
-                        Slots.Add(new(d.Kind) { Due = Tick + 4 });
-                        History.Add("Found  " + Arts[d.Kind].Name); Notify("Recovered   /   " + Arts[d.Kind].Name); Cue("start");
-                    }
+                    if (Slots.Count + finds < 4) { finds++; Cue("start"); }
                     else { Amber += 5; Notify("Full pack   /   5 amber"); }
                     break;
             }

@@ -17,9 +17,11 @@ public record Example(string Name, string Demo, string Risk, string Hero, int Ch
 public record Planner(Form[] Skills, Persona[] Heroes, Trait[] Nodes, Trait[] Blessings, Example[] Builds, string[] Branches);
 public record Stage(string Name, double Hp, double Hit, double Teutonic, string Boss);
 public record Gates(int NightStart, int NightEnd, double NightShare, double PlagueChance, int PlagueEarliestSeconds);
-public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct);
+// Pauses are in ticks. The limit stops reinforcements and the growing part of patrols, never commanders or carriers.
+public record Crowd(int Group, int GroupPerMinute, int PatrolPerMinute, int PauseMin, int PauseMax, int Limit, int LimitPerMinute);
+public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices);
 public record Constants(int ArmourK, int MinResistPct, int MaxResistPct, double HitGrace, int LevelHeal, int RestHealPct, int RemedyHP,
-    int RemedyAtPct, int[] RemedyLevels, int FirstCost, int CostStep, int DayFirePct, int NightSpiritPct, int RainColdLightningPct, int DaySeconds);
+    int RemedyAtPct, int[] RemedyLevels, int FirstCost, double CostGrowth, int DayFirePct, int NightSpiritPct, int RainColdLightningPct, int DaySeconds);
 public record Book(Fighter[] Heroes, Fighter[] Enemies, Art[] Skills, Link[] Supports, Schedule Trial, Constants Rules);
 public record Region(int Width, int Height, string[] Tiles, float[][] Sprites, float[][] Boxes, float[][] Fires, float[][] Rims, JsonElement[][] Sites);
 public record Role(string Id, string Cue, string Answer);

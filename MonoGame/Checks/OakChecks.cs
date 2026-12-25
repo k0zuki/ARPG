@@ -106,6 +106,10 @@ static class OakChecks
         var carrier = drop.Spawn(Ranks["livonian.levy"], at, true);
         drop.Damage(carrier, 500, "physical", null);
         Check(drop.Slots.Count == 1 && drop.Xp == 0 && drop.Amber == 0 && drop.Drops.Count(d => d.Weapon) == 1, "loot on ground");
+        while (drop.Tick < 20 && drop.Mode == State.Fight) drop.Advance(default);
+        Check(drop.Arming && drop.Options.Count == 3 && drop.Options.Select(o => o.Id).Append(drop.Slots[0].Id).Distinct().Count() == 4, "three new weapons");
+        drop.Amber += 5; drop.Reroll(); Check(drop.Arming && drop.Amber >= 5, "weapon choice has no redraw"); drop.Amber -= 5;
+        string wanted = drop.Options[2].Id; drop.Choose(2); Check(drop.Slots[1].Id == wanted, "chosen weapon");
         Play(drop, 20, true, false);
         Check(drop.Slots.Count == 2 && drop.Xp == 1 && drop.Amber == 2 && drop.Legal(), "collect and equip");
         drop.Caches.Add(new(at, 0, "empty"));
@@ -132,6 +136,8 @@ static class OakChecks
         }
         Vector2 navPoint(int x, int y) { nav.Fill(Pos(0)); return nav.Reachable(new(x, y)); }
         Check(Plan.Nodes.Length == 72 && Plan.Nodes.All(n => n.Parents.All(Talents.ContainsKey)), "connected grove references");
+        var steps = new Run(0); int[] costs = [.. Enumerable.Range(1, 30).Select(l => { steps.Level = l; return steps.Need; })];
+        Check(costs[0] == 8 && costs.Zip(costs.Skip(1), (a, b) => b / (double)a).All(x => x is > 1.15 and < 1.35), "exponential levels");
         Console.WriteLine("PASS  pooled lifesteal, rolling cap, overkill, carrier loot, XP, redraws, roar, rake, 432 spawn checks and 72 grove nodes");
     }
     static void Specials()

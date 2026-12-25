@@ -55,5 +55,12 @@ New decisions go here, with a number, a date and a reason. The 27 rows above cou
 | 30 | 2026-12-25 | The workflow and structure are the same as in the RTS: Claude and ChatGPT, the same roles, the same agents. | The director: "exactly the same structure and workflow as RTS project". It replaces the extra yes for each change to the game that the first draft had. |
 | 31 | 2026-12-25 | The repository stays public. | The director's answer. No reason was given. |
 | 32 | 2026-12-25 | Old material is gathered in one archive folder. Nothing is deleted. | The director agreed to Claude's proposal C-001, option B. |
+| 33 | 2026-12-25 | No campaign for now, it comes later. The next goal is a fuller 15-minute playtest with all enemy types, with every skill balanced and the mechanics honed. | The director's order of work. No separate reason was given. |
+| 34 | 2026-12-25 | The game must become harder. | The director's verdict on playtest 02: "way too easy". |
+| 35 | 2026-12-25 | The experience needed for each level grows exponentially. | Part of making it harder. The exact growth is not decided. |
+| 36 | 2026-12-25 | Enemies become more numerous with every minute. | Part of making it harder. The exact numbers are not decided. |
+| 37 | 2026-12-25 | Bigger enemies offer a choice of one weapon from three random ones, instead of one random weapon. It refines the row above on weapon drops. | The director's request. No separate reason was given. |
+| 38 | 2026-12-25 | The skill tree becomes more like the one in Path of Exile. | The director: it "still needs work". What it looks like is not decided, see [C-003](../design/ideas/C-003-one-connected-tree.md). |
+| 39 | 2026-12-25 | Enemies must become more distinct from each other. | The director's request. It continues the earlier wish for crusader roles that are easier to tell apart. How is not decided, see [C-004](../design/ideas/C-004-every-enemy-asks-something-else.md). |
 
 The [open questions](OPEN_QUESTIONS.md) distinguish choices still under discussion from the decisions above.

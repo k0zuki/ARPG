@@ -1,0 +1,248 @@
+{
+  "order": "Direct request · weapons first · single sample",
+  "status": "PROPOSED",
+  "title": "Velnio Nešti · Weapons & rites",
+  "plate": "02 / 12",
+  "revision": 1,
+  "base": "ef93a512b0502f7709219d9154c3ecb80af498a8",
+  "references": [
+    "MonoGame/Game/Assets/Oak/02-Herkus.png",
+    "archive/output/Arsenal/Weapon-studies.png"
+  ],
+  "additionalSources": [
+    "MonoGame/Game/Assets/Oak/actors.png",
+    "MonoGame/Game/Assets/Oak/weapons.png",
+    "MonoGame/Game/Assets/Oak/atlas.json",
+    "MonoGame/Game/Oak/Battle.cs",
+    "MonoGame/Game/Oak/Finds.cs",
+    "archive/Arms/art/oak.png",
+    "archive/Arms/art/ash.png",
+    "archive/Arms/art/rye.png"
+  ],
+  "items": [
+    {
+      "file": "Art/hammer.png",
+      "subject": "Herkus’s hammer",
+      "view": "Painted three-quarter reference, transparent",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Create ONE beautiful isolated game inventory prop painting on a transparent background. A single medieval Lithuanian blacksmith's hammer, as the master prop for Herkus. Use the hammer in the attached image of the blacksmith for the heavy weathered pitted iron head and amber glint and the small prop at position 02 in the supplied arsenal sheet for the exact DIAGONAL orientation and whole form. Only the single hammer should be present. No character, no hand, no letters, no environment, no shadow under the object, no border, no labels, no vignettes or effects. Square asset canvas. The handle butt is at lower left and rises at 45 degrees up-right to the head at upper right. Its head is set EXACTLY perpendicular to the handle and runs diagonally from the TOP LEFT thin cross peen to the LOWER RIGHT broad blunt striking face. Show the top, side and a hint of the striking face in three-quarter view. Leave enough margins to fit the complete hammer inside the square canvas.\nAn utterly believable workman's one-hand forging hammer inherited and used for generations, brutal simple silhouette. Compact, heavy, slightly asymmetric iron head, with a square, battered, chamfered bright-edged face, a chunky center and a short tapered wedge cross-peen opposite. NO claw, no spike, no axe, no modern fixtures. The eye is wedged to a short stout ash handle. The head spans slightly under half the overall tool length. It is the hero of the illustration. Deep iron blue-black fire scale, moonlight catching worn silver facets along the upper ridge, three tiny punched dimples in a triangle in the cheek as a maker's mark. Tiny rust pits and a little reflected warm forge light on the lower bevel. A bare honey darkened ash wood handle with tactile split and stained wood grain, with worn dark umber overlapping leather wrapping on the bottom third, fastened at the upper end of the leather grip with only TWO turns of faded deep madder red linen thread for easy recognition, bare wooden pommel. No loose ribbons. No jewels, no runes, no fantasy embellishments. Draw with exceptional fidelity as a sober Eastern European dark historical graphic novel, fine black hand-inked contours, dry brush crosshatching in the darks, strongly grouped angular painted planes of light, muted earthy ochre and charcoal. Tactile, weather-beaten, almost realistic comic art. Keep a crisp outer ink silhouette. The material textures and sculptural form must read well both close up and reduced.",
+      "method": "Generated illustration with the two supplied project references",
+      "notes": "The pitted cheek, ash handle, dark leather grip and twin madder ties are proposed. Use the same punch mark in portraits.",
+      "sha256": "c22a928c05833d76b3ad484faf4327904da4378208d7e731af175f1b7540fc80"
+    },
+    {
+      "file": "Sprites/hammer-32.png",
+      "subject": "Hammer Blow",
+      "view": "Ready, facing right",
+      "size": [
+        32,
+        32
+      ],
+      "prompt": null,
+      "method": "Original pixel drawing on an integer grid",
+      "notes": "New pixel drawing. The grip at 9,24 matches the existing hammer cell.",
+      "sha256": "3d645a828b6b20cbb11aef4e6073e781da086516e3c7e127da187f5687f259c9"
+    },
+    {
+      "file": "Sprites/hammer-poses.png",
+      "subject": "Hammer Blow",
+      "view": "Five whole weapons, facing right",
+      "size": [
+        240,
+        48
+      ],
+      "prompt": null,
+      "method": "Original pixel drawing on an integer grid",
+      "notes": "Unbroken silhouettes for motion and placement reference.",
+      "sha256": "299cb3b31ab87ecdf624f0af4c5852d6b212ffe4933d422bbd2ecd7ae1a8fca5"
+    },
+    {
+      "file": "Sprites/hammer-held.png",
+      "subject": "Hammer Blow",
+      "view": "Five in-hand overlays, facing right",
+      "size": [
+        240,
+        48
+      ],
+      "prompt": null,
+      "method": "Original pixel drawing on an integer grid",
+      "notes": "A small transparent opening reveals the fist of the Playtest 02 body. Recheck fingers with every new body.",
+      "sha256": "6b3991d83b66048598d06fcb127e496194e2e0747e2087b9486963b93bc61ccc"
+    },
+    {
+      "file": "Smiths-Hammer.png",
+      "subject": "Herkus the Smith and Hammer Blow",
+      "view": "Artbook plate 02",
+      "size": [
+        2400,
+        1570
+      ],
+      "prompt": null,
+      "method": "Typeset reference sheet assembled from the listed artwork",
+      "notes": "Illustration, native sprite and five proposed poses. The body is the existing Playtest 02 sprite. The labelled swatches are a selection.",
+      "sha256": "899f6ee7b83ae05d7206db48d9f059d613732bdf71c9dbf2f12be90f596ed8c1"
+    },
+    {
+      "file": "Weapons-and-rites.png",
+      "subject": "Ten starter objects and two shared items",
+      "view": "Arsenal index",
+      "size": [
+        2400,
+        1570
+      ],
+      "prompt": null,
+      "method": "Typeset reference sheet assembled from the listed artwork",
+      "notes": "Only the hammer has a new design. The other objects show earlier art. The bow inset is a direction diagram. The handling notes are proposals.",
+      "sha256": "a82fb781dca92a214fd13f277a3e3971d8b12596c0e4e5b5113252c1d90b4527"
+    }
+  ],
+  "placement": {
+    "id": "hammer",
+    "units": "logical pixels from the top left corner, +x right, +y down, edge coordinates",
+    "nativeIcon": {
+      "size": [
+        32,
+        32
+      ],
+      "grip": [
+        9,
+        24
+      ],
+      "leftFacingGrip": [
+        23,
+        24
+      ],
+      "currentAtlasRect": [
+        32,
+        0,
+        32,
+        32
+      ]
+    },
+    "poseSheets": {
+      "layout": "5 columns × 1 row",
+      "cell": [
+        48,
+        48
+      ],
+      "grip": [
+        16,
+        28
+      ],
+      "leftFacingGrip": [
+        32,
+        28
+      ],
+      "frames": [
+        {
+          "pose": "ready",
+          "rect": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "facingRightHand": [
+            28,
+            23
+          ],
+          "ticksAt60Hz": null
+        },
+        {
+          "pose": "lift",
+          "rect": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "facingRightHand": [
+            24,
+            14
+          ],
+          "ticksAt60Hz": 4
+        },
+        {
+          "pose": "contact",
+          "rect": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "facingRightHand": [
+            32,
+            20
+          ],
+          "ticksAt60Hz": 6
+        },
+        {
+          "pose": "follow-through",
+          "rect": [
+            144,
+            0,
+            48,
+            48
+          ],
+          "facingRightHand": [
+            29,
+            24
+          ],
+          "ticksAt60Hz": 7
+        },
+        {
+          "pose": "recovery",
+          "rect": [
+            192,
+            0,
+            48,
+            48
+          ],
+          "facingRightHand": [
+            28,
+            22
+          ],
+          "ticksAt60Hz": 7
+        }
+      ],
+      "bodyCell": [
+        40,
+        40
+      ],
+      "bodyFoot": [
+        20,
+        36
+      ],
+      "bodySource": "actors.png, all ten rows. Use the ordinary hammer pose, including for the singer.",
+      "sampling": "Nearest neighbour. Match hand and grip at equal scale. For a left-facing pose mirror both layers, or use the reflected grip with the reflected hand. The angles are baked into these strips. Do not apply the original extra hammer rotation or scale to them.",
+      "use": "The 32 × 32 icon preserves the old grip. The new strips are proposed art. They require a new renderer binding to use in play. The game has not been changed."
+    }
+  },
+  "palette": [
+    "#150F11",
+    "#292028",
+    "#433035",
+    "#313338",
+    "#4B5257",
+    "#757A7B",
+    "#A5AFAB",
+    "#D6D4BB",
+    "#FFF0C8",
+    "#70443A",
+    "#AC633C",
+    "#E58844",
+    "#502C22",
+    "#8A4C29",
+    "#BB7640",
+    "#E1A559",
+    "#F5C780",
+    "#711C1E",
+    "#BF3527",
+    "#F6633B",
+    "#9A6950",
+    "#674234"
+  ]
+}

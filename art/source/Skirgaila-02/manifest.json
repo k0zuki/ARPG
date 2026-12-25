@@ -1,0 +1,81 @@
+{
+  "order": "Director request · Equip Ferryman Skirgaila with a coil of rope and a leather satchel in place of the shield",
+  "status": "PROPOSED",
+  "subject": "Ferryman Skirgaila",
+  "equipmentChoice": "APPROVED · Remove the shield and give Skirgaila a coil of ferry rope and a leather satchel. The revised illustrations are proposals.",
+  "sourceRevision": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "artbook": "art/concepts/Skirgaila-Artbook-02",
+  "usage": "These PNGs fit the five-pose MonoGame actor system. Use actors.png and 03-Skirgaila.png at MonoGame/Game/Assets/Oak when integrating. The strip alone is for updating row 2 if other heroes have changed. The 72-pose reference and its separate weapon layers use the larger artbook grid.",
+  "originalAtlasSha256": "7d49a080d1e411a55da5df6b800802de65f9e9fcb362ca0c716f617ab1f1b235",
+  "originalPortraitSha256": "4c6fd54d15ea48a1eb83f785b12b8f1d7e6988dfba49d04cc2dbdebac287c856",
+  "actor": "boatman",
+  "row": 2,
+  "size": 40,
+  "pivot": [
+    20,
+    36
+  ],
+  "hand": [
+    [
+      28,
+      23
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      32,
+      20
+    ],
+    [
+      29,
+      24
+    ],
+    [
+      28,
+      22
+    ]
+  ],
+  "items": [
+    {
+      "file": "actors.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Ten rows of five frames",
+      "size": [
+        200,
+        400
+      ],
+      "prompt": null,
+      "notes": "Only the boatman row at y = 80 through 119 changes. Retain the current hand offsets, foot pivot and weapon rendering.",
+      "status": "PROPOSED",
+      "sha256": "5f81702afcea4ba55eb3b65887f047e58e436739c75a3d3a16d9f2822de227fd"
+    },
+    {
+      "file": "Skirgaila-40.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Ready, lift, contact, follow-through and recovery",
+      "size": [
+        200,
+        40
+      ],
+      "prompt": null,
+      "notes": "A copy of the revised row. Five 40 × 40 cells without held weapons.",
+      "status": "PROPOSED",
+      "sha256": "d509904cc2979f9ee6fe54d3a1a51289a12ac9de3ff5384cf1b9c5ee30e4220b"
+    },
+    {
+      "file": "03-Skirgaila.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Character selection at the ford",
+      "size": [
+        1672,
+        941
+      ],
+      "prompt": "Make an extremely localized edit of ONLY the bottom right corner of this wide landscape portrait of a Lithuanian ferryman at a rainy ford. Remove the entire plank shield there, including its iron band, every scrap of wooden board and the rope draped over the boards. Continue his wet red cloak and dark blue-green tunic naturally down into that area instead. At the very lower right edge of the screen we may just glimpse the rounded upper loops of a heavy coil of wet pale brown twisted hemp ferry rope, four thick lifelike turns secured together with a few turns of thinner cord. The rest of the rope and his leather belt satchel are out of frame below him. No floating new objects, no shield anywhere, no second hand. Keep ALL ELSE exactly like the supplied frame. Do not move or redraw his face, his black moustache, piercing gaze looking up and right, his hand wrapped around the single straight vertical pole on image left of him, red hood or his bronze ring clasp. Preserve the untouched black etched rainy graphic-novel style with dark cool lighting, natural proportions and original view and composition. Wide 16:9 panel, ferryman at far right, large empty dark water on left with the same distant single fire and pier. No text. Edge to edge painting.",
+      "notes": "Matches the second edition cover painting without the page layout.",
+      "status": "PROPOSED",
+      "sha256": "6c135ad075eb7f72ab26192d358fc24f6d14f2409ec24c60d1ff718707cbd4dd"
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "order": "Director request · Equip Ferryman Skirgaila with a coil of rope and a leather satchel in place of the shield",
+  "subject": "Ferryman Skirgaila",
+  "status": "PROPOSED",
+  "scope": "Character Studies 03, second edition. Use this edition for Skirgaila. The first edition is superseded. The dialogue captions are acting cues. No changes to the game, cast references or earlier artbooks.",
+  "equipmentChoice": "APPROVED · Remove the shield and give Skirgaila a coil of ferry rope and a leather satchel. The revised illustrations are proposals.",
+  "sources": {
+    "previous": {
+      "revision": "0bfc54560f5787435cbfd79d659d7a4054b2b511",
+      "folder": "art/concepts/Skirgaila-Artbook-01",
+      "use": "Edits use the corresponding first edition masters. The four head portraits and expressions sheet are unchanged."
+    },
+    "currentSprites": "art/source/Skirgaila-02",
+    "main": "46ccade481db91932057cab2ea2a5420d56121b4",
+    "portrait": "art/concepts/Cast-II/Portraits/03-Skirgaila.png",
+    "clothing": "art/concepts/Cast-II/Figures/03-Skirgaila.png",
+    "herkus": {
+      "revision": "239d9c1dc6a064088d01ba0cd9d5727a6a685006",
+      "folder": "art/concepts/Herkus-Artbook-01",
+      "use": "Eight-page design, B figure scale, anchor, attack order and the Split Oak staging."
+    },
+    "armoury": {
+      "revision": "d918d0ccb3f9708adb5f8cce5b239cd124164bfc",
+      "folder": "art/concepts/Arms/Armoury-01",
+      "use": "Twelve weapons and rites, including the painting from Art/sweep.png. The faces, hood, rope, satchel, clothes and hands belong to Skirgaila."
+    },
+    "vaidilute": {
+      "revision": "cc48256b85ee647e54c5a017993b444211994f90",
+      "folder": "art/concepts/Vaidilute-Artbook-01",
+      "use": "Page structure, pose layout, weapon and rite reference, hand masks and timing conventions."
+    },
+    "revisions": {
+      "revision": "5e9f34c767270ee1776ffed0048cc6e16102e726",
+      "folder": "art/source/A-001",
+      "use": "Both complete silhouettes were compared pixel for pixel in all five phases before applying hand masks. All rear and front hand points match grips.json."
+    },
+    "splitOak": "Staged at tile (100, 68) with existing art from the game. Lighting and enemy positions are illustrative. No live captures."
+  },
+  "directions": [
+    "The red hood frames a weathered face, black drooping moustache, square chin and dark eyebrows. One eyebrow lifts just before the blink.",
+    "The rope hangs at his left hip, the leather satchel at his right. In profile, separate the coil behind the arm from the warm leather flap in front. Let the loose end trail the turn.",
+    "Use the unarmed front view for the belt, knife and satchel. The bronze clasp is normally plain. The ribboned pin appears for Sutartinė.",
+    "The full figure painting shows the pole close to upright, with its proportions composed to fit the figure. Follow A-001 for combat reach and the Armoury for material.",
+    "At 1280 × 720, one screen pixel corresponds to one source pixel. The first idle is 69 pixels high including its outline. Each 160 × 112 cell contains an 80 × 80 body guide and a fixed foot pivot at (64,96).",
+    "Read Skirgaila-72.png in rows of eight starting at zero. Skirgaila-72.json gives preview intervals in milliseconds and local anchors. Use row for these attack sheets and armouryRow for the earlier Armoury.",
+    "Draw gear.png over figure.png at matching coordinates. All 60 composites match attacks.png. The jar leaves the frame on recovery. Released objects share the prop layer.",
+    "Right-facing originals. A mirrored preview reverses the costume asymmetry. Mirror the bow and arrow together, with the string nearest the cheek.",
+    "The long ferry pole spans 119–120 pixels including the outline. The shorter red tie and rope sit near the tip. Hand spacing is 28.6–32.1 pixels. The two fork prongs stay apart beyond a curved shoulder.",
+    "UNDECIDED · Character and equipment sign-off, transition frames, combat timing, separate reverse views, production sprite resolution and support visuals."
+  ],
+  "items": [
+    {
+      "file": "Skirgaila.pdf",
+      "subject": "Ferryman Skirgaila",
+      "view": "Eight-page illustrated character reference",
+      "size": [
+        720,
+        450
+      ],
+      "prompt": null,
+      "notes": "Landscape book, 720 × 450 points with bookmarks. The individual 2560 × 1600 PNG plates preserve the original pixels.",
+      "status": "PROPOSED",
+      "sha256": "fd794c4c21ab0bb0c3f9390fe074e1406c7532e503b1dc0e411cf9510b9bb3b9"
+    },
+    {
+      "file": "Skirgaila-All-Poses.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Complete contact sheet · 72 poses",
+      "size": [
+        3040,
+        5120
+      ],
+      "prompt": null,
+      "notes": "Nearest-neighbour detail at three times the intended screen size. The atlas holds native-size frames.",
+      "status": "PROPOSED",
+      "sha256": "c7501adc54cf3b1657238a39d6964a5249b71572d09b6d11a2dba09bdd14850d"
+    },
+    {
+      "file": "Plates/01-The-Ferryman.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Plate 1",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Ferryman Skirgaila at the landing.",
+      "status": "PROPOSED",
+      "sha256": "39d164085147c9297baf3303724fc1a2a7648483cae9f68027e4689c8d34fc32"
+    },
+    {
+      "file": "Plates/02-Figure.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Plate 2",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Resting stance and front T-pose.",
+      "status": "PROPOSED",
+      "sha256": "83c1a3e0f3f070ce79fd0d78ce45ff87b1ab9e72b56b6a1f9485be121085feb1"
+    },
+    {
+      "file": "Plates/03-Expressions.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Plate 3",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Four expressions at the ford.",
+      "status": "PROPOSED",
+      "sha256": "68b8be5f905cbef4f168596a207ff1381fb4966e39dc52d655ad0d9d3984574a"
+    },
+    {
+      "file": "Plates/04-Ferry-Pole.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Plate 4",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Ferry pole painting, combat sweep and five colour swatches.",
+      "status": "PROPOSED",
+      "sha256": "8e2cafe0a29a7903b8580b37f9abd2041aa5cce3f116f4519119f46c01125bdc"
+    },
+    {
+      "file": "Plates/05-Movement.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Plate 5",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Four idle and eight walking poses.",
+      "status": "PROPOSED",
+      "sha256": "8e4ed8d1b74a874b3b1a41b90fc50681e3b6607ad115e4bcb9a5b086f47ec9ac"
+    },
+    {
+      "file": "Plates/06-Weapons.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Plate 6",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Five poses each for hammer, ferry pole, spear, fork, bow and jar.",
+      "status": "PROPOSED",
+      "sha256": "f1643b23962c8e39b3fa4315125ea01f31241001842d6d8c9af963f069c55af2"
+    },
+    {
+      "file": "Plates/07-Rites.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Plate 7",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Five poses each for voice, offering bowl, skep, bone lots, spindle and drum.",
+      "status": "PROPOSED",
+      "sha256": "b1b1c8dd2e328a0bd2be9477745783078af93695799006d69f1ec77b460bcfca"
+    },
+    {
+      "file": "Plates/08-The-Clearing.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Plate 8",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Staged day and night examples with and without enemies. View at 100%.",
+      "status": "PROPOSED",
+      "sha256": "9af1f543013704eb521ab942a89b6d1ce0713972d0196bd5bd50164379ce70bd"
+    },
+    {
+      "file": "Masters/Skirgaila-Ford.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Cover painting",
+      "size": [
+        1672,
+        941
+      ],
+      "prompt": "Make an extremely localized edit of ONLY the bottom right corner of this wide landscape portrait of a Lithuanian ferryman at a rainy ford. Remove the entire plank shield there, including its iron band, every scrap of wooden board and the rope draped over the boards. Continue his wet red cloak and dark blue-green tunic naturally down into that area instead. At the very lower right edge of the screen we may just glimpse the rounded upper loops of a heavy coil of wet pale brown twisted hemp ferry rope, four thick lifelike turns secured together with a few turns of thinner cord. The rest of the rope and his leather belt satchel are out of frame below him. No floating new objects, no shield anywhere, no second hand. Keep ALL ELSE exactly like the supplied frame. Do not move or redraw his face, his black moustache, piercing gaze looking up and right, his hand wrapped around the single straight vertical pole on image left of him, red hood or his bronze ring clasp. Preserve the untouched black etched rainy graphic-novel style with dark cool lighting, natural proportions and original view and composition. Wide 16:9 panel, ferryman at far right, large empty dark water on left with the same distant single fire and pier. No text. Edge to edge painting.",
+      "notes": "Revised at the lower right to show the cloak and bound rope.",
+      "status": "PROPOSED",
+      "sha256": "6c135ad075eb7f72ab26192d358fc24f6d14f2409ec24c60d1ff718707cbd4dd"
+    },
+    {
+      "file": "Masters/Skirgaila-Idle.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Full-height rest pose",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Make a careful, very localized revision to the supplied existing illustration, retaining visual continuity with the other pages of a medieval Lithuanian historical graphic novel. It is of the same original mature, tired, weathered Ferryman Skirgaila. Keep all of his existing features, especially the black drooping moustache, face scale, wet black hair, bronze ring clasp and madder red hood, the long calf-length red cloak, blue-green tunic, leather belt with hanging tail, breeches, leg wraps, boots, stance, natural body proportions, dry-brush crosshatching and subdued palette. Keep the same view and same pose and same uncropped full silhouette. Do not invent markings or text. Change the equipment at his belt only. His new gear must be practical, grounded and simple. Completely remove any shield or planks. Replace the little drawstring purse on HIS RIGHT hip (image LEFT) with one medium well-used chestnut-brown leather SATCHEL hanging directly from his belt. A simple supple rectangular bag, rounded corners, folded-over curved flap, a single narrow vertical tab fastened over a small brass stud, fine visible stitching, scuffed edges, absolutely no modern hardware. About one handspan across, hanging to mid thigh. No drawstring purse. On HIS LEFT hip (image RIGHT), with the little sheathed belt knife just inboard of it, hangs a visibly separate substantial oval COIL OF ROPE from a simple leather belt loop: four turns of thumb-thick, pale ochre flax-hemp mooring rope, loosely wound, thick twisted fibres, visible OPEN center with dark cloak behind it, carried vertically from belt to lower thigh and neatly seized across its top with a few thinner turns of cord, and a short loose tail. Rope coil is slightly larger than satchel. No plank or shield behind it. The two objects are never on the same side of his waist. Do not add a shoulder strap or backpack. Keep these out of the way of each other and preserve the original bronze buckle and tail. Isolated on true transparent background with no landscape, no ground, no pedestal and no drop shadow. Tall portrait 2:3 dimensions. Keep his RIGHT hand (viewer left) exactly as it is holding the existing ferry pole, down to its little red tie, rope loop, and long narrow blade. Leave space around the full length of that pole including the tip and base. His LEFT hand (viewer right, formerly on the shield) is relaxed with fingers lightly resting on the binding at the top of the tethered rope coil, correct natural anatomy, not floating and not carrying a shield. Keep BOTH boots and top of the pole intact.",
+      "notes": "The pole stays in the right hand. His left rests on the rope binding.",
+      "status": "PROPOSED",
+      "sha256": "36d90b6a9fb9c486a78f943fc8aa7d011160bd450a79a0cf7065bf4b5242265d"
+    },
+    {
+      "file": "Masters/Skirgaila-Front-T.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Full-height T-pose",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Make a careful, very localized revision to the supplied existing illustration, retaining visual continuity with the other pages of a medieval Lithuanian historical graphic novel. It is of the same original mature, tired, weathered Ferryman Skirgaila. Keep all of his existing features, especially the black drooping moustache, face scale, wet black hair, bronze ring clasp and madder red hood, the long calf-length red cloak, blue-green tunic, leather belt with hanging tail, breeches, leg wraps, boots, stance, natural body proportions, dry-brush crosshatching and subdued palette. Keep the same view and same pose and same uncropped full silhouette. Do not invent markings or text. Change the equipment at his belt only. His new gear must be practical, grounded and simple. Completely remove any shield or planks. Replace the little drawstring purse on HIS RIGHT hip (image LEFT) with one medium well-used chestnut-brown leather SATCHEL hanging directly from his belt. A simple supple rectangular bag, rounded corners, folded-over curved flap, a single narrow vertical tab fastened over a small brass stud, fine visible stitching, scuffed edges, absolutely no modern hardware. About one handspan across, hanging to mid thigh. No drawstring purse. On HIS LEFT hip (image RIGHT), with the little sheathed belt knife just inboard of it, hangs a visibly separate substantial oval COIL OF ROPE from a simple leather belt loop: four turns of thumb-thick, pale ochre flax-hemp mooring rope, loosely wound, thick twisted fibres, visible OPEN center with dark cloak behind it, carried vertically from belt to lower thigh and neatly seized across its top with a few thinner turns of cord, and a short loose tail. Rope coil is slightly larger than satchel. No plank or shield behind it. The two objects are never on the same side of his waist. Do not add a shoulder strap or backpack. Keep these out of the way of each other and preserve the original bronze buckle and tail. Isolated on true transparent background with no landscape, no ground, no pedestal and no drop shadow. Square image. Keep the same orthographic front T-POSE, arms out horizontal to the side, both hands completely empty, palms down. Preserve the positions of both arms and both feet, and the natural width and height of the body. Entire figure visible with a little breathing room beyond the fingertips, boots and hood. No staff and no held objects. This is a costume reference. The satchel and rope both hang by themselves from the belt.",
+      "notes": "The resting costume seen from the front.",
+      "status": "PROPOSED",
+      "sha256": "a1a04395786fe5166ffe34f388f7ae859dc9aacf6e0632cbfa4a5cfdf5fa6590"
+    },
+    {
+      "file": "Masters/Skirgaila-Expressions.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Four dialogue expressions",
+      "size": [
+        1263,
+        1246
+      ],
+      "prompt": "One square portrait expression plate in a 2 by 2 grid. EXACTLY FOUR equally sized square panels FULL BLEED butted together precisely at the center both vertically and horizontally. No border, gutters, numbers, logos or lettering. Each quadrant is a DIFFERENT finely detailed emotional performance of the EXACT SAME man in reference one. Ferryman Skirgaila, a mature weathered medieval Lithuanian working boatman, around fifty, the specific man from reference one. Preserve his distinctive long drooping brushed black walrus moustache covering his upper lip, a few stray greys, short rain-dark black forelocks, fierce black brows over heavy-lidded grey eyes, large crooked wind-reddened nose, angular sunburnt cheekbones and square stubbled chin with no beard. Downturned stoic, tired, severe, with a dry undertone. A deep madder oxblood coarse wool hood UP, edge framing his face, red cloak gathered in heavy folds held at upper chest with a single small plain bronze ring clasp. Worn dull blue-green wool tunic, unbleached linen shirt. Mud, cold rain and tactile damp fabrics. Preserve reference 1's very high end hand-drawn historical graphic novel realism, lively expressive anatomy, black drypoint lines, heavily inked shadow masses, sharp broken contours, delicate woodcut hatching and rich restrained opaque colour. Damp cool highlights from top left and faint warm bounce. Grounded gritty Baltic atmosphere. No glossy fantasy armour, modern details, caricature proportions, glowing magic, smile for the camera, or text. Keep this man's face proportions natural, long and unsqueezed. Tight head and shoulders showing hood, chin, top of his cloak, with the head centered individually in each of the four squares. No hands, no shield or props. Backdrop in each quadrant is a murky cold charcoal and blue-green foggy river in fine rain, near black. 1 TOP LEFT neutral assessing heavy-lidded sidelong stare towards our right with chin slightly raised, looking for someone across the river. 2 TOP RIGHT turn a little toward our left, one eyebrow lifted high in icy disbelief, one eye narrowed, wrinkling his brow, a hint of dry humour in his moustache. Mouth shut. 3 BOTTOM LEFT forceful urgent open mouthed shout across the water, showing teeth beneath the moustache, eyes fixed toward screen right, cheeks tensed, dramatic foreshortening. 4 BOTTOM RIGHT quiet private sorrow, chin lowered and face turned left, eyes lowered almost shut, lips pressed tight, shoulders sunk in the rain. Preserve recognisable consistent nose, hair, moustache, hood shape, age and light throughout all four paintings. Four intimate closeups, each has its own pose and clear silhouette. Distinct acting, not a head rotation chart.",
+      "notes": "Clockwise from top left, watch, disbelief, grief and warning.",
+      "status": "PROPOSED",
+      "sha256": "f2ff2bea845e3ff3e1dea63716f12583eff5beb78f33dcd54d780e2aec01562e"
+    },
+    {
+      "file": "Masters/1-Watch.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Dialogue · Watch",
+      "size": [
+        616,
+        616
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Skirgaila-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "bf6df9787b3cd28eabd43f4a3c33246acdf92bda1cacb7e2666070a3f5b061b1"
+    },
+    {
+      "file": "Masters/2-Disbelief.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Dialogue · Disbelief",
+      "size": [
+        616,
+        616
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Skirgaila-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "bb771bbfee74365179a04dca023d7567800a5019826299b539e4b5bd6a974f69"
+    },
+    {
+      "file": "Masters/3-Warning.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Dialogue · Warning",
+      "size": [
+        616,
+        616
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Skirgaila-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "022f204e86bd7c7440233a9efb1d684be09daeec0fe93266fc0a79d6ed0512bd"
+    },
+    {
+      "file": "Masters/4-Grief.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Dialogue · Grief",
+      "size": [
+        616,
+        616
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Skirgaila-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "0f1a892a76c79dbb9d63b9d8c2ff4bfeafd4a424f0ed6344ecd6922221cf6b56"
+    },
+    {
+      "file": "Gameplay/Skirgaila-72.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "All poses · 8 columns and 9 rows",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "Transparent pixel art drawn on the B grid with new figure, facial, cloth and hand drawings.",
+      "status": "PROPOSED",
+      "sha256": "196b3d7b2765433e9a1d6176b4da03520cba3593b7ef01334ddeaab958bcf08e"
+    },
+    {
+      "file": "Gameplay/Skirgaila-72.json",
+      "subject": "Ferryman Skirgaila",
+      "view": "Pose map",
+      "size": null,
+      "prompt": null,
+      "notes": "Zero-based rectangles and local anchors. Timing is for review only.",
+      "status": "PROPOSED",
+      "sha256": "5a5373f49c1618b28a7ee18734a00f39be73954bd3c481024c7290ece969aee9"
+    },
+    {
+      "file": "Gameplay/idle.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Idle · 4 poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "Breath and blink.",
+      "status": "PROPOSED",
+      "sha256": "1037747d4be7ef72a83c97bcd52d9c54125ddbb922a554072739a8e3c3329022"
+    },
+    {
+      "file": "Gameplay/walk.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Walk · 8 poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "Two alternating steps with rope and cloak movement.",
+      "status": "PROPOSED",
+      "sha256": "4970e59d6fdff5ac13c78a72a882d397805b1930143b423c044e4eb3d78d9409"
+    },
+    {
+      "file": "Gameplay/attacks.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Attack reference · 5 columns and 12 rows",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "One action per row. Hammer Blow, Boat Pole Sweep, Spear Thrust, Pitchfork, Hunting Bow, Rain Jar, Sutartinė, Aukuras, Angry Swarm, Omens, Evil Eye, Wake Drum.",
+      "status": "PROPOSED",
+      "sha256": "f8d04d77956bdc74391ed750fb0ce63ed232cc5f13ede322a8ae62f03292eb21"
+    },
+    {
+      "file": "Gameplay/figure.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Attack base layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Includes the hand and finger shapes for each action.",
+      "status": "PROPOSED",
+      "sha256": "305459a8b787e004f07f8d2b6c6d8d056edd4d38722e45159e1a7994e5361eed"
+    },
+    {
+      "file": "Gameplay/gear.png",
+      "subject": "Ferryman Skirgaila",
+      "view": "Fitted prop layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Hand gaps match figure.png. Every composite was verified against attacks.png.",
+      "status": "PROPOSED",
+      "sha256": "6d87a99858954a790c0345158b91e602d305d90722939ea13f05f8b29726db47"
+    }
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "order": "Director request · Vaidilutė in the Herkus artbook format, with all twelve base actions",
+  "subject": "Vaidilutė",
+  "status": "PROPOSED",
+  "selected": "APPROVED direction · A blond Lithuanian character, separate jaw and braid, no forehead band. Herkus B is the scale reference.",
+  "scope": "The Listener is a working study title. This concept study covers one character. No production integration, new game mechanics, enemy redesign or changes to the earlier books. Support effects and production timing remain undecided.",
+  "sources": {
+    "main": "baea161c18e21c63fe8257e907949043234708af",
+    "portrait": "art/concepts/Cast-II/Portraits/01-Vaidilute.png",
+    "clothing": "art/concepts/Cast-II/Figures/01-Vaidilute.png",
+    "herkus": {
+      "revision": "239d9c1dc6a064088d01ba0cd9d5727a6a685006",
+      "folder": "art/concepts/Herkus-Artbook-01",
+      "use": "Eight-page design, body frame, anchor, attack order and the Split Oak staging."
+    },
+    "armoury": {
+      "revision": "d918d0ccb3f9708adb5f8cce5b239cd124164bfc",
+      "folder": "art/concepts/Arms/Armoury-01",
+      "use": "All twelve objects, including Art/song.png as the pinned clasp reference. The posture and finger masks are specific to Vaidilutė."
+    },
+    "refinements": "The latest art/ORDER.md informed the ferry pole and fork in this book. The separate A-001 Herkus and footman delivery remains independent.",
+    "splitOak": "Staged at tile (100, 68) using the existing Split Oak study and the forest and unit sheets. Light, selection circle and positions are illustrative. No live captures."
+  },
+  "directions": [
+    "Keep the flax plait across her left shoulder and the small open-ring clasp at her right. The spirals sit at the top. Use the Armoury painting for precise metalwork. The figure paintings show small variations in the hinge and engraving.",
+    "Keep the two short tabs on the clasp distinct from the two long ends of the juosta. The small patch sits low on the left panel of the skirt. The pale neckline separates the jaw from the wool.",
+    "For the song, one hand comes up to her ear and the other reaches out. The eyes close on the long note. A warm glint stays within the clasp.",
+    "Right-facing sprites. Mirror the whole combination to check left-facing poses. This reverses costume asymmetry. The bowstring stays on the archer side. Keep the arrow in the same transform.",
+    "One screen pixel per source pixel at the proposed 1280 × 720 reference. The first idle is 67 pixels tall including its outline. Body frame 80 × 80. The outer cell is 160 × 112 with a fixed foot pivot at (64,96).",
+    "Read Vaidilute-72.png in rows of eight starting at zero. Vaidilute-72.json gives offsets, names and preview intervals in milliseconds. Use row for these attack sheets and armouryRow for the earlier Armoury. Their orders differ.",
+    "Draw gear.png over figure.png for the matching row and column. The body already wears the pin when a different item is in use. The Jar recovery cell of gear.png is transparent by design. Released objects share their prop layer.",
+    "The ferry pole spans about 117 pixels with a narrow neck, a short loop and a grip spacing of 29–32 pixels. The two fork prongs have a wide shoulder, bright shanks and fine tips. Check both again once combat effects are present.",
+    "UNDECIDED · Character and equipment sign-off, final timings and transitions, authored reverse views, production sprite resolution and support visuals."
+  ],
+  "items": [
+    {
+      "file": "Vaidilute.pdf",
+      "subject": "Vaidilutė",
+      "view": "Eight-page illustrated character reference",
+      "size": [
+        720,
+        450
+      ],
+      "prompt": null,
+      "notes": "Landscape book, 720 × 450 points with bookmarks. The individual 2560 × 1600 PNG plates preserve the original pixels.",
+      "status": "PROPOSED",
+      "sha256": "6871f148e3faa543c5cbaa011beb01f3dc9569e536808e9530482136b2872464"
+    },
+    {
+      "file": "Vaidilute-All-Poses.png",
+      "subject": "Vaidilutė",
+      "view": "Complete contact sheet · 72 poses",
+      "size": [
+        3040,
+        5120
+      ],
+      "prompt": null,
+      "notes": "Nearest-neighbour detail at three times the intended screen size. The atlas holds native-size frames.",
+      "status": "PROPOSED",
+      "sha256": "dfc9c26ad122a5324009ee3cd370ae13b5417bf6890970dbd31f7fec1cbd92d5"
+    },
+    {
+      "file": "Plates/01-The-Listener.png",
+      "subject": "Vaidilutė",
+      "view": "Plate 1",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "The Listener at the ford.",
+      "status": "PROPOSED",
+      "sha256": "df69074a939038c5c2c5b02c9049a1238f0537aa5371e874a51ebe849f04cf5d"
+    },
+    {
+      "file": "Plates/02-Figure.png",
+      "subject": "Vaidilutė",
+      "view": "Plate 2",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Resting stance and front T-pose.",
+      "status": "PROPOSED",
+      "sha256": "5276ff329bc70717aebb11fbf418a8b1711d887af3d6f1492d0247a86186601d"
+    },
+    {
+      "file": "Plates/03-Expressions.png",
+      "subject": "Vaidilutė",
+      "view": "Plate 3",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Four expressions at the ford.",
+      "status": "PROPOSED",
+      "sha256": "e1785f36146fac4f31beda9f9e262e5c198de142213838d7bdc3a262032aaf07"
+    },
+    {
+      "file": "Plates/04-Brooch.png",
+      "subject": "Vaidilutė",
+      "view": "Plate 4",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Sutartinė, the bronze pin, the singing posture and five colour swatches.",
+      "status": "PROPOSED",
+      "sha256": "c4c2eba0f5741476c020e6384302eaee7eab08d2ca599b6c25d62b1f6f346019"
+    },
+    {
+      "file": "Plates/05-Movement.png",
+      "subject": "Vaidilutė",
+      "view": "Plate 5",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Four idle and eight walking poses.",
+      "status": "PROPOSED",
+      "sha256": "49f71e857e1633938f9415855dfc90b3adbd66c75d3ac6c00bdb64d60b504c07"
+    },
+    {
+      "file": "Plates/06-Weapons.png",
+      "subject": "Vaidilutė",
+      "view": "Plate 6",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Five poses each for hammer, ferry pole, spear, fork, bow and jar.",
+      "status": "PROPOSED",
+      "sha256": "4f09738becbd51f951b49fcb74f6136e8a5487c48d988d286e536473dc824374"
+    },
+    {
+      "file": "Plates/07-Rites.png",
+      "subject": "Vaidilutė",
+      "view": "Plate 7",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Five poses each for voice, offering bowl, skep, bone lots, spindle and drum.",
+      "status": "PROPOSED",
+      "sha256": "e6014e46ea1ce49dcd2ae5399e2b764aad992f2f152186291b14fcbc0aada97c"
+    },
+    {
+      "file": "Plates/08-The-Clearing.png",
+      "subject": "Vaidilutė",
+      "view": "Plate 8",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Staged day and night examples with and without enemies. View at 100%.",
+      "status": "PROPOSED",
+      "sha256": "a9014ebbc2a18fa1ce3358c781d7c6e3c18cb2d36edc9b4e63be37cec7279b58"
+    },
+    {
+      "file": "Masters/Vaidilute-Ford.png",
+      "subject": "Vaidilutė",
+      "view": "Cover painting",
+      "size": [
+        1671,
+        941
+      ],
+      "prompt": "This is an exact costume continuity retouch for a book. Keep the ENTIRE wide cinematic composition of reference ONE intact edge to edge, with the original 16:9 aspect ratio. Do not zoom or crop. Keep the same left empty dark forest and river boat, distant subtle fire and raindrops. Preserve the same woman, her face and expression, skin, braid, clothing, rendering, palette, angle, three-quarter view and position on the RIGHT of the image. No text. The only change is the small BROOCH at her shoulder, at x68%, y62%: replace the old downward-open ring with the small two-spirals-at-the-TOP bronze brooch from reference TWO (opening upward), including its TWO short, narrow, wet, dark madder-colored woven ribbon tabs with a tiny pair of ivory lozenges at each tip. Pin it at the exact same spot, correctly foreshortened to match the cloth, about the existing brooch diameter and no larger, with ribbons hanging naturally downward. Tiny warm catchlight. Keep her face, hair and silhouette as they are. Preserve natural gritty historical graphic-novel inkwork and subtle reflected light, never glossy. Finished landscape cover illustration, no letters, no graphic overlays.",
+      "notes": "Cast II portrait with the revised twin spiral brooch and two short ribbons.",
+      "status": "PROPOSED",
+      "sha256": "f4fbb947227ad5b1619466a92374f03b9136dee3caf3b1e6896c3e8ffe4fface"
+    },
+    {
+      "file": "Masters/Vaidilute-Idle.png",
+      "subject": "Vaidilutė",
+      "view": "Full-height rest pose",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Create ONE beautifully detailed FULL HEIGHT character illustration, isolated on transparency, tall portrait format. Include the whole figure from crown through both boots, with a little breathing room on every edge. Vaidilutė, an adult Lithuanian singer and keeper of the fire, medieval Baltic country. Preserve the exact individual in the painted portrait. Her character comes from a fiercely level pair of thick dark eyebrows over grey-green eyes, high cheekbones, strong straight nose with reddened tip, scattered freckles, russet windburn on cheeks, angular jaw and unpainted mouth. Her flax-blonde hair, darker in the roots and straw gold in the light, is braided around the back of her head and then in ONE long thick plait hanging forward over HER LEFT shoulder (screen right). A few thin flyaways. No headband, wreath, feathers, crown, jewelry other than her brooch, or veil. Match the portrait's very high end hand-drawn historical graphic novel realism with precise, broken ink contours, deep engraved shadows, dry brush modelling and delicate woodcut hatching. Subdued natural palette, cold daylight from upper left with a slender warm reflected rim. Grit, rain, worn real cloth, dramatically tactile surfaces. No beauty retouching, modern styling, photo effects, bright magic, anime or halos. Reference 1 is the specific face and rendering style. Reference 2 provides clothing details only, disregard its pixelated treatment and pose. Use the bronze open-ring brooch in reference 3 in place of the older one. Standing on level ground in a natural idle pose, body close to frontal with her weight on one boot, head three quarters toward our left, head slightly inclined and alert like she just heard something across a river. Hands hanging at her sides, fingers naturally curved, her left hand lightly touching the hanging sash. No props. Believable adult proportions, about 7.3 heads high. Short oat coloured coarse wool wrap over both shoulders with fine dark red edging, damp and weather-worn, longer ends behind her arms. The wrap is pinned on HER RIGHT upper chest (viewer left) with the thumb-sized twin bronze spiral ring and two very short red tabs from reference 3, opposite the braid. Fitted pine-green long-sleeved wool dress, narrow natural linen cuffs, cream shift hem beneath ankle length pleated green skirt bearing mud spatters, a single small square oat-coloured mending patch low on the skirt on the viewer's right. Slim card-woven madder red juosta belt with small ivory lozenges at her waist, the TWO long fringed woven ends tied in front hanging to knee. Weathered dark brown leather turnshoes with simple leather ankle ties. Her silhouette is clean, narrow and dignified. No extra figures or hands, no floor, no shadow on ground, no scenery, no background, no text.",
+      "notes": "The earlier portrait supplies her features and the figure study her clothing.",
+      "status": "PROPOSED",
+      "sha256": "d6884d0a1ee258fe48046c6124c21fc3aeaaaa87732524ba373986e3c47e4161"
+    },
+    {
+      "file": "Masters/Vaidilute-Front-T.png",
+      "subject": "Vaidilutė",
+      "view": "Full-height T-pose",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "Create ONE front-view T-POSE of this exact woman as a formal costume reference. Use the first full-length painting as the absolute model. Square canvas with true transparent background. NO shadows or ground. Same natural adult anatomy and realistic proportions. Strictly centered, face straight to camera, chest and feet square to camera, neutral expression, both full arms extended straight sideways from her shoulders at exactly shoulder height with elbows and wrists straight, palms facing DOWN, all fingers held naturally together. Her entire full height including both boots and BOTH complete hands down to fingertips must fit inside the canvas, handspan about the same as height, clear margins all around, no foreshortening. Vaidilutė, an adult Lithuanian singer and keeper of the fire, medieval Baltic country. Preserve the exact individual in the painted portrait. Her character comes from a fiercely level pair of thick dark eyebrows over grey-green eyes, high cheekbones, strong straight nose with reddened tip, scattered freckles, russet windburn on cheeks, angular jaw and unpainted mouth. Her flax-blonde hair, darker in the roots and straw gold in the light, is braided around the back of her head and then in ONE long thick plait hanging forward over HER LEFT shoulder (screen right). A few thin flyaways. No headband, wreath, feathers, crown, jewelry other than her brooch, or veil. Match the portrait's very high end hand-drawn historical graphic novel realism with precise, broken ink contours, deep engraved shadows, dry brush modelling and delicate woodcut hatching. Subdued natural palette, cold daylight from upper left with a slender warm reflected rim. Grit, rain, worn real cloth, dramatically tactile surfaces. No beauty retouching, modern styling, photo effects, bright magic, anime or halos. Keep the original dark green long sleeves and the linen cuffs at her wrists. The oat shawl with its fine red trim still crosses the chest, pushed up over shoulders; its ends drop down behind arms naturally. Do NOT draw bat wings or stretch the shawl to wrists. Same aged bronze small horseshoe clasp with two spiral ends at the top and very short pair of red tabs on the viewer's LEFT upper chest. Exactly ONE large braid on viewer's RIGHT over her left shoulder down to the belt. The same two long red fringed sash ends with white lozenges at her waist. The little rectangular repair on screen right below the knee, muddy very bottom of pleated moss skirt, short cream petticoat hem, simple laced dark turnshoes. Draw these at the same locations on the same body, as close to full-length painting reference as possible, no redesign or extra accessories. Realistic scale. No text, no guide lines, nothing behind her.",
+      "notes": "The resting costume seen from the front.",
+      "status": "PROPOSED",
+      "sha256": "775b6efd3afd18bf529fa0eac87047b010f76635880ab46e97143cf619ff4082"
+    },
+    {
+      "file": "Masters/Vaidilute-Expressions.png",
+      "subject": "Vaidilutė",
+      "view": "Four dialogue expressions",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "A square sheet of FOUR EQUAL SQUARE head-and-shoulders dialogue portraits, 2 columns and 2 rows, abutting edge to edge, each fills one exact quadrant. No gutters, labels, letters, borders, inset, or montage effects. Each quadrant is a clean separate digital painting, ready to slice. ALL FOUR ARE PRECISELY THE SAME WOMAN from these two references, same face, costume, soft cold light over the left cheek and same scale, close head view from crown through collar on a soft deep charcoal pine forest fog backdrop. Keep each whole head fully in frame. Vaidilutė, an adult Lithuanian singer and keeper of the fire, medieval Baltic country. Preserve the exact individual in the painted portrait. Her character comes from a fiercely level pair of thick dark eyebrows over grey-green eyes, high cheekbones, strong straight nose with reddened tip, scattered freckles, russet windburn on cheeks, angular jaw and unpainted mouth. Her flax-blonde hair, darker in the roots and straw gold in the light, is braided around the back of her head and then in ONE long thick plait hanging forward over HER LEFT shoulder (screen right). A few thin flyaways. No headband, wreath, feathers, crown, jewelry other than her brooch, or veil. Match the portrait's very high end hand-drawn historical graphic novel realism with precise, broken ink contours, deep engraved shadows, dry brush modelling and delicate woodcut hatching. Subdued natural palette, cold daylight from upper left with a slender warm reflected rim. Grit, rain, worn real cloth, dramatically tactile surfaces. No beauty retouching, modern styling, photo effects, bright magic, anime or halos. Keep a consistent three-quarter view looking screen left in all four, slight acting shifts, her heavy flax plait always goes down viewer's right. Loose oat wool wrap with madder edging and a small bronze clasp with short red ribbon tabs on screen left as in second reference. No hands, no props, no added jewelry. Give each quadrant distinct, very readable ACTING. TOP LEFT: Listening. A sudden sound, head lowered slightly, attentive eyes shift sharply left, lips just part, brows knit as in original. TOP RIGHT: Wry disbelief. Her left brow distinctly raised higher, other lowered, a tiny crooked half smile lifts just one corner of tightly closed lips. A restrained dry deeply unimpressed look, never cheerful. BOTTOM LEFT: Singing a fierce sustained open round note into the rain. Head turned upward a little, eyes shut firmly, mouth OPEN deeply, resonant, throat and jaw extended and strained with effort. BOTTOM RIGHT: Silent sorrow, dropped chin, eyes open looking down toward the ground, inner brow lifted into creases, a glistening tear, lower lip pressed into upper. The same face and age in every frame, intrinsic gritty inkwork, never doll-like or glamorous.",
+      "notes": "Clockwise from top left, listening, disbelief, grief, and the sung call.",
+      "status": "PROPOSED",
+      "sha256": "c32dd0f1e2380802c85f41c2f81155b57480c4373541fcac4124af7a8009a71a"
+    },
+    {
+      "file": "Masters/1-Listening.png",
+      "subject": "Vaidilutė",
+      "view": "Dialogue · Listening",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Original portrait cell inset two pixels to exclude the seam. Prompt archived with Vaidilute-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "e05725846b8953c6142395d743357e8a557db5d8302ec2211129917609b1a143"
+    },
+    {
+      "file": "Masters/2-Disbelief.png",
+      "subject": "Vaidilutė",
+      "view": "Dialogue · Disbelief",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Original portrait cell inset two pixels to exclude the seam. Prompt archived with Vaidilute-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "771c2cae0d22386980217ef6aa8658067909ea805affffa1499d325ad191214b"
+    },
+    {
+      "file": "Masters/3-Call.png",
+      "subject": "Vaidilutė",
+      "view": "Dialogue · Call",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Original portrait cell inset two pixels to exclude the seam. Prompt archived with Vaidilute-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "1366917e7be27a56e3633b7e80e3f20f39525fee32d10b91ac60ac514c15289e"
+    },
+    {
+      "file": "Masters/4-Grief.png",
+      "subject": "Vaidilutė",
+      "view": "Dialogue · Grief",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Original portrait cell inset two pixels to exclude the seam. Prompt archived with Vaidilute-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "fbed3ea55ac2fc8bef6553113f5b793bf4af2feb2826275196b0017678db0c0c"
+    },
+    {
+      "file": "Gameplay/Vaidilute-72.png",
+      "subject": "Vaidilutė",
+      "view": "All poses · 8 columns and 9 rows",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "Transparent pixel art drawn on the B grid with new figure, facial, cloth and hand drawings.",
+      "status": "PROPOSED",
+      "sha256": "a0c7784f5126eab72cfa5e99528c44a02c3854fa54b143eaee12558267498805"
+    },
+    {
+      "file": "Gameplay/Vaidilute-72.json",
+      "subject": "Vaidilutė",
+      "view": "Pose map",
+      "size": null,
+      "prompt": null,
+      "notes": "Zero-based rectangles and local anchors. Timing is for review only.",
+      "status": "PROPOSED",
+      "sha256": "8fab9bbe1106c369b6e7b3df6151419e3db1fec297d62eb60239d70da9c14fc9"
+    },
+    {
+      "file": "Gameplay/idle.png",
+      "subject": "Vaidilutė",
+      "view": "Idle · 4 poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "Breath and blink.",
+      "status": "PROPOSED",
+      "sha256": "ec78379960e5178b4d3bd3b0c1731baa1bb27693416dc92890c00139be9721e9"
+    },
+    {
+      "file": "Gameplay/walk.png",
+      "subject": "Vaidilutė",
+      "view": "Walk · 8 poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "Two alternating steps with sash and cloak movement.",
+      "status": "PROPOSED",
+      "sha256": "4ca7b444693d1a34bf73c6b62824b9927cc0a66361f9ce1a7a04219650ea683a"
+    },
+    {
+      "file": "Gameplay/attacks.png",
+      "subject": "Vaidilutė",
+      "view": "Attack reference · 5 columns and 12 rows",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "One action per row. Hammer Blow, Boat Pole Sweep, Spear Thrust, Pitchfork, Hunting Bow, Rain Jar, Sutartinė, Aukuras, Angry Swarm, Omens, Evil Eye, Wake Drum.",
+      "status": "PROPOSED",
+      "sha256": "758373a9d78255545d796d175086a1dce2b82e80aa69f439bb3d236d84dc567c"
+    },
+    {
+      "file": "Gameplay/figure.png",
+      "subject": "Vaidilutė",
+      "view": "Attack base layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Includes the hand and finger shapes for each action.",
+      "status": "PROPOSED",
+      "sha256": "6988a3494c123b2ebcb87024f69fd5c61da44eed9aee6bc429ba6df64f8c065c"
+    },
+    {
+      "file": "Gameplay/gear.png",
+      "subject": "Vaidilutė",
+      "view": "Fitted prop layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Hand gaps match figure.png. Every composite was verified against attacks.png.",
+      "status": "PROPOSED",
+      "sha256": "281593f887c72a2d0e08f860e89a1f62d7a2511f72cac416a291d3100dd4931b"
+    }
+  ]
+}

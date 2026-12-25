@@ -1,0 +1,86 @@
+{
+  "order": "Director request · Beekeeper Birutė, the fifth character artbook. Include all basic weapons and rites with the latest corrections.",
+  "status": "PROPOSED",
+  "subject": "Beekeeper Birutė",
+  "definingFeature": "PROPOSED · A severe squint, flax headcloth and a single coiled straw skep. The expression softens at one corner of the mouth.",
+  "sourceRevision": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "artbook": "art/concepts/Birute-Artbook-01",
+  "usage": "The current renderer already draws a skep in her hand for swarm. Use Birute-40.png in the keeper row at y = 160. For the other weapons, the optional Birute-40-Carry.png puts the hive on her back. Switching strips by weapon needs integration. For a single static row, the full actors.png uses the swarm body. Prefer the strips if other heroes have changed since the previous atlas. The 72-pose sheets use the larger artbook scale.",
+  "originalAtlasSha256": "7d49a080d1e411a55da5df6b800802de65f9e9fcb362ca0c716f617ab1f1b235",
+  "previousAtlas": {
+    "revision": "8726008aeb4880b137b1e26f2bf0c0abd190c87a",
+    "path": "art/source/Krivis-01/actors.png",
+    "sha256": "8c800c9ac17a9846bb900b56bdab138ced0a1e3e74519c29f391d7f8ab90b860"
+  },
+  "portrait": "The existing 05-Birute.png matches the apiary portrait in the artbook. No change.",
+  "actor": "keeper",
+  "row": 4,
+  "size": 40,
+  "pivot": [
+    20,
+    36
+  ],
+  "hand": [
+    [
+      28,
+      23
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      32,
+      20
+    ],
+    [
+      29,
+      24
+    ],
+    [
+      28,
+      22
+    ]
+  ],
+  "items": [
+    {
+      "file": "actors.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Ten rows of five frames",
+      "size": [
+        200,
+        400
+      ],
+      "prompt": null,
+      "notes": "Only row 4 changes from the previous atlas. Relative to the listed main revision, row 2 retains Skirgaila’s rope and satchel, and row 3 retains Krivis’s revised figure.",
+      "status": "PROPOSED",
+      "sha256": "b37bed5740ac13d2629341332ecfb952af507dfabb3fa39dc7dfa25ab98fae80"
+    },
+    {
+      "file": "Birute-40.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Ready, lift, contact, follow-through and recovery",
+      "size": [
+        200,
+        40
+      ],
+      "prompt": null,
+      "notes": "Five 40 × 40 cells without a back load for use with the existing handheld skep. Her head shifts back in the lift so the skep clears her eye.",
+      "status": "PROPOSED",
+      "sha256": "b4930322d25ed17274556694fd05c42ad7917ab9adf1a08cf133cb4ffc6cd3dc"
+    },
+    {
+      "file": "Birute-40-Carry.png",
+      "subject": "Beekeeper Birutė",
+      "view": "Same five poses with the skep on her back",
+      "size": [
+        200,
+        40
+      ],
+      "prompt": null,
+      "notes": "For use with weapons other than Angry Swarm. Both strips use the existing keeper pivot and hand points.",
+      "status": "PROPOSED",
+      "sha256": "0f1009a0077d06733514fb58d0608980cb4aad395477c17797dccd2e7158fbb7"
+    }
+  ]
+}

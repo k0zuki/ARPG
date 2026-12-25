@@ -1,6 +1,6 @@
 # VELNIO NEŠTI · Concept catalogue
 
-**257 distinct images** including 5 supplied reference plates and 50 generated originals. Rendered comparison boards, character figures and animation strips follow the source studies. The [in-engine playtest captures](../evidence/playtest-02/) are separate test evidence.
+**257 distinct images** including 5 supplied reference plates and 50 generated originals. Rendered comparison boards, character figures and animation strips follow the source studies. The [in-engine playtest captures](screenshots/playtest-02/) are separate test evidence.
 **UNDECIDED · Final image selection.** The player approved a direction and requested changes. No exact file was explicitly signed off as final. Every entry marked **PROPOSED** is a draft, including art already used by the game. A superseded study documents a change, and does not override the art direction.
 
 **UNDECIDED · Prompt history.** No original generator request text was retained in the available project files or image metadata. The words in the subject column describe the saved files. They are not reconstructed prompts. “undecided” marks an unavailable prompt. Code, captures and assemblies have no recorded text prompt. Their sources are identified separately.

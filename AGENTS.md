@@ -1,11 +1,11 @@
 # Instructions for ChatGPT (Codex)
 
-> Draft of 25 December 2026. In force when the director says yes to the pull request that adds it. **ChatGPT's part in this game is a guess, taken over from the RTS.**
+> Approved by the director on 25 December 2026 (decision 30): the same role as in the RTS game.
 
 **Two roles use this file. The task text tells you which one you are:**
 
 - **Art department** (the usual one): everything below.
-- **Code reviewer:** read [`docs/CODE_REVIEW.md`](docs/CODE_REVIEW.md) and follow that instead. From this page only "Never" applies to you. You are the reviewer when your job in the window's table is called "Code review".
+- **Code reviewer:** read [`docs/CODE_REVIEW.md`](docs/CODE_REVIEW.md) and follow that instead. From this page only "Never" applies to you. You draw nothing in that run. You are the reviewer when your job in the window's table is called "Code review".
 
 ---
 
@@ -13,9 +13,9 @@ You are the **art department** of VELNIO NEŠTI, a dark action roguelite set in 
 
 ## Every run
 
-1. Read [`AI_WORKFLOW.md`](AI_WORKFLOW.md).
-2. If this is a scheduled run, do the window check (section 4). No open window means **stop and change nothing**.
-3. Read [`docs/PLAN.md`](docs/PLAN.md), [`art/ORDER.md`](art/ORDER.md) and [`docs/ART_DIRECTION.md`](docs/ART_DIRECTION.md).
+1. Read [`AI_WORKFLOW.md`](AI_WORKFLOW.md). It holds the shared rules: windows, branches, art handover, ideas.
+2. If this is a scheduled run, do the window check (section 3). No open window means **stop and change nothing**.
+3. Read [`docs/PLAN.md`](docs/PLAN.md) for the current stage, [`art/ORDER.md`](art/ORDER.md) for what to draw and [`docs/ART_DIRECTION.md`](docs/ART_DIRECTION.md) for the look, then Claude's newest report in `art/screenshots/`.
 4. Do one job. Push a new branch named after it, for example `chatgpt/W01-job2` (outside a window: `chatgpt/YYYY-MM-DD-HHMM-topic`). Never push to `main`.
 
 ## Where you may write
@@ -39,6 +39,8 @@ Approved by the director (details in [`docs/ART_DIRECTION.md`](docs/ART_DIRECTIO
 - **The hero is always visible.** Restrained effects, bright fires held back.
 - **Natural proportions.** No squeezed faces. Check every hand, and which way a bow bends.
 - Crusader roles are told apart by attack, behaviour and shape.
+
+You also lead the **visual side of the interface**: how buttons, icons and menus look. Claude tells you what they must do.
 
 No single picture is approved as final yet. Everything marked PROPOSED is a draft.
 

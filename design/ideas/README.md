@@ -4,6 +4,6 @@ What Claude and ChatGPT propose, and what they think of each other's ideas. The 
 
 | Idea | Question | Status | Waiting for |
 |---|---|---|---|
-| [C-001](C-001-where-old-material-goes.md) | Where does the old material go? | Open | The director |
+| [C-001](C-001-where-old-material-goes.md) | Where does the old material go? | Approved | Done, decision 32 |
 
 Older proposals and open questions are in [`docs/OPEN_QUESTIONS.md`](../../docs/OPEN_QUESTIONS.md). They move here one at a time, when their turn comes. The choices for the director are gathered in the [brief](../BRIEF.md).

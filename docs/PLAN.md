@@ -1,6 +1,6 @@
 # The plan
 
-> **PROPOSED on 25 December 2026.** The order of these stages is Claude's guess. The director has not chosen between "one great fight first" and "build towards the campaign".
+> **PROPOSED on 25 December 2026.** The order of these stages is Claude's guess. Whether one great fight or the campaign comes first is question 1 in the [brief](../design/BRIEF.md).
 
 The RTS starts on paper, because it has no game yet. This game can already be played, so its plan starts with playing.
 
@@ -17,13 +17,13 @@ Nothing from a later stage is built early. A good idea for later goes to the [id
 
 | | Task | Who | Waits for |
 |---|---|---|---|
-| 1 | Say yes, or what to change, to this workflow | Director | |
-| 2 | Play the Windows build in `playtest/win-x64` and note how it feels. It has never run on a real Windows PC | Director | |
-| 3 | Run the game's checks once in their new home, so we know the starting point is sound | Claude | The director's yes to testing |
-| 4 | Decide how hard a first run should be | Director | 2 |
-| 5 | Tune the weaker heroes. In the saved results an automated player that dodges survived with 7 of 10. The beekeeper, the witch and the farmer lost | Claude | 3, 4 |
-| 6 | Settle the reward questions: lifesteal, unwanted weapons, what amber buys | Director, with options from Claude | 2 |
-| 7 | Move from .NET 8 to .NET 10. [Microsoft ended support for .NET 8 on 10 November 2026](https://devblogs.microsoft.com/dotnet/dotnet-8-9-end-of-support/). The game still works, but gets no more security fixes | Claude | 3, and the director's yes |
-| 8 | Tidy up the old material, idea [C-001](../design/ideas/C-001-where-old-material-goes.md) | Claude | The director's yes |
+| 1 | Say what comes first, and what felt right or wrong in the 4-minute fight | Director | |
+| 2 | Set up ChatGPT's scheduled task for this game, [section 8](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) | Director | |
+| 3 | Review the outline chapter by chapter, [GAME_OUTLINE.md](GAME_OUTLINE.md) | Director, with comments from ChatGPT | 2 |
+| 4 | First code review of the game as it is, [guide](CODE_REVIEW.md) | ChatGPT | 2, and an open window |
+| 5 | Decide how hard a first run should be | Director | 1 |
+| 6 | Tune the weaker heroes. In the saved results an automated player that dodges survived with 7 of 10. The beekeeper, the witch and the farmer lost | Claude | 5, and a yes to testing |
+| 7 | Settle the reward questions: lifesteal, unwanted weapons, what amber buys | Director, with options from both AIs | 1 |
+| 8 | Move from .NET 8 to .NET 10. [Microsoft ended support for .NET 8 on 10 November 2026](https://devblogs.microsoft.com/dotnet/dotnet-8-9-end-of-support/). The game still works, but gets no more security fixes | Claude | The director's yes |
 
 Claude keeps this list in order and removes what is done. The log keeps the history.

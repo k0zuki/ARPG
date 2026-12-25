@@ -38,7 +38,7 @@ An item in the executable is a working answer. Its presence does not establish a
 
 | Status | Subject | What survives from earlier proposals |
 |---|---|---|
-| PROPOSED | A passenger at the ferry | Vaidilutė’s weaver may cross with her pattern or stay as an extra voice at risk. Neither choice should take away the basic call and answer. Full scene, timing and alternative routes are in [Design pass 01](../output/VELNIO-NESTI-Design.md). |
+| PROPOSED | A passenger at the ferry | Vaidilutė’s weaver may cross with her pattern or stay as an extra voice at risk. Neither choice should take away the basic call and answer. Full scene, timing and alternative routes are in [Design pass 01](../archive/output/VELNIO-NESTI-Design.md). |
 | PROPOSED | Shrine, village and roads | The bread choice, patterns, keepsakes, forge, apiary, tavern, market, grove, seer’s hut, burial mound and ferry provide choices between runs. Build order, costs and village victory conditions are undecided. |
 | PROPOSED | More regions | Drowned bog, timber hillfort, flooded meadow and boss enclosure have proposed bounds only. Kuršas, Piliakalniai, Prūsijos pasienis and Vėlių pasaulis have no approved map layouts. |
 | UNDECIDED | Route length and campaign ending | The older design gives four skirmishes and two bosses over 20–25 minutes, with a possible 25–40 minute campaign. Current modes last 90 seconds, four minutes and sixteen minutes. Final run length, regional branching and ending are undecided. |

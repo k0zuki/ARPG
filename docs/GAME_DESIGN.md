@@ -2,7 +2,7 @@
 
 **APPROVED** identifies a choice requested or accepted by the creator. **PROPOSED** covers experiments, existing mechanics on trial and ideas from the original production brief. **UNDECIDED** marks unresolved choices. Each paragraph or table row inherits the status of its heading where no closer label appears. Quantities describe the stated version only.
 
-[Decisions](DECISIONS.md) · [Unresolved choices](OPEN_QUESTIONS.md) · [Art](ART_DIRECTION.md) · [Complete documents and files](EXPORT.md)
+[Decisions](DECISIONS.md) · [Unresolved choices](OPEN_QUESTIONS.md) · [Art](ART_DIRECTION.md) · [Complete documents and files](../archive/EXPORT.md)
 
 ## 1 · World and reason to fight
 
@@ -10,7 +10,7 @@
 
 **PROPOSED** · Žemaitija, 1259. The Livonian advance has left the roads to the afterlife crowded. The dead walk home. The ferryman still expects payment. At the ford Vaidilutė pauses over a drowned man. From under the water, a woman finishes her line. The first fight draws a patrol away from a funeral party while the boatman crosses. The characters’ work, bodies, tools and habits carry the humour. In the return-trip scene a dead knight has a minnow left in his purse. The ferryman puts it back into the water and steadies the boat.
 
-**PROPOSED** · Skuodas and later Durbe provide historical grounding. The military split into two tactical factions, village, rites and divine personalities are fiction. The multipart singing tradition of northeastern Lithuania is an intentional borrowing into the Samogitian story. The script, historical references, event choices and original Lithuanian lines survive in the [complete brief](../reference/VELNIO-NESTI-Codex.md) and [full design pass](../output/VELNIO-NESTI-Design.md).
+**PROPOSED** · Skuodas and later Durbe provide historical grounding. The military split into two tactical factions, village, rites and divine personalities are fiction. The multipart singing tradition of northeastern Lithuania is an intentional borrowing into the Samogitian story. The script, historical references, event choices and original Lithuanian lines survive in the [complete brief](../reference/VELNIO-NESTI-Codex.md) and [full design pass](../archive/output/VELNIO-NESTI-Design.md).
 
 ## 2 · Playable structure and win conditions · PROPOSED
 
@@ -118,7 +118,7 @@ One choice per hero or none. The first grove point opens mastery selection. The 
 
 ## 4 · Factions and hostile units · PROPOSED
 
-The two Orders share nine ranks with different livery and statistics. The historical Livonian Order was a branch of the Teutonic Order. The two formations here are a tactical fiction. The [full bestiary](../output/Bestiary/Enemy-design.md) and [roster](../Enemies/roster.json) preserve the earlier behaviours.
+The two Orders share nine ranks with different livery and statistics. The historical Livonian Order was a branch of the Teutonic Order. The two formations here are a tactical fiction. The [full bestiary](../archive/output/Bestiary/Enemy-design.md) and [roster](../archive/Enemies/roster.json) preserve the earlier behaviours.
 
 | Status | Faction | Activity | Visual vocabulary | Intended behaviour | Field line |
 |---|---|---|---|---|---|
@@ -745,9 +745,9 @@ The earlier route manuscript uses a regional choice between encounters. A sample
 The original documents are retained without rewriting their earlier assumptions. Their status is historical proposal wherever it differs from a later decision. Dates of approval, final production prices and unrecovered dialogue are **UNDECIDED**.
 
 - [Complete supplied production brief, staging, acceptance and writing](../reference/VELNIO-NESTI-Codex.md)
-- [Complete narrative scenes, choices, prototype timeline and research](../output/VELNIO-NESTI-Design.md) · [Illustrated design](../output/pdf/VELNIO-NESTI-Design.pdf)
-- [Complete skills, operators, old trees, example builds, village and engine comparison](../output/VELNIO-NESTI-Systems.md) · [Illustrated systems](../output/pdf/VELNIO-NESTI-Systems.pdf)
-- [Compatibility by skill and support](../systems/Compatibility.csv) · [Every support cue and cost](../output/Arsenal/Support-guide.csv)
-- [Map and traversal study](../output/Skuodas/Forest-near-Skuodas.md) · [All faction notes](../output/Bestiary/Enemy-design.md)
-- [Trial notes and historical outcomes](../outputs/skuodas-balance/Trial-notes.md) · [Workbook](../outputs/skuodas-balance/Skuodas-Balance.xlsx) · [Simulation records](../Balance/runs.ndjson)
-- [New checks](../evidence/results.txt) · [Moving-route test](../evidence/travel.txt) · [Engine captures](../evidence/playtest-02/) · [Complete project inventory](EXPORT.md)
+- [Complete narrative scenes, choices, prototype timeline and research](../archive/output/VELNIO-NESTI-Design.md) · [Illustrated design](../archive/output/pdf/VELNIO-NESTI-Design.pdf)
+- [Complete skills, operators, old trees, example builds, village and engine comparison](../archive/output/VELNIO-NESTI-Systems.md) · [Illustrated systems](../archive/output/pdf/VELNIO-NESTI-Systems.pdf)
+- [Compatibility by skill and support](../archive/systems/Compatibility.csv) · [Every support cue and cost](../archive/output/Arsenal/Support-guide.csv)
+- [Map and traversal study](../archive/output/Skuodas/Forest-near-Skuodas.md) · [All faction notes](../archive/output/Bestiary/Enemy-design.md)
+- [Trial notes and historical outcomes](../archive/outputs/skuodas-balance/Trial-notes.md) · [Workbook](../archive/outputs/skuodas-balance/Skuodas-Balance.xlsx) · [Simulation records](../archive/Balance/runs.ndjson)
+- [New checks](../archive/evidence/results.txt) · [Moving-route test](../archive/evidence/travel.txt) · [Engine captures](../art/screenshots/playtest-02/) · [Complete project inventory](../archive/EXPORT.md)

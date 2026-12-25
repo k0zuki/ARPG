@@ -1,0 +1,109 @@
+{
+  "order": "Director request · The Huntress Austėja. Character Studies 08 with all twelve basic weapons and rites, current weapon corrections and matching gameplay art. Check hands and bow orientation.",
+  "status": "PROPOSED",
+  "subject": "The Huntress Austėja",
+  "definingFeature": "APPROVED · Keep the revised experienced huntress, drop the 40 px companion and use the B art direction. The string stays nearer the archer than the grip. PROPOSED · Keep a close brown cap, silver fringe, fine woven borders, moss wool, a tiny bone whistle and pale fletching. Use her raised eyebrow for the dry humour.",
+  "sourceRevision": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "artbook": "art/concepts/Austeja-Artbook-01",
+  "usage": "B source sheets for later integration. The live renderer still reads the existing actor atlas. No replacement atlas or game build is included. Here Gameplay/ refers to this folder.",
+  "directions": [
+    "Her bare bow hand wraps the leather below the arrow. The fingers of the drawing hand curl at the nock, touch her cheek and relax behind her jaw as she lets go. See Austeja-Bow.png for the painted hands at rest and both facings at full draw.",
+    "The ash stave curves toward the target. At rest the string runs straight between its tips. The string follows the arrow tail back to her cheek during the draw, then returns straight on release. The released arrow is still part of the held layer on Loose and is gone on Lower.",
+    "At the proposed 1280 × 720 scale, one screen pixel corresponds to one source pixel. The first idle is 74 pixels tall including its outline. Use the complete 160 × 112 cell with foot pivot (64,96). The 80 × 80 guide is for the body only. Do not crop weapons to the guide.",
+    "Read Austeja-72.png in rows of eight starting at zero. Austeja-72.json gives preview intervals in milliseconds and local anchors. Use row for these attack sheets and armouryRow for the earlier Armoury.",
+    "Draw gear.png over figure.png at matching coordinates. All 60 composites match attacks.png. The jar leaves the frame on recovery. Released objects share the prop layer.",
+    "Right-facing originals. Mirror the entire pose including the arrow and costume for left. A horizontally flipped 160 px PNG has its foot pivot at (96,96). For zero-based pixel indices, mirror x as 159 minus x.",
+    "The A-001 pole and fork corrections are present in every pose. The two fork prongs stay apart beyond a curved shoulder. The ferry pole has a short red tie and rope near the tip.",
+    "UNDECIDED · Final sign-off, transition frames, combat timing, support visuals and engine integration."
+  ],
+  "items": [
+    {
+      "file": "Austeja-72.png",
+      "subject": "The Huntress Austėja",
+      "view": "All poses · 8 columns and 9 rows",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "Transparent pixel art drawn on the B grid with close cap, grey fringe, green cloak and pale feathers.",
+      "status": "PROPOSED",
+      "sha256": "daf3b32d26fccc08f4fe37a18e574615862425cee00b2100df8f3a311b584c44"
+    },
+    {
+      "file": "Austeja-72.json",
+      "subject": "The Huntress Austėja",
+      "view": "Pose map",
+      "size": null,
+      "prompt": null,
+      "notes": "Zero-based rectangles and local anchors. Timing is for review only. The bow includes grip, string, both limb tips and arrow anchors while the shaft is visible.",
+      "status": "PROPOSED",
+      "sha256": "0bef3df862280274f3ceda296f217768fbe929f3cd8fc086e9f1a12f64249fb4"
+    },
+    {
+      "file": "idle.png",
+      "subject": "The Huntress Austėja",
+      "view": "Idle · 4 poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "Wait, breathe in, watch and blink.",
+      "status": "PROPOSED",
+      "sha256": "c1e4ea28601fdf4106f652e030aa733776f0992c4d597b1c321a42a1f4aa8855"
+    },
+    {
+      "file": "walk.png",
+      "subject": "The Huntress Austėja",
+      "view": "Walk · 8 poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "Two alternating steps with motion in the cloak, quiver and hem.",
+      "status": "PROPOSED",
+      "sha256": "c5f1a4326295ca6b519d68667d23bba2abcaac88339f26f8c0fe5ac4a6bc1846"
+    },
+    {
+      "file": "attacks.png",
+      "subject": "The Huntress Austėja",
+      "view": "Attack reference · 5 columns and 12 rows",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "One action per row. Hammer Blow, Boat Pole Sweep, Spear Thrust, Pitchfork, Hunting Bow, Rain Jar, Sutartinė, Aukuras, Angry Swarm, Omens, Evil Eye, Wake Drum.",
+      "status": "PROPOSED",
+      "sha256": "2b5e65abab4d7547f68b04f078e2efeec992605d48fead179074c1530a1f0cb6"
+    },
+    {
+      "file": "figure.png",
+      "subject": "The Huntress Austėja",
+      "view": "Attack base layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Includes hands, finger overlaps and quiver for each action.",
+      "status": "PROPOSED",
+      "sha256": "260f8d745648a5a2855265482195a2115c2dee9f49a4e56e4d9519a81b0d0910"
+    },
+    {
+      "file": "gear.png",
+      "subject": "The Huntress Austėja",
+      "view": "Fitted prop layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Hand gaps match figure.png. Every composite was verified against attacks.png.",
+      "status": "PROPOSED",
+      "sha256": "b235b7344d5d9686541b518ab9abd3ac569ec6bb5f0e889c08e5bc6a693fc867"
+    }
+  ]
+}

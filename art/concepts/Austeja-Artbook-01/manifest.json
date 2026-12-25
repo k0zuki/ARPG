@@ -1,0 +1,382 @@
+{
+  "order": "Director request · The Huntress Austėja. Character Studies 08 with all twelve basic weapons and rites, current weapon corrections and matching gameplay art. Check hands and bow orientation.",
+  "subject": "The Huntress Austėja",
+  "status": "PROPOSED",
+  "scope": "Eight plates, four expressions, 72 poses and a separate hand and bow study. B scale only. No engine changes.",
+  "definingFeature": "APPROVED · Keep the revised experienced huntress, drop the 40 px companion and use the B art direction. The string stays nearer the archer than the grip. PROPOSED · Keep a close brown cap, silver fringe, fine woven borders, moss wool, a tiny bone whistle and pale fletching. Use her raised eyebrow for the dry humour.",
+  "sources": {
+    "main": "46ccade481db91932057cab2ea2a5420d56121b4",
+    "previous": {
+      "revision": "57f2cdb762f47d2ccb2722d6db48ba1d2b0d0aab",
+      "folder": "art/concepts/Rimgaila-Artbook-01",
+      "use": "Previous layout, hand positions for Omens and pose conventions."
+    },
+    "portrait": "art/concepts/Cast-II/Portraits/08-Austeja.png",
+    "clothing": "art/concepts/Cast-II/Figures/08-Austeja.png",
+    "currentSprites": "art/source/Austeja-01",
+    "herkus": {
+      "revision": "239d9c1dc6a064088d01ba0cd9d5727a6a685006",
+      "folder": "art/concepts/Herkus-Artbook-01",
+      "use": "Eight-page design, B figure scale, anchor, attack order and the Split Oak staging."
+    },
+    "armoury": {
+      "revision": "d918d0ccb3f9708adb5f8cce5b239cd124164bfc",
+      "folder": "art/concepts/Arms/Armoury-01",
+      "use": "Twelve weapons and rites. The equipment plate uses Art/ash-bow.png. The standing figure also used a reduced copy of the ash bow for reference."
+    },
+    "revisions": {
+      "revision": "5e9f34c767270ee1776ffed0048cc6e16102e726",
+      "folder": "art/source/A-001",
+      "use": "Both complete silhouettes were compared pixel for pixel in all five phases before applying hand masks. All rear and front hand points match grips.json."
+    },
+    "splitOak": "Staged at tile (100, 68) with existing art from the game. Lighting and enemy positions are illustrative. No live captures."
+  },
+  "directions": [
+    "Use the original Cast II portrait for character selection and the cover. The same portrait and Cast II figure were supplied as visual references for the three new paintings.",
+    "Her bare bow hand wraps the leather below the arrow. The fingers of the drawing hand curl at the nock, touch her cheek and relax behind her jaw as she lets go. See Austeja-Bow.png for the painted hands at rest and both facings at full draw.",
+    "The ash stave curves toward the target. At rest the string runs straight between its tips. The string follows the arrow tail back to her cheek during the draw, then returns straight on release. The released arrow is still part of the held layer on Loose and is gone on Lower.",
+    "At the proposed 1280 × 720 scale, one screen pixel corresponds to one source pixel. The first idle is 74 pixels tall including its outline. Use the complete 160 × 112 cell with foot pivot (64,96). The 80 × 80 guide is for the body only. Do not crop weapons to the guide.",
+    "Read Austeja-72.png in rows of eight starting at zero. Austeja-72.json gives preview intervals in milliseconds and local anchors. Use row for these attack sheets and armouryRow for the earlier Armoury.",
+    "Draw gear.png over figure.png at matching coordinates. All 60 composites match attacks.png. The jar leaves the frame on recovery. Released objects share the prop layer.",
+    "Right-facing originals. Mirror the entire pose including the arrow and costume for left. A horizontally flipped 160 px PNG has its foot pivot at (96,96). For zero-based pixel indices, mirror x as 159 minus x.",
+    "The A-001 pole and fork corrections are present in every pose. The two fork prongs stay apart beyond a curved shoulder. The ferry pole has a short red tie and rope near the tip.",
+    "UNDECIDED · Final sign-off, transition frames, combat timing, support visuals and engine integration."
+  ],
+  "items": [
+    {
+      "file": "Austeja.pdf",
+      "subject": "The Huntress Austėja",
+      "view": "Eight-page illustrated character reference",
+      "size": [
+        720,
+        450
+      ],
+      "prompt": null,
+      "notes": "Landscape book with bookmarks. The individual 2560 × 1600 PNG plates preserve the original pixels.",
+      "status": "PROPOSED",
+      "sha256": "d6646573d563da3d1aeb634a7f6340ce9f93473eaad569c025081f50884287c2"
+    },
+    {
+      "file": "Austeja-All-Poses.png",
+      "subject": "The Huntress Austėja",
+      "view": "Complete contact sheet · 72 poses",
+      "size": [
+        3040,
+        5120
+      ],
+      "prompt": null,
+      "notes": "Nearest-neighbour detail at three times the intended screen size. The atlas holds native-size frames.",
+      "status": "PROPOSED",
+      "sha256": "46b9d2ae916d8f8f7fe43956e273a0129e90b2cb8885fcc73ef709c019a62f3d"
+    },
+    {
+      "file": "Austeja-Bow.png",
+      "subject": "The Huntress Austėja",
+      "view": "Hands and bow study",
+      "size": [
+        2340,
+        1520
+      ],
+      "prompt": null,
+      "notes": "Left and right draw at 8×, two painted details and the five poses at 4×.",
+      "status": "PROPOSED",
+      "sha256": "8ddc5815bbc0e18f8abd437e9898a8202678b104ca768cdda46f81c020abda23"
+    },
+    {
+      "file": "Plates/01-Huntress-Austeja.png",
+      "subject": "The Huntress Austėja",
+      "view": "Plate 1",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "The Huntress Austėja in the rain.",
+      "status": "PROPOSED",
+      "sha256": "a93dd492b241c3fa0448e69244fde529f53dc3d7e9a7616573a961f623e29b66"
+    },
+    {
+      "file": "Plates/02-Figure.png",
+      "subject": "The Huntress Austėja",
+      "view": "Plate 2",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Resting stance and front T-pose.",
+      "status": "PROPOSED",
+      "sha256": "b1542a15092cae2ab7e7dfd04fb8785b6c8029343bf55b89b7ce5c5f1b7cf589"
+    },
+    {
+      "file": "Plates/03-Expressions.png",
+      "subject": "The Huntress Austėja",
+      "view": "Plate 3",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Listening, disbelief, warning and grief.",
+      "status": "PROPOSED",
+      "sha256": "2864858e77f6e272919df3a9bfa8f263d63f6832ae42910e37f9a661e5855c9a"
+    },
+    {
+      "file": "Plates/04-Ash-Bow.png",
+      "subject": "The Huntress Austėja",
+      "view": "Plate 4",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "The ash bow, full draw and five colour swatches.",
+      "status": "PROPOSED",
+      "sha256": "2d598fbb13b3d5f7fae19aff86c8686c28d704a176bed8ce69417dc8b90c8d76"
+    },
+    {
+      "file": "Plates/05-Movement.png",
+      "subject": "The Huntress Austėja",
+      "view": "Plate 5",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Four idle and eight walking poses.",
+      "status": "PROPOSED",
+      "sha256": "355cf8ec3f04a97b34f6a9090b53b8616ad37bf01ec2a97ecc39ff807a55a9f6"
+    },
+    {
+      "file": "Plates/06-Weapons.png",
+      "subject": "The Huntress Austėja",
+      "view": "Plate 6",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Five poses each for hammer, ferry pole, spear, fork, bow and jar.",
+      "status": "PROPOSED",
+      "sha256": "8355b901e27fdc0200fdcdb997feff48dd6cc1d1c85acafc67dd4c6845fbbcc1"
+    },
+    {
+      "file": "Plates/07-Rites.png",
+      "subject": "The Huntress Austėja",
+      "view": "Plate 7",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Five poses each for voice, offering bowl, skep, bone lots, spindle and drum.",
+      "status": "PROPOSED",
+      "sha256": "e2a54fb0d1f6cd0f5a8b0a025973fb9153c0c148487f62932bcee03b3a6c1b87"
+    },
+    {
+      "file": "Plates/08-The-Clearing.png",
+      "subject": "The Huntress Austėja",
+      "view": "Plate 8",
+      "size": [
+        2560,
+        1600
+      ],
+      "prompt": null,
+      "notes": "Staged day and night examples with the current enemies. View at 100%.",
+      "status": "PROPOSED",
+      "sha256": "5ed3c66f6839c50b8f3e2881d9278f9e7393643753b165f4cca659437d3aa71b"
+    },
+    {
+      "file": "Masters/Austeja-Rain.png",
+      "subject": "The Huntress Austėja",
+      "view": "Selection and cover portrait",
+      "size": [
+        1672,
+        941
+      ],
+      "prompt": null,
+      "notes": "Unchanged Cast II portrait. Original prompt unavailable.",
+      "status": "PROPOSED",
+      "sha256": "df9329ef312d38ae515d5abe3f6a68d4e734f0d2c54bd6620213b2dca18ab3e8"
+    },
+    {
+      "file": "Masters/Austeja-Idle.png",
+      "subject": "The Huntress Austėja",
+      "view": "Full-height rest pose",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "The Huntress Austėja, medieval pagan Lithuania. Use the first painting as the exact face and rendering reference and the second only for the full outfit. A very specific weather-beaten mature woman in her mid fifties, lean and sinewy, long strong angular planes, lean jaw, high cheekbones, thin dry lips, long broken-bridge nose, sharp grey hazel watchful eyes, dark strong expressive brows, leathery freckled and lined skin, short wet ash grey bangs and grey hair showing by her ears under a close round brown rolled felt cap. No glamour. Deep moss wool travelling cloak with folded hood and a narrow oat-colored woven Baltic diamond trim, bronze penannular brooch, diagonal brown quiver strap and little cord loop with tiny bone whistle. A dark umber wool knee tunic with woven bands at cuffs, leather belt, light oat leg wraps crossed with dark thongs, practical short dark leather boots. As in the portrait: meticulously inked tactile gritty realistic hand-painted historical graphic novel, finely hatched surfaces, painterly semi-realism, dark earthy muted cool values, exceptionally crisp details. No text. A new tall 2:3 transparent production cutout. Paint a single lifelike full-length idle figure, natural human proportions, from top of cap to both feet with air around all sides. She stands three quarters turned and looking to the viewer's RIGHT, shoulders loose, feet a little apart. A little woven bark quiver of pale goose-fletched arrows behind her rear shoulder on image LEFT. Her forward arm on the viewer's RIGHT is bent easily, holding her one strung ASH BOW upright out at her side. Precisely copy the third bow reference, KEEP THIS ORIENTATION. On the right of the page, the taut single thin straight string is the LEFT edge of the bow, near her body, from upper nock to lower nock. The single continuous graceful wood stave on the RIGHT bulges out to viewer's RIGHT like a closing parenthesis ) with the middle farthest right. Plain ash longbow with leather grip, green thread binding. NO arrow in either hand. Clear space between string and stave. No second bow on her back. Grip at waist, bow reaches from just above her cap down to just over the ground. Show her bare hand carefully formed around the center leather grip with four naturally overlapping curled fingers, thumb opposing, wrist continuing from sleeve. Her other bare hand hangs easily beside the opposite thigh, curved relaxed fingers with a natural descending knuckle line, thumb towards thigh. Both hands anatomical, lived-in, hands proportional and distinct. Isolate silhouette, no scenery or floor, transparent alpha.",
+      "notes": "Bare fingers around the leather grip. Straight string nearest the archer and stave toward the target.",
+      "status": "PROPOSED",
+      "sha256": "174b05fcd474f6b7f207f82030e6a377a1118fb578f771327684310c8d2b44b0"
+    },
+    {
+      "file": "Masters/Austeja-Front-T.png",
+      "subject": "The Huntress Austėja",
+      "view": "Full-height T-pose",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "The Huntress Austėja, medieval pagan Lithuania. Use the first painting as the exact face and rendering reference and the second only for the full outfit. A very specific weather-beaten mature woman in her mid fifties, lean and sinewy, long strong angular planes, lean jaw, high cheekbones, thin dry lips, long broken-bridge nose, sharp grey hazel watchful eyes, dark strong expressive brows, leathery freckled and lined skin, short wet ash grey bangs and grey hair showing by her ears under a close round brown rolled felt cap. No glamour. Deep moss wool travelling cloak with folded hood and a narrow oat-colored woven Baltic diamond trim, bronze penannular brooch, diagonal brown quiver strap and little cord loop with tiny bone whistle. A dark umber wool knee tunic with woven bands at cuffs, leather belt, light oat leg wraps crossed with dark thongs, practical short dark leather boots. As in the portrait: meticulously inked tactile gritty realistic hand-painted historical graphic novel, finely hatched surfaces, painterly semi-realism, dark earthy muted cool values, exceptionally crisp details. No text. Square transparent production model sheet cutout. Single whole figure in a precise front orthographic T-pose, straight on. Level head looking forward. Both complete arms outstretched straight horizontally left and right in a T at shoulder height, elbows straight, palm down, both relaxed empty bare hands extend straight out level with wrists, four fingers together and thumbs resting towards camera. Carefully articulated natural fingers and knuckles. Both feet parallel and slightly separated. Show everything from top of her cap to boots and fingertip to fingertip with a narrow margin. Her moss cloak pushed back behind her shoulders to show fitted brown sleeves with woven flax trim. Brooch, whistle and little cord hank on her diagonal strap. Without weapons or quiver for this study. No scenery, shadows or ground. Transparent background.",
+      "notes": "Front view, arms level with empty hands and woven cuffs.",
+      "status": "PROPOSED",
+      "sha256": "abbbebde1449fa9b5685dff42cc91d4f73e7098f9b30d1c6331713d6267f5ace"
+    },
+    {
+      "file": "Masters/Austeja-Expressions.png",
+      "subject": "The Huntress Austėja",
+      "view": "Four dialogue expressions",
+      "size": [
+        1254,
+        1254
+      ],
+      "prompt": "The Huntress Austėja, medieval pagan Lithuania. Use the first painting as the exact face and rendering reference and the second only for the full outfit. A very specific weather-beaten mature woman in her mid fifties, lean and sinewy, long strong angular planes, lean jaw, high cheekbones, thin dry lips, long broken-bridge nose, sharp grey hazel watchful eyes, dark strong expressive brows, leathery freckled and lined skin, short wet ash grey bangs and grey hair showing by her ears under a close round brown rolled felt cap. No glamour. Deep moss wool travelling cloak with folded hood and a narrow oat-colored woven Baltic diamond trim, bronze penannular brooch, diagonal brown quiver strap and little cord loop with tiny bone whistle. A dark umber wool knee tunic with woven bands at cuffs, leather belt, light oat leg wraps crossed with dark thongs, practical short dark leather boots. As in the portrait: meticulously inked tactile gritty realistic hand-painted historical graphic novel, finely hatched surfaces, painterly semi-realism, dark earthy muted cool values, exceptionally crisp details. No text. Square 2 by 2 sheet of FOUR EQUAL SQUARE PORTRAIT PAINTINGS, painted edge to edge, no borders or gaps, no lettering. Each quadrant is an independent close head and upper shoulders against its own smoky blue grey rain streaked Baltic forest. Keep the cap and chin fully inside EACH quadrant. No bows, no quivers or hands in frame. Focus on her face. Exact same face shape, age, features, cap and cloak for all four paintings. Emotions and head angle meaningfully different in each. Upper left, she is listening, slight three-quarter left, assessing a sound, eyes to the side. Upper right, a wry crooked half-smile of skepticism, brow raised, in three-quarter view towards right. Lower left, very angry barking a short urgent command to the right, brows furrowed, mouth genuinely open showing aged teeth. Lower right, grieving, head slightly bowed left, eyelids shut, pained furrow between brows, mouth pressed tight. Evocative narrative portraits, not photo, distinctive realism of a northern European graphic novel.",
+      "notes": "Row by row, listening, disbelief, warning and grief.",
+      "status": "PROPOSED",
+      "sha256": "8274be2e056056e38de1a21225f06a2fe655544af8b5fa3b023bac6157791b33"
+    },
+    {
+      "file": "Masters/1-Listening.png",
+      "subject": "The Huntress Austėja",
+      "view": "Dialogue · Listening",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Austeja-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "c94324a475190eda2ddd189a372d6b1646a3f5daeccadf82b49cd1ce799468cd"
+    },
+    {
+      "file": "Masters/2-Disbelief.png",
+      "subject": "The Huntress Austėja",
+      "view": "Dialogue · Disbelief",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Austeja-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "a2f2c9f56ef634b08de3f79c1e7dd2845194a7ce036049cb239457206c1809da"
+    },
+    {
+      "file": "Masters/3-Warning.png",
+      "subject": "The Huntress Austėja",
+      "view": "Dialogue · Warning",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Austeja-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "03fce666f97f91fa27073fbdbfdf04a79bf0d766423a0e58e7d519cbc4b9ff04"
+    },
+    {
+      "file": "Masters/4-Grief.png",
+      "subject": "The Huntress Austėja",
+      "view": "Dialogue · Grief",
+      "size": [
+        623,
+        623
+      ],
+      "prompt": null,
+      "notes": "Square portrait extracted at native scale from the original grid. Prompt archived with Austeja-Expressions.png.",
+      "status": "PROPOSED",
+      "sha256": "38e87f0a3de64c1a8116d5e2bf64d7ac8bbb75f9b84c0955244628235314c5d7"
+    },
+    {
+      "file": "Gameplay/Austeja-72.png",
+      "subject": "The Huntress Austėja",
+      "view": "All poses · 8 columns and 9 rows",
+      "size": [
+        1280,
+        1008
+      ],
+      "prompt": null,
+      "notes": "Transparent pixel art drawn on the B grid with close cap, grey fringe, green cloak and pale feathers.",
+      "status": "PROPOSED",
+      "sha256": "daf3b32d26fccc08f4fe37a18e574615862425cee00b2100df8f3a311b584c44"
+    },
+    {
+      "file": "Gameplay/Austeja-72.json",
+      "subject": "The Huntress Austėja",
+      "view": "Pose map",
+      "size": null,
+      "prompt": null,
+      "notes": "Zero-based rectangles and local anchors. Timing is for review only. The bow includes grip, string, both limb tips and arrow anchors while the shaft is visible.",
+      "status": "PROPOSED",
+      "sha256": "0bef3df862280274f3ceda296f217768fbe929f3cd8fc086e9f1a12f64249fb4"
+    },
+    {
+      "file": "Gameplay/idle.png",
+      "subject": "The Huntress Austėja",
+      "view": "Idle · 4 poses",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": null,
+      "notes": "Wait, breathe in, watch and blink.",
+      "status": "PROPOSED",
+      "sha256": "c1e4ea28601fdf4106f652e030aa733776f0992c4d597b1c321a42a1f4aa8855"
+    },
+    {
+      "file": "Gameplay/walk.png",
+      "subject": "The Huntress Austėja",
+      "view": "Walk · 8 poses",
+      "size": [
+        1280,
+        112
+      ],
+      "prompt": null,
+      "notes": "Two alternating steps with motion in the cloak, quiver and hem.",
+      "status": "PROPOSED",
+      "sha256": "c5f1a4326295ca6b519d68667d23bba2abcaac88339f26f8c0fe5ac4a6bc1846"
+    },
+    {
+      "file": "Gameplay/attacks.png",
+      "subject": "The Huntress Austėja",
+      "view": "Attack reference · 5 columns and 12 rows",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "One action per row. Hammer Blow, Boat Pole Sweep, Spear Thrust, Pitchfork, Hunting Bow, Rain Jar, Sutartinė, Aukuras, Angry Swarm, Omens, Evil Eye, Wake Drum.",
+      "status": "PROPOSED",
+      "sha256": "2b5e65abab4d7547f68b04f078e2efeec992605d48fead179074c1530a1f0cb6"
+    },
+    {
+      "file": "Gameplay/figure.png",
+      "subject": "The Huntress Austėja",
+      "view": "Attack base layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Includes hands, finger overlaps and quiver for each action.",
+      "status": "PROPOSED",
+      "sha256": "260f8d745648a5a2855265482195a2115c2dee9f49a4e56e4d9519a81b0d0910"
+    },
+    {
+      "file": "Gameplay/gear.png",
+      "subject": "The Huntress Austėja",
+      "view": "Fitted prop layer",
+      "size": [
+        800,
+        1344
+      ],
+      "prompt": null,
+      "notes": "Hand gaps match figure.png. Every composite was verified against attacks.png.",
+      "status": "PROPOSED",
+      "sha256": "b235b7344d5d9686541b518ab9abd3ac569ec6bb5f0e889c08e5bc6a693fc867"
+    }
+  ]
+}

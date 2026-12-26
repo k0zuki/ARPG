@@ -1,0 +1,421 @@
+{
+  "order": "A-003",
+  "part": "Weapons",
+  "base": "e623dc003605ccd9222011d43026fe9553abf082",
+  "status": "PROPOSED",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "layout": "Straight alpha RGBA. Use nearest neighbour. Files relative to this manifest. Rows top to bottom. Anchors in pixels from cell top left. Seconds apply to a whole row.",
+  "items": [
+    {
+      "file": "hammer.png",
+      "subject": "Hammer Blow",
+      "view": "Frames left to right at game size",
+      "size": [
+        1024,
+        576
+      ],
+      "cell": [
+        128,
+        192
+      ],
+      "anchor": [
+        16,
+        96
+      ],
+      "frames": 8,
+      "seconds": 0.53,
+      "loop": false,
+      "rows": 3,
+      "rowNames": [
+        "iron",
+        "lightning",
+        "cold"
+      ],
+      "radiusPx": 96,
+      "arcDegrees": 100,
+      "facing": "right",
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "49b11e689219112772b02cbb5700208613d6bb413437000aa312e64e897df3a9"
+    },
+    {
+      "file": "sweep.png",
+      "subject": "Boat pole sweep",
+      "view": "Frames left to right at game size",
+      "size": [
+        1408,
+        864
+      ],
+      "cell": [
+        176,
+        288
+      ],
+      "anchor": [
+        24,
+        144
+      ],
+      "frames": 8,
+      "seconds": 0.53,
+      "loop": false,
+      "rows": 3,
+      "rowNames": [
+        "iron",
+        "lightning",
+        "cold"
+      ],
+      "radiusPx": 128,
+      "arcDegrees": 160,
+      "facing": "right",
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "6cef5209aa84e67c91d9d98bbcaa952e1f7a6e2c8711fddea2e0e62c5cb9ab00"
+    },
+    {
+      "file": "spear.png",
+      "subject": "Spear thrust",
+      "view": "Frames left to right at game size",
+      "size": [
+        1664,
+        192
+      ],
+      "cell": [
+        208,
+        64
+      ],
+      "anchor": [
+        24,
+        32
+      ],
+      "frames": 8,
+      "seconds": 0.53,
+      "loop": false,
+      "rows": 3,
+      "rowNames": [
+        "iron",
+        "lightning",
+        "cold"
+      ],
+      "lengthPx": 160,
+      "widthPx": 45,
+      "facing": "right",
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "d1630bce5e74f6ea4fd7b0514af12503611879b27bc29c6c87faf9e602610a79"
+    },
+    {
+      "file": "fork.png",
+      "subject": "Pitchfork thrust and push",
+      "view": "Frames left to right at game size",
+      "size": [
+        1152,
+        384
+      ],
+      "cell": [
+        144,
+        128
+      ],
+      "anchor": [
+        24,
+        64
+      ],
+      "frames": 8,
+      "seconds": 0.53,
+      "loop": false,
+      "rows": 3,
+      "rowNames": [
+        "iron",
+        "lightning",
+        "cold"
+      ],
+      "lengthPx": 96,
+      "widthPx": 99,
+      "facing": "right",
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "3fd10988dbdc3fc5b27c9552f755afb4ef5cbe08f693f8ac73c12ddc0064d798"
+    },
+    {
+      "file": "arrow.png",
+      "subject": "Hunting Bow arrow",
+      "view": "Frames left to right at game size",
+      "size": [
+        96,
+        48
+      ],
+      "cell": [
+        48,
+        16
+      ],
+      "anchor": [
+        40,
+        8
+      ],
+      "frames": 2,
+      "seconds": 0.1,
+      "loop": true,
+      "rows": 3,
+      "rowNames": [
+        "iron",
+        "lightning",
+        "cold"
+      ],
+      "facing": "right",
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "5c1493d822bb19053bfa01eb0ad32fdc14039c82ae6be7d1e72c336e6f9de7b5"
+    },
+    {
+      "file": "jar.png",
+      "subject": "Rain Jar in flight",
+      "view": "Frames left to right at game size",
+      "size": [
+        320,
+        40
+      ],
+      "cell": [
+        40,
+        40
+      ],
+      "anchor": [
+        20,
+        20
+      ],
+      "frames": 8,
+      "seconds": 0.5,
+      "loop": true,
+      "rows": 1,
+      "rowNames": [
+        "jar"
+      ],
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "072577d715579a2e22f72974426be722ec925873b1e10daeef3373d48f19ace2"
+    },
+    {
+      "file": "splash.png",
+      "subject": "Rain Jar breaking",
+      "view": "Frames left to right at game size",
+      "size": [
+        1344,
+        224
+      ],
+      "cell": [
+        224,
+        224
+      ],
+      "anchor": [
+        112,
+        112
+      ],
+      "frames": 6,
+      "seconds": 0.45,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "splash"
+      ],
+      "radiusPx": 96,
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "75f9dbbf814616cb9c674099d46cc3a20e084297a5b255bde960d1aa57b75f93"
+    },
+    {
+      "file": "bee.png",
+      "subject": "Bee",
+      "view": "Frames left to right at game size",
+      "size": [
+        96,
+        48
+      ],
+      "cell": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "frames": 4,
+      "seconds": 0.15,
+      "loop": true,
+      "rows": 2,
+      "rowNames": [
+        "bee",
+        "burning wax"
+      ],
+      "facing": "right",
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "a7ecb53319e1ae0849861f9f5c213df377e96ca049be8a0d592c6cd2d5d0a935"
+    },
+    {
+      "file": "ring-song.png",
+      "subject": "Sung ring",
+      "view": "Frames left to right at game size",
+      "size": [
+        128,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "seconds": 0.5,
+      "loop": true,
+      "rows": 1,
+      "rowNames": [
+        "ring-song"
+      ],
+      "tileX": true,
+      "notes": "Tessellate around the circumference with the top edge outward.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "e615db372391d6f22002294ec51eafff95223a410ea8758aaeb2522ed51d15ad"
+    },
+    {
+      "file": "ring-answer.png",
+      "subject": "Answering ring",
+      "view": "Frames left to right at game size",
+      "size": [
+        128,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "seconds": 0.5,
+      "loop": true,
+      "rows": 1,
+      "rowNames": [
+        "ring-answer"
+      ],
+      "tileX": true,
+      "notes": "Tessellate around the circumference with the top edge outward.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "96f4d511523b7f923d7411a8824287c9de413f5ab237c1d5c679d6f5d3274d9f"
+    },
+    {
+      "file": "ring-drum.png",
+      "subject": "Wake Drum",
+      "view": "Frames left to right at game size",
+      "size": [
+        128,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "seconds": 0.5,
+      "loop": true,
+      "rows": 1,
+      "rowNames": [
+        "ring-drum"
+      ],
+      "tileX": true,
+      "notes": "Tessellate around the circumference with the top edge outward.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "778bd5839b005a9ddd90f9ac1a0a853c39f625d1d4a0e41243b95eb7c6cfbf9f"
+    },
+    {
+      "file": "altar.png",
+      "subject": "Aukuras",
+      "view": "Frames left to right at game size",
+      "size": [
+        1792,
+        224
+      ],
+      "cell": [
+        224,
+        224
+      ],
+      "anchor": [
+        112,
+        112
+      ],
+      "frames": 8,
+      "seconds": 1,
+      "loop": true,
+      "rows": 1,
+      "rowNames": [
+        "altar"
+      ],
+      "radiusPx": 96,
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "2b47da3bb7feccaa2ace5f4ea0eabab499aab3504d0ef4ade06e8db936183558"
+    },
+    {
+      "file": "eye.png",
+      "subject": "Evil Eye",
+      "view": "Frames left to right at game size",
+      "size": [
+        512,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "frames": 8,
+      "seconds": 0.8,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "eye"
+      ],
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "717dfb998f8cd044204cfed85e9ce5ed7b74dcb0403b7d179d678ad7897df11a"
+    }
+  ]
+}

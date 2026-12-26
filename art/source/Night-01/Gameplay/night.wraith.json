@@ -1,0 +1,569 @@
+{
+  "id": "night.wraith",
+  "title": "Night Spirits · Wraith",
+  "status": "PROPOSED",
+  "weapon": "Reach",
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "facing": "right",
+  "scale": "Native screen pixels at 1280 × 720",
+  "indices": "Zero-based. Row-major, six columns. Cell 17 is empty. Coordinates are cell-local.",
+  "timing": "The 60 Hz simulation owns hit timing and movement. First three attack poses warn, pose four releases and the last recovers. Preview intervals in ms.",
+  "actions": [
+    {
+      "id": "idle",
+      "start": 0,
+      "count": 4,
+      "poses": [
+        "Watch",
+        "Stir",
+        "Hold",
+        "Settle"
+      ],
+      "ticks": [
+        27,
+        19,
+        23,
+        20
+      ],
+      "intervals": [
+        450,
+        317,
+        383,
+        333
+      ],
+      "frames": [
+        {
+          "name": "Watch",
+          "rect": [
+            0,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "hood": [
+              78,
+              33
+            ],
+            "nearWrist": [
+              55,
+              76
+            ],
+            "farWrist": [
+              83,
+              72
+            ],
+            "hem": [
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "name": "Stir",
+          "rect": [
+            160,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "hood": [
+              79,
+              32
+            ],
+            "nearWrist": [
+              58,
+              75
+            ],
+            "farWrist": [
+              85,
+              71
+            ],
+            "hem": [
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "name": "Hold",
+          "rect": [
+            320,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "hood": [
+              78,
+              32
+            ],
+            "nearWrist": [
+              55,
+              75
+            ],
+            "farWrist": [
+              83,
+              71
+            ],
+            "hem": [
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "name": "Settle",
+          "rect": [
+            480,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "hood": [
+              77,
+              33
+            ],
+            "nearWrist": [
+              52,
+              76
+            ],
+            "farWrist": [
+              81,
+              72
+            ],
+            "hem": [
+              64,
+              96
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "start": 4,
+      "count": 8,
+      "poses": [
+        "Begin",
+        "Shift",
+        "Pass",
+        "Lift",
+        "Return",
+        "Shift",
+        "Pass",
+        "Lift"
+      ],
+      "ticks": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "intervals": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ],
+      "frames": [
+        {
+          "name": "Begin",
+          "rect": [
+            640,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "hood": [
+              78,
+              33
+            ],
+            "nearWrist": [
+              55,
+              76
+            ],
+            "farWrist": [
+              83,
+              72
+            ],
+            "hem": [
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "name": "Shift",
+          "rect": [
+            800,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "hood": [
+              79,
+              35
+            ],
+            "nearWrist": [
+              57,
+              78
+            ],
+            "farWrist": [
+              84,
+              74
+            ],
+            "hem": [
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            0,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "hood": [
+              79,
+              33
+            ],
+            "nearWrist": [
+              58,
+              76
+            ],
+            "farWrist": [
+              85,
+              72
+            ],
+            "hem": [
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            160,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "hood": [
+              79,
+              31
+            ],
+            "nearWrist": [
+              57,
+              74
+            ],
+            "farWrist": [
+              84,
+              70
+            ],
+            "hem": [
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "name": "Return",
+          "rect": [
+            320,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "hood": [
+              78,
+              33
+            ],
+            "nearWrist": [
+              55,
+              76
+            ],
+            "farWrist": [
+              83,
+              72
+            ],
+            "hem": [
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "name": "Shift",
+          "rect": [
+            480,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "hood": [
+              77,
+              35
+            ],
+            "nearWrist": [
+              53,
+              78
+            ],
+            "farWrist": [
+              82,
+              74
+            ],
+            "hem": [
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            640,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "hood": [
+              77,
+              33
+            ],
+            "nearWrist": [
+              52,
+              76
+            ],
+            "farWrist": [
+              81,
+              72
+            ],
+            "hem": [
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            800,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "hood": [
+              77,
+              31
+            ],
+            "nearWrist": [
+              53,
+              74
+            ],
+            "farWrist": [
+              82,
+              70
+            ],
+            "hem": [
+              64,
+              96
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "start": 12,
+      "count": 5,
+      "poses": [
+        "Turn",
+        "Draw in",
+        "Raise",
+        "Reach",
+        "Withdraw"
+      ],
+      "ticks": [
+        14,
+        19,
+        27,
+        9,
+        25
+      ],
+      "intervals": [
+        233,
+        317,
+        450,
+        150,
+        417
+      ],
+      "frames": [
+        {
+          "name": "Turn",
+          "rect": [
+            0,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "hood": [
+              70,
+              33
+            ],
+            "nearWrist": [
+              65,
+              74
+            ],
+            "farWrist": [
+              82,
+              67
+            ],
+            "hem": [
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "name": "Draw in",
+          "rect": [
+            160,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "hood": [
+              64,
+              36
+            ],
+            "nearWrist": [
+              65,
+              59
+            ],
+            "farWrist": [
+              92,
+              57
+            ],
+            "hem": [
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "name": "Raise",
+          "rect": [
+            320,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "hood": [
+              75,
+              21
+            ],
+            "nearWrist": [
+              81,
+              40
+            ],
+            "farWrist": [
+              94,
+              59
+            ],
+            "hem": [
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "name": "Reach",
+          "rect": [
+            480,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "hood": [
+              94,
+              36
+            ],
+            "nearWrist": [
+              107,
+              50
+            ],
+            "farWrist": [
+              125,
+              58
+            ],
+            "hem": [
+              64,
+              96
+            ]
+          }
+        },
+        {
+          "name": "Withdraw",
+          "rect": [
+            640,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "hood": [
+              85,
+              44
+            ],
+            "nearWrist": [
+              86,
+              73
+            ],
+            "farWrist": [
+              102,
+              71
+            ],
+            "hem": [
+              64,
+              96
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

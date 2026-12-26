@@ -1,0 +1,705 @@
+{
+  "id": "night.kaukas",
+  "title": "Night Spirits · Kaukas",
+  "status": "PROPOSED",
+  "weapon": "Bound",
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "facing": "right",
+  "scale": "Native screen pixels at 1280 × 720",
+  "indices": "Zero-based. Row-major, six columns. Cell 17 is empty. Coordinates are cell-local.",
+  "timing": "The 60 Hz simulation owns hit timing and movement. First three attack poses warn, pose four releases and the last recovers. Preview intervals in ms.",
+  "actions": [
+    {
+      "id": "idle",
+      "start": 0,
+      "count": 4,
+      "poses": [
+        "Watch",
+        "Stir",
+        "Hold",
+        "Settle"
+      ],
+      "ticks": [
+        21,
+        12,
+        17,
+        14
+      ],
+      "intervals": [
+        350,
+        200,
+        283,
+        234
+      ],
+      "frames": [
+        {
+          "name": "Watch",
+          "rect": [
+            0,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "knot": [
+              48,
+              54
+            ],
+            "farHand": [
+              86,
+              92
+            ],
+            "nearHand": [
+              63,
+              91
+            ],
+            "nose": [
+              79,
+              66
+            ]
+          }
+        },
+        {
+          "name": "Stir",
+          "rect": [
+            160,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "knot": [
+              48,
+              52
+            ],
+            "farHand": [
+              89,
+              92
+            ],
+            "nearHand": [
+              64,
+              91
+            ],
+            "nose": [
+              80,
+              65
+            ]
+          }
+        },
+        {
+          "name": "Hold",
+          "rect": [
+            320,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "knot": [
+              48,
+              51
+            ],
+            "farHand": [
+              86,
+              92
+            ],
+            "nearHand": [
+              63,
+              91
+            ],
+            "nose": [
+              79,
+              65
+            ]
+          }
+        },
+        {
+          "name": "Settle",
+          "rect": [
+            480,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "knot": [
+              48,
+              53
+            ],
+            "farHand": [
+              83,
+              92
+            ],
+            "nearHand": [
+              62,
+              91
+            ],
+            "nose": [
+              78,
+              66
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "start": 4,
+      "count": 8,
+      "poses": [
+        "Begin",
+        "Shift",
+        "Pass",
+        "Lift",
+        "Return",
+        "Shift",
+        "Pass",
+        "Lift"
+      ],
+      "ticks": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "intervals": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "frames": [
+        {
+          "name": "Begin",
+          "rect": [
+            640,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              91
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "knot": [
+              48,
+              54
+            ],
+            "farHand": [
+              86,
+              92
+            ],
+            "nearHand": [
+              65,
+              85
+            ],
+            "nose": [
+              79,
+              66
+            ]
+          }
+        },
+        {
+          "name": "Shift",
+          "rect": [
+            800,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              80,
+              92
+            ],
+            "nearFoot": [
+              48,
+              96
+            ],
+            "knot": [
+              49,
+              56
+            ],
+            "farHand": [
+              88,
+              92
+            ],
+            "nearHand": [
+              61,
+              86
+            ],
+            "nose": [
+              80,
+              68
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            0,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              83,
+              96
+            ],
+            "nearFoot": [
+              45,
+              96
+            ],
+            "knot": [
+              50,
+              53
+            ],
+            "farHand": [
+              89,
+              92
+            ],
+            "nearHand": [
+              60,
+              90
+            ],
+            "nose": [
+              80,
+              66
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            160,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              80,
+              96
+            ],
+            "nearFoot": [
+              48,
+              92
+            ],
+            "knot": [
+              49,
+              50
+            ],
+            "farHand": [
+              88,
+              88
+            ],
+            "nearHand": [
+              61,
+              90
+            ],
+            "nose": [
+              80,
+              64
+            ]
+          }
+        },
+        {
+          "name": "Return",
+          "rect": [
+            320,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              91
+            ],
+            "knot": [
+              48,
+              52
+            ],
+            "farHand": [
+              86,
+              86
+            ],
+            "nearHand": [
+              65,
+              90
+            ],
+            "nose": [
+              79,
+              66
+            ]
+          }
+        },
+        {
+          "name": "Shift",
+          "rect": [
+            480,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              68,
+              96
+            ],
+            "nearFoot": [
+              60,
+              92
+            ],
+            "knot": [
+              47,
+              54
+            ],
+            "farHand": [
+              84,
+              88
+            ],
+            "nearHand": [
+              69,
+              90
+            ],
+            "nose": [
+              78,
+              68
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            640,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              65,
+              96
+            ],
+            "nearFoot": [
+              63,
+              96
+            ],
+            "knot": [
+              46,
+              53
+            ],
+            "farHand": [
+              83,
+              92
+            ],
+            "nearHand": [
+              70,
+              90
+            ],
+            "nose": [
+              78,
+              66
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            800,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              68,
+              92
+            ],
+            "nearFoot": [
+              60,
+              96
+            ],
+            "knot": [
+              47,
+              52
+            ],
+            "farHand": [
+              84,
+              92
+            ],
+            "nearHand": [
+              69,
+              86
+            ],
+            "nose": [
+              78,
+              64
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "start": 12,
+      "count": 5,
+      "poses": [
+        "First hitch",
+        "Settle",
+        "Second hitch",
+        "Bound",
+        "Land"
+      ],
+      "ticks": [
+        8,
+        10,
+        27,
+        8,
+        18
+      ],
+      "intervals": [
+        133,
+        167,
+        450,
+        133,
+        300
+      ],
+      "frames": [
+        {
+          "name": "First hitch",
+          "rect": [
+            0,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "knot": [
+              43,
+              49
+            ],
+            "farHand": [
+              86,
+              92
+            ],
+            "nearHand": [
+              63,
+              91
+            ],
+            "nose": [
+              78,
+              68
+            ]
+          }
+        },
+        {
+          "name": "Settle",
+          "rect": [
+            160,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "knot": [
+              46,
+              57
+            ],
+            "farHand": [
+              89,
+              92
+            ],
+            "nearHand": [
+              64,
+              91
+            ],
+            "nose": [
+              79,
+              71
+            ]
+          }
+        },
+        {
+          "name": "Second hitch",
+          "rect": [
+            320,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "knot": [
+              34,
+              47
+            ],
+            "farHand": [
+              88,
+              92
+            ],
+            "nearHand": [
+              60,
+              92
+            ],
+            "nose": [
+              76,
+              74
+            ]
+          }
+        },
+        {
+          "name": "Bound",
+          "rect": [
+            480,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              86,
+              92
+            ],
+            "nearFoot": [
+              44,
+              96
+            ],
+            "knot": [
+              51,
+              48
+            ],
+            "farHand": [
+              111,
+              81
+            ],
+            "nearHand": [
+              90,
+              84
+            ],
+            "nose": [
+              93,
+              69
+            ]
+          }
+        },
+        {
+          "name": "Land",
+          "rect": [
+            640,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "knot": [
+              57,
+              58
+            ],
+            "farHand": [
+              83,
+              92
+            ],
+            "nearHand": [
+              62,
+              91
+            ],
+            "nose": [
+              88,
+              74
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

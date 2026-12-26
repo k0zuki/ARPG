@@ -1,0 +1,202 @@
+{
+  "order": "Night-01",
+  "base": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "status": "PROPOSED",
+  "scale": "B, native screen pixels at 1280 × 720",
+  "source": [
+    "Direct request for Wraith, Vėlė, Kaukas and Žaltys in the Orders format",
+    "art/concepts/Enemies/night.png",
+    "docs/GAME_DESIGN.md",
+    "docs/ART_DIRECTION.md",
+    "MonoGame/Core/Oak/roster.json",
+    "MonoGame/Core/Oak/Ranks.cs",
+    "MonoGame/Game/Oak/Battle.cs",
+    "Orders-02 at 4951ddd88b4de34fdd3d56b775be7dece0cd5d2b",
+    "Orders-03 at abc3b1576c5687e5c74fb77fb1cc0c32727cf4ee",
+    "Orders-04C at b7bf9583d23fa747203d2ec0b9d83f2c33336912",
+    "Roster-B-02 at 9155f21e8840922139d263139e21aca7d61e2f7c",
+    "Split Oak forest study"
+  ],
+  "method": "Original pixel drawings with pose-specific geometry and staged motion. No text-to-image prompt.",
+  "items": [
+    {
+      "file": "Boards/Spirits.png",
+      "subject": "Night spirits at Split Oak",
+      "view": "Four idle poses at 4× and four warnings at 2×",
+      "size": [
+        1600,
+        1120
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "74fd674403f98e5a8820cda48d80ff629b47f3ef837a6d8d775000e76b0d1fc2"
+    },
+    {
+      "file": "Boards/Details.png",
+      "subject": "Night spirits at Split Oak",
+      "view": "Whole figures at 3× and recognition cues at 7×",
+      "size": [
+        1540,
+        1128
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "890655322b9776a06f91fafb9d27caf6b9de138b0edbfbde77fa7d2f6b264bd7"
+    },
+    {
+      "file": "Boards/Shapes.png",
+      "subject": "Night spirits at Split Oak",
+      "view": "Three silhouette poses at 2× and greyscale at 1×",
+      "size": [
+        1360,
+        1164
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "e66057aaea9a60b0cf1010df1226190e7e925443f4f8edb93db0b8e03cfb4a6b"
+    },
+    {
+      "file": "Boards/Actions.png",
+      "subject": "Night spirits at Split Oak",
+      "view": "All twenty attack poses at 2× with durations",
+      "size": [
+        1700,
+        1325
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "823c0444a746d6a98e9e6bd536d7fb0e8c215e615dce7b1c901adcda4d48d788"
+    },
+    {
+      "file": "Boards/Warnings.png",
+      "subject": "Night spirits at Split Oak",
+      "view": "Four ways to escape, with solo warnings at 1×",
+      "size": [
+        1360,
+        1084
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "62070394f63ba1f4fb9f52604632e0d4f34be4c9b56d44b621f51e38b22b16d9"
+    },
+    {
+      "file": "Boards/Field.png",
+      "subject": "Night spirits at Split Oak",
+      "view": "Four native crops at night including greyscale and rain without attack markings",
+      "size": [
+        1360,
+        993
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "4677af4896f8b594d430be70b15000f8b0c05a2ce09d1ba3e02bcb6080150043"
+    },
+    {
+      "file": "Boards/Night.png",
+      "subject": "Night spirits at Split Oak",
+      "view": "Split Oak at night, four spirits and Herkus at 1×",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "8418760ca6ded92fb8acc12be41eae12236493b8a620b6d65f9e4663fb3e7064"
+    },
+    {
+      "file": "Boards/Day.png",
+      "subject": "Night spirits at Split Oak",
+      "view": "Daylight contrast study, four spirits and Herkus at 1×",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "b6793f637e935e54fbef5a939b1b68ad1a7c30dc5892a3c03e14b1c25ce6f013"
+    },
+    {
+      "file": "Boards/Rain.png",
+      "subject": "Night spirits at Split Oak",
+      "view": "Four final warning poses with Vaidilutė at 1×",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "e84878e3491ca9b4b99e83e0aa82e1f4a49c12f0a26e78e51e53840bef3a5760"
+    },
+    {
+      "file": "Boards/Livonian.png",
+      "subject": "Night spirits at Split Oak",
+      "view": "Four spirits among 28 Livonian soldiers in night rain at 1×",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "947d37810806e2de05e676dbea4df3d45914f5c35a7e548edfd4087d7e4eb573"
+    },
+    {
+      "file": "Boards/Teutonic.png",
+      "subject": "Night spirits at Split Oak",
+      "view": "Four spirits among 28 Teutonic soldiers in night rain at 1×",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "b6ce7e79a399649be78ca5e6d2df16cfa2de974acad7bf48c2d21bf07259396d"
+    },
+    {
+      "file": "Boards/Single.gif",
+      "subject": "Night spirits at Split Oak",
+      "view": "Four separate encounters at 1×, 12.8 seconds at 20 fps",
+      "size": [
+        640,
+        360
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "4a367ea513ddd01228a0ab82f73232a6d0b1aeecdce3245cc320afeec4faf599"
+    },
+    {
+      "file": "Boards/Approach.gif",
+      "subject": "Night spirits at Split Oak",
+      "view": "All four spirits at night and in rain at 1×, 6.4 seconds at 20 fps",
+      "size": [
+        640,
+        360
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "152c05468ee9b2f3bb7504f9bd376448f136d8236c08d013d6fe545c527a30f4"
+    },
+    {
+      "file": "README.md",
+      "subject": "Night spirits",
+      "view": "Review notes and handover",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Direct art request, independent of A-001.",
+      "prompt": null,
+      "sha256": "58868017076f920478e310f86ee92c7376dc8eb7ea17d1e300440778cf016a82"
+    }
+  ]
+}

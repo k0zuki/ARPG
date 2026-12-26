@@ -1,0 +1,83 @@
+{
+  "order": "A-003",
+  "status": "PROPOSED",
+  "part": "Sample",
+  "base": "e623dc003605ccd9222011d43026fe9553abf082",
+  "items": [
+    {
+      "file": "Cold-hit-options.png",
+      "subject": "Cold hit options",
+      "view": "Three alternatives at game size on the same shield, with a 4× view of the first frame and a strip of all five frames.",
+      "size": [
+        828,
+        526
+      ],
+      "prompt": null,
+      "method": "Original pixel animations drawn with code. Existing Livonian figures on the Split Oak night terrain.",
+      "notes": "Concept comparison only. The director has yet to select a version. The staged replay has a pause of 0.54 seconds between hits. No in-game testing.",
+      "sha256": "ad0fc1c932c591939da1219ec85aaac1b0e0450e0521819e3a52344bf388c1e1",
+      "options": [
+        {
+          "number": "01",
+          "name": "Hoarfrost",
+          "visiblePixelsAtContact": [
+            22,
+            22
+          ],
+          "frames": 5,
+          "seconds": 0.3,
+          "cell": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            32
+          ],
+          "loop": false,
+          "status": "PROPOSED"
+        },
+        {
+          "number": "02",
+          "name": "River ice",
+          "visiblePixelsAtContact": [
+            22,
+            18
+          ],
+          "frames": 5,
+          "seconds": 0.3,
+          "cell": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            32
+          ],
+          "loop": false,
+          "status": "PROPOSED"
+        },
+        {
+          "number": "03",
+          "name": "Icicles",
+          "visiblePixelsAtContact": [
+            22,
+            20
+          ],
+          "frames": 5,
+          "seconds": 0.3,
+          "cell": [
+            64,
+            64
+          ],
+          "anchor": [
+            32,
+            32
+          ],
+          "loop": false,
+          "status": "PROPOSED"
+        }
+      ]
+    }
+  ]
+}

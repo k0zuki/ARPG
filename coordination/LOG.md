@@ -2,6 +2,15 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-26 · Claude · The new rules pass their first check
+
+- The director said yes to building and checking pull request 3. It built without errors or warnings on the first try.
+- **One rule check failed, and the mistake was in the check:** it counted the minions of a new swarm in the sixth of a second when the old ones are gone and the new ones not yet there. It now looks earlier. The game was right.
+- **Found by the check:** the 15-minute fight has about 6,000 enemies. That would have brought far too much amber. Every fifteenth soldier now drops one instead of every fifth: 643 amber in the check, with a hero who could not be hurt.
+- **Third run: everything passed,** also all 24 enemy types in the 15-minute fight. At most 163 enemies on the map at once.
+- **For balance later:** a hero who only walks in a loop dies after 25 to 48 seconds, in playtest 02 after 25 to 108. Rimgaila killed only 3 enemies before that, all others at least 30.
+- **Not checked:** the menus, the drawing, the speed on a real computer, the automated player that dodges, and whether it is fun.
+
 ## 2026-12-26 · Claude · Priests heal a circle
 
 - The director: "what if priests did aoe healing instead?" The thread to one patient is gone. A priest now kneels when a wounded soldier of his Order is near, and a circle opens around him in one second. Everyone wounded inside is healed twice a second.

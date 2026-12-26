@@ -480,7 +480,7 @@ Arrows spend bees. Hot wax bursts, poison spreads, and every third genuine poiso
 |---|---|---|---|
 | PROPOSED | Acorn XP | Per-enemy amount in unit table | Collected by proximity or the rake. Spend the current threshold and retain excess. |
 | PROPOSED | Next level | 8 × 1.25^(current level − 1) XP, rounded | Exponential growth is APPROVED (35), the numbers are not. 8, 10, 13, 16, 20, 24, 31, 38, 48, 60, 75, 93 and so on. Level 20 to 21 costs 555. Each level restores 2 HP. |
-| PROPOSED | Amber | 2 from an elite, otherwise 1 on a one-in-five roll | Heavy Purse adds 4 for an eligible marked elite. Collect to spend. What is left after the run is kept (APPROVED, 49). |
+| PROPOSED | Amber | 2 from an elite, otherwise 1 from every fifteenth soldier on average (`trial.amberOneIn`) | Heavy Purse adds 4 for an eligible marked elite. Collect to spend. What is left after the run is kept (APPROVED, 49). |
 | PROPOSED | Draft | One of three options | Links are fitted automatically to the named weapon. Run traits last through the road. |
 | PROPOSED | Redraw | First free per fight. Then 5 amber, and twice as much for each further one in the same choice: 5, 10, 20 | The draw is refused if the purse is too light. |
 | PROPOSED | Weapon | No amber price. Walk within 1.6 tiles. | Opens a choice of three random weapons the hero does not hold (three is APPROVED, 37). One must be taken, without redraw. Leave the drop on the ground to refuse. With four weapons, carriers and leftover drops give 5 amber. |
@@ -549,7 +549,7 @@ At most 40 steps and 3 keystones, paid for with amber (49). The tree is a long-t
 | PROPOSED | 30 | 1,920 | 24,160 | 48 |
 | PROPOSED | 40 | 2,970 | 49,020 | 98 |
 
-A good run is a full 15-minute fight that brings home about 500 amber. That number is a guess until runs are measured. If it turns out differently, the prices change with it, so that the whole tree stays near 100 good runs.
+A good run is a full 15-minute fight that brings home about 500 amber. In the first check of the long fight a hero who could not be hurt killed 6,039 enemies and held 643 amber at the end. A real player brings home less, because of new offers and missed drops. If it turns out differently, the prices change with it, so that the whole tree stays near 100 good runs.
 
 98 steps always help. The other 52 need a certain weapon, support or effect, and the screen names it. The shortest road to a keystone never leads through such a step. A keystone in the region of the chosen gate is 6 steps away, the farthest 14.
 
@@ -772,7 +772,7 @@ More enemies with every minute is APPROVED (36). The numbers are not. They are i
 | PROPOSED | Extra soldiers in a patrol | 2 per minute | 0 | 6 | 14 | 30 |
 | PROPOSED | Crowd on the map where both stop growing | 60 + 8 per minute | 60 | 84 | 116 | 180 |
 
-The reinforcement stream begins at 90 ticks. The crowd limit does not apply to commanders, the five base soldiers of a patrol or carriers. Playtest 02 grew only until its fourth minute: groups of 2 to 5, up to 6 or 7 extra soldiers, and a limit of 52 to 85. Its first fight at seed 5001 spawned 601 enemies. The new schedule has not been measured.
+The reinforcement stream begins at 90 ticks. The crowd limit does not apply to commanders, the five base soldiers of a patrol or carriers. Playtest 02 grew only until its fourth minute: groups of 2 to 5, up to 6 or 7 extra soldiers, and a limit of 52 to 85. Its first fight at seed 5001 spawned 601 enemies. In the first check of the new schedule, with a hero who could not be hurt, 672 enemies came in the first fight. In the 15-minute fight 6,103 came, with at most 163 on the map at once.
 
 ## 8 · Campaign, bosses and event branches · PROPOSED
 

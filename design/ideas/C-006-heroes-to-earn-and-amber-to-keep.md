@@ -52,6 +52,8 @@ So a locked hero would hide only two things: starting with that weapon, and that
 
 **One danger:** if amber pays for everything, staying alive while killing slowly could pay better than playing well. The fight has a fixed length, which limits that.
 
+**Measured on 26 December:** the long fight has about 6,000 enemies, far more than Claude had assumed. With one drop from every fifth soldier a run would have brought well over 1,000 amber, and the tree would have filled more than twice as fast. Now every fifteenth soldier drops one, which gave 643 in the check.
+
 **Added while programming:** the step Heavy Purse gave 10 extra amber for each marked big enemy. Amber now lasts, so that alone could have doubled the income. It gives 4.
 
 ## Order

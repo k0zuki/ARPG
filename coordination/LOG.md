@@ -12,6 +12,13 @@ Newest first. What was done, how it was checked, what is still open.
 - **Not checked:** the automated player that dodges, the graphics, and the game on Windows were not run by Claude.
 - **Open:** what comes first, ChatGPT's scheduled task, and how the fight felt.
 
+## 2026-12-26 · Claude · Review of ChatGPT's art
+
+- ChatGPT delivered A-001, all ten heroes, all 24 enemies, warnings, and the first patron, Giltinė. Claude's comments are in [`art/ORDER.md`](../art/ORDER.md), as the director asked.
+- **Checked:** the main pictures were looked at, and the cells of all sheets measured. **Not checked:** nothing is in the game, and the art is not merged. The final files come to `main` with the build.
+- **Missing:** the patrons Perkūnas, Velnias and Žemyna, and a charging and an exhausted knight for the next version.
+- **Found by ChatGPT, confirmed in the code:** Sickness lowers Giltinė's healing from 40% to 28%, against the game's own text. To be corrected.
+
 ## 2026-12-25 · Claude · First art order
 
 - ChatGPT delivered two artbooks on its own branches, Herkus and the twelve weapons. They are not merged yet.

@@ -245,7 +245,7 @@ static class OakChecks
         Strike(180, "physical"); Check(r.Leached == 3, "sliding recovery");
         var drop = new Run(2) { WaveIndex = 26 };
         var at = drop.P;
-        var carrier = drop.Spawn(Ranks["livonian.levy"], at, true);
+        var carrier = drop.Spawn(Ranks["livonian.marshal"], at, true);
         drop.Damage(carrier, 500, "physical", null);
         Check(drop.Slots.Count == 1 && drop.Xp == 0 && drop.Amber == 0 && drop.Drops.Count(d => d.Weapon) == 1, "loot on ground");
         while (drop.Tick < 20 && drop.Mode == State.Fight) drop.Advance(default);
@@ -253,7 +253,7 @@ static class OakChecks
         drop.Amber += 5; drop.Reroll(); Check(drop.Arming && drop.Amber >= 5, "weapon choice has no redraw"); drop.Amber -= 5;
         string wanted = drop.Options[2].Id; drop.Choose(2); Check(drop.Slots[1].Id == wanted, "chosen weapon");
         Play(drop, 20, true, false);
-        Check(drop.Slots.Count == 2 && drop.Xp == 1 && drop.Amber == 2 && drop.Legal(), "collect and equip");
+        Check(drop.Slots.Count == 2 && drop.Xp == 6 && drop.Amber == 2 && drop.Legal(), "collect and equip");
         drop.Caches.Add(new(at, 0, "empty"));
         var foe = drop.Spawn(Ranks["livonian.levy"], at + Vector2.UnitX * 2);
         drop.Advance(default);
@@ -266,6 +266,27 @@ static class OakChecks
         drop.Reroll(); Check(drop.Amber == 0 && drop.Options.All(x => x.Kind != "skill"), "paid redraw");
         var options = drop.Options.ToArray(); drop.Reroll(); Check(drop.Options.SequenceEqual(options), "cannot overdraw");
         drop.Amber = 10; drop.Reroll(); Check(drop.Amber == 0 && drop.RollCost == 20, "each redraw in one choice costs twice as much");
+        var calm = new Run(2) { WaveIndex = 26 }; calm.Caches.Clear(); calm.Drops.Add(new("acorn", calm.P + Vector2.UnitX * 15, 1, 0));
+        calm.Caches.Add(new(calm.P, 1, "rake")); float gap = 15; int ticks = 0;
+        while (calm.Drops.Count(d => d.Kind == "acorn") > 0 && ticks++ < 600)
+        {
+            calm.Safe = 9999; calm.Advance(default); var fly = calm.Drops.FirstOrDefault(d => d.Kind == "acorn"); if (fly == null) break;
+            float left = Vector2.Distance(fly.P, calm.P); Check(gap - left < .28f, "the rake is too fast to watch"); gap = left;
+        }
+        Check(ticks is > 75 and < 200, $"a raked acorn takes {ticks} ticks");
+        var lord = new Run(2) { WaveIndex = 26 }; var first = lord.Spawn(Ranks["livonian.marshal"], lord.P + Vector2.UnitX * 18, true);
+        lord.Tick = 36000; var later = lord.Spawn(Ranks["livonian.marshal"], lord.P + Vector2.UnitX * 18, true);
+        Check(later.Max > 3 * first.Max && later.Might > first.Might, "the marshal returns stronger");
+        var bare = new Run(2) { WaveIndex = 26 }; bare.Caches.Clear();
+        for (int i = 0; i < 1800 && bare.Mode != State.Lost; i++)
+        {
+            if (bare.Mode == State.Draft) { bare.Choose(0); continue; }
+            int had = bare.Caches.Count; bare.Safe = 9999; bare.Advance(default);
+            if (bare.Caches.Count > had) Check(!bare.InView(bare.Caches[^1].P), "a box appears in sight");
+        }
+        Check(bare.Caches.Count is >= 2 and <= 6, $"{bare.Caches.Count} new boxes in half a minute");
+        var archer = new Run(7);
+        Check(archer.Excludes(0, "pierce").Contains("Chain") && archer.Excludes(0, "bolt").Contains(Links["frost"].Name) && archer.Excludes(0, "bolt").Contains(Links["bleed"].Name) && archer.Excludes(0, "blood") == "", "what a card rules out");
         var nav = new Terrain();
         foreach (var center in Enumerable.Range(0, Map.Sites.Length).Select(Pos).Concat(new[] { navPoint(0, 0), navPoint(199, 134) }))
         {
@@ -279,8 +300,8 @@ static class OakChecks
         }
         Vector2 navPoint(int x, int y) { nav.Fill(Pos(0)); return nav.Reachable(new(x, y)); }
         var steps = new Run(0); int[] costs = [.. Enumerable.Range(1, 30).Select(l => { steps.Level = l; return steps.Need; })];
-        Check(costs[0] == 8 && costs.Zip(costs.Skip(1), (a, b) => b / (double)a).All(x => x is > 1.15 and < 1.35), "exponential levels");
-        Console.WriteLine("PASS  pooled lifesteal, rolling cap, overkill, carrier loot, XP, redraws, roar, rake, and 432 spawn checks");
+        Check(costs[0] == 8 && costs.Zip(costs.Skip(1), (a, b) => b / (double)a).All(x => x is > 1.2 and < 1.45), "exponential levels");
+        Console.WriteLine("PASS  pooled lifesteal, rolling cap, overkill, the marshal and his loot, XP, redraws, roar, a rake to watch, new boxes, what a card rules out, and 432 spawn checks");
     }
     static void Specials()
     {

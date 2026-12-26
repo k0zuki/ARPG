@@ -7,7 +7,9 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     public readonly Fighter D = kind;
     public string Role => D.Role;
     public bool Boss => Role == "master";
+    // The marshal who carries a weapon, and the share of a blow that he strikes with.
     public bool Bearer;
+    public double Might = 1;
     public bool Elite => Bearer || Role is "master" or "knight" or "marshal" or "banner" || D.Faction == "plague";
     public bool Alive => Hp > 0;
     public readonly int Id = id, Max = hp, Born = born;
@@ -122,7 +124,7 @@ public sealed partial class Run
         Tick = WaveIndex = Dash = Safe = Slow = Sick = Nightmare = Hurt = Shield = ShieldUntil = LapKills = DashEnd = 0;
         firstWave = firstArc = firstCurse = bread = 0; lastHeal = -60; nextBee = 120; Wall = -60; CastTick = -100; Hp90 = Hp180 = 0;
         Shuffled = Dressing = Moving = false; priorAnswer = null; bank = null; Momentum = 0;
-        SiteIndex = new[] { 0, 2, 1, 4 }[Room]; P = Pos(SiteIndex); Nav.Fill(P); Scatter(); nextPush = 90; nextBearer = 14 * 60;
+        SiteIndex = new[] { 0, 2, 1, 4 }[Room]; P = Pos(SiteIndex); Nav.Fill(P); Scatter(); nextPush = 90; nextBearer = T.Marshal.First * 60;
         foreach (var s in Slots) { s.Due = 20; s.Previous = null; s.Count = 0; s.Cast = -100; }
         deck = new(Seed + Room * 5189); visit = deck.NextDouble() < T.Encounters.PlagueChance && !Long;
         if (God == "devil" && Room == 0 && !Showcase) rollExtra = 2;
@@ -151,7 +153,7 @@ public sealed partial class Run
     {
         if (Tick < Safe || Mode != State.Fight) return;
         var a = source.D.Attack;
-        int n = Packet(raw, type ?? a.Type, Hero, Armour, Stage.Hit * (1 - Ward / 100d) * (source.Role == "levy" && !source.Bearer ? .76 : 1) * (N("17") && Mobs.Any(e => e.Alive && e.Stunned > Tick && Dist(e.P, P) <= 2) ? .90 : 1));
+        int n = Packet(raw, type ?? a.Type, Hero, Armour, Stage.Hit * (1 - Ward / 100d) * source.Might * (source.Role == "levy" ? .76 : 1) * (N("17") && Mobs.Any(e => e.Alive && e.Stunned > Tick && Dist(e.P, P) <= 2) ? .90 : 1));
         if (Shield > 0) { int spent = Math.Min(n, Shield); Shield -= spent; n -= spent; }
         Hp = Math.Max(0, Hp - n); Safe = Tick + Frames(R.HitGrace); Hits++; Hurt = Tick + 13;
         LastSource = source.D.Id;

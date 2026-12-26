@@ -36,7 +36,7 @@ public sealed partial class CrossingGame
     Example Demo => Plan.Builds[example];
     Fighter Displayed => examples ? B.Heroes.Single(h => h.Id == Demo.Hero) : Chosen;
     static Rectangle HeroCard(int j) => new(52 + j * 119, 498, 106, 100);
-    static Rectangle ChoiceCard(int j) => new(73 + j * 385, 224, 364, 317);
+    static Rectangle ChoiceCard(int j) => new(73 + j * 385, 216, 364, 352);
     static readonly Rectangle MasteryCard = new(850, 446, 378, 94), PatronCard = new(850, 550, 378, 126);
     static int StepSize(Step n) => n.Kind switch { "Small" => 6, "Notable" => 10, "Crossing" => 9, "Keystone" => 15, _ => 13 };
     static Rectangle VowCard(int j) => new(82, 142 + j * 93, 470, 82);

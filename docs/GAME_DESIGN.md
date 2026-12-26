@@ -21,7 +21,7 @@ Pick a character, inspect their starter and optional mastery, choose a patron or
 | PROPOSED | Split Oak, 15 minutes | One hero, starter weapon, optional profile choices. The first choice in the menu | Alive after 900 s. One unbroken fight is APPROVED (41), its schedule is not. | Zero HP without a rescue ends the run. No rest, no healing between phases, no added weapon power. |
 | PROPOSED | Split Oak, 4 minutes | One hero, starter weapon, optional profile choices | Alive after 240 s. Killing the standard bearer is optional. | Zero HP without a rescue ends the run. |
 | PROPOSED | Four fights | Oak, ford, western road, platform | Four 240 s fights. Rest between fights restores 30% maximum HP. Each cleared fight adds 12% of base weapon power. | Dying before the fourth timer ends loses the attempt. Loose drops and active effects clear at transitions. |
-| PROPOSED | Build trials | Eight prebuilt combinations, B at selection | Use the selected survival duration. Prebuilt gear is retained. | No amber for the grove. Carriers do not add weapons. |
+| PROPOSED | Build trials | Eight prebuilt combinations, B at selection | Use the selected survival duration. Prebuilt gear is retained. | No amber for the grove. The marshal does not add weapons. |
 | PROPOSED | The Last Crossing | C at selection, separate legacy rules and four test loadouts | Hold the ford for 90 s. | See the full [legacy rules](../MonoGame/CLASSIC.md). |
 | PROPOSED | Campaign | Branching world proposal | Final win condition and ending undecided. | Persistent and lost resources beyond the test are undecided. |
 
@@ -211,7 +211,7 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 | Status | Trial variation | Numbers | Action |
 |---|---|---|---|
 | PROPOSED | Ordinary levy | 76% raw multiplier. Up to 4 levy wind-ups at a time, one more every 3 minutes | From 9 tiles each footman heads for his own place around the hero, 2 tiles away. Together they close the circle. |
-| PROPOSED | Weapon carrier | Levy HP ×2.45 before rounding. Split Oak HP 176 Livonian or 206 Teutonic. Pace 5.2, full levy hit. | Larger silhouette with sword and gold marker. Elite drops and a weapon while slots remain. |
+| PROPOSED | Marshal with a weapon | A marshal's own values: HP × (0.55 + 0.2 per minute), blows × (0.65 + 0.05 per minute). At the start about 210 HP Livonian or 245 Teutonic, after ten minutes 980 or 1,135, before the stage scaling. Pace 4.6. The marshals of 4:00 and 7:00 are the same man, unless he is already there. | Sword on his back and gold marker. Elite drops, and a weapon while slots remain. |
 | PROPOSED | Spear | 1.24× approach speed at 4–7 tiles. Holds at 3–3.9 tiles, steps back below 3 | The spear turns into the thrust lane. He keeps you at the point of it. |
 | PROPOSED | Crossbow | Livonian pair at ±0.095 radians and 18 tiles/s. Teutonic single at 21.6 tiles/s. | Two lanes or one quick shot. Ground blocks bolts. Every half second he looks for a place 8–10 tiles away with a clear line, room around him, other soldiers in between and no second bow within 2 tiles. He shoots from there. Kept from it for 1.5 s, he shoots from where he is. Closer than 6 tiles he leaves. |
 | PROPOSED | Shield | Front arc of about 68° to each side. Turns 100° per second. Takes 60% less from the front, Teutonic 70%. 1.55 tiles of shove, 2.3 Teutonic | Arrows and thrusts stop at the shield. Bees, waves, fire and hexes pass. Stagger or ice opens it. He strikes only where he faces, and turns to screen a nearby crossbowman. |
@@ -522,12 +522,12 @@ Arrows spend bees. Hot wax bursts, poison spreads, and every third genuine poiso
 | Status | Resource or action | Amount or cost | When it applies |
 |---|---|---|---|
 | PROPOSED | Acorn XP | Per-enemy amount in unit table | Collected by proximity or the rake. Spend the current threshold and retain excess. |
-| PROPOSED | Next level | 8 × 1.25^(current level − 1) XP, rounded | Exponential growth is APPROVED (35), the numbers are not. 8, 10, 13, 16, 20, 24, 31, 38, 48, 60, 75, 93 and so on. Level 20 to 21 costs 555. Each level restores 2 HP. |
+| PROPOSED | Next level | 8 × 1.35^(current level − 1) XP, rounded | Exponential growth is APPROVED (35), steeper than in playtest 04 too (57), the numbers are not. 8, 11, 15, 20, 27, 36, 48, 65, 88, 119, 161, 217 and so on. Level 20 to 21 costs 2396. It was 1.25 before. Each level restores 2 HP. |
 | PROPOSED | Amber | 2 from an elite, otherwise 1 from every fifteenth soldier on average (`trial.amberOneIn`) | Heavy Purse adds 4 for an eligible marked elite. Collect to spend. What is left after the run is kept (APPROVED, 49). |
-| PROPOSED | Draft | One of three options | Links are fitted automatically to the named weapon. Run traits last through the road. |
+| PROPOSED | Draft | One of three options | Links are fitted automatically to the named weapon. A card says which other supports it rules out (APPROVED, 58). Run traits last through the road. |
 | PROPOSED | Redraw | First free per fight. Then 5 amber, and twice as much for each further one in the same choice: 5, 10, 20 | The draw is refused if the purse is too light. |
-| PROPOSED | Weapon | No amber price. Walk within 1.6 tiles. | Opens a choice of three random weapons the hero does not hold (three is APPROVED, 37). One must be taken, without redraw. Leave the drop on the ground to refuse. With four weapons, carriers and leftover drops give 5 amber. |
-| PROPOSED | Weapon carrier | First at 14 s. Subsequent interval 49–57 s. | Drops one weapon choice while a place is free. The test does not offer normal active-skill drafts. |
+| PROPOSED | Weapon | No amber price. Walk within 1.6 tiles. | Opens a choice of three random weapons the hero does not hold (three is APPROVED, 37). One must be taken, without redraw. Leave the drop on the ground to refuse. With four weapons, a leftover drop gives 5 amber. |
+| PROPOSED | Marshal with a weapon | First at 20 s, then 55 s after he last came, but never while he is still alive (`trial.marshal`) | That he is a strong unit who returns stronger is APPROVED (59), the numbers are not. He drops one weapon choice while a place is free, afterwards 5 amber and 1 more for each time he has come. |
 | PROPOSED | Rest | 30% maximum HP | End an intermediate road fight and continue. |
 | PROPOSED | Linen dressing | One reward choice for 15 HP | Conditional after the first room, once per fight, at up to 65% HP, eligible even levels 14–28. |
 | PROPOSED | Profile | All amber left at the end of a run | Also after a lost or abandoned run. Closing the game during a run loses it. Build trials bring none. |
@@ -539,13 +539,15 @@ Arrows spend bees. Hot wax bursts, poison spreads, and every third genuine poiso
 
 Ten candidate sites are sampled around each of seven landmarks. Nearby or overlapping placements are skipped. The game shuffles the following ten-entry reward bag separately at each landmark before omissions. Break a pot, crate or barrel by moving within 1.24 tiles with sight, or two tiles while dashing. Rewards are hidden until the object breaks.
 
+**On trial (PROPOSED):** every 8 s a new object appears out of sight, if fewer than six stand within 35 tiles. Its content is drawn from the same bag. `trial.boxes` in [balance.json](../MonoGame/Core/Oak/balance.json) holds the numbers, and 0 seconds switches it off. Before, a broken object never came back.
+
 | Status | Contents | Entries per bag | Effect |
 |---|---|---|---|
 | PROPOSED | Amber | 3 | 5 amber. |
 | PROPOSED | Rye bread | 2 | 18 HP before sickness, waits on the ground while health is full. |
 | PROPOSED | Acorns | 1 | 4 XP. |
 | PROPOSED | Empty | 2 | A frustrated shout sends an expanding ripple. Interrupt and daze visible foes for 132 ticks, bosses for 36. |
-| PROPOSED | Velnias’s rake | 2 | The spinning rake draws all acorns toward the hero for 168 ticks. |
+| PROPOSED | Velnias’s rake | 2 | The spinning rake calls all acorns for 6 s. On the screen they start at 2 tiles a second and gain speed up to 16, so one can watch them come (APPROVED, 56, the numbers are not). Those out of sight hurry to the edge first. |
 
 ### Run traits · PROPOSED
 
@@ -815,7 +817,7 @@ More enemies with every minute is APPROVED (36). The numbers are not. They are i
 | PROPOSED | Extra soldiers in a patrol | 2 per minute | 0 | 6 | 14 | 30 |
 | PROPOSED | Crowd on the map where both stop growing | 60 + 8 per minute | 60 | 84 | 116 | 180 |
 
-The reinforcement stream begins at 90 ticks. The crowd limit does not apply to commanders, the five base soldiers of a patrol or carriers. Playtest 02 grew only until its fourth minute: groups of 2 to 5, up to 6 or 7 extra soldiers, and a limit of 52 to 85. Its first fight at seed 5001 spawned 601 enemies. In the first check of the new schedule, with a hero who could not be hurt, 672 enemies came in the first fight. In the 15-minute fight 6,103 came, with at most 163 on the map at once.
+The reinforcement stream begins at 90 ticks. The crowd limit does not apply to commanders, the five base soldiers of a patrol or the marshal with a weapon. Playtest 02 grew only until its fourth minute: groups of 2 to 5, up to 6 or 7 extra soldiers, and a limit of 52 to 85. Its first fight at seed 5001 spawned 601 enemies. In the first check of the new schedule, with a hero who could not be hurt, 672 enemies came in the first fight. In the 15-minute fight 6,103 came, with at most 163 on the map at once.
 
 ## 8 · Campaign, bosses and event branches · PROPOSED
 

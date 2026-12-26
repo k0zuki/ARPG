@@ -25,6 +25,8 @@ public sealed class Drop(string kind, Vector2 at, int amount, int tick)
     public readonly int Amount = amount, Born = tick;
     public Vector2 P = at;
     public bool Flying;
+    // Since when the rake calls it. Out of sight this moves along with the clock.
+    public int Called;
     public bool Weapon => Kind == "weapon";
 }
 public record Cache(Vector2 P, int Kind, string Prize);
@@ -86,13 +88,23 @@ public sealed partial class Run
         }
         if (Hp >= MaxHp || Tick - oldest < 60) credit = 0;
     }
-    Random loot = null!;
+    Random loot = null!, stock = null!;
+    static readonly string[] Prizes = ["amber", "bread", "rake", "empty", "amber", "bread", "acorn", "empty", "rake", "amber"];
+    // A trial: broken boxes are replaced by new ones out of sight, so the forest never runs empty.
+    void Restock()
+    {
+        var b = T.Boxes;
+        if (b.Seconds <= 0 || Tick % Frames(b.Seconds) != 0 || Caches.Count(c => Dist(c.P, P) < b.Within) >= b.Near) return;
+        Nav.Fill(P);
+        var at = Nav.Spawn(P, stock.NextSingle() * MathF.Tau, 21 + stock.NextSingle() * 10);
+        if (!InView(at) && !Caches.Any(c => Dist(c.P, at) < 5)) Caches.Add(new(at, stock.Next(3), Prizes[stock.Next(Prizes.Length)]));
+    }
     void Scatter()
     {
         Drops.Clear(); Caches.Clear(); NoticeUntil = RakeUntil = credit = 0;
         oldest = newest = -60;
-        loot = new Random(Seed ^ (Room * 7039 + 48213));
-        string[] prizes = ["amber", "bread", "rake", "empty", "amber", "bread", "acorn", "empty", "rake", "amber"];
+        loot = new Random(Seed ^ (Room * 7039 + 48213)); stock = new Random(Seed ^ (Room * 9173 + 20611));
+        string[] prizes = [.. Prizes];
         for (int j = 0; j < Map.Sites.Length; j++)
         {
             loot.Shuffle(prizes);
@@ -105,6 +117,13 @@ public sealed partial class Run
             }
         }
     }
+    // How far a called acorn flies in one tick. Out of sight it hurries. Inside the screen it starts slowly, so one can watch it come.
+    float Raked(Drop d, float len)
+    {
+        var r = T.Rake;
+        if (len > r.Edge + 1) { d.Called = Tick; return Math.Min(len - r.Edge, Math.Max(.42f, len * .087f)); }
+        return Math.Min(r.Top, r.From + r.Gain * (Tick - d.Called) / 60) / 60;
+    }
     public void Notify(string msg) { Notice = msg; NoticeUntil = Tick + 130; }
     void Spoils(Soldier e)
     {
@@ -112,7 +131,7 @@ public sealed partial class Run
         int value = (e.Elite ? 2 : loot.Next(T.AmberOneIn) == 0 ? 1 : 0) + (N("57") && e.Elite && e.Mark > Tick ? 4 : 0);
         if (value > 0) Drops.Add(new("amber", Terrain.Slide(e.P, Dir(e.Id) * .7f, .12f), value, Tick));
         if (!e.Bearer || Showcase) return;
-        Drops.Add(Slots.Count < 4 ? new("weapon", e.P, 1, Tick) : new("amber", e.P, 5, Tick));
+        Drops.Add(Slots.Count < 4 ? new("weapon", e.P, 1, Tick) : new("amber", e.P, T.Marshal.Amber + T.Marshal.AmberPerVisit * Bearers, Tick));
     }
     void Break(Cache c)
     {
@@ -129,7 +148,7 @@ public sealed partial class Run
                 }
                 break;
             case "rake":
-                RakeUntil = Tick + 168; Cue("start"); Notify("Velnias’ rake   /   Every acorn in the forest.");
+                RakeUntil = Tick + Frames(T.Rake.Seconds); Cue("start"); Notify("Velnias’ rake   /   Every acorn in the forest.");
                 break;
             default:
                 Drops.Add(new(c.Prize, c.P, c.Prize switch { "bread" => 18, "amber" => 5, _ => 4 }, Tick));
@@ -142,6 +161,7 @@ public sealed partial class Run
     }
     void Gather()
     {
+        Restock();
         for (int i = Caches.Count - 1; i >= 0; i--)
         {
             var c = Caches[i]; if (Dist(P, c.P) > (Tick < DashEnd ? 2 : 1.24f) || !Terrain.Sight(P, c.P)) continue;
@@ -153,9 +173,10 @@ public sealed partial class Run
             if (Tick - d.Born < 10 || d.Kind == "bread" && Hp == MaxHp) continue;
             var diff = P - d.P; float len = diff.Length();
             bool raking = d.Kind == "acorn" && Tick < RakeUntil;
+            if (raking && d.Called == 0) d.Called = Tick;
             if (!d.Flying && !raking && len > (d.Weapon ? 1.6f : Stats.Reach)) continue;
             d.Flying = true;
-            float pull = raking ? Math.Max(.42f, len * .087f) : .29f;
+            float pull = d.Called > 0 ? Raked(d, len) : .29f;
             if (len > pull + .35f) { d.P += diff * (pull / len); continue; }
             Drops.RemoveAt(i);
             switch (d.Kind)

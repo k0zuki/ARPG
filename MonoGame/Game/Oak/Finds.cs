@@ -72,7 +72,7 @@ public sealed partial class CrossingGame
         }
         if (s.RakeUntil > s.Tick)
         {
-            float t = 1 - (s.RakeUntil - s.Tick) / 168f;
+            float t = 1 - (s.RakeUntil - s.Tick) / (float)Frames(T.Rake.Seconds);
             float swing = t * 5;
             float a = swing * MathF.Tau;
             var dir = Dir(a); var cross = Skuodas.Run.Cross(dir);

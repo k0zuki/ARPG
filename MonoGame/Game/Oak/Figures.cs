@@ -144,7 +144,7 @@ public sealed partial class CrossingGame
         var q = Feet(e.P); bool left = e.Face.X < 0; int side = left ? -1 : 1;
         if (e.Bearer)
         {
-            // The great sword on the back of a carrier. He has no drawing of his own yet.
+            // The great sword on the back of the marshal who carries a weapon.
             var hilt = q + new Vec(-side * 26, -70); var point = q + new Vec(side * 8, -14); var along = Unit(point - hilt); var across = Skuodas.Run.Cross(along);
             Line(hilt, point, Ink, 9); Line(hilt + along * 14, point, Sand, 5); Line(hilt, hilt + along * 14, Bronze, 5);
             Line(hilt + along * 14 - across * 10, hilt + along * 14 + across * 10, Gold, 5);

@@ -46,7 +46,8 @@ public sealed partial class CrossingGame
             "bow" => company == 0 ? "Two bolts fan out along the pale lanes. Stay in the gap or cross both lines early." : "The chalk mantles fire a single fast bolt. Cut across the lane after the aim settles.",
             "shield" => "The bright edge of his shield stops arrows and thrusts, and most of any blow from the front. He turns slowly. A Teutonic shield shoves farther.",
             "banner" => "Everyone within seven tiles of his cloth runs faster and is harder to stagger. He keeps behind them.",
-            "levy" => "Each footman heads for his own side of you, until the circle is closed. The one with a great sword on his back and a large gold mark above him holds a choice of weapons.",
+            "levy" => "Each footman heads for his own side of you, until the circle is closed.",
+            "marshal" => "An iron mace points down a single lane. Under a large gold mark he carries a choice of weapons, and each time he returns he is stronger.",
             _ => role.Cue
         }, 61, 420, 667, 1, Paper, 24);
         Label("Counterplay", 61, 480, Green);

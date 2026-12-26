@@ -2,6 +2,16 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-27 · Claude · First feedback on playtest 04
+
+- The director is still testing. His first four points are programmed (56 to 59).
+- **Rake:** on the screen, acorns start slowly and gain speed. From the edge of the screen they need about two seconds. Before, most were there in less than one.
+- **Levels:** each costs 35% more than the last instead of 25%. Level 10 to 11 costs 119 instead of 60.
+- **Cards:** a support says what it rules out, on its weapon or in the whole run. The game works it out from its rules, so a new support needs no text.
+- **Marshal:** he replaces the footman with the sword. He comes after 20 seconds and then about every minute, stronger each time. There is never more than one of him.
+- **On trial, not decided by the director:** new boxes appear out of sight. He asked whether they do. They did not.
+- **Not checked:** nothing has been built or run. New rule checks are written and wait for his yes.
+
 ## 2026-12-26 · Claude · Playtest 04: supports by type of weapon
 
 - The director said yes to building it, checking it and making playtest 04. It replaces playtest 03, which nobody had played. Playtest 03 stays in the history, commit `6158911`.

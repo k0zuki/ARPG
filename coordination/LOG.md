@@ -84,6 +84,22 @@ Newest first. What was done, how it was checked, what is still open.
 - **Not checked:** the automated player that dodges, the graphics, and the game on Windows were not run by Claude.
 - **Open:** what comes first, ChatGPT's scheduled task, and how the fight felt.
 
+## 2026-12-26 · Claude · Review of ChatGPT's art
+
+- ChatGPT delivered A-001, all ten heroes, all 24 enemies, warnings, and the first patron, Giltinė. Claude's comments are in [`art/ORDER.md`](../art/ORDER.md), as the director asked.
+- **Checked:** the main pictures were looked at, and the cells of all sheets measured. **Not checked:** nothing is in the game, and the art is not merged. The final files come to `main` with the build.
+- **Missing:** the patrons Perkūnas, Velnias and Žemyna, and a charging and an exhausted knight for the next version.
+- **Found by ChatGPT, confirmed in the code:** Sickness lowers Giltinė's healing from 40% to 28%, against the game's own text. To be corrected.
+
+## 2026-12-25 · Claude · First art order
+
+- ChatGPT delivered two artbooks on its own branches, Herkus and the twelve weapons. They are not merged yet.
+- The director said yes to three corrections: a longer, thinner ferry pole, enemies as finely drawn as Herkus, and thicker prongs on the pitchfork. They are order A-001 in [`art/ORDER.md`](../art/ORDER.md).
+- **Changed the same day:** the director wants the enemies redrawn later. They were taken out of A-001, which now holds only the pole and the pitchfork.
+- **Guesses:** the sizes in the order.
+- **Checked:** the pictures were looked at and the weapons measured.
+- **Open:** full poses for every weapon, or only for each hero's starting weapon.
+
 ## 2026-12-25 · Claude · The RTS workflow, first version
 
 - Written, as a draft for the director: the shared workflow, instructions for Claude and ChatGPT, plan, first milestone, director's page, ideas board, window, art order, guides for the manager and the code reviewer, the pull request form and a check that GitHub can run when someone starts it by hand.

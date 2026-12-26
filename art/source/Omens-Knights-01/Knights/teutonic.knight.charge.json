@@ -1,0 +1,247 @@
+{
+  "id": "teutonic.knight.charge",
+  "status": "PROPOSED",
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "facing": "right",
+  "hz": 60,
+  "frames": [
+    {
+      "name": "Lower blade",
+      "rect": [
+        0,
+        0,
+        160,
+        112
+      ],
+      "points": {
+        "farFoot": [
+          76,
+          96
+        ],
+        "nearFoot": [
+          49,
+          96
+        ],
+        "brow": [
+          72,
+          49
+        ],
+        "point": [
+          131,
+          78
+        ],
+        "guard": [
+          85,
+          73
+        ],
+        "rear": [
+          71,
+          71
+        ],
+        "front": [
+          80,
+          72
+        ]
+      }
+    },
+    {
+      "name": "Reach",
+      "rect": [
+        160,
+        0,
+        160,
+        112
+      ],
+      "points": {
+        "farFoot": [
+          44,
+          93
+        ],
+        "nearFoot": [
+          80,
+          96
+        ],
+        "brow": [
+          83,
+          50
+        ],
+        "point": [
+          144,
+          67
+        ],
+        "guard": [
+          98,
+          70
+        ],
+        "rear": [
+          84,
+          71
+        ],
+        "front": [
+          93,
+          70
+        ]
+      }
+    },
+    {
+      "name": "Drive",
+      "rect": [
+        320,
+        0,
+        160,
+        112
+      ],
+      "points": {
+        "farFoot": [
+          79,
+          90
+        ],
+        "nearFoot": [
+          54,
+          96
+        ],
+        "brow": [
+          82,
+          47
+        ],
+        "point": [
+          141,
+          66
+        ],
+        "guard": [
+          95,
+          68
+        ],
+        "rear": [
+          81,
+          69
+        ],
+        "front": [
+          90,
+          69
+        ]
+      }
+    },
+    {
+      "name": "Spent · breathe in",
+      "rect": [
+        480,
+        0,
+        160,
+        112
+      ],
+      "points": {
+        "farFoot": [
+          76,
+          96
+        ],
+        "nearFoot": [
+          47,
+          95
+        ],
+        "brow": [
+          77,
+          61
+        ],
+        "point": [
+          96,
+          96
+        ],
+        "guard": [
+          96,
+          69
+        ],
+        "rear": [
+          96,
+          55
+        ],
+        "front": [
+          96,
+          63
+        ]
+      }
+    },
+    {
+      "name": "Spent · sag",
+      "rect": [
+        640,
+        0,
+        160,
+        112
+      ],
+      "points": {
+        "farFoot": [
+          76,
+          96
+        ],
+        "nearFoot": [
+          47,
+          95
+        ],
+        "brow": [
+          79,
+          66
+        ],
+        "point": [
+          96,
+          96
+        ],
+        "guard": [
+          96,
+          69
+        ],
+        "rear": [
+          96,
+          55
+        ],
+        "front": [
+          96,
+          63
+        ]
+      }
+    }
+  ],
+  "play": {
+    "warning": {
+      "frames": [
+        0
+      ],
+      "ticks": [
+        66
+      ]
+    },
+    "run": {
+      "frames": [
+        1,
+        2
+      ],
+      "ticks": [
+        5,
+        5
+      ],
+      "loop": true,
+      "capTicks": 40
+    },
+    "spent": {
+      "frames": [
+        3,
+        4
+      ],
+      "ticks": [
+        15,
+        15
+      ],
+      "loop": true,
+      "capTicks": 90,
+      "wallCapTicks": 120
+    },
+    "close": "Retain existing overhead cut."
+  }
+}

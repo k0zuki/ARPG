@@ -1,0 +1,73 @@
+{
+  "order": null,
+  "delivery": "Omens-Knights-01",
+  "status": "PROPOSED",
+  "base": "1d984da33584f8f2913bcc65489df0456dff43f4",
+  "brief": "art/ORDER.md • Second review of 26 December, two comments",
+  "references": {
+    "Roster-B-02": "9155f21e8840922139d263139e21aca7d61e2f7c",
+    "A-002": "d3e94dfb78745103b0ab6f52aa30a28833eb3341",
+    "A-002-Weld": "8c542708dfc5a1029239b019d76d519587955954"
+  },
+  "review": "art/concepts/Omens-Knights-01/Boards/README.md",
+  "scope": "Use the Omens full, figure and gear rows for all ten heroes, both Omens icons and the two A-002 knight recovery pairs from this delivery. Retain the A-002 idle toss, warning lane and all unrelated assets.",
+  "items": [
+    {
+      "file": "Boards/Comparison.png",
+      "status": "PROPOSED",
+      "subject": "Omens and the winded knights",
+      "view": "Comparison",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Staged comparison. See Boards/README.md for scope and playback.",
+      "sha256": "b16e2c7d9e19b86cfc358df16de0740b75a830ef943170c9e55d4693aef96bd0"
+    },
+    {
+      "file": "Boards/Motion.gif",
+      "status": "PROPOSED",
+      "subject": "Omens and the winded knights",
+      "view": "Motion",
+      "size": [
+        780,
+        450
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Staged comparison. See Boards/README.md for scope and playback.",
+      "sha256": "da21c0963d9e2af1dd94b0e605d44b5ea27b4d02202d8f6e82ef8b81d772fc80"
+    },
+    {
+      "file": "Boards/Omens.png",
+      "status": "PROPOSED",
+      "subject": "Omens and the winded knights",
+      "view": "Omens",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Staged comparison. See Boards/README.md for scope and playback.",
+      "sha256": "c11a9d4454ee82559284084fe02107327b75adbd5048e4cb855613c4b3d8ca7a"
+    },
+    {
+      "file": "Boards/README.md",
+      "status": "PROPOSED",
+      "subject": "Omens and the winded knights",
+      "view": "README",
+      "size": null,
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Staged comparison. See Boards/README.md for scope and playback.",
+      "sha256": "7b5a17b5d661a87984a0be299515a51876f526894611cc579097a025635c4fa5"
+    }
+  ],
+  "decision": {
+    "status": "APPROVED",
+    "item": "Integrate both reviewed fixes in the next build. Final visual sign-off remains pending in game."
+  }
+}

@@ -31,7 +31,7 @@ It is played in English, with Lithuanian names and letters. ✔
 | **The road** | Four fights of 4 minutes, with rests | Survive all four |
 | **Build trials** | As above | Try eight prepared builds. No lasting reward |
 
-The long fight is the next playtest. ✔ It is programmed, but not built or tried yet.
+The long fight is the next playtest. ✔ It is in playtest 04. Nobody has played it yet.
 
 1. Choose a hero, and perhaps a patron god. ✔ The choice of patron is easy to see. ◇ the details
 2. Fight, collect acorns and choose one of three gifts at each level. ◇ Each level needs much more experience than the last. ✔

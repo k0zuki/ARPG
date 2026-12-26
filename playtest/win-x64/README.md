@@ -1,4 +1,4 @@
-# VELNIO NEŠTI  /  Forest near Skuodas · Playtest 03
+# VELNIO NEŠTI  /  Forest near Skuodas · Playtest 04
 
 **PROPOSED** · The numbers and rules below describe this playable experiment.
 
@@ -22,7 +22,7 @@ Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself 
 | Heroes | B | Try eight prebuilt combinations. Left / right selects one. Enter starts. These runs bring no amber home. |
 | Heroes | T | Open the sacred grove. Point with the mouse or arrows. Click or Enter learns the whole road to a step, or gives a learned step back. In an empty tree, choose one of six gates to begin at. X clears the tree. H changes mastery after the first earned point. G opens the patron screen. Browse with arrows and press Enter to select. |
 | Heroes | J | Study the four factions. Up / down changes faction. Left / right changes rank. Tab opens the arsenal. |
-| Arsenal | Left / right, up / down | Compare skills and supports. The hint tests the skill alone, without talents or another source. |
+| Arsenal | Left / right, up / down | Compare skills and supports. The hint says whether a support fits the skill, fits with help from another support or weapon, or does not fit. Talents are not counted. |
 | Heroes | C | Play the original 90-second prototype. Press Tab from its loadout menu to return. See CLASSIC.md. |
 | Combat | WASD or arrows | Move. Skills aim and fire automatically. Spear Thrust follows movement when a target is in that lane, then falls back to a nearby foe. |
 | Combat | Space | Break Away moves five tiles on a seven-second cooldown. Trees and deep water stop a dash. |
@@ -39,7 +39,7 @@ Mouse selection and basic gamepad controls are included. Keyboard is the tested 
 
 ## Building strength
 
-Each hero starts with their own weapon. In normal runs, hunt the footmen with a great sword on their back and a large gold mark above them. Walk close to the drop and choose one of three weapons you do not have. Leave it on the ground if you want none. New active weapons only come from carriers. Four weapons fit. Each holds up to five links. A support may be fitted once across all weapons. The resolver applies conversion before checking requirements and rejects changes that would disable another link.
+Each hero starts with their own weapon. In normal runs, hunt the footmen with a great sword on their back and a large gold mark above them. Walk close to the drop and choose one of three weapons you do not have. Leave it on the ground if you want none. New active weapons only come from carriers. Four weapons fit. Each holds up to five links. A support may be fitted once across all weapons. Only supports that fit a weapon you carry are offered, each for one named weapon. The resolver applies conversion before checking requirements and rejects changes that would disable another link.
 
 Gather acorns to earn experience. Eight XP earn the first choice, and every following level costs 25% more. There are more enemies with every minute, through all four fights of the road. Each level restores 2 HP. Pick a compatible link or a run trait. General lifesteal grants 0.5% per rank from primary damage after defences, ignoring overkill, ailments and repeat fire ticks. It accumulates fractions and caps recovery at two HP per rolling second. P shows current rates and HP stolen.
 

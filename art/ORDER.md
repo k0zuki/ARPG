@@ -16,11 +16,11 @@ The director answered Claude's comments on 26 December 2026. Sizes and details a
    - One warning pose with the sword lowered, two running poses, two exhausted poses.
    - A warning lane 10 tiles long and 1.15 tiles to each side, in the style of your marshal lane.
    - Keep the overhead cut, he still uses it up close.
-2. **Both priests: a prayer that heals everyone around them.** The director's idea. It replaces the thread to one patient. The exact rule is being worked out in pull request 3.
-   - A prayer that loops without a jump and looks clearly different from the rebuke, for example with both arms raised.
-   - One short pose for a prayer that is broken off.
-   - A small mark for each soldier who is being healed. It must stay quiet when ten of them have it.
-   - Do not draw the healing circle yet. The game draws a plain one until its size is settled.
+2. **Both priests: a prayer that heals everyone around them.** The director's idea. It replaces the thread to one patient. In pull request 3 he kneels and stays in place. A circle opens around him within 1 second, and everyone wounded of his own Order inside it is healed. Any hit by a weapon breaks the prayer, and so do stagger and ice. Then he cannot pray for 4 seconds.
+   - A kneeling prayer that loops without a jump, because it can last long. It must look clearly different from the rebuke, for example with both arms raised.
+   - One short pose for a prayer that is broken off by a hit.
+   - A small mark for each soldier who is being healed. It shows for as long as he is being healed, so it must stay quiet when ten of them have it.
+   - Do not draw the healing circle yet. Its size is still a guess: 4.5 tiles from the Livonian priest and 6 from the Teutonic one, 144 and 192 pixels. The game draws a plain ring for now.
 3. **Both priests: a new book.** The director agreed. A white cross on red looks like a first-aid box. Dark leather with a metal clasp, in all their poses.
 4. **Skirgaila: patterned cloth instead of plain red.** The director's idea: a folk-textured pattern in different colours, so that he does not get lost among the red Livonians.
    - **First only one sample:** his standing pose with two or three colour choices, each at real size among Livonians and among Teutons, by day and in rain. The other poses, the painting and the portraits follow after the director has chosen.

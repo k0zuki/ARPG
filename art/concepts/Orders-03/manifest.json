@@ -1,0 +1,184 @@
+{
+  "order": "Orders-03",
+  "base": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "status": "PROPOSED",
+  "scale": "B, native screen pixels at 1280 × 720",
+  "source": [
+    "Direct request for crossbowmen, brother knights and standard bearers with unique faces and shared role profiles",
+    "Orders-02 at 4951ddd88b4de34fdd3d56b775be7dece0cd5d2b for the previous infantry",
+    "docs/GAME_DESIGN.md",
+    "docs/ART_DIRECTION.md",
+    "MonoGame/Core/Oak/Ranks.cs for the repeated cut, bolt count and independent rally signal",
+    "Roster-B-02 at 9155f21e8840922139d263139e21aca7d61e2f7c for the scale comparison",
+    "Split Oak forest study for terrain"
+  ],
+  "method": "Original pixel drawings and staged board layouts. No text-to-image prompt.",
+  "items": [
+    {
+      "file": "Boards/Faces.png",
+      "subject": "Infantry of both Orders",
+      "view": "All six face details and complete figures",
+      "size": [
+        1788,
+        1274
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "276681a71ab0bcfa910d27c016000bd000662933e57baefffc34027105d12211"
+    },
+    {
+      "file": "Boards/Ranks.png",
+      "subject": "Infantry of both Orders",
+      "view": "All six roles per Order at double and native scale",
+      "size": [
+        1280,
+        1450
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "3b1f6249859c458eed82680cbc7ae8813b57dd365b78526c22ec17ee7db7d182"
+    },
+    {
+      "file": "Boards/Rally.png",
+      "subject": "Infantry of both Orders",
+      "view": "Rally in five poses, both Orders",
+      "size": [
+        1480,
+        1004
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "fbede082c17d355590ba78799a8daee9d4b312650e2d4d60053cd44b35967771"
+    },
+    {
+      "file": "Boards/Livonian.png",
+      "subject": "Infantry of both Orders",
+      "view": "Livonian patrol, 32 soldiers at 1× in night rain",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "88a1068f46e143ae31d05154bee7de5d6b9158f3acdb70f1f813e223fdbff9db"
+    },
+    {
+      "file": "Boards/Teutonic.png",
+      "subject": "Infantry of both Orders",
+      "view": "Teutonic patrol, 32 soldiers at 1× in night rain",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "9744aec81001406cea719d2fc7a61ef89f87d18207f8c9a62322255e8699b7df"
+    },
+    {
+      "file": "Boards/Single.gif",
+      "subject": "Infantry of both Orders",
+      "view": "Single Order by map study, 8.4 seconds, 20 fps at 1×",
+      "size": [
+        600,
+        320
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "fef5c1d8ce74e4529eeffefdc71525089e52df09008a2511942e5feef9c1840c"
+    },
+    {
+      "file": "Boards/Orders.png",
+      "subject": "Infantry of both Orders",
+      "view": "Faction and role comparison at 3×",
+      "size": [
+        2136,
+        1676
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "9686f1f757904c70c43d826648dbade389e13e5c2ccca9002e31db60252023bf"
+    },
+    {
+      "file": "Boards/Actions.png",
+      "subject": "Infantry of both Orders",
+      "view": "Attack poses at 1×",
+      "size": [
+        1490,
+        894
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "dae1bf2e8d6919816e3b05c848ea08eeea0e6898d71fae8a86b462e89c477b4d"
+    },
+    {
+      "file": "Boards/Field.png",
+      "subject": "Infantry of both Orders",
+      "view": "Four native crops including a greyscale check",
+      "size": [
+        1280,
+        852
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "03434840338edb02e3e5fcce57c9e3ab686b3851af9adeed0ea19453dd43cd3d"
+    },
+    {
+      "file": "Boards/Day.png",
+      "subject": "Infantry of both Orders",
+      "view": "Split Oak day, six soldiers and Herkus at 1×",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "946c2c83c4ed4f209c90b3501b124045bf57495bfc3e1603c041ed851273e830"
+    },
+    {
+      "file": "Boards/Rain.png",
+      "subject": "Infantry of both Orders",
+      "view": "Split Oak night, 32 soldiers in simulated rain and Herkus at 1×",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "644933083f408d5d76c13e32f0d7d63ad59a7dc0e202b484248630d40c2f6ad2"
+    },
+    {
+      "file": "Boards/Approach.gif",
+      "subject": "Infantry of both Orders",
+      "view": "8.4-second preview at 20 fps, day and night, 1× crop",
+      "size": [
+        600,
+        320
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "ba1246b1c46f195c73343a44236af0c481306125ada3627c0f280036c32442d5"
+    },
+    {
+      "file": "README.md",
+      "subject": "Infantry of both Orders",
+      "view": "Review notes and handover",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Direct art request, independent of A-001.",
+      "prompt": null,
+      "sha256": "a369824a2add8c45d725086fc0897af8c335f0f17dc7af6964c682ca5999b6e7"
+    }
+  ]
+}

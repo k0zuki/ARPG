@@ -1,0 +1,202 @@
+{
+  "order": "Orders-03",
+  "base": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "status": "PROPOSED",
+  "scale": "B, native screen pixels at 1280 × 720",
+  "source": [
+    "Direct request for crossbowmen, brother knights and standard bearers with unique faces and shared role profiles",
+    "Orders-02 at 4951ddd88b4de34fdd3d56b775be7dece0cd5d2b for the previous infantry",
+    "docs/GAME_DESIGN.md",
+    "docs/ART_DIRECTION.md",
+    "MonoGame/Core/Oak/Ranks.cs for the repeated cut, bolt count and independent rally signal",
+    "Roster-B-02 at 9155f21e8840922139d263139e21aca7d61e2f7c for the scale comparison",
+    "Split Oak forest study for terrain"
+  ],
+  "method": "Original pixel drawings and staged board layouts. No text-to-image prompt.",
+  "items": [
+    {
+      "file": "Gameplay/livonian.bow.png",
+      "subject": "Livonian Order · Crossbowman",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Crossbow against live hit effects.",
+      "prompt": null,
+      "sha256": "0252b3863dc98962321aef0c421699c46553a1630618ca974b918940cb3681c7"
+    },
+    {
+      "file": "Gameplay/livonian.bow.json",
+      "subject": "Livonian Order · Crossbowman",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "6c8ea41fadb14e1db60fe2e05814ae78a97fee50270afa7f89bdb663f291ad45"
+    },
+    {
+      "file": "Gameplay/livonian.knight.png",
+      "subject": "Livonian Order · Brother knight",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Long sword against live hit effects.",
+      "prompt": null,
+      "sha256": "0b555309b2f26167ffacf5c0286e8ae383d0e801c9e56b51fb75cd573db129ff"
+    },
+    {
+      "file": "Gameplay/livonian.knight.json",
+      "subject": "Livonian Order · Brother knight",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "d72a45249141ad4335c6c839cfa271ce1961cd4ed534650c716f33468d246ace"
+    },
+    {
+      "file": "Gameplay/livonian.banner.png",
+      "subject": "Livonian Order · Standard bearer",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Standard staff against live hit effects.",
+      "prompt": null,
+      "sha256": "47774ddfd727243617abbb42418da8575719ce8468ac7664323d32071ab4e491"
+    },
+    {
+      "file": "Gameplay/livonian.banner.json",
+      "subject": "Livonian Order · Standard bearer",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "d4e7833bf0433a9970f7cb3097c93751fd894c1847ac50860f1493dd499a7acb"
+    },
+    {
+      "file": "Gameplay/teutonic.bow.png",
+      "subject": "Teutonic Crusaders · Crossbowman",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Crossbow against live hit effects.",
+      "prompt": null,
+      "sha256": "4fde0ff1af08c9e7710872bec9b8ab9a5dc37ac971fceaeebe436d8fcd2c2170"
+    },
+    {
+      "file": "Gameplay/teutonic.bow.json",
+      "subject": "Teutonic Crusaders · Crossbowman",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "0d569e4be4b1ebcdd74871d85e85b68d0fa3d19e8fec1fc27709d4a5047750c2"
+    },
+    {
+      "file": "Gameplay/teutonic.knight.png",
+      "subject": "Teutonic Crusaders · Brother knight",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Long sword against live hit effects.",
+      "prompt": null,
+      "sha256": "9d827278808c5e4f1a809fcb8dcd139311aed164b7162904f2928fc0d9d563ee"
+    },
+    {
+      "file": "Gameplay/teutonic.knight.json",
+      "subject": "Teutonic Crusaders · Brother knight",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "0fabb2c3b7f3b859d20c104f8265539711dc877031396e41da1555a7730f7cfd"
+    },
+    {
+      "file": "Gameplay/teutonic.banner.png",
+      "subject": "Teutonic Crusaders · Standard bearer",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Standard staff against live hit effects.",
+      "prompt": null,
+      "sha256": "13a38298a61f23bcd30fa4000eea2c5335d671e8211d7940bbf5c8c8724d8067"
+    },
+    {
+      "file": "Gameplay/teutonic.banner.json",
+      "subject": "Teutonic Crusaders · Standard bearer",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "b5dda502934828cde865682c42d9fdb32ba1a59195a17cf65e7413b8d029a2da"
+    },
+    {
+      "file": "Signals/livonian.banner.rally.png",
+      "subject": "Livonian Order · Standard bearer",
+      "view": "Five-pose supplementary rally, right facing",
+      "size": [
+        800,
+        112
+      ],
+      "status": "PROPOSED",
+      "notes": "Optional. Use the combat warning whenever staff strike and rally overlap.",
+      "prompt": null,
+      "sha256": "9c68d52bc5b1aad49502ec1bb53a2e5599e06adbdaeb903516125ac360741b42"
+    },
+    {
+      "file": "Signals/livonian.banner.rally.json",
+      "subject": "Livonian Order · Standard bearer",
+      "view": "Rally positions, markers and proposed timing",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview intervals in milliseconds and 38 ticks divided across the gesture.",
+      "prompt": null,
+      "sha256": "5f6803fc8ec4ef7eb70c03410499f5c1f279990ed875c7a68a540c45bfd64c0a"
+    },
+    {
+      "file": "Signals/teutonic.banner.rally.png",
+      "subject": "Teutonic Crusaders · Standard bearer",
+      "view": "Five-pose supplementary rally, right facing",
+      "size": [
+        800,
+        112
+      ],
+      "status": "PROPOSED",
+      "notes": "Optional. Use the combat warning whenever staff strike and rally overlap.",
+      "prompt": null,
+      "sha256": "c1bc7275d9c86f404386c086f89d15681f4dcb98d7301fa3feea24f54299b984"
+    },
+    {
+      "file": "Signals/teutonic.banner.rally.json",
+      "subject": "Teutonic Crusaders · Standard bearer",
+      "view": "Rally positions, markers and proposed timing",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview intervals in milliseconds and 38 ticks divided across the gesture.",
+      "prompt": null,
+      "sha256": "0924d5a024ad40a6f929b934298bc317c7f8fb7641891c56cc333fc2a63d4aad"
+    }
+  ]
+}

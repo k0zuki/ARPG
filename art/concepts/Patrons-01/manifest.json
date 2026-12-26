@@ -1,0 +1,113 @@
+{
+  "order": "Patrons-01",
+  "brief": "art/ORDER.md • The three patrons that are missing",
+  "base": "170b3155c4fa895b22c0fb593cd0780c31da69d2",
+  "status": "PROPOSED",
+  "references": {
+    "A-002-Weld": "8c542708dfc5a1029239b019d76d519587955954"
+  },
+  "review": "art/concepts/Patrons-01/README.md",
+  "assets": "art/source/Patrons-01/manifest.json",
+  "items": [
+    {
+      "file": "Boards/Choice.png",
+      "subject": "The four patrons",
+      "status": "PROPOSED",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "e2480353e0e3cd9f7324dc7613eed82ebb22a8ba0566fd6790703eddf84346e4",
+      "prompt": null,
+      "view": "Five-row menu proof",
+      "notes": "Review layout only. Native 64 px cards on a 1280 × 720 canvas. Uses the trial mechanics, with wording differences documented in README.md.",
+      "background": "MonoGame/Game/Assets/Oak/grove.png at base"
+    },
+    {
+      "file": "Boards/Giltine.png",
+      "subject": "Giltinė",
+      "status": "PROPOSED",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "cd3073e0e799edf06e1ea6aef967aca560093796becb6668de22b02e733a4a9c",
+      "prompt": null,
+      "view": "Wide portrait with proposed inspection text",
+      "notes": "Review layout only. Native 64 px cards on a 1280 × 720 canvas. Uses the trial mechanics, with wording differences documented in README.md."
+    },
+    {
+      "file": "Boards/Patrons.png",
+      "subject": "The four patrons",
+      "status": "PROPOSED",
+      "size": [
+        2080,
+        1300
+      ],
+      "sha256": "57baef6b9e458fac27a83e881835d7b2fdace5b245c6cae64466b98de664994f",
+      "prompt": null,
+      "view": "Whole figures side by side",
+      "notes": "Same frame and scale for each upright. Giltinė comes from A-002-Weld."
+    },
+    {
+      "file": "Boards/Perkunas.png",
+      "subject": "Perkūnas",
+      "status": "PROPOSED",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "ad725b11173e0cd43ca62fe9b6431d57df278804a982612e8640e97bcb5963ff",
+      "prompt": null,
+      "view": "Wide portrait with proposed inspection text",
+      "notes": "Review layout only. Native 64 px cards on a 1280 × 720 canvas. Uses the trial mechanics, with wording differences documented in README.md."
+    },
+    {
+      "file": "Boards/Velnias.png",
+      "subject": "Velnias",
+      "status": "PROPOSED",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "d53153679fe8bc39e7e9d219b3d23bc45ab419f1eea7d89acb26f5815ac84be3",
+      "prompt": null,
+      "view": "Wide portrait with proposed inspection text",
+      "notes": "Review layout only. Native 64 px cards on a 1280 × 720 canvas. Uses the trial mechanics, with wording differences documented in README.md."
+    },
+    {
+      "file": "Boards/Zemyna.png",
+      "subject": "Žemyna",
+      "status": "PROPOSED",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "b5cf5fd706e434b2946989849dce1385865129f36b95ece20e10dfb4a5033e6b",
+      "prompt": null,
+      "view": "Wide portrait with proposed inspection text",
+      "notes": "Review layout only. Native 64 px cards on a 1280 × 720 canvas. Uses the trial mechanics, with wording differences documented in README.md."
+    },
+    {
+      "file": "Patrons.pdf",
+      "subject": "The four patrons",
+      "status": "PROPOSED",
+      "size": null,
+      "sha256": "ee63c4cbba49ae3207fe506cb98f11ffa62912a6a86360f484c34725c85cf1c3",
+      "prompt": null,
+      "view": "Linked artbook",
+      "notes": "Includes the six boards and eight clean paintings, with Giltinė from A-002-Weld. Choose a patron on the cover, then select the large illustration to cycle views.",
+      "pages": 14
+    },
+    {
+      "file": "README.md",
+      "subject": "The four patrons",
+      "status": "PROPOSED",
+      "size": null,
+      "sha256": "302ea609ee062bdc6ef1f93a6ae050b38288c0deca9407cb1b79205d5393217b",
+      "prompt": null,
+      "view": "Review and integration notes",
+      "notes": "Positions, reading order, provenance and open menu copy questions."
+    }
+  ]
+}

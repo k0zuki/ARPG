@@ -1,0 +1,314 @@
+{
+  "order": "Enemy-Review",
+  "status": "PROPOSED",
+  "base": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "source": [
+    {
+      "pack": "Orders-02",
+      "sha": "4951ddd88b4de34fdd3d56b775be7dece0cd5d2b"
+    },
+    {
+      "pack": "Orders-03",
+      "sha": "abc3b1576c5687e5c74fb77fb1cc0c32727cf4ee"
+    },
+    {
+      "pack": "Orders-04C",
+      "sha": "b7bf9583d23fa747203d2ec0b9d83f2c33336912"
+    },
+    {
+      "pack": "Night-01",
+      "sha": "d838fb6dc5b034bad7cd1fc9692face9e1dbd510"
+    },
+    {
+      "pack": "Plague-01",
+      "sha": "650587a7451a2f811f0847b661c9b95cf14a7f6f"
+    },
+    {
+      "pack": "Roster-B-02",
+      "sha": "9155f21e8840922139d263139e21aca7d61e2f7c"
+    }
+  ],
+  "scale": "One source pixel per final display pixel for the B artwork on a 1280 × 720 frame.",
+  "items": [
+    {
+      "file": "README.md",
+      "status": "PROPOSED",
+      "subject": "Five priorities and the complete enemy register",
+      "view": "Review",
+      "size": null,
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "9b14bade45226fdb4a687210f30d5093784cb8e8de7fd704a499846337b1bc8c"
+    },
+    {
+      "file": "measurements.csv",
+      "status": "PROPOSED",
+      "subject": "Per-type measurements of scale, timing, overlap and bar placement",
+      "view": "Data",
+      "size": null,
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "c0a669941fffd7516c0c62292577b0db9206c6577e753dbc95ba1ece7a646a25"
+    },
+    {
+      "file": "Boards/Bars.png",
+      "status": "PROPOSED",
+      "subject": "Projected trial bars and a fixed height for the B sheets",
+      "view": "Comparison board",
+      "size": [
+        1280,
+        842
+      ],
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "85f41711f6f4c191db5a1c6e6d0e2fec1f389ce927f45ffb85b99679fa70f78b"
+    },
+    {
+      "file": "Boards/Command.png",
+      "status": "PROPOSED",
+      "subject": "The standard, knight, grand master and marshal in both Orders",
+      "view": "Comparison board",
+      "size": [
+        1280,
+        986
+      ],
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "649b58d4356e81d2152f02757d3d415ff74690069704bf83114011348c464317"
+    },
+    {
+      "file": "Boards/Crowded.png",
+      "status": "PROPOSED",
+      "subject": "24 enemy warnings in a fixed Livonian crowd",
+      "view": "Comparison board",
+      "size": [
+        1280,
+        1290
+      ],
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "688a040130c48121e819dddfe1fff4f899e6505278c5e699fef8aa25581f50f1"
+    },
+    {
+      "file": "Boards/Heroes.png",
+      "status": "PROPOSED",
+      "subject": "Ten heroes in a night crowd with rain",
+      "view": "Comparison board",
+      "size": [
+        1280,
+        1106
+      ],
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "47d834700ac7eccc3bd166386af48e27440a8a54326d3d71489a685d7ae1ca6f"
+    },
+    {
+      "file": "Boards/Hold.png",
+      "status": "PROPOSED",
+      "subject": "Final warning poses of all enemies",
+      "view": "Comparison board",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "1783379560fb4cbc4a94ddb7fcff5893de704350791ccca4b5a3b344a47bf476"
+    },
+    {
+      "file": "Boards/Individual.png",
+      "status": "PROPOSED",
+      "subject": "Rest, final warning and release for 24 enemies",
+      "view": "Comparison board",
+      "size": [
+        1280,
+        1366
+      ],
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "95e5863384017883df34d6951544a4a389cdbf9bb7f3bb703924ce70f017d714"
+    },
+    {
+      "file": "Boards/Low.png",
+      "status": "PROPOSED",
+      "subject": "Coverage of the two spear tips, Kaukas and Žaltys",
+      "view": "Comparison board",
+      "size": [
+        1280,
+        943
+      ],
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "41544baa0b3064a5d979cdf1f47e846069277abedda4b369a1c33032817d818f"
+    },
+    {
+      "file": "Boards/Open.png",
+      "status": "PROPOSED",
+      "subject": "The same 24 warnings in open ranks",
+      "view": "Comparison board",
+      "size": [
+        1280,
+        1290
+      ],
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "2edde44363f2b81122773167f13cab81454bfb20801a0d47ebb92c6e1da235b9"
+    },
+    {
+      "file": "Boards/Release.png",
+      "status": "PROPOSED",
+      "subject": "All 24 release poses",
+      "view": "Comparison board",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "7bc93981b8471f8cecebf1469860384678e1b2e2d1e841deb7a4b07c77d0bfff"
+    },
+    {
+      "file": "Boards/Rest.png",
+      "status": "PROPOSED",
+      "subject": "All 24 idle poses",
+      "view": "Comparison board",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "c2ff400147faa97301b0828b1b8aaabc29893f17cd84f5c110f20bc329d7b558"
+    },
+    {
+      "file": "Boards/Scale.png",
+      "status": "PROPOSED",
+      "subject": "Trial base atlas and new B sheets at displayed scale",
+      "view": "Comparison board",
+      "size": [
+        1280,
+        1094
+      ],
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "89ddb69b6b5f5695845d5ea8365faacd9f0b5a0bfcecad17b60b079136214dd7"
+    },
+    {
+      "file": "Boards/Signals.png",
+      "status": "PROPOSED",
+      "subject": "Priests, standard bearers and shield bearers before contact",
+      "view": "Comparison board",
+      "size": [
+        1280,
+        946
+      ],
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "aa39a403b340145d7f67050ab613f49fee2d3a306247c7a0040977a18cbd17ba"
+    },
+    {
+      "file": "Boards/Warnings.png",
+      "status": "PROPOSED",
+      "subject": "Three warning layer comparisons",
+      "view": "Comparison board",
+      "size": [
+        1280,
+        882
+      ],
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "dc8c27744a5210a6779f3de25c3cd21d083b79300923024def3eedb8287bdac3"
+    },
+    {
+      "file": "Crowds/Keeper.png",
+      "status": "PROPOSED",
+      "subject": "Teutonic patrol with Vėlė and the Sheet Keeper",
+      "view": "Staged crowd",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "55343ecf5946e8eb90c780afb37c738d96de27edd4098855ae12b67e1c0df7dc"
+    },
+    {
+      "file": "Crowds/Livonian.png",
+      "status": "PROPOSED",
+      "subject": "All nine Livonian roles around Herkus",
+      "view": "Staged crowd",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "52bd2e6dc14227452cf851a7477d7ee5b8a79f81e71880ef6071ffa977c67e45"
+    },
+    {
+      "file": "Crowds/Night.png",
+      "status": "PROPOSED",
+      "subject": "All four spirits among Livonians at night",
+      "view": "Staged crowd",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "4ad1282aed3aee8fc868afceb53b0095ae05152ca4c8aa4eec6bc9f63a9fa660"
+    },
+    {
+      "file": "Crowds/Press.png",
+      "status": "PROPOSED",
+      "subject": "Žaltys behind a shield in rain",
+      "view": "Staged crowd",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "a9ff0ba24e898c876095c836b3636fc79ba5a9e2ddfaec2461201eef4842d554"
+    },
+    {
+      "file": "Crowds/Spear.png",
+      "status": "PROPOSED",
+      "subject": "Teutonic spear in tight ranks",
+      "view": "Staged crowd",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "fb6e94c8485cecdbd7bbc528f092b5abb486feb40c0a1c15fcb6898b24232d46"
+    },
+    {
+      "file": "Crowds/Teutonic.png",
+      "status": "PROPOSED",
+      "subject": "All nine Teutonic roles around Vingaudas",
+      "view": "Staged crowd",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "33756e6a28ba1c83021ac80bc9c5fef7cf1785ddf5a625c4be19fe5ef8ec4264"
+    },
+    {
+      "file": "Crowds/Widow.png",
+      "status": "PROPOSED",
+      "subject": "Grain Widow with night spirits in the rain",
+      "view": "Staged crowd",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "No generative prompt. Composed from the source sheets, their metadata and the trial references.",
+      "notes": "Review only. Live integration remains untested.",
+      "sha256": "92a04675522c635d31d9bed26bb8903ebffc020e63f2bdcbe16b6469bd493d65"
+    }
+  ]
+}

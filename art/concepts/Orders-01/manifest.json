@@ -1,0 +1,104 @@
+{
+  "order": "Orders-01",
+  "base": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "status": "PROPOSED",
+  "scale": "B, native screen pixels at 1280 × 720",
+  "source": [
+    "Direct request for infantry of both Orders",
+    "docs/GAME_DESIGN.md",
+    "docs/ART_DIRECTION.md",
+    "Roster-B-02 at 9155f21e8840922139d263139e21aca7d61e2f7c for the scale comparison",
+    "Split Oak forest study for terrain"
+  ],
+  "method": "Original pixel drawings and staged board layouts. No text-to-image prompt.",
+  "items": [
+    {
+      "file": "Boards/Orders.png",
+      "subject": "Infantry of both Orders",
+      "view": "Faction and role comparison at 3×",
+      "size": [
+        2136,
+        1496
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "ae99851cb5e6ea98d4b8a2e666a24c051083de95ce7ec3b32e49c391e8da87de"
+    },
+    {
+      "file": "Boards/Actions.png",
+      "subject": "Infantry of both Orders",
+      "view": "Attack poses at 1×",
+      "size": [
+        1490,
+        786
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "1accc72140661d66d1ee379b3f75e617bf423d95b1014b6d922e02a50f448dc6"
+    },
+    {
+      "file": "Boards/Field.png",
+      "subject": "Infantry of both Orders",
+      "view": "Four native crops including a greyscale check",
+      "size": [
+        1280,
+        852
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "a9618513dcc2cbd5c95bb8524309c9d5c192362a6291d4799f32a5a19319a57c"
+    },
+    {
+      "file": "Boards/Day.png",
+      "subject": "Infantry of both Orders",
+      "view": "Split Oak day, six soldiers and Herkus at 1×",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "5256140b3d1c5bfa4e0eece3d505a9b873e33823323c0c63d662c405adc5187c"
+    },
+    {
+      "file": "Boards/Rain.png",
+      "subject": "Infantry of both Orders",
+      "view": "Split Oak night, 32 soldiers in simulated rain and Herkus at 1×",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "e2f1eb690755946b925f2324c23be28df759a1dc7dd5f1b2341645ce408e8378"
+    },
+    {
+      "file": "Boards/Approach.gif",
+      "subject": "Infantry of both Orders",
+      "view": "Six-second preview at 20 fps, day and night, 1× crop",
+      "size": [
+        600,
+        320
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "56a095951515e66b3d59dd085045f0293242321c2e040a735ea0e76fba3b507c"
+    },
+    {
+      "file": "README.md",
+      "subject": "Infantry of both Orders",
+      "view": "Review notes and handover",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Direct art request, independent of A-001.",
+      "prompt": null,
+      "sha256": "0237609e6a30ca358ae9d62767199ae9d0b80532d2b02587a95d48361f0acb62"
+    }
+  ]
+}

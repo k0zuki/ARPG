@@ -1,0 +1,154 @@
+{
+  "order": "Orders-01",
+  "base": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "status": "PROPOSED",
+  "scale": "B, native screen pixels at 1280 × 720",
+  "source": [
+    "Direct request for infantry of both Orders",
+    "docs/GAME_DESIGN.md",
+    "docs/ART_DIRECTION.md",
+    "Roster-B-02 at 9155f21e8840922139d263139e21aca7d61e2f7c for the scale comparison",
+    "Split Oak forest study for terrain"
+  ],
+  "method": "Original pixel drawings and staged board layouts. No text-to-image prompt.",
+  "items": [
+    {
+      "file": "Gameplay/livonian.levy.png",
+      "subject": "Livonian Order · Footman",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Hatchet against live hit effects.",
+      "prompt": null,
+      "sha256": "5d22991cfde3a5bf450937590c15d3ddb9f37cf84d41c53de32e891e9687e360"
+    },
+    {
+      "file": "Gameplay/livonian.levy.json",
+      "subject": "Livonian Order · Footman",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "7578a52b61c36ec4eab8caec80c92df6943dd0f9fc4d1889c9aa46cbbb7e357f"
+    },
+    {
+      "file": "Gameplay/livonian.spear.png",
+      "subject": "Livonian Order · Spearman",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Thrust against live hit effects.",
+      "prompt": null,
+      "sha256": "13b5f695a1bf2aff2acb55979c5f4dddddca522dcee3fa91ebaa6192f45d8865"
+    },
+    {
+      "file": "Gameplay/livonian.spear.json",
+      "subject": "Livonian Order · Spearman",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "b226c83c7a38a7b60fa3312ee543d2bdcaa7fe6d00051c0a164e8674b9f2d383"
+    },
+    {
+      "file": "Gameplay/livonian.shield.png",
+      "subject": "Livonian Order · Shield bearer",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Bash against live hit effects.",
+      "prompt": null,
+      "sha256": "e4737ba54c3454043fce69572b2f5a84cd29a8331ab5578c94fba0919bf1b547"
+    },
+    {
+      "file": "Gameplay/livonian.shield.json",
+      "subject": "Livonian Order · Shield bearer",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "c093cea72136c8bd524edae27760fd7c800fa904fb66a9a0d22c4f6645f2f65c"
+    },
+    {
+      "file": "Gameplay/teutonic.levy.png",
+      "subject": "Teutonic Crusaders · Footman",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Hatchet against live hit effects.",
+      "prompt": null,
+      "sha256": "5068f743622c55ad716a828f82fd8bee6c508716653a9862857440516f04146a"
+    },
+    {
+      "file": "Gameplay/teutonic.levy.json",
+      "subject": "Teutonic Crusaders · Footman",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "82585d0a7c6496ae41e495ca04f1ced2f8a82522bda7c5eb774a416230c4c620"
+    },
+    {
+      "file": "Gameplay/teutonic.spear.png",
+      "subject": "Teutonic Crusaders · Spearman",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Thrust against live hit effects.",
+      "prompt": null,
+      "sha256": "e57876eebf3b703e633d11d730b76dfb3a2db3f8a4593cf76fae5c4f485ea9bc"
+    },
+    {
+      "file": "Gameplay/teutonic.spear.json",
+      "subject": "Teutonic Crusaders · Spearman",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "d60be8f20e06977d72fb90f209f9a71970547647d9e88d2aa9d923ef6ae2effa"
+    },
+    {
+      "file": "Gameplay/teutonic.shield.png",
+      "subject": "Teutonic Crusaders · Shield bearer",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Bash against live hit effects.",
+      "prompt": null,
+      "sha256": "37ec07c151ccb9613e873acac16d7d700143f18e071240e4c7d3554d3b028886"
+    },
+    {
+      "file": "Gameplay/teutonic.shield.json",
+      "subject": "Teutonic Crusaders · Shield bearer",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "8e83b7bdf76e3b68b16b7fffa268622e101f3a40ba5f74452e5c2c39ac7fcbb9"
+    }
+  ]
+}

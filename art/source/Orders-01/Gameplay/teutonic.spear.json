@@ -1,0 +1,682 @@
+{
+  "id": "teutonic.spear",
+  "title": "Teutonic Crusaders · Spearman",
+  "status": "PROPOSED",
+  "weapon": "Thrust",
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "facing": "right",
+  "scale": "Native screen pixels at 1280 × 720",
+  "indices": "Zero-based. Row-major, six columns. Cell 17 is empty. Coordinates are cell-local.",
+  "timing": "Preview ms. Use the combat clock for game events. Poses 0–2 show the wind-up, 3 is contact, 4 recovers.",
+  "actions": [
+    {
+      "id": "idle",
+      "start": 0,
+      "count": 4,
+      "poses": [
+        "Watch",
+        "Breathe",
+        "Scan",
+        "Settle"
+      ],
+      "intervals": [
+        480,
+        240,
+        350,
+        120
+      ],
+      "frames": [
+        {
+          "name": "Watch",
+          "rect": [
+            0,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              73,
+              50
+            ],
+            "point": [
+              124,
+              29
+            ],
+            "rear": [
+              58,
+              75
+            ],
+            "front": [
+              83,
+              57
+            ]
+          }
+        },
+        {
+          "name": "Breathe",
+          "rect": [
+            160,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              73,
+              49
+            ],
+            "point": [
+              124,
+              28
+            ],
+            "rear": [
+              58,
+              74
+            ],
+            "front": [
+              83,
+              56
+            ]
+          }
+        },
+        {
+          "name": "Scan",
+          "rect": [
+            320,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              74,
+              49
+            ],
+            "point": [
+              124,
+              26
+            ],
+            "rear": [
+              58,
+              74
+            ],
+            "front": [
+              83,
+              56
+            ]
+          }
+        },
+        {
+          "name": "Settle",
+          "rect": [
+            480,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              73,
+              50
+            ],
+            "point": [
+              125,
+              30
+            ],
+            "rear": [
+              58,
+              75
+            ],
+            "front": [
+              84,
+              58
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "start": 4,
+      "count": 8,
+      "poses": [
+        "Contact",
+        "Weight",
+        "Pass",
+        "Lift",
+        "Contact",
+        "Weight",
+        "Pass",
+        "Lift"
+      ],
+      "intervals": [
+        105,
+        105,
+        95,
+        95,
+        105,
+        105,
+        95,
+        95
+      ],
+      "frames": [
+        {
+          "name": "Contact",
+          "rect": [
+            640,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              54,
+              96
+            ],
+            "nearFoot": [
+              74,
+              96
+            ],
+            "brow": [
+              74,
+              50
+            ],
+            "point": [
+              128,
+              31
+            ],
+            "rear": [
+              60,
+              75
+            ],
+            "front": [
+              86,
+              58
+            ]
+          }
+        },
+        {
+          "name": "Weight",
+          "rect": [
+            800,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              55,
+              92
+            ],
+            "nearFoot": [
+              70,
+              96
+            ],
+            "brow": [
+              74,
+              51
+            ],
+            "point": [
+              126,
+              31
+            ],
+            "rear": [
+              59,
+              76
+            ],
+            "front": [
+              85,
+              59
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            0,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              64,
+              90
+            ],
+            "nearFoot": [
+              64,
+              96
+            ],
+            "brow": [
+              74,
+              50
+            ],
+            "point": [
+              124,
+              29
+            ],
+            "rear": [
+              58,
+              75
+            ],
+            "front": [
+              83,
+              57
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            160,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              71,
+              92
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "brow": [
+              74,
+              49
+            ],
+            "point": [
+              123,
+              26
+            ],
+            "rear": [
+              57,
+              74
+            ],
+            "front": [
+              82,
+              56
+            ]
+          }
+        },
+        {
+          "name": "Contact",
+          "rect": [
+            320,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "brow": [
+              74,
+              50
+            ],
+            "point": [
+              122,
+              26
+            ],
+            "rear": [
+              57,
+              75
+            ],
+            "front": [
+              82,
+              56
+            ]
+          }
+        },
+        {
+          "name": "Weight",
+          "rect": [
+            480,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              55,
+              92
+            ],
+            "brow": [
+              74,
+              51
+            ],
+            "point": [
+              123,
+              28
+            ],
+            "rear": [
+              57,
+              76
+            ],
+            "front": [
+              82,
+              58
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            640,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              64,
+              96
+            ],
+            "nearFoot": [
+              64,
+              90
+            ],
+            "brow": [
+              74,
+              50
+            ],
+            "point": [
+              124,
+              29
+            ],
+            "rear": [
+              58,
+              75
+            ],
+            "front": [
+              83,
+              57
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            800,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              58,
+              96
+            ],
+            "nearFoot": [
+              71,
+              92
+            ],
+            "brow": [
+              74,
+              49
+            ],
+            "point": [
+              126,
+              29
+            ],
+            "rear": [
+              59,
+              74
+            ],
+            "front": [
+              85,
+              57
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "start": 12,
+      "count": 5,
+      "poses": [
+        "Mark",
+        "Lower",
+        "Lock lane",
+        "Thrust",
+        "Retract"
+      ],
+      "intervals": [
+        190,
+        260,
+        350,
+        105,
+        235
+      ],
+      "frames": [
+        {
+          "name": "Mark",
+          "rect": [
+            0,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              73,
+              50
+            ],
+            "point": [
+              129,
+              40
+            ],
+            "rear": [
+              56,
+              74
+            ],
+            "front": [
+              82,
+              62
+            ]
+          }
+        },
+        {
+          "name": "Lower",
+          "rect": [
+            160,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "brow": [
+              72,
+              52
+            ],
+            "point": [
+              132,
+              59
+            ],
+            "rear": [
+              52,
+              73
+            ],
+            "front": [
+              83,
+              68
+            ]
+          }
+        },
+        {
+          "name": "Lock lane",
+          "rect": [
+            320,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              75,
+              96
+            ],
+            "nearFoot": [
+              53,
+              96
+            ],
+            "brow": [
+              72,
+              53
+            ],
+            "point": [
+              131,
+              75
+            ],
+            "rear": [
+              50,
+              75
+            ],
+            "front": [
+              82,
+              75
+            ]
+          }
+        },
+        {
+          "name": "Thrust",
+          "rect": [
+            480,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              77,
+              96
+            ],
+            "nearFoot": [
+              51,
+              96
+            ],
+            "brow": [
+              84,
+              54
+            ],
+            "point": [
+              154,
+              72
+            ],
+            "rear": [
+              73,
+              72
+            ],
+            "front": [
+              97,
+              72
+            ]
+          }
+        },
+        {
+          "name": "Retract",
+          "rect": [
+            640,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              75,
+              96
+            ],
+            "nearFoot": [
+              53,
+              96
+            ],
+            "brow": [
+              76,
+              52
+            ],
+            "point": [
+              141,
+              62
+            ],
+            "rear": [
+              61,
+              72
+            ],
+            "front": [
+              88,
+              69
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

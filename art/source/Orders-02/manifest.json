@@ -1,0 +1,155 @@
+{
+  "order": "Orders-02",
+  "base": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "status": "PROPOSED",
+  "scale": "B, native screen pixels at 1280 × 720",
+  "source": [
+    "Direct request for six distinct faces, both footmen without capes and a shortsword for the Teutonic footman",
+    "Orders-01 at d98c603ed573ee3b25aca3e0371004c0144e1575 for the previous infantry",
+    "docs/GAME_DESIGN.md",
+    "docs/ART_DIRECTION.md",
+    "Roster-B-02 at 9155f21e8840922139d263139e21aca7d61e2f7c for the scale comparison",
+    "Split Oak forest study for terrain"
+  ],
+  "method": "Original pixel drawings and staged board layouts. No text-to-image prompt.",
+  "items": [
+    {
+      "file": "Gameplay/livonian.levy.png",
+      "subject": "Livonian Order · Footman",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Hatchet against live hit effects.",
+      "prompt": null,
+      "sha256": "360a69a5cf26ba7c78213f16fcf6a122f33c2fe58bd5590efcd774df97ac8cf7"
+    },
+    {
+      "file": "Gameplay/livonian.levy.json",
+      "subject": "Livonian Order · Footman",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "b7c93b5215067227da6ef3d579b1d5947b413e96e459e250d2e31f511b04486d"
+    },
+    {
+      "file": "Gameplay/livonian.spear.png",
+      "subject": "Livonian Order · Spearman",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Thrust against live hit effects.",
+      "prompt": null,
+      "sha256": "005827ff0477933604ecf067bb5f93b23f5f6680e7cda0d859eff3bf96b245dc"
+    },
+    {
+      "file": "Gameplay/livonian.spear.json",
+      "subject": "Livonian Order · Spearman",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "07c0db9903c7be912d8dff0ded4f1028991d499d9a4ef3d4292fcd540be2d3cd"
+    },
+    {
+      "file": "Gameplay/livonian.shield.png",
+      "subject": "Livonian Order · Shield bearer",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Bash against live hit effects.",
+      "prompt": null,
+      "sha256": "44cf7cbb868fdd9bf032482bc3256c083c6ed56f64dccdf663e76f8ea7bf9142"
+    },
+    {
+      "file": "Gameplay/livonian.shield.json",
+      "subject": "Livonian Order · Shield bearer",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "9e6b2c92fa58c6c62ef8d04fb9ce0409b0d4a675968d03d817495569f92668f6"
+    },
+    {
+      "file": "Gameplay/teutonic.levy.png",
+      "subject": "Teutonic Crusaders · Footman",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Shortsword against live hit effects.",
+      "prompt": null,
+      "sha256": "1a960e6e363220e561c14056670db5627e9fdf5813a7112434f7744a385b378e"
+    },
+    {
+      "file": "Gameplay/teutonic.levy.json",
+      "subject": "Teutonic Crusaders · Footman",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "7605f49e739b674387a6351870b70aca17060903c311758fe1a54376653f9172"
+    },
+    {
+      "file": "Gameplay/teutonic.spear.png",
+      "subject": "Teutonic Crusaders · Spearman",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Thrust against live hit effects.",
+      "prompt": null,
+      "sha256": "817078ac9d5365cf61867d00294259fd5b2c2d104c7151a5be00fcb29ee5d0b6"
+    },
+    {
+      "file": "Gameplay/teutonic.spear.json",
+      "subject": "Teutonic Crusaders · Spearman",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "ead4b7aeefa8e5506e23955938a7709f1d31aaab61e2e4fb33a844cf04837e29"
+    },
+    {
+      "file": "Gameplay/teutonic.shield.png",
+      "subject": "Teutonic Crusaders · Shield bearer",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Bash against live hit effects.",
+      "prompt": null,
+      "sha256": "f04618e373f21f5bcc28465e69ca140e17bcd6f91c6008b0f8ad8b19aa93d3b0"
+    },
+    {
+      "file": "Gameplay/teutonic.shield.json",
+      "subject": "Teutonic Crusaders · Shield bearer",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "6e99d26ce25384d10bb60b76bafe803eaa1625ca5d4a592494ae4baf0930675b"
+    }
+  ]
+}

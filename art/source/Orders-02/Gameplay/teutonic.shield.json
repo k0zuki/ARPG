@@ -1,0 +1,614 @@
+{
+  "id": "teutonic.shield",
+  "title": "Teutonic Crusaders · Shield bearer",
+  "status": "PROPOSED",
+  "weapon": "Bash",
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "facing": "right",
+  "scale": "Native screen pixels at 1280 × 720",
+  "indices": "Zero-based. Row-major, six columns. Cell 17 is empty. Coordinates are cell-local.",
+  "timing": "Preview ms. Use the combat clock for game events. Poses 0–2 show the wind-up, 3 is contact, 4 recovers.",
+  "actions": [
+    {
+      "id": "idle",
+      "start": 0,
+      "count": 4,
+      "poses": [
+        "Watch",
+        "Breathe",
+        "Scan",
+        "Settle"
+      ],
+      "intervals": [
+        480,
+        240,
+        350,
+        120
+      ],
+      "frames": [
+        {
+          "name": "Watch",
+          "rect": [
+            0,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              72,
+              47
+            ],
+            "shieldCentre": [
+              80,
+              74
+            ],
+            "rim": [
+              92,
+              74
+            ]
+          }
+        },
+        {
+          "name": "Breathe",
+          "rect": [
+            160,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              72,
+              46
+            ],
+            "shieldCentre": [
+              80,
+              73
+            ],
+            "rim": [
+              92,
+              73
+            ]
+          }
+        },
+        {
+          "name": "Scan",
+          "rect": [
+            320,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              73,
+              46
+            ],
+            "shieldCentre": [
+              79,
+              73
+            ],
+            "rim": [
+              91,
+              73
+            ]
+          }
+        },
+        {
+          "name": "Settle",
+          "rect": [
+            480,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              72,
+              47
+            ],
+            "shieldCentre": [
+              81,
+              74
+            ],
+            "rim": [
+              93,
+              74
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "start": 4,
+      "count": 8,
+      "poses": [
+        "Contact",
+        "Weight",
+        "Pass",
+        "Lift",
+        "Contact",
+        "Weight",
+        "Pass",
+        "Lift"
+      ],
+      "intervals": [
+        105,
+        105,
+        95,
+        95,
+        105,
+        105,
+        95,
+        95
+      ],
+      "frames": [
+        {
+          "name": "Contact",
+          "rect": [
+            640,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              55,
+              96
+            ],
+            "nearFoot": [
+              73,
+              96
+            ],
+            "brow": [
+              73,
+              47
+            ],
+            "shieldCentre": [
+              81,
+              74
+            ],
+            "rim": [
+              93,
+              74
+            ]
+          }
+        },
+        {
+          "name": "Weight",
+          "rect": [
+            800,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              56,
+              92
+            ],
+            "nearFoot": [
+              69,
+              96
+            ],
+            "brow": [
+              73,
+              48
+            ],
+            "shieldCentre": [
+              81,
+              75
+            ],
+            "rim": [
+              93,
+              75
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            0,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              64,
+              90
+            ],
+            "nearFoot": [
+              64,
+              96
+            ],
+            "brow": [
+              73,
+              47
+            ],
+            "shieldCentre": [
+              80,
+              74
+            ],
+            "rim": [
+              92,
+              74
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            160,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              92
+            ],
+            "nearFoot": [
+              59,
+              96
+            ],
+            "brow": [
+              73,
+              46
+            ],
+            "shieldCentre": [
+              79,
+              73
+            ],
+            "rim": [
+              91,
+              73
+            ]
+          }
+        },
+        {
+          "name": "Contact",
+          "rect": [
+            320,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              73,
+              96
+            ],
+            "nearFoot": [
+              55,
+              96
+            ],
+            "brow": [
+              73,
+              47
+            ],
+            "shieldCentre": [
+              79,
+              74
+            ],
+            "rim": [
+              91,
+              74
+            ]
+          }
+        },
+        {
+          "name": "Weight",
+          "rect": [
+            480,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              69,
+              96
+            ],
+            "nearFoot": [
+              56,
+              92
+            ],
+            "brow": [
+              73,
+              48
+            ],
+            "shieldCentre": [
+              79,
+              75
+            ],
+            "rim": [
+              91,
+              75
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            640,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              64,
+              96
+            ],
+            "nearFoot": [
+              64,
+              90
+            ],
+            "brow": [
+              73,
+              47
+            ],
+            "shieldCentre": [
+              80,
+              74
+            ],
+            "rim": [
+              92,
+              74
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            800,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              59,
+              96
+            ],
+            "nearFoot": [
+              70,
+              92
+            ],
+            "brow": [
+              73,
+              46
+            ],
+            "shieldCentre": [
+              81,
+              73
+            ],
+            "rim": [
+              93,
+              73
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "start": 12,
+      "count": 5,
+      "poses": [
+        "Turn",
+        "Plant rim",
+        "Brace",
+        "Bash",
+        "Reset"
+      ],
+      "intervals": [
+        185,
+        230,
+        285,
+        130,
+        260
+      ],
+      "frames": [
+        {
+          "name": "Turn",
+          "rect": [
+            0,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              72,
+              47
+            ],
+            "shieldCentre": [
+              80,
+              73
+            ],
+            "rim": [
+              91,
+              73
+            ]
+          }
+        },
+        {
+          "name": "Plant rim",
+          "rect": [
+            160,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "brow": [
+              71,
+              50
+            ],
+            "shieldCentre": [
+              78,
+              77
+            ],
+            "rim": [
+              93,
+              77
+            ]
+          }
+        },
+        {
+          "name": "Brace",
+          "rect": [
+            320,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              75,
+              96
+            ],
+            "nearFoot": [
+              53,
+              96
+            ],
+            "brow": [
+              71,
+              51
+            ],
+            "shieldCentre": [
+              73,
+              77
+            ],
+            "rim": [
+              92,
+              77
+            ]
+          }
+        },
+        {
+          "name": "Bash",
+          "rect": [
+            480,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              77,
+              96
+            ],
+            "nearFoot": [
+              51,
+              96
+            ],
+            "brow": [
+              82,
+              49
+            ],
+            "shieldCentre": [
+              90,
+              73
+            ],
+            "rim": [
+              104,
+              73
+            ]
+          }
+        },
+        {
+          "name": "Reset",
+          "rect": [
+            640,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              75,
+              96
+            ],
+            "nearFoot": [
+              53,
+              96
+            ],
+            "brow": [
+              74,
+              49
+            ],
+            "shieldCentre": [
+              82,
+              74
+            ],
+            "rim": [
+              95,
+              74
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

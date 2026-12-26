@@ -1,0 +1,682 @@
+{
+  "id": "teutonic.levy",
+  "title": "Teutonic Crusaders · Footman",
+  "status": "PROPOSED",
+  "weapon": "Shortsword",
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "facing": "right",
+  "scale": "Native screen pixels at 1280 × 720",
+  "indices": "Zero-based. Row-major, six columns. Cell 17 is empty. Coordinates are cell-local.",
+  "timing": "Preview ms. Use the combat clock for game events. Poses 0–2 show the wind-up, 3 is contact, 4 recovers.",
+  "actions": [
+    {
+      "id": "idle",
+      "start": 0,
+      "count": 4,
+      "poses": [
+        "Watch",
+        "Breathe",
+        "Scan",
+        "Settle"
+      ],
+      "intervals": [
+        480,
+        240,
+        350,
+        120
+      ],
+      "frames": [
+        {
+          "name": "Watch",
+          "rect": [
+            0,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "brow": [
+              73,
+              51
+            ],
+            "point": [
+              102,
+              51
+            ],
+            "guard": [
+              81,
+              71
+            ],
+            "hand": [
+              77,
+              74
+            ]
+          }
+        },
+        {
+          "name": "Breathe",
+          "rect": [
+            160,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "brow": [
+              73,
+              50
+            ],
+            "point": [
+              102,
+              50
+            ],
+            "guard": [
+              81,
+              70
+            ],
+            "hand": [
+              77,
+              73
+            ]
+          }
+        },
+        {
+          "name": "Scan",
+          "rect": [
+            320,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "brow": [
+              74,
+              50
+            ],
+            "point": [
+              100,
+              49
+            ],
+            "guard": [
+              80,
+              69
+            ],
+            "hand": [
+              76,
+              73
+            ]
+          }
+        },
+        {
+          "name": "Settle",
+          "rect": [
+            480,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "brow": [
+              73,
+              51
+            ],
+            "point": [
+              104,
+              52
+            ],
+            "guard": [
+              82,
+              71
+            ],
+            "hand": [
+              78,
+              74
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "start": 4,
+      "count": 8,
+      "poses": [
+        "Contact",
+        "Weight",
+        "Pass",
+        "Lift",
+        "Contact",
+        "Weight",
+        "Pass",
+        "Lift"
+      ],
+      "intervals": [
+        105,
+        105,
+        95,
+        95,
+        105,
+        105,
+        95,
+        95
+      ],
+      "frames": [
+        {
+          "name": "Contact",
+          "rect": [
+            640,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              56,
+              96
+            ],
+            "nearFoot": [
+              72,
+              96
+            ],
+            "brow": [
+              74,
+              51
+            ],
+            "point": [
+              105,
+              53
+            ],
+            "guard": [
+              83,
+              71
+            ],
+            "hand": [
+              79,
+              74
+            ]
+          }
+        },
+        {
+          "name": "Weight",
+          "rect": [
+            800,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              57,
+              92
+            ],
+            "nearFoot": [
+              68,
+              96
+            ],
+            "brow": [
+              74,
+              52
+            ],
+            "point": [
+              104,
+              53
+            ],
+            "guard": [
+              82,
+              72
+            ],
+            "hand": [
+              78,
+              75
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            0,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              64,
+              90
+            ],
+            "nearFoot": [
+              64,
+              96
+            ],
+            "brow": [
+              74,
+              51
+            ],
+            "point": [
+              102,
+              51
+            ],
+            "guard": [
+              81,
+              71
+            ],
+            "hand": [
+              77,
+              74
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            160,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              69,
+              92
+            ],
+            "nearFoot": [
+              60,
+              96
+            ],
+            "brow": [
+              74,
+              50
+            ],
+            "point": [
+              100,
+              49
+            ],
+            "guard": [
+              80,
+              69
+            ],
+            "hand": [
+              76,
+              73
+            ]
+          }
+        },
+        {
+          "name": "Contact",
+          "rect": [
+            320,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              74,
+              51
+            ],
+            "point": [
+              98,
+              49
+            ],
+            "guard": [
+              78,
+              70
+            ],
+            "hand": [
+              75,
+              74
+            ]
+          }
+        },
+        {
+          "name": "Weight",
+          "rect": [
+            480,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              68,
+              96
+            ],
+            "nearFoot": [
+              57,
+              92
+            ],
+            "brow": [
+              74,
+              52
+            ],
+            "point": [
+              100,
+              51
+            ],
+            "guard": [
+              80,
+              71
+            ],
+            "hand": [
+              76,
+              75
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            640,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              64,
+              96
+            ],
+            "nearFoot": [
+              64,
+              90
+            ],
+            "brow": [
+              74,
+              51
+            ],
+            "point": [
+              102,
+              51
+            ],
+            "guard": [
+              81,
+              71
+            ],
+            "hand": [
+              77,
+              74
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            800,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              60,
+              96
+            ],
+            "nearFoot": [
+              69,
+              92
+            ],
+            "brow": [
+              74,
+              50
+            ],
+            "point": [
+              104,
+              51
+            ],
+            "guard": [
+              82,
+              70
+            ],
+            "hand": [
+              78,
+              73
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "start": 12,
+      "count": 5,
+      "poses": [
+        "Measure",
+        "Raise hilt",
+        "High guard",
+        "Cut",
+        "Recover"
+      ],
+      "intervals": [
+        145,
+        190,
+        215,
+        95,
+        215
+      ],
+      "frames": [
+        {
+          "name": "Measure",
+          "rect": [
+            0,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "brow": [
+              73,
+              51
+            ],
+            "point": [
+              103,
+              51
+            ],
+            "guard": [
+              81,
+              69
+            ],
+            "hand": [
+              77,
+              72
+            ]
+          }
+        },
+        {
+          "name": "Raise hilt",
+          "rect": [
+            160,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              70,
+              52
+            ],
+            "point": [
+              99,
+              39
+            ],
+            "guard": [
+              83,
+              64
+            ],
+            "hand": [
+              80,
+              68
+            ]
+          }
+        },
+        {
+          "name": "High guard",
+          "rect": [
+            320,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              73,
+              96
+            ],
+            "nearFoot": [
+              55,
+              96
+            ],
+            "brow": [
+              70,
+              50
+            ],
+            "point": [
+              94,
+              32
+            ],
+            "guard": [
+              85,
+              59
+            ],
+            "hand": [
+              83,
+              64
+            ]
+          }
+        },
+        {
+          "name": "Cut",
+          "rect": [
+            480,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              75,
+              96
+            ],
+            "nearFoot": [
+              53,
+              96
+            ],
+            "brow": [
+              84,
+              55
+            ],
+            "point": [
+              120,
+              74
+            ],
+            "guard": [
+              91,
+              71
+            ],
+            "hand": [
+              86,
+              70
+            ]
+          }
+        },
+        {
+          "name": "Recover",
+          "rect": [
+            640,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              73,
+              96
+            ],
+            "nearFoot": [
+              55,
+              96
+            ],
+            "brow": [
+              76,
+              53
+            ],
+            "point": [
+              113,
+              88
+            ],
+            "guard": [
+              86,
+              78
+            ],
+            "hand": [
+              81,
+              76
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

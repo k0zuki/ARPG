@@ -1,0 +1,131 @@
+{
+  "order": "Orders-02",
+  "base": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "status": "PROPOSED",
+  "scale": "B, native screen pixels at 1280 × 720",
+  "source": [
+    "Direct request for six distinct faces, both footmen without capes and a shortsword for the Teutonic footman",
+    "Orders-01 at d98c603ed573ee3b25aca3e0371004c0144e1575 for the previous infantry",
+    "docs/GAME_DESIGN.md",
+    "docs/ART_DIRECTION.md",
+    "Roster-B-02 at 9155f21e8840922139d263139e21aca7d61e2f7c for the scale comparison",
+    "Split Oak forest study for terrain"
+  ],
+  "method": "Original pixel drawings and staged board layouts. No text-to-image prompt.",
+  "items": [
+    {
+      "file": "Boards/Faces.png",
+      "subject": "Infantry of both Orders",
+      "view": "All six face details and complete figures",
+      "size": [
+        1788,
+        1154
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "093a676ab4c94f0f42b673af777a177d57c4c4389767cf8cfe381448a06b0256"
+    },
+    {
+      "file": "Boards/Footmen.png",
+      "subject": "Infantry of both Orders",
+      "view": "First and revised footmen at matched poses",
+      "size": [
+        1640,
+        1010
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "7af628139dd04e9f0ef6f480849c57cf8e6223d4660a7dca651c92507a5a6f05"
+    },
+    {
+      "file": "Boards/Orders.png",
+      "subject": "Infantry of both Orders",
+      "view": "Faction and role comparison at 3×",
+      "size": [
+        2136,
+        1496
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "15eab0340260c28b54728db9d3a6e932f4f0cd27a33176c1d2f1db2cf3f01478"
+    },
+    {
+      "file": "Boards/Actions.png",
+      "subject": "Infantry of both Orders",
+      "view": "Attack poses at 1×",
+      "size": [
+        1490,
+        786
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "8e46ac0ac5034edac66b829b91dc0d4c3d0fbab3a7457c4c2ad1c6e42f2f0311"
+    },
+    {
+      "file": "Boards/Field.png",
+      "subject": "Infantry of both Orders",
+      "view": "Four native crops including a greyscale check",
+      "size": [
+        1280,
+        852
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "755a8c083045c0e5ff6d4343f8fab8c70988ba852e31af4947b4252a75243776"
+    },
+    {
+      "file": "Boards/Day.png",
+      "subject": "Infantry of both Orders",
+      "view": "Split Oak day, six soldiers and Herkus at 1×",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "ce4fbb3a84625621d692643e89827d700143747beb20253587cb65a3a598018b"
+    },
+    {
+      "file": "Boards/Rain.png",
+      "subject": "Infantry of both Orders",
+      "view": "Split Oak night, 32 soldiers in simulated rain and Herkus at 1×",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "04e4e5a7737e427bfce3ebd1047f85e0a3d4ba074e0a8e365fcc99cf1641d3eb"
+    },
+    {
+      "file": "Boards/Approach.gif",
+      "subject": "Infantry of both Orders",
+      "view": "Six-second preview at 20 fps, day and night, 1× crop",
+      "size": [
+        600,
+        320
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "53d653ded41300c777fa510b45e6732971b6abae30325871ba60a1532198ff50"
+    },
+    {
+      "file": "README.md",
+      "subject": "Infantry of both Orders",
+      "view": "Review notes and handover",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Direct art request, independent of A-001.",
+      "prompt": null,
+      "sha256": "ee318b51d4e51973bf40b40b3f0308dc94583d9cb001628879634b6f206fa11c"
+    }
+  ]
+}

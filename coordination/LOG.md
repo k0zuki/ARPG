@@ -2,6 +2,20 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-26 · Claude · Playtest 03: the new art is in the game
+
+- The director said yes to building and checking the version with the art, after the new rules.
+- **Used:** all ten heroes with 72 poses each, all 24 enemies, the knights' charge, the priests' prayer, Giltinė's appearance, twelve warnings, twelve weapon icons, four patron portraits and wide paintings, and Skirgaila's new menu painting. The originals are in `art/source/`. `MonoGame/Tools/figures.py` puts them into the game and can be run again.
+- **Delivered but not used:** the standard bearers' rally strips, because the strike has priority at that moment. The four-knot prayer signal, replaced by the healing circle. The tall patron paintings and the dialogue portraits, because no screen shows them yet.
+- **ChatGPT's two corrections are accepted.** The sticks read as sticks, and the exhausted knight kneels.
+- **Figures are drawn at 1280 × 720,** the ground and the effects still at half of that. The old sprites left the game folder. Copies are in `art/concepts/`.
+- **The pose fits the blow:** a hero raises the starting weapon shortly before it strikes. Another weapon shows its pose only while the starting weapon rests. This is Claude's choice, and the times are in `figures.json`.
+- **The patron screen** joins two of ChatGPT's boards: portraits on the left, the large painting of the patron being looked at behind them, and only his text below.
+- **Corrected:** the Wake Drum's card promised 55 stagger, the game gives 36. Giltinė's rescue heals the full 40%, also during Sickness. The texts of all four patrons say what the game does. The Teutonic footman has a shortsword. Žemyna's bread is no longer offered when it can no longer be eaten.
+- **Plain stand-in:** the carrier of a weapon is a normal footman with a simple sword on his back and a gold mark. He needs a drawing of his own.
+- **Checked:** the build, all rule checks with one new one for Giltinė and Žemyna, the input checks for the first time, and 30 pictures at 1280 × 720.
+- **Not checked:** nobody has played it. Movement was only seen in still pictures. It never ran on Windows, and the speed with 160 enemies is unknown.
+
 ## 2026-12-26 · Claude · The new rules pass their first check
 
 - The director said yes to building and checking pull request 3. It built without errors or warnings on the first try.

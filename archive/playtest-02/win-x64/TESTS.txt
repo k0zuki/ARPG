@@ -1,0 +1,123 @@
+PROPOSED · Skuodas playtest 02
+.NET 8.0.428, MonoGame DesktopGL 3.8.6.1
+Linux x64 with Mesa offscreen rendering and null audio.
+The Windows build was cross-published. No native Windows run was performed.
+The 38 legacy checks precede Skuodas tests. Neutral packet fixtures do not
+measure live damage after every runtime adjustment. The first route is a
+fixed ellipse with first-card choices and no dash. Showcase and four-room
+endurance checks suppress incoming damage. The mobile route uses visible
+warnings and seeks nearby drops. These are deterministic scenarios on seed
+5001. They give no estimate of human win rates. No physical input device,
+speaker output or desktop GPU performance has been verified.
+
+  Crossing.Core -> MonoGame/Core/bin/Release/net8.0/Crossing.Core.dll
+  Crossing.Checks -> MonoGame/Checks/bin/Release/net8.0/Crossing.Checks.dll
+  VelnioNesti -> MonoGame/Game/bin/Release/net8.0/VelnioNesti.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.88
+PASS  First blow uses old armour, then stuns and breaks
+PASS  One positive to zero transition launches three shards
+PASS  Echoes cannot repeat and aftershock never rebreaks mail
+PASS  Crowd cap preserves the hammer aftershock before trimming debris
+PASS  Rain precedes arcs, one charge per target per cast
+PASS  Third cast discharges exactly once per surviving target
+PASS  A dry bystander is not struck by Conduction
+PASS  Hammer supports cannot slow the song
+PASS  Six tiles of movement releases one banked slam
+PASS  Concentric fronts cannot release the deposit
+PASS  No early second call
+PASS  Second call begins exactly three seconds later
+PASS  Swarm supports cannot slow the altar
+PASS  Bee cannot be sold and also expire
+PASS  Two fires and several hits pay only one real kill
+PASS  Generation and child limits
+PASS  Rewards stop the combat clock and input
+PASS  Level gain and diagonal normalization
+PASS  Death ends the run
+PASS  Restart begins with clean state
+Iron: 5400 Won HP 72 L10 kills 240 metric 112 peak 48 dropped 12 | p95 55.39 us
+PASS  Signature mechanic and amber gained in Iron
+PASS  Full trial can be won with live enemies
+PASS  Bounded combat in Iron
+PASS  Bounded combat in Iron
+PASS  Seeded repeat for Iron
+Storm: 5264 Lost HP 0 L10 kills 185 metric 90 peak 3 dropped 0 | p95 89.53 us
+PASS  Signature mechanic and amber gained in Storm
+PASS  Bounded combat in Storm
+PASS  Bounded combat in Storm
+PASS  Seeded repeat for Storm
+Song: 5400 Won HP 92 L10 kills 272 metric 15 peak 1 dropped 0 | p95 2.73 us
+PASS  Signature mechanic and amber gained in Song
+PASS  Bounded combat in Song
+PASS  Bounded combat in Song
+PASS  Seeded repeat for Song
+Wax: 5400 Won HP 68 L10 kills 245 metric 114 peak 9 dropped 0 | p95 10.49 us
+PASS  Signature mechanic and amber gained in Wax
+PASS  Bounded combat in Wax
+PASS  Bounded combat in Wax
+PASS  Seeded repeat for Wax
+PASS  90 s win clock
+38 checks passed.
+PASS  528 damage fixtures and 14,689 walkable tiles
+PASS  order-independent links, conversion, live break, shield, rain, night, Nightmare dodge and narrow build
+PASS  12 skills cast, all 42 supports reachable
+PASS  pooled lifesteal, rolling cap, overkill, carrier loot, XP, redraws, roar, rake, 432 spawn checks and 72 grove nodes
+PASS  ten planner paths through level 19, hit immunity and non-lethal Sickness
+singer  t=108  HP 0  L9  first 9.9  161/173  hit 13/40  peak 16
+smith  t=49  HP 0  L5  first 17.1  46/59  hit 17/51  peak 14
+boatman  t=83  HP 0  L7  first 9.3  101/116  hit 14/48  peak 18
+priest  t=40  HP 0  L4  first 12.4  35/46  hit 16/52  peak 14
+keeper  t=50  HP 0  L4  first 10.0  48/59  hit 16/35  peak 14
+rider  t=43  HP 0  L4  first 15.1  39/48  hit 16/43  peak 12
+seer  t=25  HP 0  L2  first 19.2  13/24  hit 13/50  peak 14
+hunt  t=34  HP 0  L3  first 14.6  27/37  hit 12/27  peak 13
+witch  t=40  HP 0  L4  first 20.2  35/46  hit 13/47  peak 12
+farmer  t=48  HP 0  L5  first 10.1  44/59  hit 14/51  peak 15
+PASS  replayed movement and draft, identical outcome
+PASS  all 8 planner builds run with valid links
+PASS  Split Oak  t=240  L20  spawned 601  kills 580  peak 37  immunity enabled
+PASS  Alder Ford  t=240  L31  spawned 1324  kills 1285  peak 40  immunity enabled
+PASS  Western road  t=240  L39  spawned 2049  kills 1987  peak 43  immunity enabled
+PASS  Watch platform  t=240  L46  spawned 2777  kills 2697  peak 43  immunity enabled
+PASS  Grove navigation and learning
+PASS  Dependent talent prevents refund
+PASS  Grove lifesteal trait
+PASS  Mastery and patron
+PASS  Road and hero selection
+PASS  Dash and pause
+PASS  Focus loss
+PASS  First level draft
+PASS  Support equips
+PASS  Restart
+PASS  Build trials
+Skuodas input checks passed
+
+Traveller, without immunity or starting upgrades
+singer  t=240  HP 140  L16  first 21.3  588/601  hit 6/45  peak 28  loot 6 steal 41  song/swarm/bow/jar
+smith  t=240  HP 46  L20  first 17.6  572/601  hit 14/215  peak 42  loot 13 steal 144  hammer/fork/sweep/spear
+boatman  t=240  HP 28  L20  first 21.3  583/601  hit 7/143  peak 41  loot 7 steal 113  sweep/eye/hammer/altar
+priest  t=240  HP 100  L20  first 22.9  574/601  hit 27/220  peak 44  loot 10 steal 187  altar/bow/sweep/eye
+keeper  t=198  HP 0  L17  first 14.5  418/442  hit 6/104  peak 40  loot 16 steal 46  swarm/fork/bow/hammer
+rider  t=240  HP 130  L20  first 21.7  580/601  hit 17/153  peak 34  loot 7 steal 115  spear/eye/song/fork
+seer  t=240  HP 121  L20  first 18.3  586/601  hit 19/150  peak 35  loot 8 steal 183  omen/fork/eye/song
+hunt  t=240  HP 134  L20  first 19.5  585/601  hit 17/110  peak 29  loot 17 steal 125  bow/spear/song/sweep
+witch  t=90  HP 0  L7  first 8.4  78/128  hit 19/123  peak 66  loot 14 steal 20  eye/fork/bow
+farmer  t=88  HP 0  L8  first 31.4  101/125  hit 18/112  peak 41  loot 13 steal 0  fork/spear/hammer
+
+Self-contained Linux input check
+PASS  Grove navigation and learning
+PASS  Dependent talent prevents refund
+PASS  Grove lifesteal trait
+PASS  Mastery and patron
+PASS  Road and hero selection
+PASS  Dash and pause
+PASS  Focus loss
+PASS  First level draft
+PASS  Support equips
+PASS  Restart
+PASS  Build trials
+Skuodas input checks passed

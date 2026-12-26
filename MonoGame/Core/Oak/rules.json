@@ -201,7 +201,7 @@
       ],
       "power": 45,
       "seconds": 3,
-      "effect": "Two beats 1 s apart send the same fronts as the song from your feet. Each adds 55 stagger. The pair can cross even at level 1.",
+      "effect": "Two beats 1 s apart send the same fronts as the song from your feet. Each adds 36 stagger. The pair can cross even at level 1.",
       "stagger": 55
     }
   ],

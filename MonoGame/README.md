@@ -1,4 +1,4 @@
-# VELNIO NEŠTI  /  Forest near Skuodas · Playtest 02
+# VELNIO NEŠTI  /  Forest near Skuodas · Playtest 03
 
 **PROPOSED** · The numbers and rules below describe this playable experiment.
 
@@ -35,11 +35,11 @@ Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself 
 | Rest | Enter | Go on to the next fight. Entering a new clearing ends temporary effects. |
 | General | M / F / F11 | Toggle sound, lightning flashes or fullscreen. Disabling flashes leaves weather and damage rules intact. |
 
-Mouse selection and basic gamepad controls are included. Keyboard is the tested path. The combat view renders at 640 × 360 beneath a 1280 × 720 interface and scales with the window.
+Mouse selection and basic gamepad controls are included. Keyboard is the tested path. The forest and the effects are drawn at 640 × 360 and doubled. Heroes, enemies, warnings and the interface are drawn at 1280 × 720. Everything scales with the window.
 
 ## Building strength
 
-Each hero starts with their own weapon. In normal runs, hunt the larger sword-carrying levies with gold markers. Walk close to the drop and choose one of three weapons you do not have. Leave it on the ground if you want none. New active weapons only come from carriers. Four weapons fit. Each holds up to five links. A support may be fitted once across all weapons. The resolver applies conversion before checking requirements and rejects changes that would disable another link.
+Each hero starts with their own weapon. In normal runs, hunt the footmen with a great sword on their back and a large gold mark above them. Walk close to the drop and choose one of three weapons you do not have. Leave it on the ground if you want none. New active weapons only come from carriers. Four weapons fit. Each holds up to five links. A support may be fitted once across all weapons. The resolver applies conversion before checking requirements and rejects changes that would disable another link.
 
 Gather acorns to earn experience. Eight XP earn the first choice, and every following level costs 25% more. There are more enemies with every minute, through all four fights of the road. Each level restores 2 HP. Pick a compatible link or a run trait. General lifesteal grants 0.5% per rank from primary damage after defences, ignoring overkill, ailments and repeat fire ticks. It accumulates fractions and caps recovery at two HP per rolling second. P shows current rates and HP stolen.
 
@@ -56,7 +56,7 @@ The grove is one web of 150 steps. All heroes share one tree, which begins at on
 
 ## Test build scope
 
-The menu art, pixel characters, effects, weather, ambient sound and enemy guide use the current project assets. The smaller combatants still use limited poses and procedural motion. The road and recovery rules are experimental. The arena draws links directly into skill slots, with no separate inventory, keepsake economy or village quests. A timed trial can end while enemies remain alive.
+The menu art, pixel characters, effects, weather, ambient sound and enemy guide use the current project assets. Heroes and enemies have drawn poses for standing, walking and attacking. Weapon and damage effects are still the older, coarser ones. The road and recovery rules are experimental. The arena draws links directly into skill slots, with no separate inventory, keepsake economy or village quests. A timed trial can end while enemies remain alive.
 
 The earlier balance study used probabilistic avoidance. This build resolves world positions, collision, warnings and player input at 60 steps per second. The neutral fixtures remain. Offscreen reinforcements join the scheduled patrols. Ordinary levy attacks now use a 0.76 multiplier. Song and drum fronts start at 7.5 tiles, answers carry 60% power, and individual fronts lose power beyond three targets. Drum adds 36 stagger per hit, less in a crowd. The old survival percentages do not predict this build. For comparisons, record the hero, seed, first support, time of death and whether a warning remained visible.
 
@@ -78,5 +78,5 @@ dotnet publish Game -c Release -r linux-x64 --self-contained true -o publish/lin
 
 The checks project needs no display. For the graphics tests on Linux with Mesa, use `SDL_VIDEODRIVER=offscreen`, `LIBGL_ALWAYS_SOFTWARE=1` and `ALSOFT_DRIVERS=null`. The two diagnostic modes skip the real player profile. Scripted captures include protected runs to inspect later combat. The original modes still support `--classic`, `--check-input`, `--capture` and `--reel`.
 
-**Core/Oak** contains the combat code, planner and embedded content. **Game/Oak** contains input, rendering, menus, profile storage and diagnostics. **Checks/OakChecks.cs** runs the imported balance fixtures and game checks. **Game/Assets/Oak** contains the art. The asset generators in Tools are optional. See TESTS.txt, THIRD-PARTY.txt and Notices for checks and credits.
+**Core/Oak** contains the combat code, planner and embedded content. **Game/Oak** contains input, rendering, menus, profile storage and diagnostics. **Checks/OakChecks.cs** runs the imported balance fixtures and game checks. **Game/Assets/Oak** contains the art. The asset generators in Tools are optional. `Tools/figures.py` puts the final art from `art/source` into the game. See TESTS.txt, THIRD-PARTY.txt and Notices for checks and credits.
 

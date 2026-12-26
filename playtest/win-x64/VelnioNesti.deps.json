@@ -780,10 +780,7 @@
       "System.ValueTuple/4.5.0": {},
       "Crossing.Core/1.0.0": {
         "runtime": {
-          "Crossing.Core.dll": {
-            "assemblyVersion": "1.0.0",
-            "fileVersion": "1.0.0.0"
-          }
+          "Crossing.Core.dll": {}
         }
       }
     }

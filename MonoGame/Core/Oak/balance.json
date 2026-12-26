@@ -123,6 +123,7 @@
     },
     "weaponChoices": 3,
     "redrawPrice": 5,
+    "amberOneIn": 15,
     "habits": {
       "strikers": 4,
       "minutesPerStriker": 3,

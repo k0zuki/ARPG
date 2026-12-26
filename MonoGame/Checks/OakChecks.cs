@@ -101,7 +101,7 @@ static class OakChecks
         }
         Check(vigil.Mode == State.Won && vigil.Tick == 54000 && vigil.WaveIndex == vigil.Arrivals.Length, "long fight");
         Check(met.Count == B.Enemies.Length, "long fight misses " + string.Join(",", B.Enemies.Select(e => e.Id).Except(met)));
-        Console.WriteLine($"PASS  long fight  t={vigil.Tick / 60}  L{vigil.Level}  spawned {vigil.Spawned}  kills {vigil.Kills}  peak {vigil.Peak}  all {met.Count} enemy types, immunity enabled");
+        Console.WriteLine($"PASS  long fight  t={vigil.Tick / 60}  L{vigil.Level}  spawned {vigil.Spawned}  kills {vigil.Kills}  amber {vigil.Amber}  peak {vigil.Peak}  all {met.Count} enemy types, immunity enabled");
     }
     static void Clashes()
     {
@@ -187,8 +187,9 @@ static class OakChecks
         r.Slots.Add(new("reed")); Check(r.Fits(0, "aidas"), "Wrong Choir with a new voice");
         r = new Run(1, nodes: ["38", "48"]) { WaveIndex = 26 }; r.Slots.Clear(); r.Slots.Add(new("rats"));
         Check(r.Fits(0, "pierce") && r.Fits(0, "heavy"), "a new swarm takes the keystones of the Hive and the Storm");
-        r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 2); Play(r, 245, true, false);
-        Check(r.Bees.Count is > 0 and <= 2, "a new swarm keeps the limit of The Wrong Rod");
+        r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 2);
+        // The first two live until tick 241 and the next two hatch at 251, so look before that.
+        Play(r, 200, true, false); Check(r.Bees.Count == 2, $"a new swarm keeps the limit of The Wrong Rod, {r.Bees.Count} alive");
         foreach (string id in new[] { "reed", "rats" }) { Arts.Remove(id); Forms.Remove(id); }
         Console.WriteLine("PASS  a new voice and a new swarm fit the tree");
     }

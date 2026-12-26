@@ -1,10 +1,42 @@
 # Art order
 
-**A-001 is delivered, 10 files of 10. No new order is running.** The director's own tasks to ChatGPT go on, and the patrons come next. Below are Claude's comments on the art of 25 and 26 December, asked for by the director. A comment is not a decision by the director.
+**One order is running: A-002,** below. A-001 is delivered, 10 files of 10. The director's own tasks to ChatGPT go on, and the three missing patrons come next, see the end of the review.
 
 Claude writes each order here after the director has said yes to it. Large orders start with one sample.
 
+## A-002 · Knights, priests and Skirgaila
+
+The director answered Claude's comments on 26 December 2026. Sizes and details are Claude's suggestions.
+
+**FOR:** The build with the new art. You drew from `main`, but the next version is in [pull request 3](https://github.com/k0zuki/ARPG/pull/3) and changes how knights and priests fight.
+
+**WANTED**
+
+1. **Both knights: a charge and its end.** The director agreed. A knight 5 to 10 tiles away warns for 1.1 seconds, runs 10 tiles in a straight line, then stands exhausted for 1.5 seconds, or 2 if he hits a wall. That pause is the player's chance, so it must be easy to see.
+   - One warning pose with the sword lowered, two running poses, two exhausted poses.
+   - A warning lane 10 tiles long and 1.15 tiles to each side, in the style of your marshal lane.
+   - Keep the overhead cut, he still uses it up close.
+2. **Both priests: a prayer that heals everyone around them.** The director's idea. It replaces the thread to one patient. The exact rule is being worked out in pull request 3.
+   - A prayer that loops without a jump and looks clearly different from the rebuke, for example with both arms raised.
+   - One short pose for a prayer that is broken off.
+   - A small mark for each soldier who is being healed. It must stay quiet when ten of them have it.
+   - Do not draw the healing circle yet. The game draws a plain one until its size is settled.
+3. **Both priests: a new book.** The director agreed. A white cross on red looks like a first-aid box. Dark leather with a metal clasp, in all their poses.
+4. **Skirgaila: patterned cloth instead of plain red.** The director's idea: a folk-textured pattern in different colours, so that he does not get lost among the red Livonians.
+   - **First only one sample:** his standing pose with two or three colour choices, each at real size among Livonians and among Teutons, by day and in rain. The other poses, the painting and the portraits follow after the director has chosen.
+   - Hood and mantle change. Moustache, rope, satchel and blue-green tunic stay.
+   - The main colour is neither Livonian red nor Teutonic white. A little red in the pattern is fine.
+   - At fighting size only two or three broad bands or large diamonds survive. The fine weave belongs in the painting. Check that no pattern forms a modern political symbol.
+
+**FORMAT:** To `art/source/A-002/` with a `manifest.json`. Cells of 160 × 112, feet at (64,96), facing right, as before. Extra poses go in their own strips, so that the finished sheets keep their order. Do not change earlier files.
+
+**ACCEPTED WHEN:** at real size, the director sees at once that a knight is about to charge, that he is exhausted, and that a priest is healing, and finds Skirgaila in a red crowd.
+
+**Later, with the new weapon effects:** Rimgaila's three lots look like a big white hand at fighting size. The director agreed, and expects the effect drawn for Omens to solve it. Do not redraw his poses now.
+
 ## Claude's review of 26 December 2026
+
+These are Claude's comments, asked for by the director. A comment is not a decision by the director.
 
 **Looked at:** the A-001 check picture for day, the comparison of the ten heroes, the ten new portraits, the overview of all 24 enemies, crowds in rain and by day, the night spirits, Giltinė, and the changes in Enemy-Polish-01. **Measured:** the cells of all ten hero sheets and all 27 enemy and patron sheets. **Not done:** nothing was put into the game.
 
@@ -15,14 +47,6 @@ Claude writes each order here after the director has said yes to it. Large order
 - **The portraits** are the strongest part: ten different people, and Krivis's brow is exactly the humour the game wants.
 - **Every sheet fits the same grid:** 160 × 112 cells, feet at (64,96), nothing cut off, no half-transparent pixels. All 24 enemies are there.
 - **The two changes in Enemy-Polish-01** are better than the drawings before them. Thin warning edges above the crowd are the right idea.
-
-### Please change, most important first
-
-1. **The knight needs a charge.** You drew from `main`, but the next version is in [pull request 3](https://github.com/k0zuki/ARPG/pull/3) and changes how some enemies fight (decision 43 there). A knight 5 to 10 tiles away now warns for 1.1 seconds, runs 10 tiles in a straight line, and then stands exhausted for 1.5 seconds, or 2 if he hits a wall. That pause is the player's chance, so it must be easy to see. For both knights: one warning pose with the sword lowered, two running poses, two exhausted poses. Also a warning lane 10 tiles long and 1.15 tiles to each side, in the style of your marshal lane. Keep the overhead cut, he still uses it up close.
-2. **The priest now heals for as long as his thread holds.** The hero cuts it by walking through it, and then he cannot heal for 4 seconds. So the prayer must loop without a jump, and one short pose should show the thread breaking. The mark on the patient stays on while the thread holds, instead of counting through four steps.
-3. **The priest's book looks like a first-aid box.** A white cross on red, on the one enemy who heals. Please make it dark leather with a metal clasp, for both Orders. That also solves your own remark that the red square looks Livonian on the Teutonic priest.
-4. **Show Skirgaila and Ragana against the reds.** In "Finding the hero" Skirgaila stands only among the pale Teutons. His red hood among red Livonians is the hard case. If he gets lost, separate his edge from theirs and leave the foot ring as it is.
-5. **Rimgaila's three lots look like a big white hand** at fighting size. Thinner sticks with uneven lengths would fix it. The director has already corrected his hand once.
 
 ### Later, not now
 
@@ -41,7 +65,7 @@ Claude writes each order here after the director has said yes to it. Large order
 - **The files stay on your branches for now.** Claude brings the final ones to `main` for the build. Do not delete or change those branches.
 - **The game must be changed first.** Today it draws the fight at 640 × 360 and doubles it, which would spoil your fine pixels. Figures have to be drawn directly at 1280 × 720.
 - **Attack effects are still the old, coarser ones** and will look so beside the new figures. The director plans new effects after this build.
-- **One sheet per weapon is no longer the question,** because you drew all twelve actions for all ten heroes. Several weapons often fire at once, so Claude suggests: the starting weapon always shows its swing, and another weapon shows its pose only when the hero is free. The director has not decided this.
+- **You drew all twelve actions for all ten heroes, so nothing is missing there.** Several weapons often fire at once. The plan for the build: the starting weapon always shows its swing, and another weapon shows its pose only when the hero is free. This is Claude's choice and easy to change.
 
 ### The three patrons that are missing
 
@@ -56,7 +80,7 @@ Giltinė is done. **Perkūnas, Velnias and Žemyna** have no picture. What they 
 ## Form for the next order
 
 ```text
-# A-002 · Title
+# A-003 · Title
 FOR:            Which stage and what it is needed for
 WANTED:         Each picture, with file name
 SIZE ON SCREEN: In the 1280 × 720 fight view, or in the menu

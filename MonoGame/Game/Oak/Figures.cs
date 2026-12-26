@@ -112,12 +112,14 @@ public sealed partial class CrossingGame
         return key != null && Sheet("Signals/" + key) != null ? key : null;
     }
     static bool WholeWarning(string key) => key is "charge" or "plague.sheet" or "plague.grain";
+    // A spirit never moves its aim, so its warning is shown from the beginning.
+    static bool Whole(Soldier e, string key) => WholeWarning(key) || e.D.Faction == "night";
 
     void WarningSignal(Run s, Soldier e, bool ground)
     {
         int left = e.Wind - s.Tick;
         if (left <= 0 || SignalOf(e) is not { } key || WholeWarning(key) != ground) return;
-        int span = ground ? Telling(e) : Skuodas.Run.Lock(e);
+        int span = Whole(e, key) ? Telling(e) : Skuodas.Run.Lock(e);
         if (left > span) return;
         int count = key.StartsWith("plague") ? 8 : 4, cell = Math.Min(count - 1, (span - left) * count / span);
         float angle = Angle(e.Face);
@@ -194,11 +196,53 @@ public sealed partial class CrossingGame
     void Foes(Run s)
     {
         var visible = Visible(s);
-        Hazards(s);
+        DrawnFinds(s); Hazards(s);
         foreach (var e in visible) WarningSignal(s, e, true);
-        foreach (var e in visible) Foe(s, e);
+        Among(s, visible);
         foreach (var e in visible) WarningSignal(s, e, false);
         foreach (var e in visible) Marks(s, e);
+    }
+    // The enemies from far to near, with the trees and huts between them. What stands in front of an enemy covers part of him.
+    void Among(Run s, Soldier[] visible)
+    {
+        int next = 0; List<Prop> front = [];
+        foreach (var p in nearby.Where(p => p.Box.Height >= 32 && visible.Any(e => Before(p, e.P * 16))).OrderBy(p => p.Foot))
+        {
+            if (next < visible.Length && visible[next].P.Y * 16 < p.Foot)
+            {
+                Veil(s, front, .62f); front.Clear();
+                while (next < visible.Length && visible[next].P.Y * 16 < p.Foot) Foe(s, visible[next++]);
+            }
+            front.Add(p);
+        }
+        Veil(s, front, .62f);
+        while (next < visible.Length) Foe(s, visible[next++]);
+    }
+    static Rectangle Body(Vec at) => new(Round(at.X) - 24, Round(at.Y) - 50, 48, 52);
+    static bool Before(Prop p, Vec at) => at.Y < p.Foot && p.Box.Intersects(Body(at));
+    static readonly BlendState
+        SetAlpha = new() { ColorWriteChannels = ColorWriteChannels.Alpha, ColorSourceBlend = Blend.One, ColorDestinationBlend = Blend.Zero, AlphaSourceBlend = Blend.One, AlphaDestinationBlend = Blend.Zero },
+        MostAlpha = new() { ColorWriteChannels = ColorWriteChannels.Alpha, ColorSourceBlend = Blend.One, ColorDestinationBlend = Blend.One, AlphaSourceBlend = Blend.One, AlphaDestinationBlend = Blend.One, AlphaBlendFunction = BlendFunction.Max },
+        ByAlpha = new() { ColorWriteChannels = ColorWriteChannels.Red | ColorWriteChannels.Green | ColorWriteChannels.Blue, ColorSourceBlend = Blend.DestinationAlpha, ColorDestinationBlend = Blend.InverseDestinationAlpha, AlphaSourceBlend = Blend.One, AlphaDestinationBlend = Blend.Zero };
+    // Lays the finished ground over the figures again, but only where these trees and huts are painted on it. Night, fog and rain light stay right,
+    // and where nobody stands behind them nothing changes. The alpha of the frame serves as the stencil and is full again afterwards.
+    void Veil(Run s, List<Prop> front, float strength, Rectangle? only = null)
+    {
+        if (front.Count == 0) return;
+        var area = front.Select(p => p.Box).Aggregate(Rectangle.Union);
+        area.Inflate(6, 6); area.Offset(-(int)scroll.X, -(int)scroll.Y);
+        area = Rectangle.Intersect(area, new(0, 0, 640, 360));
+        if (only is { } part) area = Rectangle.Intersect(area, part);
+        if (area.IsEmpty) return;
+        var wide = new Rectangle(area.X * 2, area.Y * 2, area.Width * 2, area.Height * 2);
+        batch.End();
+        batch.Begin(blendState: SetAlpha); batch.Draw(pixel, wide, Color.Transparent); batch.End();
+        batch.Begin(blendState: MostAlpha, samplerState: SamplerState.LinearClamp, transformMatrix: Matrix.CreateScale(2));
+        foreach (var p in front) Plant(p, Color.White * strength, s.Tick / 5 * 5 / 60f);
+        batch.End();
+        batch.Begin(blendState: ByAlpha, samplerState: SamplerState.PointClamp); batch.Draw(ground, wide, area, Color.White); batch.End();
+        batch.Begin(blendState: SetAlpha); batch.Draw(pixel, wide, Color.White); batch.End();
+        Begin();
     }
     void Hero(Run s)
     {
@@ -207,6 +251,9 @@ public sealed partial class CrossingGame
             Cell("patron.giltine", Attack + age * 5 / RescueTicks, q + new Vec(rescueLeft ? 76 : -76, -8), rescueLeft, Color.White * Math.Clamp((RescueTicks - age) / 16f, 0, 1));
         int pose = HeroPose(s, out bool left);
         Cell(s.Hero.Id, pose, q, left, s.Safe > s.Tick && s.Tick % 8 < 3 ? Ice : Color.White);
+        // The hero is covered far less than the enemies. One must never lose sight of him.
+        var body = Body(s.P * 16); body.Offset(-(int)scroll.X, -(int)scroll.Y);
+        Veil(s, nearby.Where(p => p.Box.Height >= 32 && Before(p, s.P * 16)).ToList(), .3f, body);
     }
     void Fight(Run s)
     {

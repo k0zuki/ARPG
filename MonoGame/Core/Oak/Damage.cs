@@ -52,6 +52,7 @@ public sealed partial class Run
     {
         if (points == 0 || !e.Alive || e.Boss && e.Immune > Tick) return;
         if (e.Standard > Tick) points = Round(points * Ways.BannerStagger);
+        if (e.D.Faction == "night") points = Round(points * T.Night.Stagger);
         e.Stagger += points; e.LastForce = Tick;
         if (e.Stagger < 100) return;
         e.Stagger = 0; e.Wind = 0; e.Stunned = Tick + (e.Boss ? 120 : N("11") ? 84 : 72);

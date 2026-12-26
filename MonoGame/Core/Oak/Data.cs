@@ -32,7 +32,17 @@ public record Crowd(int Group, int GroupPerMinute, int PatrolPerMinute, int Paus
 public record Command(int Second, string Enemy);
 public record LongFight(int Duration, int ArrivalEvery, Stage[] Phases, Command[] Commands);
 // In the dark every so many patrols is a wave of spirits alone. Soldiers' reinforcements then hold back for a moment.
-public record Dark(int Every, int Group, int GroupPerMinute, double QuietSeconds);
+// Spirits are few and heavy: Hp and Hit are shares of their own values in the list of enemies and grow with each minute. Stagger is the share of it that they feel.
+public record Dark(int Every, int Group, double GroupPerMinute, double QuietSeconds, double Hp, double HpPerMinute, double Hit, double HitPerMinute, double Stagger)
+{
+    public int Count(int minute) => Group + (int)(GroupPerMinute * minute);
+}
+// From which amount on the next larger acorn or piece of amber lies on the ground.
+public record Heaps(int[] Acorn, int[] Amber)
+{
+    // 0 is the smallest picture, 3 the largest.
+    public int Size(string kind, int amount) => Math.Max(0, (kind == "acorn" ? Acorn : Amber).Count(least => amount >= least) - 1);
+}
 // Song and drum. The first targets of a front take it in full, each one after them less, down to the least share.
 public record Fronts(double Answer, double Support, int FullTargets, double Loss, double Least)
 {
@@ -48,7 +58,7 @@ public record Rake(double Seconds, float Edge, float From, float Gain, float Top
 public record Boxes(double Seconds, int Near, float Within);
 // The marshal who carries the weapons. He returns after Every seconds, never twice at once. Hp and Hit are shares of a marshal's own values and grow with each minute.
 public record Champion(int First, int Every, double Hp, double HpPerMinute, double Hit, double HitPerMinute, float Pace, int Amber, int AmberPerVisit);
-public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices, int RedrawPrice, int AmberOneIn, Rake Rake, Boxes Boxes, Champion Marshal, LongFight Long, Habits Habits, Dark Night, Fronts Waves);
+public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices, int RedrawPrice, int AmberOneIn, Heaps Heaps, Rake Rake, Boxes Boxes, Champion Marshal, LongFight Long, Habits Habits, Dark Night, Fronts Waves);
 public record Constants(int ArmourK, int MinResistPct, int MaxResistPct, double HitGrace, int LevelHeal, int RestHealPct, int RemedyHP,
     int RemedyAtPct, int[] RemedyLevels, int FirstCost, double CostGrowth, int DayFirePct, int NightSpiritPct, int RainColdLightningPct, int DaySeconds);
 public record Book(Fighter[] Heroes, Fighter[] Enemies, Art[] Skills, Link[] Supports, Schedule Trial, Constants Rules);

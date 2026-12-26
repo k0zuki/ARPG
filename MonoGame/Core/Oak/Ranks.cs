@@ -42,7 +42,8 @@ public sealed partial class Run
     public Soldier Spawn(Fighter d, Vector2 p, bool bearer = false)
     {
         var m = T.Marshal; double minutes = Room * T.Duration / 60d + Tick / 3600d;
-        Soldier e = new(d, ++Spawned, p, Round(d.Hp * Stage.Hp * (bearer ? m.Hp + m.HpPerMinute * minutes : 1)), Tick) { Bearer = bearer };
+        Soldier e = new(d, ++Spawned, p, Round(d.Hp * Stage.Hp * (bearer ? m.Hp + m.HpPerMinute * minutes : d.Faction == "night" ? T.Night.Hp + T.Night.HpPerMinute * minutes : 1)), Tick) { Bearer = bearer };
+        if (d.Faction == "night") e.Might = T.Night.Hit + T.Night.HitPerMinute * minutes;
         if (bearer)
         {
             e.Might = m.Hit + m.HitPerMinute * minutes; nextBearer = Tick + m.Every * 60; Cue("start");
@@ -58,7 +59,7 @@ public sealed partial class Run
     // All of them come from one side. Only one wraith walks at a time, or its echoes could not be read.
     void Haunt()
     {
-        int count = Math.Max(T.Night.Group, Math.Min(T.Night.Group + T.Night.GroupPerMinute * Minute, CrowdLimit - Mobs.Count));
+        int count = Math.Max(T.Night.Group, Math.Min(T.Night.Count(Minute), CrowdLimit - Mobs.Count));
         float side = deck.NextSingle() * MathF.Tau;
         for (int i = 0; i < count; i++)
         {
@@ -358,8 +359,13 @@ public sealed partial class Run
             if (open && k == "shield") P = Terrain.Slide(P, e.Face * (e.D.Faction == "teutonic" ? 2.3f : 1.55f));
         }
         if (k is "knight" or "marshal") e.P = Terrain.Slide(e.P, e.Face * Math.Clamp(Dist(P, e.P) - 1, 0, k == "marshal" ? 4.2f : 1.9f), .35f);
+        // A spirit's blow fills the ground it strikes, so that one sees what hit, or what one got away from.
+        if (e.D.Faction == "night")
+        {
+            Show("spirit-" + k, SpotAttack(k) ? e.Aim : e.P, 24, Angle(e.Face), end: k == "zaltys" ? e.Aim : null); Cue("impact");
+        }
+        else Show(k == "priest" ? "hit-eye" : "dust", SpotAttack(k) ? e.Aim : e.P + e.Face * 1.1f, 16);
         if (k == "kaukas" || k == "zaltys") e.P = Terrain.Slide(e.P, e.Aim - e.P, .35f);
-        Show(k is "priest" or "wraith" ? "hit-eye" : "dust", SpotAttack(k) ? e.Aim : e.P + e.Face * 1.1f, 16);
         if (a.SecondRaw > 0 && !e.Second) { e.Second = true; e.Face = Unit(P - e.P); e.Aim = e.P + e.Face * Reach(k); e.Wind = Tick + Frames(a.Delay); }
     }
     public static int Lock(Soldier e) => e.Role switch { "bow" or "priest" => 23, "levy" or "shield" => 24, "spear" or "knight" => 23, _ => 27 };

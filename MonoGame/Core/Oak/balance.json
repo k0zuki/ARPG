@@ -124,6 +124,10 @@
     "weaponChoices": 3,
     "redrawPrice": 5,
     "amberOneIn": 15,
+    "heaps": {
+      "acorn": [1, 2, 4, 8],
+      "amber": [1, 2, 5, 10]
+    },
     "rake": {
       "seconds": 6,
       "edge": 23,
@@ -171,8 +175,13 @@
     "night": {
       "every": 4,
       "group": 4,
-      "groupPerMinute": 1,
-      "quietSeconds": 6
+      "groupPerMinute": 0.5,
+      "quietSeconds": 9,
+      "hp": 2.6,
+      "hpPerMinute": 0.25,
+      "hit": 1.5,
+      "hitPerMinute": 0.03,
+      "stagger": 0.5
     },
     "waves": {
       "answer": 0.6,
@@ -1283,7 +1292,7 @@
         "poison": 25
       },
       "mass": 1,
-      "amber": 2,
+      "amber": 4,
       "attack": {
         "name": "Reach",
         "type": "spirit",
@@ -1314,7 +1323,7 @@
         "poison": 20
       },
       "mass": 1,
-      "amber": 1,
+      "amber": 3,
       "attack": {
         "name": "Drifting hem",
         "type": "cold",
@@ -1340,7 +1349,7 @@
         "poison": 15
       },
       "mass": 1,
-      "amber": 1,
+      "amber": 3,
       "attack": {
         "name": "Bound",
         "type": "physical",
@@ -1366,7 +1375,7 @@
         "poison": 25
       },
       "mass": 1,
-      "amber": 2,
+      "amber": 4,
       "attack": {
         "name": "Lunge",
         "type": "physical",

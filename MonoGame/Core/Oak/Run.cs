@@ -7,8 +7,9 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     public readonly Fighter D = kind;
     public string Role => D.Role;
     public bool Boss => Role == "master";
-    // The marshal who carries a weapon, and the share of a blow that he strikes with.
+    // The marshal who carries a weapon.
     public bool Bearer;
+    // The share of his own blow that he strikes with. Not 1 for that marshal and for spirits.
     public double Might = 1;
     public bool Elite => Bearer || Role is "master" or "knight" or "marshal" or "banner" || D.Faction == "plague";
     public bool Alive => Hp > 0;

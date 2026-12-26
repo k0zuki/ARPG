@@ -26,7 +26,7 @@ public sealed partial class CrossingGame
         int left = e.Wind - s.Tick;
         if (left <= 0) return;
         // Drawn warnings take over: some from the beginning, the others once the aim is fixed. The faint fill stays on the ground.
-        var drawn = SignalOf(e); bool taken = drawn != null && (WholeWarning(drawn) || left <= Skuodas.Run.Lock(e));
+        var drawn = SignalOf(e); bool taken = drawn != null && (Whole(e, drawn) || left <= Skuodas.Run.Lock(e));
         var k = e.Role; var target = Screen(e.Aim);
         var tint = (e.D.Faction switch { "night" => Ice, "plague" => new Color(188, 209, 95), _ => e.Role switch { "bow" => new Color(255, 195, 114), "priest" => new Color(241, 162, 200), "shield" => new Color(225, 169, 95), "spear" => new Color(233, 92, 65), "marshal" or "master" => new Color(255, 66, 47), _ => Warn } }) * (left <= Skuodas.Run.Lock(e) ? 1 : .64f);
         float t = Math.Clamp(1 - left / (float)Frames(e.Charging ? Ways.ChargeTell : e.Second ? e.D.Attack.Delay : e.D.Attack.Tell), 0, 1);
@@ -54,7 +54,7 @@ public sealed partial class CrossingGame
             for (int j = 0; j < (k == "grain" ? 3 : 1); j++)
             {
                 var a = k == "grain" ? Screen(Skuodas.Run.Patch(e, j)) : target;
-                Ring(a, k == "grain" ? 18 : 21, tint); Ring(a, 21 * (1 - t), tint * .8f);
+                Ring(a, k == "grain" ? 18 : 21, tint, width: k == "wraith" ? 2 : 1); Ring(a, 21 * (1 - t), tint * .8f);
             }
         }
         else
@@ -81,6 +81,12 @@ public sealed partial class CrossingGame
             if (open >= 1) Ring(p, reach * ((s.Tick - e.Pray) % 30 / 30f), Green * .35f, 1, 48);
         }
         if (e.Spent > s.Tick) Glow(p, 22, Gold * .3f);
+        if (e.D.Faction == "night")
+        {
+            // Cold light under a spirit. It swells while the blow is being drawn.
+            float drawn = e.Wind > s.Tick ? Math.Clamp(1 - (e.Wind - s.Tick) / (float)Telling(e), 0, 1) : 0;
+            Glow(p, 20 + 18 * drawn, Ice * (.2f + .3f * drawn));
+        }
         if (e.Wet > s.Tick) Ring(p, 13, Ice * .68f, .4f, 14);
         Warning(s, e, p);
     }
@@ -124,6 +130,33 @@ public sealed partial class CrossingGame
         foreach (var e in Visible(s)) Footing(s, e, Screen(e.P));
         Shadow(Screen(s.P));
     }
+    // Stand-ins until the drawn blows arrive. Each fills exactly the ground that was struck, then fades.
+    void SpiritBlow(Skuodas.Effect v, Vec p, float t)
+    {
+        string k = v.Id["spirit-".Length..]; float fade = 1 - t, open = Math.Min(1, t * 3);
+        if (v.End is { } end)
+        {
+            var tip = Vec.Lerp(p, Screen(end), open); var side = Skuodas.Run.Cross(Dir(v.Angle)) * Skuodas.Run.Lane(k) * 16;
+            Line(p, tip, Ice * (.4f * fade), Skuodas.Run.Lane(k) * 32); Line(p, tip, Paper * fade, 3);
+            Line(p + side, tip + side, Ice * fade, 2); Line(p - side, tip - side, Ice * fade, 2);
+        }
+        else if (k == "vele")
+        {
+            float r = Skuodas.Run.Reach(k) * 16, arc = Skuodas.Run.Arc(k);
+            for (int j = 0; j < 4; j++) Ring(p, 12 + (r - 12) * open * (j + 1) / 4, (j == 3 ? Paper : Ice) * (fade * (.4f + .2f * j)), 1, 40, false, v.Angle - arc, 2 * arc, j == 3 ? 3 : 2);
+        }
+        else
+        {
+            Glow(p, 27, Ice * (.6f * fade)); Ring(p, 21 * open, Paper * fade, 1, 36, width: 3);
+            // The wraith's hand rises out of the ground. The kaukas throws the earth outward.
+            for (int j = 0; j < 9; j++)
+            {
+                var d = Dir(j * MathF.Tau / 9);
+                if (k == "wraith") Line(p + d * 13, p + d * 7 - new Vec(0, 26 * open), Ice * fade, 2);
+                else Line(p + d * (8 + 8 * open), p + d * (14 + 12 * open), Ice * fade, 3);
+            }
+        }
+    }
     // Everything that flies or bursts between the enemies and the hero.
     void Air(Run s)
     {
@@ -156,6 +189,7 @@ public sealed partial class CrossingGame
                     Line(splinter, splinter + d * 4, (j % 2 == 0 ? Sand : Bronze) * (1 - t), 2);
                 }
             }
+            else if (v.Id.StartsWith("spirit-")) SpiritBlow(v, p, t);
             else if (v.End is { } endpoint)
             {
                 var end = Screen(endpoint); var dir = end - p;

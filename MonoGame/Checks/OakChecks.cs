@@ -142,7 +142,11 @@ static class OakChecks
         Check(archer.Post is { } post && Terrain.Sight(post, d.P, .3f), "crossbowman chooses open ground");
         var n = new Run(1, 5001, longFight: true); n.WaveIndex = Array.IndexOf(n.Arrivals, 89); n.Tick = 89 * 60; n.Advance(default);
         var spirits = n.Mobs.Where(e => e.D.Faction == "night").ToArray();
-        Check(spirits.Length == T.Night.Group + T.Night.GroupPerMinute && spirits.Select(e => e.D.Id).Distinct().Count() == 4 && spirits.Count(e => e.Role == "wraith") == 1, "the night opens with a wave of spirits");
+        Check(spirits.Length == T.Night.Count(n.Minute) && spirits.Select(e => e.D.Id).Distinct().Count() == 4 && spirits.Count(e => e.Role == "wraith") == 1, "the night opens with a wave of spirits");
+        Check(spirits.All(e => e.Max > 2 * e.D.Hp && e.Might > 1.2), "spirits are heavier than soldiers");
+        var later = new Run(1, 5001, longFight: true) { Tick = 600 * 60 }.Spawn(Ranks["night.wraith"], n.P);
+        Check(later.Max > spirits.First(e => e.Role == "wraith").Max, "spirits grow with the night");
+        Check(Enumerable.Range(1, 12).Select(amount => T.Heaps.Size("acorn", amount)).SequenceEqual([0, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3]) && T.Heaps.Size("amber", 5) == 2 && T.Heaps.Size("amber", 10) == 3, "bigger finds look bigger");
         Console.WriteLine("PASS  shield front, standard, knight's charge, the healing circle, crossbowman's place and a wave of spirits");
     }
     static void Prices()

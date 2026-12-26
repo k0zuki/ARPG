@@ -1,0 +1,114 @@
+{
+  "order": "A-002",
+  "status": "PROPOSED",
+  "base": "170b3155c4fa895b22c0fb593cd0780c31da69d2",
+  "orderFile": "art/ORDER.md",
+  "revisionUTC": "2026-12-26 09:04",
+  "combatReference": "PR 3 at c2fc3627a2ac9c79cb980860296fd9926af82a99",
+  "grid": {
+    "actorCell": [
+      160,
+      112
+    ],
+    "anchor": [
+      64,
+      96
+    ],
+    "facing": "right",
+    "scale": "1:1 at 1280 × 720",
+    "indices": "zero-based",
+    "ticksPerSecond": 60
+  },
+  "scope": "Art handover. Director review and integration pending.",
+  "source": "art/source/A-002/manifest.json",
+  "items": [
+    {
+      "file": "Boards/01-Knights.png",
+      "status": "PROPOSED",
+      "subject": "Brother knights",
+      "view": "Review board",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "No generation prompt. Assembled from the source art and reference sheets.",
+      "notes": "Staged for review. Keep out of the game atlas.",
+      "sha256": "767629178b659f846b88e51b27fb5424db75ca383c4921f750179c643b6fe450"
+    },
+    {
+      "file": "Boards/02-Priests.png",
+      "status": "PROPOSED",
+      "subject": "Kneeling priests and books",
+      "view": "Review board",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "No generation prompt. Assembled from the source art and reference sheets.",
+      "notes": "Staged for review. Keep out of the game atlas.",
+      "sha256": "0343c6216525011924f732dfb7eef42b7410be135da47c8e4b96a9f282f51507"
+    },
+    {
+      "file": "Boards/03-Skirgaila.png",
+      "status": "PROPOSED",
+      "subject": "Skirgaila cloth comparison",
+      "view": "Review board",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "No generation prompt. Assembled from the source art and reference sheets.",
+      "notes": "Staged for review. Keep out of the game atlas.",
+      "sha256": "c75cfabca37af57c00082f153006ea2d7d68e31fa489b672ce33accda470c10a"
+    },
+    {
+      "file": "Boards/04-Omens.png",
+      "status": "PROPOSED",
+      "subject": "Omens across ten heroes",
+      "view": "Review board",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "No generation prompt. Assembled from the source art and reference sheets.",
+      "notes": "Staged for review. Keep out of the game atlas.",
+      "sha256": "8680476f1a7872c51387f2adf48fbf54995a6a5c06952d629277841c9cc571f5"
+    },
+    {
+      "file": "Boards/05-Giltine.png",
+      "status": "PROPOSED",
+      "subject": "Giltinė paintings and rescue",
+      "view": "Review board",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "No generation prompt. Assembled from the source art and reference sheets.",
+      "notes": "Staged for review. Keep out of the game atlas.",
+      "sha256": "fd96ff3c3260ca7a9b780a3266972998a1c193a0f3fe81df6d6d1e430e02a7ef"
+    },
+    {
+      "file": "Boards/06-Motion.gif",
+      "status": "PROPOSED",
+      "subject": "Both Orders in motion",
+      "view": "4 seconds, 20 fps",
+      "size": [
+        1024,
+        604
+      ],
+      "prompt": "No generation prompt. Assembled from the source art and reference sheets.",
+      "notes": "Staged for review. Keep out of the game atlas.",
+      "sha256": "75d3f7268293a3ab1aced8705a6b4d6d939b30c26fd30dc99aedabe3dfcdfa87"
+    },
+    {
+      "file": "Boards/README.md",
+      "status": "PROPOSED",
+      "subject": "Handover for Claude",
+      "view": "Integration notes",
+      "size": null,
+      "prompt": "No generation prompt. Assembled from the source art and reference sheets.",
+      "notes": "Staged for review. Keep out of the game atlas.",
+      "sha256": "a986a7a10fc612f436814003003dad8afbc56edb6e512623a7c38fdd55af3d4d"
+    }
+  ]
+}

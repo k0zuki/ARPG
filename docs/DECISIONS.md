@@ -73,5 +73,9 @@ New decisions go here, with a number, a date and a reason. The 27 rows above cou
 | 48 | 2026-12-25 | Crossbowmen look for open ground and shoot from behind the others. Night spirits come as a wave of their own. | The director's yes to the rest of [C-004](../design/ideas/C-004-every-enemy-asks-something-else.md). The exact numbers are still open. |
 | 49 | 2026-12-25 | Amber pays for the lasting tree. What is left after a run is kept and buys steps, instead of points from levels. Points already earned stay. | The director: "lock in amber for skills", in answer to way A of [C-006](../design/ideas/C-006-heroes-to-earn-and-amber-to-keep.md). The prices are Claude's first guess. |
 | 50 | 2026-12-25 | The lasting tree is a long-term goal. Filling it must take far more than ten runs. | The director: "that's way too cheap for the skills, why would we want to fill the skilltree in 10 runs? that defuses the objective of long term gaming". He gave no number. About 100 good runs is a guess. |
+| 51 | 2026-12-26 | The enemies are redrawn as finely as the heroes. | The director's plan of 25 December ("enemies will be redrawn later"). ChatGPT delivered all 24 on 26 December. They are in playtest 03 as drafts. |
+| 52 | 2026-12-26 | Skirgaila wears the yellow patterned cloth, "02 Weld". | The director found his red too close to the Livonians, asked for a folk pattern in other colours, and chose this one with ChatGPT. |
+| 53 | 2026-12-26 | Knights get their own poses for the charge, and priests a dark book instead of a red one. | The director agreed to Claude's comments on the art. |
+| 54 | 2026-12-26 | The sticks of Omens are changed in the art now. The weapon's effect is adapted to them later. | The director: "we can fix the sticks", and the effect later "according to the new art". |
 
 The [open questions](OPEN_QUESTIONS.md) distinguish choices still under discussion from the decisions above.

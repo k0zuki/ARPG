@@ -20,16 +20,7 @@ public sealed partial class Run
         bool wave = Tag(s.Id, "wave");
         // Ilgesys costs reach. Waves pay for it where they start, fires and jars with their radius.
         float cost = Tag(s.Id, "hex") && s.Has("slow") ? 2 : 0;
-        float range = s.Id switch
-        {
-            "hammer" => 3,
-            "fork" => 3 + (Is("farmer", 0) ? 4 - Slots.Count : 0),
-            "spear" => 5,
-            "sweep" => 4,
-            "bow" => 15,
-            "eye" => 9,
-            _ => wave ? 7.5f : Tag(s.Id, "minion") ? 12 : 10
-        };
+        float range = s.Skill.Reach + (s.Id == "fork" && Is("farmer", 0) ? 4 - Slots.Count : 0);
         return wave || s.Id is "hammer" or "sweep" ? range * Width(s) : range - cost;
     }
     // Only for the pictures: will this weapon strike within so many ticks if nothing changes? The hero then raises it in time.
@@ -83,17 +74,17 @@ public sealed partial class Run
             {
                 priorAnswer = P; Front(c, P, 1, r, Is("singer", 0) && k == "song" ? 0 : mult);
             });
-            if (has("aidas")) Later(Frames(r / 4), () => Front(c, at, -1, r, mult * .625));
+            if (has("aidas")) Later(Frames(r / (wave ? s.Skill.Flight : 4)), () => Front(c, at, -1, r, mult * .625));
             if (has("choir") && s.Previous is { } prior) { Front(c, prior, 2, r, mult * .45); Show("shade", prior, 80); }
             if (k == "drum") Repeat(c, q => Front(c, q, 2, r, After(s)));
             s.Previous = at;
         }
         if (Fact(k, "hearth"))
         {
-            int cap = Is("priest", 0) || Is("priest", 2) ? 1 : 2;
+            int cap = Is("priest", 0) || Is("priest", 2) ? 1 : s.Skill.Most;
             if (Areas.Count(x => x.Kind == "altar") >= cap) Areas.Remove(Areas.First(x => x.Kind == "altar"));
-            int life = Is("priest", 0) ? 420 : 300;
-            Areas.Add(new("altar", Is("priest", 2) ? P : focus, (Is("priest", 2) ? 2 : 3) * w * (has("slow") ? .75f : 1), Tick, life, c));
+            int life = Frames(s.Skill.Lasts) + (Is("priest", 0) ? 120 : 0);
+            Areas.Add(new("altar", Is("priest", 2) ? P : focus, (Is("priest", 2) ? 2 : s.Skill.Radius) * w * (has("slow") ? .75f : 1), Tick, life, c));
             Cue("crack");
         }
         if (minion)
@@ -101,12 +92,12 @@ public sealed partial class Run
             int extra = Is("keeper") ? (nearest.Poison.Count > 0 ? 1 : 0) + (nearest.Burn > Tick ? 1 : 0) + (nearest.Bleed > Tick ? 1 : 0) : 0;
             var fire = Areas.Where(z => z.Kind == "altar").MinBy(z => Dist(z.P, P));
             var pos = Is("keeper", 1) && fire != null ? fire.P : P;
-            int life = 240 - (has("wax") ? 60 : 0) - (has("heir") ? 60 : 0) + (Is("keeper", 1) ? fire == null ? -60 : 120 : 0);
-            Hatch(c, pos, 3 + extra + (has("hive") ? 2 : 0) - (N("44") ? 1 : 0), life); Cue("arc");
+            int life = Frames(s.Skill.Lasts) - (has("wax") ? 60 : 0) - (has("heir") ? 60 : 0) + (Is("keeper", 1) ? fire == null ? -60 : 120 : 0);
+            Hatch(c, pos, s.Skill.Sends + extra + (has("hive") ? 2 : 0) - (N("44") ? 1 : 0), life); Cue("arc");
         }
         if (k is "eye" or "omen")
         {
-            var pack = new[] { nearest }.Concat(Near(focus, 3.8f * w).Where(z => z != nearest).OrderBy(z => Dist(focus, z.P)).Take(k == "eye" ? 0 : Is("seer", 0) ? 4 : 2)).ToArray();
+            var pack = new[] { nearest }.Concat(Near(focus, s.Skill.Radius * w).Where(z => z != nearest).OrderBy(z => Dist(focus, z.P)).Take(s.Skill.Targets - 1 + (k == "omen" && Is("seer", 0) ? 2 : 0))).ToArray();
             foreach (var z in pack) { Show(k, z.P, 48); Hit(z, c); }
             Cue("v3");
         }
@@ -116,7 +107,7 @@ public sealed partial class Run
             for (int j = 0; j < count; j++)
             {
                 float angle = Angle(dir) + (j == 0 ? 0 : j == 1 ? .314f : -.314f);
-                float speed = has("homing") ? .26f : .325f;
+                float speed = s.Skill.Flight / 60 * (has("homing") ? .8f : 1);
                 Shots.Add(new(P, Dir(angle) * speed, has("orbit") ? 120 : (int)MathF.Ceiling((k == "jar" ? Dist(P, focus) : range) / speed), c, null, (count == 3 ? .6f : 1) * (has("return") ? .85f : 1)));
             }
             Cue("bolt");
@@ -132,11 +123,12 @@ public sealed partial class Run
     void Melee(Cast c, Vector2 at, Vector2 dir, float reach, double mult, bool after)
     {
         var k = c.Id; var edge = at + dir * reach; bool thrust = k is "spear" or "fork";
-        Show(k + (after ? "-after" : ""), at, 32, Angle(dir), reach / (k == "spear" ? 5 : k == "sweep" ? 4 : 3));
+        Show(k + (after ? "-after" : ""), at, 32, Angle(dir), reach / c.Slot.Skill.Reach);
         if (N("14")) mult *= after ? 1 : .75;
-        float width = Width(c.Slot) * (k == "spear" ? .7f : Is("farmer", 1) ? .55f : 1.55f);
-        int n = k == "spear" ? (Is("rider", 0) ? 2 : 3) : k == "fork" ? (Is("farmer", 1) ? 1 : 3 + (Is("farmer") && Mastery == -1 ? 4 - Slots.Count : 0)) : 100;
-        var picked = Near(at, reach + .38f).Where(e => (thrust ? Segment(e.P, at, edge) <= width : Vector2.Dot(Unit(e.P - at), dir) >= (k == "hammer" ? .643f : .174f)) && Terrain.Sight(at, e.P)).OrderBy(e => Dist(at, e.P)).Take(n).ToArray();
+        float width = Width(c.Slot) * (k == "fork" && Is("farmer", 1) ? .55f : c.Slot.Skill.Width / 2);
+        int most = c.Slot.Skill.Targets;
+        int n = k == "spear" ? most - (Is("rider", 0) ? 1 : 0) : k == "fork" ? (Is("farmer", 1) ? 1 : most + (Is("farmer") && Mastery == -1 ? 4 - Slots.Count : 0)) : 100;
+        var picked = Near(at, reach + .38f).Where(e => (thrust ? Segment(e.P, at, edge) <= width : Vector2.Dot(Unit(e.P - at), dir) >= MathF.Cos(c.Slot.Skill.Arc / 2 * MathF.PI / 180)) && Terrain.Sight(at, e.P)).OrderBy(e => Dist(at, e.P)).Take(n).ToArray();
         foreach (var e in picked)
         {
             bool stopped = thrust && Guards(e, at);
@@ -145,7 +137,7 @@ public sealed partial class Run
     }
     void Front(Cast c, Vector2 p, int voice, float size, double power)
     {
-        Waves.Add(new(p, c, voice, size, voice < 0 && N("05") ? 4.8f : 4, power));
+        Waves.Add(new(p, c, voice, size, (Tag(c.Id, "wave") ? c.Slot.Skill.Flight : 4) * (voice < 0 && N("05") ? 1.2f : 1), power));
         if (c.Id == "drum") Cue("impact"); else Cue("v" + ((Primary + (voice == 1 ? 2 : 0)) % 6));
         Show(c.Id == "drum" ? "beat" : voice == 0 ? "call" : voice < 0 ? "return" : "answer", p, 56);
     }
@@ -224,7 +216,7 @@ public sealed partial class Run
             }
         }
     }
-    int BeeCap(Slot s) => Is("keeper", 0) ? 1 : N("38") ? 2 : 6 + (N("42") ? 1 : 0) + (s.Has("hive") ? 2 : 0);
+    int BeeCap(Slot s) => Is("keeper", 0) ? 1 : N("38") ? 2 : s.Skill.Most + (N("42") ? 1 : 0) + (s.Has("hive") ? 2 : 0);
     int Colony(Slot s) => Bees.Count(b => b.C.Slot == s);
     void Hatch(Cast c, Vector2 p, int n, int life)
     {
@@ -295,8 +287,8 @@ public sealed partial class Run
     }
     void Shatter(Shot q)
     {
-        var c = q.C!; float radius = 3 * Width(c.Slot) * (c.Has("slow") ? .75f : 1);
-        Pool(q.P, radius, 240); Show("splash", q.P, 26);
+        var c = q.C!; float radius = c.Slot.Skill.Radius * Width(c.Slot) * (c.Has("slow") ? .75f : 1);
+        Pool(q.P, radius, Frames(c.Slot.Skill.Lasts)); Show("splash", q.P, 26);
         var targets = Near(q.P, radius).OrderBy(e => Dist(q.P, e.P)).ToArray();
         foreach (var e in targets) if (q.Returning ? q.Seen.Add(e.Id) : c.Victims.Add(e.Id))
             {

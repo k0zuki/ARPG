@@ -14,7 +14,7 @@
       ],
       "power": 60,
       "seconds": 3,
-      "effect": "A ring expands at 4 tiles/s to radius 9. From level 2, answer from your new position after 1 s. Each front hits each foe once. A crossing staggers.",
+      "effect": "A ring expands at 4 tiles/s to 7.5 tiles. From level 2, answer from your new position after 1 s. Each front hits each foe once. A crossing staggers.",
       "stagger": 0
     },
     {

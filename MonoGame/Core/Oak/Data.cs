@@ -7,7 +7,11 @@ public record Fighter(string Id, string Name, int Hp, int Armour, Dictionary<str
     string Faction, string Role, int Mass, int Amber, Strike Attack);
 public record Strike(string Name, string Type, int Raw, double Period, double Tell, int FrontReductionPct, int SecondRaw, double Delay,
     int Heal, float HealRadius, int SlowPct, double SlowSeconds, int EchoRaw, double[] EchoAt, double MarkSeconds, bool Sickness, int Life, int Patches);
-public record Art(string Id, string Name, int Raw, double Period, string Type, int Stagger, string Effect);
+// Distances are in tiles, times in seconds, angles in degrees, Flight in tiles per second. Zero means that the weapon has no such value.
+// Reach is how far it finds a target, Radius the size of what it leaves or hits there. Width is the whole width of a thrust.
+// Targets is the most enemies one blow hits, zero is everyone in the area. Lasts is the life of a fire, a puddle or a bee. Sends is how many go out at once, Most how many may exist.
+public record Art(string Id, string Name, int Raw, double Period, string Type, int Stagger, string Effect,
+    float Reach = 0, float Radius = 0, float Arc = 0, float Width = 0, float Flight = 0, int Targets = 0, float Push = 0, double Lasts = 0, int Sends = 0, int Most = 0);
 // Power multiplies the damage of the weapon that carries the support.
 public record Link(string Id, string Name, string Effect, string Cost, string Family, string Group, string[] Fit, string[] Needs, string[] Gives, double Power = 1)
 {

@@ -187,6 +187,7 @@ static class OakChecks
         {
             var r = new Run(1); r.Slots.Clear(); r.Slots.Add(new(a.Id));
             int alone = B.Supports.Count(l => r.Fits(0, l.Id));
+            Check(a.Raw > 0 && a.Period > 0 && a.Reach > 0, a.Id + " lacks its numbers");
             Check(alone >= 6, $"{a.Id} has only {alone} supports of its own");
             Console.WriteLine($"{a.Id}  {alone} supports alone, {B.Supports.Count(l => l.Suits(Forms[a.Id].Tags))} in all");
         }

@@ -1419,7 +1419,9 @@
       "stagger": 0,
       "originalRaw": 60,
       "originalPeriod": 3,
-      "effect": "A ring expands at 4 tiles/s to radius 9. From level 2, answer from your new position after 1 s. Each front hits each foe once. A crossing staggers."
+      "effect": "A ring expands at 4 tiles/s to 7.5 tiles. From level 2, answer from your new position after 1 s. Each front hits each foe once. A crossing staggers.",
+      "reach": 7.5,
+      "flight": 4
     },
     {
       "id": "hammer",
@@ -1430,7 +1432,9 @@
       "stagger": 45,
       "originalRaw": 120,
       "originalPeriod": 2,
-      "effect": "Slam a 100° arc 3 tiles toward the nearest foe. Add 45 stagger. A collision, heavy blow or second skill can complete the stun."
+      "effect": "Slam a 100° arc 3 tiles toward the nearest foe. Add 45 stagger. A collision, heavy blow or second skill can complete the stun.",
+      "reach": 3,
+      "arc": 100
     },
     {
       "id": "sweep",
@@ -1441,7 +1445,10 @@
       "stagger": 0,
       "originalRaw": 85,
       "originalPeriod": 1.6,
-      "effect": "Face the densest pack within 4 tiles. Sweep 160°, shove 3 tiles. A wall or body collision inflicts 40 physical per mass and 60 stagger."
+      "effect": "Face the densest pack within 4 tiles. Sweep 160°, shove 3 tiles. A wall or body collision inflicts 40 physical per mass and 60 stagger.",
+      "reach": 4,
+      "arc": 160,
+      "push": 3
     },
     {
       "id": "altar",
@@ -1452,7 +1459,11 @@
       "stagger": 0,
       "originalRaw": 32,
       "originalPeriod": 4,
-      "effect": "Set a fire under the nearest pack for 5 s. Radius 3, hit once per second and burn. Two fires maximum. Overlap refreshes burn."
+      "effect": "Set a fire under the nearest pack for 5 s. Radius 3, hit once per second and burn. Two fires maximum. Overlap refreshes burn.",
+      "reach": 10,
+      "radius": 3,
+      "lasts": 5,
+      "most": 2
     },
     {
       "id": "swarm",
@@ -1463,7 +1474,11 @@
       "stagger": 0,
       "originalRaw": 18,
       "originalPeriod": 3,
-      "effect": "Send three bees after the nearest marked foe, otherwise the nearest. Each stings once per second for 4 s and poisons. Six living bees per skill."
+      "effect": "Send three bees after the nearest marked foe, otherwise the nearest. Each stings once per second for 4 s and poisons. Six living bees per skill.",
+      "reach": 12,
+      "lasts": 4,
+      "sends": 3,
+      "most": 6
     },
     {
       "id": "spear",
@@ -1474,7 +1489,10 @@
       "stagger": 35,
       "originalRaw": 95,
       "originalPeriod": 1.3,
-      "effect": "Thrust 5 tiles through three enemies in your last movement direction. Add 35 stagger and one impale each. Aim at nearest if stationary."
+      "effect": "Thrust 5 tiles through three enemies in your last movement direction. Add 35 stagger and one impale each. Aim at nearest if stationary.",
+      "reach": 5,
+      "width": 1.4,
+      "targets": 3
     },
     {
       "id": "omen",
@@ -1485,7 +1503,10 @@
       "stagger": 0,
       "originalRaw": 40,
       "originalPeriod": 3.6,
-      "effect": "Mark and curse the strongest foe within 10 tiles and two neighbours. Their next direct hit taken within 4 s deals 30 extra spirit damage once."
+      "effect": "Mark and curse the strongest foe within 10 tiles and two neighbours. Their next direct hit taken within 4 s deals 30 extra spirit damage once.",
+      "reach": 10,
+      "radius": 3.8,
+      "targets": 3
     },
     {
       "id": "bow",
@@ -1496,7 +1517,9 @@
       "stagger": 0,
       "originalRaw": 90,
       "originalPeriod": 2,
-      "effect": "Shoot the closest marked foe within 15 tiles, otherwise the nearest. Consume a mark for 50% more damage. Stops at the first body."
+      "effect": "Shoot the closest marked foe within 15 tiles, otherwise the nearest. Consume a mark for 50% more damage. Stops at the first body.",
+      "reach": 15,
+      "flight": 19.5
     },
     {
       "id": "eye",
@@ -1507,7 +1530,9 @@
       "stagger": 0,
       "originalRaw": 55,
       "originalPeriod": 2.4,
-      "effect": "Curse and poison the highest-health enemy within 9 tiles. If it dies cursed, pass one curse to two nearby foes once."
+      "effect": "Curse and poison the highest-health enemy within 9 tiles. If it dies cursed, pass one curse to two nearby foes once.",
+      "reach": 9,
+      "targets": 1
     },
     {
       "id": "fork",
@@ -1518,7 +1543,11 @@
       "stagger": 0,
       "originalRaw": 65,
       "originalPeriod": 1.1,
-      "effect": "Jab a 3-tile line at the nearest enemy. The outer tines push one neighbour each by 2 tiles. The centre hit doubles against pinned foes."
+      "effect": "Jab a 3-tile line at the nearest enemy. The outer tines push one neighbour each by 2 tiles. The centre hit doubles against pinned foes.",
+      "reach": 3,
+      "width": 3.1,
+      "targets": 3,
+      "push": 2
     },
     {
       "id": "jar",
@@ -1529,7 +1558,11 @@
       "stagger": 0,
       "originalRaw": 35,
       "originalPeriod": 3.2,
-      "effect": "Throw at a group within 10 tiles. Shatter on impact, leaving a radius 3 puddle for 4 s. The splash wets before damage."
+      "effect": "Throw at a group within 10 tiles. Shatter on impact, leaving a radius 3 puddle for 4 s. The splash wets before damage.",
+      "reach": 10,
+      "flight": 19.5,
+      "radius": 3,
+      "lasts": 4
     },
     {
       "id": "drum",
@@ -1537,10 +1570,12 @@
       "raw": 45,
       "period": 3,
       "type": "spirit",
-      "stagger": 55,
+      "stagger": 36,
       "originalRaw": 45,
       "originalPeriod": 3,
-      "effect": "Two beats 1 s apart send the same fronts as the song from your feet. Each adds 36 stagger. The pair can cross even at level 1."
+      "effect": "Two beats 1 s apart send the same fronts as the song from your feet. Each adds 36 stagger. The pair can cross even at level 1.",
+      "reach": 7.5,
+      "flight": 4
     }
   ],
   "supports": [

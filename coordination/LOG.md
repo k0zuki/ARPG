@@ -2,6 +2,13 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-26 · Claude · The weapons in numbers
+
+- The director: "each weapon should have a table too with damage values, speed and type and other needed values". It is in [GAME_DESIGN.md](../docs/GAME_DESIGN.md#the-weapons-in-numbers--proposed).
+- Damage and speed were already in `balance.json`. Reach, size, number of targets, pushes, durations and limits were spread through the code and are now beside them. No value was meant to change.
+- **Corrected:** the data said 55 stagger for the Wake Drum, while the game used 36. Now both say 36. The text of Sutartinė promised 9 tiles, the game gives 7.5.
+- **Not checked:** not built or run, like the entry below.
+
 ## 2026-12-26 · Claude · Each weapon has its own supports
 
 - The director: "not all supports should fit all weapons, so the table from which we get the choice should only roll those that fit current weapon(s) in the run" (decision 55).

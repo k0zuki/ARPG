@@ -248,24 +248,48 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 | PROPOSED | Slow | 25% cap, 2 s protection on expiry | Stronger values can replace weaker ones. Dash distance stays fixed. |
 | PROPOSED | Sickness | 6 s, healing ×0.7, 1% maximum HP at 2, 4, 6 s | Sickness ticks leave at least one HP. |
 
-### Active skills · PROPOSED
+### The weapons in numbers · PROPOSED
 
-The numbers are base damage packets with a nominal weapon power of one. Period is in seconds before attack speed and link adjustments. A hero starts with their own active. Additional actives cost a slot and require a weapon drop in a normal run. The older design’s percentage coefficients remain in the full systems manuscript.
+Taken from [balance.json](../MonoGame/Core/Oak/balance.json), where the damage, speed, reach, size, targets, stagger, pushes, durations and limits can be changed. The types are in [rules.json](../MonoGame/Core/Oak/rules.json), and they decide [which supports fit](#which-weapon-takes-which-support).
 
-| Status | Skill | ID | Form | Starting facts | Raw | Type | Period | Stagger | Action |
+| Weapon | Types | Damage | Kind of damage | Every (s) | Per second, one enemy | Reach (tiles) | Hits | Stagger | Also |
 |---|---|---|---|---|---|---|---|---|---|
-| PROPOSED | Sutartinė | song | wave, area | spirit, crossing | 60 | spirit | 3 | 0 | Travel at 4 tiles/s to 7.5 tiles before area modifiers. From level 2 the answer starts at the new position after 1 s. Crossing two voices staggers. |
-| PROPOSED | Hammer Blow | hammer | melee, area, impact | physical | 120 | physical | 2 | 45 | Slam a 100° arc 3 tiles toward the nearest foe. Add 45 stagger. A collision, heavy blow or second skill can complete the stun. |
-| PROPOSED | Boat Pole Sweep | sweep | melee, area, impact | physical, push, stun | 85 | physical | 1.6 | 0 | Face the densest pack within 4 tiles. Sweep 160°, shove 3 tiles. A wall or body collision inflicts 40 physical per mass and 60 stagger. |
-| PROPOSED | Aukuras | altar | zone, area | fire, burn | 32 | fire | 4 | 0 | Set a fire under the nearest pack for 5 s. Radius 3, hit once per second and burn. Two fires maximum. Overlap refreshes burn. |
-| PROPOSED | Angry Swarm | swarm | minion, sharp | physical, poison | 20 | physical | 3 | 0 | Send three bees after the nearest marked foe, otherwise the nearest. Each stings once per second for 4 s and poisons. Six living bees per skill. |
-| PROPOSED | Spear Thrust | spear | melee, impact, line, sharp | physical, impale | 95 | physical | 1.3 | 35 | Thrust 5 tiles through three enemies in your last movement direction. Add 35 stagger and one impale each. Aim at nearest if stationary. |
-| PROPOSED | Omens | omen | hex, area | spirit, curse, mark | 58 | spirit | 2.7 | 0 | Mark and curse the strongest foe within 10 tiles and two neighbours. Their next direct hit taken within 4 s deals 30 extra spirit damage once. |
-| PROPOSED | Hunting Bow | bow | projectile, line, sharp | physical | 90 | physical | 1.9 | 0 | Shoot the closest marked foe within 15 tiles, otherwise the nearest. Consume a mark for 50% more damage. Stops at the first body. |
-| PROPOSED | Evil Eye | eye | hex | spirit, curse, poison | 76 | spirit | 1.8 | 0 | Curse and poison the highest-health enemy within 9 tiles. If it dies cursed, pass one curse to two nearby foes once. |
-| PROPOSED | Pitchfork | fork | melee, line, impact, sharp | physical, push, stun | 65 | physical | 1.1 | 0 | Jab a 3-tile line at the nearest enemy. The outer tines push one neighbour each by 2 tiles. The centre hit doubles against pinned foes. |
-| PROPOSED | Rain Jar | jar | projectile, area, zone | physical, wet | 35 | physical | 3.2 | 0 | Throw at a group within 10 tiles. Shatter on impact, leaving a radius 3 puddle for 4 s. The splash wets before damage. |
-| PROPOSED | Wake Drum | drum | wave, area, impact | spirit, crossing, stun | 45 | spirit | 3 | 36 | Two fronts a second apart can cross at level 1. Each adds 36 stagger before other effects. |
+| **Hammer Blow** | melee, area, impact | 120 | physical | 2 | 60 | 3 | All in a 100° arc | 45 | — |
+| **Boat Pole Sweep** | melee, area, impact | 85 | physical | 1.6 | 53 | 4 | All in a 160° arc | 0 | Pushes 3 tiles |
+| **Spear Thrust** | melee, impact, line, sharp | 95 | physical | 1.3 | 73 | 5 | Up to 3 in a line 1.4 wide | 35 | 1 impale: 30 more damage on the next hit |
+| **Pitchfork** | melee, line, impact, sharp | 65 | physical | 1.1 | 59 | 3 | Up to 3 in a line 3.1 wide | 0 | Pushes the outer enemies 2 tiles. Double damage to pinned enemies |
+| **Hunting Bow** | projectile, line, sharp | 90 | physical | 1.9 | 47 | 15 | 1 | 0 | 50% more damage to marked enemies |
+| **Rain Jar** | projectile, area, zone | 35 | physical | 3.2 | 11 | 10 | All within 3 | 0 | Wets. Puddle for 4 s |
+| **Angry Swarm** | minion, sharp | 20 | physical | 3 | 80 | 12 | 1 per bee | 0 | Poison. 3 bees for 4 s, one sting a second each, at most 6 alive |
+| **Sutartinė** | wave, area | 60 | spirit | 3 | 32 | 7.5 | All the ring reaches | 0 | Answer after 1 s with 60% damage, from level 2. Crossing rings stun |
+| **Wake Drum** | wave, area, impact | 45 | spirit | 3 | 24 | 7.5 | All the rings reach | 36 | Answer after 1 s with 60% damage, from level 1. Crossing rings stun |
+| **Omens** | hex, area | 58 | spirit | 2.7 | 21 | 10 | 3, the others within 3.8 | 0 | Marks and curses. The next hit within 4 s deals 30 more |
+| **Evil Eye** | hex | 76 | spirit | 1.8 | 42 | 9 | 1 | 0 | Curses and poisons |
+| **Aukuras** | zone, area | 32 | fire | 4 | 40 | 10 | All within 3 | 0 | Burns. Fire for 5 s, one hit a second, at most 2 fires |
+
+- *Per second, one enemy* is calculated: no armour, no upgrades, every blow lands. It leaves out poison, burning, impales, marks and Omens' extra 30. Sutartinė, drum: call and answer together. Bees and fire: everything one use can deal in its whole life.
+- *Stagger*: at 100 a normal enemy is stunned for 1.2 s. Smaller values add up, but fade after a second without a hit.
+- Arrows and jars fly 19.5 tiles a second, rings spread at 4.
+- Area bonuses make the reach of hammer, pole, Sutartinė and drum longer, thrusts wider, and jar, fire and Omens larger.
+
+### What each weapon does · PROPOSED
+
+A hero starts with their own weapon. Each further one takes a slot and needs a weapon drop in a normal run. The older design's percentages remain in the full systems manuscript.
+
+| Status | Weapon | ID | Starting facts | Action |
+|---|---|---|---|---|
+| PROPOSED | Hammer Blow | hammer | physical | Slam a 100° arc 3 tiles toward the nearest foe. Add 45 stagger. A collision, heavy blow or second skill can complete the stun. |
+| PROPOSED | Boat Pole Sweep | sweep | physical, push, stun | Face the densest pack within 4 tiles. Sweep 160°, shove 3 tiles. A wall or body collision inflicts 40 physical per mass and 60 stagger. |
+| PROPOSED | Spear Thrust | spear | physical, impale | Thrust 5 tiles through three enemies in your last movement direction. Add 35 stagger and one impale each. Aim at nearest if stationary. |
+| PROPOSED | Pitchfork | fork | physical, push, stun | Jab a 3-tile line at the nearest enemy. The outer tines push one neighbour each by 2 tiles. The centre hit doubles against pinned foes. |
+| PROPOSED | Hunting Bow | bow | physical | Shoot the closest marked foe within 15 tiles, otherwise the nearest. Consume a mark for 50% more damage. Stops at the first body. |
+| PROPOSED | Rain Jar | jar | physical, wet | Throw at a group within 10 tiles. Shatter on impact, leaving a radius 3 puddle for 4 s. The splash wets before damage. |
+| PROPOSED | Angry Swarm | swarm | physical, poison | Send three bees after the nearest marked foe, otherwise the nearest. Each stings once per second for 4 s and poisons. Six living bees per skill. |
+| PROPOSED | Sutartinė | song | spirit, crossing | Travel at 4 tiles/s to 7.5 tiles before area modifiers. From level 2 the answer starts at the new position after 1 s. Crossing two voices staggers. |
+| PROPOSED | Wake Drum | drum | spirit, crossing, stun | Two fronts a second apart can cross at level 1. Each adds 36 stagger before other effects. |
+| PROPOSED | Omens | omen | spirit, curse, mark | Mark and curse the strongest foe within 10 tiles and two neighbours. Their next direct hit taken within 4 s deals 30 extra spirit damage once. |
+| PROPOSED | Evil Eye | eye | spirit, curse, poison | Curse and poison the highest-health enemy within 9 tiles. If it dies cursed, pass one curse to two nearby foes once. |
+| PROPOSED | Aukuras | altar | fire, burn | Set a fire under the nearest pack for 5 s. Radius 3, hit once per second and burn. Two fires maximum. Overlap refreshes burn. |
 
 ### Vaidilutė · PROPOSED
 

@@ -66,7 +66,7 @@ public sealed partial class CrossingGame
     static string Describe(Art skill) => skill.Id switch
     {
         "song" => FormattableString.Invariant($"A 7.5 tile front. From level 2, answer after 1 s at {T.Waves.Answer * 100:0}% power. Each front weakens past {T.Waves.FullTargets} victims. Crossing voices stagger."),
-        "drum" => FormattableString.Invariant($"Two fronts 1 s apart. Each adds 36 stagger. The answer deals {T.Waves.Answer * 100:0}% damage. A crowd weakens both the damage and the stagger past {T.Waves.FullTargets} victims."),
+        "drum" => FormattableString.Invariant($"Two fronts 1 s apart. Each adds {skill.Stagger} stagger. The answer deals {T.Waves.Answer * 100:0}% damage. A crowd weakens both the damage and the stagger past {T.Waves.FullTargets} victims."),
         _ => skill.Effect
     };
     void Shelf()
@@ -81,7 +81,7 @@ public sealed partial class CrossingGame
         }
         var a = B.Skills[tool]; var l = B.Supports[seal];
         Text(a.Name, 55, 359, 4, Paper);
-        Label($"{a.Raw} {a.Type}    ·    {a.Period:0.##} s    ·    {(a.Id == "drum" ? 36 : a.Stagger)} stagger", 57, 407, Gold);
+        Label($"{a.Raw} {a.Type}    ·    {a.Period:0.##} s    ·    {a.Stagger} stagger", 57, 407, Gold);
         Wrap(Describe(a), 57, 456, 499, 2, Sand, 28);
         Text(l.Name, 650, 455, 3, Paper); Label(l.Family, 1202, 455, Gold, 2);
         Wrap(l.Effect, 650, 498, 541, 1, Paper, 24); Wrap(l.Cost, 650, 580, 545, 1, Gold, 24);

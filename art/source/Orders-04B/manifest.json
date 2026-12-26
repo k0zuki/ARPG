@@ -1,0 +1,204 @@
+{
+  "order": "Orders-04B",
+  "base": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "status": "PROPOSED",
+  "scale": "B, native screen pixels at 1280 × 720",
+  "source": [
+    "Direct request to fit the priest collars, review the Livonian marshal’s eye, try a Livonian great helm and separate the Teutonic master’s eyes",
+    "Orders-04 at 5ceb59ad821c8ae39a22101dbdfb665806c512e3 for the original artwork, poses and timing",
+    "Orders-02 at 4951ddd88b4de34fdd3d56b775be7dece0cd5d2b for the first three roles",
+    "Orders-03 at abc3b1576c5687e5c74fb77fb1cc0c32727cf4ee for the next three roles",
+    "docs/GAME_DESIGN.md",
+    "docs/ART_DIRECTION.md",
+    "MonoGame/Core/Oak/Ranks.cs for the priest’s release and the two command attacks",
+    "Roster-B-02 at 9155f21e8840922139d263139e21aca7d61e2f7c for the scale comparison",
+    "Split Oak forest study for terrain"
+  ],
+  "method": "Original pixel drawings and staged board layouts. No text-to-image prompt.",
+  "items": [
+    {
+      "file": "Gameplay/livonian.priest.png",
+      "subject": "Livonian Order · Priest",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. New cowl and neck. Retain the full 160 × 112 frame. Review Rebuke against live hit effects.",
+      "prompt": null,
+      "sha256": "bb5d5ec9cb4e1424bd00ec053b7e7c8bc7b133e3379ae9640ceceb8c0e1887bb"
+    },
+    {
+      "file": "Gameplay/livonian.priest.json",
+      "subject": "Livonian Order · Priest",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "f6fd9d3eb8569a5f39c7a3b1b0177c80c7757daed727f64caaf394e2225c8686"
+    },
+    {
+      "file": "Gameplay/livonian.marshal.png",
+      "subject": "Livonian Order · Marshal",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Leather eye patch and visible far eye. Retain the full 160 × 112 frame. Review Flanged mace against live hit effects.",
+      "prompt": null,
+      "sha256": "1e8dd6de241ba40798e993caeba5b5a72b251ea0029efd10c285a120a5ae2f81"
+    },
+    {
+      "file": "Gameplay/livonian.marshal.json",
+      "subject": "Livonian Order · Marshal",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "c02c876ca74e0fb33afc85b59d0d6ad3ee7be9af28c365648e18107fc6fd589e"
+    },
+    {
+      "file": "Gameplay/livonian.master.png",
+      "subject": "Livonian Order · Grand master",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Closed great helm with original horn crest. Retain the full 160 × 112 frame. Review Great sword against live hit effects.",
+      "prompt": null,
+      "sha256": "b281eb0965c3c51b77c84dcb733611baa3106040f17dab46a0a82ce04dfbd74b"
+    },
+    {
+      "file": "Gameplay/livonian.master.json",
+      "subject": "Livonian Order · Grand master",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "e9abf49320c2164be41f3581c250e703e4c8067a2f595d8361a5a9c0ab536a43"
+    },
+    {
+      "file": "Gameplay/teutonic.priest.png",
+      "subject": "Teutonic Crusaders · Priest",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. New cowl and neck. Retain the full 160 × 112 frame. Review Rebuke against live hit effects.",
+      "prompt": null,
+      "sha256": "f14a73eccb3b9dfabf106d4a2b0696b36a8b2c55020c3f38d6ebab01b4322b51"
+    },
+    {
+      "file": "Gameplay/teutonic.priest.json",
+      "subject": "Teutonic Crusaders · Priest",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "d56ffb129cfc5e4ed3c4a380f34605a6584305049b8f78608e1629bef378b1ea"
+    },
+    {
+      "file": "Gameplay/teutonic.marshal.png",
+      "subject": "Teutonic Crusaders · Marshal",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Unchanged from Orders-04. Retain the full 160 × 112 frame. Review Flanged mace against live hit effects.",
+      "prompt": null,
+      "sha256": "34ea9c9b4b19eb9e55d64095fe515f5b7b04745d26bf9047963ba6dd6f80a066"
+    },
+    {
+      "file": "Gameplay/teutonic.marshal.json",
+      "subject": "Teutonic Crusaders · Marshal",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "5471a7a283af18cb3bf505ebb2eace3521a95f06ee5ad7409078deade3d0f8a0"
+    },
+    {
+      "file": "Gameplay/teutonic.master.png",
+      "subject": "Teutonic Crusaders · Grand master",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Separate brows, pupils and nose bridge. Retain the full 160 × 112 frame. Review Great sword against live hit effects.",
+      "prompt": null,
+      "sha256": "d38cf9e8a58a20406b5a4aa4cfcc4df24d2b651aa4f98d0f1a23f55972cc8406"
+    },
+    {
+      "file": "Gameplay/teutonic.master.json",
+      "subject": "Teutonic Crusaders · Grand master",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "678fbc2badce73cf814bb30f0cf3f3bcad9b150f2be7187abbaa08130bde3ebe"
+    },
+    {
+      "file": "Signals/livonian.priest.prayer.png",
+      "subject": "Livonian Order · Priest",
+      "view": "Five-pose healing prayer, right facing",
+      "size": [
+        800,
+        112
+      ],
+      "status": "PROPOSED",
+      "notes": "Match the regular wind-up. Switch to Bless on a healing release.",
+      "prompt": null,
+      "sha256": "1e7b178cd9a31194385d92094a31aa90057f71d23166b087452aa1b3b86965b2"
+    },
+    {
+      "file": "Signals/livonian.priest.prayer.json",
+      "subject": "Livonian Order · Priest",
+      "view": "Prayer positions, markers and proposed timing",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview intervals in milliseconds and a 96-tick warning followed by release and recovery.",
+      "prompt": null,
+      "sha256": "47eed1916c64f720f750b52d8f9d6b361474fdc26d8bf18516e4e4b812f32252"
+    },
+    {
+      "file": "Signals/teutonic.priest.prayer.png",
+      "subject": "Teutonic Crusaders · Priest",
+      "view": "Five-pose healing prayer, right facing",
+      "size": [
+        800,
+        112
+      ],
+      "status": "PROPOSED",
+      "notes": "Match the regular wind-up. Switch to Bless on a healing release.",
+      "prompt": null,
+      "sha256": "d10de2601b08fab9393e67920615fe5f7f1b9908bf625470ba8cea1972c46cfa"
+    },
+    {
+      "file": "Signals/teutonic.priest.prayer.json",
+      "subject": "Teutonic Crusaders · Priest",
+      "view": "Prayer positions, markers and proposed timing",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview intervals in milliseconds and a 96-tick warning followed by release and recovery.",
+      "prompt": null,
+      "sha256": "576548f951f356321f32b3f6ef32cb7dd7da9baa029dda21c8c4cef6221e9b6a"
+    }
+  ]
+}

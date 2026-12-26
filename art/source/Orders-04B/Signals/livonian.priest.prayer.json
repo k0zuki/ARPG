@@ -1,0 +1,219 @@
+{
+  "id": "livonian.priest",
+  "status": "PROPOSED",
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "facing": "right",
+  "timing": "The first three poses are identical to the rebuke wind-up. Switch to Bless on the prayer event. The simulation owns target selection and effect timing.",
+  "actions": [
+    {
+      "id": "prayer",
+      "start": 0,
+      "count": 5,
+      "poses": [
+        "Read",
+        "Open",
+        "Invoke",
+        "Bless",
+        "Lower"
+      ],
+      "ticks": [
+        29,
+        44,
+        23,
+        11,
+        23
+      ],
+      "intervals": [
+        490,
+        725,
+        385,
+        175,
+        385
+      ],
+      "frames": [
+        {
+          "name": "Read",
+          "rect": [
+            0,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "brow": [
+              71,
+              46
+            ],
+            "palm": [
+              76,
+              70
+            ],
+            "spine": [
+              78,
+              69
+            ],
+            "bookHand": [
+              71,
+              78
+            ]
+          }
+        },
+        {
+          "name": "Open",
+          "rect": [
+            160,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              71,
+              46
+            ],
+            "palm": [
+              86,
+              57
+            ],
+            "spine": [
+              77,
+              67
+            ],
+            "bookHand": [
+              70,
+              76
+            ]
+          }
+        },
+        {
+          "name": "Invoke",
+          "rect": [
+            320,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              73,
+              96
+            ],
+            "nearFoot": [
+              55,
+              96
+            ],
+            "brow": [
+              69,
+              45
+            ],
+            "palm": [
+              88,
+              45
+            ],
+            "spine": [
+              76,
+              65
+            ],
+            "bookHand": [
+              69,
+              74
+            ]
+          }
+        },
+        {
+          "name": "Bless",
+          "rect": [
+            480,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              75,
+              96
+            ],
+            "nearFoot": [
+              53,
+              96
+            ],
+            "brow": [
+              75,
+              48
+            ],
+            "palm": [
+              90,
+              52
+            ],
+            "spine": [
+              78,
+              69
+            ],
+            "bookHand": [
+              71,
+              78
+            ]
+          }
+        },
+        {
+          "name": "Lower",
+          "rect": [
+            640,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              73,
+              96
+            ],
+            "nearFoot": [
+              55,
+              96
+            ],
+            "brow": [
+              72,
+              49
+            ],
+            "palm": [
+              83,
+              61
+            ],
+            "spine": [
+              78,
+              69
+            ],
+            "bookHand": [
+              71,
+              78
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

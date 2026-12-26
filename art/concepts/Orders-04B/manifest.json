@@ -1,0 +1,212 @@
+{
+  "order": "Orders-04B",
+  "base": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "status": "PROPOSED",
+  "scale": "B, native screen pixels at 1280 × 720",
+  "source": [
+    "Direct request to fit the priest collars, review the Livonian marshal’s eye, try a Livonian great helm and separate the Teutonic master’s eyes",
+    "Orders-04 at 5ceb59ad821c8ae39a22101dbdfb665806c512e3 for the original artwork, poses and timing",
+    "Orders-02 at 4951ddd88b4de34fdd3d56b775be7dece0cd5d2b for the first three roles",
+    "Orders-03 at abc3b1576c5687e5c74fb77fb1cc0c32727cf4ee for the next three roles",
+    "docs/GAME_DESIGN.md",
+    "docs/ART_DIRECTION.md",
+    "MonoGame/Core/Oak/Ranks.cs for the priest’s release and the two command attacks",
+    "Roster-B-02 at 9155f21e8840922139d263139e21aca7d61e2f7c for the scale comparison",
+    "Split Oak forest study for terrain"
+  ],
+  "method": "Original pixel drawings and staged board layouts. No text-to-image prompt.",
+  "items": [
+    {
+      "file": "Boards/Revision.png",
+      "subject": "Infantry of both Orders",
+      "view": "The five revised units at 6× and 1× alongside the previous set",
+      "size": [
+        1568,
+        960
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "10fd42d1c6acda54d6903fb377f3e09cf0efb152887bfcb52765549010adfe1a"
+    },
+    {
+      "file": "Boards/Faces.png",
+      "subject": "Infantry of both Orders",
+      "view": "All six heads and complete figures",
+      "size": [
+        2076,
+        1274
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "480aa5430ecc6f7b90a57c546fb01e0cd29dc9357a92da31945ea242f0537180"
+    },
+    {
+      "file": "Boards/Ranks.png",
+      "subject": "Infantry of both Orders",
+      "view": "All nine roles per Order at double and native scale",
+      "size": [
+        2010,
+        1660
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "b2835c9c917b891444e74cc207bcffc9ee27ed22f89ad7cec94b64644a646d05"
+    },
+    {
+      "file": "Boards/Prayer.png",
+      "subject": "Infantry of both Orders",
+      "view": "Three shared warning poses and two release options for each priest",
+      "size": [
+        1480,
+        940
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "36ff33dc80254bee975d28df9eb68223d7891d30cbb6f4d795b823a0d4fc7009"
+    },
+    {
+      "file": "Boards/Masters.png",
+      "subject": "Infantry of both Orders",
+      "view": "Both mini-bosses in three poses, night crowds and greyscale warning comparisons with marshals and knights",
+      "size": [
+        1640,
+        1150
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "c14837f3ab265d2350b43621b5f84e0f1b5de5f1e5d8fa9cc677e8afb452933f"
+    },
+    {
+      "file": "Boards/Livonian.png",
+      "subject": "Infantry of both Orders",
+      "view": "Livonian patrol, 32 soldiers at 1× in night rain",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "6b5a9706fb4d5d39880c4c41654342d737d2bd3d3887527e363a8d9773fa11de"
+    },
+    {
+      "file": "Boards/Teutonic.png",
+      "subject": "Infantry of both Orders",
+      "view": "Teutonic patrol, 32 soldiers at 1× in night rain",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "1d5af2b4467cfb17a83a7838322c0920e1bfbf21d7a155b4d01addbea123aa42"
+    },
+    {
+      "file": "Boards/Single.gif",
+      "subject": "Infantry of both Orders",
+      "view": "Single Order by map study, 8.8 seconds, 20 fps at 1×",
+      "size": [
+        600,
+        320
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "02334b0ecb944168f366974ea56b22c0968158d0dc32dc9f4295cf4d5f8c471a"
+    },
+    {
+      "file": "Boards/Orders.png",
+      "subject": "Infantry of both Orders",
+      "view": "Faction and role comparison at 3×",
+      "size": [
+        2760,
+        1676
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "1e75b151de394d92af1f97166a4dc0e04dd9f275d21e6d4f8f58d9378ce76814"
+    },
+    {
+      "file": "Boards/Actions.png",
+      "subject": "Infantry of both Orders",
+      "view": "Attack poses at 1×",
+      "size": [
+        1490,
+        894
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "1fac968f93ff1f79b797c2e253ce817b4cb88acf4f9cb98bc6e155cafe310785"
+    },
+    {
+      "file": "Boards/Field.png",
+      "subject": "Infantry of both Orders",
+      "view": "Four native crops including a greyscale check",
+      "size": [
+        1280,
+        852
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "cb3f3ec85892b140983dd8706c884cfa8ccdd79ff738c783141ae5b497d4882b"
+    },
+    {
+      "file": "Boards/Day.png",
+      "subject": "Infantry of both Orders",
+      "view": "Split Oak day, six soldiers and Herkus at 1×",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "7ca3ff12c92633784235c9bb9e9dae71ec651baf478884985773f59342358287"
+    },
+    {
+      "file": "Boards/Rain.png",
+      "subject": "Infantry of both Orders",
+      "view": "Split Oak night, 32 soldiers in simulated rain and Herkus at 1×",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "8fcb47727d92baad312e01f7e470499fd2e9a6775325b3513242e67c1a50bb29"
+    },
+    {
+      "file": "Boards/Approach.gif",
+      "subject": "Infantry of both Orders",
+      "view": "8.8-second preview at 20 fps, day and night, 1× crop",
+      "size": [
+        600,
+        320
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "fd773e5aaeba9aadfda242c89c09ecfabfd5d2130c66e17da85ce36bf93a7078"
+    },
+    {
+      "file": "README.md",
+      "subject": "Infantry of both Orders",
+      "view": "Review notes and handover",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Direct art request, independent of A-001.",
+      "prompt": null,
+      "sha256": "64ad005c0768b83a3a6f9eca30128e7797ca8f42cd44b3c928729783ceff4de2"
+    }
+  ]
+}

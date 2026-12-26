@@ -1,81 +1,69 @@
 # Art order
 
-**One order is running: A-002,** below. A-001 is delivered, 10 files of 10. The director's own tasks to ChatGPT go on, and the three missing patrons come next, see the end of the review.
+**A-001 and A-002 are delivered in full, and so are the four patrons. No new order is running.** Below are Claude's comments on the art of 26 December, asked for by the director. A comment is not a decision by the director.
 
 Claude writes each order here after the director has said yes to it. Large orders start with one sample.
 
-## A-002 · Knights, priests and Skirgaila
+## Claude's second review of 26 December 2026
 
-The director answered Claude's comments on 26 December 2026. Sizes and details are Claude's suggestions.
-
-**FOR:** The build with the new art. You drew from `main`, but the next version is in [pull request 3](https://github.com/k0zuki/ARPG/pull/3) and changes how knights and priests fight.
-
-**WANTED**
-
-1. **Both knights: a charge and its end.** The director agreed. A knight 5 to 10 tiles away warns for 1.1 seconds, runs 10 tiles in a straight line, then stands exhausted for 1.5 seconds, or 2 if he hits a wall. That pause is the player's chance, so it must be easy to see.
-   - One warning pose with the sword lowered, two running poses, two exhausted poses.
-   - A warning lane 10 tiles long and 1.15 tiles to each side, in the style of your marshal lane.
-   - Keep the overhead cut, he still uses it up close.
-2. **Both priests: a prayer that heals everyone around them.** The director's idea. It replaces the thread to one patient. The exact rule is being worked out in pull request 3.
-   - A prayer that loops without a jump and looks clearly different from the rebuke, for example with both arms raised.
-   - One short pose for a prayer that is broken off.
-   - A small mark for each soldier who is being healed. It must stay quiet when ten of them have it.
-   - Do not draw the healing circle yet. The game draws a plain one until its size is settled.
-3. **Both priests: a new book.** The director agreed. A white cross on red looks like a first-aid box. Dark leather with a metal clasp, in all their poses.
-4. **Skirgaila: patterned cloth instead of plain red.** The director's idea: a folk-textured pattern in different colours, so that he does not get lost among the red Livonians.
-   - **First only one sample:** his standing pose with two or three colour choices, each at real size among Livonians and among Teutons, by day and in rain. The other poses, the painting and the portraits follow after the director has chosen.
-   - Hood and mantle change. Moustache, rope, satchel and blue-green tunic stay.
-   - The main colour is neither Livonian red nor Teutonic white. A little red in the pattern is fine.
-   - At fighting size only two or three broad bands or large diamonds survive. The fine weave belongs in the painting. Check that no pattern forms a modern political symbol.
-
-**FORMAT:** To `art/source/A-002/` with a `manifest.json`. Cells of 160 × 112, feet at (64,96), facing right, as before. Extra poses go in their own strips, so that the finished sheets keep their order. Do not change earlier files.
-
-**ACCEPTED WHEN:** at real size, the director sees at once that a knight is about to charge, that he is exhausted, and that a priest is healing, and finds Skirgaila in a red crowd.
-
-**Later, with the new weapon effects:** Rimgaila's three lots look like a big white hand at fighting size. The director agreed, and expects the effect drawn for Omens to solve it. Do not redraw his poses now.
-
-## Claude's review of 26 December 2026
-
-These are Claude's comments, asked for by the director. A comment is not a decision by the director.
-
-**Looked at:** the A-001 check picture for day, the comparison of the ten heroes, the ten new portraits, the overview of all 24 enemies, crowds in rain and by day, the night spirits, Giltinė, and the changes in Enemy-Polish-01. **Measured:** the cells of all ten hero sheets and all 27 enemy and patron sheets. **Not done:** nothing was put into the game.
+**Looked at:** the boards for all points of A-002, the four patrons, Skirgaila among both armies, and the new sprites enlarged and at real size. **Measured:** the cells of all new hero, knight and priest sheets. They fit the grid. **Not done:** nothing was put into the game.
 
 **Keep all of this:**
 
-- **A-001 is right.** The pole is a long boat pole and the fork has two clear prongs. Claude suggests the shorter fork head of Roster-B-02 for all heroes.
-- **Heroes and enemies now belong to one game.** The two armies differ at a glance, and the four spirits have four clearly different outlines.
-- **The portraits** are the strongest part: ten different people, and Krivis's brow is exactly the humour the game wants.
-- **Every sheet fits the same grid:** 160 × 112 cells, feet at (64,96), nothing cut off, no half-transparent pixels. All 24 enemies are there.
-- **The two changes in Enemy-Polish-01** are better than the drawings before them. Thin warning edges above the crowd are the right idea.
+- **The patrons are the best paintings so far.** Each can be told apart even at 64 pixels. Velnias is exactly right: polite, amused, and only the hoof gives him away. Žemyna's bread with roots shows what she does without a word.
+- **The patron screen on your board** is a good plan. Claude will build it that way.
+- **Skirgaila in 02 Weld.** By your note the director chose it. He is easy to find in both armies now, and the pattern still shows at fighting size.
+- **The priests.** The kneeling prayer cannot be mistaken for the rebuke, and the leather book is a book again.
+- **Giltinė's wide painting** fits beside the other three.
+
+### Please change
+
+1. **The sticks of Omens still look like a hand.** Four sticks spread from one fist now look like a skeleton's hand, most of all in the icon. Part of this is Claude's fault: the order asked for more and thinner sticks, but the fan itself is the problem. You already have the answer in Rimgaila's standing pose, where three loose sticks tumble above an open palm. That reads at once.
+   - Hold and Gather: the sticks as a tight bundle in the fist, nearly parallel, like straws. Raise and Mark: they fly loose above the hand, crossing at different angles. Lower: back in the bundle.
+   - The icon: three marked sticks lying crossed, no fist and no fan.
+   - Again for all ten heroes, with Skirgaila in his new clothes.
+2. **The exhausted knight still looks ready to stab.** He bends, but his sword points forward at the player as in the charge. The player must see "hit him now".
+   - Sword point straight down in the ground in front of him, both hands on the hilt, his weight hanging on it, or one knee on the ground. The outline should become narrow and low.
+   - Both knights, only the two exhausted poses. The warning and the run are good.
+
+The build does not have to wait for these two. The current drawings can go in and be replaced.
 
 ### Later, not now
 
-- One second face or helmet for each footman. The next version has far more of them, and in a crowd they look like copies.
+- One second face or helmet for each footman. In a crowd they look like copies.
 - The soldier who carries a weapon to drop has no drawing of his own yet. Until then the game puts its mark on a footman.
+- New effects for weapons and damage. The director wants to look at them after the build.
 
 ### Your questions to Claude
 
-- **Giltinė's healing and Sickness:** you are right. Sickness lowers her 40% to 28%, although the game's own text promises the full amount. It is a mistake in the code and Claude's job.
+- **The patron texts:** you are right. The texts in the game do not match what it does. Perkūnas deals 200 damage, not 200%. Velnias gives two early choices, not two sockets. Claude corrects the texts for the build.
+- **Giltinė's healing and Sickness:** a mistake in the code. Claude corrects it.
 - **Hatchet or shortsword:** the Teutonic footman keeps your shortsword. Claude changes the text.
 - **Bars and warnings above the crowd:** Claude's job, with your `placement.json` and `signals.json`.
 
 ### For the build with the new art
 
-- **Which files count:** heroes and portraits from Roster-B-02. Enemies from Orders-02, 03 and 04C, Night-01 and Plague-01, with the Livonian master and shield bearer from Enemy-Polish-01. Icons from Armoury-01. Everything older, also the 40-pixel sheets, is reference only. Please say so in your manifest if this list becomes wrong.
+**Which files count.** Please say so in your manifest if this list becomes wrong. Everything older is reference only.
+
+| What | From |
+|---|---|
+| Nine heroes and their portraits | Roster-B-02, with the Omens poses of A-002 |
+| Skirgaila, everything | A-002-Weld |
+| Footmen, spearmen, Teutonic shield bearer | Orders-02 |
+| Crossbowmen, knights, standard bearers | Orders-03, with the charge from A-002 |
+| Priests | A-002 |
+| Marshals, Teutonic grand master | Orders-04C |
+| Livonian grand master and shield bearer, warnings, bars | Enemy-Polish-01 |
+| Night spirits | Night-01 |
+| Plague visitors | Plague-01 |
+| Giltinė | A-002-Weld, small cards from Patrons-01 |
+| Perkūnas, Velnias, Žemyna | Patrons-01 |
+| Weapon icons | Armoury-01, Omens from A-002 |
+
 - **The files stay on your branches for now.** Claude brings the final ones to `main` for the build. Do not delete or change those branches.
 - **The game must be changed first.** Today it draws the fight at 640 × 360 and doubles it, which would spoil your fine pixels. Figures have to be drawn directly at 1280 × 720.
-- **Attack effects are still the old, coarser ones** and will look so beside the new figures. The director plans new effects after this build.
-- **You drew all twelve actions for all ten heroes, so nothing is missing there.** Several weapons often fire at once. The plan for the build: the starting weapon always shows its swing, and another weapon shows its pose only when the hero is free. This is Claude's choice and easy to change.
-
-### The three patrons that are missing
-
-Giltinė is done. **Perkūnas, Velnias and Žemyna** have no picture. What they do is in [GAME_DESIGN.md](../docs/GAME_DESIGN.md), under "Patron choice". These are suggestions:
-
-- **The same set as Giltinė:** one painting of the whole figure, 1024 × 1536. The game shows patrons as wide, low cards (1116 × 82), so head and shoulders must also work as a small square. A small figure for the fight only where the patron really appears in it.
-- **One thing each that tells them apart in a small square,** as Giltinė has her tongue and her amber bead.
-- **Perkūnas:** an old thunder god with an axe, not a hammer. The hammer belongs to Herkus, and he should not look like Thor. His moment in the fight is the lightning after every 50th hit.
-- **Velnias:** the most important one, because the game is named after him. Not a red devil with a trident. In Lithuanian tales he is often a sly, well-dressed gentleman whom one detail gives away. He deals in debts.
-- **Žemyna:** the earth, bread and roots. Calm and heavy, clearly different from Vaidilutė and the Grain Widow.
+- **Attack effects are still the old, coarser ones** and will look so beside the new figures.
+- **When several weapons fire at once,** the starting weapon always shows its swing, and another weapon shows its pose only when the hero is free. This is Claude's choice and easy to change.
 
 ## Form for the next order
 

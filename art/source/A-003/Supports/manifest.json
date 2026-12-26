@@ -1,0 +1,611 @@
+{
+  "order": "A-003",
+  "part": "Supports",
+  "base": "e623dc003605ccd9222011d43026fe9553abf082",
+  "status": "PROPOSED",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "layout": "Straight alpha RGBA. Use nearest neighbour. Files relative to this manifest. Rows top to bottom. Anchors in pixels from cell top left. Seconds apply to a whole row.",
+  "items": [
+    {
+      "file": "lightning.png",
+      "subject": "Perkūnija",
+      "view": "Frames left to right at game size",
+      "size": [
+        576,
+        256
+      ],
+      "cell": [
+        96,
+        256
+      ],
+      "anchor": [
+        48,
+        232
+      ],
+      "frames": 6,
+      "seconds": 0.4,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "lightning"
+      ],
+      "notes": "The branching strike ends at the lower anchor. The afterimage breaks up from the top.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "31298522942bdf4e32abd92a05472900d5314c459d87813df2d9d59e85578acf"
+    },
+    {
+      "file": "arc.png",
+      "subject": "Conduction",
+      "view": "Frames left to right at game size",
+      "size": [
+        256,
+        32
+      ],
+      "cell": [
+        64,
+        32
+      ],
+      "anchor": [
+        32,
+        16
+      ],
+      "frames": 4,
+      "seconds": 0.25,
+      "loop": true,
+      "rows": 1,
+      "rowNames": [
+        "arc"
+      ],
+      "tileX": true,
+      "notes": "Tessellate horizontally from source to target. Both ends meet at y 16.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "b9bef64d20a4a4146db3ecd9490b535bab32db9bb3e7b28e0103221096e391ca"
+    },
+    {
+      "file": "discharge.png",
+      "subject": "Discharge",
+      "view": "Frames left to right at game size",
+      "size": [
+        1568,
+        224
+      ],
+      "cell": [
+        224,
+        224
+      ],
+      "anchor": [
+        112,
+        112
+      ],
+      "frames": 7,
+      "seconds": 0.53,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "discharge"
+      ],
+      "radiusPx": 96,
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "d7eaf02213f8df3a2c53daabda54d5f50667ba633b713cee4e73ee43d14b566f"
+    },
+    {
+      "file": "rain.png",
+      "subject": "Raincaller",
+      "view": "Frames left to right at game size",
+      "size": [
+        1792,
+        288
+      ],
+      "cell": [
+        224,
+        288
+      ],
+      "anchor": [
+        112,
+        176
+      ],
+      "frames": 8,
+      "seconds": 0.7,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "rain"
+      ],
+      "radiusPx": 88,
+      "notes": "An 88 px footprint. The drops above it slant toward their landing points.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "842e8ff3bdb6870a8635637f0b98b803586bb54c9aeb26e940c7fde81b1b2c6f"
+    },
+    {
+      "file": "shard.png",
+      "subject": "Shrapnel and Flint",
+      "view": "Frames left to right at game size",
+      "size": [
+        64,
+        32
+      ],
+      "cell": [
+        32,
+        16
+      ],
+      "anchor": [
+        28,
+        8
+      ],
+      "frames": 2,
+      "seconds": 0.1,
+      "loop": true,
+      "rows": 2,
+      "rowNames": [
+        "iron",
+        "Echo"
+      ],
+      "facing": "right",
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "65996168721ee8f4e3623db3543d95d06403686b254b683aed097fec66efa01e"
+    },
+    {
+      "file": "dart.png",
+      "subject": "Split Shot and Chain",
+      "view": "Frames left to right at game size",
+      "size": [
+        64,
+        16
+      ],
+      "cell": [
+        32,
+        16
+      ],
+      "anchor": [
+        28,
+        8
+      ],
+      "frames": 2,
+      "seconds": 0.1,
+      "loop": true,
+      "rows": 1,
+      "rowNames": [
+        "dart"
+      ],
+      "facing": "right",
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "643ceabb712e7cb7710d7d9aa1da2dc60e0cf8b4146eed758c8f2fb4e30d4ae0"
+    },
+    {
+      "file": "arrow-return.png",
+      "subject": "Barbed Return",
+      "view": "Frames left to right at game size",
+      "size": [
+        96,
+        16
+      ],
+      "cell": [
+        48,
+        16
+      ],
+      "anchor": [
+        40,
+        8
+      ],
+      "frames": 2,
+      "seconds": 0.1,
+      "loop": true,
+      "rows": 1,
+      "rowNames": [
+        "arrow-return"
+      ],
+      "facing": "right",
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "80571c149be586de324bbea7c04edf4039a10d322ac4176c5b1e0aefe9f770fc"
+    },
+    {
+      "file": "ring-return.png",
+      "subject": "Aidas",
+      "view": "Frames left to right at game size",
+      "size": [
+        128,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "frames": 4,
+      "seconds": 0.5,
+      "loop": true,
+      "rows": 1,
+      "rowNames": [
+        "ring-return"
+      ],
+      "tileX": true,
+      "notes": "The small chevrons point into the ring. Top stays outward.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "4776493eb8d86ac57f66850ac2ddb825b41903e6981909677d3c81b83ca8754f"
+    },
+    {
+      "file": "shade.png",
+      "subject": "Vėlių choras",
+      "view": "Frames left to right at game size",
+      "size": [
+        512,
+        96
+      ],
+      "cell": [
+        64,
+        96
+      ],
+      "anchor": [
+        32,
+        84
+      ],
+      "frames": 8,
+      "seconds": 1.33,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "shade"
+      ],
+      "notes": "A hooded singer remains at the foot anchor. The lifted chin and throat marks pulse twice.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "a5972d80d07bd18485ab9db6f3050334e7432d84a8230bcec0f62d835531d92b"
+    },
+    {
+      "file": "knot.png",
+      "subject": "Crossing rings",
+      "view": "Frames left to right at game size",
+      "size": [
+        480,
+        240
+      ],
+      "cell": [
+        80,
+        80
+      ],
+      "anchor": [
+        40,
+        40
+      ],
+      "frames": 6,
+      "seconds": 0.63,
+      "loop": false,
+      "rows": 3,
+      "rowNames": [
+        "plain",
+        "Darnumas",
+        "Disonansas"
+      ],
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "d3e3560ab81b94d359108a6fc72d60075b1e1ade03fbee16e885f184eda0c0b6"
+    },
+    {
+      "file": "store.png",
+      "subject": "Tyla and Buried Bell",
+      "view": "Frames left to right at game size",
+      "size": [
+        288,
+        48
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "anchor": [
+        24,
+        24
+      ],
+      "frames": 6,
+      "seconds": 0.42,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "store"
+      ],
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "4e676fb1baca1bcb57be19205adacffee3d9e7299734011f7189d2321dfc8fe7"
+    },
+    {
+      "file": "banked-hit.png",
+      "subject": "Sound released by Tyla",
+      "view": "Frames left to right at game size",
+      "size": [
+        576,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "frames": 6,
+      "seconds": 0.42,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "banked-hit"
+      ],
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "3ac1f477f55125252c1550b68af4b14a2879f6a1342120bddddb692551c7d144"
+    },
+    {
+      "file": "bell.png",
+      "subject": "Buried Bell",
+      "view": "Frames left to right at game size",
+      "size": [
+        1568,
+        224
+      ],
+      "cell": [
+        224,
+        224
+      ],
+      "anchor": [
+        112,
+        112
+      ],
+      "frames": 7,
+      "seconds": 0.8,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "bell"
+      ],
+      "radiusPx": 96,
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "4d2e55104abae9deba2e843f8a5cba04897c248a8fc607b1b74e8c435d0b504b"
+    },
+    {
+      "file": "coals.png",
+      "subject": "Walking Coals",
+      "view": "Frames left to right at game size",
+      "size": [
+        1280,
+        160
+      ],
+      "cell": [
+        160,
+        160
+      ],
+      "anchor": [
+        80,
+        80
+      ],
+      "frames": 8,
+      "seconds": 1,
+      "loop": true,
+      "rows": 1,
+      "rowNames": [
+        "coals"
+      ],
+      "radiusPx": 64,
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "f50534781d57233714b285693314e0c2575c27319350ccb6b053bfa63d9e251a"
+    },
+    {
+      "file": "wax.png",
+      "subject": "Burning Wax",
+      "view": "Frames left to right at game size",
+      "size": [
+        1232,
+        176
+      ],
+      "cell": [
+        176,
+        176
+      ],
+      "anchor": [
+        88,
+        88
+      ],
+      "frames": 7,
+      "seconds": 0.42,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "wax"
+      ],
+      "radiusPx": 70,
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "4f5b54c3743058502e72fc4c896205424bded48ffbb48342585e6315fbd0ee37"
+    },
+    {
+      "file": "tithe.png",
+      "subject": "Living Tithe",
+      "view": "Frames left to right at game size",
+      "size": [
+        1344,
+        192
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        96
+      ],
+      "frames": 7,
+      "seconds": 0.42,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "tithe"
+      ],
+      "radiusPx": 80,
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "ecad369799eb69fe53a296978ebad6218294404b3603155791783f3e26f7f9de"
+    },
+    {
+      "file": "lifting.png",
+      "subject": "Lifting",
+      "view": "Frames left to right at game size",
+      "size": [
+        960,
+        160
+      ],
+      "cell": [
+        160,
+        160
+      ],
+      "anchor": [
+        80,
+        80
+      ],
+      "frames": 6,
+      "seconds": 0.42,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "lifting"
+      ],
+      "radiusPx": 64,
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "f75ac3cc8e2925188c87932bf92b78b92d86a22e8665e1ab36c76b3c4636fcda"
+    },
+    {
+      "file": "last-word.png",
+      "subject": "Last Word",
+      "view": "Frames left to right at game size",
+      "size": [
+        1568,
+        224
+      ],
+      "cell": [
+        224,
+        224
+      ],
+      "anchor": [
+        112,
+        112
+      ],
+      "frames": 7,
+      "seconds": 0.63,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "last-word"
+      ],
+      "radiusPx": 96,
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "e66f273a12df1e18596b4bf49301cc3420d96f1d36987bc2fa9998456c51140a"
+    },
+    {
+      "file": "price.png",
+      "subject": "Blood Price",
+      "view": "Frames left to right at game size",
+      "size": [
+        288,
+        32
+      ],
+      "cell": [
+        48,
+        32
+      ],
+      "anchor": [
+        24,
+        16
+      ],
+      "frames": 6,
+      "seconds": 0.42,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "price"
+      ],
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "0b54d8d9ebe1507840fec1744839c8dba63e76396e627f2540eedabd901471dd"
+    },
+    {
+      "file": "speed.png",
+      "subject": "Hasty Hands",
+      "view": "Frames left to right at game size",
+      "size": [
+        240,
+        48
+      ],
+      "cell": [
+        48,
+        48
+      ],
+      "anchor": [
+        40,
+        24
+      ],
+      "frames": 5,
+      "seconds": 0.27,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "speed"
+      ],
+      "facing": "right",
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "061f53db0dea7a1d8b28d85c4b28d2bbeb56b8a19038d8490e78d7e4349647c5"
+    }
+  ]
+}

@@ -96,7 +96,7 @@ static class OakChecks
         }
         Check(vigil.Mode == State.Won && vigil.Tick == 54000 && vigil.WaveIndex == vigil.Arrivals.Length, "long fight");
         Check(met.Count == B.Enemies.Length, "long fight misses " + string.Join(",", B.Enemies.Select(e => e.Id).Except(met)));
-        Console.WriteLine($"PASS  long fight  t={vigil.Tick / 60}  L{vigil.Level}  spawned {vigil.Spawned}  kills {vigil.Kills}  peak {vigil.Peak}  all {met.Count} enemy types, immunity enabled");
+        Console.WriteLine($"PASS  long fight  t={vigil.Tick / 60}  L{vigil.Level}  spawned {vigil.Spawned}  kills {vigil.Kills}  amber {vigil.Amber}  peak {vigil.Peak}  all {met.Count} enemy types, immunity enabled");
     }
     static void Clashes()
     {

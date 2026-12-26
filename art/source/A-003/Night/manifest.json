@@ -1,0 +1,175 @@
+{
+  "order": "A-003",
+  "part": "Night",
+  "base": "e623dc003605ccd9222011d43026fe9553abf082",
+  "status": "PROPOSED",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "layout": "Straight alpha RGBA. Use nearest neighbour. Files relative to this manifest. Rows top to bottom. Anchors in pixels from cell top left. Seconds apply to a whole row.",
+  "items": [
+    {
+      "file": "strike-wraith.png",
+      "subject": "Wraith grasp",
+      "view": "Frames left to right at game size",
+      "size": [
+        1024,
+        160
+      ],
+      "cell": [
+        128,
+        160
+      ],
+      "anchor": [
+        64,
+        112
+      ],
+      "frames": 8,
+      "seconds": 0.6,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "strike-wraith"
+      ],
+      "radiusPx": 42,
+      "notes": "The ground break has a radius of 42 pixels. Shroud folds and bone fingers rise above it. Keep the hero above the cloth.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "6c6a0969ec08f8fe07dda6eed16e3249be10f0b22dd290c437ce50e1f466f368"
+    },
+    {
+      "file": "nightmare.png",
+      "subject": "Nightmare",
+      "view": "Frames left to right at game size",
+      "size": [
+        1280,
+        128
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        64
+      ],
+      "frames": 10,
+      "seconds": 1.13,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "nightmare"
+      ],
+      "radiusPx": 46,
+      "warningFrames": [
+        1,
+        8
+      ],
+      "impactFrames": [
+        9,
+        10
+      ],
+      "notes": "The contracting marks are inside a fixed 46 px boundary. Clear the warning on frame 9.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "c59c9fa52b931c76c31c854f0993aaf120f0a05fe9f6ee576360c85440c24205"
+    },
+    {
+      "file": "strike-vele.png",
+      "subject": "Freezing hem of the vėlė",
+      "view": "Frames left to right at game size",
+      "size": [
+        1792,
+        224
+      ],
+      "cell": [
+        224,
+        224
+      ],
+      "anchor": [
+        112,
+        112
+      ],
+      "frames": 8,
+      "seconds": 0.6,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "strike-vele"
+      ],
+      "radiusPx": 99,
+      "safeRadiusPx": 24,
+      "notes": "Keep the inner 24 pixels unpainted. The hem turns one eighth of a circle per frame.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "9f19f79517fc7de55d84d1d7063ae89fec60a113a5777b0cf662e099dea0c28a"
+    },
+    {
+      "file": "strike-kaukas.png",
+      "subject": "Kaukas landing",
+      "view": "Frames left to right at game size",
+      "size": [
+        896,
+        128
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        64
+      ],
+      "frames": 7,
+      "seconds": 0.5,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "strike-kaukas"
+      ],
+      "radiusPx": 42,
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "fbc7f03ee9ad954b7fd60eeb781d11b416a0068a647c602523becbbce2b227c6"
+    },
+    {
+      "file": "strike-zaltys.png",
+      "subject": "Žaltys bite",
+      "view": "Frames left to right at game size",
+      "size": [
+        1344,
+        80
+      ],
+      "cell": [
+        192,
+        80
+      ],
+      "anchor": [
+        16,
+        40
+      ],
+      "frames": 7,
+      "seconds": 0.45,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "strike-zaltys"
+      ],
+      "lengthPx": 160,
+      "widthPx": 48,
+      "facing": "right",
+      "notes": "The dark furrow leads to paired jaws. The tips mark full reach on frame 1.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "463bff21fefa986bba8694644fafd04962770ed17aea582d7a26920653515527"
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "id": "plague.sheet",
+  "title": "Linen strip",
+  "status": "PROPOSED",
+  "tile": [
+    272,
+    68
+  ],
+  "anchor": [
+    136,
+    34
+  ],
+  "frames": [
+    {
+      "rect": [
+        0,
+        0,
+        272,
+        68
+      ],
+      "stage": "Warning",
+      "frame": 0
+    },
+    {
+      "rect": [
+        272,
+        0,
+        272,
+        68
+      ],
+      "stage": "Warning",
+      "frame": 1
+    },
+    {
+      "rect": [
+        544,
+        0,
+        272,
+        68
+      ],
+      "stage": "Warning",
+      "frame": 2
+    },
+    {
+      "rect": [
+        816,
+        0,
+        272,
+        68
+      ],
+      "stage": "Warning",
+      "frame": 3
+    },
+    {
+      "rect": [
+        0,
+        68,
+        272,
+        68
+      ],
+      "stage": "Warning",
+      "frame": 4
+    },
+    {
+      "rect": [
+        272,
+        68,
+        272,
+        68
+      ],
+      "stage": "Warning",
+      "frame": 5
+    },
+    {
+      "rect": [
+        544,
+        68,
+        272,
+        68
+      ],
+      "stage": "Warning",
+      "frame": 6
+    },
+    {
+      "rect": [
+        816,
+        68,
+        272,
+        68
+      ],
+      "stage": "Warning",
+      "frame": 7
+    },
+    {
+      "rect": [
+        0,
+        136,
+        272,
+        68
+      ],
+      "stage": "Hazard",
+      "frame": 0
+    },
+    {
+      "rect": [
+        272,
+        136,
+        272,
+        68
+      ],
+      "stage": "Hazard",
+      "frame": 1
+    },
+    {
+      "rect": [
+        544,
+        136,
+        272,
+        68
+      ],
+      "stage": "Hazard",
+      "frame": 2
+    },
+    {
+      "rect": [
+        816,
+        136,
+        272,
+        68
+      ],
+      "stage": "Hazard",
+      "frame": 3
+    },
+    {
+      "rect": [
+        0,
+        204,
+        272,
+        68
+      ],
+      "stage": "Hazard",
+      "frame": 4
+    },
+    {
+      "rect": [
+        272,
+        204,
+        272,
+        68
+      ],
+      "stage": "Hazard",
+      "frame": 5
+    },
+    {
+      "rect": [
+        544,
+        204,
+        272,
+        68
+      ],
+      "stage": "Hazard",
+      "frame": 6
+    },
+    {
+      "rect": [
+        816,
+        204,
+        272,
+        68
+      ],
+      "stage": "Hazard",
+      "frame": 7
+    }
+  ],
+  "poseGuide": "Place under actors. Show 0–7 during the warning, then loop 8–15 only while the area is active.",
+  "warningTicks": 93,
+  "lifeTicks": 240,
+  "loopTicksPerFrame": 5,
+  "orient": "Long axis follows the line between endpoints. Centre on their midpoint.",
+  "halfSegment": 102.4,
+  "radius": 27.2
+}

@@ -1,0 +1,773 @@
+{
+  "id": "plague.sheet",
+  "title": "Companions of Giltinė · The Sheet Keeper",
+  "status": "PROPOSED",
+  "weapon": "Linen strip",
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "facing": "right",
+  "scale": "Native screen pixels at 1280 × 720",
+  "indices": "Zero-based. Row-major, six columns. Cell 17 is empty. Coordinates are cell-local.",
+  "timing": "The 60 Hz simulation owns hit timing and movement. First three attack poses warn, pose four releases and the last recovers. Preview intervals in ms.",
+  "actions": [
+    {
+      "id": "idle",
+      "start": 0,
+      "count": 4,
+      "poses": [
+        "Watch",
+        "Stir",
+        "Hold",
+        "Settle"
+      ],
+      "ticks": [
+        28,
+        24,
+        29,
+        25
+      ],
+      "intervals": [
+        467,
+        400,
+        483,
+        417
+      ],
+      "frames": [
+        {
+          "name": "Watch",
+          "rect": [
+            0,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              69,
+              96
+            ],
+            "nearFoot": [
+              57,
+              96
+            ],
+            "earring": [
+              60,
+              24
+            ],
+            "eye": [
+              66,
+              18
+            ],
+            "seam": [
+              65,
+              66
+            ],
+            "nearHand": [
+              39,
+              54
+            ],
+            "farHand": [
+              91,
+              49
+            ]
+          }
+        },
+        {
+          "name": "Stir",
+          "rect": [
+            160,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              69,
+              96
+            ],
+            "nearFoot": [
+              57,
+              96
+            ],
+            "earring": [
+              61,
+              23
+            ],
+            "eye": [
+              67,
+              17
+            ],
+            "seam": [
+              66,
+              66
+            ],
+            "nearHand": [
+              40,
+              51
+            ],
+            "farHand": [
+              92,
+              50
+            ]
+          }
+        },
+        {
+          "name": "Hold",
+          "rect": [
+            320,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              69,
+              96
+            ],
+            "nearFoot": [
+              57,
+              96
+            ],
+            "earring": [
+              60,
+              23
+            ],
+            "eye": [
+              66,
+              17
+            ],
+            "seam": [
+              65,
+              65
+            ],
+            "nearHand": [
+              39,
+              49
+            ],
+            "farHand": [
+              91,
+              52
+            ]
+          }
+        },
+        {
+          "name": "Settle",
+          "rect": [
+            480,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              69,
+              96
+            ],
+            "nearFoot": [
+              57,
+              96
+            ],
+            "earring": [
+              59,
+              24
+            ],
+            "eye": [
+              65,
+              18
+            ],
+            "seam": [
+              64,
+              64
+            ],
+            "nearHand": [
+              38,
+              52
+            ],
+            "farHand": [
+              90,
+              51
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "start": 4,
+      "count": 8,
+      "poses": [
+        "Begin",
+        "Shift",
+        "Pass",
+        "Lift",
+        "Return",
+        "Shift",
+        "Pass",
+        "Lift"
+      ],
+      "ticks": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "intervals": [
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150,
+        150
+      ],
+      "frames": [
+        {
+          "name": "Begin",
+          "rect": [
+            640,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              69,
+              92
+            ],
+            "nearFoot": [
+              57,
+              96
+            ],
+            "earring": [
+              60,
+              24
+            ],
+            "eye": [
+              66,
+              18
+            ],
+            "seam": [
+              65,
+              66
+            ],
+            "nearHand": [
+              39,
+              54
+            ],
+            "farHand": [
+              91,
+              49
+            ]
+          }
+        },
+        {
+          "name": "Shift",
+          "rect": [
+            800,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              75,
+              93
+            ],
+            "nearFoot": [
+              51,
+              96
+            ],
+            "earring": [
+              61,
+              26
+            ],
+            "eye": [
+              67,
+              20
+            ],
+            "seam": [
+              66,
+              68
+            ],
+            "nearHand": [
+              40,
+              55
+            ],
+            "farHand": [
+              92,
+              52
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            0,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              77,
+              96
+            ],
+            "nearFoot": [
+              49,
+              96
+            ],
+            "earring": [
+              61,
+              24
+            ],
+            "eye": [
+              67,
+              18
+            ],
+            "seam": [
+              66,
+              67
+            ],
+            "nearHand": [
+              40,
+              52
+            ],
+            "farHand": [
+              92,
+              51
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            160,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              75,
+              96
+            ],
+            "nearFoot": [
+              51,
+              93
+            ],
+            "earring": [
+              61,
+              22
+            ],
+            "eye": [
+              67,
+              16
+            ],
+            "seam": [
+              66,
+              64
+            ],
+            "nearHand": [
+              40,
+              49
+            ],
+            "farHand": [
+              92,
+              50
+            ]
+          }
+        },
+        {
+          "name": "Return",
+          "rect": [
+            320,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              69,
+              96
+            ],
+            "nearFoot": [
+              57,
+              92
+            ],
+            "earring": [
+              60,
+              24
+            ],
+            "eye": [
+              66,
+              18
+            ],
+            "seam": [
+              65,
+              66
+            ],
+            "nearHand": [
+              39,
+              50
+            ],
+            "farHand": [
+              91,
+              53
+            ]
+          }
+        },
+        {
+          "name": "Shift",
+          "rect": [
+            480,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              63,
+              96
+            ],
+            "nearFoot": [
+              63,
+              93
+            ],
+            "earring": [
+              59,
+              26
+            ],
+            "eye": [
+              65,
+              20
+            ],
+            "seam": [
+              64,
+              67
+            ],
+            "nearHand": [
+              38,
+              53
+            ],
+            "farHand": [
+              90,
+              54
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            640,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              61,
+              96
+            ],
+            "nearFoot": [
+              65,
+              96
+            ],
+            "earring": [
+              59,
+              24
+            ],
+            "eye": [
+              65,
+              18
+            ],
+            "seam": [
+              64,
+              64
+            ],
+            "nearHand": [
+              38,
+              52
+            ],
+            "farHand": [
+              90,
+              51
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            800,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              63,
+              93
+            ],
+            "nearFoot": [
+              63,
+              96
+            ],
+            "earring": [
+              59,
+              22
+            ],
+            "eye": [
+              65,
+              16
+            ],
+            "seam": [
+              64,
+              63
+            ],
+            "nearHand": [
+              38,
+              51
+            ],
+            "farHand": [
+              90,
+              48
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "start": 12,
+      "count": 5,
+      "poses": [
+        "Gather",
+        "Lift",
+        "Pull taut",
+        "Snap",
+        "Lower"
+      ],
+      "ticks": [
+        30,
+        36,
+        27,
+        10,
+        26
+      ],
+      "intervals": [
+        500,
+        600,
+        450,
+        167,
+        433
+      ],
+      "frames": [
+        {
+          "name": "Gather",
+          "rect": [
+            0,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              69,
+              96
+            ],
+            "nearFoot": [
+              57,
+              96
+            ],
+            "earring": [
+              59,
+              26
+            ],
+            "eye": [
+              65,
+              20
+            ],
+            "seam": [
+              64,
+              65
+            ],
+            "nearHand": [
+              43,
+              49
+            ],
+            "farHand": [
+              85,
+              48
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            160,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              69,
+              96
+            ],
+            "nearFoot": [
+              57,
+              96
+            ],
+            "earring": [
+              60,
+              24
+            ],
+            "eye": [
+              66,
+              18
+            ],
+            "seam": [
+              65,
+              48
+            ],
+            "nearHand": [
+              35,
+              39
+            ],
+            "farHand": [
+              95,
+              38
+            ]
+          }
+        },
+        {
+          "name": "Pull taut",
+          "rect": [
+            320,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              69,
+              96
+            ],
+            "nearFoot": [
+              57,
+              96
+            ],
+            "earring": [
+              61,
+              22
+            ],
+            "eye": [
+              67,
+              16
+            ],
+            "seam": [
+              66,
+              30
+            ],
+            "nearHand": [
+              26,
+              29
+            ],
+            "farHand": [
+              106,
+              28
+            ]
+          }
+        },
+        {
+          "name": "Snap",
+          "rect": [
+            480,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              69,
+              96
+            ],
+            "nearFoot": [
+              57,
+              96
+            ],
+            "earring": [
+              65,
+              24
+            ],
+            "eye": [
+              71,
+              18
+            ],
+            "seam": [
+              68,
+              39
+            ],
+            "nearHand": [
+              26,
+              42
+            ],
+            "farHand": [
+              110,
+              41
+            ]
+          }
+        },
+        {
+          "name": "Lower",
+          "rect": [
+            640,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              69,
+              96
+            ],
+            "nearFoot": [
+              57,
+              96
+            ],
+            "earring": [
+              61,
+              27
+            ],
+            "eye": [
+              67,
+              21
+            ],
+            "seam": [
+              66,
+              63
+            ],
+            "nearHand": [
+              39,
+              53
+            ],
+            "farHand": [
+              93,
+              52
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

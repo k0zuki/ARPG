@@ -1,0 +1,437 @@
+{
+  "status": "PROPOSED",
+  "scale": "1280 × 720, one texel per final screen pixel",
+  "sampling": "Point. Straight-alpha RGBA PNG. Tile-local pivots. Frame rectangles use x, y, width, height.",
+  "clock": "For sheets with lockTicks, use four equal progress bins over the final locked portion of preparation, once. Clamp to Hold. End at release or cancellation. Use the combat clock.",
+  "layers": "Keep the ground fill under the actors. Draw the thin cue over obstructing enemies during the lock. Keep the hero above all signals. Avoid drawing duplicate outlines.",
+  "sheets": [
+    {
+      "id": "spear",
+      "title": "Spear thrust",
+      "status": "PROPOSED",
+      "tile": [
+        146,
+        56
+      ],
+      "anchor": [
+        6,
+        28
+      ],
+      "frames": [
+        {
+          "name": "Set",
+          "rect": [
+            0,
+            0,
+            146,
+            56
+          ]
+        },
+        {
+          "name": "Advance",
+          "rect": [
+            146,
+            0,
+            146,
+            56
+          ]
+        },
+        {
+          "name": "Near",
+          "rect": [
+            0,
+            56,
+            146,
+            56
+          ]
+        },
+        {
+          "name": "Hold",
+          "rect": [
+            146,
+            56,
+            146,
+            56
+          ]
+        }
+      ],
+      "lockTicks": 23,
+      "origin": "Attacker feet",
+      "rotate": "Point +X along the committed ray.",
+      "lengthTiles": 4.2,
+      "halfWidthTiles": 0.68,
+      "instances": "One on the facing axis."
+    },
+    {
+      "id": "zaltys",
+      "title": "Žaltys lunge",
+      "status": "PROPOSED",
+      "tile": [
+        172,
+        60
+      ],
+      "anchor": [
+        6,
+        30
+      ],
+      "frames": [
+        {
+          "name": "Set",
+          "rect": [
+            0,
+            0,
+            172,
+            60
+          ]
+        },
+        {
+          "name": "Advance",
+          "rect": [
+            172,
+            0,
+            172,
+            60
+          ]
+        },
+        {
+          "name": "Near",
+          "rect": [
+            0,
+            60,
+            172,
+            60
+          ]
+        },
+        {
+          "name": "Hold",
+          "rect": [
+            172,
+            60,
+            172,
+            60
+          ]
+        }
+      ],
+      "lockTicks": 27,
+      "origin": "Attacker feet",
+      "rotate": "Point +X along the committed ray.",
+      "lengthTiles": 5,
+      "halfWidthTiles": 0.75,
+      "instances": "One on the facing axis."
+    },
+    {
+      "id": "marshal",
+      "title": "Marshal charge",
+      "status": "PROPOSED",
+      "tile": [
+        188,
+        60
+      ],
+      "anchor": [
+        6,
+        30
+      ],
+      "frames": [
+        {
+          "name": "Set",
+          "rect": [
+            0,
+            0,
+            188,
+            60
+          ]
+        },
+        {
+          "name": "Advance",
+          "rect": [
+            188,
+            0,
+            188,
+            60
+          ]
+        },
+        {
+          "name": "Near",
+          "rect": [
+            0,
+            60,
+            188,
+            60
+          ]
+        },
+        {
+          "name": "Hold",
+          "rect": [
+            188,
+            60,
+            188,
+            60
+          ]
+        }
+      ],
+      "lockTicks": 27,
+      "origin": "Attacker feet",
+      "rotate": "Point +X along the committed ray.",
+      "lengthTiles": 5.5,
+      "halfWidthTiles": 0.75,
+      "instances": "One on the facing axis."
+    },
+    {
+      "id": "bow",
+      "title": "Crossbow bolt",
+      "status": "PROPOSED",
+      "tile": [
+        492,
+        32
+      ],
+      "anchor": [
+        6,
+        16
+      ],
+      "frames": [
+        {
+          "name": "Set",
+          "rect": [
+            0,
+            0,
+            492,
+            32
+          ]
+        },
+        {
+          "name": "Advance",
+          "rect": [
+            492,
+            0,
+            492,
+            32
+          ]
+        },
+        {
+          "name": "Near",
+          "rect": [
+            0,
+            32,
+            492,
+            32
+          ]
+        },
+        {
+          "name": "Hold",
+          "rect": [
+            492,
+            32,
+            492,
+            32
+          ]
+        }
+      ],
+      "lockTicks": 23,
+      "origin": "Attacker feet",
+      "rotate": "Point +X along the committed ray.",
+      "lengthTiles": 15,
+      "halfWidthTiles": 0.32,
+      "instances": "Two at ±0.095 radians for the Livonian, one centred for the Teutonic."
+    },
+    {
+      "id": "vele",
+      "title": "Vėlė · opening beneath the hem",
+      "status": "PROPOSED",
+      "tile": [
+        208,
+        208
+      ],
+      "anchor": [
+        104,
+        104
+      ],
+      "frames": [
+        {
+          "name": "Set",
+          "rect": [
+            0,
+            0,
+            208,
+            208
+          ]
+        },
+        {
+          "name": "Advance",
+          "rect": [
+            208,
+            0,
+            208,
+            208
+          ]
+        },
+        {
+          "name": "Near",
+          "rect": [
+            0,
+            208,
+            208,
+            208
+          ]
+        },
+        {
+          "name": "Hold",
+          "rect": [
+            208,
+            208,
+            208,
+            208
+          ]
+        }
+      ],
+      "lockTicks": 27,
+      "origin": "Attacker feet",
+      "rotate": "Point +X along the committed facing.",
+      "innerRadiusTiles": 0.75,
+      "outerRadiusTiles": 3.1,
+      "halfAngleRadians": 2.35
+    },
+    {
+      "id": "kaukas",
+      "title": "Kaukas · landing crescent",
+      "status": "PROPOSED",
+      "tile": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "frames": [
+        {
+          "name": "Set",
+          "rect": [
+            0,
+            0,
+            96,
+            96
+          ]
+        },
+        {
+          "name": "Advance",
+          "rect": [
+            96,
+            0,
+            96,
+            96
+          ]
+        },
+        {
+          "name": "Near",
+          "rect": [
+            0,
+            96,
+            96,
+            96
+          ]
+        },
+        {
+          "name": "Hold",
+          "rect": [
+            96,
+            96,
+            96,
+            96
+          ]
+        }
+      ],
+      "lockTicks": 27,
+      "origin": "Predicted landing point",
+      "rotate": "Keep the crescent at the bottom of the screen-space circle.",
+      "radiusTiles": 1.32
+    },
+    {
+      "id": "prayer",
+      "title": "Prayer · possible recipient",
+      "status": "PROPOSED",
+      "tile": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "frames": [
+        {
+          "name": "Thread",
+          "rect": [
+            0,
+            0,
+            24,
+            24
+          ]
+        },
+        {
+          "name": "Gather",
+          "rect": [
+            24,
+            0,
+            24,
+            24
+          ]
+        },
+        {
+          "name": "Knot",
+          "rect": [
+            0,
+            24,
+            24,
+            24
+          ]
+        },
+        {
+          "name": "Tied",
+          "rect": [
+            24,
+            24,
+            24,
+            24
+          ]
+        }
+      ],
+      "origin": "Existing end of the healing link on the possible patient, 22 px above the feet.",
+      "timing": "Four equal parts of the preparation. Show only while eligible. Remove on release or loss of eligibility."
+    },
+    {
+      "id": "intent",
+      "title": "Attack intent",
+      "status": "PROPOSED",
+      "tile": [
+        20,
+        20
+      ],
+      "anchor": [
+        10,
+        10
+      ],
+      "frames": [
+        {
+          "name": "Aiming",
+          "rect": [
+            0,
+            0,
+            20,
+            20
+          ]
+        },
+        {
+          "name": "Fixed",
+          "rect": [
+            20,
+            0,
+            20,
+            20
+          ]
+        }
+      ],
+      "origin": "Per-type warning centre in the bar table.",
+      "timing": "Change to Fixed at the start of the final lock interval. Hide on cancellation or release."
+    }
+  ]
+}

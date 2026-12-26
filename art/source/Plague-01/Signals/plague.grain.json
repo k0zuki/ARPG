@@ -1,0 +1,186 @@
+{
+  "id": "plague.grain",
+  "title": "Seed patch",
+  "status": "PROPOSED",
+  "tile": [
+    84,
+    84
+  ],
+  "anchor": [
+    42,
+    42
+  ],
+  "frames": [
+    {
+      "rect": [
+        0,
+        0,
+        84,
+        84
+      ],
+      "stage": "Warning",
+      "frame": 0
+    },
+    {
+      "rect": [
+        84,
+        0,
+        84,
+        84
+      ],
+      "stage": "Warning",
+      "frame": 1
+    },
+    {
+      "rect": [
+        168,
+        0,
+        84,
+        84
+      ],
+      "stage": "Warning",
+      "frame": 2
+    },
+    {
+      "rect": [
+        252,
+        0,
+        84,
+        84
+      ],
+      "stage": "Warning",
+      "frame": 3
+    },
+    {
+      "rect": [
+        0,
+        84,
+        84,
+        84
+      ],
+      "stage": "Warning",
+      "frame": 4
+    },
+    {
+      "rect": [
+        84,
+        84,
+        84,
+        84
+      ],
+      "stage": "Warning",
+      "frame": 5
+    },
+    {
+      "rect": [
+        168,
+        84,
+        84,
+        84
+      ],
+      "stage": "Warning",
+      "frame": 6
+    },
+    {
+      "rect": [
+        252,
+        84,
+        84,
+        84
+      ],
+      "stage": "Warning",
+      "frame": 7
+    },
+    {
+      "rect": [
+        0,
+        168,
+        84,
+        84
+      ],
+      "stage": "Hazard",
+      "frame": 0
+    },
+    {
+      "rect": [
+        84,
+        168,
+        84,
+        84
+      ],
+      "stage": "Hazard",
+      "frame": 1
+    },
+    {
+      "rect": [
+        168,
+        168,
+        84,
+        84
+      ],
+      "stage": "Hazard",
+      "frame": 2
+    },
+    {
+      "rect": [
+        252,
+        168,
+        84,
+        84
+      ],
+      "stage": "Hazard",
+      "frame": 3
+    },
+    {
+      "rect": [
+        0,
+        252,
+        84,
+        84
+      ],
+      "stage": "Hazard",
+      "frame": 4
+    },
+    {
+      "rect": [
+        84,
+        252,
+        84,
+        84
+      ],
+      "stage": "Hazard",
+      "frame": 5
+    },
+    {
+      "rect": [
+        168,
+        252,
+        84,
+        84
+      ],
+      "stage": "Hazard",
+      "frame": 6
+    },
+    {
+      "rect": [
+        252,
+        252,
+        84,
+        84
+      ],
+      "stage": "Hazard",
+      "frame": 7
+    }
+  ],
+  "poseGuide": "Place under actors. Show 0–7 during the warning, then loop 8–15 only while the area is active.",
+  "warningTicks": 84,
+  "lifeTicks": 300,
+  "loopTicksPerFrame": 5,
+  "orient": "One per patch at the simulation centres. Keep upright.",
+  "offsetTicks": [
+    0,
+    15,
+    30
+  ],
+  "radius": 35.2
+}

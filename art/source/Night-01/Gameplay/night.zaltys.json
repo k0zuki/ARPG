@@ -1,0 +1,569 @@
+{
+  "id": "night.zaltys",
+  "title": "Night Spirits · Žaltys",
+  "status": "PROPOSED",
+  "weapon": "Lunge",
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "facing": "right",
+  "scale": "Native screen pixels at 1280 × 720",
+  "indices": "Zero-based. Row-major, six columns. Cell 17 is empty. Coordinates are cell-local.",
+  "timing": "The 60 Hz simulation owns hit timing and movement. First three attack poses warn, pose four releases and the last recovers. Preview intervals in ms.",
+  "actions": [
+    {
+      "id": "idle",
+      "start": 0,
+      "count": 4,
+      "poses": [
+        "Watch",
+        "Stir",
+        "Hold",
+        "Settle"
+      ],
+      "ticks": [
+        18,
+        13,
+        17,
+        13
+      ],
+      "intervals": [
+        300,
+        217,
+        283,
+        217
+      ],
+      "frames": [
+        {
+          "name": "Watch",
+          "rect": [
+            0,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "eye": [
+              86,
+              57
+            ],
+            "neckMark": [
+              74,
+              57
+            ],
+            "jaw": [
+              92,
+              61
+            ],
+            "coil": [
+              54,
+              89
+            ]
+          }
+        },
+        {
+          "name": "Stir",
+          "rect": [
+            160,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "eye": [
+              88,
+              56
+            ],
+            "neckMark": [
+              76,
+              56
+            ],
+            "jaw": [
+              94,
+              60
+            ],
+            "coil": [
+              54,
+              89
+            ]
+          }
+        },
+        {
+          "name": "Hold",
+          "rect": [
+            320,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "eye": [
+              86,
+              56
+            ],
+            "neckMark": [
+              74,
+              56
+            ],
+            "jaw": [
+              92,
+              60
+            ],
+            "coil": [
+              54,
+              89
+            ]
+          }
+        },
+        {
+          "name": "Settle",
+          "rect": [
+            480,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "eye": [
+              84,
+              57
+            ],
+            "neckMark": [
+              72,
+              57
+            ],
+            "jaw": [
+              90,
+              61
+            ],
+            "coil": [
+              54,
+              89
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "start": 4,
+      "count": 8,
+      "poses": [
+        "Begin",
+        "Shift",
+        "Pass",
+        "Lift",
+        "Return",
+        "Shift",
+        "Pass",
+        "Lift"
+      ],
+      "ticks": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "intervals": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "frames": [
+        {
+          "name": "Begin",
+          "rect": [
+            640,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "eye": [
+              86,
+              57
+            ],
+            "neckMark": [
+              74,
+              57
+            ],
+            "jaw": [
+              92,
+              61
+            ],
+            "coil": [
+              58,
+              89
+            ]
+          }
+        },
+        {
+          "name": "Shift",
+          "rect": [
+            800,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "eye": [
+              89,
+              59
+            ],
+            "neckMark": [
+              77,
+              59
+            ],
+            "jaw": [
+              95,
+              63
+            ],
+            "coil": [
+              58,
+              89
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            0,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "eye": [
+              90,
+              57
+            ],
+            "neckMark": [
+              78,
+              57
+            ],
+            "jaw": [
+              96,
+              61
+            ],
+            "coil": [
+              58,
+              89
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            160,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "eye": [
+              89,
+              55
+            ],
+            "neckMark": [
+              77,
+              55
+            ],
+            "jaw": [
+              95,
+              59
+            ],
+            "coil": [
+              58,
+              89
+            ]
+          }
+        },
+        {
+          "name": "Return",
+          "rect": [
+            320,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "eye": [
+              86,
+              57
+            ],
+            "neckMark": [
+              74,
+              57
+            ],
+            "jaw": [
+              92,
+              61
+            ],
+            "coil": [
+              58,
+              89
+            ]
+          }
+        },
+        {
+          "name": "Shift",
+          "rect": [
+            480,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "eye": [
+              83,
+              59
+            ],
+            "neckMark": [
+              71,
+              59
+            ],
+            "jaw": [
+              89,
+              63
+            ],
+            "coil": [
+              58,
+              89
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            640,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "eye": [
+              82,
+              57
+            ],
+            "neckMark": [
+              70,
+              57
+            ],
+            "jaw": [
+              88,
+              61
+            ],
+            "coil": [
+              58,
+              89
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            800,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "eye": [
+              83,
+              55
+            ],
+            "neckMark": [
+              71,
+              55
+            ],
+            "jaw": [
+              89,
+              59
+            ],
+            "coil": [
+              58,
+              89
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "start": 12,
+      "count": 5,
+      "poses": [
+        "Taste air",
+        "Raise neck",
+        "Tighten",
+        "Lunge",
+        "Recoil"
+      ],
+      "ticks": [
+        11,
+        13,
+        27,
+        7,
+        17
+      ],
+      "intervals": [
+        183,
+        217,
+        450,
+        117,
+        283
+      ],
+      "frames": [
+        {
+          "name": "Taste air",
+          "rect": [
+            0,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "eye": [
+              87,
+              60
+            ],
+            "neckMark": [
+              75,
+              60
+            ],
+            "jaw": [
+              93,
+              64
+            ],
+            "coil": [
+              54,
+              89
+            ]
+          }
+        },
+        {
+          "name": "Raise neck",
+          "rect": [
+            160,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "eye": [
+              86,
+              51
+            ],
+            "neckMark": [
+              74,
+              51
+            ],
+            "jaw": [
+              92,
+              55
+            ],
+            "coil": [
+              57,
+              89
+            ]
+          }
+        },
+        {
+          "name": "Tighten",
+          "rect": [
+            320,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "eye": [
+              80,
+              42
+            ],
+            "neckMark": [
+              68,
+              42
+            ],
+            "jaw": [
+              86,
+              46
+            ],
+            "coil": [
+              60,
+              89
+            ]
+          }
+        },
+        {
+          "name": "Lunge",
+          "rect": [
+            480,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "eye": [
+              128,
+              76
+            ],
+            "neckMark": [
+              116,
+              76
+            ],
+            "jaw": [
+              134,
+              80
+            ],
+            "coil": [
+              49,
+              90
+            ]
+          }
+        },
+        {
+          "name": "Recoil",
+          "rect": [
+            640,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "eye": [
+              93,
+              68
+            ],
+            "neckMark": [
+              81,
+              68
+            ],
+            "jaw": [
+              99,
+              72
+            ],
+            "coil": [
+              53,
+              89
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

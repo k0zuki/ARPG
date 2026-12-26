@@ -1,0 +1,164 @@
+{
+  "order": "Plague-01",
+  "base": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "status": "PROPOSED",
+  "scale": "B, native screen pixels at 1280 × 720",
+  "source": [
+    "Direct request for Giltinė and her plague companions in the format of Night-01",
+    "art/concepts/Enemies/plague.png",
+    "docs/GAME_DESIGN.md",
+    "docs/ART_DIRECTION.md",
+    "MonoGame/Core/Oak/roster.json",
+    "MonoGame/Core/Oak/Ranks.cs",
+    "MonoGame/Core/Oak/Run.cs",
+    "MonoGame/Core/Oak/Damage.cs",
+    "MonoGame/Game/Oak/Battle.cs",
+    "Orders-02 at 4951ddd88b4de34fdd3d56b775be7dece0cd5d2b",
+    "Orders-03 at abc3b1576c5687e5c74fb77fb1cc0c32727cf4ee",
+    "Orders-04C at b7bf9583d23fa747203d2ec0b9d83f2c33336912",
+    "Night-01 at d838fb6dc5b034bad7cd1fc9692face9e1dbd510 for Vėlė",
+    "Roster-B-02 at 9155f21e8840922139d263139e21aca7d61e2f7c",
+    "Split Oak forest study"
+  ],
+  "method": "Original pixel drawings and staged motion. Image generation for the patron portrait using the project painting as style reference. The prompt is attached to the full portrait.",
+  "items": [
+    {
+      "file": "Gameplay/plague.sheet.png",
+      "subject": "Companions of Giltinė · The Sheet Keeper",
+      "view": "Right-facing atlas with 4 idle, 8 travel and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Compare the linen with pale shields and Vėlė’s sleeves.",
+      "prompt": null,
+      "sha256": "ad9a72b19124d0de71d4b8dedf4f336b2d1c64351198f1856dbd399a7f247531"
+    },
+    {
+      "file": "Gameplay/plague.sheet.json",
+      "subject": "Companions of Giltinė · The Sheet Keeper",
+      "view": "Cell rectangles, local points, preview intervals and 60 Hz ticks",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Use the simulation for collision and event timing.",
+      "prompt": null,
+      "sha256": "03cebd7ac17f583356e6620357a8bed8c9db593c0b1949a0956a5524076c1dd9"
+    },
+    {
+      "file": "Signals/plague.sheet.png",
+      "subject": "Companions of Giltinė · The Sheet Keeper",
+      "view": "Ground strip with rounded ends",
+      "size": [
+        1088,
+        272
+      ],
+      "status": "PROPOSED",
+      "notes": "Four columns, eight opening poses and eight loop poses. Check in the live effects pass.",
+      "prompt": null,
+      "sha256": "c3f0454cc6af64ba33212288100ed001bc5006aa6d07253f5e30a6cd35b4c457"
+    },
+    {
+      "file": "Signals/plague.sheet.json",
+      "subject": "Companions of Giltinė · The Sheet Keeper",
+      "view": "Cell data for Linen strip",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Suggested playback, size and placement.",
+      "prompt": null,
+      "sha256": "91d8348e2dbaf481951a191d240c73f8a331a61d99e43439c6880af91ae62365"
+    },
+    {
+      "file": "Gameplay/plague.grain.png",
+      "subject": "Companions of Giltinė · The Grain Widow",
+      "view": "Right-facing atlas with 4 idle, 8 travel and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Check the rye wreath and the basket against pale foliage.",
+      "prompt": null,
+      "sha256": "3501bbfa818f11dd323072d97adc05ece5b996f3489d943ed5b25ae0d3a06bb7"
+    },
+    {
+      "file": "Gameplay/plague.grain.json",
+      "subject": "Companions of Giltinė · The Grain Widow",
+      "view": "Cell rectangles, local points, preview intervals and 60 Hz ticks",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Use the simulation for collision and event timing.",
+      "prompt": null,
+      "sha256": "1e33aa5f7873c47ca79a5271616016e6199d9a15e2681d28d6167ab0ac1c5468"
+    },
+    {
+      "file": "Signals/plague.grain.png",
+      "subject": "Companions of Giltinė · The Grain Widow",
+      "view": "One seed patch, used three times",
+      "size": [
+        336,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "Four columns, eight opening poses and eight loop poses. Check in the live effects pass.",
+      "prompt": null,
+      "sha256": "8bbf084606fb1d803fad5c6517db8fe95709324107997341e6af035f6abfc22f"
+    },
+    {
+      "file": "Signals/plague.grain.json",
+      "subject": "Companions of Giltinė · The Grain Widow",
+      "view": "Cell data for Seed patch",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Suggested playback, size and placement.",
+      "prompt": null,
+      "sha256": "6ec5d32efd0ff14ed04a5f07383d6db634f714e2a1d0072da569e2da0cc5ea5d"
+    },
+    {
+      "file": "Gameplay/patron.giltine.png",
+      "subject": "Patron · Giltinė",
+      "view": "Right-facing atlas with 4 idle, 8 travel and 5 rescue poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Patron appearance only. Check hair and amber near the fire.",
+      "prompt": null,
+      "sha256": "dd1ac7ceb676d3803be500e0956d409c40d954e9dedbf7700d3f0ebc511d1191"
+    },
+    {
+      "file": "Gameplay/patron.giltine.json",
+      "subject": "Patron · Giltinė",
+      "view": "Cell rectangles, local points, preview intervals and 60 Hz ticks",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Use the simulation for collision and event timing.",
+      "prompt": null,
+      "sha256": "b30c91703ad08f4e2b724078510a7dd4cabba80079306b8745cd8f0937d97c65"
+    },
+    {
+      "file": "Signals/patron.giltine.png",
+      "subject": "Patron · Giltinė",
+      "view": "Diamond marking the quarry",
+      "size": [
+        144,
+        144
+      ],
+      "status": "PROPOSED",
+      "notes": "Four columns, eight opening poses and eight loop poses. Check in the live effects pass.",
+      "prompt": null,
+      "sha256": "6a5bb123b551aef2d9f41c762d83fb626de59464ea36c144234f83189daa9999"
+    },
+    {
+      "file": "Signals/patron.giltine.json",
+      "subject": "Patron · Giltinė",
+      "view": "Cell data for Reprieve",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Suggested playback, size and placement.",
+      "prompt": null,
+      "sha256": "6e48c6f924607e1f3d38630fa082e59c7da1271ddedecb517061b00748b990c5"
+    }
+  ]
+}

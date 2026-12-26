@@ -39,7 +39,7 @@ public sealed partial class CrossingGame
     static Rectangle ChoiceCard(int j) => new(73 + j * 385, 224, 364, 317);
     static readonly Rectangle MasteryCard = new(850, 446, 378, 94), PatronCard = new(850, 550, 378, 126);
     static int StepSize(Step n) => n.Kind switch { "Small" => 6, "Notable" => 10, "Crossing" => 9, "Keystone" => 15, _ => 13 };
-    static Rectangle VowCard(int j) => new(82, 149 + j * 93, 1116, 82);
+    static Rectangle VowCard(int j) => new(82, 142 + j * 93, 470, 82);
     void Save()
     {
         if (capture != null || args.Contains("--oak-check")) return;
@@ -79,7 +79,7 @@ public sealed partial class CrossingGame
         audio.Stop(); if (!muted) audio.Play("start", .36f);
         Jump();
     }
-    void Jump() { foreach (var tree in forest) tree.Visibility = 1; camera = Terrain.Camera(oak!.P) * 16 - new Vec(320, 180); flock.Clear(); watchAt = 1450; flyAt = 250; watchEnd = 0; ambience = new Random(oak.Seed + oak.Room); }
+    void Jump() { foreach (var tree in forest) tree.Visibility = 1; camera = Terrain.Camera(oak!.P) * 16 - new Vec(320, 180); flock.Clear(); rescued = -1000; watchAt = 1450; flyAt = 250; watchEnd = 0; ambience = new Random(oak.Seed + oak.Room); }
     void Finish()
     {
         var s = oak!;
@@ -170,7 +170,8 @@ public sealed partial class CrossingGame
     (int slot, int index, string id)[] AllLinks() => oak!.Slots.SelectMany((s, i) => s.Links.Select((id, j) => (i, j, id))).ToArray();
     void StepOak(Vec move, bool dash)
     {
-        var s = oak!; s.Advance(move, dash);
+        var s = oak!; bool saved = s.RescueUsed; s.Advance(move, dash);
+        if (s.RescueUsed && !saved) { rescued = s.Tick; rescueLeft = !s.Left; }
         var target = Vec.Clamp(s.P * 16 - new Vec(320, 199), Vec.Zero, new Vec(Map.Width * 16 - 640, Map.Height * 16 - 360));
         camera = Vec.Lerp(camera, target, .2f); AmbientStep(s);
         if (!muted && capture == null) foreach (string sound in s.Sounds)
@@ -210,6 +211,8 @@ public sealed partial class CrossingGame
             {
                 if (back || Tap(Keys.G) || At(new(1050, 38, 190, 49))) { pact = false; return; }
                 vow = Cycle(vow + vert + delta, Plan.Blessings.Length);
+                bool over = pointerX != hoverX || pointerY != hoverY; hoverX = pointerX; hoverY = pointerY;
+                if (over) for (int j = 0; j < Plan.Blessings.Length; j++) if (VowCard(j).Contains(pointerX, pointerY)) vow = j;
                 for (int j = 0; j < Plan.Blessings.Length; j++) if (digit == j || At(VowCard(j))) { vow = j; ok = true; }
                 if (ok) { memory.Patron = vow; Save(); pact = false; }
                 return;

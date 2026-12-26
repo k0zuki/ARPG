@@ -1040,7 +1040,7 @@
       "mass": 1,
       "amber": 1,
       "attack": {
-        "name": "Hatchet",
+        "name": "Shortsword",
         "type": "physical",
         "raw": 11,
         "period": 2.7,

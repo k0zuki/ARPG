@@ -1,0 +1,818 @@
+{
+  "id": "teutonic.bow",
+  "title": "Teutonic Crusaders · Crossbowman",
+  "status": "PROPOSED",
+  "weapon": "Crossbow",
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "facing": "right",
+  "scale": "Native screen pixels at 1280 × 720",
+  "indices": "Zero-based. Row-major, six columns. Cell 17 is empty. Coordinates are cell-local.",
+  "timing": "Preview ms. Use the combat clock for game events. Poses 0–2 show the wind-up, 3 is contact, 4 recovers.",
+  "actions": [
+    {
+      "id": "idle",
+      "start": 0,
+      "count": 4,
+      "poses": [
+        "Watch",
+        "Breathe",
+        "Scan",
+        "Settle"
+      ],
+      "intervals": [
+        480,
+        240,
+        350,
+        120
+      ],
+      "frames": [
+        {
+          "name": "Watch",
+          "rect": [
+            0,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "brow": [
+              75,
+              54
+            ],
+            "stirrup": [
+              111,
+              72
+            ],
+            "bow": [
+              102,
+              71
+            ],
+            "nut": [
+              76,
+              68
+            ],
+            "rear": [
+              70,
+              71
+            ],
+            "front": [
+              88,
+              73
+            ]
+          }
+        },
+        {
+          "name": "Breathe",
+          "rect": [
+            160,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "brow": [
+              75,
+              53
+            ],
+            "stirrup": [
+              111,
+              71
+            ],
+            "bow": [
+              102,
+              70
+            ],
+            "nut": [
+              76,
+              67
+            ],
+            "rear": [
+              70,
+              70
+            ],
+            "front": [
+              88,
+              72
+            ]
+          }
+        },
+        {
+          "name": "Scan",
+          "rect": [
+            320,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "brow": [
+              76,
+              53
+            ],
+            "stirrup": [
+              110,
+              70
+            ],
+            "bow": [
+              101,
+              69
+            ],
+            "nut": [
+              75,
+              66
+            ],
+            "rear": [
+              69,
+              70
+            ],
+            "front": [
+              87,
+              71
+            ]
+          }
+        },
+        {
+          "name": "Settle",
+          "rect": [
+            480,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "brow": [
+              75,
+              54
+            ],
+            "stirrup": [
+              112,
+              73
+            ],
+            "bow": [
+              103,
+              72
+            ],
+            "nut": [
+              77,
+              68
+            ],
+            "rear": [
+              71,
+              71
+            ],
+            "front": [
+              88,
+              73
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "start": 4,
+      "count": 8,
+      "poses": [
+        "Contact",
+        "Weight",
+        "Pass",
+        "Lift",
+        "Contact",
+        "Weight",
+        "Pass",
+        "Lift"
+      ],
+      "intervals": [
+        105,
+        105,
+        95,
+        95,
+        105,
+        105,
+        95,
+        95
+      ],
+      "frames": [
+        {
+          "name": "Contact",
+          "rect": [
+            640,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              56,
+              96
+            ],
+            "nearFoot": [
+              72,
+              96
+            ],
+            "brow": [
+              76,
+              54
+            ],
+            "stirrup": [
+              112,
+              75
+            ],
+            "bow": [
+              104,
+              73
+            ],
+            "nut": [
+              78,
+              68
+            ],
+            "rear": [
+              72,
+              71
+            ],
+            "front": [
+              89,
+              74
+            ]
+          }
+        },
+        {
+          "name": "Weight",
+          "rect": [
+            800,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              57,
+              92
+            ],
+            "nearFoot": [
+              68,
+              96
+            ],
+            "brow": [
+              76,
+              55
+            ],
+            "stirrup": [
+              112,
+              74
+            ],
+            "bow": [
+              103,
+              73
+            ],
+            "nut": [
+              77,
+              69
+            ],
+            "rear": [
+              71,
+              72
+            ],
+            "front": [
+              88,
+              74
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            0,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              64,
+              90
+            ],
+            "nearFoot": [
+              64,
+              96
+            ],
+            "brow": [
+              76,
+              54
+            ],
+            "stirrup": [
+              111,
+              72
+            ],
+            "bow": [
+              102,
+              71
+            ],
+            "nut": [
+              76,
+              68
+            ],
+            "rear": [
+              70,
+              71
+            ],
+            "front": [
+              88,
+              73
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            160,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              69,
+              92
+            ],
+            "nearFoot": [
+              60,
+              96
+            ],
+            "brow": [
+              76,
+              53
+            ],
+            "stirrup": [
+              110,
+              70
+            ],
+            "bow": [
+              101,
+              69
+            ],
+            "nut": [
+              75,
+              66
+            ],
+            "rear": [
+              69,
+              70
+            ],
+            "front": [
+              87,
+              71
+            ]
+          }
+        },
+        {
+          "name": "Contact",
+          "rect": [
+            320,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              76,
+              54
+            ],
+            "stirrup": [
+              109,
+              70
+            ],
+            "bow": [
+              100,
+              70
+            ],
+            "nut": [
+              74,
+              67
+            ],
+            "rear": [
+              68,
+              71
+            ],
+            "front": [
+              86,
+              72
+            ]
+          }
+        },
+        {
+          "name": "Weight",
+          "rect": [
+            480,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              68,
+              96
+            ],
+            "nearFoot": [
+              57,
+              92
+            ],
+            "brow": [
+              76,
+              55
+            ],
+            "stirrup": [
+              110,
+              72
+            ],
+            "bow": [
+              101,
+              71
+            ],
+            "nut": [
+              75,
+              68
+            ],
+            "rear": [
+              69,
+              72
+            ],
+            "front": [
+              87,
+              73
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            640,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              64,
+              96
+            ],
+            "nearFoot": [
+              64,
+              90
+            ],
+            "brow": [
+              76,
+              54
+            ],
+            "stirrup": [
+              111,
+              72
+            ],
+            "bow": [
+              102,
+              71
+            ],
+            "nut": [
+              76,
+              68
+            ],
+            "rear": [
+              70,
+              71
+            ],
+            "front": [
+              88,
+              73
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            800,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              60,
+              96
+            ],
+            "nearFoot": [
+              69,
+              92
+            ],
+            "brow": [
+              76,
+              53
+            ],
+            "stirrup": [
+              112,
+              72
+            ],
+            "bow": [
+              103,
+              71
+            ],
+            "nut": [
+              77,
+              67
+            ],
+            "rear": [
+              71,
+              70
+            ],
+            "front": [
+              88,
+              72
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "start": 12,
+      "count": 5,
+      "poses": [
+        "Set stock",
+        "Shoulder",
+        "Sight",
+        "Loose",
+        "Lower"
+      ],
+      "intervals": [
+        290,
+        425,
+        385,
+        105,
+        425
+      ],
+      "frames": [
+        {
+          "name": "Set stock",
+          "rect": [
+            0,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "brow": [
+              78,
+              54
+            ],
+            "stirrup": [
+              111,
+              72
+            ],
+            "bow": [
+              102,
+              71
+            ],
+            "nut": [
+              76,
+              68
+            ],
+            "rear": [
+              70,
+              71
+            ],
+            "front": [
+              88,
+              73
+            ]
+          }
+        },
+        {
+          "name": "Shoulder",
+          "rect": [
+            160,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              79,
+              55
+            ],
+            "stirrup": [
+              114,
+              62
+            ],
+            "bow": [
+              105,
+              63
+            ],
+            "nut": [
+              79,
+              64
+            ],
+            "rear": [
+              73,
+              68
+            ],
+            "front": [
+              91,
+              67
+            ]
+          }
+        },
+        {
+          "name": "Sight",
+          "rect": [
+            320,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              73,
+              96
+            ],
+            "nearFoot": [
+              55,
+              96
+            ],
+            "brow": [
+              79,
+              56
+            ],
+            "stirrup": [
+              116,
+              62
+            ],
+            "bow": [
+              107,
+              62
+            ],
+            "nut": [
+              81,
+              61
+            ],
+            "rear": [
+              75,
+              65
+            ],
+            "front": [
+              93,
+              65
+            ]
+          }
+        },
+        {
+          "name": "Loose",
+          "rect": [
+            480,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              75,
+              96
+            ],
+            "nearFoot": [
+              53,
+              96
+            ],
+            "brow": [
+              77,
+              56
+            ],
+            "stirrup": [
+              114,
+              61
+            ],
+            "bow": [
+              105,
+              61
+            ],
+            "nut": [
+              79,
+              62
+            ],
+            "rear": [
+              73,
+              66
+            ],
+            "front": [
+              91,
+              65
+            ]
+          }
+        },
+        {
+          "name": "Lower",
+          "rect": [
+            640,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              73,
+              96
+            ],
+            "nearFoot": [
+              55,
+              96
+            ],
+            "brow": [
+              82,
+              59
+            ],
+            "stirrup": [
+              110,
+              77
+            ],
+            "bow": [
+              102,
+              76
+            ],
+            "nut": [
+              76,
+              70
+            ],
+            "rear": [
+              69,
+              73
+            ],
+            "front": [
+              87,
+              76
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

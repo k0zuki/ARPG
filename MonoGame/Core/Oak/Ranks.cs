@@ -308,6 +308,7 @@ public sealed partial class Run
     void Release(Soldier e)
     {
         if (e.Charging) { e.Charging = false; e.Rush = Tick + Round(Ways.ChargeTo / Ways.ChargePace * 60); return; }
+        e.Released = Tick;
         var a = e.D.Attack; string k = e.Role;
         if (e.Confuse > Tick)
         {

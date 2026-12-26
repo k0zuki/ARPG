@@ -1,0 +1,529 @@
+{
+  "order": null,
+  "delivery": "Omens-Knights-01",
+  "status": "PROPOSED",
+  "base": "1d984da33584f8f2913bcc65489df0456dff43f4",
+  "brief": "art/ORDER.md • Second review of 26 December, two comments",
+  "references": {
+    "Roster-B-02": "9155f21e8840922139d263139e21aca7d61e2f7c",
+    "A-002": "d3e94dfb78745103b0ab6f52aa30a28833eb3341",
+    "A-002-Weld": "8c542708dfc5a1029239b019d76d519587955954"
+  },
+  "review": "art/concepts/Omens-Knights-01/Boards/README.md",
+  "scope": "Use the Omens full, figure and gear rows for all ten heroes, both Omens icons and the two A-002 knight recovery pairs from this delivery. Retain the A-002 idle toss, warning lane and all unrelated assets.",
+  "items": [
+    {
+      "file": "Omens/Austeja-figure.png",
+      "status": "PROPOSED",
+      "subject": "Austėja",
+      "view": "Omens • figure • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "ac04e88648dce6b1684aaa73b4f46e358bd830b241853db2b3da2e9dabd6d3a8"
+    },
+    {
+      "file": "Omens/Austeja-full.png",
+      "status": "PROPOSED",
+      "subject": "Austėja",
+      "view": "Omens • full • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "d516352b4740bf264631210d0805601cca18f73670354e04acd9c74f515118d6"
+    },
+    {
+      "file": "Omens/Austeja-gear.png",
+      "status": "PROPOSED",
+      "subject": "Austėja",
+      "view": "Omens • gear • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "4e6288d916df0778eb8403a44a32a8942388a159ff7057fbaf91bba7cec98337"
+    },
+    {
+      "file": "Omens/Birute-figure.png",
+      "status": "PROPOSED",
+      "subject": "Birutė",
+      "view": "Omens • figure • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "192ef9c465c510b66277a50562b8f391a69e88c7bf2ef44692a9afc0e0dc97e2"
+    },
+    {
+      "file": "Omens/Birute-full.png",
+      "status": "PROPOSED",
+      "subject": "Birutė",
+      "view": "Omens • full • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "8a9138490b526060f6a1c12e9c0ba91ef4c804d00880e5ca09cf0db1a139a8b0"
+    },
+    {
+      "file": "Omens/Birute-gear.png",
+      "status": "PROPOSED",
+      "subject": "Birutė",
+      "view": "Omens • gear • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "f7b3b630fe6e7e505b7b3a8d9e0c56b2928332ffa64e31cb337e770ab6d4b9b1"
+    },
+    {
+      "file": "Omens/Butautas-figure.png",
+      "status": "PROPOSED",
+      "subject": "Butautas",
+      "view": "Omens • figure • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "3ab08995b851c21f36d94e2d3913eea8de15c0c4fac4814b80660c454448795b"
+    },
+    {
+      "file": "Omens/Butautas-full.png",
+      "status": "PROPOSED",
+      "subject": "Butautas",
+      "view": "Omens • full • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "fedafa0129a41ee93514b239f091a21efb15494a1b317e8602c974ef432015e4"
+    },
+    {
+      "file": "Omens/Butautas-gear.png",
+      "status": "PROPOSED",
+      "subject": "Butautas",
+      "view": "Omens • gear • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "2890109a11fd4b7c85bb2c1f189ab16b3ba8244fe183406b2d2922d1d75d238a"
+    },
+    {
+      "file": "Omens/Herkus-figure.png",
+      "status": "PROPOSED",
+      "subject": "Herkus",
+      "view": "Omens • figure • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "ae326741728fcd1367a145d027893fdd36b5511347e550bd326b2f4aa191fd53"
+    },
+    {
+      "file": "Omens/Herkus-full.png",
+      "status": "PROPOSED",
+      "subject": "Herkus",
+      "view": "Omens • full • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "3c7327420cdea829cea86571b5f99de55413bbc0271777bb0e139673f909e452"
+    },
+    {
+      "file": "Omens/Herkus-gear.png",
+      "status": "PROPOSED",
+      "subject": "Herkus",
+      "view": "Omens • gear • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "5565a40c586eb8e19540c33a5511406447dae824386c8f27dce55b2ddff33e9a"
+    },
+    {
+      "file": "Omens/Krivis-figure.png",
+      "status": "PROPOSED",
+      "subject": "Krivis",
+      "view": "Omens • figure • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "90bad1fcf64d92398ec999fd47ca7bda51eaa8314c0c4ee512cc01e7e61e4a2f"
+    },
+    {
+      "file": "Omens/Krivis-full.png",
+      "status": "PROPOSED",
+      "subject": "Krivis",
+      "view": "Omens • full • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "fd4ad9dbd7b45506be9c499decde2136a804a77ede65f9ef025e2a0a283e66d6"
+    },
+    {
+      "file": "Omens/Krivis-gear.png",
+      "status": "PROPOSED",
+      "subject": "Krivis",
+      "view": "Omens • gear • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "79b0e9cfb7c590bbce13bf720389250c843eac6be60feb332d61ba879eddee44"
+    },
+    {
+      "file": "Omens/Ragana-figure.png",
+      "status": "PROPOSED",
+      "subject": "Ragana",
+      "view": "Omens • figure • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "fa7baa6d9f2fc55757fb442c110568bbd301d00e12dc581bd8e62dca43c935bc"
+    },
+    {
+      "file": "Omens/Ragana-full.png",
+      "status": "PROPOSED",
+      "subject": "Ragana",
+      "view": "Omens • full • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "b74ed88c8b2cb39d20079ca6587ab4716fa9e6ec6ab64b2aedc407e6131dd8a6"
+    },
+    {
+      "file": "Omens/Ragana-gear.png",
+      "status": "PROPOSED",
+      "subject": "Ragana",
+      "view": "Omens • gear • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "043829437190b750994164f8c30079515f9fdd8c2868d88128241af3fc61fe48"
+    },
+    {
+      "file": "Omens/Rimgaila-figure.png",
+      "status": "PROPOSED",
+      "subject": "Rimgaila",
+      "view": "Omens • figure • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "6a6773148459633898cc776ea6811cf22ef92be88c03ab2a7056c9ad7ec9c880"
+    },
+    {
+      "file": "Omens/Rimgaila-full.png",
+      "status": "PROPOSED",
+      "subject": "Rimgaila",
+      "view": "Omens • full • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "b067d41691a0c3523baab6b566a7ca36dff7efc51cb238ad6087a4c9db1bb03b"
+    },
+    {
+      "file": "Omens/Rimgaila-gear.png",
+      "status": "PROPOSED",
+      "subject": "Rimgaila",
+      "view": "Omens • gear • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "1f95b33be9ef620e54f41ec33196c7b91b492ca5cdfb79c216a6a11327b39a26"
+    },
+    {
+      "file": "Omens/Skirgaila-figure.png",
+      "status": "PROPOSED",
+      "subject": "Skirgaila",
+      "view": "Omens • figure • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "59fce9b3b40760744fe81e943da93e542f5d1d17d536dd010d7eec242bd3a518"
+    },
+    {
+      "file": "Omens/Skirgaila-full.png",
+      "status": "PROPOSED",
+      "subject": "Skirgaila",
+      "view": "Omens • full • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "698b16b07d3022c3318035b7fe1c1c3c9414dc6bf6c4e3145cf31a5c6489dd01"
+    },
+    {
+      "file": "Omens/Skirgaila-gear.png",
+      "status": "PROPOSED",
+      "subject": "Skirgaila",
+      "view": "Omens • gear • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "2890109a11fd4b7c85bb2c1f189ab16b3ba8244fe183406b2d2922d1d75d238a"
+    },
+    {
+      "file": "Omens/Vaidilute-figure.png",
+      "status": "PROPOSED",
+      "subject": "Vaidilutė",
+      "view": "Omens • figure • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "c5b0c96cbf18dd874ac48d72ca1be9f509566170e1e7559bafa50715cd80d847"
+    },
+    {
+      "file": "Omens/Vaidilute-full.png",
+      "status": "PROPOSED",
+      "subject": "Vaidilutė",
+      "view": "Omens • full • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "b0891c2343448d27d32ed21b550a7d4224c170c5d7e407baf5a29d1c25f78723"
+    },
+    {
+      "file": "Omens/Vaidilute-gear.png",
+      "status": "PROPOSED",
+      "subject": "Vaidilutė",
+      "view": "Omens • gear • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "4ccd28771a34a182c54483b289e88d8b0889249de90af471b2e550cde9068f73"
+    },
+    {
+      "file": "Omens/Vingaudas-figure.png",
+      "status": "PROPOSED",
+      "subject": "Vingaudas",
+      "view": "Omens • figure • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "858bb1255fac6d5e337fbd47e12b0298c8eb89ad3f24a8230315c072151c62af"
+    },
+    {
+      "file": "Omens/Vingaudas-full.png",
+      "status": "PROPOSED",
+      "subject": "Vingaudas",
+      "view": "Omens • full • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "3c9038cf039118db9c98b3e935b630a46c2bfe44f7c081d8747a3227f0cb5921"
+    },
+    {
+      "file": "Omens/Vingaudas-gear.png",
+      "status": "PROPOSED",
+      "subject": "Vingaudas",
+      "view": "Omens • gear • 5 poses",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "f7b3b630fe6e7e505b7b3a8d9e0c56b2928332ffa64e31cb337e770ab6d4b9b1"
+    },
+    {
+      "file": "Omens/lots.json",
+      "status": "PROPOSED",
+      "subject": "Omens",
+      "view": "Five hand anchors for each hero",
+      "size": null,
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "f5c91182b9de044c7378f1f658643b29e10ba0bf37811e05f4516f568e1ac0f6"
+    },
+    {
+      "file": "Omens/omen-32.png",
+      "status": "PROPOSED",
+      "subject": "Omens",
+      "view": "Crossed sticks icon",
+      "size": [
+        32,
+        32
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "226378b89bd54fd56c4c615941bc3b2be02509e0a1723a61f9de823fc6233a4b"
+    },
+    {
+      "file": "Omens/omen-64.png",
+      "status": "PROPOSED",
+      "subject": "Omens",
+      "view": "Crossed sticks icon",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Retain casting times and anchors. Draw full or use the supplied figure with matching gear. Rimgaila retains his A-002 idle toss. Skirgaila uses 02 Weld.",
+      "sha256": "c222abec3a48f053b1873f5e6dd80b34489aec5330ec93e6cc9690562a59bc59"
+    },
+    {
+      "file": "Knights/livonian.knight.charge.json",
+      "status": "PROPOSED",
+      "subject": "Livonian brother knight",
+      "view": "Frame points and timings",
+      "size": null,
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Only the two spent poses and their points differ. Kneeling with both hands on the hilt. Keep A-002 warning and close cut timing.",
+      "sha256": "0c0bd7a57393e9f1db6656a07546bdd66bce093044312eb79654b33b0acda555"
+    },
+    {
+      "file": "Knights/livonian.knight.charge.png",
+      "status": "PROPOSED",
+      "subject": "Livonian brother knight",
+      "view": "Charge movement and recovery",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Only the two spent poses and their points differ. Kneeling with both hands on the hilt. Keep A-002 warning and close cut timing.",
+      "sha256": "bd1d9149728d7f163b498d7cf228c67ef291f1a9e6346b3a9dba21f55ce31753"
+    },
+    {
+      "file": "Knights/teutonic.knight.charge.json",
+      "status": "PROPOSED",
+      "subject": "Teutonic brother knight",
+      "view": "Frame points and timings",
+      "size": null,
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Only the two spent poses and their points differ. Kneeling with both hands on the hilt. Keep A-002 warning and close cut timing.",
+      "sha256": "a4bdae3e7521351ad4eac4b740dd1a785c7019fe9ee6dacf9caf7e56a7b2a092"
+    },
+    {
+      "file": "Knights/teutonic.knight.charge.png",
+      "status": "PROPOSED",
+      "subject": "Teutonic brother knight",
+      "view": "Charge movement and recovery",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": null,
+      "method": "Procedural pixel art and layout from the previous animation rigs. No image prompt.",
+      "notes": "Only the two spent poses and their points differ. Kneeling with both hands on the hilt. Keep A-002 warning and close cut timing.",
+      "sha256": "5dc0fdc1c415a6d5e6607108de0e7554f83a18b060830d6af7e33ee0aaf73596"
+    }
+  ],
+  "decision": {
+    "status": "APPROVED",
+    "item": "Integrate both reviewed fixes in the next build. Final visual sign-off remains pending in game."
+  }
+}

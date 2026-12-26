@@ -1,0 +1,292 @@
+{
+  "order": "Patrons-01",
+  "brief": "art/ORDER.md • The three patrons that are missing",
+  "base": "170b3155c4fa895b22c0fb593cd0780c31da69d2",
+  "status": "PROPOSED",
+  "references": {
+    "A-002-Weld": "8c542708dfc5a1029239b019d76d519587955954"
+  },
+  "review": "art/concepts/Patrons-01/README.md",
+  "scope": "New upright and wide paintings for three patrons. Four square portraits in two sizes. For Giltinė, retain the paintings and rescue poses from A-002-Weld.",
+  "items": [
+    {
+      "file": "Giltine/card-64.png",
+      "subject": "Giltinė",
+      "status": "PROPOSED",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "017e47ce1fc7563652a6a396f5deb935a174fdef25dfb10dd70784731d1738df",
+      "prompt": null,
+      "view": "List portrait at 1×",
+      "notes": "Reference crop of the existing A-002-Weld wide painting. Retain the thin tongue and amber bead. Cropped directly from the wide painting. No new generation.",
+      "source": "A-002-Weld/Giltine/wide.png",
+      "cropXYWH": [
+        800,
+        0,
+        792,
+        792
+      ],
+      "resample": "Lanczos3 from original crop"
+    },
+    {
+      "file": "Giltine/card.png",
+      "subject": "Giltinė",
+      "status": "PROPOSED",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "f134239a31328785fa8c21c4a5ccde3060085c0721f2b5423a2204102e0d5630",
+      "prompt": null,
+      "view": "Square portrait master",
+      "notes": "Reference crop of the existing A-002-Weld wide painting. Retain the thin tongue and amber bead. Cropped directly from the wide painting. No new generation.",
+      "source": "A-002-Weld/Giltine/wide.png",
+      "cropXYWH": [
+        800,
+        0,
+        792,
+        792
+      ],
+      "resample": "Lanczos3 from original crop"
+    },
+    {
+      "file": "Perkunas/card-64.png",
+      "subject": "Perkūnas",
+      "status": "PROPOSED",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "a6ef28193846a440ed9025e9ebb4830717da2a1fbfbc5248bd7a9ce8f567f457",
+      "prompt": null,
+      "view": "List portrait at 1×",
+      "notes": "The cold axe edge and square beard. Keep the oak leaves and bronze clasp. Cropped directly from the wide painting. No new generation.",
+      "source": "Perkunas/wide.png",
+      "cropXYWH": [
+        860,
+        0,
+        812,
+        812
+      ],
+      "resample": "Lanczos3 from original crop"
+    },
+    {
+      "file": "Perkunas/card.png",
+      "subject": "Perkūnas",
+      "status": "PROPOSED",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "970c20c291433ad974fa72ae950c57f15b51971f708a3a642e490f19c4b7b410",
+      "prompt": null,
+      "view": "Square portrait master",
+      "notes": "The cold axe edge and square beard. Keep the oak leaves and bronze clasp. Cropped directly from the wide painting. No new generation.",
+      "source": "Perkunas/wide.png",
+      "cropXYWH": [
+        860,
+        0,
+        812,
+        812
+      ],
+      "resample": "Lanczos3 from original crop"
+    },
+    {
+      "file": "Perkunas/upright.png",
+      "subject": "Perkūnas",
+      "status": "PROPOSED",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "4910a0c27d33eaf49a8185b86e591a7f3527d0a60ad3d51a3e5359ce99c86d70",
+      "prompt": "Paint a new full-length portrait for the same dark Lithuanian medieval illustrated game artbook as the supplied image. The reference woman Giltinė is for painting technique, scale, negative space and series coherence ONLY. The new character must be entirely different. Vertical 1024 × 1536 portrait. One solitary figure all the way from head to both feet with narrow, clear margins, fully visible, 92% canvas height. Dark vignetting, shadow pooling at the feet with a little realistic peat ground and a few wet fallen leaves. Sublime but menacing. Museum-quality, gritty realistic graphic-novel illustration, tactile weathered chiaroscuro, exceptionally fine hand ink hatching, striking realistic face with slight exaggeration specific to the person, strong dark contours on the silhouette. No letters, no borders, no logos or interface. No bright effects or magical glyphs. PERKŪNAS, the old Lithuanian thunder god, judge of the oak grove. The height and bulk of an ancient oak. A heavyset powerfully built older Baltic man of about 70 with sunburned ruddy high cheekbones, big flattened broken nose, strong jaw, small deep-set ice grey eyes and an utterly unimpressed slightly lopsided scowl. Distinctive thundercloud silhouette of short unruly coarse silver-white hair blown upward and to the side, receding at the forehead. Very full, square cut mid-length beard of burnt ginger going streaky white with age, strong russet moustache. Old scar through one brow. His simple medieval Lithuanian clothes bear years of use. Deep desaturated storm blue-grey wool cloak fastened high over one shoulder with a large ancient Baltic bronze open horseshoe brooch with rolled ends. Much mended naturally grey linen tunic to knee, broad woven rust and black diamond sash and dark leather belt, oak leaves caught at his shoulder. Strong weathered bare forearms under rolled-up sleeve. No crown, no armour, no pelts, no helmet, no braids, no Norse costume or superhero tropes. Only ONE weapon, a very distinctive heavy single-edged Baltic broad iron AXE with a wide flared crescent cutting edge dropping down on one side and a tiny round back eye for the straight ashwood haft, a well-used dark pitted surface, thin cold edge highlight and one small inlaid bronze spoke-wheel sun dot. No hammer, no double axe, no modern tool. Full figure in a strong, still stance, chest forward, turned slightly left and looking DOWN at us. His raised right hand, on the left side of the picture, firmly grips the long straight wooden axe shaft high up, below the head. The axe is held upright like a staff beside his face. Show the broad axe head in perfect side profile, the cutting edge faces out to the LEFT and is at the same height as his face. Haft continues down straight to just below his knee. Other fist hangs at his side. Wrapped shins and simple dark leather Baltic shoes on the wet ground. A distant single thin branching lightning strike behind the trees through cold slate-blue storm clouds, barely visible, ash and singed oak leaves underfoot. Dim cold blue-grey rim light on the silver hairs and axe edge. Natural dark palette consistent with the supplied painting. Feet, hair and entire axe visible, no other figure.",
+      "view": "Full figure",
+      "notes": "The cold axe edge and square beard. Keep the oak leaves and bronze clasp.",
+      "inputs": [
+        "A-002-Weld/Giltine/upright.png (technique reference)"
+      ]
+    },
+    {
+      "file": "Perkunas/wide.png",
+      "subject": "Perkūnas",
+      "status": "PROPOSED",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "b84eeb83f50bd8e53108895886b33eaad09a9d963d93055cf50420dd85a779e4",
+      "prompt": "A slight layout correction for this exact menu painting of Perkūnas. Keep the wide 1672 × 941 px canvas, same style, same saturated face and wind-whipped grey hair, same facial expression, same anatomy, same character, axe, hand, pose and background as in the source. SHIFT the ENTIRE man including his axe approximately 7% of the canvas width to the RIGHT, cropping away his outer shoulder at the far right. The man's face should be at x=80%. The gap on the left is filled with the same very dark blurry foggy woods as the original. The left 50% of the frame MUST be entirely empty of any foreground elements. The whole axe and fist and visible shaft must remain in the RIGHT half. Move his fist closer to his chin if necessary. Please keep plenty of breathing room around his face and white hair, keep the oak leaves, the bronze horseshoe clasp, the scarred bright steel edge of the axe, the strong glinting eyes, the sky and lightning bolt behind him on the far right. The bottom 20% blends to black, like the source. Retain the beautifully detailed high contrast hand-inked graphic novel painting, tiny hatches and details. No typography or UI elements, no borders, no bars. This is purely a repositioning job.",
+      "view": "Menu painting",
+      "notes": "The cold axe edge and square beard. Keep the oak leaves and bronze clasp. The layout revision shifts the main subject right for the text. Leave both paintings free of lettering.",
+      "initialPrompt": "Make a companion wide landscape menu painting of the EXACT SAME CHARACTER in the FIRST reference. Graphic novel quality detailed hand-inked fantasy illustration, dark realistic faces, hatched shadows, the same subdued earthen palette. Use the SECOND reference only as a guide to layout, scale and shadows, do not depict the second person. Wide 1672 by 941 pixels, 16:9 horizontal. Intimate chest-up portrait, large on the RIGHT. The face is around 76% across the width, the whole head including the top fully inside the picture with modest headroom. Eye line near 31% down. All key information fits in right-side square x=51–98% and y=3–79%. Left HALF empty in dim smoky brown-black forest shadow for menu text. CRITICAL: the whole bottom fifth of image including the clothing, across its entire width, melts down into near-black painterly shadow for legibility of future text. Fading begins at 62%, very dark by 80%. No bars, no writing or letters, no lines, borders, boxes, UI, logos or typography. PERKŪNAS, the old Lithuanian thunder god, judge of the oak grove. The very same older man as the first image, now looking directly at us from under a heavy skeptical brow, chin up slightly, serious, watchful. The fantastic silver hair blowing to the LEFT over his russet and white beard. Same wizened sun-reddened face, strong wide nose. Preserve his immense solid build. His head is at 79% across, dominating the right side. His upright single-bladed iron AXE with the same small bronze wheel sun on it is right beside his cheek on the LEFT of his head, at x=58% of canvas, slightly forward, axe blade pointing left. Entire flaring steel cutting edge clearly visible within right half, the edge catches a glint of cold storm light. His callused right hand grips the straight shaft just below this axe head, anatomically natural fingers. His dark slate blue-grey cloak and bronze open horseshoe clasp with oak leaves at viewer right. A single thread of distant lightning barely visible above the far tree line. Cool storm light, deep blue-charcoal ink and mist, no flashy magic. No helmet, no pop-culture superhero or Norse mythology references, no hammer. The left 48% absolutely empty and dark, no bright streaks on the left.",
+      "initialInputs": [
+        "Perkunas/upright.png",
+        "A-002-Weld/Giltine/wide.png (layout reference)"
+      ],
+      "inputs": [
+        "First wide composition using initialPrompt and initialInputs"
+      ]
+    },
+    {
+      "file": "Velnias/card-64.png",
+      "subject": "Velnias",
+      "status": "PROPOSED",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "42176f222e052229f2d3a707524ad69e71c6db325db726e113c1c191da949f88",
+      "prompt": null,
+      "view": "List portrait at 1×",
+      "notes": "The coin stays near his cheek in the narrow crop. Only the full figure gives the hoof away. Cropped directly from the wide painting. No new generation.",
+      "source": "Velnias/wide.png",
+      "cropXYWH": [
+        900,
+        0,
+        768,
+        768
+      ],
+      "resample": "Lanczos3 from original crop"
+    },
+    {
+      "file": "Velnias/card.png",
+      "subject": "Velnias",
+      "status": "PROPOSED",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "c9042ee08550c86a82997ad21a9c4286b3a8e9f0d4cfdb743255e36fb210372b",
+      "prompt": null,
+      "view": "Square portrait master",
+      "notes": "The coin stays near his cheek in the narrow crop. Only the full figure gives the hoof away. Cropped directly from the wide painting. No new generation.",
+      "source": "Velnias/wide.png",
+      "cropXYWH": [
+        900,
+        0,
+        768,
+        768
+      ],
+      "resample": "Lanczos3 from original crop"
+    },
+    {
+      "file": "Velnias/upright.png",
+      "subject": "Velnias",
+      "status": "PROPOSED",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "735886d23dbc3895f554fe1050792cee011c67ba7d6d12c99c52313a86249fc5",
+      "prompt": "Paint a new full-length portrait for the same dark Lithuanian medieval illustrated game artbook as the supplied image. The reference woman Giltinė is for painting technique, scale, negative space and series coherence ONLY. The new character must be entirely different. Vertical 1024 × 1536 portrait. One solitary figure all the way from head to both feet with narrow, clear margins, fully visible, 92% canvas height. Dark vignetting, shadow pooling at the feet with a little realistic peat ground and a few wet fallen leaves. Sublime but menacing. Museum-quality, gritty realistic graphic-novel illustration, tactile weathered chiaroscuro, exceptionally fine hand ink hatching, striking realistic face with slight exaggeration specific to the person, strong dark contours on the silhouette. No letters, no borders, no logos or interface. No bright effects or magical glyphs. VELNIAS. He could pass for an impeccably well-dressed wealthy Lithuanian lord collecting debts at the edge of a swamp, circa 1390. Unnervingly polite, lean, handsome in a crooked way, around 50. Long elegant triangular clean-shaven face, a very long aquiline nose, one expressive arched eyebrow, narrow observant grey eyes glancing slyly sideways toward us. A deeply knowing CLOSED-mouth half smile on just one corner. Pale skin with fine laughter lines. Straight silky dark jaw-length hair with a single streak of silver at the temple. Unmistakable silhouette of a high, soft, slightly tilted dark mulberry cloth cap with a broad black marten-fur brim and one small gilt stud. A magnificent well-cut long dark mulberry-purple dyed wool overcoat reaching to the lower calf, black fur collar, narrow woven muted gold Baltic lozenge trim, row of small bronze buttons, fine linen underlayer at the collar, slim belt with a small purse. Rich but dull, midnight blackberry, dark wine shadows, antiqued brass. No modern suit, no theatrical vampire cape. His bare hand on viewer left comes up to cheek height, neatly displaying one small thin round old gold coin held lightly by its edge between thumb and index finger. The face of the coin catches the light, showing just a small embossed sun, no writing. His other hand is tucked behind his back. Full figure in a slight courtly bow, angled three quarters toward our left. Only one thing betrays him. Under his elegant coat one leg ends in a fine turned-up black leather medieval boot, and the other, slightly advanced in the light on viewer left, ends in a real bare black cloven GOAT HOOF, visibly split into two polished tips joined at the ankle with a little dark hair. Make the asymmetry deliberate and distinct. Exactly two feet on the ground, both visible. He is human in every other regard. No horns, claws, tail, flames, wings, fangs, or other devil imagery. A whisper of cold olive mist behind his head in an almost black alder wood. No other people or props.",
+      "view": "Full figure",
+      "notes": "The coin stays near his cheek in the narrow crop. Only the full figure gives the hoof away.",
+      "inputs": [
+        "A-002-Weld/Giltine/upright.png (technique reference)"
+      ]
+    },
+    {
+      "file": "Velnias/wide.png",
+      "subject": "Velnias",
+      "status": "PROPOSED",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "6e9dbca51054c3c0cffe1b7dd8bbf791a960283306a50b934287cebcc3b957b7",
+      "prompt": "A slight layout correction for this exact menu painting of Velnias. Keep the wide 1672 × 941 px canvas, same style, same saturated face and dark marten-fur trimmed burgundy cap, same facial expression, same anatomy, same character, coin, hand, pose and background as in the source. SHIFT the ENTIRE man including his hand and coin approximately 7% of the canvas width to the RIGHT, cropping away his outer shoulder at the far right. The man's face should be at x=77%. The gap on the left is filled with the same very dark blurry foggy woods as the original. The left 50% of the frame MUST be entirely empty of any foreground elements. The whole hand and coin must remain in the RIGHT half. Maintain excellent finger anatomy, same closed crooked smile, piercing glinting eyes. The bottom 20% blends to black, like the source. Retain the beautifully detailed high contrast hand-inked graphic novel painting, tiny hatches and details. No typography or UI elements, no borders, no bars. This is purely a repositioning job.",
+      "view": "Menu painting",
+      "notes": "The coin stays near his cheek in the narrow crop. Only the full figure gives the hoof away. The layout revision shifts the main subject right for the text. Leave both paintings free of lettering.",
+      "initialPrompt": "Make a companion wide landscape menu painting of the EXACT SAME CHARACTER in the FIRST reference. Graphic novel quality detailed hand-inked fantasy illustration, dark realistic faces, hatched shadows, the same subdued earthen palette. Use the SECOND reference only as a guide to layout, scale and shadows, do not depict the second person. Wide 1672 by 941 pixels, 16:9 horizontal. Intimate chest-up portrait, large on the RIGHT. The face is around 76% across the width, the whole head including the top fully inside the picture with modest headroom. Eye line near 31% down. All key information fits in right-side square x=51–98% and y=3–79%. Left HALF empty in dim smoky brown-black forest shadow for menu text. CRITICAL: the whole bottom fifth of image including the clothing, across its entire width, melts down into near-black painterly shadow for legibility of future text. Fading begins at 62%, very dark by 80%. No bars, no writing or letters, no lines, borders, boxes, UI, logos or typography. VELNIAS. He leans forward towards the left as if about to whisper a compelling offer. Face at 75% of canvas, turning just enough that we can see both narrow intelligent eyes, arched brow, a slight sideways, very knowing smile high on one side of his mouth. Retain the same slightly crooked long nose, jaw-length dark straight hair and silver streak in front of one ear, clean shaven, dark fur-trimmed mulberry cap with a gilt stud. The same gold sun penny is held up beside his cheek on the LEFT of his head, at 59% of canvas width. Very important, carefully draw one anatomically correct hand, elegant long fingers with neatly kept nails. Thumb under the edge and index finger on top edge of the single round coin, other three relaxed and naturally curled. A glint on that coin. No jewellery elsewhere. Preserve the exact fur-collared dark plum overcoat, restrained gold Baltic woven trim, mist and almost black alder wood, exquisite flesh tones and hatching. No horns, fangs, fork, magic, or devil clichés.",
+      "initialInputs": [
+        "Velnias/upright.png",
+        "A-002-Weld/Giltine/wide.png (layout reference)"
+      ],
+      "inputs": [
+        "First wide composition using initialPrompt and initialInputs"
+      ]
+    },
+    {
+      "file": "Zemyna/card-64.png",
+      "subject": "Žemyna",
+      "status": "PROPOSED",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "1db0881a993a22f87db9c627e98d489399b2debaded07d2474d6c51f5891a795",
+      "prompt": null,
+      "view": "List portrait at 1×",
+      "notes": "Keep the three cuts on the rye loaf, dark braids and roots. The Grain Widow keeps the wheat crown. Cropped directly from the wide painting. No new generation.",
+      "source": "Zemyna/wide.png",
+      "cropXYWH": [
+        868,
+        0,
+        804,
+        804
+      ],
+      "resample": "Lanczos3 from original crop"
+    },
+    {
+      "file": "Zemyna/card.png",
+      "subject": "Žemyna",
+      "status": "PROPOSED",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "1e879fd3df486b4d8b4546d9c34a360547107bbd5831ceb9d57c8dc4084596b5",
+      "prompt": null,
+      "view": "Square portrait master",
+      "notes": "Keep the three cuts on the rye loaf, dark braids and roots. The Grain Widow keeps the wheat crown. Cropped directly from the wide painting. No new generation.",
+      "source": "Zemyna/wide.png",
+      "cropXYWH": [
+        868,
+        0,
+        804,
+        804
+      ],
+      "resample": "Lanczos3 from original crop"
+    },
+    {
+      "file": "Zemyna/upright.png",
+      "subject": "Žemyna",
+      "status": "PROPOSED",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "7673a58976720b7f163fdb0f5333ef53fce1d6926856fdfd2fa05f523e2fc1ca",
+      "prompt": "Paint a new full-length portrait for the same dark Lithuanian medieval illustrated game artbook as the supplied image. The reference woman Giltinė is for painting technique, scale, negative space and series coherence ONLY. The new character must be entirely different. Vertical 1024 × 1536 portrait. One solitary figure all the way from head to both feet with narrow, clear margins, fully visible, 92% canvas height. Dark vignetting, shadow pooling at the feet with a little realistic peat ground and a few wet fallen leaves. Sublime but menacing. Museum-quality, gritty realistic graphic-novel illustration, tactile weathered chiaroscuro, exceptionally fine hand ink hatching, striking realistic face with slight exaggeration specific to the person, strong dark contours on the silhouette. No letters, no borders, no logos or interface. No bright effects or magical glyphs. New subject is Žemyna, the ancient Lithuanian goddess of earth. A large heavyset, powerful, exceptionally still Baltic woman of around sixty, with a square soft jaw, broad very distinctive weathered full cheeks, deep-set calm dark eyes beneath strong brows, wide nose, a single faintly amused dimple. Old enough to know every death. Visible streaks of grey in thick dark chestnut hair, parted centrally and braided in TWO enormous plaits in a traditional low heavy crown around her head, entwined with a very few tiny green shoots and fine roots. Bare head. She looks almost straight at us, chin level, entirely unafraid. Standing solidly on wide bare feet partly sunken in rich black tilled soil. Dressed in substantial medieval Lithuanian layers of worn, deeply earthy forest moss green wool dress, open neck and rolled sleeves of natural undyed flax linen, large ancient Baltic bronze spiral pins and three oxidised gold-bronze torcs around neck, handwoven belt with restrained small brick-red and natural geometric diamond pattern, rough dark umber linen apron with subtle red embroidery at bottom. Broad well-worked hands with traces of soil support one very prominent round dark reddish brown crusty loaf of rye bread high against her chest. Bread tilted towards viewer with three distinctive diagonal flour-dusted cuts across its crown. A web of fine, very organic tawny tree roots grows down out of the bread flowing between her fingers trailing all the way to join the dark muddy soil beneath her. Strong directional warm light strikes cheeks, loaf, hands, bronze; damp deep olive woodland and drifting autumn mist behind her. Realistic broad anatomy including visible fingers cradling bread naturally from below, shoulders low, elbows relaxed. Silhouette like an ancient oak. Dignified, ominous, very human. No crown of wheat, no grain stalks, no skulls, no scarf, no veil, no hood, no horns, no bright magical light effects.",
+      "view": "Full figure",
+      "notes": "Keep the three cuts on the rye loaf, dark braids and roots. The Grain Widow keeps the wheat crown.",
+      "inputs": [
+        "A-002-Weld/Giltine/upright.png (technique reference)"
+      ]
+    },
+    {
+      "file": "Zemyna/wide.png",
+      "subject": "Žemyna",
+      "status": "PROPOSED",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "3ec1b779985e6ac9d370e652db1d7c1ff3a801983c4819224d9478894cae71a1",
+      "prompt": "A slight layout correction for this exact menu painting of Žemyna. Keep the wide 1672 × 941 px canvas, same style, same face and big dark plaits, same facial expression, same anatomy, same character, rye bread with three cuts and roots, both hands, pose and background as in the source. SHIFT the ENTIRE woman including her hands and bread approximately 7% of the canvas width to the RIGHT, cropping away more of her outer elbow at the far right. The woman's face should be at x=79%. The gap on the left is filled with the same very dark blurry foggy woods as the original. The left 50% of the frame MUST be entirely empty of any foreground elements. The whole loaf and hands must remain in the RIGHT half. Maintain excellent finger anatomy, same calm inscrutable expression, piercing glinting eyes. The bottom 20% blends to near black a little higher and darker than in the source, keeping the roots barely visible, with a thin strip of shadow at the bottom. Retain the beautifully detailed high contrast hand-inked graphic novel painting, tiny hatches and details. No typography or UI elements, no borders, no bars. This is purely a repositioning job.",
+      "view": "Menu painting",
+      "notes": "Keep the three cuts on the rye loaf, dark braids and roots. The Grain Widow keeps the wheat crown. The layout revision shifts the main subject right for the text. Leave both paintings free of lettering.",
+      "initialPrompt": "Make a companion wide landscape menu painting of the EXACT SAME CHARACTER in the FIRST reference. Graphic novel quality detailed hand-inked fantasy illustration, dark realistic faces, hatched shadows, the same subdued earthen palette. Use the SECOND reference only as a guide to layout, scale and shadows, do not depict the second person. Wide 1672 by 941 pixels, 16:9 horizontal. Intimate chest-up portrait, large on the RIGHT. The face is around 76% across the width, the whole head including the top fully inside the picture with modest headroom. Eye line near 31% down. All key information fits in right-side square x=51–98% and y=3–79%. Left HALF empty in dim smoky brown-black forest shadow for menu text. CRITICAL: the whole bottom fifth of image including the clothing, across its entire width, melts down into near-black painterly shadow for legibility of future text. Fading begins at 62%, very dark by 80%. No bars, no writing or letters, no lines, borders, boxes, UI, logos or typography. Žemyna, the ancient Lithuanian goddess of earth. Preserve the particularly strong calm face of the first image, mouth closed, the serious but slightly knowing gaze, warm light, the two great dark plaits with fine shoots making a broad crown behind her head, the heavy bronze torcs and circular pins. Dusty olive green and burnt umber. Keep the character turned frontally with a powerful sense of symmetry. Her two broad old hands naturally holding from below a round dark bread loaf with three light diagonal flour slashes across the crust. She holds it higher than in the first reference, immediately below the bronze necklace so its distinctive shape and gesture can be seen with her face. Tangling tree roots stream downwards from its bottom into shadow. Background is dark quiet empty misty autumn woods in deep olive black. Delicate detailed linework and the dignity of a weathered, formidable, very human old woman. No cloak or hood over head. No jewelry besides the pair of torcs and pins from the first image, no new objects.",
+      "initialInputs": [
+        "Zemyna/upright.png",
+        "A-002-Weld/Giltine/wide.png (layout reference)"
+      ],
+      "inputs": [
+        "First wide composition using initialPrompt and initialInputs"
+      ]
+    }
+  ]
+}

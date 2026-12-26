@@ -96,7 +96,7 @@ public sealed partial class Run
         if (hit >= 20) Show("number", e.P, 28, text: hit.ToString());
         if (e.Alive) return;
         Kills++; LapKills++; Spoils(e);
-        if (e == Quarry) { Quarry = null; Heal(Round(.4 * MaxHp)); }
+        if (e == Quarry) { Quarry = null; Rescue(); }
         Show("dust", e.P, 28); Cue("drop");
         deaths.Enqueue(() => OnDeath(e, c, pulse));
     }

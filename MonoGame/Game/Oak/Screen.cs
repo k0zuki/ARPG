@@ -25,8 +25,8 @@ public sealed partial class CrossingGame
         Text($"{s.Hp} / {s.MaxHp}", 317, 36, 0, Paper, 2);
         Meter(34, 54, 283, 14, s.Hp / (float)s.MaxHp, Red);
         Text("LV " + s.Level, 34, 81, 0, Gold);
-        Meter(90, 76, 93, 10, s.Xp / (float)s.Need, Green); Text($"{s.Xp} / {s.Need}", 251, 81, 0, Sand, 2);
-        FindIcon(0, new(76, 90), 2); FindIcon(1, new(268, 89), 2); Text(s.Amber.ToString(), 317, 81, 0, Gold, 2);
+        Meter(103, 76, 80, 10, s.Xp / (float)s.Need, Green); Text($"{s.Xp} / {s.Need}", 251, 81, 0, Sand, 2);
+        FindIcon(0, new(91, 90), 2); FindIcon(1, new(268, 89), 2); Text(s.Amber.ToString(), 317, 81, 0, Gold, 2);
         Box(532, 14, 216, 72, Ink * .87f);
         Text(Clock(Math.Max(0, s.TimeLeft) + 59), 640, 39, 3, Paper, 1);
         Label(Site(s.SiteIndex), 640, 68, Gold, 1);
@@ -37,7 +37,7 @@ public sealed partial class CrossingGame
         Text(bonus.Trim(), 1118, 60, 0, Paper, 1);
         Text(s.Rain ? "Cold and lightning +10%" : $"{s.Kills} slain   ·   Patrol {s.WaveIndex} / {s.Arrivals.Length}", 1118, 82, 0, Sand, 1);
         string status = s.Quarry != null ? "Giltinė    " + Clock(s.RescueUntil - s.Tick) : s.Sick > s.Tick ? "Sickness" : s.Nightmare > s.Tick ? "Nightmare" : s.Slow > s.Tick ? "Slowed" : s.Shield > 0 ? "Shield  +" + s.Shield :
-            s.Is("rider") && s.Momentum >= (s.Mastery == 0 ? 4 : 6) ? "Thrust primed" : s.Is("priest") ? "Auka   " + s.Auka : s.Is("seer") ? "Omen   " + s.Primary % 5 + " / 5" : s.God == "earth" && !s.OfferedBread ? "E   Eat bread" : "";
+            s.Is("rider") && s.Momentum >= (s.Mastery == 0 ? 4 : 6) ? "Thrust primed" : s.Is("priest") ? "Auka   " + s.Auka : s.Is("seer") ? "Omen   " + s.Primary % 5 + " / 5" : s.CanEat ? "E   Eat bread" : "";
         if (status != "") { Box(20, 101, 222, 31, Ink * .83f); Label(status, 34, 117, Gold); }
         for (int i = 0; i < s.Slots.Count; i++)
         {
@@ -50,7 +50,7 @@ public sealed partial class CrossingGame
         Box(cx, 654, 170, 44, Ink * .88f);
         Text(s.Dash > s.Tick ? $"Dash    {(s.Dash - s.Tick) / 60f:0.0} s" : "Space    Break Away", cx + 85, 670, 0, s.Dash > s.Tick ? Sand : Paper, 1);
         Meter(cx + 10, 684, 150, 8, 1 - (s.Dash - s.Tick) / (float)s.DashWait, Teal);
-        string tip = s.NoticeUntil > s.Tick ? s.Notice : s.Tick < 340 ? "Walk through pots and barrels to break them" : s.Tick < 660 ? "Acorns give XP. Amber buys redraws. What is left pays for the grove." : s.Tick is > 850 and < 1240 && !s.Showcase ? "Hunt the large swordsman for a choice of three weapons." : "";
+        string tip = s.NoticeUntil > s.Tick ? s.Notice : s.Tick < 340 ? "Walk through pots and barrels to break them" : s.Tick < 660 ? "Acorns give XP. Amber buys redraws. What is left pays for the grove." : s.Tick is > 850 and < 1240 && !s.Showcase ? "Hunt the footman under the large gold mark for a choice of three weapons." : "";
         if (tip != "")
         {
             int w = Width(tip, 0) + 44;

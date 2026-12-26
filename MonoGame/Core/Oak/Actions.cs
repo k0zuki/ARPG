@@ -15,12 +15,10 @@ public sealed partial class Run
         if (Choir && Tag(s.Id, "impact") && !Tag(s.Id, "wave")) mult *= .7;
         return mult;
     }
-    void Use(Slot s)
+    float Range(Slot s)
     {
-        string k = s.Id; float w = Width(s);
-        bool has(string link) => s.Has(link);
-        bool melee = Tag(k, "melee"), impact = Tag(k, "impact"), wave = Tag(k, "wave"), minion = Tag(k, "minion");
-        float range = k switch
+        bool wave = Tag(s.Id, "wave");
+        float range = s.Id switch
         {
             "hammer" => 3,
             "fork" => 3 + (Is("farmer", 0) ? 4 - Slots.Count : 0),
@@ -28,9 +26,18 @@ public sealed partial class Run
             "sweep" => 4,
             "bow" => 15,
             "eye" => 9,
-            _ => wave ? 7.5f : minion ? 12 : 10
+            _ => wave ? 7.5f : Tag(s.Id, "minion") ? 12 : 10
         };
-        if (wave || k is "hammer" or "sweep") range *= w;
+        return wave || s.Id is "hammer" or "sweep" ? range * Width(s) : range;
+    }
+    // Only for the pictures: will this weapon strike within so many ticks if nothing changes? The hero then raises it in time.
+    public bool Poised(Slot s, int ticks) => s.Due > Tick && s.Due - Tick <= ticks && !(Tag(s.Id, "minion") && Colony(s) >= BeeCap(s))
+        && Closest(P, Range(s) + .3f, z => Terrain.Sight(P, z.P)) != null;
+    void Use(Slot s)
+    {
+        string k = s.Id; float w = Width(s), range = Range(s);
+        bool has(string link) => s.Has(link);
+        bool melee = Tag(k, "melee"), impact = Tag(k, "impact"), wave = Tag(k, "wave"), minion = Tag(k, "minion");
         if (minion && Colony(s) >= BeeCap(s)) { s.Due = Tick + 10; return; }
         var nearest = Closest(P, range + .3f, z => Terrain.Sight(P, z.P));
         if (nearest == null) { s.Due = Tick + 4; return; }
@@ -41,7 +48,7 @@ public sealed partial class Run
         s.Due = Tick + Frames(Interval(s));
         var origin = P; var focus = nearest.P; var dir = Unit(focus - P);
         if (k == "spear" && Moving && Near(P, range).Any(z => Segment(z.P, P, P + Face * range) < .68f)) dir = Face;
-        CastDir = dir;
+        CastDir = s.Aim = dir; s.Cast = Tick;
         if (Math.Abs(dir.X) > .1) Left = dir.X < 0;
         var c = new Cast(s, ++castId, P, Power(s));
         if (Is("rider") && k == "spear" && Momentum >= (Is("rider", 0) ? 4 : 6)) { c.Primed = true; Momentum = 0; }

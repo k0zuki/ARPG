@@ -1,0 +1,841 @@
+{
+  "id": "plague.grain",
+  "title": "Companions of Giltinė · The Grain Widow",
+  "status": "PROPOSED",
+  "weapon": "Seed patch",
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "facing": "right",
+  "scale": "Native screen pixels at 1280 × 720",
+  "indices": "Zero-based. Row-major, six columns. Cell 17 is empty. Coordinates are cell-local.",
+  "timing": "The 60 Hz simulation owns hit timing and movement. First three attack poses warn, pose four releases and the last recovers. Preview intervals in ms.",
+  "actions": [
+    {
+      "id": "idle",
+      "start": 0,
+      "count": 4,
+      "poses": [
+        "Watch",
+        "Stir",
+        "Hold",
+        "Settle"
+      ],
+      "ticks": [
+        25,
+        18,
+        24,
+        23
+      ],
+      "intervals": [
+        417,
+        300,
+        400,
+        383
+      ],
+      "frames": [
+        {
+          "name": "Watch",
+          "rect": [
+            0,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "earring": [
+              53,
+              38
+            ],
+            "eye": [
+              61,
+              31
+            ],
+            "rim": [
+              89,
+              54
+            ],
+            "seed": [
+              79,
+              53
+            ],
+            "nearHand": [
+              63,
+              65
+            ],
+            "farHand": [
+              89,
+              60
+            ]
+          }
+        },
+        {
+          "name": "Stir",
+          "rect": [
+            160,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "earring": [
+              55,
+              37
+            ],
+            "eye": [
+              63,
+              30
+            ],
+            "rim": [
+              91,
+              54
+            ],
+            "seed": [
+              81,
+              52
+            ],
+            "nearHand": [
+              64,
+              63
+            ],
+            "farHand": [
+              91,
+              60
+            ]
+          }
+        },
+        {
+          "name": "Hold",
+          "rect": [
+            320,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "earring": [
+              53,
+              37
+            ],
+            "eye": [
+              61,
+              30
+            ],
+            "rim": [
+              89,
+              53
+            ],
+            "seed": [
+              79,
+              52
+            ],
+            "nearHand": [
+              63,
+              64
+            ],
+            "farHand": [
+              89,
+              59
+            ]
+          }
+        },
+        {
+          "name": "Settle",
+          "rect": [
+            480,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "earring": [
+              51,
+              38
+            ],
+            "eye": [
+              59,
+              31
+            ],
+            "rim": [
+              87,
+              54
+            ],
+            "seed": [
+              77,
+              53
+            ],
+            "nearHand": [
+              61,
+              65
+            ],
+            "farHand": [
+              87,
+              60
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "start": 4,
+      "count": 8,
+      "poses": [
+        "Begin",
+        "Shift",
+        "Pass",
+        "Lift",
+        "Return",
+        "Shift",
+        "Pass",
+        "Lift"
+      ],
+      "ticks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "intervals": [
+        167,
+        166,
+        167,
+        167,
+        166,
+        167,
+        167,
+        166
+      ],
+      "frames": [
+        {
+          "name": "Begin",
+          "rect": [
+            640,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              92
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "earring": [
+              53,
+              38
+            ],
+            "eye": [
+              61,
+              31
+            ],
+            "rim": [
+              89,
+              54
+            ],
+            "seed": [
+              79,
+              53
+            ],
+            "nearHand": [
+              63,
+              65
+            ],
+            "farHand": [
+              89,
+              60
+            ]
+          }
+        },
+        {
+          "name": "Shift",
+          "rect": [
+            800,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              80,
+              93
+            ],
+            "nearFoot": [
+              48,
+              96
+            ],
+            "earring": [
+              54,
+              40
+            ],
+            "eye": [
+              62,
+              33
+            ],
+            "rim": [
+              90,
+              57
+            ],
+            "seed": [
+              80,
+              55
+            ],
+            "nearHand": [
+              63,
+              66
+            ],
+            "farHand": [
+              90,
+              63
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            0,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              82,
+              96
+            ],
+            "nearFoot": [
+              46,
+              96
+            ],
+            "earring": [
+              55,
+              38
+            ],
+            "eye": [
+              63,
+              31
+            ],
+            "rim": [
+              91,
+              55
+            ],
+            "seed": [
+              81,
+              53
+            ],
+            "nearHand": [
+              64,
+              64
+            ],
+            "farHand": [
+              91,
+              61
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            160,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              80,
+              96
+            ],
+            "nearFoot": [
+              48,
+              93
+            ],
+            "earring": [
+              54,
+              36
+            ],
+            "eye": [
+              62,
+              29
+            ],
+            "rim": [
+              90,
+              53
+            ],
+            "seed": [
+              80,
+              51
+            ],
+            "nearHand": [
+              63,
+              62
+            ],
+            "farHand": [
+              90,
+              59
+            ]
+          }
+        },
+        {
+          "name": "Return",
+          "rect": [
+            320,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              92
+            ],
+            "earring": [
+              53,
+              38
+            ],
+            "eye": [
+              61,
+              31
+            ],
+            "rim": [
+              89,
+              54
+            ],
+            "seed": [
+              79,
+              53
+            ],
+            "nearHand": [
+              63,
+              65
+            ],
+            "farHand": [
+              89,
+              60
+            ]
+          }
+        },
+        {
+          "name": "Shift",
+          "rect": [
+            480,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              68,
+              96
+            ],
+            "nearFoot": [
+              60,
+              93
+            ],
+            "earring": [
+              52,
+              40
+            ],
+            "eye": [
+              60,
+              33
+            ],
+            "rim": [
+              88,
+              56
+            ],
+            "seed": [
+              78,
+              55
+            ],
+            "nearHand": [
+              62,
+              67
+            ],
+            "farHand": [
+              88,
+              62
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            640,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              66,
+              96
+            ],
+            "nearFoot": [
+              62,
+              96
+            ],
+            "earring": [
+              51,
+              38
+            ],
+            "eye": [
+              59,
+              31
+            ],
+            "rim": [
+              87,
+              54
+            ],
+            "seed": [
+              77,
+              53
+            ],
+            "nearHand": [
+              61,
+              65
+            ],
+            "farHand": [
+              87,
+              60
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            800,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              68,
+              93
+            ],
+            "nearFoot": [
+              60,
+              96
+            ],
+            "earring": [
+              52,
+              36
+            ],
+            "eye": [
+              60,
+              29
+            ],
+            "rim": [
+              88,
+              52
+            ],
+            "seed": [
+              78,
+              51
+            ],
+            "nearHand": [
+              62,
+              63
+            ],
+            "farHand": [
+              88,
+              58
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "start": 12,
+      "count": 5,
+      "poses": [
+        "Brace",
+        "Lift",
+        "Tip",
+        "Pour",
+        "Gather"
+      ],
+      "ticks": [
+        26,
+        31,
+        27,
+        13,
+        31
+      ],
+      "intervals": [
+        433,
+        517,
+        450,
+        217,
+        516
+      ],
+      "frames": [
+        {
+          "name": "Brace",
+          "rect": [
+            0,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "earring": [
+              52,
+              41
+            ],
+            "eye": [
+              60,
+              34
+            ],
+            "rim": [
+              86,
+              56
+            ],
+            "seed": [
+              76,
+              56
+            ],
+            "nearHand": [
+              62,
+              70
+            ],
+            "farHand": [
+              87,
+              62
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            160,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "earring": [
+              52,
+              36
+            ],
+            "eye": [
+              60,
+              29
+            ],
+            "rim": [
+              89,
+              44
+            ],
+            "seed": [
+              79,
+              45
+            ],
+            "nearHand": [
+              65,
+              59
+            ],
+            "farHand": [
+              90,
+              50
+            ]
+          }
+        },
+        {
+          "name": "Tip",
+          "rect": [
+            320,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "earring": [
+              50,
+              36
+            ],
+            "eye": [
+              58,
+              29
+            ],
+            "rim": [
+              92,
+              51
+            ],
+            "seed": [
+              83,
+              47
+            ],
+            "nearHand": [
+              64,
+              53
+            ],
+            "farHand": [
+              90,
+              57
+            ]
+          }
+        },
+        {
+          "name": "Pour",
+          "rect": [
+            480,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "earring": [
+              60,
+              41
+            ],
+            "eye": [
+              68,
+              34
+            ],
+            "rim": [
+              100,
+              71
+            ],
+            "seed": [
+              94,
+              63
+            ],
+            "nearHand": [
+              74,
+              58
+            ],
+            "farHand": [
+              95,
+              75
+            ]
+          }
+        },
+        {
+          "name": "Gather",
+          "rect": [
+            640,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "earring": [
+              54,
+              42
+            ],
+            "eye": [
+              62,
+              35
+            ],
+            "rim": [
+              91,
+              67
+            ],
+            "seed": [
+              82,
+              63
+            ],
+            "nearHand": [
+              63,
+              69
+            ],
+            "farHand": [
+              89,
+              73
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

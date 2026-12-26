@@ -1,0 +1,267 @@
+{
+  "id": "livonian.banner",
+  "status": "PROPOSED",
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "facing": "right",
+  "timing": "Optional 38-tick rally signal. Yield to attack poses whenever a strike is winding up. The simulation owns ally movement.",
+  "actions": [
+    {
+      "id": "rally",
+      "start": 0,
+      "count": 5,
+      "poses": [
+        "Plant",
+        "Gather",
+        "Raise hand",
+        "Direct",
+        "Return"
+      ],
+      "ticks": [
+        5,
+        6,
+        8,
+        13,
+        6
+      ],
+      "intervals": [
+        83,
+        100,
+        133,
+        217,
+        100
+      ],
+      "frames": [
+        {
+          "name": "Plant",
+          "rect": [
+            0,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              71,
+              46
+            ],
+            "ferrule": [
+              82,
+              94
+            ],
+            "finial": [
+              91,
+              5
+            ],
+            "hoist": [
+              90,
+              14
+            ],
+            "nearHand": [
+              82,
+              72
+            ],
+            "poleHand": [
+              86,
+              56
+            ]
+          }
+        },
+        {
+          "name": "Gather",
+          "rect": [
+            160,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              71,
+              45
+            ],
+            "ferrule": [
+              81,
+              93
+            ],
+            "finial": [
+              84,
+              4
+            ],
+            "hoist": [
+              84,
+              13
+            ],
+            "nearHand": [
+              73,
+              64
+            ],
+            "poleHand": [
+              82,
+              53
+            ]
+          }
+        },
+        {
+          "name": "Raise hand",
+          "rect": [
+            320,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              73,
+              45
+            ],
+            "ferrule": [
+              82,
+              93
+            ],
+            "finial": [
+              82,
+              4
+            ],
+            "hoist": [
+              82,
+              13
+            ],
+            "gesture": [
+              97,
+              56
+            ],
+            "nearHand": [
+              88,
+              58
+            ],
+            "poleHand": [
+              82,
+              51
+            ]
+          }
+        },
+        {
+          "name": "Direct",
+          "rect": [
+            480,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              74,
+              46
+            ],
+            "ferrule": [
+              82,
+              93
+            ],
+            "finial": [
+              82,
+              4
+            ],
+            "hoist": [
+              82,
+              13
+            ],
+            "gesture": [
+              100,
+              62
+            ],
+            "nearHand": [
+              91,
+              64
+            ],
+            "poleHand": [
+              82,
+              52
+            ]
+          }
+        },
+        {
+          "name": "Return",
+          "rect": [
+            640,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              72,
+              46
+            ],
+            "ferrule": [
+              82,
+              94
+            ],
+            "finial": [
+              87,
+              5
+            ],
+            "hoist": [
+              86,
+              14
+            ],
+            "nearHand": [
+              78,
+              70
+            ],
+            "poleHand": [
+              84,
+              55
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

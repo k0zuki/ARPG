@@ -1,0 +1,183 @@
+{
+  "order": "Enemy-Polish-01",
+  "base": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "status": "PROPOSED",
+  "scale": "B, native screen pixels at 1280 × 720",
+  "source": {
+    "Orders-02": "4951ddd88b4de34fdd3d56b775be7dece0cd5d2b",
+    "Orders-03": "abc3b1576c5687e5c74fb77fb1cc0c32727cf4ee",
+    "Orders-04C": "b7bf9583d23fa747203d2ec0b9d83f2c33336912",
+    "Night-01": "d838fb6dc5b034bad7cd1fc9692face9e1dbd510",
+    "Plague-01": "650587a7451a2f811f0847b661c9b95cf14a7f6f",
+    "Roster-B-02": "9155f21e8840922139d263139e21aca7d61e2f7c",
+    "Enemy-Review": "7c63b0a486de76a83dfd7d79f3f40ce947a03b2d"
+  },
+  "items": [
+    {
+      "file": "Gameplay/livonian.master.json",
+      "subject": "Livonian grand master",
+      "view": "Placement and frame data",
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Proposed for review. Integration pending.",
+      "sha256": "e9abf49320c2164be41f3581c250e703e4c8067a2f595d8361a5a9c0ab536a43"
+    },
+    {
+      "file": "Gameplay/livonian.master.png",
+      "subject": "Livonian grand master",
+      "view": "17 poses, six columns, 160 × 112 cells",
+      "size": [
+        960,
+        336
+      ],
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Proposed for review. Integration pending.",
+      "sha256": "c2c286b78d9f875be937882639a969a7894e92913975387d62b5d45525cdfd39"
+    },
+    {
+      "file": "Gameplay/livonian.shield.json",
+      "subject": "Livonian shield bearer",
+      "view": "Placement and frame data",
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Proposed for review. Integration pending.",
+      "sha256": "ab83c5a9c66709822285432f09bafbb7f1fa3c33279d46bec4497215f025c535"
+    },
+    {
+      "file": "Gameplay/livonian.shield.png",
+      "subject": "Livonian shield bearer",
+      "view": "17 poses, six columns, 160 × 112 cells",
+      "size": [
+        960,
+        336
+      ],
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Proposed for review. Integration pending.",
+      "sha256": "baa8db58a6dfe7792754e81ad3047d918366326357a7cfb1eadd43e4daa5830c"
+    },
+    {
+      "file": "Signals/bow.png",
+      "subject": "Crossbow bolt",
+      "view": "Transparent warning atlas",
+      "size": [
+        984,
+        64
+      ],
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Proposed for review. Integration pending.",
+      "sha256": "2ae8d9f9127300353995e29f953ed0da09b44f76855ddedf2167b840d6a128c6"
+    },
+    {
+      "file": "Signals/intent.png",
+      "subject": "Attack intent",
+      "view": "Transparent warning atlas",
+      "size": [
+        40,
+        20
+      ],
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Proposed for review. Integration pending.",
+      "sha256": "cbde6481125d41f117cf7e0e53ceb4d2c6a532c48a9d1846c4a90318e656ae94"
+    },
+    {
+      "file": "Signals/kaukas.png",
+      "subject": "Kaukas · landing crescent",
+      "view": "Transparent warning atlas",
+      "size": [
+        192,
+        192
+      ],
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Proposed for review. Integration pending.",
+      "sha256": "5463c749e3a17f576f126c42a8590ae256410a24f2d03a44bf3f404561297ddc"
+    },
+    {
+      "file": "Signals/marshal.png",
+      "subject": "Marshal charge",
+      "view": "Transparent warning atlas",
+      "size": [
+        376,
+        120
+      ],
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Proposed for review. Integration pending.",
+      "sha256": "daf8223024e29eb250864afc477a32a8a92f80fd56cd8899f42350beec890120"
+    },
+    {
+      "file": "Signals/placement.json",
+      "subject": "Stable bar and intent offsets for all 24 enemies",
+      "view": "Placement and frame data",
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Proposed for review. Integration pending.",
+      "sha256": "fd8d02511a8c94aeb195bfe2fd873d4072482d84c261b9df20536235363fa287"
+    },
+    {
+      "file": "Signals/prayer.png",
+      "subject": "Prayer · possible recipient",
+      "view": "Transparent warning atlas",
+      "size": [
+        48,
+        48
+      ],
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Proposed for review. Integration pending.",
+      "sha256": "ba14047a608880ddfea190c713f1e73d8a86e8d4d6c844e830b78432162a7fea"
+    },
+    {
+      "file": "Signals/signals.json",
+      "subject": "Cue frame rectangles, pivots, geometry and timing",
+      "view": "Placement and frame data",
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Proposed for review. Integration pending.",
+      "sha256": "f917dcb9f5b9c6e7e57ef8a9a8976d192c01f5c78245eb23d10f8a256db8e9ef"
+    },
+    {
+      "file": "Signals/spear.png",
+      "subject": "Spear thrust",
+      "view": "Transparent warning atlas",
+      "size": [
+        292,
+        112
+      ],
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Proposed for review. Integration pending.",
+      "sha256": "bfe64013c242fb39a542babeae367e82c01a7345be408ed9d0bce7158ffda79c"
+    },
+    {
+      "file": "Signals/vele.png",
+      "subject": "Vėlė · opening beneath the hem",
+      "view": "Transparent warning atlas",
+      "size": [
+        416,
+        416
+      ],
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Proposed for review. Integration pending.",
+      "sha256": "c21a5a83c1f06e3c6caedfc45bc7cf7b85d94c985f1da92c3eab9679ce02cea2"
+    },
+    {
+      "file": "Signals/zaltys.png",
+      "subject": "Žaltys lunge",
+      "view": "Transparent warning atlas",
+      "size": [
+        344,
+        120
+      ],
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Proposed for review. Integration pending.",
+      "sha256": "239a11d7046d227cd6eca0cbe2e5fe5dfaf9dbffe8bf7f3d3f148a97b4a642f4"
+    }
+  ]
+}

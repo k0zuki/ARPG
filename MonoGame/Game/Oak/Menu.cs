@@ -74,8 +74,7 @@ public sealed partial class CrossingGame
             Border(r, on ? Gold : r.Contains(pointerX, pointerY) ? Sand : Bronze * .67f, on ? 2 : 1);
             Text(((j + 1) % 10).ToString(), r.X + 9, r.Y + 14, 0, on ? Gold : Fog);
             if (on) Glow(new(r.Center.X, r.Center.Y), 48, Gold * .17f);
-            int offset = hero.Starter switch { "fork" or "spear" or "sweep" or "hammer" => 15, "song" => 0, _ => 6 };
-            Character(hero, new(r.Center.X - offset, r.Bottom - 11), 0, false, 2.02f, on ? Color.White : Color.White * .8f, hero.Starter, on ? clock : 0, false);
+            Cell(hero.Id, Rest(on ? clock : 0), new(r.Center.X, r.Bottom - 11), false, on ? Color.White : new Color(205, 205, 205));
             if (on) Diamond(new(r.Center.X, r.Y), 5, Gold, 2);
         }
         if (examples) Wrap("Use left and right to change builds.", 1015, 527, 180, 1, Sand, 23);
@@ -88,22 +87,32 @@ public sealed partial class CrossingGame
     }
     void PatronScreen()
     {
-        batch.Draw(Picture("grove"), new Rectangle(0, 0, 1280, 720), Color.White * .4f);
+        // The painting of the patron being looked at fills the screen. Each keeps its left half dark for the text.
+        var god = Plan.Blessings[vow]; var wide = vow > 0 ? Sheet("Patrons/" + god.Id) : null;
+        batch.End(); batch.Begin(samplerState: SamplerState.LinearClamp);
+        batch.Draw(wide ?? Picture("grove"), new Rectangle(0, 0, 1280, 720), Color.White * (wide != null ? 1 : .4f));
+        batch.End(); Begin();
+        for (int i = 0; i < 760; i += 4) Box(i, 0, 4, 720, Ink * (.62f * Math.Clamp((760 - i) / 260f, 0, 1)));
+        for (int i = 560; i < 720; i += 4) Box(0, i, 1280, 4, Ink * (.85f * Math.Clamp((i - 560) / 60f, 0, 1)));
         Text("Choose a patron", 80, 59, 4, Paper);
         Label("One bargain for the road", 82, 109, Gold);
         Button(new(1050, 38, 190, 49), "ESC   CANCEL");
         string[] names = ["Unbound", "Thunder", "Debt", "Earth", "Death"];
         for (int i = 0; i < 5; i++)
         {
-            var god = Plan.Blessings[i]; var r = VowCard(i); bool on = vow == i;
+            var a = Plan.Blessings[i]; var r = VowCard(i); bool on = vow == i;
             Panel(r, on);
             Diamond(new(r.X + 39, r.Center.Y), 18, on ? Gold : Bronze, 2);
             Text((i + 1).ToString(), r.X + 39, r.Center.Y, 1, Paper, 1);
-            Text(god.Name, r.X + 78, r.Y + 29, 3, on ? Gold : Paper);
-            Label(names[i] + (i == memory.Patron ? "   /   Current" : ""), r.X + 78, r.Y + 59, Fog);
-            Wrap(god.Effect, r.X + 285, r.Y + 22, 806, 1, Sand, 21);
+            var face = new Rectangle(r.X + 67, r.Y + 9, 64, 64);
+            if (i > 0 && Sheet("Patrons/" + a.Id + "-card") is { } card) batch.Draw(card, face, Color.White);
+            else for (int j = 6; j <= 22; j += 8) Diamond(new(face.Center.X, face.Center.Y), j, Bronze, 2);
+            Border(new(face.X - 1, face.Y - 1, 66, 66), on ? Gold : Bronze);
+            Text(a.Name, r.X + 154, r.Y + 29, 3, on ? Gold : Paper);
+            Label(names[i] + (i == memory.Patron ? "   /   Current" : ""), r.X + 154, r.Y + 59, Fog);
         }
-        Text("Arrows to inspect    ·    Enter to pledge    ·    1 – 5 or click to choose", 640, 664, 1, Paper, 1);
+        Wrap(god.Effect, 82, 632, 760, 1, Paper, 23);
+        Text("Arrows or mouse to inspect    ·    Enter to pledge    ·    1 – 5 or click to choose", 1198, 700, 0, Fog, 2);
     }
     void Disc(Vec p, int r, Color color)
     {

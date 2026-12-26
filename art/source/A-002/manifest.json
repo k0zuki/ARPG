@@ -1,0 +1,627 @@
+{
+  "order": "A-002",
+  "status": "PROPOSED",
+  "base": "170b3155c4fa895b22c0fb593cd0780c31da69d2",
+  "orderFile": "art/ORDER.md",
+  "revisionUTC": "2026-12-26 09:04",
+  "combatReference": "PR 3 at c2fc3627a2ac9c79cb980860296fd9926af82a99",
+  "grid": {
+    "actorCell": [
+      160,
+      112
+    ],
+    "anchor": [
+      64,
+      96
+    ],
+    "facing": "right",
+    "scale": "1:1 at 1280 × 720",
+    "indices": "zero-based",
+    "ticksPerSecond": 60
+  },
+  "scope": "Art handover. Director review and integration pending.",
+  "review": "art/concepts/A-002/Boards/README.md",
+  "references": {
+    "Roster-B-02": "9155f21e8840922139d263139e21aca7d61e2f7c",
+    "Orders-03": "abc3b1576c5687e5c74fb77fb1cc0c32727cf4ee",
+    "Orders-04C": "b7bf9583d23fa747203d2ec0b9d83f2c33336912",
+    "Plague-01": "650587a7451a2f811f0847b661c9b95cf14a7f6f",
+    "Enemy-Polish-01": "cac2fa71ede659df4cd3d6ece4ee9986468c8fb4"
+  },
+  "items": [
+    {
+      "file": "Giltine/patron.giltine.json",
+      "status": "PROPOSED",
+      "subject": "Giltinė",
+      "view": "Idle, walk and rescue, 17 cells · JSON",
+      "size": null,
+      "prompt": "No prompt. Registration data.",
+      "notes": "Slim taper from the mouth. Registration and bead timing unchanged.",
+      "sha256": "b30c91703ad08f4e2b724078510a7dd4cabba80079306b8745cd8f0937d97c65"
+    },
+    {
+      "file": "Giltine/patron.giltine.png",
+      "status": "PROPOSED",
+      "subject": "Giltinė",
+      "view": "Idle, walk and rescue, 17 cells",
+      "size": [
+        960,
+        336
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Slim taper from the mouth. Registration and bead timing unchanged.",
+      "sha256": "632cb5442ed4a2badeec476aba74713a76cb1a472f6df6d26aaf5f02b4c075e1"
+    },
+    {
+      "file": "Giltine/upright.png",
+      "status": "PROPOSED",
+      "subject": "Giltinė",
+      "view": "Full figure facing right",
+      "size": [
+        1024,
+        1536
+      ],
+      "prompt": "Edit this full-length portrait with one adjustment. The tongue is much too thick like a sausage. REDUCE THE VERTICAL THICKNESS OF THE ENTIRE TONGUE BY 60 percent. Preserve the same curve, the natural contact inside her parted lips, the subtle centre crease and dagger point. The base should be a slender flat human tongue emerging between barely parted lips. Its width at the thickest point should be less than the vertical height of her milky eye, around 13 pixels on this painting. It rapidly tapers towards a needle-fine, upturned point. A slim graceful arc that feels organic, no bulging or swelling, no fork. Keep the same length and the subtle warm muted dried rose tone. Keep the entire remainder of the illustration, all the same dark gritty textures, pose, anatomy, nose and white eye, skin, windblown silver hair, garments, brooch, bead and hands unchanged. Same exact 1024 × 1536 portrait composition complete from head to bare feet. No text.",
+      "notes": "Updated Plague-01 painting. Slim tongue resting on lower lip, single sharp tip.",
+      "previousPrompts": [
+        "A precise localized revision of the attached full-length vertical artwork of Giltinė, Baltic patron of death, for the same illustrated game. Keep 1024 × 1536 portrait composition, original full figure with both bare feet, all fingers, same amber bead, age, long pointed nose, blank eyes, black hair with silver forelock, dress and shoes-free posture, side profile facing right and light. The ONLY important change is the tongue, lips and immediate shadow under them. Replace the thin dark cord in the mouth. Draw a very clearly organic, anatomical human tongue becoming supernaturally long and sharply pointed. The lips are parted enough to see the wide base of the flat tongue emerging naturally from inside her mouth over the lower lip with a deep contact shadow under it. A thick broad smooth muted dusty rose surface, shallow central longitudinal groove, darkened side plane. It curves down very gently then tapers quite dramatically like a long single acacia thorn to a thin upturned sharp point beyond the chin. One unbroken fleshy shape, about one face-width long beyond her lips. No gap where tongue meets mouth, no fork, no cord or snake, no extra licks or strand, no blood. Keep the grim, indifferent, dignified expression. Match the precise cross-hatched, hand-inked graphic novel linework, muted sepia light and moody charcoal background of this original image. No labels or typography."
+      ],
+      "sha256": "1600a3871e9ab14fa6f14d5eae49d1e275bc6a77f0c1cdfdeab3bdb3ddabd048"
+    },
+    {
+      "file": "Giltine/wide.png",
+      "status": "PROPOSED",
+      "subject": "Giltinė",
+      "view": "Menu, chest up facing left",
+      "size": [
+        1672,
+        941
+      ],
+      "prompt": "Local edit to the FIRST painting, the 1672 by 941 wide landscape patron menu image. Deliver the wide image. Use the second image as a guide for how slender her tongue is. The tongue in the first painting is much too thick. REDUCE ITS THICKNESS BY ABOUT HALF all along its length, making it delicate without losing the organic feel. It should have a slim flat ribbon-like shape as it emerges exactly from between close lips, cast shadow right at the base against the lower lip. Maximum thickness at the base only about the height of her milky eye, around 20 pixels in the final image. Taper rapidly from this very narrow base to a needle-sharp upturned tip, with the same gently bowed curve and length as in the first, no bulge. Single, no fork. Muted dusty rose brown, slight highlight. Keep the rest of the FIRST artwork exactly the same including beautifully detailed ink skin, haunting cold eye, amber bead, brooch, hand and hair, and all margins and dark negative space. No other changes. Keep the left half and bottom fifth in near black shadow, face on the right looking LEFT. Return a 16 by 9 wide landscape 1672 × 941, no text.",
+      "notes": "Use the revised upright as identity reference. Keep text in the left half and lowest fifth.",
+      "previousPrompts": [
+        "Create a companion painting of the EXACT SAME Giltinė from the supplied image, the Baltic patron of death, for a dark medieval Lithuanian roleplaying game's patron menu. Wide 16:9 horizontal landscape 1672 by 941. New composition showing an intimate chest-up portrait, large on the RIGHT HALF looking LEFT in severe three-quarter profile at one very small luminous honey amber bead held delicately between her bony thumb and index finger. Her single visible raised hand and the bead near 59% of the width and 59% of height. The face is at 74% of width. Crown above her head with modest headroom, uncut. All facial features, hand, amber bead, brooch and tongue comfortably contained within x 51–96%, y 5–78% of picture. Negative space on the entire LEFT half and along the LOWEST FIFTH must be near-black quiet peat-colour shadow, dark smoky forest haze, reserved for later game text. Hair streams rightward off the right edge. No in-image text, frames, logos or game UI. Detailed realistic hand-inked graphic novel painting, muted earth and flax colours. Preserve that woman's very precise face, sunken cheekbones, powerful hooked nose, unseeing pale milky eye, silver streak in black hair, her simple bronze horseshoe brooch with amber ends, pale aged burial linen and dark ochre diamond woven hem. Haunted and grimly regal. An anatomically natural long tongue emerges from deeply parted lips resting on her lower lip, slightly slimmer than in the reference, human at its base in a desaturated dried-rose colour, a longitudinal crease along its soft upper plane. Extend the single tongue to the LEFT for about 3/4 of a face width, narrowing rapidly into a very fine sharp thorn tip with a subtle upcurve. Visible shadow from the lips at its root. Keep clear negative space below the tongue and above the bead, no contact. Not a snake, no fork, no cord. Chiaroscuro, exquisite facial hatching and controlled highlights, the amber bead the only saturated detail. Do not make her younger, do not exaggerate her ears, no grin, no jewellery changes, no extra fingers or hand. Her expression is calmly appraising a life.",
+        "Polish this exact landscape fantasy portrait into a text-safe patron menu background. Keep the 1672 by 941 wide composition, same materials, pose, face, expression, white eye, perfectly attached human tongue tapering to a very sharp needle-like tip, raised hand and amber bead and bronze torc brooch. IMPORTANT local change: the bottom 20 percent spanning the entire width has to be extremely dark, gently blending down into utter black from about 65% picture height. Sink the lower robes, cuff, arm and shoulder at bottom right deep into near-black painterly smoky shadows, so that future lettering will be readable even on the right. Keep her face softly lit near the upper right, hand fully readable and bead bright. Nudge her and the hand together a little to the right, so the amber is just to the right of center, her head has modest clearance at the top, and the empty left half remains dark. Preserve the masterful weathered inks, faint warm sepia textures and lifelike anatomy. No letters, no UI, no bars, no borders."
+      ],
+      "cardRect": [
+        800,
+        0,
+        792,
+        792
+      ],
+      "sha256": "900532c2c225291cfc0f66b7d874f993c7c3a6b276bc0ea421054feae486c98f"
+    },
+    {
+      "file": "Knights/charge.json",
+      "status": "PROPOSED",
+      "subject": "Both brother knights",
+      "view": "Warning lane, 4 frames · JSON",
+      "size": null,
+      "prompt": "No prompt. Registration data.",
+      "notes": "10 tiles, ±1.15 tiles. Use the foot origin and the locked direction.",
+      "sha256": "cdbad7eec4fa46e5dcf4194b7ce497d99a442a3a44553b3108721a6205e330cb"
+    },
+    {
+      "file": "Knights/charge.png",
+      "status": "PROPOSED",
+      "subject": "Both brother knights",
+      "view": "Warning lane, 4 frames",
+      "size": [
+        664,
+        172
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "10 tiles, ±1.15 tiles. Use the foot origin and the locked direction.",
+      "sha256": "4dc0c50125808ace7aca4cec89b864fa698fcbfe1807ec38c1118729ebf8833d"
+    },
+    {
+      "file": "Knights/livonian.knight.charge.json",
+      "status": "PROPOSED",
+      "subject": "Livonian brother knight",
+      "view": "Warning, two running and two spent cells · JSON",
+      "size": null,
+      "prompt": "No prompt. Registration data.",
+      "notes": "Add separately. Keep the old close cut. Show spent for 90 ticks or 120 on wall contact.",
+      "sha256": "c353cdf8cadfbebf38dc74edb2db9c05b3e9b606154d7e2c4a6f9a0dc1143ccc"
+    },
+    {
+      "file": "Knights/livonian.knight.charge.png",
+      "status": "PROPOSED",
+      "subject": "Livonian brother knight",
+      "view": "Warning, two running and two spent cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Add separately. Keep the old close cut. Show spent for 90 ticks or 120 on wall contact.",
+      "sha256": "217946c65f6f40513fbd51234890bc19855cdafa2fd4e9165cd8c13270ea6812"
+    },
+    {
+      "file": "Knights/teutonic.knight.charge.json",
+      "status": "PROPOSED",
+      "subject": "Teutonic brother knight",
+      "view": "Warning, two running and two spent cells · JSON",
+      "size": null,
+      "prompt": "No prompt. Registration data.",
+      "notes": "Add separately. Keep the old close cut. Show spent for 90 ticks or 120 on wall contact.",
+      "sha256": "37c68684835e023502e3e47bb013c077c04f37d06785312e3a29c37032edb418"
+    },
+    {
+      "file": "Knights/teutonic.knight.charge.png",
+      "status": "PROPOSED",
+      "subject": "Teutonic brother knight",
+      "view": "Warning, two running and two spent cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Add separately. Keep the old close cut. Show spent for 90 ticks or 120 on wall contact.",
+      "sha256": "b916938f1ec5523f3392fcaa996762fb478a4a3d2d3122ff77f6b05870a22a0c"
+    },
+    {
+      "file": "Priests/heal.json",
+      "status": "PROPOSED",
+      "subject": "Healed soldier",
+      "view": "Quiet stitch, 4 frames · JSON",
+      "size": null,
+      "prompt": "No prompt. Registration data.",
+      "notes": "One per wounded recipient of the same Order during the heal. No ring or thread.",
+      "sha256": "6d73de3a6c35f878c94015d53699f72f6005615ada5e43fecc2de03f3168cf14"
+    },
+    {
+      "file": "Priests/heal.png",
+      "status": "PROPOSED",
+      "subject": "Healed soldier",
+      "view": "Quiet stitch, 4 frames",
+      "size": [
+        28,
+        28
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "One per wounded recipient of the same Order during the heal. No ring or thread.",
+      "sha256": "3297d0baaf3684b9753276c5629cfd8e087036d6a8611cbee1445270ad2b9cb2"
+    },
+    {
+      "file": "Priests/livonian.priest.json",
+      "status": "PROPOSED",
+      "subject": "Livonian priest",
+      "view": "Dark leather and clasp, 17 cells · JSON",
+      "size": null,
+      "prompt": "No prompt. Registration data.",
+      "notes": "Same frame order and points as Orders-04C. Includes open and shut books.",
+      "sha256": "f6fd9d3eb8569a5f39c7a3b1b0177c80c7757daed727f64caaf394e2225c8686"
+    },
+    {
+      "file": "Priests/livonian.priest.png",
+      "status": "PROPOSED",
+      "subject": "Livonian priest",
+      "view": "Dark leather and clasp, 17 cells",
+      "size": [
+        960,
+        336
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Same frame order and points as Orders-04C. Includes open and shut books.",
+      "sha256": "b6cdc5be242b9c754138bf587256512df6d639609cc7fc7fe27c197d46c67536"
+    },
+    {
+      "file": "Priests/livonian.priest.prayer.json",
+      "status": "PROPOSED",
+      "subject": "Livonian priest",
+      "view": "Four kneeling loop cells and one interrupted cell · JSON",
+      "size": null,
+      "prompt": "No prompt. Registration data.",
+      "notes": "Replaces the old patient thread animation. The 240-tick cooldown is separate from the nine-tick recoil.",
+      "sha256": "0cf571eaa587f7a452a592c51658b21db8e80abf3e02bd7fc406e5619f604b0f"
+    },
+    {
+      "file": "Priests/livonian.priest.prayer.png",
+      "status": "PROPOSED",
+      "subject": "Livonian priest",
+      "view": "Four kneeling loop cells and one interrupted cell",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Replaces the old patient thread animation. The 240-tick cooldown is separate from the nine-tick recoil.",
+      "sha256": "4c06ddd99a59c53037374be335abafb05dd5cfba16d48f9470daf6231862a3fd"
+    },
+    {
+      "file": "Priests/teutonic.priest.json",
+      "status": "PROPOSED",
+      "subject": "Teutonic priest",
+      "view": "Dark leather and clasp, 17 cells · JSON",
+      "size": null,
+      "prompt": "No prompt. Registration data.",
+      "notes": "Same frame order and points as Orders-04C. Includes open and shut books.",
+      "sha256": "d56ffb129cfc5e4ed3c4a380f34605a6584305049b8f78608e1629bef378b1ea"
+    },
+    {
+      "file": "Priests/teutonic.priest.png",
+      "status": "PROPOSED",
+      "subject": "Teutonic priest",
+      "view": "Dark leather and clasp, 17 cells",
+      "size": [
+        960,
+        336
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Same frame order and points as Orders-04C. Includes open and shut books.",
+      "sha256": "f484befa00000a1736c70b77d7f6a392b160b57e8f37f230d2e5a5713a4f5800"
+    },
+    {
+      "file": "Priests/teutonic.priest.prayer.json",
+      "status": "PROPOSED",
+      "subject": "Teutonic priest",
+      "view": "Four kneeling loop cells and one interrupted cell · JSON",
+      "size": null,
+      "prompt": "No prompt. Registration data.",
+      "notes": "Replaces the old patient thread animation. The 240-tick cooldown is separate from the nine-tick recoil.",
+      "sha256": "097a622b85e8df77c7c1d08f92ab6974608f994fce1df9399e89332491e9d9e6"
+    },
+    {
+      "file": "Priests/teutonic.priest.prayer.png",
+      "status": "PROPOSED",
+      "subject": "Teutonic priest",
+      "view": "Four kneeling loop cells and one interrupted cell",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Replaces the old patient thread animation. The 240-tick cooldown is separate from the nine-tick recoil.",
+      "sha256": "3f3b18350bb5a907ba8cdb3f259d529d4891ed5a75340e491c10e3d8cd448f59"
+    },
+    {
+      "file": "Skirgaila/01-Woad.png",
+      "status": "PROPOSED",
+      "subject": "Ferryman Skirgaila",
+      "view": "Standing sample 01-Woad",
+      "size": [
+        160,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Cloth only. Colour choice pending. Keep all other frames and portraits as they are.",
+      "sha256": "4c1c4c03dca8041be4e59e568739ab59f7c5226b81cd1f410af9d5dd6ef527fe"
+    },
+    {
+      "file": "Skirgaila/02-Weld.png",
+      "status": "PROPOSED",
+      "subject": "Ferryman Skirgaila",
+      "view": "Standing sample 02-Weld",
+      "size": [
+        160,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Cloth only. Colour choice pending. Keep all other frames and portraits as they are.",
+      "sha256": "95bb7111fe7e798c12505c22dda4230fb362bbd17e9d292afc171ce0d74bedf4"
+    },
+    {
+      "file": "Skirgaila/03-Heather.png",
+      "status": "PROPOSED",
+      "subject": "Ferryman Skirgaila",
+      "view": "Standing sample 03-Heather",
+      "size": [
+        160,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Cloth only. Colour choice pending. Keep all other frames and portraits as they are.",
+      "sha256": "1094e8edbdee686842a50af1c820954b29e720015aaa06f4431ee29c95855f1b"
+    },
+    {
+      "file": "Omens/Austeja-full.png",
+      "status": "PROPOSED",
+      "subject": "The Huntress Austėja",
+      "view": "Equipped, 5 cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Omens row 9. Use full or composite gear over the Roster-B-02 figure layer. Original timing. No effect included.",
+      "sha256": "7361b98e7e78412c6d48e1891994aa56e2492e8f0d5366cdc816224b5ec270c2"
+    },
+    {
+      "file": "Omens/Austeja-gear.png",
+      "status": "PROPOSED",
+      "subject": "The Huntress Austėja",
+      "view": "Visible gear only, 5 cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Omens row 9. Use full or composite gear over the Roster-B-02 figure layer. Original timing. No effect included.",
+      "sha256": "22cd9617b441694d6982cd04fd5f2c9c75f42a721a03f3678da161dfc5d4f6f5"
+    },
+    {
+      "file": "Omens/Birute-full.png",
+      "status": "PROPOSED",
+      "subject": "Beekeeper Birutė",
+      "view": "Equipped, 5 cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Omens row 9. Use full or composite gear over the Roster-B-02 figure layer. Original timing. No effect included.",
+      "sha256": "f84c8cfc52b82375544362c98d57b664d4ad6c6301108883d9f7cca9b03bdaf9"
+    },
+    {
+      "file": "Omens/Birute-gear.png",
+      "status": "PROPOSED",
+      "subject": "Beekeeper Birutė",
+      "view": "Visible gear only, 5 cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Omens row 9. Use full or composite gear over the Roster-B-02 figure layer. Original timing. No effect included.",
+      "sha256": "5aad610f28cc80a5fc8a9f3c614092947d17ba45f7e50b10571b3bf2cedf30c6"
+    },
+    {
+      "file": "Omens/Butautas-full.png",
+      "status": "PROPOSED",
+      "subject": "Butautas of the Village",
+      "view": "Equipped, 5 cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Omens row 9. Use full or composite gear over the Roster-B-02 figure layer. Original timing. No effect included.",
+      "sha256": "0a0aac780ca1ff039c08c00fef394c09310f185ec67552d8e357793189c494de"
+    },
+    {
+      "file": "Omens/Butautas-gear.png",
+      "status": "PROPOSED",
+      "subject": "Butautas of the Village",
+      "view": "Visible gear only, 5 cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Omens row 9. Use full or composite gear over the Roster-B-02 figure layer. Original timing. No effect included.",
+      "sha256": "75b102c4e317c9197b84b3be7be151f4a26b1152053e87d9c371a956ee469e9e"
+    },
+    {
+      "file": "Omens/Herkus-full.png",
+      "status": "PROPOSED",
+      "subject": "Herkus the Smith",
+      "view": "Equipped, 5 cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Omens row 9. Use full or composite gear over the Roster-B-02 figure layer. Original timing. No effect included.",
+      "sha256": "e7efc30707924684ec399af7b56d8f5041244b42d8af802303480287d800721c"
+    },
+    {
+      "file": "Omens/Herkus-gear.png",
+      "status": "PROPOSED",
+      "subject": "Herkus the Smith",
+      "view": "Visible gear only, 5 cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Omens row 9. Use full or composite gear over the Roster-B-02 figure layer. Original timing. No effect included.",
+      "sha256": "11e80f76fa8147d5e7ac05d69d98e33a5e74e092222f7fa72b3944d3b4a762aa"
+    },
+    {
+      "file": "Omens/Krivis-full.png",
+      "status": "PROPOSED",
+      "subject": "Krivis",
+      "view": "Equipped, 5 cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Omens row 9. Use full or composite gear over the Roster-B-02 figure layer. Original timing. No effect included.",
+      "sha256": "4d9786f036c0ced1d05b7384b086b3d73151ba4fb4cf8c7d8ede9467817433d7"
+    },
+    {
+      "file": "Omens/Krivis-gear.png",
+      "status": "PROPOSED",
+      "subject": "Krivis",
+      "view": "Visible gear only, 5 cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Omens row 9. Use full or composite gear over the Roster-B-02 figure layer. Original timing. No effect included.",
+      "sha256": "2f371754a77d1b0f8b21a2182f56b79db3d12a28e3ee6db4df14db5cc68e1501"
+    },
+    {
+      "file": "Omens/Ragana-full.png",
+      "status": "PROPOSED",
+      "subject": "Ragana",
+      "view": "Equipped, 5 cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Omens row 9. Use full or composite gear over the Roster-B-02 figure layer. Original timing. No effect included.",
+      "sha256": "1b4b670e0ea219caaee895824d2147dda074c5033ee9e8f6977b1fbfc96ac364"
+    },
+    {
+      "file": "Omens/Ragana-gear.png",
+      "status": "PROPOSED",
+      "subject": "Ragana",
+      "view": "Visible gear only, 5 cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Omens row 9. Use full or composite gear over the Roster-B-02 figure layer. Original timing. No effect included.",
+      "sha256": "6328a2add125c79ec079bc733351c7718efd4fbf9a9168127ced52077ca8fb88"
+    },
+    {
+      "file": "Omens/Rimgaila-full.png",
+      "status": "PROPOSED",
+      "subject": "Seer Rimgaila",
+      "view": "Equipped, 5 cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Omens row 9. Use full or composite gear over the Roster-B-02 figure layer. Original timing. No effect included.",
+      "sha256": "e46539e090bf3a234bfd059bd3cd9159863ba6349ed9188e7d2debf63a9a4da0"
+    },
+    {
+      "file": "Omens/Rimgaila-gear.png",
+      "status": "PROPOSED",
+      "subject": "Seer Rimgaila",
+      "view": "Visible gear only, 5 cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Omens row 9. Use full or composite gear over the Roster-B-02 figure layer. Original timing. No effect included.",
+      "sha256": "953a489bea60ea79b7f1ad135c2bdb8ef1c73374108a6a166566537be64d5b3f"
+    },
+    {
+      "file": "Omens/Rimgaila-idle.png",
+      "status": "PROPOSED",
+      "subject": "Seer Rimgaila",
+      "view": "Idle, 4 cells with three loose lots",
+      "size": [
+        640,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Replace idle cells 0–3. Preserve original pose times.",
+      "sha256": "f7eea7ceaa8755107cb61690acfcb591c00be8d0be24b884f09c343f330231c6"
+    },
+    {
+      "file": "Omens/Skirgaila-full.png",
+      "status": "PROPOSED",
+      "subject": "Ferryman Skirgaila",
+      "view": "Equipped, 5 cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Omens row 9. Use full or composite gear over the Roster-B-02 figure layer. Original timing. No effect included.",
+      "sha256": "744c151f3168f3ef2f54a2c83e204cee3018e028428fe567a126af452658520e"
+    },
+    {
+      "file": "Omens/Skirgaila-gear.png",
+      "status": "PROPOSED",
+      "subject": "Ferryman Skirgaila",
+      "view": "Visible gear only, 5 cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Omens row 9. Use full or composite gear over the Roster-B-02 figure layer. Original timing. No effect included.",
+      "sha256": "5fd8bc278e05d62f6ec8077b94c32cf8ab2af6eed28ffceecd3593f416d824e6"
+    },
+    {
+      "file": "Omens/Vaidilute-full.png",
+      "status": "PROPOSED",
+      "subject": "Vaidilutė",
+      "view": "Equipped, 5 cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Omens row 9. Use full or composite gear over the Roster-B-02 figure layer. Original timing. No effect included.",
+      "sha256": "1ae813707327affbabf1c80f04a4476a2ef952eac24f6f9c1ee742a4a7d519f2"
+    },
+    {
+      "file": "Omens/Vaidilute-gear.png",
+      "status": "PROPOSED",
+      "subject": "Vaidilutė",
+      "view": "Visible gear only, 5 cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Omens row 9. Use full or composite gear over the Roster-B-02 figure layer. Original timing. No effect included.",
+      "sha256": "46d368721da92e3e2a79362c92dd7719a4ab5942f0d09da6b00f6f547ef6f092"
+    },
+    {
+      "file": "Omens/Vingaudas-full.png",
+      "status": "PROPOSED",
+      "subject": "Vingaudas the Guardian",
+      "view": "Equipped, 5 cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Omens row 9. Use full or composite gear over the Roster-B-02 figure layer. Original timing. No effect included.",
+      "sha256": "d088b7baed6ec1bf8ce02d8492f939104df4d1be8fde1043beb98257528b70d4"
+    },
+    {
+      "file": "Omens/Vingaudas-gear.png",
+      "status": "PROPOSED",
+      "subject": "Vingaudas the Guardian",
+      "view": "Visible gear only, 5 cells",
+      "size": [
+        800,
+        112
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Omens row 9. Use full or composite gear over the Roster-B-02 figure layer. Original timing. No effect included.",
+      "sha256": "d4876797bed51e0fa5bcc523b82cc0ee48c7c00435c82b47d4c9d1d71da90c4b"
+    },
+    {
+      "file": "Omens/lots.json",
+      "status": "PROPOSED",
+      "subject": "Omens",
+      "view": "Registration for ten heroes · JSON",
+      "size": null,
+      "prompt": "No prompt. Registration data.",
+      "notes": "Omens row 9. Use full or composite gear over the Roster-B-02 figure layer. Original timing. No effect included.",
+      "sha256": "e39c4e3ed9134a6e4bd4a68690c95cc022fec962c844cbfb67f63c2a056a7526"
+    },
+    {
+      "file": "Omens/omen-32.png",
+      "status": "PROPOSED",
+      "subject": "Omens",
+      "view": "Weapon icon",
+      "size": [
+        32,
+        32
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Four weathered wooden lots with dark cuts and a leather tie.",
+      "sha256": "a140a2bbdc9e9d6f6f6d2fd3a01eb2541be51a077dd1dda8b6e1fe6c0932e071"
+    },
+    {
+      "file": "Omens/omen-64.png",
+      "status": "PROPOSED",
+      "subject": "Omens",
+      "view": "Weapon icon",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Four weathered wooden lots with dark cuts and a leather tie.",
+      "sha256": "2aa5d9fe53dea169ce8bf07cb32b0a8a21148e8ae0039c26c619eb5cb81b0d96"
+    }
+  ]
+}

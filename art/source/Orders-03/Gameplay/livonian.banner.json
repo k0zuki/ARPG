@@ -1,0 +1,818 @@
+{
+  "id": "livonian.banner",
+  "title": "Livonian Order · Standard bearer",
+  "status": "PROPOSED",
+  "weapon": "Standard staff",
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "facing": "right",
+  "scale": "Native screen pixels at 1280 × 720",
+  "indices": "Zero-based. Row-major, six columns. Cell 17 is empty. Coordinates are cell-local.",
+  "timing": "Preview ms. Use the combat clock for game events. Poses 0–2 show the wind-up, 3 is contact, 4 recovers.",
+  "actions": [
+    {
+      "id": "idle",
+      "start": 0,
+      "count": 4,
+      "poses": [
+        "Watch",
+        "Breathe",
+        "Scan",
+        "Settle"
+      ],
+      "intervals": [
+        480,
+        240,
+        350,
+        120
+      ],
+      "frames": [
+        {
+          "name": "Watch",
+          "rect": [
+            0,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              71,
+              46
+            ],
+            "ferrule": [
+              82,
+              94
+            ],
+            "finial": [
+              91,
+              5
+            ],
+            "hoist": [
+              90,
+              14
+            ],
+            "rear": [
+              84,
+              72
+            ],
+            "front": [
+              86,
+              56
+            ]
+          }
+        },
+        {
+          "name": "Breathe",
+          "rect": [
+            160,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              71,
+              45
+            ],
+            "ferrule": [
+              82,
+              94
+            ],
+            "finial": [
+              91,
+              5
+            ],
+            "hoist": [
+              90,
+              14
+            ],
+            "rear": [
+              84,
+              72
+            ],
+            "front": [
+              86,
+              56
+            ]
+          }
+        },
+        {
+          "name": "Scan",
+          "rect": [
+            320,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              72,
+              45
+            ],
+            "ferrule": [
+              81,
+              94
+            ],
+            "finial": [
+              89,
+              5
+            ],
+            "hoist": [
+              88,
+              14
+            ],
+            "rear": [
+              83,
+              72
+            ],
+            "front": [
+              84,
+              56
+            ]
+          }
+        },
+        {
+          "name": "Settle",
+          "rect": [
+            480,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              71,
+              46
+            ],
+            "ferrule": [
+              83,
+              94
+            ],
+            "finial": [
+              94,
+              6
+            ],
+            "hoist": [
+              93,
+              15
+            ],
+            "rear": [
+              86,
+              72
+            ],
+            "front": [
+              88,
+              56
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "start": 4,
+      "count": 8,
+      "poses": [
+        "Contact",
+        "Weight",
+        "Pass",
+        "Lift",
+        "Contact",
+        "Weight",
+        "Pass",
+        "Lift"
+      ],
+      "intervals": [
+        105,
+        105,
+        95,
+        95,
+        105,
+        105,
+        95,
+        95
+      ],
+      "frames": [
+        {
+          "name": "Contact",
+          "rect": [
+            640,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              54,
+              96
+            ],
+            "nearFoot": [
+              74,
+              96
+            ],
+            "brow": [
+              73,
+              46
+            ],
+            "ferrule": [
+              84,
+              92
+            ],
+            "finial": [
+              99,
+              4
+            ],
+            "hoist": [
+              98,
+              13
+            ],
+            "rear": [
+              88,
+              70
+            ],
+            "front": [
+              91,
+              55
+            ]
+          }
+        },
+        {
+          "name": "Weight",
+          "rect": [
+            800,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              55,
+              92
+            ],
+            "nearFoot": [
+              70,
+              96
+            ],
+            "brow": [
+              73,
+              47
+            ],
+            "ferrule": [
+              83,
+              93
+            ],
+            "finial": [
+              95,
+              5
+            ],
+            "hoist": [
+              94,
+              14
+            ],
+            "rear": [
+              86,
+              71
+            ],
+            "front": [
+              88,
+              55
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            0,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              64,
+              90
+            ],
+            "nearFoot": [
+              64,
+              96
+            ],
+            "brow": [
+              73,
+              46
+            ],
+            "ferrule": [
+              82,
+              92
+            ],
+            "finial": [
+              91,
+              3
+            ],
+            "hoist": [
+              90,
+              12
+            ],
+            "rear": [
+              84,
+              70
+            ],
+            "front": [
+              86,
+              54
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            160,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              71,
+              92
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "brow": [
+              73,
+              45
+            ],
+            "ferrule": [
+              81,
+              91
+            ],
+            "finial": [
+              87,
+              2
+            ],
+            "hoist": [
+              87,
+              11
+            ],
+            "rear": [
+              83,
+              69
+            ],
+            "front": [
+              84,
+              53
+            ]
+          }
+        },
+        {
+          "name": "Contact",
+          "rect": [
+            320,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "brow": [
+              73,
+              46
+            ],
+            "ferrule": [
+              80,
+              92
+            ],
+            "finial": [
+              83,
+              3
+            ],
+            "hoist": [
+              83,
+              12
+            ],
+            "rear": [
+              81,
+              70
+            ],
+            "front": [
+              81,
+              54
+            ]
+          }
+        },
+        {
+          "name": "Weight",
+          "rect": [
+            480,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              55,
+              92
+            ],
+            "brow": [
+              73,
+              47
+            ],
+            "ferrule": [
+              81,
+              93
+            ],
+            "finial": [
+              87,
+              4
+            ],
+            "hoist": [
+              87,
+              13
+            ],
+            "rear": [
+              83,
+              71
+            ],
+            "front": [
+              84,
+              55
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            640,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              64,
+              96
+            ],
+            "nearFoot": [
+              64,
+              90
+            ],
+            "brow": [
+              73,
+              46
+            ],
+            "ferrule": [
+              82,
+              92
+            ],
+            "finial": [
+              91,
+              3
+            ],
+            "hoist": [
+              90,
+              12
+            ],
+            "rear": [
+              84,
+              70
+            ],
+            "front": [
+              86,
+              54
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            800,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              58,
+              96
+            ],
+            "nearFoot": [
+              71,
+              92
+            ],
+            "brow": [
+              73,
+              45
+            ],
+            "ferrule": [
+              83,
+              91
+            ],
+            "finial": [
+              95,
+              3
+            ],
+            "hoist": [
+              94,
+              12
+            ],
+            "rear": [
+              86,
+              69
+            ],
+            "front": [
+              88,
+              53
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "start": 12,
+      "count": 5,
+      "poses": [
+        "Plant",
+        "Turn",
+        "Hoist",
+        "Staff strike",
+        "Return"
+      ],
+      "intervals": [
+        345,
+        455,
+        450,
+        135,
+        325
+      ],
+      "frames": [
+        {
+          "name": "Plant",
+          "rect": [
+            0,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              71,
+              46
+            ],
+            "ferrule": [
+              81,
+              94
+            ],
+            "finial": [
+              92,
+              6
+            ],
+            "hoist": [
+              91,
+              15
+            ],
+            "rear": [
+              84,
+              73
+            ],
+            "front": [
+              86,
+              57
+            ]
+          }
+        },
+        {
+          "name": "Turn",
+          "rect": [
+            160,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              54,
+              96
+            ],
+            "brow": [
+              69,
+              48
+            ],
+            "ferrule": [
+              77,
+              94
+            ],
+            "finial": [
+              97,
+              7
+            ],
+            "hoist": [
+              95,
+              16
+            ],
+            "rear": [
+              81,
+              75
+            ],
+            "front": [
+              85,
+              59
+            ]
+          }
+        },
+        {
+          "name": "Hoist",
+          "rect": [
+            320,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              75,
+              96
+            ],
+            "nearFoot": [
+              53,
+              96
+            ],
+            "brow": [
+              68,
+              45
+            ],
+            "ferrule": [
+              95,
+              91
+            ],
+            "finial": [
+              66,
+              7
+            ],
+            "hoist": [
+              69,
+              15
+            ],
+            "rear": [
+              87,
+              66
+            ],
+            "front": [
+              81,
+              51
+            ]
+          }
+        },
+        {
+          "name": "Staff strike",
+          "rect": [
+            480,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              77,
+              96
+            ],
+            "nearFoot": [
+              51,
+              96
+            ],
+            "ferrule": [
+              118,
+              84
+            ],
+            "finial": [
+              46,
+              32
+            ],
+            "hoist": [
+              53,
+              37
+            ],
+            "brow": [
+              78,
+              49
+            ],
+            "rear": [
+              96,
+              68
+            ],
+            "front": [
+              83,
+              59
+            ]
+          }
+        },
+        {
+          "name": "Return",
+          "rect": [
+            640,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              75,
+              96
+            ],
+            "nearFoot": [
+              53,
+              96
+            ],
+            "ferrule": [
+              99,
+              90
+            ],
+            "finial": [
+              70,
+              6
+            ],
+            "hoist": [
+              73,
+              14
+            ],
+            "brow": [
+              73,
+              48
+            ],
+            "rear": [
+              92,
+              68
+            ],
+            "front": [
+              86,
+              53
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

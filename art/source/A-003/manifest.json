@@ -1,0 +1,178 @@
+{
+  "order": "A-003",
+  "part": "Sample",
+  "revision": 2,
+  "supersedesSample": "30470741166a9b826a767d5092b8de6a90d8b016",
+  "status": "PROPOSED",
+  "base": "e623dc003605ccd9222011d43026fe9553abf082",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "layout": "Transparent PNG strips. Frames run left to right. Anchors are in pixels from the top left of each cell.",
+  "board": {
+    "file": "art/concepts/A-003/Boards/Sample-02.png",
+    "size": [
+      1280,
+      720
+    ],
+    "format": "APNG",
+    "frames": 22,
+    "seconds": 1,
+    "loop": true,
+    "notes": "Staged at 1× on Split Oak night terrain with existing figures and a charge warning. The upper scene replays all five effects. The panels below hold still for comparison. No in-game testing.",
+    "sha256": "e6de63bd4f6280ee52c1b8bc69c4f65ea54a2947b0fe0ba23fef7b1da8bddabe"
+  },
+  "items": [
+    {
+      "file": "Sample/hammer.png",
+      "subject": "Hammer Blow",
+      "status": "PROPOSED",
+      "view": "Iron only, facing right. Anchor at the attacker’s feet.",
+      "size": [
+        1024,
+        192
+      ],
+      "cell": [
+        128,
+        192
+      ],
+      "anchor": [
+        16,
+        96
+      ],
+      "frames": 8,
+      "seconds": 0.53,
+      "rows": 1,
+      "rowNames": [
+        "iron"
+      ],
+      "loop": false,
+      "radiusPx": 96,
+      "arcDegrees": 100,
+      "facing": "right",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "notes": "The ground breaks under the hammer head on frame one. Fine, broken cracks trace the full reach. Small clods and dim wood fibres stay close to the head. Check the head contact when the game rotates the swing.",
+      "sha256": "9a0d40a462500f2bda2a50a943fc40a198c5e3b4ce2c203c5232a8b154450c89"
+    },
+    {
+      "file": "Sample/hit-iron.png",
+      "subject": "Iron hit",
+      "status": "PROPOSED",
+      "view": "On armour, centred at contact.",
+      "size": [
+        320,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "frames": 5,
+      "seconds": 0.3,
+      "rows": 1,
+      "rowNames": [
+        "iron"
+      ],
+      "loop": false,
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "notes": "A shorter, subdued steel scrape throws three small chips. Compare with the cold hit on the same shield.",
+      "sha256": "8ee82c1a37e6562f0efb024a279c546503a1bb4591811246e320438eeb359750"
+    },
+    {
+      "file": "Sample/hit-cold.png",
+      "subject": "Cold hit",
+      "status": "PROPOSED",
+      "view": "On armour, centred at contact.",
+      "size": [
+        320,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "frames": 5,
+      "seconds": 0.3,
+      "rows": 1,
+      "rowNames": [
+        "cold"
+      ],
+      "loop": false,
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "notes": "A compact cluster of grey ice fractures into small flakes. Check that the silhouette stays distinct from the iron scrape during repeated hits.",
+      "sha256": "f85458e1482166063afc7c73368a706c0880b3d1c8f6abb129adf8083f3d88c0"
+    },
+    {
+      "file": "Sample/wet.png",
+      "subject": "Rain Jar puddle",
+      "status": "PROPOSED",
+      "view": "True circle on the ground, centred on the jar impact.",
+      "size": [
+        1792,
+        224
+      ],
+      "cell": [
+        224,
+        224
+      ],
+      "anchor": [
+        112,
+        112
+      ],
+      "frames": 8,
+      "seconds": 1,
+      "rows": 1,
+      "rowNames": [
+        "water"
+      ],
+      "loop": true,
+      "radiusPx": 96,
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "notes": "An uneven muddy shore and staggered ripples leave the middle translucent. Check the water density when several pools overlap in play.",
+      "sha256": "ebe106b6eb4808d061d80c0315ed6d92b16640360b3cf30414b9aad13ea23526"
+    },
+    {
+      "file": "Sample/omen.png",
+      "subject": "Omens",
+      "status": "PROPOSED",
+      "view": "Three marked sticks falling and crossing at the target’s feet.",
+      "size": [
+        768,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        72
+      ],
+      "frames": 8,
+      "seconds": 0.8,
+      "rows": 1,
+      "rowNames": [
+        "omen"
+      ],
+      "loop": false,
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "notes": "The three lengths and groups of cut marks follow Rimgaila’s sticks in art/source/Omens-Knights-01/Omens/. Check the landing against moving targets.",
+      "sha256": "2c8386e25c54e2ad9e99c920cd486cd1f47040ef37366ea0710fc85e9e601ae8"
+    }
+  ]
+}

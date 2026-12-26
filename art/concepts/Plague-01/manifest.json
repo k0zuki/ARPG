@@ -1,0 +1,244 @@
+{
+  "order": "Plague-01",
+  "base": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "status": "PROPOSED",
+  "scale": "B, native screen pixels at 1280 × 720",
+  "source": [
+    "Direct request for Giltinė and her plague companions in the format of Night-01",
+    "art/concepts/Enemies/plague.png",
+    "docs/GAME_DESIGN.md",
+    "docs/ART_DIRECTION.md",
+    "MonoGame/Core/Oak/roster.json",
+    "MonoGame/Core/Oak/Ranks.cs",
+    "MonoGame/Core/Oak/Run.cs",
+    "MonoGame/Core/Oak/Damage.cs",
+    "MonoGame/Game/Oak/Battle.cs",
+    "Orders-02 at 4951ddd88b4de34fdd3d56b775be7dece0cd5d2b",
+    "Orders-03 at abc3b1576c5687e5c74fb77fb1cc0c32727cf4ee",
+    "Orders-04C at b7bf9583d23fa747203d2ec0b9d83f2c33336912",
+    "Night-01 at d838fb6dc5b034bad7cd1fc9692face9e1dbd510 for Vėlė",
+    "Roster-B-02 at 9155f21e8840922139d263139e21aca7d61e2f7c",
+    "Split Oak forest study"
+  ],
+  "method": "Original pixel drawings and staged motion. Image generation for the patron portrait using the project painting as style reference. The prompt is attached to the full portrait.",
+  "items": [
+    {
+      "file": "Boards/Giltine.png",
+      "subject": "Giltinė",
+      "view": "Full-length patron illustration",
+      "size": [
+        1024,
+        1536
+      ],
+      "status": "PROPOSED",
+      "notes": "Proposed menu and pact portrait. Original companion painting supplied as style reference.",
+      "prompt": "Create a NEW standalone vertical 2:3 full-length character painting for the patron selection art of Velnio Nešti, a dark medieval Baltic game. Use the supplied painting of the two servants of death as a STYLE, line weight, scale, historical period and medium reference, but this plate shows ONE COMPLETELY DIFFERENT FIGURE. No lettering, no typography, no borders. A single GILTINĖ, the Lithuanian goddess of death, an ancient impossibly tall, reed-thin, white-clad Baltic woman, lit from the left in weak pewter dawn light, turned three quarters toward our right. She towers, standing absolutely still with the composure of somebody for whom time has no meaning. Show her entirely head to bare, muddy feet, both hands in frame, 6% dark empty margin all around. Realistic, natural adult anatomy and hands. Sternly sculptural, distinctly Lithuanian spare long face with proud cheekbones, aquiline nose, all-seeing small milky eyes without glow, sunken temples, a streak of white through long loose damp raven-black hair blown out behind her to the left almost to her knees. The top of her head is bare, no headgear. A SINGLE exceptionally long, very thin near-black bruise-purple tongue curling subtly from between her closed lips towards the right in profile against the dark ground, like an ink stroke, sinister and restrained, its poison the only monstrous feature. She is fully clothed in floor-length cold bone white coarse linen, many irregularly overlapping ancient windings over a simple long-sleeved Baltic dress, diagonally wrapped like a burial winding cloth. Across the chest one large blackened bronze open horseshoe fibula tipped with two small amber ends holds an asymmetric mantle. One long wind-torn end streams backwards to our left, thin fringes like flax roots. The power is in the calm and the eerie vertical silhouette. Her nearer hand at chest height gently pinches one solitary glowing tiny golden amber bead between thumb and index finger, like the last second of someone's life. Other fingers curl together in a natural relaxed rhythm, anatomically exact knuckles. The far hand hangs low by her side, long and relaxed. Ground nearly black with wet leaf litter, a soft pool of deep cold brown-green inky light behind her dying to pure black at edges, matching the reference's isolated presentation. Keep the distinctive rough scratchy nib pen contours, drypoint crosshatching on weathered skin and the finely stippled surface of flax of the supplied artwork, a grim historical graphic novel painted by hand, closely match the style of the original. Do not copy the other women's likenesses or poses. No basket, no separate sheet held between hands, no wheat, no halos or crown, no scythe, no armour, no skeleton or skulls, no western reaper, no wings, absolutely no other people.",
+      "sha256": "435dc4d9bb6858ee8b494fc03014cd33db7ad9c99843e93fd91dac6e96e8c3db"
+    },
+    {
+      "file": "Boards/Visitors.png",
+      "subject": "Giltinė and her companions",
+      "view": "Three idle poses at 4× and three gestures at 2×",
+      "size": [
+        1600,
+        1172
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "060677d1cfa8a278074f2fc36462eea3e8022d19b718676326bced2d8541360d"
+    },
+    {
+      "file": "Boards/Pact.png",
+      "subject": "Giltinė and her companions",
+      "view": "Portrait, bead and rescue with Krivis",
+      "size": [
+        1400,
+        945
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "4fae97b16147e14590192cdaec8bc8968d3b8429e3daf37c9e8f44a00423b037"
+    },
+    {
+      "file": "Boards/Rescue.png",
+      "subject": "Giltinė and her companions",
+      "view": "Giltinė and the marked Livonian knight with Krivis at night",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "5c930488ab3c1ec4e47214a75c6da27bd476568de5d22035b52afe977461ddc5"
+    },
+    {
+      "file": "Boards/Details.png",
+      "subject": "Giltinė and her companions",
+      "view": "Whole figures at 3× and recognition cues at 7×",
+      "size": [
+        1540,
+        908
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "53b03aaf2681227abb8a034c8f41f50ab9ddd73a0cffb2898ad3c10224b41a8c"
+    },
+    {
+      "file": "Boards/Shapes.png",
+      "subject": "Giltinė and her companions",
+      "view": "Three outlines with Vėlė at 2× and greyscale at 1×",
+      "size": [
+        1360,
+        1164
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "a5bce73c344114e3639172bdc07547ee309a2ec56e6126cebdc24a2a5a98ae4a"
+    },
+    {
+      "file": "Boards/Actions.png",
+      "subject": "Giltinė and her companions",
+      "view": "The two attacks and the rescue at 2× with durations",
+      "size": [
+        1700,
+        1074
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "0e3d53647a2468abce5ebda012a2ce1b714b06c8955fd817280a937470ef5e34"
+    },
+    {
+      "file": "Boards/Warnings.png",
+      "subject": "Giltinė and her companions",
+      "view": "Two warnings followed by two active hazards at 1×",
+      "size": [
+        1360,
+        1124
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "b3fea3c8ab93560479c84c6a4c12c9373dd1afbf6e40a2ca45fa11d1d60f3842"
+    },
+    {
+      "file": "Boards/Field.png",
+      "subject": "Giltinė and her companions",
+      "view": "Four native crops including greyscale and rain without attack markings",
+      "size": [
+        1360,
+        1020
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "8d84a724002a87b844e532b510f1ea56d6c176a24c1a7636de1812e97aebde8e"
+    },
+    {
+      "file": "Boards/Night.png",
+      "subject": "Giltinė and her companions",
+      "view": "Split Oak at night, three figures and Herkus at 1×",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "e451234b0d6d410ca76353fbcc0b54446e461c6c0ed2ea3e74581254107ecf67"
+    },
+    {
+      "file": "Boards/Day.png",
+      "subject": "Giltinė and her companions",
+      "view": "Daylight contrast study, three figures and Herkus at 1×",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "ccd857b402b2c91938b45a847bce78ff51868f3c356a3509c02cf5ad37115bda"
+    },
+    {
+      "file": "Boards/Rain.png",
+      "subject": "Giltinė and her companions",
+      "view": "Three gestures with Vaidilutė at 1×",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "113e2424da94e61dcbb16b47948f01c2cf50992429d6c1fc4aa2e17693821156"
+    },
+    {
+      "file": "Boards/Livonian.png",
+      "subject": "Giltinė and her companions",
+      "view": "Keeper among 31 Livonian soldiers in night rain at 1×",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "97c84f714e3011c9a9107aa996c1a1fec6797db098bc37ced2628f1f0465d757"
+    },
+    {
+      "file": "Boards/Teutonic.png",
+      "subject": "Giltinė and her companions",
+      "view": "Widow among 31 Teutonic soldiers in night rain at 1×",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "d3c433b1f8f177bbdc7ccff5278d2ab478a7d668fc05a790791e8bced986fa66"
+    },
+    {
+      "file": "Boards/Single.gif",
+      "subject": "Giltinė and her companions",
+      "view": "Two visits followed by a rescue at 1×, 18.65 seconds at 20 fps",
+      "size": [
+        640,
+        360
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "4a5cbd91eda4944f9e2b280d2498bf09bf801a75a663ed2e68cd9dd24cf9501c"
+    },
+    {
+      "file": "Boards/Approach.gif",
+      "subject": "Giltinė and her companions",
+      "view": "Three figures by day and in rain at 1×, 8.6 seconds at 20 fps",
+      "size": [
+        640,
+        360
+      ],
+      "status": "PROPOSED",
+      "notes": "Staged art review. Final visibility in MonoGame is open.",
+      "prompt": null,
+      "sha256": "4c570a9a844b9ec06a90b3ab3c3986b60ea76163251e9ce6d533979daa734f25"
+    },
+    {
+      "file": "README.md",
+      "subject": "Giltinė and her companions",
+      "view": "Review notes and handover",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Direct art request, independent of A-001.",
+      "prompt": null,
+      "sha256": "3491bb4c1ccc2b362fc802a5f84d9499687ee331e55f81678b8ecf4e669c6af4"
+    }
+  ]
+}

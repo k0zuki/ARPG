@@ -12,6 +12,13 @@ Newest first. What was done, how it was checked, what is still open.
 - **On trial, not decided by the director:** new boxes appear out of sight. He asked whether they do. They did not.
 - **Not checked:** nothing has been built or run. New rule checks are written and wait for his yes.
 
+## 2026-12-26 · Claude · Order A-003: new effects
+
+- The director asked for new pictures for weapon effects, damage, elements, supports and attack paths, for the next test. [The order](../art/ORDER.md) starts with a sample of five.
+- The list comes from the code: only effects the game shows, with the ground each one really hits. The [size guide](../art/guides/A-003/sizes.png) shows this at true size.
+- **Claude's reading:** "attack path" covers both the paths of the player's weapons and the enemy warnings that have no drawing yet.
+- **For Claude when the art arrives:** draw effects at 1280 × 720, turn the conditions into icons beside the health bar, and lay the rings and lightning from joined pieces. Nothing in the game changed yet, and nothing was tested.
+
 ## 2026-12-26 · Claude · Playtest 04: supports by type of weapon
 
 - The director said yes to building it, checking it and making playtest 04. It replaces playtest 03, which nobody had played. Playtest 03 stays in the history, commit `6158911`.

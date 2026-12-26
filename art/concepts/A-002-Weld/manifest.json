@@ -1,0 +1,229 @@
+{
+  "order": "A-002",
+  "delivery": "A-002-Weld",
+  "base": "170b3155c4fa895b22c0fb593cd0780c31da69d2",
+  "status": "PROPOSED",
+  "decision": {
+    "status": "APPROVED",
+    "item": "02 Weld for Ferryman Skirgaila",
+    "reason": "The director selected the ochre wool and dark teal pattern from the three A-002 standing samples."
+  },
+  "previous": {
+    "Skirgaila-Artbook-02": "b9dc4a7a78d4391c668e93b5099064212ca18041",
+    "Roster-B-02": "9155f21e8840922139d263139e21aca7d61e2f7c",
+    "A-002": "d3e94dfb78745103b0ab6f52aa30a28833eb3341",
+    "Plague-01": "650587a7451a2f811f0847b661c9b95cf14a7f6f"
+  },
+  "grid": {
+    "tile": [
+      160,
+      112
+    ],
+    "anchor": [
+      64,
+      96
+    ],
+    "facing": "right",
+    "scale": "1:1 at 1280 × 720",
+    "indices": "zero-based"
+  },
+  "assets": "art/source/A-002-Weld/manifest.json",
+  "items": [
+    {
+      "file": "Giltine/05-Giltine.png",
+      "subject": "Giltinė",
+      "status": "PROPOSED",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "1c46eecc47682f0c4360cb918aec4c21a83e466dc482fd7b4f1f97e32a8ba733",
+      "prompt": null,
+      "view": "Menu, square crop, upright and apparition",
+      "notes": "Review material assembled from the corresponding source drawings. Keep outside the live atlas."
+    },
+    {
+      "file": "Giltine/Giltine.pdf",
+      "subject": "Giltinė",
+      "status": "PROPOSED",
+      "size": null,
+      "sha256": "73a722c02bdf84cacb487168cf3e4edf59343072565a7fb5bf04f4f17ef08b6e",
+      "prompt": null,
+      "view": "Four-page patron book",
+      "notes": "Review material assembled from the corresponding source drawings. Keep outside the live atlas."
+    },
+    {
+      "file": "Giltine/Pact.png",
+      "subject": "Giltinė",
+      "status": "PROPOSED",
+      "size": [
+        1400,
+        945
+      ],
+      "sha256": "e199053fa6ca21068dce453c24bec703afefbcd9a0ac63311d0044847683ec16",
+      "prompt": null,
+      "view": "Revised pact study with Skirgaila",
+      "notes": "Review material assembled from the corresponding source drawings. Keep outside the live atlas."
+    },
+    {
+      "file": "Plates/01-The-Ferryman.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        2560,
+        1600
+      ],
+      "sha256": "342e070d9352e54283a124a590b4da805e08a9c963301a9aad2a6782a7db6b6b",
+      "prompt": null,
+      "view": "01 The Ferryman",
+      "notes": "Review material assembled from the corresponding source drawings. Keep outside the live atlas."
+    },
+    {
+      "file": "Plates/02-Figure.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        2560,
+        1600
+      ],
+      "sha256": "4d482905cec68b06984432e712ada8e5a5079d14c85be9524b2aa0074c382416",
+      "prompt": null,
+      "view": "02 Figure",
+      "notes": "Review material assembled from the corresponding source drawings. Keep outside the live atlas."
+    },
+    {
+      "file": "Plates/03-Expressions.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        2560,
+        1600
+      ],
+      "sha256": "c0fd159dad955f6cec6abd59abb6a6e4d4944a8b814a4d6875f126aced76d0c0",
+      "prompt": null,
+      "view": "03 Expressions",
+      "notes": "Review material assembled from the corresponding source drawings. Keep outside the live atlas."
+    },
+    {
+      "file": "Plates/04-Ferry-Pole.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        2560,
+        1600
+      ],
+      "sha256": "d1f2b3714475ab067e23dd49fb0f7cbc8eb5bbe07edecb1f4d724cc2592d6495",
+      "prompt": null,
+      "view": "04 Ferry Pole",
+      "notes": "Review material assembled from the corresponding source drawings. Keep outside the live atlas."
+    },
+    {
+      "file": "Plates/05-Movement.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        2560,
+        1600
+      ],
+      "sha256": "1b5f30527f29017124c0473f6344cbd6d16138e997e78b305a4df42f3c5a4ac8",
+      "prompt": null,
+      "view": "05 Movement",
+      "notes": "Review material assembled from the corresponding source drawings. Keep outside the live atlas."
+    },
+    {
+      "file": "Plates/06-Weapons.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        2560,
+        1600
+      ],
+      "sha256": "1bab98516ddfd23ad34f023e21815f9845ce3e680cc94d23b9f1bdc2cd6384b6",
+      "prompt": null,
+      "view": "06 Weapons",
+      "notes": "Review material assembled from the corresponding source drawings. Keep outside the live atlas."
+    },
+    {
+      "file": "Plates/07-Rites.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        2560,
+        1600
+      ],
+      "sha256": "41929640ed67e6f125f3cd06c6f8c7e39e006cc1435b0c749c95ff13ed081fca",
+      "prompt": null,
+      "view": "07 Rites",
+      "notes": "Review material assembled from the corresponding source drawings. Keep outside the live atlas."
+    },
+    {
+      "file": "Plates/08-The-Clearing.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        2560,
+        1600
+      ],
+      "sha256": "53b07386bc9b7689dcaf18426a842912d154482335646dafe28d671a16f968a6",
+      "prompt": null,
+      "view": "08 The Clearing",
+      "notes": "Review material assembled from the corresponding source drawings. Keep outside the live atlas."
+    },
+    {
+      "file": "README.md",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": null,
+      "sha256": "d904c4f0a93ee42b2adc917f70bf809c9ae5181475c0e3ce4dd0637d0e706d38",
+      "prompt": null,
+      "view": "Art handover for Claude",
+      "notes": "Review material assembled from the corresponding source drawings. Keep outside the live atlas."
+    },
+    {
+      "file": "Skirgaila-All-Poses.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        3040,
+        5120
+      ],
+      "sha256": "a620d86ee5bb84534ca5208d91b150ed6cf1c855b2efca9be5917cce0581b01f",
+      "prompt": null,
+      "view": "Complete pose reference, 3×",
+      "notes": "Review material assembled from the corresponding source drawings. Keep outside the live atlas."
+    },
+    {
+      "file": "Skirgaila-Motion.gif",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        1120,
+        680
+      ],
+      "sha256": "298e7a2239b9b55152a305b568e02d7d8dcd1d86e963b2a7e765c4a6d99f399f",
+      "prompt": null,
+      "view": "Four seconds at 20 fps",
+      "notes": "Review material assembled from the corresponding source drawings. Keep outside the live atlas."
+    },
+    {
+      "file": "Skirgaila-Viewer.html",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": null,
+      "sha256": "fc31282402093f31084369e9f3b398b0e789139791a97e79a638d12b60c1ccb3",
+      "prompt": null,
+      "view": "Offline animation and layer viewer",
+      "notes": "Review material assembled from the corresponding source drawings. Keep outside the live atlas."
+    },
+    {
+      "file": "Skirgaila.pdf",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": null,
+      "sha256": "4bbdf9c2ed440d49d43158dbd1ebb5df48fa4ceac2fa385dc1a7b8352264d895",
+      "prompt": null,
+      "view": "Eight-page character book",
+      "notes": "Review material assembled from the corresponding source drawings. Keep outside the live atlas."
+    }
+  ]
+}

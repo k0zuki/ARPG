@@ -1,0 +1,297 @@
+{
+  "order": "A-002",
+  "delivery": "A-002-Weld",
+  "base": "170b3155c4fa895b22c0fb593cd0780c31da69d2",
+  "status": "PROPOSED",
+  "decision": {
+    "status": "APPROVED",
+    "item": "02 Weld for Ferryman Skirgaila",
+    "reason": "The director selected the ochre wool and dark teal pattern from the three A-002 standing samples."
+  },
+  "previous": {
+    "Skirgaila-Artbook-02": "b9dc4a7a78d4391c668e93b5099064212ca18041",
+    "Roster-B-02": "9155f21e8840922139d263139e21aca7d61e2f7c",
+    "A-002": "d3e94dfb78745103b0ab6f52aa30a28833eb3341",
+    "Plague-01": "650587a7451a2f811f0847b661c9b95cf14a7f6f"
+  },
+  "grid": {
+    "tile": [
+      160,
+      112
+    ],
+    "anchor": [
+      64,
+      96
+    ],
+    "facing": "right",
+    "scale": "1:1 at 1280 × 720",
+    "indices": "zero-based"
+  },
+  "review": "art/concepts/A-002-Weld/README.md",
+  "items": [
+    {
+      "file": "Dialogue/Skirgaila.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "7993fcdc96f658ad365edd126e85c7edb8c4b9a48d7261a2670793e2605e9ddc",
+      "prompt": "Deliver the FIRST painting with its costume updated. Square single frontal chest-up dialogue portrait, the exact same Ferryman Skirgaila, stare aimed directly into the viewer's eyes from under a heavy brow, lips shut, heavy drooping black horseshoe moustache, coarse skin, crow's feet and a furrow across the bridge of his nose. Retain the identity, detailed hatching, rainy night, composition and forward angle of the FIRST. The SECOND is a fabric and colour reference only. Only change the dye and the woven trim of the red hood and wool shoulder mantle/cape. Use 02 WELD, a rich weathered mustard weld yellow ochre, gold on highlights, tawny umber in shadow, real damp faded wool, with one continuous broad dark petrol-teal woven band of SIMPLE EMPTY LOZENGES like a Baltic folk sash, each diamond has a plain gold centre. This clearly visible band goes around the hood opening and is repeated on the cape border, woven flat, following the folds. No swirls, no crosses or hooked or political symbols. Keep large areas of the cloth solid ochre. Preserve the same muted blue-green tunic, bronze ring clasp, face, asymmetrical heavy black horseshoe moustache, skin, serious expression, proportions, age, silhouette, rain, materials, background and dark gritty finely hatched Baltic graphic-novel painting style. No lettering or added objects. Trace the same beautiful dark blue-green woven band with spaced gold diamond motif as in reference two around his hood. Sharp face in clear focus; no hands or weapon. Single square, no borders, no text.",
+      "view": "Front dialogue portrait",
+      "notes": "Costume from 02 Weld. Preserve the painted proportions."
+    },
+    {
+      "file": "Gameplay/Skirgaila-72.json",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": null,
+      "sha256": "25d72b66f44c5363f73b89403183827adce1f424af0e9e3df7451d2ea6afad03",
+      "prompt": null,
+      "view": "Frame rectangles, timing and grip points",
+      "notes": "Weld costume, Roster-B-02 poses and equipment, A-002 Omens. Cells 57–61 are the updated Omens sequence. Pixel artwork drawn directly on the combat grid."
+    },
+    {
+      "file": "Gameplay/Skirgaila-72.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        1280,
+        1008
+      ],
+      "sha256": "7ea3940ed4eda0e93ccde3ffea58b03d88b6ae018bae9d425eceb3a109ccd31b",
+      "prompt": null,
+      "view": "All 72 combat cells",
+      "notes": "Weld costume, Roster-B-02 poses and equipment, A-002 Omens. Cells 57–61 are the updated Omens sequence. Pixel artwork drawn directly on the combat grid."
+    },
+    {
+      "file": "Gameplay/attacks.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        800,
+        1344
+      ],
+      "sha256": "239b0db2b0adfa1348b40fca3f8ac120256c7e040c064fdaa443bb42c3105a1f",
+      "prompt": null,
+      "view": "12 equipped actions × 5 poses",
+      "notes": "Weld costume, Roster-B-02 poses and equipment, A-002 Omens. Cells 57–61 are the updated Omens sequence. Pixel artwork drawn directly on the combat grid."
+    },
+    {
+      "file": "Gameplay/figure.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        800,
+        1344
+      ],
+      "sha256": "830782db06993eb40de14a2db571f00ec59c1ae4ced5a79b3b777731180183af",
+      "prompt": null,
+      "view": "Body layer for all actions",
+      "notes": "Weld costume, Roster-B-02 poses and equipment, A-002 Omens. Cells 57–61 are the updated Omens sequence. Pixel artwork drawn directly on the combat grid."
+    },
+    {
+      "file": "Gameplay/gear.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        800,
+        1344
+      ],
+      "sha256": "0bba83f531e91cfb28c78fc6b82b732db1c96d6caa305886b1834a253ec517d1",
+      "prompt": null,
+      "view": "Visible gear layer for all actions",
+      "notes": "Weld costume, Roster-B-02 poses and equipment, A-002 Omens. Cells 57–61 are the updated Omens sequence. Pixel artwork drawn directly on the combat grid."
+    },
+    {
+      "file": "Gameplay/idle.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        640,
+        112
+      ],
+      "sha256": "67c5d3650152ae54541d4a3e8029dc2079d8feaddf8fefc2b9bd8ca7885cfbd4",
+      "prompt": null,
+      "view": "4 standing frames",
+      "notes": "Weld costume, Roster-B-02 poses and equipment, A-002 Omens. Cells 57–61 are the updated Omens sequence. Pixel artwork drawn directly on the combat grid."
+    },
+    {
+      "file": "Gameplay/walk.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        1280,
+        112
+      ],
+      "sha256": "5257e0dcd8e2bab4a092cde875d12fb0f1798bb37b7a70d230e37f8c7d92112e",
+      "prompt": null,
+      "view": "8 walking frames",
+      "notes": "Weld costume, Roster-B-02 poses and equipment, A-002 Omens. Cells 57–61 are the updated Omens sequence. Pixel artwork drawn directly on the combat grid."
+    },
+    {
+      "file": "Giltine/patron.giltine.json",
+      "status": "PROPOSED",
+      "subject": "Giltinė",
+      "view": "Idle, walk and rescue, 17 cells · JSON",
+      "size": null,
+      "prompt": "No prompt. Registration data.",
+      "notes": "Reused without changes from A-002. Slim taper from the mouth. Registration and bead timing unchanged.",
+      "sha256": "b30c91703ad08f4e2b724078510a7dd4cabba80079306b8745cd8f0937d97c65"
+    },
+    {
+      "file": "Giltine/patron.giltine.png",
+      "status": "PROPOSED",
+      "subject": "Giltinė",
+      "view": "Idle, walk and rescue, 17 cells",
+      "size": [
+        960,
+        336
+      ],
+      "prompt": "No generative prompt. Pixel artwork drawn on the existing combat grid.",
+      "notes": "Reused without changes from A-002. Slim taper from the mouth. Registration and bead timing unchanged.",
+      "sha256": "632cb5442ed4a2badeec476aba74713a76cb1a472f6df6d26aaf5f02b4c075e1"
+    },
+    {
+      "file": "Giltine/upright.png",
+      "subject": "Giltinė",
+      "status": "PROPOSED",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "1d66ba9bc015840a0d015a0c51b47acdd7061d982fc1c362346f95cc166d4f6d",
+      "prompt": "Correct the first upright Giltinė patron painting where her tongue is still too thick compared to the second landscape painting. Return the full FIRST original vertical 1024 by 1536 portrait only. Most important: make the length-to-width ratio and mouth contact EXACTLY match the finer tongue in the second image. Lips closer to closed. A very flat thin tongue, about HALF THE CURRENT THICKNESS at the root and along its length (maximum vertical thickness of 6 or 7 pixels at full upright resolution). Fine sliver of muted dusty pink emerging from between her lips and resting on the lower lip with a deep contact shadow under it, thinning rapidly and continuously to an extremely fine upturned single needle point. A graceful single shallow bowed arc, same length as the first, no undulation or fork. Fine central groove. Keep the whole rest of the FIRST artwork unchanged, in particular her white eye and original facial features, illustration in dark engraved sepia hatched ink, the entire figure facing right with all bare toes visible, long hair streaming to left, linen cloak with bronze brooch and her single amber bead between thumb and finger. Dark brown negative space, preserve the original margins. No text, no border.",
+      "view": "Full figure, corrected slim tongue",
+      "notes": "Use instead of the earlier Plague-01 and A-002 upright paintings. References are the upright and wide A-002 paintings."
+    },
+    {
+      "file": "Giltine/wide.png",
+      "status": "PROPOSED",
+      "subject": "Giltinė",
+      "view": "Menu, chest up facing left",
+      "size": [
+        1672,
+        941
+      ],
+      "prompt": "Local edit to the FIRST painting, the 1672 by 941 wide landscape patron menu image. Deliver the wide image. Use the second image as a guide for how slender her tongue is. The tongue in the first painting is much too thick. REDUCE ITS THICKNESS BY ABOUT HALF all along its length, making it delicate without losing the organic feel. It should have a slim flat ribbon-like shape as it emerges exactly from between close lips, cast shadow right at the base against the lower lip. Maximum thickness at the base only about the height of her milky eye, around 20 pixels in the final image. Taper rapidly from this very narrow base to a needle-sharp upturned tip, with the same gently bowed curve and length as in the first, no bulge. Single, no fork. Muted dusty rose brown, slight highlight. Keep the rest of the FIRST artwork exactly the same including beautifully detailed ink skin, haunting cold eye, amber bead, brooch, hand and hair, and all margins and dark negative space. No other changes. Keep the left half and bottom fifth in near black shadow, face on the right looking LEFT. Return a 16 by 9 wide landscape 1672 × 941, no text.",
+      "notes": "Reused without changes from A-002. Use the revised upright as identity reference. Keep text in the left half and lowest fifth.",
+      "previousPrompts": [
+        "Create a companion painting of the EXACT SAME Giltinė from the supplied image, the Baltic patron of death, for a dark medieval Lithuanian roleplaying game's patron menu. Wide 16:9 horizontal landscape 1672 by 941. New composition showing an intimate chest-up portrait, large on the RIGHT HALF looking LEFT in severe three-quarter profile at one very small luminous honey amber bead held delicately between her bony thumb and index finger. Her single visible raised hand and the bead near 59% of the width and 59% of height. The face is at 74% of width. Crown above her head with modest headroom, uncut. All facial features, hand, amber bead, brooch and tongue comfortably contained within x 51–96%, y 5–78% of picture. Negative space on the entire LEFT half and along the LOWEST FIFTH must be near-black quiet peat-colour shadow, dark smoky forest haze, reserved for later game text. Hair streams rightward off the right edge. No in-image text, frames, logos or game UI. Detailed realistic hand-inked graphic novel painting, muted earth and flax colours. Preserve that woman's very precise face, sunken cheekbones, powerful hooked nose, unseeing pale milky eye, silver streak in black hair, her simple bronze horseshoe brooch with amber ends, pale aged burial linen and dark ochre diamond woven hem. Haunted and grimly regal. An anatomically natural long tongue emerges from deeply parted lips resting on her lower lip, slightly slimmer than in the reference, human at its base in a desaturated dried-rose colour, a longitudinal crease along its soft upper plane. Extend the single tongue to the LEFT for about 3/4 of a face width, narrowing rapidly into a very fine sharp thorn tip with a subtle upcurve. Visible shadow from the lips at its root. Keep clear negative space below the tongue and above the bead, no contact. Not a snake, no fork, no cord. Chiaroscuro, exquisite facial hatching and controlled highlights, the amber bead the only saturated detail. Do not make her younger, do not exaggerate her ears, no grin, no jewellery changes, no extra fingers or hand. Her expression is calmly appraising a life.",
+        "Polish this exact landscape fantasy portrait into a text-safe patron menu background. Keep the 1672 by 941 wide composition, same materials, pose, face, expression, white eye, perfectly attached human tongue tapering to a very sharp needle-like tip, raised hand and amber bead and bronze torc brooch. IMPORTANT local change: the bottom 20 percent spanning the entire width has to be extremely dark, gently blending down into utter black from about 65% picture height. Sink the lower robes, cuff, arm and shoulder at bottom right deep into near-black painterly smoky shadows, so that future lettering will be readable even on the right. Keep her face softly lit near the upper right, hand fully readable and bead bright. Nudge her and the hand together a little to the right, so the amber is just to the right of center, her head has modest clearance at the top, and the empty left half remains dark. Preserve the masterful weathered inks, faint warm sepia textures and lifelike anatomy. No letters, no UI, no bars, no borders."
+      ],
+      "cardRect": [
+        800,
+        0,
+        792,
+        792
+      ],
+      "sha256": "900532c2c225291cfc0f66b7d874f993c7c3a6b276bc0ea421054feae486c98f"
+    },
+    {
+      "file": "Masters/1-Watch.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        616,
+        616
+      ],
+      "sha256": "98ce90850215a56f686c80d87d8cf0b7b2f89b82a82f47a6ce467097b496a28c",
+      "prompt": "Edit only the costume on the FIRST image. Deliver the original square 2 by 2 grid of four portrait close-ups of the same grim medieval Baltic ferryman. The second image is fabric, identity and palette reference only. Keep the four portrait crops, ORIGINAL expressions and eye lines precisely: upper left looks sideways, upper right one lowered eyebrow and cynical disbelief, lower left shouting a warning turned more in profile, lower right eyes closed and head bowed in grief. Only change the dye and the woven trim of the red hood and wool shoulder mantle/cape. Use 02 WELD, a rich weathered mustard weld yellow ochre, gold on highlights, tawny umber in shadow, real damp faded wool, with one continuous broad dark petrol-teal woven band of SIMPLE EMPTY LOZENGES like a Baltic folk sash, each diamond has a plain gold centre. This clearly visible band goes around the hood opening and is repeated on the cape border, woven flat, following the folds. No swirls, no crosses or hooked or political symbols. Keep large areas of the cloth solid ochre. Preserve the same muted blue-green tunic, bronze ring clasp, face, asymmetrical heavy black horseshoe moustache, skin, serious expression, proportions, age, silhouette, rain, materials, background and dark gritty finely hatched Baltic graphic-novel painting style. No lettering or added objects. EXACT hood design from reference two across all four panels, the petrol-blue green trim with simple spaced hollow gold diamonds is IMPORTANT, and repeated on mantle below his bronze pin. Rain and wet heavy fabric texture. No props. Exactly square grid divided at the horizontal and vertical midpoints with no gutters, borders, titles or text. All four faces fully visible, equally sized square panels.",
+      "view": "Watch dialogue crop",
+      "notes": "Costume from 02 Weld. 616 px square from the new four-expression sheet."
+    },
+    {
+      "file": "Masters/2-Disbelief.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        616,
+        616
+      ],
+      "sha256": "02ba3c1fbac5594069fd6045993ac41ea9802514160a9a4f6977b6ea2196b128",
+      "prompt": "Edit only the costume on the FIRST image. Deliver the original square 2 by 2 grid of four portrait close-ups of the same grim medieval Baltic ferryman. The second image is fabric, identity and palette reference only. Keep the four portrait crops, ORIGINAL expressions and eye lines precisely: upper left looks sideways, upper right one lowered eyebrow and cynical disbelief, lower left shouting a warning turned more in profile, lower right eyes closed and head bowed in grief. Only change the dye and the woven trim of the red hood and wool shoulder mantle/cape. Use 02 WELD, a rich weathered mustard weld yellow ochre, gold on highlights, tawny umber in shadow, real damp faded wool, with one continuous broad dark petrol-teal woven band of SIMPLE EMPTY LOZENGES like a Baltic folk sash, each diamond has a plain gold centre. This clearly visible band goes around the hood opening and is repeated on the cape border, woven flat, following the folds. No swirls, no crosses or hooked or political symbols. Keep large areas of the cloth solid ochre. Preserve the same muted blue-green tunic, bronze ring clasp, face, asymmetrical heavy black horseshoe moustache, skin, serious expression, proportions, age, silhouette, rain, materials, background and dark gritty finely hatched Baltic graphic-novel painting style. No lettering or added objects. EXACT hood design from reference two across all four panels, the petrol-blue green trim with simple spaced hollow gold diamonds is IMPORTANT, and repeated on mantle below his bronze pin. Rain and wet heavy fabric texture. No props. Exactly square grid divided at the horizontal and vertical midpoints with no gutters, borders, titles or text. All four faces fully visible, equally sized square panels.",
+      "view": "Disbelief dialogue crop",
+      "notes": "Costume from 02 Weld. 616 px square from the new four-expression sheet."
+    },
+    {
+      "file": "Masters/3-Warning.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        616,
+        616
+      ],
+      "sha256": "773d801fcc10fe61dba71811c8e2ae32375d665b8f61de0e8093049c3843cadd",
+      "prompt": "Edit only the costume on the FIRST image. Deliver the original square 2 by 2 grid of four portrait close-ups of the same grim medieval Baltic ferryman. The second image is fabric, identity and palette reference only. Keep the four portrait crops, ORIGINAL expressions and eye lines precisely: upper left looks sideways, upper right one lowered eyebrow and cynical disbelief, lower left shouting a warning turned more in profile, lower right eyes closed and head bowed in grief. Only change the dye and the woven trim of the red hood and wool shoulder mantle/cape. Use 02 WELD, a rich weathered mustard weld yellow ochre, gold on highlights, tawny umber in shadow, real damp faded wool, with one continuous broad dark petrol-teal woven band of SIMPLE EMPTY LOZENGES like a Baltic folk sash, each diamond has a plain gold centre. This clearly visible band goes around the hood opening and is repeated on the cape border, woven flat, following the folds. No swirls, no crosses or hooked or political symbols. Keep large areas of the cloth solid ochre. Preserve the same muted blue-green tunic, bronze ring clasp, face, asymmetrical heavy black horseshoe moustache, skin, serious expression, proportions, age, silhouette, rain, materials, background and dark gritty finely hatched Baltic graphic-novel painting style. No lettering or added objects. EXACT hood design from reference two across all four panels, the petrol-blue green trim with simple spaced hollow gold diamonds is IMPORTANT, and repeated on mantle below his bronze pin. Rain and wet heavy fabric texture. No props. Exactly square grid divided at the horizontal and vertical midpoints with no gutters, borders, titles or text. All four faces fully visible, equally sized square panels.",
+      "view": "Warning dialogue crop",
+      "notes": "Costume from 02 Weld. 616 px square from the new four-expression sheet."
+    },
+    {
+      "file": "Masters/4-Grief.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        616,
+        616
+      ],
+      "sha256": "bcb5fac59cf2c0f4166b7f4646e12fdfb9d546bb00eb349214ad899db6ebdc4d",
+      "prompt": "Edit only the costume on the FIRST image. Deliver the original square 2 by 2 grid of four portrait close-ups of the same grim medieval Baltic ferryman. The second image is fabric, identity and palette reference only. Keep the four portrait crops, ORIGINAL expressions and eye lines precisely: upper left looks sideways, upper right one lowered eyebrow and cynical disbelief, lower left shouting a warning turned more in profile, lower right eyes closed and head bowed in grief. Only change the dye and the woven trim of the red hood and wool shoulder mantle/cape. Use 02 WELD, a rich weathered mustard weld yellow ochre, gold on highlights, tawny umber in shadow, real damp faded wool, with one continuous broad dark petrol-teal woven band of SIMPLE EMPTY LOZENGES like a Baltic folk sash, each diamond has a plain gold centre. This clearly visible band goes around the hood opening and is repeated on the cape border, woven flat, following the folds. No swirls, no crosses or hooked or political symbols. Keep large areas of the cloth solid ochre. Preserve the same muted blue-green tunic, bronze ring clasp, face, asymmetrical heavy black horseshoe moustache, skin, serious expression, proportions, age, silhouette, rain, materials, background and dark gritty finely hatched Baltic graphic-novel painting style. No lettering or added objects. EXACT hood design from reference two across all four panels, the petrol-blue green trim with simple spaced hollow gold diamonds is IMPORTANT, and repeated on mantle below his bronze pin. Rain and wet heavy fabric texture. No props. Exactly square grid divided at the horizontal and vertical midpoints with no gutters, borders, titles or text. All four faces fully visible, equally sized square panels.",
+      "view": "Grief dialogue crop",
+      "notes": "Costume from 02 Weld. 616 px square from the new four-expression sheet."
+    },
+    {
+      "file": "Masters/Skirgaila-Expressions.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "fd9f7a57885b424b7c1366e798bb86852298dcb8a15fdb88847e156fb3f342d9",
+      "prompt": "Edit only the costume on the FIRST image. Deliver the original square 2 by 2 grid of four portrait close-ups of the same grim medieval Baltic ferryman. The second image is fabric, identity and palette reference only. Keep the four portrait crops, ORIGINAL expressions and eye lines precisely: upper left looks sideways, upper right one lowered eyebrow and cynical disbelief, lower left shouting a warning turned more in profile, lower right eyes closed and head bowed in grief. Only change the dye and the woven trim of the red hood and wool shoulder mantle/cape. Use 02 WELD, a rich weathered mustard weld yellow ochre, gold on highlights, tawny umber in shadow, real damp faded wool, with one continuous broad dark petrol-teal woven band of SIMPLE EMPTY LOZENGES like a Baltic folk sash, each diamond has a plain gold centre. This clearly visible band goes around the hood opening and is repeated on the cape border, woven flat, following the folds. No swirls, no crosses or hooked or political symbols. Keep large areas of the cloth solid ochre. Preserve the same muted blue-green tunic, bronze ring clasp, face, asymmetrical heavy black horseshoe moustache, skin, serious expression, proportions, age, silhouette, rain, materials, background and dark gritty finely hatched Baltic graphic-novel painting style. No lettering or added objects. EXACT hood design from reference two across all four panels, the petrol-blue green trim with simple spaced hollow gold diamonds is IMPORTANT, and repeated on mantle below his bronze pin. Rain and wet heavy fabric texture. No props. Exactly square grid divided at the horizontal and vertical midpoints with no gutters, borders, titles or text. All four faces fully visible, equally sized square panels.",
+      "view": "Four expressions",
+      "notes": "Costume from 02 Weld. Preserve the painted proportions."
+    },
+    {
+      "file": "Masters/Skirgaila-Ford.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "3d30b800067b1110e8e2753dd0e297e75788606fd011aa995883f81843ec2a95",
+      "prompt": "Extremely faithful localized costume edit to the supplied wide Lithuanian ferryman Skirgaila painting. Preserve this exact 1672 by 941 landscape menu painting composition at 16:9, with the old ferry pole at the centre, right hand clasping it, coil of rope on right, tiny fire reflected in lake and unchanged expanse of moody dark river to the left. Only change the dye and the woven trim of the red hood and wool shoulder mantle/cape. Use 02 WELD, a rich weathered mustard weld yellow ochre, gold on highlights, tawny umber in shadow, real damp faded wool, with one continuous broad dark petrol-teal woven band of SIMPLE EMPTY LOZENGES like a Baltic folk sash, each diamond has a plain gold centre. This clearly visible band goes around the hood opening and is repeated on the cape border, woven flat, following the folds. No swirls, no crosses or hooked or political symbols. Keep large areas of the cloth solid ochre. Preserve the same muted blue-green tunic, bronze ring clasp, face, asymmetrical heavy black horseshoe moustache, skin, serious expression, proportions, age, silhouette, rain, materials, background and dark gritty finely hatched Baltic graphic-novel painting style. No lettering or added objects. Keep the rain and the hand and pole EXACTLY positioned as they are.",
+      "view": "Menu at the ford",
+      "notes": "Costume from 02 Weld. Use for the 03-Skirgaila menu slot."
+    },
+    {
+      "file": "Masters/Skirgaila-Front-T.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "483ea17e2ca53ba4ea2d76baf06c4648ede628de8dc2cca226ffbf5fc05ec033",
+      "prompt": "Costume continuity for a model sheet. Return the FIRST painting, strictly in the same square full-body, straight-on symmetrical T-POSE, arms perfectly horizontal palms down, open relaxed fingertips FULLY visible, both boots entirely visible with small margins. No weapon, no props in hands. Replace the first image's red cloak and hood with exactly the pattern and dye of the second image, with the same dark petrol teal edge band with evenly spaced hollow gold diamonds on the hood and across front edge of the mantle. Only change the dye and the woven trim of the red hood and wool shoulder mantle/cape. Use 02 WELD, a rich weathered mustard weld yellow ochre, gold on highlights, tawny umber in shadow, real damp faded wool, with one continuous broad dark petrol-teal woven band of SIMPLE EMPTY LOZENGES like a Baltic folk sash, each diamond has a plain gold centre. This clearly visible band goes around the hood opening and is repeated on the cape border, woven flat, following the folds. No swirls, no crosses or hooked or political symbols. Keep large areas of the cloth solid ochre. Preserve the same muted blue-green tunic, bronze ring clasp, face, asymmetrical heavy black horseshoe moustache, skin, serious expression, proportions, age, silhouette, rain, materials, background and dark gritty finely hatched Baltic graphic-novel painting style. No lettering or added objects. Keep the first picture's coil of rope on viewer right, leather satchel on viewer left, belt and sheathed knife. No pole. Transparent background isolated cutout, no vignette or floor shadow. Full body and all fingertips within the square image.",
+      "view": "Front T-pose",
+      "notes": "Costume from 02 Weld. Preserve the painted proportions."
+    },
+    {
+      "file": "Masters/Skirgaila-Idle.png",
+      "subject": "Ferryman Skirgaila",
+      "status": "PROPOSED",
+      "size": [
+        1024,
+        1536
+      ],
+      "sha256": "16a645a2fdb228a71d18ba994992fa0a6e9a61c1a9ff8a304213630d4a230512",
+      "prompt": "Use the first image as the base, second as the precise design for the updated cloth. Deliver the first full-length standing figure, isolated on transparent alpha, vertical 1024 × 1536 portrait. Preserve full character and both feet, all fingers and the whole long slender ash ferry pole from narrow flattened blade to blunt shoe with a few transparent pixels at either end. Pose and props exactly as in the first. Only change the dye and the woven trim of the red hood and wool shoulder mantle/cape. Use 02 WELD, a rich weathered mustard weld yellow ochre, gold on highlights, tawny umber in shadow, real damp faded wool, with one continuous broad dark petrol-teal woven band of SIMPLE EMPTY LOZENGES like a Baltic folk sash, each diamond has a plain gold centre. This clearly visible band goes around the hood opening and is repeated on the cape border, woven flat, following the folds. No swirls, no crosses or hooked or political symbols. Keep large areas of the cloth solid ochre. Preserve the same muted blue-green tunic, bronze ring clasp, face, asymmetrical heavy black horseshoe moustache, skin, serious expression, proportions, age, silhouette, rain, materials, background and dark gritty finely hatched Baltic graphic-novel painting style. No lettering or added objects. Narrow golden diamonds woven into a dark teal border as in image two. Same position of coiled rope on viewer right under hand, other hand firmly holding the pole on viewer left, leather satchel on viewer left hip, sheathed knife, belt and leg wraps stay as original. The pole is a long ferryman's punting pole with a slender flared wood end, no spear or metal axe head. No shield. Honest, dirty, hatched with original ink black contour and skin detail. Transparent background, no scenery, no shadows outside the figure, no vignette.",
+      "view": "Full figure with ferry pole",
+      "notes": "Costume from 02 Weld. Preserve the painted proportions."
+    }
+  ]
+}

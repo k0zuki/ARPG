@@ -9,11 +9,15 @@ public sealed partial class Run
         [[3,3,1,1,2],[3,4,1,2,5],[3,3,1,2,6]]];
     Random deck = null!; bool visit;
     int nextPush, nextBearer, dark;
+    // How many spirits this haunting brings, how many of them have come, when the next one comes and from which side.
+    int haunts, came, nextSpirit;
+    float whence;
     // Minutes since the road began. The crowd keeps growing from one fight to the next.
     public int Minute => Room * T.Duration / 60 + Tick / 3600;
     int CrowdLimit => T.Crowd.Limit + T.Crowd.LimitPerMinute * Minute;
     void Pressure()
     {
+        Drift();
         if (Tick < nextPush && Tick < nextBearer) return;
         Nav.Fill(P);
         if (Tick >= nextBearer)
@@ -56,20 +60,24 @@ public sealed partial class Run
     }
     // Spirits steam away at dawn, so none come in the last hour of the night.
     bool Haunted => Night && (Hour >= T.Encounters.NightStart || Hour < T.Encounters.NightEnd - 1);
-    // All of them come from one side. Only one wraith walks at a time, or its echoes could not be read.
+    // Spirits do not march. They come one after another over half a minute, each from another side.
     void Haunt()
     {
-        int count = Math.Max(T.Night.Group, Math.Min(T.Night.Count(Minute), CrowdLimit - Mobs.Count));
-        float side = deck.NextSingle() * MathF.Tau;
-        for (int i = 0; i < count; i++)
-        {
-            int kind = i == 0 && !Mobs.Any(e => e.Role == "wraith") ? 18 : 19 + i % 3;
-            Vector2 v = Nav.Spawn(P, side + (i - count / 2) * .13f, 20 + i % 2 * 2);
-            for (int j = 0; j < 4 && Mobs.Any(e => Dist(e.P, v) < .9f); j++) v = Nav.Spawn(P, side + (i % 2 == 0 ? j : -j) * .4f, 21 + j);
-            Spawn(B.Enemies[kind], v);
-        }
+        haunts = T.Night.Count(Minute); came = 0; nextSpirit = Tick; whence = deck.NextSingle() * MathF.Tau;
         nextPush = Math.Max(nextPush, Tick + Frames(T.Night.QuietSeconds));
         Notify("Night spirits   /   Approaching"); Cue("arc");
+    }
+    // Only one wraith walks at a time, or its echoes could not be read.
+    void Drift()
+    {
+        if (came >= haunts || Tick < nextSpirit) return;
+        if (!Haunted) { haunts = 0; return; }
+        if (Mobs.Count >= CrowdLimit + T.Night.Group) { nextSpirit = Tick + 60; return; }
+        Nav.Fill(P);
+        int kind = came == 0 && !Mobs.Any(e => e.Role == "wraith") ? 18 : 19 + came % 3;
+        Spawn(B.Enemies[kind], Nav.Spawn(P, whence, 20 + deck.NextSingle() * 3));
+        came++; whence += 1.9f + deck.NextSingle();
+        nextSpirit = Tick + Round(Frames(T.Night.SpreadSeconds) / (double)haunts * (.6 + .8 * deck.NextDouble()));
     }
     void Patrol(int sec)
     {

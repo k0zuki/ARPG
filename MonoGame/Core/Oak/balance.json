@@ -176,6 +176,7 @@
       "every": 4,
       "group": 4,
       "groupPerMinute": 0.5,
+      "spreadSeconds": 30,
       "quietSeconds": 9,
       "hp": 2.6,
       "hpPerMinute": 0.25,

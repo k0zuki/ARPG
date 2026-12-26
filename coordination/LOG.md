@@ -5,6 +5,7 @@ Newest first. What was done, how it was checked, what is still open.
 ## 2026-12-27 · Claude · Second feedback on playtest 04
 
 - **Night spirits (60):** about three times their old health in the first night and five times in the second, half again as much damage, half the stagger. Fewer come at once: 8 to 10 in the second night instead of 13 to 15. Their warning is drawn during the whole wind-up, and the blow lights up the ground it strikes. They are worth more experience.
+- **Spirits spread out (63):** they come one by one over about half a minute, each from another side, instead of in one bunch.
 - **Trees and huts (61):** what stands in front of an enemy covers part of him. Health bars, marks and warnings stay on top. The hero is covered much less. A tree no longer fades because an enemy is behind it.
 - **Acorns and amber (62):** four sizes each, by value. The new drawings are in order A-003. Until they arrive, heaps of the old ones serve as stand-ins.
 - **Not checked:** nothing has been built or run. How the covering looks, and what it costs in speed in a large crowd, must be seen on a screen.

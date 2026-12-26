@@ -85,5 +85,6 @@ New decisions go here, with a number, a date and a reason. The 27 rows above cou
 | 60 | 2026-12-27 | Night spirits hit harder and survive much longer than soldiers. | The director: "they melt like regular units and you can't really see their attacks most of the time so they carry no weight/no fear". The numbers are Claude's choice. |
 | 61 | 2026-12-27 | Trees, huts and other things on the map also cover the enemies behind them in part, not only the hero. | The director: "enemy units behind map features should also be obscured somewhat, not only the player sprite". Such things now fade only for the hero, no longer for enemies. |
 | 62 | 2026-12-27 | Acorns and amber look bigger or different when they are worth more. | The director: "variations of amber depending on amount, and bigger/different acorns if they are dropped by stronger/bigger units and have more xp value". The four steps are Claude's choice. |
+| 63 | 2026-12-27 | Night spirits come spread out in time and place, not in one bunch. It replaces the wave in decision 48. | The director: "night spirits also seem to spawn in one bunch together instead of spread out both in time and placement". One by one over half a minute is Claude's choice. |
 
 The [open questions](OPEN_QUESTIONS.md) distinguish choices still under discussion from the decisions above.

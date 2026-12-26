@@ -220,7 +220,7 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 | PROPOSED | Banner | Radius 7. Soldiers of his own order inside it move 25% faster and take half the stagger | Keeps 5.5–7 tiles away while he has followers. Driven soldiers carry a small pennon. |
 | PROPOSED | Priest | Circle of 4.5 tiles, Teutonic 6. It opens in 1 s, then heals twice a second, 3 health each time, Teutonic 2. A broken prayer cannot begin again for 4 s | He kneels as soon as a wounded soldier of his Order is inside, and stays there. Any hit by a weapon breaks the prayer, also stagger and ice. Burning, poison and bleeding do not. Two circles on one soldier do not add up. Without wounded soldiers he uses rebuke. |
 | PROPOSED | Command | 10-tile command radius, 135 ticks of orders, 1.32× ordered movement | Banner, marshal or master can order allies on release. The master has a broad sweep and boss stun rules. |
-| PROPOSED | Night spirits | 20:00–05:00, the last wave before 04:00. The first patrol in the dark and every fourth after it is a wave of spirits alone: 4, and one more every second minute. All from one side, at most one wraith at a time | Heavy, not many (60): see [their numbers](#night-spirits-in-numbers--proposed). Soldiers’ reinforcements hold back for 9 s. Wraith echoes, vėlė hem, kaukas bound and žaltys lunge. These units leave at dawn in the test. |
+| PROPOSED | Night spirits | 20:00–05:00, the last wave before 04:00. The first patrol in the dark and every fourth after it brings spirits instead of soldiers: 4, and one more every second minute. They come one by one over about 30 s, each from another side (63), at most one wraith at a time | Heavy, not many (60): see [their numbers](#night-spirits-in-numbers--proposed). Soldiers’ reinforcements hold back for 9 s. Wraith echoes, vėlė hem, kaukas bound and žaltys lunge. These units leave at dawn in the test. |
 | PROPOSED | Plague visitors | 3% roll per fight. At most one visit, first eligible patrol from 45 s. | The Sheet Keeper lays a strip. The Grain Widow plants sequential patches. Sickness applies on contact. |
 
 ## 5 · Combat, skills and supports · PROPOSED
@@ -789,7 +789,7 @@ Room multipliers stack with unit base values. Bonus weapon power is measured aga
 
 ### The long fight · PROPOSED
 
-One unbroken fight of 900 s at the Split Oak (decision 41). The numbers are in `trial.long` of [balance.json](../MonoGame/Core/Oak/balance.json). The first 200 s use the arrivals above, without the commander. After that a patrol comes every 9 s, the last one at 884 s. Two nights fall, at 80–260 s and 560–740 s. In the dark every fourth patrol is a wave of spirits alone (48): 4 to 6 of them in the first night, 8 to 10 in the second. The numbers are in `trial.night`. The Linen dressing can be offered once, from 4:00.
+One unbroken fight of 900 s at the Split Oak (decision 41). The numbers are in `trial.long` of [balance.json](../MonoGame/Core/Oak/balance.json). The first 200 s use the arrivals above, without the commander. After that a patrol comes every 9 s, the last one at 884 s. Two nights fall, at 80–260 s and 560–740 s. In the dark every fourth patrol brings spirits instead of soldiers, spread over about 30 s and from all sides (63): 4 to 6 of them in the first night, 8 to 10 in the second. The numbers are in `trial.night`. The Linen dressing can be offered once, from 4:00.
 
 | Status | From | HP × | Enemy hit × | Teutonic draw |
 |---|---|---|---|---|
@@ -816,7 +816,8 @@ That they are heavy is APPROVED (60). The numbers are not. They are in `trial.ni
 | PROPOSED | Health | × 2.6, and 0.25 more each minute | × 3.0 | × 5.1 |
 | PROPOSED | Damage | × 1.5, and 0.03 more each minute | × 1.55 | × 1.8 |
 | PROPOSED | Stagger | They feel half of it | | |
-| PROPOSED | Number in a wave | 4, and one more every second minute | 4 | 9 |
+| PROPOSED | Number in one haunting | 4, and one more every second minute | 4 | 9 |
+| PROPOSED | Time between two of them | 30 s shared among them, 40% more or less by chance | about 7 s | about 3 s |
 
 A spirit fixes its aim at once, so its warning is drawn during the whole wind-up. The blow then fills exactly the ground it strikes. The edges of the screen darken while a spirit is within 16 tiles.
 

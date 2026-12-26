@@ -31,9 +31,9 @@ public record Crowd(int Group, int GroupPerMinute, int PatrolPerMinute, int Paus
 // The long fight: one place, no rests. Its phases share the time equally. Commands bring a named enemy at a fixed second.
 public record Command(int Second, string Enemy);
 public record LongFight(int Duration, int ArrivalEvery, Stage[] Phases, Command[] Commands);
-// In the dark every so many patrols is a wave of spirits alone. Soldiers' reinforcements then hold back for a moment.
+// In the dark spirits come in place of every so many patrols, one by one over SpreadSeconds and from all sides. Soldiers' reinforcements hold back at first.
 // Spirits are few and heavy: Hp and Hit are shares of their own values in the list of enemies and grow with each minute. Stagger is the share of it that they feel.
-public record Dark(int Every, int Group, double GroupPerMinute, double QuietSeconds, double Hp, double HpPerMinute, double Hit, double HitPerMinute, double Stagger)
+public record Dark(int Every, int Group, double GroupPerMinute, double SpreadSeconds, double QuietSeconds, double Hp, double HpPerMinute, double Hit, double HitPerMinute, double Stagger)
 {
     public int Count(int minute) => Group + (int)(GroupPerMinute * minute);
 }

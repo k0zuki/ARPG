@@ -248,24 +248,48 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 | PROPOSED | Slow | 25% cap, 2 s protection on expiry | Stronger values can replace weaker ones. Dash distance stays fixed. |
 | PROPOSED | Sickness | 6 s, healing ×0.7, 1% maximum HP at 2, 4, 6 s | Sickness ticks leave at least one HP. |
 
-### Active skills · PROPOSED
+### The weapons in numbers · PROPOSED
 
-The numbers are base damage packets with a nominal weapon power of one. Period is in seconds before attack speed and link adjustments. A hero starts with their own active. Additional actives cost a slot and require a weapon drop in a normal run. The older design’s percentage coefficients remain in the full systems manuscript.
+Taken from [balance.json](../MonoGame/Core/Oak/balance.json), where the damage, speed, reach, size, targets, stagger, pushes, durations and limits can be changed. The types are in [rules.json](../MonoGame/Core/Oak/rules.json), and they decide [which supports fit](#which-weapon-takes-which-support).
 
-| Status | Skill | ID | Form | Starting facts | Raw | Type | Period | Stagger | Action |
+| Weapon | Types | Damage | Kind of damage | Every (s) | Per second, one enemy | Reach (tiles) | Hits | Stagger | Also |
 |---|---|---|---|---|---|---|---|---|---|
-| PROPOSED | Sutartinė | song | wave, area | spirit, crossing | 60 | spirit | 3 | 0 | Travel at 4 tiles/s to 7.5 tiles before area modifiers. From level 2 the answer starts at the new position after 1 s. Crossing two voices staggers. |
-| PROPOSED | Hammer Blow | hammer | melee, area, impact | physical | 120 | physical | 2 | 45 | Slam a 100° arc 3 tiles toward the nearest foe. Add 45 stagger. A collision, heavy blow or second skill can complete the stun. |
-| PROPOSED | Boat Pole Sweep | sweep | melee, area, impact | physical, push, stun | 85 | physical | 1.6 | 0 | Face the densest pack within 4 tiles. Sweep 160°, shove 3 tiles. A wall or body collision inflicts 40 physical per mass and 60 stagger. |
-| PROPOSED | Aukuras | altar | zone, area | fire, burn | 32 | fire | 4 | 0 | Set a fire under the nearest pack for 5 s. Radius 3, hit once per second and burn. Two fires maximum. Overlap refreshes burn. |
-| PROPOSED | Angry Swarm | swarm | minion | physical, poison | 20 | physical | 3 | 0 | Send three bees after the nearest marked foe, otherwise the nearest. Each stings once per second for 4 s and poisons. Six living bees per skill. |
-| PROPOSED | Spear Thrust | spear | melee, impact, line | physical, impale | 95 | physical | 1.3 | 35 | Thrust 5 tiles through three enemies in your last movement direction. Add 35 stagger and one impale each. Aim at nearest if stationary. |
-| PROPOSED | Omens | omen | hex, area | spirit, curse, mark | 58 | spirit | 2.7 | 0 | Mark and curse the strongest foe within 10 tiles and two neighbours. Their next direct hit taken within 4 s deals 30 extra spirit damage once. |
-| PROPOSED | Hunting Bow | bow | projectile, line | physical | 90 | physical | 1.9 | 0 | Shoot the closest marked foe within 15 tiles, otherwise the nearest. Consume a mark for 50% more damage. Stops at the first body. |
-| PROPOSED | Evil Eye | eye | hex | spirit, curse, poison | 76 | spirit | 1.8 | 0 | Curse and poison the highest-health enemy within 9 tiles. If it dies cursed, pass one curse to two nearby foes once. |
-| PROPOSED | Pitchfork | fork | melee, line, impact | physical, push, stun | 65 | physical | 1.1 | 0 | Jab a 3-tile line at the nearest enemy. The outer tines push one neighbour each by 2 tiles. The centre hit doubles against pinned foes. |
-| PROPOSED | Rain Jar | jar | projectile, area, zone | physical, wet | 35 | physical | 3.2 | 0 | Throw at a group within 10 tiles. Shatter on impact, leaving a radius 3 puddle for 4 s. The splash wets before damage. |
-| PROPOSED | Wake Drum | drum | wave, area, impact | spirit, crossing, stun | 45 | spirit | 3 | 36 | Two fronts a second apart can cross at level 1. Each adds 36 stagger before other effects. |
+| **Hammer Blow** | melee, area, impact | 120 | physical | 2 | 60 | 3 | All in a 100° arc | 45 | — |
+| **Boat Pole Sweep** | melee, area, impact | 85 | physical | 1.6 | 53 | 4 | All in a 160° arc | 0 | Pushes 3 tiles |
+| **Spear Thrust** | melee, impact, line, sharp | 95 | physical | 1.3 | 73 | 5 | Up to 3 in a line 1.4 wide | 35 | 1 impale: 30 more damage on the next hit |
+| **Pitchfork** | melee, line, impact, sharp | 65 | physical | 1.1 | 59 | 3 | Up to 3 in a line 3.1 wide | 0 | Pushes the outer enemies 2 tiles. Double damage to pinned enemies |
+| **Hunting Bow** | projectile, line, sharp | 90 | physical | 1.9 | 47 | 15 | 1 | 0 | 50% more damage to marked enemies |
+| **Rain Jar** | projectile, area, zone | 35 | physical | 3.2 | 11 | 10 | All within 3 | 0 | Wets. Puddle for 4 s |
+| **Angry Swarm** | minion, sharp | 20 | physical | 3 | 80 | 12 | 1 per bee | 0 | Poison. 3 bees for 4 s, one sting a second each, at most 6 alive |
+| **Sutartinė** | wave, area | 60 | spirit | 3 | 32 | 7.5 | All the ring reaches | 0 | Answer after 1 s with 60% damage, from level 2. Crossing rings stun |
+| **Wake Drum** | wave, area, impact | 45 | spirit | 3 | 24 | 7.5 | All the rings reach | 36 | Answer after 1 s with 60% damage, from level 1. Crossing rings stun |
+| **Omens** | hex, area | 58 | spirit | 2.7 | 21 | 10 | 3, the others within 3.8 | 0 | Marks and curses. The next hit within 4 s deals 30 more |
+| **Evil Eye** | hex | 76 | spirit | 1.8 | 42 | 9 | 1 | 0 | Curses and poisons |
+| **Aukuras** | zone, area | 32 | fire | 4 | 40 | 10 | All within 3 | 0 | Burns. Fire for 5 s, one hit a second, at most 2 fires |
+
+- *Per second, one enemy* is calculated: no armour, no upgrades, every blow lands. It leaves out poison, burning, impales, marks and Omens' extra 30. Sutartinė, drum: call and answer together. Bees and fire: everything one use can deal in its whole life.
+- *Stagger*: at 100 a normal enemy is stunned for 1.2 s. Smaller values add up, but fade after a second without a hit.
+- Arrows and jars fly 19.5 tiles a second, rings spread at 4.
+- Area bonuses make the reach of hammer, pole, Sutartinė and drum longer, thrusts wider, and jar, fire and Omens larger.
+
+### What each weapon does · PROPOSED
+
+A hero starts with their own weapon. Each further one takes a slot and needs a weapon drop in a normal run. The older design's percentages remain in the full systems manuscript.
+
+| Status | Weapon | ID | Starting facts | Action |
+|---|---|---|---|---|
+| PROPOSED | Hammer Blow | hammer | physical | Slam a 100° arc 3 tiles toward the nearest foe. Add 45 stagger. A collision, heavy blow or second skill can complete the stun. |
+| PROPOSED | Boat Pole Sweep | sweep | physical, push, stun | Face the densest pack within 4 tiles. Sweep 160°, shove 3 tiles. A wall or body collision inflicts 40 physical per mass and 60 stagger. |
+| PROPOSED | Spear Thrust | spear | physical, impale | Thrust 5 tiles through three enemies in your last movement direction. Add 35 stagger and one impale each. Aim at nearest if stationary. |
+| PROPOSED | Pitchfork | fork | physical, push, stun | Jab a 3-tile line at the nearest enemy. The outer tines push one neighbour each by 2 tiles. The centre hit doubles against pinned foes. |
+| PROPOSED | Hunting Bow | bow | physical | Shoot the closest marked foe within 15 tiles, otherwise the nearest. Consume a mark for 50% more damage. Stops at the first body. |
+| PROPOSED | Rain Jar | jar | physical, wet | Throw at a group within 10 tiles. Shatter on impact, leaving a radius 3 puddle for 4 s. The splash wets before damage. |
+| PROPOSED | Angry Swarm | swarm | physical, poison | Send three bees after the nearest marked foe, otherwise the nearest. Each stings once per second for 4 s and poisons. Six living bees per skill. |
+| PROPOSED | Sutartinė | song | spirit, crossing | Travel at 4 tiles/s to 7.5 tiles before area modifiers. From level 2 the answer starts at the new position after 1 s. Crossing two voices staggers. |
+| PROPOSED | Wake Drum | drum | spirit, crossing, stun | Two fronts a second apart can cross at level 1. Each adds 36 stagger before other effects. |
+| PROPOSED | Omens | omen | spirit, curse, mark | Mark and curse the strongest foe within 10 tiles and two neighbours. Their next direct hit taken within 4 s deals 30 extra spirit damage once. |
+| PROPOSED | Evil Eye | eye | spirit, curse, poison | Curse and poison the highest-health enemy within 9 tiles. If it dies cursed, pass one curse to two nearby foes once. |
+| PROPOSED | Aukuras | altar | fire, burn | Set a fire under the nearest pack for 5 s. Radius 3, hit once per second and burn. Two fires maximum. Overlap refreshes burn. |
 
 ### Vaidilutė · PROPOSED
 
@@ -297,19 +321,38 @@ A real enemy death within four tiles of a ritual fire can award Auka once. A mas
 
 ### All support links · PROPOSED
 
-Four active slots, five support slots per active, one copy per support across the character. A support accepts a matching form or a wildcard. Unprefixed requirements apply to the host skill. A plus prefix means any valid source in the build. Exclusive groups apply on a single skill, except the element group: a build converts damage only once (APPROVED, 42). A weapon never brings both water and fire. Homing and Orbit exclude each other. Brood Comb is not offered where the number of bees is fixed at one or two. Red Thread needs a bow, bees or Homing. Vaidilutė’s song counts as a curse from level 5. Conversion changes physical eligibility. The resolver adds granted facts until no more can be established. A proposed move must keep every existing link legal. A draft can offer at most two supports alongside run traits or treatment. The compatibility CSV records the older planner’s neutral test and cannot predict every live keystone or character case.
+Four active slots, five support slots per active, one copy per support across the character. A support asks for a kind of weapon, and no support fits every weapon (APPROVED, 55). One of the listed kinds is enough. "Projectile and sharp" asks for both at once. *Sharp* means it pierces the body: the spear, the pitchfork, arrows and stings. Unprefixed requirements apply to the host skill. A plus prefix means any valid source in the build. Exclusive groups apply on a single skill, except the element group: a build converts damage only once (APPROVED, 42). A weapon never brings both water and fire. Homing and Orbit exclude each other. Brood Comb is not offered where the number of bees is fixed at one or two. Red Thread needs a bow, bees or Homing. Vaidilutė’s song counts as a curse from level 5. Conversion changes physical eligibility. The resolver adds granted facts until no more can be established. A proposed move must keep every existing link legal. A draft can offer at most two supports alongside run traits or treatment. The compatibility CSV records the older planner’s neutral test and cannot predict every live keystone or character case.
+
+#### Which weapon takes which support
+
+The list belongs to each weapon, and every offer names the weapon it is for (APPROVED, 55). Which support is on which list is Claude's PROPOSED choice. *Later* means that the build must first bring what the support needs: a stun, broken armour, lightning, a curse, or a weapon that uses marks. The tree can open more: Wrong Choir gives the wave supports to impact weapons, The Wrong Rod the projectile supports to a swarm, Last Rites the impact supports to a swarm.
+
+| Weapon | In all | Can come at once | Can come later |
+|---|---|---|---|
+| **Hammer Blow** | 19 | Aftershock, Heavy Impact, Battering Ram, Raincaller, Perkūnas’ Favour, Winter Debt, Open Ground, Narrow Gate, Walking Coals, Blood Price, Flint, Hasty Hands | Fracture, Shrapnel, Echo, Conduction, Overcharge, Discharge, Buried Bell |
+| **Boat Pole Sweep** | 19 | Aftershock, Heavy Impact, Fracture, Battering Ram, Raincaller, Perkūnas’ Favour, Winter Debt, Open Ground, Narrow Gate, Walking Coals, Blood Price, Flint, Hasty Hands | Shrapnel, Echo, Conduction, Overcharge, Discharge, Buried Bell |
+| **Spear Thrust** | 19 | Aftershock, Heavy Impact, Battering Ram, Iron Tines, Raincaller, Perkūnas’ Favour, Winter Debt, Walking Coals, Blood Price, Serration, Flint, Hasty Hands | Fracture, Shrapnel, Echo, Conduction, Overcharge, Discharge, Buried Bell |
+| **Pitchfork** | 19 | Aftershock, Heavy Impact, Fracture, Battering Ram, Iron Tines, Raincaller, Perkūnas’ Favour, Winter Debt, Walking Coals, Blood Price, Serration, Flint, Hasty Hands | Shrapnel, Echo, Conduction, Overcharge, Discharge, Buried Bell |
+| **Hunting Bow** | 19 | Split Shot, Pierce, Chain, Orbit, Homing, Volley, Barbed Return, Iron Tines, Perkūnas’ Favour, Winter Debt, Blood Price, Serration, Red Thread, Flint, Hasty Hands | Echo, Conduction, Overcharge, Discharge |
+| **Rain Jar** | 19 | Split Shot, Orbit, Homing, Volley, Perkūnas’ Favour, Winter Debt, Ilgesys, Tyla, Open Ground, Narrow Gate, Blood Price, Flint, Hasty Hands | Echo, Conduction, Overcharge, Discharge, Last Word, Red Thread |
+| **Angry Swarm** | 12 | Homing, Perkūnas’ Favour, Winter Debt, Brood Comb, Burning Wax, Living Tithe, Black Honey, Hasty Hands | Conduction, Overcharge, Discharge, Inheritance |
+| **Sutartinė** | 12 | Raincaller, Perkūnija, Aidas, Darnumas, Ilgesys, Disonansas, Vėlių choras, Tyla, Open Ground, Narrow Gate | Last Word, Red Thread |
+| **Wake Drum** | 18 | Aftershock, Heavy Impact, Fracture, Raincaller, Perkūnija, Aidas, Darnumas, Ilgesys, Disonansas, Vėlių choras, Tyla, Open Ground, Narrow Gate | Shrapnel, Echo, Buried Bell, Last Word, Red Thread |
+| **Omens** | 9 | Ilgesys, Tyla, Open Ground, Narrow Gate, Blood Price, Black Honey, Last Word, Hasty Hands | Red Thread |
+| **Evil Eye** | 7 | Ilgesys, Tyla, Blood Price, Black Honey, Last Word, Hasty Hands | Red Thread |
+| **Aukuras** | 7 | Ilgesys, Tyla, Open Ground, Narrow Gate, Walking Coals, Blood Price | Last Word |
 
 #### Flight · PROPOSED
 
 | Status | Support | ID | Fits | Requires | Grants | Exclusive group | Effect | Cost or tradeoff |
 |---|---|---|---|---|---|---|---|---|
 | PROPOSED | Split Shot | split | projectile | — | — | path | Split on the first hit into two 55% shots at fresh targets. | 20% less damage. The original shot ends there. |
-| PROPOSED | Pierce | pierce | projectile | — | — | path | Pass through three more bodies. | 15% less damage, and 15% less again per body crossed. |
-| PROPOSED | Chain | chain | projectile | — | — | path | Bounce twice to new foes within 5 tiles. | 20% less damage. Each jump retains 70% of the previous hit. |
+| PROPOSED | Pierce | pierce | projectile and sharp | — | — | path | Pass through three more bodies. | 15% less damage, and 15% less again per body crossed. |
+| PROPOSED | Chain | chain | projectile and sharp | — | — | path | Bounce twice to new foes within 5 tiles. | 20% less damage. Each jump retains 70% of the previous hit. |
 | PROPOSED | Orbit | orbit | projectile | — | — | path | Circle the caster at radius 3 for 2 s, hitting each target once. | Lose straight flight. |
 | PROPOSED | Homing | homing | projectile, minion | — | — | — | Seek marked enemies first and bend toward them each tick. | 20% slower flight or pursuit. |
 | PROPOSED | Volley | volley | projectile | — | — | — | Launch two extra shots at ±18°. One direct hit per target per volley. | Each shot deals 60%. |
-| PROPOSED | Barbed Return | return | projectile | — | — | path | Retrace flight once after expiry. Return hits for 50% and pins for 1 s. | Outward shots deal 15% less. |
+| PROPOSED | Barbed Return | return | projectile and sharp | — | — | path | Retrace flight once after expiry. Return hits for 50% and pins for 1 s. | Outward shots deal 15% less. |
 
 #### Impact · PROPOSED
 
@@ -318,21 +361,21 @@ Four active slots, five support slots per active, one copy per support across th
 | PROPOSED | Aftershock | after | impact | — | aftershock | — | Repeat the footprint at its original location after 0.6 s for 60% damage and stagger. | 10% longer interval. |
 | PROPOSED | Heavy Impact | heavy | impact | — | stun | — | Add 60 stagger to the initial blow. Reaching 100 stuns immediately. | 25% longer interval. |
 | PROPOSED | Fracture | fracture | impact | +stun | break | — | Against a stunned target, remove its remaining armour after damage. A positive-to-zero change counts once. | 10% less hit damage. |
-| PROPOSED | Shrapnel | shards | * | break | fragment | — | On breaking armour fire three physical shards at nearby foes, each at 35% power. | Lose 15% direct damage. |
-| PROPOSED | Echo | echo | * | fragment | — | — | Repeat each secondary projectile once after 0.25 s at 60% of its power. | Original fragments deal 15% less. |
-| PROPOSED | Battering Ram | ram | impact | — | push, stun | — | Push 3 extra tiles. Body and wall impacts add 60 stagger and 40 physical per mass once. | 20% less direct damage. |
-| PROPOSED | Iron Tines | skewer | melee, projectile | physical | impale | — | Lodge an extra impale on hit. The next other direct hit rips it free. | 10% less direct damage. |
+| PROPOSED | Shrapnel | shards | impact | break | fragment | — | On breaking armour fire three physical shards at nearby foes, each at 35% power. | Lose 15% direct damage. |
+| PROPOSED | Echo | echo | impact, projectile | fragment | — | — | Repeat each secondary projectile once after 0.25 s at 60% of its power. | Original fragments deal 15% less. |
+| PROPOSED | Battering Ram | ram | melee | — | push, stun | — | Push 3 extra tiles. Body and wall impacts add 60 stagger and 40 physical per mass once. | 20% less direct damage. |
+| PROPOSED | Iron Tines | skewer | melee and sharp, projectile and sharp | physical | impale | — | Lodge an extra impale on hit. The next other direct hit rips it free. | 10% less direct damage. |
 
 #### Storm · PROPOSED
 
 | Status | Support | ID | Fits | Requires | Grants | Exclusive group | Effect | Cost or tradeoff |
 |---|---|---|---|---|---|---|---|---|
-| PROPOSED | Raincaller | rain | area | — | wet | — | Rain falls on the target. Everyone in the footprint is wet before the hit. It leaves no puddle. | 15% less hit damage. |
-| PROPOSED | Perkūnas’ Favour | bolt | * | physical | lightning, shock | element | Convert all base physical damage to lightning. Lightning hits shock. | Lose physical-only effects. |
-| PROPOSED | Conduction | conduct | * | lightning, +wet | — | — | On first wet hit per cast, jump to up to three other wet targets within 5 tiles of the last. Each arc hits for 45% and shocks. | 15% less hit damage. |
-| PROPOSED | Overcharge | charge | * | lightning | charge | — | On shocking grant one charge per target per cast, up to three. Includes arcs. | Shock expires 1 s sooner. |
-| PROPOSED | Discharge | release | * | charge | — | — | At three charges consume them and burst for 150% lightning in radius 3. Cannot charge. | 10% longer interval. |
-| PROPOSED | Winter Debt | frost | * | physical | cold | element | Convert base physical to cold. Freeze wet infantry for 1 s. | Lose physical-only effects. |
+| PROPOSED | Raincaller | rain | wave, impact | — | wet | — | Rain falls on the target. Everyone in the footprint is wet before the hit. It leaves no puddle. | 15% less hit damage. |
+| PROPOSED | Perkūnas’ Favour | bolt | melee, projectile, minion | physical | lightning, shock | element | Convert all base physical damage to lightning. Lightning hits shock. | Lose physical-only effects. |
+| PROPOSED | Conduction | conduct | melee, projectile, minion | lightning, +wet | — | — | On first wet hit per cast, jump to up to three other wet targets within 5 tiles of the last. Each arc hits for 45% and shocks. | 15% less hit damage. |
+| PROPOSED | Overcharge | charge | melee, projectile, minion | lightning | charge | — | On shocking grant one charge per target per cast, up to three. Includes arcs. | Shock expires 1 s sooner. |
+| PROPOSED | Discharge | release | melee, projectile, minion | charge | — | — | At three charges consume them and burst for 150% lightning in radius 3. Cannot charge. | 10% longer interval. |
+| PROPOSED | Winter Debt | frost | melee, projectile, minion | physical | cold | element | Convert base physical to cold. Freeze wet infantry for 1 s. | Lose physical-only effects. |
 | PROPOSED | Perkūnija | thunder | wave | — | shock | — | Every third primary front calls one 100% lightning strike on the first enemy hit. It shocks. | Each front deals 15% less. |
 
 #### Chorus · PROPOSED
@@ -341,10 +384,10 @@ Four active slots, five support slots per active, one copy per support across th
 |---|---|---|---|---|---|---|---|---|
 | PROPOSED | Aidas | aidas | wave | — | — | — | Return the first front at half power. May mark again. Return cannot cross. | Outgoing call deals 20% less. |
 | PROPOSED | Darnumas | darna | wave | crossing | — | — | A crossing refunds both damage penalties as bonus damage and adds one full hit. | Unpaired hits deal 20% less. The bonus fades in a crowd, like the front. |
-| PROPOSED | Ilgesys | slow | wave, area | — | — | — | Slow those hit by 30% for 1 s. | Lose 2 tiles of reach or 25% zone radius. |
+| PROPOSED | Ilgesys | slow | wave, hex, zone | — | — | — | Slow those hit by 30% for 1 s. | Lose 2 tiles of reach or 25% zone radius. |
 | PROPOSED | Disonansas | confuse | wave | crossing | — | — | A crossing turns the next infantry attack against a neighbour within 2 s. | Replaces the normal crossing stagger. |
 | PROPOSED | Vėlių choras | choir | wave | — | — | — | A stationary shade repeats the call from the previous origin at 45% power. One shade. No extra crossing. | First cast leaves only the anchor. |
-| PROPOSED | Tyla | silence | wave, area | — | — | — | Bank every third primary cast. Add 160% of it to the next primary hit per target. | The banked cast deals no damage and is lost at scene end. |
+| PROPOSED | Tyla | silence | wave, hex, zone | — | — | — | Bank every third primary cast. Add 160% of it to the next primary hit per target. | The banked cast deals no damage and is lost at scene end. |
 | PROPOSED | Buried Bell | toll | impact | aftershock, +crossing | — | — | Hold one aftershock. The next crossing anywhere releases it under that enemy at 140% of stored power. | Expires after 4 s. A new deposit replaces the old one. |
 
 #### Hearth · PROPOSED
@@ -357,18 +400,18 @@ Four active slots, five support slots per active, one copy per support across th
 | PROPOSED | Burning Wax | wax | minion | — | burn | — | Stings burn. Each bee leaves one 60% fire burst on expiry or sacrifice. | Bees live 1 s less. |
 | PROPOSED | Living Tithe | tithe | minion | — | sacrifice | — | Every 2 s consume the oldest bee for an 80% spirit burst at its position. | Costs one real bee. No amber or offering. |
 | PROPOSED | Inheritance | heir | minion | +curse | — | — | On cursed enemy death, redirect the nearest bee to its killer’s next target with +2 s life and 50% extra sting damage. | Each bee can inherit once. Base life falls by 1 s. |
-| PROPOSED | Walking Coals | coals | zone, area | — | burn | — | Ignite an enemy on the first hit and leave a radius 2 fire patch for 2 s, once per cast. | Fire patches deal 25% per second. Direct hits lose 15%. |
+| PROPOSED | Walking Coals | coals | zone, melee | — | burn | — | Ignite an enemy on the first hit and leave a radius 2 fire patch for 2 s, once per cast. | Fire patches deal 25% per second. Direct hits lose 15%. |
 
 #### Debt · PROPOSED
 
 | Status | Support | ID | Fits | Requires | Grants | Exclusive group | Effect | Cost or tradeoff |
 |---|---|---|---|---|---|---|---|---|
-| PROPOSED | Blood Price | blood | * | — | — | — | Gain 40% hit damage when paid. | Spend 3% maximum HP on cast. At or below cost skip both cost and bonus. |
-| PROPOSED | Serration | bleed | melee, projectile | physical | bleed | — | Apply bleed. A moving victim takes twice its normal bleed damage. | 15% less hit damage. |
+| PROPOSED | Blood Price | blood | melee, projectile, hex, zone | — | — | — | Gain 40% hit damage when paid. | Spend 3% maximum HP on cast. At or below cost skip both cost and bonus. |
+| PROPOSED | Serration | bleed | melee and sharp, projectile and sharp | physical | bleed | — | Apply bleed. A moving victim takes twice its normal bleed damage. | 15% less hit damage. |
 | PROPOSED | Black Honey | plague | hex, minion | — | poison | — | Apply two poison stacks per hit. At five stacks slow by 40%. | 20% less direct damage. |
-| PROPOSED | Last Word | wake | * | +curse | — | — | On killing a cursed foe, deal a 70% spirit pulse around the corpse once per cast. | 10% less direct damage. |
-| PROPOSED | Red Thread | mark | * | +seeks | mark | — | Mark the first two targets per primary cast. The bow hits marked foes 50% harder, bees and Homing seek them. | 10% less hit damage. |
-| PROPOSED | Flint | crit | * | — | fragment | — | Every fourth primary cast that connects is a critical for 150% and fires two 30% physical shards from its first target. | Other casts deal 10% less. |
+| PROPOSED | Last Word | wake | wave, hex, zone | +curse | — | — | On killing a cursed foe, deal a 70% spirit pulse around the corpse once per cast. | 10% less direct damage. |
+| PROPOSED | Red Thread | mark | wave, projectile, hex | +seeks | mark | — | Mark the first two targets per primary cast. The bow hits marked foes 50% harder, bees and Homing seek them. | 10% less hit damage. |
+| PROPOSED | Flint | crit | melee, projectile | — | fragment | — | Every fourth primary cast that connects is a critical for 150% and fires two 30% physical shards from its first target. | Other casts deal 10% less. |
 | PROPOSED | Hasty Hands | haste | projectile, melee, hex, minion | — | — | — | Shorten the interval by 30%. | 25% less hit damage. Summon caps still apply. |
 
 ### Eight playable examples · PROPOSED

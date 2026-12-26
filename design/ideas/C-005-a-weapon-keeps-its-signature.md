@@ -33,6 +33,8 @@ STATUS: OPEN. Part 1 is programmed. Of part 2, Pierce, Chain and Split Shot are 
 | Supports that need a curse, for Vaidilutė before level 5, when her song does not curse yet | Offered from level 5 |
 | **52 of the 60 talents** wait for a certain weapon or support, and the screen did not say so | The screen names it: "Only works with …". The new tree, [C-003](C-003-one-connected-tree.md), moves these steps to side groups, off the main roads |
 
+**Since 26 December (55)** no support fits every weapon. Battering Ram on the Wake Drum and Raincaller on the Rain Jar were two more dead choices, and are no longer offered. [Who takes what](../../docs/GAME_DESIGN.md#which-weapon-takes-which-support).
+
 ## Part 2 · Proposed: a price for free power
 
 Calculated from the rules, without a test. Compared with the same weapon without the support, against a crowd:

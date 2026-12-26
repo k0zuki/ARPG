@@ -85,7 +85,7 @@ public sealed partial class Run
             more = false;
             foreach (var (s, f, tags) in local) foreach (string k in s.Links)
                 {
-                    var l = Links[k]; if (active.Contains(k) || !l.Fit.Any(t => t == "*" || tags.Contains(t))) continue;
+                    var l = Links[k]; if (active.Contains(k) || !l.Suits(tags)) continue;
                     if (l.Needs.Any(q => q[0] == '+' ? !global.Contains(q[1..]) && !(k == "conduct" && N("34")) :
                         l.Group == "element" ? !Forms[s.Id].Facts.Contains(q) : !f.Contains(q))) continue;
                     active.Add(k); global.UnionWith(l.Gives); f.UnionWith(l.Gives); more = true;

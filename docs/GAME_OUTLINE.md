@@ -31,7 +31,7 @@ It is played in English, with Lithuanian names and letters. ✔
 | **The road** | Four fights of 4 minutes, with rests | Survive all four |
 | **Build trials** | As above | Try eight prepared builds. No lasting reward |
 
-The long fight is the next playtest. ✔ It is programmed, but not built or tried yet.
+The long fight is the next playtest. ✔ It is in playtest 04. Nobody has played it yet.
 
 1. Choose a hero, and perhaps a patron god. ✔ The choice of patron is easy to see. ◇ the details
 2. Fight, collect acorns and choose one of three gifts at each level. ◇ Each level needs much more experience than the last. ✔
@@ -67,6 +67,7 @@ An interlocking system of skills and supports, inspired by Path of Exile. ✔ La
 - **12 weapons:** the ten above, the Rain Jar and the Wake Drum. ◇ At most four at a time. ◇
 - **42 supports** in six families: Flight, Impact, Storm, Chorus, Hearth, Debt. ◇ At most five on each weapon, and each support only once in a build. ◇
 - A support changes how a weapon behaves, and has a price. ◇
+- Each weapon has its own list of supports. None fits every weapon, and only supports for the weapons you carry are offered. ✔ [Who takes what](GAME_DESIGN.md#which-weapon-takes-which-support) ◇
 - The weapon stays recognisable whatever is added to it. ✔
 - Damage can be converted only once in a run. After physical to cold, physical to lightning is no longer offered for any weapon. ✔
 - What makes a weapon special belongs to that weapon: sung waves, bees, a holy fire. A support or a step in the tree does not imitate it. ◇

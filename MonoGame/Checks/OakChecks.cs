@@ -37,6 +37,7 @@ static class OakChecks
         Console.WriteLine($"PASS  {tests.Skills.Length + tests.Enemies.Length} damage fixtures and 14,689 walkable tiles");
         Specials();
         Clashes();
+        Fitting();
         Habits();
         Prices();
         Rewards();
@@ -109,8 +110,8 @@ static class OakChecks
         Check(r.Legal() && r.Fits(1, "pierce") && !r.Fits(1, "frost") && !r.Fits(0, "frost"), "one conversion in the whole build");
         r = new Run(3); Check(!r.Fits(0, "rain") && r.Fits(0, "coals"), "fire and rain on one weapon");
         r = new Run(7); r.Slots[0].Links = ["homing"]; Check(r.Fits(0, "pierce") && !r.Fits(0, "orbit"), "homing cannot orbit");
-        r = new Run(1); Check(!r.Fits(0, "mark"), "a mark nobody uses");
-        r.Slots.Add(new("bow")); Check(r.Fits(0, "mark"), "a mark for the bow");
+        r = new Run(1); r.Slots.Add(new("omen")); Check(!r.Fits(1, "mark"), "a mark nobody uses");
+        r.Slots.Add(new("bow")); Check(r.Fits(1, "mark") && !r.Fits(0, "mark"), "a mark for the bow, but not from a hammer");
         r = new Run(1, nodes: ["00", "01", "02", "03", "04"]); Check(!r.Fits(0, "aidas"), "Wrong Choir without a voice");
         r.Slots.Add(new("drum")); Check(r.Fits(0, "aidas"), "Wrong Choir with the drum");
         Console.WriteLine("PASS  one conversion, fire against rain, homing, marks and Wrong Choir");
@@ -178,11 +179,41 @@ static class OakChecks
         Check(taught.MaxHp > plain.MaxHp && taught.Armour > plain.Armour && taught.Ward > 0 && taught.BonusPower > 0 && taught.DashWait < plain.DashWait && taught.Stats.Speed > plain.Stats.Speed, "small steps count");
         Console.WriteLine($"PASS  {web.Nodes.Length} steps and gates, longest road {farthest}, eight prepared trees");
     }
+    // Every weapon has its own supports, and an offer always names a weapon that is held and that it fits (decision 55).
+    static void Fitting()
+    {
+        foreach (var l in B.Supports) Check(B.Skills.Any(a => l.Suits(Forms[a.Id].Tags)) && !B.Skills.All(a => l.Suits(Forms[a.Id].Tags)), l.Id + " fits no weapon or all of them");
+        foreach (var a in B.Skills)
+        {
+            var r = new Run(1); r.Slots.Clear(); r.Slots.Add(new(a.Id));
+            int alone = B.Supports.Count(l => r.Fits(0, l.Id));
+            Check(a.Raw > 0 && a.Period > 0 && a.Reach > 0, a.Id + " lacks its numbers");
+            Check(alone >= 6, $"{a.Id} has only {alone} supports of its own");
+            Console.WriteLine($"{a.Id}  {alone} supports alone, {B.Supports.Count(l => l.Suits(Forms[a.Id].Tags))} in all");
+        }
+        int seen = 0;
+        for (int hero = 0; hero < B.Heroes.Length; hero++) for (int seed = 1; seed <= 20; seed++)
+        {
+            var r = new Run(hero, seed); r.Slots.Add(new(B.Skills[(hero + seed) % B.Skills.Length].Id == r.Slots[0].Id ? "jar" : B.Skills[(hero + seed) % B.Skills.Length].Id));
+            for (int k = 0; k < 10; k++)
+            {
+                r.Xp = r.Need; r.Advance(default);
+                if (r.Mode != State.Draft) break;
+                foreach (var o in r.Options.Where(o => o.Kind == "link"))
+                {
+                    Check(Links[o.Id].Suits(Forms[r.Slots[o.Slot].Id].Tags), $"{o.Id} offered for {r.Slots[o.Slot].Id}"); seen++;
+                }
+                r.Choose(0);
+            }
+        }
+        Check(seen > 1000, $"only {seen} offers seen");
+        Console.WriteLine($"PASS  no support fits every weapon, {seen} offers fit the weapon they name");
+    }
     // Stand-ins for weapons that do not exist yet. The tree must take them by their kind alone (decision 46).
     static void Newcomers()
     {
         Arts["reed"] = Arts["song"] with { Id = "reed" }; Forms["reed"] = new("reed", ["wave", "area"], ["spirit", "crossing"]);
-        Arts["rats"] = Arts["swarm"] with { Id = "rats" }; Forms["rats"] = new("rats", ["minion"], ["physical", "poison"]);
+        Arts["rats"] = Arts["swarm"] with { Id = "rats" }; Forms["rats"] = new("rats", ["minion", "sharp"], ["physical", "poison"]);
         var r = new Run(1, nodes: ["04"]); Check(!r.Fits(0, "aidas"), "Wrong Choir without a voice");
         r.Slots.Add(new("reed")); Check(r.Fits(0, "aidas"), "Wrong Choir with a new voice");
         r = new Run(1, nodes: ["38", "48"]) { WaveIndex = 26 }; r.Slots.Clear(); r.Slots.Add(new("rats"));
@@ -261,8 +292,9 @@ static class OakChecks
         Check(target.Hp == 71 && target.Armour == 0 && target.Stunned > 0 && h.Shield == 10, $"post-hit armour break  {target.Hp} HP, {target.Armour} armour, stunned until {target.Stunned}, shield {h.Shield}");
         h.Slots[0].Links = ["fracture"];
         Check(!h.Legal(), "missing stagger source");
-        h.Slots[0].Links = ["bolt", "bleed"];
-        Check(!h.Legal(), "converted hit still qualifies as physical");
+        var lance = new Run(5); lance.Slots[0].Links = ["bleed"]; Check(lance.Legal(), "a spear draws blood");
+        lance.Slots[0].Links = ["bolt", "bleed"];
+        Check(!lance.Legal(), "converted hit still qualifies as physical");
         var control = new Run(7) { WaveIndex = 26 };
         control.Tick = 2099; Check(!control.Rain, "too early rain"); control.Tick++;
         Check(control.Rain && control.Sky("lightning") == 10 && !control.Night, "rain bonus");

@@ -2,6 +2,34 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-26 · Claude · Playtest 04: supports by type of weapon
+
+- The director said yes to building it, checking it and making playtest 04. It replaces playtest 03, which nobody had played. Playtest 03 stays in the history, commit `6158911`.
+- **All rule checks passed,** without a warning in the build. A new check looked at 3,878 offers for all ten heroes: each one fits the weapon it names.
+- **Moving the numbers out of the code changed nothing:** the checks ran before and after the move and gave the same results.
+- **The long fight** with a hero who cannot be hurt: at most 124 enemies at once, 163 before. 596 amber, 643 before.
+- **Heroes who only walk in a loop** die after 25 to 43 seconds. Rimgaila again killed only 3 enemies.
+- **Seen in pictures at 1280 × 720:** 30 scenes, with the [new cards](../art/screenshots/playtest-04/cards.png) and the [arsenal](../art/screenshots/playtest-04/arsenal.png). The input checks passed too.
+- **Not checked:** nobody has played it. It never ran on Windows. The automated player that dodges was not run.
+
+## 2026-12-26 · Claude · The weapons in numbers
+
+- The director: "each weapon should have a table too with damage values, speed and type and other needed values". It is in [GAME_DESIGN.md](../docs/GAME_DESIGN.md#the-weapons-in-numbers--proposed).
+- Damage and speed were already in `balance.json`. Reach, size, number of targets, pushes, durations and limits were spread through the code and are now beside them. No value was meant to change.
+- **Corrected:** the data said 55 stagger for the Wake Drum, while the game used 36. Now both say 36. The text of Sutartinė promised 9 tiles, the game gives 7.5.
+- Built and checked later the same day, see above.
+
+## 2026-12-26 · Claude · Each weapon has its own supports
+
+- The director: "not all supports should fit all weapons, so the table from which we get the choice should only roll those that fit current weapon(s) in the run" (decision 55).
+- **Already so:** offers came only for weapons in the hand, and the card named the weapon. **Wrong until now:** eleven of the 42 supports fitted anything. Of all the pairs of weapon and support, 179 remain instead of 225.
+- **Now:** a support asks for a kind of weapon. New is the kind *sharp*: spear, pitchfork, arrows and stings. So a hammer no longer draws blood, and a jar no longer pierces. A weapon added later only states its kinds.
+- **Found on the way:** Battering Ram was offered for the Wake Drum but never pushed anything there. Raincaller was offered for the Rain Jar, which already makes everyone wet. Neither is offered now.
+- **New pairs:** Raincaller and Walking Coals on spear and pitchfork, Ilgesys and Tyla on the Evil Eye. For the Evil Eye and Omens, Ilgesys now costs two tiles of reach, as its text says. For Omens it was free before.
+- **Clearer:** the card says "For Hammer Blow" and shows that weapon's icon. The arsenal says whether a support fits, fits with help, or does not fit.
+- **Thin lists:** Evil Eye and Aukuras have 7 each, Omens 9. The strongest weapons have 19.
+- The lists were first calculated from the data files. Built and checked later the same day, see above.
+
 ## 2026-12-26 · Claude · Playtest 03: the new art is in the game
 
 - The director said yes to building and checking the version with the art, after the new rules.

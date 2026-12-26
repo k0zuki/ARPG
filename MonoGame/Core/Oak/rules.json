@@ -14,7 +14,7 @@
       ],
       "power": 60,
       "seconds": 3,
-      "effect": "A ring expands at 4 tiles/s to radius 9. From level 2, answer from your new position after 1 s. Each front hits each foe once. A crossing staggers.",
+      "effect": "A ring expands at 4 tiles/s to 7.5 tiles. From level 2, answer from your new position after 1 s. Each front hits each foe once. A crossing staggers.",
       "stagger": 0
     },
     {
@@ -56,7 +56,8 @@
       "id": "swarm",
       "name": "Angry Swarm",
       "tags": [
-        "minion"
+        "minion",
+        "sharp"
       ],
       "facts": [
         "physical",
@@ -74,7 +75,8 @@
       "tags": [
         "melee",
         "impact",
-        "line"
+        "line",
+        "sharp"
       ],
       "facts": [
         "physical",
@@ -107,7 +109,8 @@
       "name": "Hunting Bow",
       "tags": [
         "projectile",
-        "line"
+        "line",
+        "sharp"
       ],
       "facts": [
         "physical",
@@ -156,7 +159,8 @@
       "tags": [
         "melee",
         "line",
-        "impact"
+        "impact",
+        "sharp"
       ],
       "facts": [
         "physical",
@@ -223,7 +227,7 @@
       "id": "pierce",
       "name": "Pierce",
       "fit": [
-        "projectile"
+        "projectile+sharp"
       ],
       "needs": [],
       "gives": [],
@@ -236,7 +240,7 @@
       "id": "chain",
       "name": "Chain",
       "fit": [
-        "projectile"
+        "projectile+sharp"
       ],
       "needs": [],
       "gives": [],
@@ -291,7 +295,7 @@
       "id": "return",
       "name": "Barbed Return",
       "fit": [
-        "projectile"
+        "projectile+sharp"
       ],
       "needs": [],
       "gives": [],
@@ -351,7 +355,7 @@
       "id": "shards",
       "name": "Shrapnel",
       "fit": [
-        "*"
+        "impact"
       ],
       "needs": [
         "break"
@@ -368,7 +372,8 @@
       "id": "echo",
       "name": "Echo",
       "fit": [
-        "*"
+        "impact",
+        "projectile"
       ],
       "needs": [
         "fragment"
@@ -383,7 +388,7 @@
       "id": "ram",
       "name": "Battering Ram",
       "fit": [
-        "impact"
+        "melee"
       ],
       "needs": [],
       "gives": [
@@ -399,8 +404,8 @@
       "id": "skewer",
       "name": "Iron Tines",
       "fit": [
-        "melee",
-        "projectile"
+        "melee+sharp",
+        "projectile+sharp"
       ],
       "needs": [
         "physical"
@@ -417,7 +422,8 @@
       "id": "rain",
       "name": "Raincaller",
       "fit": [
-        "area"
+        "wave",
+        "impact"
       ],
       "needs": [],
       "gives": [
@@ -432,7 +438,9 @@
       "id": "bolt",
       "name": "Perkūnas’ Favour",
       "fit": [
-        "*"
+        "melee",
+        "projectile",
+        "minion"
       ],
       "needs": [
         "physical"
@@ -450,7 +458,9 @@
       "id": "conduct",
       "name": "Conduction",
       "fit": [
-        "*"
+        "melee",
+        "projectile",
+        "minion"
       ],
       "needs": [
         "lightning",
@@ -466,7 +476,9 @@
       "id": "charge",
       "name": "Overcharge",
       "fit": [
-        "*"
+        "melee",
+        "projectile",
+        "minion"
       ],
       "needs": [
         "lightning"
@@ -483,7 +495,9 @@
       "id": "release",
       "name": "Discharge",
       "fit": [
-        "*"
+        "melee",
+        "projectile",
+        "minion"
       ],
       "needs": [
         "charge"
@@ -498,7 +512,9 @@
       "id": "frost",
       "name": "Winter Debt",
       "fit": [
-        "*"
+        "melee",
+        "projectile",
+        "minion"
       ],
       "needs": [
         "physical"
@@ -559,7 +575,8 @@
       "name": "Ilgesys",
       "fit": [
         "wave",
-        "area"
+        "hex",
+        "zone"
       ],
       "needs": [],
       "gives": [],
@@ -601,7 +618,8 @@
       "name": "Tyla",
       "fit": [
         "wave",
-        "area"
+        "hex",
+        "zone"
       ],
       "needs": [],
       "gives": [],
@@ -715,7 +733,7 @@
       "name": "Walking Coals",
       "fit": [
         "zone",
-        "area"
+        "melee"
       ],
       "needs": [],
       "gives": [
@@ -730,7 +748,10 @@
       "id": "blood",
       "name": "Blood Price",
       "fit": [
-        "*"
+        "melee",
+        "projectile",
+        "hex",
+        "zone"
       ],
       "needs": [],
       "gives": [],
@@ -743,8 +764,8 @@
       "id": "bleed",
       "name": "Serration",
       "fit": [
-        "melee",
-        "projectile"
+        "melee+sharp",
+        "projectile+sharp"
       ],
       "needs": [
         "physical"
@@ -777,7 +798,9 @@
       "id": "wake",
       "name": "Last Word",
       "fit": [
-        "*"
+        "wave",
+        "hex",
+        "zone"
       ],
       "needs": [
         "+curse"
@@ -792,7 +815,9 @@
       "id": "mark",
       "name": "Red Thread",
       "fit": [
-        "*"
+        "wave",
+        "projectile",
+        "hex"
       ],
       "needs": [
         "+seeks"
@@ -809,7 +834,8 @@
       "id": "crit",
       "name": "Flint",
       "fit": [
-        "*"
+        "melee",
+        "projectile"
       ],
       "needs": [],
       "gives": [

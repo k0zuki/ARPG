@@ -2,6 +2,14 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-26 · Claude · Priests heal a circle
+
+- The director: "what if priests did aoe healing instead?" The thread to one patient is gone. A priest now kneels when a wounded soldier of his Order is near, and a circle opens around him in one second. Everyone wounded inside is healed twice a second.
+- **The two Orders differ:** Livonian 4.5 tiles and 3 health each time, Teutonic 6 tiles and 2 health. Two circles on one soldier do not add up.
+- **How to stop it:** any hit by a weapon breaks the prayer, also stagger and ice. Then he cannot pray for 4 seconds. He does not run away while he prays. Burning, poison and bleeding do not break it.
+- It is on trial, not a decision with a number. The numbers are guesses.
+- **Checked, without running the game:** the data files and the changed lines by eye. The rule check for priests was rewritten and waits with the others. **Not built, run or played.**
+
 ## 2026-12-25 · Claude · The tree becomes a long-term goal
 
 - The director found the first prices far too cheap (50). Now 50 amber for the first step, 1,040 for the twentieth, 2,970 for the last, 49,020 in all. That is about 100 good runs, if a good run brings home 500 amber. The 500 is a guess: the automated player now prints the amber of each run, so that it can be measured.

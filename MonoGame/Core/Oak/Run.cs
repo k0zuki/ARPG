@@ -15,13 +15,13 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     public int Hp = hp, Armour = kind.Armour, Stagger, Stunned, Immune, LastForce, Flash, Wind, Ready = born + 40;
     public int Pin, Ice, CoolIce, Slow, Confuse, Order, Wet, Shock, Burn, Bleed, Mark, Curse, Stacks, Doom, Impale, Stored, Charges, ChargeEnd, LastCharge;
     public List<int> Poison = [];
-    // Standard: until when a banner drives him. Rush and Spent: a knight's charge and the opening after it. Cut: a priest's broken thread.
-    public int Standard, Rush, Spent, Cut;
+    // Standard: until when a banner drives him. Rush and Spent: a knight's charge and the opening after it. Pray: since when a priest prays.
+    // Broken: until when he cannot begin again. Blessed: until when no other prayer heals this soldier.
+    public int Standard, Rush, Spent, Pray, Broken, Blessed;
     // Where a crossbowman wants to stand, and when he looks for a better place.
     public Vector2? Post;
     public int Scout;
     public bool Charging, Struck;
-    public readonly List<Soldier> Thread = [];
     public bool Moving, Second, EverCursed, Settled;
     public float Walk;
     public Cast? Wound;

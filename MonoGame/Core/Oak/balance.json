@@ -137,8 +137,8 @@
       "spentSeconds": 1.5,
       "spentPct": 25,
       "wallStun": 2,
-      "threadReach": 8,
-      "threadCut": 4,
+      "prayerStart": 1,
+      "prayerBroken": 4,
       "bowNear": 6,
       "bowStand": 10,
       "bowScout": 0.5,
@@ -971,8 +971,8 @@
         "raw": 11,
         "period": 6.4,
         "tell": 1.6,
-        "heal": 8,
-        "targets": 1
+        "heal": 3,
+        "healRadius": 4.5
       }
     },
     {
@@ -1192,8 +1192,8 @@
         "raw": 13,
         "period": 7.2,
         "tell": 1.6,
-        "heal": 4,
-        "targets": 3
+        "heal": 2,
+        "healRadius": 6
       }
     },
     {

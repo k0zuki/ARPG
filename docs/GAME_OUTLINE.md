@@ -81,7 +81,7 @@ An interlocking system of skills and supports, inspired by Path of Exile. ✔ La
 | Night Spirits | Only at night | Wraiths, vėlės, kaukai, žalčiai |
 | Deities of Plague | Very rare | One visitor who brings sickness |
 
-Both Orders have nine ranks, from footman to master. ◇ You can tell the roles apart by attack, behaviour and shape. ✔ They must become more distinct than they are now. ✔ Each asks something else of you: break the circle, go round the shield, bait the charge, kill the standard, cut the thread. ◇ Every enemy type has its own health, armour, resistances and attack. ✔
+Both Orders have nine ranks, from footman to master. ◇ You can tell the roles apart by attack, behaviour and shape. ✔ They must become more distinct than they are now. ✔ Each asks something else of you: break the circle, go round the shield, bait the charge, kill the standard, break the prayer. ◇ Every enemy type has its own health, armour, resistances and attack. ✔
 
 ## 6. Fighting
 

@@ -126,15 +126,18 @@ static class OakChecks
         Wait(b, 3); Check(knight.Charging && knight.Wind > b.Tick, "knight announces his charge");
         Wait(b, 105); Check(knight.Struck && b.Hp < full, "charge strikes a standing hero");
         var c = new Run(1) { WaveIndex = 26 };
-        c.Spawn(Ranks["livonian.priest"], c.P + way * 9); var hurt = c.Spawn(Ranks["livonian.shield"], c.P + way * 7); hurt.Hp = 50;
-        Wait(c, 32); Check(hurt.Hp > 50, "thread heals");
+        var priest = c.Spawn(Ranks["livonian.priest"], c.P + way * 9);
+        Soldier[] hurt = [c.Spawn(Ranks["livonian.shield"], c.P + way * 8), c.Spawn(Ranks["livonian.levy"], c.P + way * 7), c.Spawn(Ranks["teutonic.levy"], c.P + way * 6)];
+        foreach (var e in hurt) { e.Hp = 40; e.Pin = 1000; }
+        Wait(c, 125); Check(hurt[0].Hp > 40 && hurt[1].Hp > 40 && hurt[2].Hp == 40, "a prayer heals everyone of its Order");
+        priest.Stunned = c.Tick + 10; Wait(c, 2); Check(priest.Pray == 0 && priest.Broken > c.Tick, "a stagger breaks the prayer");
         var d = new Run(1) { WaveIndex = 26 }; var archer = d.Spawn(Ranks["teutonic.bow"], d.P + way * 4);
         Wait(d, 150); Check(Dist(archer.P, d.P) > 6.5f && d.Attacks > 0, "crossbowman takes a place at a distance and shoots");
         Check(archer.Post is { } post && Terrain.Sight(post, d.P, .3f), "crossbowman chooses open ground");
         var n = new Run(1, 5001, longFight: true); n.WaveIndex = Array.IndexOf(n.Arrivals, 89); n.Tick = 89 * 60; n.Advance(default);
         var spirits = n.Mobs.Where(e => e.D.Faction == "night").ToArray();
         Check(spirits.Length == T.Night.Group + T.Night.GroupPerMinute && spirits.Select(e => e.D.Id).Distinct().Count() == 4 && spirits.Count(e => e.Role == "wraith") == 1, "the night opens with a wave of spirits");
-        Console.WriteLine("PASS  shield front, standard, knight's charge, the healing thread, crossbowman's place and a wave of spirits");
+        Console.WriteLine("PASS  shield front, standard, knight's charge, the healing circle, crossbowman's place and a wave of spirits");
     }
     static void Prices()
     {

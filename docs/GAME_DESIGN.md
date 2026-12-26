@@ -171,7 +171,7 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 | PROPOSED | livonian.shield | Bash | physical | 11 | 3.6 | 0.7 | 24 | frontReductionPct 60 |
 | PROPOSED | livonian.knight | Sword cut | physical | 21 | 4.2 | 0.9 | 23 | — |
 | PROPOSED | livonian.banner | Staff strike | physical | 13 | 5.2 | 1.25 | 27 | — |
-| PROPOSED | livonian.priest | Rebuke | spirit | 11 | 6.4 | 1.6 | 23 | heal 8 every 0.5 s, targets 1 |
+| PROPOSED | livonian.priest | Rebuke | spirit | 11 | 6.4 | 1.6 | 23 | heal 3 every 0.5 s for every wounded soldier within 4.5 tiles |
 | PROPOSED | livonian.marshal | Mace | physical | 23 | 5.5 | 1.35 | 27 | — |
 | PROPOSED | livonian.master | Sword sweep | physical | 28 | 6.2 | 1.8 | 27 | — |
 | PROPOSED | teutonic.levy | Hatchet | physical | 11 | 2.7 | 0.55 | 24 | — |
@@ -180,7 +180,7 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 | PROPOSED | teutonic.shield | Bash | physical | 12 | 3.9 | 0.7 | 24 | frontReductionPct 70 |
 | PROPOSED | teutonic.knight | Sword cut | physical | 15 | 4.9 | 0.9 | 23 | secondRaw 12, delay 0.9 |
 | PROPOSED | teutonic.banner | Staff strike | physical | 15 | 5.6 | 1.25 | 27 | — |
-| PROPOSED | teutonic.priest | Rebuke | spirit | 13 | 7.2 | 1.6 | 23 | heal 4 every 0.5 s, targets 3 |
+| PROPOSED | teutonic.priest | Rebuke | spirit | 13 | 7.2 | 1.6 | 23 | heal 2 every 0.5 s for every wounded soldier within 6 tiles |
 | PROPOSED | teutonic.marshal | Mace | physical | 25 | 5.9 | 1.35 | 27 | — |
 | PROPOSED | teutonic.master | Sword sweep | physical | 30 | 6.7 | 1.8 | 27 | — |
 | PROPOSED | night.wraith | Reach | spirit | 12 | 6 | 1 | 27 | echoRaw 7, echoType spirit, echoAt [1.1, 3.1], markSeconds 4 |
@@ -198,7 +198,7 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 | PROPOSED | Shield Bearer | A rim strikes earth. The bright edge shows the side he covers. | Get to his side, he turns slowly. Or stagger him, and the shield drops. |
 | PROPOSED | Brother Knight | From a distance he levels his sword along a long lane, then runs it without steering. Close by he cuts. | Step out of the lane, best with a tree behind you. After the run he stands open and takes more damage. |
 | PROPOSED | Standard Bearer | Soldiers near the cloth carry a small pennon. | Kill the standard first. Without it the others slow down and stagger again. |
-| PROPOSED | Priest | A thread of pale light runs to the strongest wounded soldier and keeps healing him. | Walk through the thread to cut it, or stagger the priest. He cannot tie a new one at once. |
+| PROPOSED | Priest | He kneels and a pale circle opens around him. Every wounded soldier of his Order inside it is healed. | Hit him. Any blow breaks the prayer, and he cannot begin again at once. He does not run while he prays. |
 | PROPOSED | Marshal | An iron mace rises, holds and points down a single lane. | Slip through the lane the order empties. Stagger cancels the command. |
 | PROPOSED | Grand Master | A planted sword and an audible call announce the next order. | Break a flank during the order. The recovery after the sweep opens a stagger window. No endless summons. |
 | PROPOSED | Wraith | The hood turns. A thin hollow ring closes around your last footfall. | Keep moving or interrupt the reach. The echoes cannot apply Nightmare themselves. |
@@ -218,7 +218,7 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 | PROPOSED | Knight | Charges from 5–10 tiles: 1.1 s warning along a lane, then 10 tiles at 15 tiles/s. Afterwards open for 1.5 s, taking 25% more damage. A wall or tree stuns him for 2 s | He cannot steer. Below 5 tiles he uses the sword as before, with a step of up to 1.9 tiles. Teutonic knights have a second cut. |
 | PROPOSED | Marshal | Forward step up to 4.2 tiles | Closes distance after the committed attack. |
 | PROPOSED | Banner | Radius 7. Soldiers of his own order inside it move 25% faster and take half the stagger | Keeps 5.5–7 tiles away while he has followers. Driven soldiers carry a small pennon. |
-| PROPOSED | Priest | Reach 8 for the thread. Healing in the attack rows. A cut thread cannot be tied again for 4 s | Heals the largest wounded soldiers as long as the thread holds, and keeps away meanwhile. Crossing the thread or staggering him cuts it. Otherwise he uses rebuke. |
+| PROPOSED | Priest | Circle of 4.5 tiles, Teutonic 6. It opens in 1 s, then heals twice a second, 3 health each time, Teutonic 2. A broken prayer cannot begin again for 4 s | He kneels as soon as a wounded soldier of his Order is inside, and stays there. Any hit by a weapon breaks the prayer, also stagger and ice. Burning, poison and bleeding do not. Two circles on one soldier do not add up. Without wounded soldiers he uses rebuke. |
 | PROPOSED | Command | 10-tile command radius, 135 ticks of orders, 1.32× ordered movement | Banner, marshal or master can order allies on release. The master has a broad sweep and boss stun rules. |
 | PROPOSED | Night spirits | 20:00–05:00, the last wave before 04:00. The first patrol in the dark and every fourth after it is a wave of spirits alone: 4, and one more per minute. All from one side, at most one wraith at a time | Soldiers’ reinforcements hold back for 6 s. Wraith echoes, vėlė hem, kaukas bound and žaltys lunge. These units leave at dawn in the test. |
 | PROPOSED | Plague visitors | 3% roll per fight. At most one visit, first eligible patrol from 45 s. | The Sheet Keeper lays a strip. The Grain Widow plants sequential patches. Sickness applies on contact. |

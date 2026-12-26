@@ -136,8 +136,15 @@ public sealed partial class CrossingGame
                 if (e.Role == "marshal") Diamond(hand + new Vec(side * 9, -11), 5, Sand, 3);
                 break;
             case "priest":
-                foreach (var z in e.Thread.Where(z => z.Alive)) { Line(hand, Screen(z.P) - new Vec(0, 11), Green * .8f, 2); Ring(Screen(z.P), 11, Green * .7f, .42f, 16); }
-                if (e.Cut > s.Tick) Diamond(new(x, y - 14), 3, Fog);
+                if (e.Pray > 0)
+                {
+                    // The circle opens with the prayer. Then a thin ring runs outward with each healing.
+                    float reach = e.D.Attack.HealRadius * 16, open = Math.Clamp((s.Tick - e.Pray) / (float)Frames(Ways.PrayerStart), 0, 1);
+                    Glow(p, (int)(reach * open), Green * .1f); Ring(p, reach * open, Green * .8f, 1, 64, width: 2);
+                    if (open >= 1) Ring(p, reach * ((s.Tick - e.Pray) % 30 / 30f), Green * .35f, 1, 48);
+                    Line(hand, hand - new Vec(0, 9), Paper, 2);
+                }
+                if (e.Broken > s.Tick) Diamond(new(x, y - 14), 3, Fog);
                 break;
             case "bow":
                 if (e.Wind > s.Tick) Line(hand + new Vec(side * 9, 0), hand + new Vec(side * 14, 0), Gold, 2);
@@ -148,6 +155,7 @@ public sealed partial class CrossingGame
                 for (int j = 0; j < 15; j++) Line(top + new Vec(side * j, 0), top + new Vec(side * j, 4 + Sin(s.Tick * .14f + j * .52f) * 2), cloth);
                 break;
         }
+        if (e.Blessed > s.Tick) Ring(p, 11, Green * .7f, .42f, 16);
         if (e.Spent > s.Tick) { Ring(new(x, y - 4), 8, Gold, .32f, 12, false, 0, MathF.Tau, 2); Glow(p, 18, Gold * .3f); }
         if (e.Standard > s.Tick)
         {

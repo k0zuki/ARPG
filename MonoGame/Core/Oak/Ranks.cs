@@ -144,12 +144,12 @@ public sealed partial class Run
             var e = Mobs[i]; if (!e.Alive) continue;
             bool spirit = e.D.Faction == "night";
             if (spirit && !Night) { e.Hp = 0; Show("steam", e.P); continue; }
-            if (e.Stunned > Tick || e.Ice > Tick) { e.Wind = e.Rush = 0; e.Thread.Clear(); continue; }
+            if (e.Stunned > Tick || e.Ice > Tick) { e.Wind = e.Rush = 0; Disturb(e); continue; }
             if (e.Rush > Tick) { Rush(e); continue; }
             if (e.Spent > Tick) { e.Moving = false; continue; }
             if (e.Role == "banner" && Tick % 15 == e.Id % 15)
                 foreach (var ally in Near(e.P, Ways.BannerRadius)) if (ally != e && ally.D.Faction == e.D.Faction) ally.Standard = Tick + 30;
-            if (e.Role == "priest") Tend(e);
+            if (e.Role == "priest") { Tend(e); if (e.Pray > 0) continue; }
             if (e.Wind > 0)
             {
                 // Aim follows during the wind-up. The final bright warning is fixed in world space.
@@ -182,7 +182,7 @@ public sealed partial class Run
                 continue;
             }
             // A shield strikes only where it faces. Everyone else turns with the blow.
-            if (!home && Tick >= e.Ready && e.Thread.Count == 0 && d <= range - .1f && Terrain.Sight(e.P, P) && (e.Role != "bow" || Aimed(e)) && (e.Role != "shield" || Vector2.Dot(e.Face, Unit(P - e.P)) > .6f))
+            if (!home && Tick >= e.Ready && d <= range - .1f && Terrain.Sight(e.P, P) && (e.Role != "bow" || Aimed(e)) && (e.Role != "shield" || Vector2.Dot(e.Face, Unit(P - e.P)) > .6f))
             {
                 e.Charging = false;
                 // Ranged ranks lead a running hero, then commit. A change of direction beats the shot.
@@ -210,7 +210,6 @@ public sealed partial class Run
             Vector2 to = Unit(e.Seek - e.P);
             if (home) to = Dist(e.P, e.Home) < 1 ? Vector2.Zero : Unit(e.Home - e.P);
             else if (e.Order > Tick && Dist(e.P, e.OrderPoint) > 1 && Terrain.Sight(e.P, e.OrderPoint, .37f)) to = Unit(e.OrderPoint - e.P);
-            else if (e.Thread.Count > 0) to = d < 6 ? Unit(e.P - P) : Vector2.Zero;
             else if (e.Role == "spear" && d < range && Terrain.Sight(e.P, P)) to = d < 3 ? Unit(e.P - P) * .7f : d < 3.9f ? Vector2.Zero : to;
             else if (e.Role == "banner" && d < 7 && Terrain.Sight(e.P, P) && Mobs.Any(z => z.Standard > Tick && z.D.Faction == e.D.Faction && Dist(z.P, e.P) < Ways.BannerRadius)) to = d < 5.5f ? Unit(e.P - P) : Vector2.Zero;
             else if (e.Role == "bow" && d < range + 3 && Stand(e) is { } post) to = Dist(e.P, post) < .4f ? Vector2.Zero : Unit(post - e.P);
@@ -289,20 +288,22 @@ public sealed partial class Run
         }
         else if (e.Rush <= Tick + 1) e.Spent = Tick + Frames(Ways.SpentSeconds);
     }
-    // A priest heals as long as his thread holds. Walking through it cuts it, and so does staggering him.
+    // A priest kneels and prays while wounded men of his Order stand in his circle. Twice a second it heals all of them.
+    // Circles do not add up. A weapon that hits him, a stagger or ice breaks the prayer.
     void Tend(Soldier e)
     {
-        if (e.Cut > Tick) return;
-        if (e.Thread.Any(z => z.Alive && Segment(P, e.P, z.P) < .9f))
-        {
-            e.Thread.Clear(); e.Cut = Tick + Frames(Ways.ThreadCut); Show("shatter", e.P); Cue("crack"); return;
-        }
-        if (Tick % 30 != e.Id % 30) return;
+        if (e.Broken > Tick || e.Wind > 0 || Tick % 30 != e.Id % 30) return;
         var a = e.D.Attack;
-        e.Thread.Clear();
-        if (e.Wind <= 0) e.Thread.AddRange(Mobs.Where(z => z != e && z.Alive && z.Hp < z.Max && z.D.Faction == e.D.Faction && Dist(z.P, e.P) < Ways.ThreadReach && Terrain.Sight(e.P, z.P))
-            .OrderByDescending(z => z.Max).ThenBy(z => z.Id).Take(a.Targets));
-        foreach (var z in e.Thread) z.Hp = Math.Min(z.Max, z.Hp + a.Heal);
+        var wounded = Near(e.P, a.HealRadius).Where(z => z != e && z.Hp < z.Max && z.D.Faction == e.D.Faction).ToArray();
+        if (wounded.Length == 0) { e.Pray = 0; return; }
+        if (e.Pray == 0) { e.Pray = Tick; e.Moving = false; }
+        if (Tick - e.Pray < Frames(Ways.PrayerStart)) return;
+        foreach (var z in wounded) if (z.Blessed <= Tick) { z.Hp = Math.Min(z.Max, z.Hp + a.Heal); z.Blessed = Tick + 29; }
+    }
+    void Disturb(Soldier e)
+    {
+        if (e.Pray == 0) return;
+        e.Pray = 0; e.Broken = Tick + Frames(Ways.PrayerBroken); Show("shatter", e.P); Cue("crack");
     }
     void Release(Soldier e)
     {

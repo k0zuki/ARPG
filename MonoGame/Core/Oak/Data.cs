@@ -6,7 +6,7 @@ public record PathStep(string Skill, int Level, string Link, int LinkLevel, Dict
 public record Fighter(string Id, string Name, int Hp, int Armour, Dictionary<string, int> Resist, string Starter, PathStep[] Path,
     string Faction, string Role, int Mass, int Amber, Strike Attack);
 public record Strike(string Name, string Type, int Raw, double Period, double Tell, int FrontReductionPct, int SecondRaw, double Delay,
-    int Heal, int Targets, int SlowPct, double SlowSeconds, int EchoRaw, double[] EchoAt, double MarkSeconds, bool Sickness, int Life, int Patches);
+    int Heal, float HealRadius, int SlowPct, double SlowSeconds, int EchoRaw, double[] EchoAt, double MarkSeconds, bool Sickness, int Life, int Patches);
 public record Art(string Id, string Name, int Raw, double Period, string Type, int Stagger, string Effect);
 // Power multiplies the damage of the weapon that carries the support.
 public record Link(string Id, string Name, string Effect, string Cost, string Family, string Group, string[] Fit, string[] Needs, string[] Gives, double Power = 1);
@@ -32,7 +32,7 @@ public record Fronts(double Answer, double Support, int FullTargets, double Loss
 }
 // How the ranks behave. ShieldTurn is degrees per second, paces are tiles per second, except BannerPace, which multiplies.
 public record Habits(int Strikers, int MinutesPerStriker, double ShieldTurn, float BannerRadius, float BannerPace, double BannerStagger, float ChargeFrom, float ChargeTo,
-    double ChargeTell, float ChargePace, double SpentSeconds, int SpentPct, double WallStun, float ThreadReach, double ThreadCut,
+    double ChargeTell, float ChargePace, double SpentSeconds, int SpentPct, double WallStun, double PrayerStart, double PrayerBroken,
     float BowNear, float BowStand, double BowScout, double BowPatience);
 public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices, int RedrawPrice, LongFight Long, Habits Habits, Dark Night, Fronts Waves);
 public record Constants(int ArmourK, int MinResistPct, int MaxResistPct, double HitGrace, int LevelHeal, int RestHealPct, int RemedyHP,

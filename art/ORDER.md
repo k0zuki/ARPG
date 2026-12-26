@@ -1,10 +1,10 @@
 # Art order
 
-**One order is running: A-002,** below. A-001 is delivered, 10 files of 10. The director's own tasks to ChatGPT go on, and the three missing patrons come next, see the end of the review.
+**One order is running: A-002,** below, last changed on 26 December 2026 at 09:04 UTC with points 5 and 6. A-001 is delivered, 10 files of 10. The director's own tasks to ChatGPT go on, and the three missing patrons come next, see the end of the review.
 
 Claude writes each order here after the director has said yes to it. Large orders start with one sample.
 
-## A-002 · Knights, priests and Skirgaila
+## A-002 · Knights, priests, Skirgaila, the lots and Giltinė
 
 The director answered Claude's comments on 26 December 2026. Sizes and details are Claude's suggestions.
 
@@ -27,12 +27,16 @@ The director answered Claude's comments on 26 December 2026. Sizes and details a
    - Hood and mantle change. Moustache, rope, satchel and blue-green tunic stay.
    - The main colour is neither Livonian red nor Teutonic white. A little red in the pattern is fine.
    - At fighting size only two or three broad bands or large diamonds survive. The fine weave belongs in the painting. Check that no pattern forms a modern political symbol.
+5. **The sticks of Omens, for all ten heroes.** The director wants them fixed now. Three thick, pale sticks spread from one fist look like a big white hand at fighting size. All ten heroes hold the same bundle, not only Rimgaila.
+   - Thinner sticks of clearly uneven length, darker weathered wood or bone with the dark marks kept, and gaps between them. Four or five may work better than three.
+   - Not evenly spread like fingers. Hands, grip and body poses stay.
+   - The five Omens poses of each hero, as the full strip and as the gear layer. Also the three loose sticks above Rimgaila's palm if they no longer match, and the Omens icon.
+   - The effect of the weapon is adapted to the new sticks later. Do not draw it now.
+6. **Giltinė: a wide painting.** The game's menu shows each hero as a wide picture that fills the screen, and she has only an upright one. Same face, clothes and mood, 1672 × 941. See "The three patrons" for where the figure stands.
 
 **FORMAT:** To `art/source/A-002/` with a `manifest.json`. Cells of 160 × 112, feet at (64,96), facing right, as before. Extra poses go in their own strips, so that the finished sheets keep their order. Do not change earlier files.
 
-**ACCEPTED WHEN:** at real size, the director sees at once that a knight is about to charge, that he is exhausted, and that a priest is healing, and finds Skirgaila in a red crowd.
-
-**Later, with the new weapon effects:** Rimgaila's three lots look like a big white hand at fighting size. The director agreed, and expects the effect drawn for Omens to solve it. Do not redraw his poses now.
+**ACCEPTED WHEN:** at real size, the director sees at once that a knight is about to charge, that he is exhausted, and that a priest is healing, and finds Skirgaila in a red crowd. The sticks of Omens look like sticks.
 
 ## Claude's review of 26 December 2026
 
@@ -71,8 +75,10 @@ These are Claude's comments, asked for by the director. A comment is not a decis
 
 Giltinė is done. **Perkūnas, Velnias and Žemyna** have no picture. What they do is in [GAME_DESIGN.md](../docs/GAME_DESIGN.md), under "Patron choice". These are suggestions:
 
-- **The same set as Giltinė:** one painting of the whole figure, 1024 × 1536. The game shows patrons as wide, low cards (1116 × 82), so head and shoulders must also work as a small square. A small figure for the fight only where the patron really appears in it.
-- **One thing each that tells them apart in a small square,** as Giltinė has her tongue and her amber bead.
+- **Two paintings each:** the whole figure upright, 1024 × 1536, as Giltinė has, and a wide one, 1672 × 941, as every hero has.
+- **In the wide one** the figure stands in the right half, from the chest up. The left half and the lowest fifth stay dark and calm, because text lies there.
+- **Also as a small square:** head and shoulders must be recognisable on a low card in the list. A small figure for the fight only where the patron really appears in it.
+- **One thing each that tells them apart at that size,** as Giltinė has her tongue and her amber bead.
 - **Perkūnas:** an old thunder god with an axe, not a hammer. The hammer belongs to Herkus, and he should not look like Thor. His moment in the fight is the lightning after every 50th hit.
 - **Velnias:** the most important one, because the game is named after him. Not a red devil with a trident. In Lithuanian tales he is often a sly, well-dressed gentleman whom one detail gives away. He deals in debts.
 - **Žemyna:** the earth, bread and roots. Calm and heavy, clearly different from Vaidilutė and the Grain Widow.

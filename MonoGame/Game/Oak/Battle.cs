@@ -45,7 +45,7 @@ public sealed partial class CrossingGame
         if (left <= 0) return;
         var k = e.Role; var target = Screen(e.Aim);
         var tint = (e.D.Faction switch { "night" => Ice, "plague" => new Color(188, 209, 95), _ => e.Role switch { "bow" => new Color(255, 195, 114), "priest" => new Color(241, 162, 200), "shield" => new Color(225, 169, 95), "spear" => new Color(233, 92, 65), "marshal" or "master" => new Color(255, 66, 47), _ => Warn } }) * (left <= Skuodas.Run.Lock(e) ? 1 : .64f);
-        float t = Math.Clamp(1 - left / (float)Frames(e.Second ? e.D.Attack.Delay : e.D.Attack.Tell), 0, 1);
+        float t = Math.Clamp(1 - left / (float)Frames(e.Charging ? Ways.ChargeTell : e.Second ? e.D.Attack.Delay : e.D.Attack.Tell), 0, 1);
         var d = Skuodas.Run.Cross(e.Face);
         void Lane(Vec a, Vec b, float width, Vec side)
         {
@@ -53,7 +53,8 @@ public sealed partial class CrossingGame
             foreach (var sign in new[] { -1, 1 }) Line(a + side * width * sign, b + side * width * sign, tint);
             Line(Vec.Lerp(a, b, t) - side * width, Vec.Lerp(a, b, t) + side * width, tint);
         }
-        if (k == "sheet") Lane(target - d * 52, target + d * 52, 14, e.Face);
+        if (e.Charging) Lane(p, target, 18, d);
+        else if (k == "sheet") Lane(target - d * 52, target + d * 52, 14, e.Face);
         else if (k == "bow" && e.D.Faction == "livonian")
         {
             for (int j = -1; j <= 1; j += 2)
@@ -123,7 +124,8 @@ public sealed partial class CrossingGame
                 break;
             case "shield":
                 Line(hand + new Vec(side * 10, -8), hand + new Vec(side * 10, 8), Sand, 2);
-                if (e.Wind > s.Tick) Ring(p, 15, Gold * .74f, .46f, 12, false, Angle(e.Face) - 1, 2, 2);
+                // The bright edge is the side nothing gets through.
+                if (s.Guards(e, e.P + e.Face)) Ring(p, 14, e.Wind > s.Tick ? Gold : cloth * .8f, .6f, 14, false, Angle(e.Face) - 1.18f, 2.36f, 3);
                 break;
             case "knight":
             case "master":
@@ -134,17 +136,32 @@ public sealed partial class CrossingGame
                 if (e.Role == "marshal") Diamond(hand + new Vec(side * 9, -11), 5, Sand, 3);
                 break;
             case "priest":
-                if (e.Wind > s.Tick && e.Prayers > 0)
-                    foreach (var z in s.Mobs.Where(z => z != e && z.Alive && z.Hp < z.Max && z.D.Faction == e.D.Faction && Dist(z.P, e.P) < 7 && Terrain.Sight(e.P, z.P)).OrderBy(z => z.Hp / (float)z.Max).Take(e.D.Attack.Targets))
-                        Line(hand, Screen(z.P) - new Vec(0, 11), Green * .65f);
+                if (e.Pray > 0)
+                {
+                    // The circle opens with the prayer. Then a thin ring runs outward with each healing.
+                    float reach = e.D.Attack.HealRadius * 16, open = Math.Clamp((s.Tick - e.Pray) / (float)Frames(Ways.PrayerStart), 0, 1);
+                    Glow(p, (int)(reach * open), Green * .1f); Ring(p, reach * open, Green * .8f, 1, 64, width: 2);
+                    if (open >= 1) Ring(p, reach * ((s.Tick - e.Pray) % 30 / 30f), Green * .35f, 1, 48);
+                    Line(hand, hand - new Vec(0, 9), Paper, 2);
+                }
+                if (e.Broken > s.Tick) Diamond(new(x, y - 14), 3, Fog);
                 break;
             case "bow":
                 if (e.Wind > s.Tick) Line(hand + new Vec(side * 9, 0), hand + new Vec(side * 14, 0), Gold, 2);
                 break;
             case "banner":
                 var top = hand + new Vec(2 * side, -22);
+                Ring(p, Ways.BannerRadius * 16, cloth * .3f, 1, 64);
                 for (int j = 0; j < 15; j++) Line(top + new Vec(side * j, 0), top + new Vec(side * j, 4 + Sin(s.Tick * .14f + j * .52f) * 2), cloth);
                 break;
+        }
+        if (e.Blessed > s.Tick) Ring(p, 11, Green * .7f, .42f, 16);
+        if (e.Spent > s.Tick) { Ring(new(x, y - 4), 8, Gold, .32f, 12, false, 0, MathF.Tau, 2); Glow(p, 18, Gold * .3f); }
+        if (e.Standard > s.Tick)
+        {
+            // A small pennon: this one is driven by a standard.
+            var pin = new Vec(x - side * 7, y + 5);
+            Line(pin, pin + new Vec(0, 7), Bronze); Line(pin, pin + new Vec(-side * 5, 2), cloth, 2);
         }
         if (e.Order > s.Tick) Line(hand + new Vec(-5, 9), hand + new Vec(5, 9), cloth, 2);
         if (e.Hp < e.Max || e.Elite)
@@ -190,8 +207,11 @@ public sealed partial class CrossingGame
         }
         foreach (var w in s.Waves)
         {
-            var tint = w.Voice switch { 0 => Paper, 1 => Green, -1 => Gold, _ => Ice };
-            Ring(Screen(w.P), w.R * 16, tint * .79f, 1, 88, true);
+            // Woven rings are sung. The drum beats plain, heavy ones.
+            bool drum = w.C.Id == "drum";
+            var tint = drum ? w.Voice == 0 ? Bronze : Sand : w.Voice switch { 0 => Paper, 1 => Green, -1 => Gold, _ => Ice };
+            if (drum) Ring(Screen(w.P), w.R * 16, tint * .79f, 1, 88, false, 0, MathF.Tau, 3);
+            else Ring(Screen(w.P), w.R * 16, tint * .79f, 1, 88, true);
             Ring(Screen(w.P), w.R * 16 + 2, tint * .27f, 1, 88);
         }
         DrawFinds(s);
@@ -212,15 +232,15 @@ public sealed partial class CrossingGame
         {
             var p = Screen(q.P) - new Vec(0, 7); bool hostile = q.Owner != null;
             Line(p - Unit(q.V) * 10, p, hostile ? Red : Gold, 2); Dot(p, Paper, 2);
-            if (q.C != null) ArtFx(q.C.Id == "jar" ? "jar" : "arrow", p, 0, Angle(q.V));
+            if (q.C != null) ArtFx(q.C.Id switch { "jar" => "jar", _ when Forms[q.C.Id].Tags.Contains("minion") => "bee", _ => "arrow" }, p, 0, Angle(q.V));
         }
         foreach (var v in s.Fx)
         {
             var p = Screen(v.P); float t = (s.Tick - v.Start) / (float)v.Life;
-            if (v.Id is "roar" or "rally")
+            if (v.Id == "roar")
             {
-                float radius = t * (v.Id == "roar" ? 411 : 112);
-                Ring(p, radius, (v.Id == "roar" ? Paper : Warn) * (1 - t), 1, 96, false, 0, MathF.Tau, 2);
+                float radius = t * 411;
+                Ring(p, radius, Paper * (1 - t), 1, 96, false, 0, MathF.Tau, 2);
                 Ring(p, radius * .87f, Sand * ((1 - t) * .48f), 1, 96);
             }
             else if (v.Id == "splinters")
@@ -239,7 +259,7 @@ public sealed partial class CrossingGame
                     for (int i = 0; i < 6; i++) Line(p + dir * i / 6 + new Vec(0, Sin(i * 13.7f) * 3), p + dir * (i + 1) / 6 + new Vec(0, Sin((i + 1) * 13.7f) * 3), Ice * (1 - t), 2);
                     ArtFx("arc", p, t, Angle(dir), dir.Length() / 52);
                 }
-                else { Line(p, end, (v.Id == "prayer" ? Green : Sand) * .44f); ArtFx(v.Id, Vec.Lerp(p, end, t), t, Angle(dir)); }
+                else { Line(p, end, Sand * .44f); ArtFx(v.Id, Vec.Lerp(p, end, t), t, Angle(dir)); }
             }
             else if (v.Text == "") ArtFx(v.Id, p, t, v.Angle, v.Size, v.Id is "call" or "answer" or "beat" or "return" ? .38f : 1);
         }

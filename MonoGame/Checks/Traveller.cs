@@ -38,11 +38,11 @@ static class Traveller
         }
         return best;
     }
-    public static void Trials(int seed)
+    public static void Trials(int seed, bool longFight = false)
     {
         for (int i = 0; i < 10; i++)
         {
-            Run r = new(i, seed);
+            Run r = new(i, seed, longFight: longFight);
             Vector2 dir = Vector2.UnitX;
             while (r.Mode is State.Fight or State.Draft)
             {
@@ -55,7 +55,7 @@ static class Traveller
                 var danger = r.Mobs.Any(e => e.Wind > r.Tick && e.Wind - r.Tick <= 10 && (Dist(e.P, r.P) < 2.5f || Dist(e.Aim, r.P) < 1.6f));
                 r.Advance(dir, danger);
             }
-            Console.WriteLine($"{r.Hero.Id}  t={r.Tick / 60}  HP {r.Hp}  L{r.Level}  first {r.FirstChoice / 60f:F1}  {r.Kills}/{r.Spawned}  hit {r.Hits}/{r.Attacks}  peak {r.Peak}  loot {r.Broken} steal {r.Leached}  {string.Join("/", r.Slots.Select(s => s.Id))}");
+            Console.WriteLine($"{r.Hero.Id}  t={r.Tick / 60}  HP {r.Hp}  L{r.Level}  first {r.FirstChoice / 60f:F1}  {r.Kills}/{r.Spawned}  hit {r.Hits}/{r.Attacks}  peak {r.Peak}  loot {r.Broken} amber {r.Amber} steal {r.Leached}  {string.Join("/", r.Slots.Select(s => s.Id))}");
         }
     }
 }

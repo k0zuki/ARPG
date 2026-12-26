@@ -27,8 +27,8 @@
       26,
       28
     ],
-    "firstCost": 6,
-    "costStep": 3,
+    "firstCost": 8,
+    "costGrowth": 1.25,
     "dayFirePct": 8,
     "nightSpiritPct": 8,
     "rainColdLightningPct": 10,
@@ -110,8 +110,109 @@
       "plagueLimit": 1,
       "plagueEarliestSeconds": 45,
       "interruptAfterSeconds": 6,
-      "nightShare": 0.25,
       "nightmareCap": 1
+    },
+    "crowd": {
+      "group": 3,
+      "groupPerMinute": 1,
+      "patrolPerMinute": 2,
+      "pauseMin": 98,
+      "pauseMax": 142,
+      "limit": 60,
+      "limitPerMinute": 8
+    },
+    "weaponChoices": 3,
+    "redrawPrice": 5,
+    "amberOneIn": 15,
+    "habits": {
+      "strikers": 4,
+      "minutesPerStriker": 3,
+      "shieldTurn": 100,
+      "bannerRadius": 7,
+      "bannerPace": 1.25,
+      "bannerStagger": 0.5,
+      "chargeFrom": 5,
+      "chargeTo": 10,
+      "chargeTell": 1.1,
+      "chargePace": 15,
+      "spentSeconds": 1.5,
+      "spentPct": 25,
+      "wallStun": 2,
+      "prayerStart": 1,
+      "prayerBroken": 4,
+      "bowNear": 6,
+      "bowStand": 10,
+      "bowScout": 0.5,
+      "bowPatience": 1.5
+    },
+    "night": {
+      "every": 4,
+      "group": 4,
+      "groupPerMinute": 1,
+      "quietSeconds": 6
+    },
+    "waves": {
+      "answer": 0.6,
+      "support": 0.5,
+      "fullTargets": 3,
+      "loss": 0.12,
+      "least": 0.2
+    },
+    "long": {
+      "duration": 900,
+      "arrivalEvery": 9,
+      "phases": [
+        {
+          "name": "Split Oak",
+          "teutonic": 0.23,
+          "hp": 1,
+          "hit": 1
+        },
+        {
+          "name": "Split Oak",
+          "teutonic": 0.42,
+          "hp": 1.08,
+          "hit": 1.03
+        },
+        {
+          "name": "Split Oak",
+          "teutonic": 0.58,
+          "hp": 1.16,
+          "hit": 1.06
+        },
+        {
+          "name": "Split Oak",
+          "teutonic": 0.72,
+          "hp": 1.25,
+          "hit": 1.1
+        }
+      ],
+      "commands": [
+        {
+          "second": 240,
+          "enemy": "livonian.marshal"
+        },
+        {
+          "second": 330,
+          "enemy": "plague.sheet"
+        },
+        {
+          "second": 420,
+          "enemy": "teutonic.marshal"
+        },
+        {
+          "second": 540,
+          "enemy": "plague.grain"
+        },
+        {
+          "second": 690,
+          "enemy": "livonian.master"
+        },
+        {
+          "second": 780,
+          "enemy": "teutonic.master"
+        }
+      ]
     },
     "arrivals": [
       0,
@@ -798,7 +899,7 @@
         "raw": 11,
         "period": 3.6,
         "tell": 0.7,
-        "frontReductionPct": 25
+        "frontReductionPct": 60
       }
     },
     {
@@ -871,9 +972,8 @@
         "raw": 11,
         "period": 6.4,
         "tell": 1.6,
-        "heal": 25,
-        "targets": 1,
-        "charges": 1
+        "heal": 3,
+        "healRadius": 4.5
       }
     },
     {
@@ -1018,7 +1118,7 @@
         "raw": 12,
         "period": 3.9,
         "tell": 0.7,
-        "frontReductionPct": 35
+        "frontReductionPct": 70
       }
     },
     {
@@ -1093,9 +1193,8 @@
         "raw": 13,
         "period": 7.2,
         "tell": 1.6,
-        "heal": 16,
-        "targets": 3,
-        "charges": 1
+        "heal": 2,
+        "healRadius": 6
       }
     },
     {
@@ -1447,19 +1546,21 @@
   "supports": [
     {
       "id": "split",
-      "name": "Fork",
+      "power": 0.8,
+      "name": "Split Shot",
       "fit": [
         "projectile"
       ],
       "needs": [],
       "gives": [],
       "effect": "Split on the first hit into two 55% shots at fresh targets.",
-      "cost": "The original shot ends there.",
+      "cost": "20% less damage. The original shot ends there.",
       "group": "path",
       "family": "Flight"
     },
     {
       "id": "pierce",
+      "power": 0.85,
       "name": "Pierce",
       "fit": [
         "projectile"
@@ -1467,12 +1568,13 @@
       "needs": [],
       "gives": [],
       "effect": "Pass through three more bodies.",
-      "cost": "Lose 15% damage per body crossed.",
+      "cost": "15% less damage, and 15% less again per body crossed.",
       "group": "path",
       "family": "Flight"
     },
     {
       "id": "chain",
+      "power": 0.8,
       "name": "Chain",
       "fit": [
         "projectile"
@@ -1480,7 +1582,7 @@
       "needs": [],
       "gives": [],
       "effect": "Bounce twice to new foes within 5 tiles.",
-      "cost": "Each jump retains 70% of the previous hit.",
+      "cost": "20% less damage. Each jump retains 70% of the previous hit.",
       "group": "path",
       "family": "Flight"
     },
@@ -1505,7 +1607,9 @@
         "minion"
       ],
       "needs": [],
-      "gives": [],
+      "gives": [
+        "seeks"
+      ],
       "effect": "Seek marked enemies first and bend toward them each tick.",
       "cost": "20% slower flight or pursuit.",
       "group": "",
@@ -1569,6 +1673,7 @@
     },
     {
       "id": "fracture",
+      "power": 0.9,
       "name": "Fracture",
       "fit": [
         "impact"
@@ -1586,6 +1691,7 @@
     },
     {
       "id": "shards",
+      "power": 0.85,
       "name": "Shrapnel",
       "fit": [
         "*"
@@ -1618,6 +1724,7 @@
     },
     {
       "id": "ram",
+      "power": 0.8,
       "name": "Battering Ram",
       "fit": [
         "impact"
@@ -1634,6 +1741,7 @@
     },
     {
       "id": "skewer",
+      "power": 0.9,
       "name": "Iron Tines",
       "fit": [
         "melee",
@@ -1652,6 +1760,7 @@
     },
     {
       "id": "rain",
+      "power": 0.85,
       "name": "Raincaller",
       "fit": [
         "area"
@@ -1660,7 +1769,7 @@
       "gives": [
         "wet"
       ],
-      "effect": "Before the primary hit, wet its footprint for 3 s. The original delivery still hits.",
+      "effect": "Rain falls on the target. Everyone in the footprint is wet before the hit. It leaves no puddle.",
       "cost": "15% less hit damage.",
       "group": "",
       "family": "Storm"
@@ -1685,6 +1794,7 @@
     },
     {
       "id": "conduct",
+      "power": 0.85,
       "name": "Conduction",
       "fit": [
         "*"
@@ -1750,6 +1860,7 @@
     },
     {
       "id": "thunder",
+      "power": 0.85,
       "name": "Perkūnija",
       "fit": [
         "wave"
@@ -1765,6 +1876,7 @@
     },
     {
       "id": "aidas",
+      "power": 0.8,
       "name": "Aidas",
       "fit": [
         "wave"
@@ -1778,6 +1890,7 @@
     },
     {
       "id": "darna",
+      "power": 0.8,
       "name": "Darnumas",
       "fit": [
         "wave"
@@ -1787,7 +1900,7 @@
       ],
       "gives": [],
       "effect": "A crossing refunds both damage penalties as bonus damage and adds one full hit.",
-      "cost": "Unpaired hits deal 20% less.",
+      "cost": "Unpaired hits deal 20% less. The bonus fades in a crowd, like the front.",
       "group": "",
       "family": "Chorus"
     },
@@ -1865,6 +1978,7 @@
     },
     {
       "id": "widen",
+      "power": 0.75,
       "name": "Open Ground",
       "fit": [
         "area"
@@ -1878,6 +1992,7 @@
     },
     {
       "id": "focus",
+      "power": 1.5,
       "name": "Narrow Gate",
       "fit": [
         "area"
@@ -1891,6 +2006,7 @@
     },
     {
       "id": "hive",
+      "power": 0.8,
       "name": "Brood Comb",
       "fit": [
         "minion"
@@ -1949,6 +2065,7 @@
     },
     {
       "id": "coals",
+      "power": 0.85,
       "name": "Walking Coals",
       "fit": [
         "zone",
@@ -1978,6 +2095,7 @@
     },
     {
       "id": "bleed",
+      "power": 0.85,
       "name": "Serration",
       "fit": [
         "melee",
@@ -1996,6 +2114,7 @@
     },
     {
       "id": "plague",
+      "power": 0.8,
       "name": "Black Honey",
       "fit": [
         "hex",
@@ -2012,6 +2131,7 @@
     },
     {
       "id": "wake",
+      "power": 0.9,
       "name": "Last Word",
       "fit": [
         "*"
@@ -2027,15 +2147,18 @@
     },
     {
       "id": "mark",
+      "power": 0.9,
       "name": "Red Thread",
       "fit": [
         "*"
       ],
-      "needs": [],
+      "needs": [
+        "+seeks"
+      ],
       "gives": [
         "mark"
       ],
-      "effect": "Mark the first two targets per primary cast for the bow or seeking attacks.",
+      "effect": "Mark the first two targets per primary cast. The bow hits marked foes 50% harder, bees and Homing seek them.",
       "cost": "10% less hit damage.",
       "group": "",
       "family": "Debt"
@@ -2057,6 +2180,7 @@
     },
     {
       "id": "haste",
+      "power": 0.75,
       "name": "Hasty Hands",
       "fit": [
         "projectile",

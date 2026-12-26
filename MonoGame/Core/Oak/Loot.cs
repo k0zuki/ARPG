@@ -25,7 +25,7 @@ public sealed class Drop(string kind, Vector2 at, int amount, int tick)
     public readonly int Amount = amount, Born = tick;
     public Vector2 P = at;
     public bool Flying;
-    public bool Weapon => Arts.ContainsKey(Kind);
+    public bool Weapon => Kind == "weapon";
 }
 public record Cache(Vector2 P, int Kind, string Prize);
 
@@ -49,15 +49,21 @@ public sealed partial class Run
     public int LifeSteps { get; private set; }
     public double Lifesteal => LifeSteps * .5;
     int Stock(string id) => TrainingRanks.GetValueOrDefault(id);
-    int HasNode(string id) => N(id) ? 1 : 0;
+    // What the learned steps add. Armour and Ward protect the hero, Haste shortens the dash, in ticks.
+    double Learned(string stat) => Nodes.Sum(k => Grove.Steps[k].Stats?.GetValueOrDefault(stat) ?? 0);
+    public int Armour { get; private set; }
+    public int Ward { get; private set; }
+    int Haste;
+    public int DashWait => (Is("smith", 1) ? 540 : 420) - Haste;
     void Recalculate()
     {
         var a = Aptitude.Of(Hero.Id);
-        Stats = new(a.Walk + 5 * (Stock("stride") + HasNode("64") + HasNode("65")),
-            a.Speed + 8 * Stock("speed") + 6 * (HasNode("62") + HasNode("63")),
-            a.Area + 8 * (Stock("area") + HasNode("60") + HasNode("61")),
-            a.Reach + .8f * HasNode("68") + 1.2f * (Stock("reach") + HasNode("69")));
-        LifeSteps = Stock("life") + HasNode("70") + HasNode("71");
+        Stats = new(a.Walk + 5 * Stock("stride") + Round(Learned("walk")),
+            a.Speed + 8 * Stock("speed") + Round(Learned("speed")),
+            a.Area + 8 * Stock("area") + Round(Learned("area")),
+            a.Reach + 1.2f * Stock("reach") + (float)Learned("reach"));
+        LifeSteps = Stock("life") + Round(Learned("leech"));
+        Armour = Hero.Armour + Round(Learned("armour")); Ward = Round(Learned("ward")); Haste = Frames(Learned("dash"));
     }
     void Train(string id)
     {
@@ -103,13 +109,10 @@ public sealed partial class Run
     void Spoils(Soldier e)
     {
         Drops.Add(new("acorn", e.P, e.D.Amber, Tick));
-        int value = (e.Elite ? 2 : loot.Next(5) == 0 ? 1 : 0) + (N("57") && e.Elite && e.Mark > Tick ? 10 : 0);
+        int value = (e.Elite ? 2 : loot.Next(T.AmberOneIn) == 0 ? 1 : 0) + (N("57") && e.Elite && e.Mark > Tick ? 4 : 0);
         if (value > 0) Drops.Add(new("amber", Terrain.Slide(e.P, Dir(e.Id) * .7f, .12f), value, Tick));
         if (!e.Bearer || Showcase) return;
-        var options = B.Skills.Where(s => Slots.All(t => t.Id != s.Id) && Drops.All(d => d.Kind != s.Id)).ToArray();
-        if (Slots.Count < 4 && options.Length > 0)
-            Drops.Add(new(options[loot.Next(options.Length)].Id, e.P, 1, Tick));
-        else Drops.Add(new("amber", e.P, 5, Tick));
+        Drops.Add(Slots.Count < 4 ? new("weapon", e.P, 1, Tick) : new("amber", e.P, 5, Tick));
     }
     void Break(Cache c)
     {
@@ -161,11 +164,7 @@ public sealed partial class Run
                 case "bread": Heal(d.Amount); Notify("Rye bread"); break;
                 case "amber": Amber += d.Amount; break;
                 default:
-                    if (Slots.Count < 4 && Slots.All(s => s.Id != d.Kind))
-                    {
-                        Slots.Add(new(d.Kind) { Due = Tick + 4 });
-                        History.Add("Found  " + Arts[d.Kind].Name); Notify("Recovered   /   " + Arts[d.Kind].Name); Cue("start");
-                    }
+                    if (Slots.Count + finds < 4) { finds++; Cue("start"); }
                     else { Amber += 5; Notify("Full pack   /   5 amber"); }
                     break;
             }

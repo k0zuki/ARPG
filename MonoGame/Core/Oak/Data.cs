@@ -6,20 +6,37 @@ public record PathStep(string Skill, int Level, string Link, int LinkLevel, Dict
 public record Fighter(string Id, string Name, int Hp, int Armour, Dictionary<string, int> Resist, string Starter, PathStep[] Path,
     string Faction, string Role, int Mass, int Amber, Strike Attack);
 public record Strike(string Name, string Type, int Raw, double Period, double Tell, int FrontReductionPct, int SecondRaw, double Delay,
-    int Heal, int Targets, int Charges, int SlowPct, double SlowSeconds, int EchoRaw, double[] EchoAt, double MarkSeconds, bool Sickness, int Life, int Patches);
+    int Heal, float HealRadius, int SlowPct, double SlowSeconds, int EchoRaw, double[] EchoAt, double MarkSeconds, bool Sickness, int Life, int Patches);
 public record Art(string Id, string Name, int Raw, double Period, string Type, int Stagger, string Effect);
-public record Link(string Id, string Name, string Effect, string Cost, string Family, string Group, string[] Fit, string[] Needs, string[] Gives);
-public record Trait(string Id, string Name, string Effect, string Kind, string Branch, string[] Parents);
+// Power multiplies the damage of the weapon that carries the support.
+public record Link(string Id, string Name, string Effect, string Cost, string Family, string Group, string[] Fit, string[] Needs, string[] Gives, double Power = 1);
+public record Trait(string Id, string Name, string Effect);
 public record Form(string Id, string[] Tags, string[] Facts);
 public record Persona(string Id, string Passive, Trait[] Masteries);
 public record KitSlot(string Skill, string[] Links);
 public record Example(string Name, string Demo, string Risk, string Hero, int Choice, string God, string[] Nodes, KitSlot[] Slots);
-public record Planner(Form[] Skills, Persona[] Heroes, Trait[] Nodes, Trait[] Blessings, Example[] Builds, string[] Branches);
+public record Planner(Form[] Skills, Persona[] Heroes, Trait[] Blessings, Example[] Builds);
 public record Stage(string Name, double Hp, double Hit, double Teutonic, string Boss);
-public record Gates(int NightStart, int NightEnd, double NightShare, double PlagueChance, int PlagueEarliestSeconds);
-public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct);
+public record Gates(int NightStart, int NightEnd, double PlagueChance, int PlagueEarliestSeconds);
+// Pauses are in ticks. The limit stops reinforcements and the growing part of patrols, never commanders or carriers.
+public record Crowd(int Group, int GroupPerMinute, int PatrolPerMinute, int PauseMin, int PauseMax, int Limit, int LimitPerMinute);
+// The long fight: one place, no rests. Its phases share the time equally. Commands bring a named enemy at a fixed second.
+public record Command(int Second, string Enemy);
+public record LongFight(int Duration, int ArrivalEvery, Stage[] Phases, Command[] Commands);
+// In the dark every so many patrols is a wave of spirits alone. Soldiers' reinforcements then hold back for a moment.
+public record Dark(int Every, int Group, int GroupPerMinute, double QuietSeconds);
+// Song and drum. The first targets of a front take it in full, each one after them less, down to the least share.
+public record Fronts(double Answer, double Support, int FullTargets, double Loss, double Least)
+{
+    public double Share(int target) => Math.Max(Least, 1 - Loss * Math.Max(0, target - FullTargets));
+}
+// How the ranks behave. ShieldTurn is degrees per second, paces are tiles per second, except BannerPace, which multiplies.
+public record Habits(int Strikers, int MinutesPerStriker, double ShieldTurn, float BannerRadius, float BannerPace, double BannerStagger, float ChargeFrom, float ChargeTo,
+    double ChargeTell, float ChargePace, double SpentSeconds, int SpentPct, double WallStun, double PrayerStart, double PrayerBroken,
+    float BowNear, float BowStand, double BowScout, double BowPatience);
+public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices, int RedrawPrice, int AmberOneIn, LongFight Long, Habits Habits, Dark Night, Fronts Waves);
 public record Constants(int ArmourK, int MinResistPct, int MaxResistPct, double HitGrace, int LevelHeal, int RestHealPct, int RemedyHP,
-    int RemedyAtPct, int[] RemedyLevels, int FirstCost, int CostStep, int DayFirePct, int NightSpiritPct, int RainColdLightningPct, int DaySeconds);
+    int RemedyAtPct, int[] RemedyLevels, int FirstCost, double CostGrowth, int DayFirePct, int NightSpiritPct, int RainColdLightningPct, int DaySeconds);
 public record Book(Fighter[] Heroes, Fighter[] Enemies, Art[] Skills, Link[] Supports, Schedule Trial, Constants Rules);
 public record Region(int Width, int Height, string[] Tiles, float[][] Sprites, float[][] Boxes, float[][] Fires, float[][] Rims, JsonElement[][] Sites);
 public record Role(string Id, string Cue, string Answer);
@@ -38,9 +55,13 @@ public static class Data
     public static readonly Dictionary<string, Art> Arts = B.Skills.ToDictionary(x => x.Id);
     public static readonly Dictionary<string, Form> Forms = Plan.Skills.ToDictionary(x => x.Id);
     public static readonly Dictionary<string, Link> Links = B.Supports.ToDictionary(x => x.Id);
-    public static readonly Dictionary<string, Trait> Talents = Plan.Nodes.ToDictionary(x => x.Id);
     public static readonly Dictionary<string, Persona> People = Plan.Heroes.ToDictionary(x => x.Id);
     public static readonly Dictionary<string, Fighter> Ranks = B.Enemies.ToDictionary(x => x.Id);
+    // The first 200 seconds follow the short fight. The last patrol leaves eight seconds to play.
+    public static readonly int[] LongArrivals = [.. B.Trial.Arrivals.Where(s => s < 200)
+        .Concat(Enumerable.Range(0, (B.Trial.Long.Duration - 208) / B.Trial.Long.ArrivalEvery + 1).Select(i => 200 + i * B.Trial.Long.ArrivalEvery))
+        .Concat(B.Trial.Long.Commands.Select(c => c.Second)).Distinct().Order()];
+    public static Habits Ways => B.Trial.Habits;
     public static Constants R => B.Rules;
     public static Schedule T => B.Trial;
     public static int Round(double n) => (int)Math.Floor(n + .500000001);

@@ -12,9 +12,16 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     public bool Alive => Hp > 0;
     public readonly int Id = id, Max = hp, Born = born;
     public Vector2 P = p, Home = p, Aim, Face = -Vector2.UnitX, Seek, OrderPoint;
-    public int Hp = hp, Armour = kind.Armour, Stagger, Stunned, Immune, LastForce, Flash, Wind, Ready = born + 40, Prayers = kind.Attack.Charges;
+    public int Hp = hp, Armour = kind.Armour, Stagger, Stunned, Immune, LastForce, Flash, Wind, Ready = born + 40;
     public int Pin, Ice, CoolIce, Slow, Confuse, Order, Wet, Shock, Burn, Bleed, Mark, Curse, Stacks, Doom, Impale, Stored, Charges, ChargeEnd, LastCharge;
     public List<int> Poison = [];
+    // Standard: until when a banner drives him. Rush and Spent: a knight's charge and the opening after it. Pray: since when a priest prays.
+    // Broken: until when he cannot begin again. Blessed: until when no other prayer heals this soldier.
+    public int Standard, Rush, Spent, Pray, Broken, Blessed;
+    // Where a crossbowman wants to stand, and when he looks for a better place.
+    public Vector2? Post;
+    public int Scout;
+    public bool Charging, Struck;
     public bool Moving, Second, EverCursed, Settled;
     public float Walk;
     public Cast? Wound;
@@ -84,11 +91,12 @@ public sealed partial class Run
     public string Weapon = "", LastSource = "";
     public Soldier? Quarry;
     public float Walk, Momentum;
-    int still, castId, poisoned, sacrificed, offerCount, lastHeal, firstCurse, firstArc, firstWave, bread, rollExtra;
+    int still, castId, poisoned, sacrificed, offerCount, lastHeal, firstCurse, firstArc, firstWave, bread, rollExtra, finds;
     Vector2? priorAnswer;
     int nextBee, globalHits, DashEnd;
-    public int Limit => Frames(T.Duration);
-    public Stage Stage => T.Phases[Room];
+    public int Limit => Frames(Long ? T.Long.Duration : T.Duration);
+    public int[] Arrivals => Long ? LongArrivals : T.Arrivals;
+    public Stage Stage => Long ? T.Long.Phases[Math.Min(Tick * T.Long.Phases.Length / Limit, T.Long.Phases.Length - 1)] : T.Phases[Room];
     public double Hour => (T.StartHour + (Room * T.Duration + Tick / 60d) * 24 / R.DaySeconds) % 24;
     public bool Night => Hour >= T.Encounters.NightStart || Hour < T.Encounters.NightEnd;
     public double Sun => Night ? 0 : Math.Clamp(Math.Min((Hour - 5) / 3, (20 - Hour) / 3), 0, 1);
@@ -113,7 +121,7 @@ public sealed partial class Run
         Shuffled = Dressing = Moving = false; priorAnswer = null; bank = null; Momentum = 0;
         SiteIndex = new[] { 0, 2, 1, 4 }[Room]; P = Pos(SiteIndex); Nav.Fill(P); Scatter(); nextPush = 90; nextBearer = 14 * 60;
         foreach (var s in Slots) { s.Due = 20; s.Previous = null; s.Count = 0; }
-        deck = new(Seed + Room * 5189); visit = deck.NextDouble() < T.Encounters.PlagueChance;
+        deck = new(Seed + Room * 5189); visit = deck.NextDouble() < T.Encounters.PlagueChance && !Long;
         if (God == "devil" && Room == 0 && !Showcase) rollExtra = 2;
     }
     public void Cross()
@@ -137,7 +145,7 @@ public sealed partial class Run
     {
         if (Tick < Safe || Mode != State.Fight) return;
         var a = source.D.Attack;
-        int n = Packet(raw, type ?? a.Type, Hero, power: Stage.Hit * (source.Role == "levy" && !source.Bearer ? .76 : 1) * (N("17") && Mobs.Any(e => e.Alive && e.Stunned > Tick && Dist(e.P, P) <= 2) ? .90 : 1));
+        int n = Packet(raw, type ?? a.Type, Hero, Armour, Stage.Hit * (1 - Ward / 100d) * (source.Role == "levy" && !source.Bearer ? .76 : 1) * (N("17") && Mobs.Any(e => e.Alive && e.Stunned > Tick && Dist(e.P, P) <= 2) ? .90 : 1));
         if (Shield > 0) { int spent = Math.Min(n, Shield); Shield -= spent; n -= spent; }
         Hp = Math.Max(0, Hp - n); Safe = Tick + Frames(R.HitGrace); Hits++; Hurt = Tick + 13;
         LastSource = source.D.Id;
@@ -175,7 +183,7 @@ public sealed partial class Run
         if (Moving) { Face = Unit(move); if (Math.Abs(Face.X) > .01f) Left = Face.X < 0; still = 0; } else if (++still >= 60) Momentum = 0;
         if (dodge && Tick >= Dash)
         {
-            DashDir = Face; Dash = Tick + (Is("smith", 1) ? 540 : 420) - (N("67") ? 60 : 0); DashEnd = Tick + 12; Safe = Math.Max(Safe, Tick + 17);
+            DashDir = Face; Dash = Tick + DashWait; DashEnd = Tick + 12; Safe = Math.Max(Safe, Tick + 17);
             if (N("27")) Pool(P, 1.8f, 120); Show("dust", P); Cue("dash");
         }
         bool wet = Terrain.Water(P) || Areas.Any(z => z.Kind == "wet" && z.Includes(P));
@@ -193,7 +201,7 @@ public sealed partial class Run
         Tick++; Sounds.Clear(); Fx.RemoveAll(f => f.Start + f.Life <= Tick);
         if (ShieldUntil <= Tick) Shield = 0;
         WalkStep(move, dash); Gather(); Pressure();
-        if (WaveIndex < T.Arrivals.Length && Tick >= T.Arrivals[WaveIndex] * 60) { Nav.Fill(P); Patrol(T.Arrivals[WaveIndex++]); }
+        if (WaveIndex < Arrivals.Length && Tick >= Arrivals[WaveIndex] * 60) { Nav.Fill(P); Patrol(Arrivals[WaveIndex++]); }
         if (Rain && Tick / 60 % 112 == 48 && Tick % 60 == 12) Cue("thunder");
         while (events.TryPeek(out _, out var at) && at.Item1 <= Tick && Mode == State.Fight) events.Dequeue()();
         if (Mode != State.Fight) return;
@@ -211,6 +219,7 @@ public sealed partial class Run
         if (Tick == 5400) Hp90 = Hp; if (Tick == 10800) Hp180 = Hp;
         if (Mode != State.Fight) return;
         if (Tick >= Limit) { Mode = Route && Room < 3 ? State.Rest : State.Won; return; }
+        if (finds > 0) { finds--; Arm(); return; }
         if (rollExtra > 0) { rollExtra--; Deal(); return; }
         LevelUp();
     }

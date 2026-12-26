@@ -35,7 +35,7 @@ public sealed partial class CrossingGame
         Label($"{(int)s.Hour:00}:{(int)(s.Hour % 1 * 60):00}    {sky}   /   " + (s.Rain ? "Rain" : "Clear"), 1118, 36, Ice, 1);
         string bonus = (s.Sun > 0 ? $"Fire +{s.Sky("fire"):0.#}%   " : "") + (s.Sun < 1 ? $"Spirit +{s.Sky("spirit"):0.#}%" : "");
         Text(bonus.Trim(), 1118, 60, 0, Paper, 1);
-        Text(s.Rain ? "Cold and lightning +10%" : $"{s.Kills} slain   ·   Patrol {s.WaveIndex} / {T.Arrivals.Length}", 1118, 82, 0, Sand, 1);
+        Text(s.Rain ? "Cold and lightning +10%" : $"{s.Kills} slain   ·   Patrol {s.WaveIndex} / {s.Arrivals.Length}", 1118, 82, 0, Sand, 1);
         string status = s.Quarry != null ? "Giltinė    " + Clock(s.RescueUntil - s.Tick) : s.Sick > s.Tick ? "Sickness" : s.Nightmare > s.Tick ? "Nightmare" : s.Slow > s.Tick ? "Slowed" : s.Shield > 0 ? "Shield  +" + s.Shield :
             s.Is("rider") && s.Momentum >= (s.Mastery == 0 ? 4 : 6) ? "Thrust primed" : s.Is("priest") ? "Auka   " + s.Auka : s.Is("seer") ? "Omen   " + s.Primary % 5 + " / 5" : s.God == "earth" && !s.OfferedBread ? "E   Eat bread" : "";
         if (status != "") { Box(20, 101, 222, 31, Ink * .83f); Label(status, 34, 117, Gold); }
@@ -49,8 +49,8 @@ public sealed partial class CrossingGame
         int cx = 33 + 64 * s.Slots.Count;
         Box(cx, 654, 170, 44, Ink * .88f);
         Text(s.Dash > s.Tick ? $"Dash    {(s.Dash - s.Tick) / 60f:0.0} s" : "Space    Break Away", cx + 85, 670, 0, s.Dash > s.Tick ? Sand : Paper, 1);
-        Meter(cx + 10, 684, 150, 8, 1 - (s.Dash - s.Tick) / ((s.Is("smith", 1) ? 540f : 420f) - (s.N("67") ? 60 : 0)), Teal);
-        string tip = s.NoticeUntil > s.Tick ? s.Notice : s.Tick < 340 ? "Walk through pots and barrels to break them" : s.Tick < 660 ? "Acorns give XP. Amber buys redraws." : s.Tick is > 850 and < 1240 && !s.Showcase ? "Hunt the large swordsman for a weapon." : "";
+        Meter(cx + 10, 684, 150, 8, 1 - (s.Dash - s.Tick) / (float)s.DashWait, Teal);
+        string tip = s.NoticeUntil > s.Tick ? s.Notice : s.Tick < 340 ? "Walk through pots and barrels to break them" : s.Tick < 660 ? "Acorns give XP. Amber buys redraws. What is left pays for the grove." : s.Tick is > 850 and < 1240 && !s.Showcase ? "Hunt the large swordsman for a choice of three weapons." : "";
         if (tip != "")
         {
             int w = Width(tip, 0) + 44;
@@ -81,27 +81,28 @@ public sealed partial class CrossingGame
     {
         Box(0, 0, 1280, 720, Ink * .84f);
         Label($"Level {s.Level}    /    {s.Hp} health    /    {s.Kills} slain", 640, 106, Gold, 1);
-        Text("Choose a gift", 640, 159, 4, Paper, 1);
+        Text(s.Arming ? "Choose a weapon" : "Choose a gift", 640, 159, 4, Paper, 1);
         for (int j = 0; j < s.Options.Count; j++)
         {
             var o = s.Options[j]; var r = ChoiceCard(j); Panel(r, j == roll);
             int x = r.X + 25;
-            Label((j + 1) + "    /    " + (o.Kind == "link" ? "Link to " + s.Slots[o.Slot].Skill.Name : o.Kind == "trait" ? "Run trait" : "Provision"), x, r.Y + 32, Gold);
-            if (o.Kind == "link") TileIcon(o.Id, x, r.Y + 58, 53);
+            Label((j + 1) + "    /    " + (o.Kind == "weapon" ? $"Weapon {s.Slots.Count + 1} of 4" : o.Kind == "link" ? "Link to " + s.Slots[o.Slot].Skill.Name : o.Kind == "trait" ? "Run trait" : "Provision"), x, r.Y + 32, Gold);
+            if (o.Kind is "link" or "weapon") TileIcon(o.Id, x, r.Y + 58, 53);
             else { Diamond(new(x + 26, r.Y + 83), 23, Gold, 2); Diamond(new(x + 26, r.Y + 83), 17, Bronze); Text("+", x + 26, r.Y + 83, 3, o.Id == "life" ? Warn : Green, 1); }
             Text(o.Name, x + 67, r.Y + 83, Width(o.Name, 3) > 240 ? 2 : 3, Paper);
             Box(x, r.Y + 126, r.Width - 50, 1, Bronze);
             Wrap(o.Detail, x, r.Y + 157, 316, 1, Paper, 24);
-            Wrap(o.Cost, x, r.Y + 254, 318, 0, Gold, 19);
+            if (o.Kind == "link" && Links[o.Id].Group == "element") Text("The only conversion in this run.", x, r.Y + 292, 0, Fog);
+            Wrap(o.Cost, x, r.Y + (o.Kind == "weapon" ? 278 : 254), 318, 0, Gold, 19);
         }
-        Button(new(493, 578, 294, 49), s.RollCost == 0 ? "R    REDRAW   /   FREE" : $"R    5 AMBER    /    {s.Amber} HELD");
+        if (!s.Arming) Button(new(493, 578, 294, 49), s.RollCost == 0 ? "R    REDRAW   /   FREE" : $"R    {s.RollCost} AMBER    /    {s.Amber} HELD");
         Label("1 – 3    Choose    /    Arrows and Enter    /    Tab    End run", 640, 666, Sand, 1);
     }
     void PauseOak(Run s)
     {
         Box(0, 0, 1280, 720, Ink * .95f);
         Text(s.Hero.Name, 61, 58, 4, Paper); Label("Paused   /   " + s.Stage.Name + "    ·    " + Clock(s.Tick), 1216, 58, Gold, 2);
-        Text($"{s.Hp} / {s.MaxHp} HP     ·     {s.Hero.Armour} armour     ·     " + string.Join("     ", s.Hero.Resist.Select(k => k.Key + " " + k.Value + "%")), 64, 116, 1, Sand);
+        Text($"{s.Hp} / {s.MaxHp} HP     ·     {s.Armour} armour     ·     " + string.Join("     ", s.Hero.Resist.Select(k => k.Key + " " + k.Value + "%")), 64, 116, 1, Sand);
         Text($"Walk {s.Stats.Walk}%    ·    Attack {s.Stats.Speed}%    ·    Area {s.Stats.Area}%    ·    Pickup {s.Stats.Reach:0.0} tiles    ·    Lifesteal {s.Lifesteal:0.#}%   ({s.Leached} HP)    ·    {s.Amber} amber", 64, 139, 0, Green);
         var links = AllLinks();
         for (int j = 0; j < s.Slots.Count; j++)
@@ -141,7 +142,7 @@ public sealed partial class CrossingGame
         Wrap(lost ? s.Source : rest ? "Carry your build forward. Recover 30% of max HP and gain 12% of base weapon power." : "The boatman counts his passengers twice. For once, the numbers agree.", 640, 351, 664, 2, Sand, 28, 1);
         Label($"Level {s.Level}    /    {s.Kills} slain    /    {s.Hits} hits taken    /    {s.ArmourBreaks} breaks", 640, 437, Paper, 1);
         Text($"{s.Collected} XP collected     ·     {s.Amber} amber left     ·     {s.Broken} caches broken     ·     {s.Leached} HP stolen", 640, 463, 0, Fog, 1);
-        Text(s.Showcase ? "Build trial    ·    No grove rewards" : rest ? "The road continues." : "Grove points earned    +" + earned, 640, 489, 1, Gold, 1);
+        Text(s.Showcase ? "Build trial    ·    No amber for the grove" : rest ? "The road continues." : FormattableString.Invariant($"+{earned:N0} amber for the grove    ·    {memory.Amber:N0} in all"), 640, 489, 1, Gold, 1);
         Button(new(444, 546, 392, 59), rest ? "ENTER    CONTINUE" : "ENTER    NEW SEED", true);
         Label(rest ? "Tab   Return to heroes" : "R    Retry seed    /    Tab    Heroes", 640, 650, Sand, 1);
     }

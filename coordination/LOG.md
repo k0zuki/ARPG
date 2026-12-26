@@ -2,6 +2,95 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-26 · Claude · The new rules pass their first check
+
+- The director said yes to building and checking pull request 3. It built without errors or warnings on the first try.
+- **One rule check failed, and the mistake was in the check:** it counted the minions of a new swarm in the sixth of a second when the old ones are gone and the new ones not yet there. It now looks earlier. The game was right.
+- **Found by the check:** the 15-minute fight has about 6,000 enemies. That would have brought far too much amber. Every fifteenth soldier now drops one instead of every fifth: 643 amber in the check, with a hero who could not be hurt.
+- **Third run: everything passed,** also all 24 enemy types in the 15-minute fight. At most 163 enemies on the map at once.
+- **For balance later:** a hero who only walks in a loop dies after 25 to 48 seconds, in playtest 02 after 25 to 108. Rimgaila killed only 3 enemies before that, all others at least 30.
+- **Not checked:** the menus, the drawing, the speed on a real computer, the automated player that dodges, and whether it is fun.
+
+## 2026-12-26 · Claude · Priests heal a circle
+
+- The director: "what if priests did aoe healing instead?" The thread to one patient is gone. A priest now kneels when a wounded soldier of his Order is near, and a circle opens around him in one second. Everyone wounded inside is healed twice a second.
+- **The two Orders differ:** Livonian 4.5 tiles and 3 health each time, Teutonic 6 tiles and 2 health. Two circles on one soldier do not add up.
+- **How to stop it:** any hit by a weapon breaks the prayer, also stagger and ice. Then he cannot pray for 4 seconds. He does not run away while he prays. Burning, poison and bleeding do not break it.
+- It is on trial, not a decision with a number. The numbers are guesses.
+- **Checked, without running the game:** the data files and the changed lines by eye. The rule check for priests was rewritten and waits with the others. **Not built, run or played.**
+
+## 2026-12-25 · Claude · The tree becomes a long-term goal
+
+- The director found the first prices far too cheap (50). Now 50 amber for the first step, 1,040 for the twentieth, 2,970 for the last, 49,020 in all. That is about 100 good runs, if a good run brings home 500 amber. The 500 is a guess: the automated player now prints the amber of each run, so that it can be measured.
+- Points from playtest 02, at most 18, count as the first and cheapest steps. They never skip the expensive end.
+- Large sums are written as 12,400 and fit on the screen up to 999,999. The saved file holds up to two thousand million.
+- **Checked, without running the game:** prices and text widths by calculation. **Not built, run or played.**
+
+## 2026-12-25 · Claude · Amber pays for the lasting tree
+
+- The director: "lock in amber for skills" (49). All amber left after a run comes home, also from a lost or abandoned one. The first step costs 20, each further one 5 more. Points from levels are gone.
+- A step given back stays paid for. Points earned before count as steps already paid for.
+- New offers in the same choice now cost 5, 10, 20 and so on. The first one in a fight is still free.
+- Heavy Purse gives 4 extra amber instead of 10, because amber now lasts.
+- **Saved progress:** `oak-v2.json` gets one new line for amber. No released build has written that file yet. `oak-v1.json` is still read once and never changed.
+- Earning heroes is parked. The director leans towards completing levels or achievements.
+- **Checked, without running the game:** data files, texts and their width on the screen. New checks for prices, saving amber and paying wait with the others. **Not built, run or played.**
+
+## 2026-12-25 · Claude · Weaker strong builds, crossbowmen, spirit waves
+
+- **Weaker (47):** Pierce costs 15% damage, Chain and Split Shot 20%. A song or drum front hits its first three enemies in full instead of four, then fades faster and further. The answer has 60% instead of 72%, supporting fronts 50% instead of 65%. The drum's stagger, the seventh voice and the bonus of a crossing now fade in a crowd too. Before, they did not.
+- The damage prices of all supports moved from the code to `balance.json`, and the wave numbers with them.
+- **Crossbowmen (48)** choose a place 8–10 tiles away, with a clear line and soldiers in between, and shoot from there. **Night spirits (48)** come as a wave of their own, every fourth patrol in the dark. Single spirits among soldiers are gone. The short fight changes in the same way.
+- **Idea [C-006](../design/ideas/C-006-heroes-to-earn-and-amber-to-keep.md):** heroes to earn and amber for the tree. Written only.
+- **Checked, without running the game:** the strength of the builds on paper, the data files and the texts. Three new rule checks wait with the others. **Not built, run or played.**
+
+## 2026-12-25 · Claude · The tree also accepts new weapons
+
+- The director asked what happens when weapons are added later (46). 98 steps need no weapon. Of the other 52, about a dozen looked for Angry Swarm, Sutartinė, the Wake Drum, Spear Thrust or Aukuras by name in the code, and all of them named weapons in their texts.
+- Now every step asks for a kind of weapon, or for something that a weapon or support brings. The "Only works with" text is put together from the weapon data. Texts about bees in the tree now say minions.
+- Two weapons with minions would now each have their own limit of living minions. With one, as today, nothing changes.
+- A new weapon still needs its own attack in the code, numbers, a picture and a sound. Its kinds go into `rules.json`.
+- **Checked, without running the game:** every step has at least one weapon or support that wakes it, and the changed lines were read against today's twelve weapons, which should behave as before. A new rule check adds two made-up weapons and waits with the others. **Not built, run or played.**
+
+## 2026-12-25 · Claude · The tree is no longer tied to heroes
+
+- The director wants to add heroes later (45). The ten hero starts and the separate trees are gone. There is one tree for all heroes, and six gates to begin at. No step names a hero any more.
+- **Saved progress:** nothing is lost. The version with separate trees was never built, so no such save exists. Points still come from `oak-v1.json`. A save also survives when heroes are added later, if they are added at the end of the list.
+- **Checked, without running the game:** in the data file every gate reaches all 150 steps, and no shortest road to a keystone needs a weapon step. **Not built, run or played.**
+
+## 2026-12-25 · Claude · A harder game, part 4: one connected tree
+
+- The director chose the new tree before a build (44). The six branches are now one web of 150 steps, with a start for each hero: [picture and details](../design/ideas/C-003-one-connected-tree.md). The tree has its own data file, `tree.json`.
+- The prepared builds have new trees with the same talents, now with the small steps on the way.
+- **Saved progress:** the new version writes `oak-v2.json` and reads the points of `oak-v1.json` once. Learned steps come back as free points. The old file is not changed.
+- **Checked, without running the game:** in the data file every hero reaches all 150 steps, and no shortest road to a keystone needs a weapon step.
+- **Not checked:** nothing was built, run or played. The screen was only drawn from the data. New rule checks wait.
+
+## 2026-12-25 · Claude · A harder game, part 3: clashes, imitations and distinct enemies
+
+- **The director was right about the two conversions.** The game only looked at one weapon at a time, so the second conversion could still be offered for another weapon. Now there is one conversion in a run (42).
+- **Weapon abilities without the weapon:** six causes found and changed, the largest being the keystone Wrong Choir, which let every striking weapon sing. All 42 supports and 72 tree steps were read through: [C-005](../design/ideas/C-005-a-weapon-keeps-its-signature.md).
+- **Six ranks behave differently (43):** footmen close a circle, spearmen hold you at the point, shields stop arrows and thrusts from the front, knights charge and are open afterwards, standards drive the soldiers around them, priests heal through a thread that you can cut.
+- **Guesses:** all numbers of these behaviours. They are in `trial.habits` of `balance.json`.
+- **Not checked:** nothing was built, run or played. New rule checks for all of this are written and wait.
+
+## 2026-12-25 · Claude · A harder game, part 2: the 15-minute fight
+
+- The director chose one unbroken fight (decision 41). It is now the first choice in the menu. **Tab** switches to the road and the 4-minute fight, which keep their own schedules.
+- Every one of the 24 enemy types has a place in it, also the Marshal of the Livonian Order, who never appeared before. The two masters come last.
+- **Guesses:** who comes when, half of the night patrols bring a spirit, enemies end 25% tougher, and there is no healing or added weapon power between the phases.
+- **Not checked:** the director answered "not now" to a test, so nothing was built or run. A rule check that counts all 24 types is written and waits.
+
+## 2026-12-25 · Claude · A harder game, part 1
+
+- The director's direction is recorded as decisions 33 to 39. Plan, milestone, outline, brief and open questions follow it.
+- **Changed in the game:** experience per level grows by 25% each time, starting at 8 (before: 6, then 3 more each time). Reinforcements and patrols grow every minute through the whole road (before: only until the fourth minute). A big soldier drops a choice of three weapons the hero does not hold (before: one random weapon).
+- The numbers are in `balance.json` and are Claude's guesses. Calculated, not measured: a first fight ends near level 15 instead of 21, a whole road near level 25 instead of 46. Lower levels also mean fewer points for the lasting tree.
+- **Smallest version chosen:** one of the three weapons must be taken, without a redraw. To refuse, leave the drop on the ground.
+- **Stand-in picture:** the drop on the ground shows the possible weapons in turn. No new art was needed.
+- Three proposals written: conversions, the tree, distinct enemies. The director answered the first the same day (decision 40): a weapon converts its damage only once, as today.
+- **Not checked:** nothing was built, run or played. The saved results in `MonoGame/TESTS.txt` and the build in `playtest/` are still from playtest 02.
+
 ## 2026-12-25 · Claude · The same workflow as in the RTS, and an archive
 
 - The director approved the way of working and wants it exactly as in the RTS (decision 30). The workflow, Claude's instructions and the guides for the manager and the code reviewer are now the RTS texts, changed only where this game differs. Added: an outline of the whole game, version 0.1, and the pictures folders of the RTS.

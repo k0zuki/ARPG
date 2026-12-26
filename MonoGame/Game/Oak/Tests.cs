@@ -14,11 +14,18 @@ public sealed partial class CrossingGame
             if (!ok) throw new InvalidOperationException(name);
             Console.WriteLine("PASS  " + name);
         }
-        Press(Keys.T); memory.Points = 12; Press(Keys.Enter); Press(Keys.Right); Press(Keys.Enter);
-        Test(memory.Nodes.SetEquals(["00", "01"]), "Grove navigation and learning");
-        Press(Keys.Left); Press(Keys.Enter); Test(memory.Nodes.Count == 2, "Dependent talent prevents refund");
-        Press(Keys.Up); Press(Keys.Enter); Press(Keys.Left); Press(); Press(Keys.Left); Press(Keys.Enter);
-        Test(memory.Nodes.Contains("70"), "Grove lifesteal trait");
+        Press(Keys.T); memory.Points = 12; Press(Keys.Down); Test(Grove.Steps[step].Kind != "Start", "Grove navigation");
+        step = "60"; Press(Keys.Enter); Test(memory.Learned.Count == 2 && memory.Learned.Contains("60"), "Learning a whole road");
+        step = memory.Learned.First(k => k != "60"); Press(); Press(Keys.Enter); Test(memory.Learned.Count == 2, "Dependent step prevents refund");
+        step = "34"; Press(); Press(Keys.Enter); Test(memory.Learned.Count == 2, "A road that is not paid for is refused");
+        step = "gate-graves"; Press(); Press(Keys.Enter); Test(memory.Gate == "gate-song", "A grown tree keeps its gate");
+        Press(); Press(Keys.X); Press(Keys.Enter); Test(memory.Gate == "gate-graves" && memory.Learned.Count == 0, "An empty tree begins anywhere");
+        step = "70"; Press(); Press(Keys.Enter); Test(memory.Learned.Contains("70"), "Grove lifesteal trait");
+        string beside = Grove.Next["70"].First(k => Grove.Steps[k].Kind != "Start" && !memory.Learned.Contains(k));
+        memory.Points = memory.Learned.Count; int price = Grove.Cost(memory.Points, memory.Points + 1); memory.Amber = price - 1;
+        step = beside; Press(); Press(Keys.Enter); Test(!memory.Learned.Contains(beside) && memory.Amber == price - 1, "A step too dear is refused");
+        memory.Amber = price; Press(); Press(Keys.Enter); Test(memory.Learned.Contains(beside) && memory.Amber == 0, "Amber pays for a step");
+        Press(); Press(Keys.Enter); Test(memory.Points == memory.Learned.Count + 1 && memory.Amber == 0, "A step given back stays paid for");
         Press(Keys.H); Press(Keys.G); Press(Keys.D2); Test(memory.Spec[0] == 0 && memory.Patron == 1, "Mastery and patron");
         Press(Keys.Escape); Press(Keys.Tab, Keys.D2); Press(Keys.Enter);
         Test(oak!.Route && oak.Hero.Id == "smith" && oak.Lifesteal == .5, "Road and hero selection");
@@ -29,14 +36,14 @@ public sealed partial class CrossingGame
         Press(Keys.Escape); oak.Xp = oak.Need; Press(); Test(oak.Mode == State.Draft, "First level draft");
         Press(Keys.D1); Test(oak.Mode == State.Fight && oak.Slots[0].Links.Count == 1, "Support equips");
         Press(Keys.P); Press(Keys.R); Test(oak.Tick == 0 && oak.Level == 1, "Restart");
-        Press(Keys.P); Press(Keys.Tab); Press(Keys.B); Press(Keys.Enter); Test(oak.Showcase && oak.Slots.Count == 2, "Build trials");
+        oak.Amber = 7; Press(Keys.P); Press(Keys.Tab); Test(memory.Amber == 7, "Amber comes home from an abandoned run"); Press(Keys.B); Press(Keys.Enter); Test(oak.Showcase && oak.Slots.Count == 2, "Build trials");
         Console.WriteLine("Skuodas input checks passed");
     }
     void OakSnapshot()
     {
         void Sim(int hero, int until, bool protect = true, int demo = -1)
         {
-            pick = hero; examples = demo >= 0; example = Math.Max(0, demo); seed = 5001; StartOak(true);
+            pick = hero; span = 2; examples = demo >= 0; example = Math.Max(0, demo); seed = 5001; StartOak(true);
             var s = oak!; var start = s.P;
             if (protect) s.Safe = until + 1;
             while (s.Tick < until && s.Mode is State.Fight or State.Draft)
@@ -55,7 +62,7 @@ public sealed partial class CrossingGame
             case 4: Sim(4, 6810); break;
             case 5: Sim(1, 8300, true, 0); break;
             case 6: pausedOak = true; break;
-            case 7: oak = null; grove = true; memory.Points = 12; memory.Nodes = ["00", "05", "06", "07", "08"]; branch = 5; node = 10; break;
+            case 7: oak = null; grove = true; memory.Points = 24; memory.Amber = 12400; memory.Gate = "gate-song"; memory.Learned = [.. Grove.Road("gate-song", [], "08")]; pick = 0; step = "14"; break;
             case 8: grove = false; memory = new(); Sim(6, 14400, false); break;
             case 9: Sim(0, 14400, false); break;
             case 10: Sim(8, 12197); overview = true; break;
@@ -73,6 +80,7 @@ public sealed partial class CrossingGame
             case 22: Sim(0, 0); oak!.P = oak.Nav.Reachable(new(94, 63)); Jump(); for (int j = 0; j < 20; j++) StepOak(Vec.Zero, false); break;
             case 23: Sim(0, 0); oak!.P = oak.Nav.Reachable(new(94, 68)); Jump(); for (int j = 0; j < 20; j++) StepOak(Vec.Zero, false); break;
             case 24: Sim(1, 0); oak!.P = Pos(1); Jump(); for (int j = 0; j < 20; j++) StepOak(Vec.Zero, false); break;
+            case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }
 }

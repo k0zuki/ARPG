@@ -5,46 +5,36 @@ public sealed partial class Run
 {
     (Cast c, int until, double power)? bank;
     float Width(Slot s) => Stats.Area * .01f * (s.Has("widen") ? 1.45f : s.Has("focus") ? .65f : 1);
-    public double Interval(Slot s) => (s.Interval * (Is("hunt", 0) && s.Id == "bow" ? 1.2 : 1) + (N("18") && Forms[s.Id].Tags.Contains("melee") ? .35 : 0)) * 100 / Stats.Speed;
+    public double Interval(Slot s) => (s.Interval * (Is("hunt", 0) && s.Id == "bow" ? 1.2 : 1) + (N("18") && Tag(s.Id, "melee") ? .35 : 0)) * 100 / Stats.Speed;
     public double Power(Slot s)
     {
         double mult = 1 + (T.WeaponUpgradePct * Room + BonusPower) / 100d;
-        foreach (var k in s.Links) mult *= k switch
-        {
-            "fracture" or "skewer" or "mark" or "wake" => .90,
-            "shards" or "rain" or "conduct" or "thunder" or "coals" or "bleed" => .85,
-            "ram" or "aidas" or "darna" or "hive" or "plague" => .8,
-            "haste" or "widen" => .75,
-            "focus" => 1.5,
-            _ => 1
-        };
-        if (Is("keeper") && s.Id != "swarm") mult *= .85;
-        if (Is("smith", 0) && Forms[s.Id].Tags.Contains("melee")) mult *= .9;
-        if (N("04") && Forms[s.Id].Tags.Contains("impact") && s.Id != "drum") mult *= .7;
+        foreach (var k in s.Links) mult *= Links[k].Power;
+        if (Is("keeper") && !Tag(s.Id, "minion")) mult *= .85;
+        if (Is("smith", 0) && Tag(s.Id, "melee")) mult *= .9;
+        if (Choir && Tag(s.Id, "impact") && !Tag(s.Id, "wave")) mult *= .7;
         return mult;
     }
     void Use(Slot s)
     {
         string k = s.Id; float w = Width(s);
         bool has(string link) => s.Has(link);
-        bool melee = Forms[k].Tags.Contains("melee"), impact = Forms[k].Tags.Contains("impact");
+        bool melee = Tag(k, "melee"), impact = Tag(k, "impact"), wave = Tag(k, "wave"), minion = Tag(k, "minion");
         float range = k switch
         {
             "hammer" => 3,
             "fork" => 3 + (Is("farmer", 0) ? 4 - Slots.Count : 0),
             "spear" => 5,
             "sweep" => 4,
-            "song" or "drum" => 7.5f,
             "bow" => 15,
             "eye" => 9,
-            "swarm" => 12,
-            _ => 10
+            _ => wave ? 7.5f : minion ? 12 : 10
         };
-        if (k is "hammer" or "sweep" or "song" or "drum") range *= w;
-        if (k == "swarm" && Bees.Count >= BeeCap(s)) { s.Due = Tick + 10; return; }
+        if (wave || k is "hammer" or "sweep") range *= w;
+        if (minion && Colony(s) >= BeeCap(s)) { s.Due = Tick + 10; return; }
         var nearest = Closest(P, range + .3f, z => Terrain.Sight(P, z.P));
         if (nearest == null) { s.Due = Tick + 4; return; }
-        if (k is "bow" or "swarm" || has("homing")) nearest = Closest(P, range, z => z.Mark > Tick && Terrain.Sight(P, z.P)) ?? nearest;
+        if (Fact(k, "seeks") || has("homing")) nearest = Closest(P, range, z => z.Mark > Tick && Terrain.Sight(P, z.P)) ?? nearest;
         if (k is "eye" or "omen") nearest = Near(P, range + .3f).Where(z => Terrain.Sight(P, z.P)).MaxBy(z => z.Hp) ?? nearest;
         if (k is "altar" or "jar" or "sweep") nearest = Near(P, range + .3f).Where(z => Terrain.Sight(P, z.P)).MaxBy(z => Near(z.P, 2.7f).Count()) ?? nearest;
         Primary++; s.Count++; CastTick = Tick; Weapon = k;
@@ -66,7 +56,7 @@ public sealed partial class Run
             if (N("58") && Bees.Count > 0) { LoseBee(Bees[0], true); c.Power *= 1.4; }
             else if (Hp > price) { Hp -= price; c.Power *= 1.4; Show("price", P); }
         }
-        if (has("rain")) { Show("rain", focus, 42); Pool(focus, 2.75f * w, 180); }
+        if (has("rain")) { Show("rain", focus, 42); foreach (var z in Near(focus, 2.75f * w)) Wet(z); }
         if (has("haste")) Show("speed", P, 16);
         if (melee)
         {
@@ -74,13 +64,13 @@ public sealed partial class Run
             Repeat(c, at => Melee(c, at, dir, range, After(s), true));
             Cue("impact");
         }
-        if (k is "song" or "drum" || impact && N("04") && s.Count % 2 == 0)
+        if (wave || impact && Choir && s.Count % 2 == 0)
         {
-            float r = (melee ? 7.5f * w : range) + (N("00") && firstWave++ == 0 ? 2 : 0) - (has("slow") ? 2 : 0);
-            double mult = melee ? .5 : 1;
+            float r = (wave ? range : 7.5f * w) + (N("00") && firstWave++ == 0 ? 2 : 0) - (has("slow") ? 2 : 0);
+            double mult = wave ? 1 : .5;
             var at = N("08") ? priorAnswer ?? origin : origin;
             Front(c, at, 0, r, mult * (Is("singer", 0) && k == "song" ? 1.6 : 1));
-            if (k == "drum" || Level >= 2 || melee) Later(60, () =>
+            if (k == "drum" || Level >= 2 || !wave) Later(60, () =>
             {
                 priorAnswer = P; Front(c, P, 1, r, Is("singer", 0) && k == "song" ? 0 : mult);
             });
@@ -89,7 +79,7 @@ public sealed partial class Run
             if (k == "drum") Repeat(c, q => Front(c, q, 2, r, After(s)));
             s.Previous = at;
         }
-        if (k == "altar")
+        if (Fact(k, "hearth"))
         {
             int cap = Is("priest", 0) || Is("priest", 2) ? 1 : 2;
             if (Areas.Count(x => x.Kind == "altar") >= cap) Areas.Remove(Areas.First(x => x.Kind == "altar"));
@@ -97,7 +87,7 @@ public sealed partial class Run
             Areas.Add(new("altar", Is("priest", 2) ? P : focus, (Is("priest", 2) ? 2 : 3) * w * (has("slow") ? .75f : 1), Tick, life, c));
             Cue("crack");
         }
-        if (k == "swarm")
+        if (minion)
         {
             int extra = Is("keeper") ? (nearest.Poison.Count > 0 ? 1 : 0) + (nearest.Burn > Tick ? 1 : 0) + (nearest.Bleed > Tick ? 1 : 0) : 0;
             var fire = Areas.Where(z => z.Kind == "altar").MinBy(z => Dist(z.P, P));
@@ -138,15 +128,19 @@ public sealed partial class Run
         float width = Width(c.Slot) * (k == "spear" ? .7f : Is("farmer", 1) ? .55f : 1.55f);
         int n = k == "spear" ? (Is("rider", 0) ? 2 : 3) : k == "fork" ? (Is("farmer", 1) ? 1 : 3 + (Is("farmer") && Mastery == -1 ? 4 - Slots.Count : 0)) : 100;
         var picked = Near(at, reach + .38f).Where(e => (thrust ? Segment(e.P, at, edge) <= width : Vector2.Dot(Unit(e.P - at), dir) >= (k == "hammer" ? .643f : .174f)) && Terrain.Sight(at, e.P)).OrderBy(e => Dist(at, e.P)).Take(n).ToArray();
-        foreach (var e in picked) Hit(e, c, mult, !after, after);
+        foreach (var e in picked)
+        {
+            bool stopped = thrust && Guards(e, at);
+            Hit(e, c, mult, !after, after); if (stopped) break;
+        }
     }
     void Front(Cast c, Vector2 p, int voice, float size, double power)
     {
         Waves.Add(new(p, c, voice, size, voice < 0 && N("05") ? 4.8f : 4, power));
-        Cue("v" + ((Primary + (voice == 1 ? 2 : 0)) % 6));
+        if (c.Id == "drum") Cue("impact"); else Cue("v" + ((Primary + (voice == 1 ? 2 : 0)) % 6));
         Show(c.Id == "drum" ? "beat" : voice == 0 ? "call" : voice < 0 ? "return" : "answer", p, 56);
     }
-    void CrossHit(Soldier e, Cast c)
+    void CrossHit(Soldier e, Cast c, double share)
     {
         c.Crosses++; Chains++; Show(c.Has("darna") ? "darnumas" : "knot", e.P, 38); Cue("start");
         if (c.Has("confuse") && !e.Boss) { e.Confuse = Tick + 120; Show("discord", e.P); }
@@ -156,7 +150,7 @@ public sealed partial class Run
         if (Is("singer", 1) && Closest(e.P, 4, z => z != e) is { } n) Mark(n);
         if (N("07") && c.Crosses == 1) Force(e, 50);
         if (N("09") && Closest(e.P, 5, z => z != e) is { } q) Force(q, 40);
-        if (c.Has("darna") || N("08")) Damage(e, c.Slot.Skill.Raw * ((c.Has("darna") ? 1.4 : 0) + (N("08") ? 1 : 0)), "spirit", c);
+        if (c.Has("darna") || N("08")) Damage(e, c.Slot.Skill.Raw * ((c.Has("darna") ? 1.4 : 0) + (N("08") ? 1 : 0)) * share, "spirit", c);
         if (God == "earth" && !OfferedBread && c.Crosses == 1 && bread++ < 3) foreach (var t in Near(e.P, 3)) Pin(t, 120);
         if (bank is { } v && v.until > Tick)
         {
@@ -172,20 +166,20 @@ public sealed partial class Run
             foreach (var e in Near(w.P, w.R + .48f))
             {
                 if (MathF.Abs(Dist(e.P, w.P) - w.R) > .47f || !w.Seen.Add(e.Id)) continue;
+                // Fronts lose energy through a crowd, and so do their bonuses. The stun of a crossing does not.
+                double share = T.Waves.Share(w.Seen.Count);
                 if (c.Id == "song")
                 {
                     if (Level >= 3) Mark(e);
                     if (Level >= 4 && e.Wind > 0 && w.Voice == 0 && w.Seen.Count == 1) e.Wind = 0;
                     if (Level >= 5) Curse(e);
-                    if (Level >= 7 && e.Stacks >= 3) { Damage(e, 50, "spirit", c); e.Stacks = e.Curse = 0; Show("discord", e.P); }
+                    if (Level >= 7 && e.Stacks >= 3) { Damage(e, 50 * share, "spirit", c); e.Stacks = e.Curse = 0; Show("discord", e.P); }
                 }
-                // Fronts lose energy through a crowd. Deliberate crossings still pay full bonuses.
-                double scale = w.Voice switch { 0 => 1, 1 => .72, _ => .65 };
-                double falloff = Math.Max(.36, 1 - .09 * Math.Max(0, w.Seen.Count - 4));
-                Hit(e, c, w.Power * scale * falloff, w.Voice is 0 or 1);
+                double scale = w.Voice switch { 0 => 1, 1 => T.Waves.Answer, _ => T.Waves.Support };
+                Hit(e, c, w.Power * scale * share, w.Voice is 0 or 1, force: share);
                 if (w.Voice is 0 or 1)
                 {
-                    if (c.Pairs.TryGetValue(e.Id, out var prior) && prior.voice != w.Voice && Tick - prior.tick <= (N("01") ? 21 : 18)) CrossHit(e, c);
+                    if (c.Pairs.TryGetValue(e.Id, out var prior) && prior.voice != w.Voice && Tick - prior.tick <= (N("01") ? 21 : 18)) CrossHit(e, c, share);
                     else c.Pairs[e.Id] = (w.Voice, Tick);
                 }
             }
@@ -222,9 +216,10 @@ public sealed partial class Run
         }
     }
     int BeeCap(Slot s) => Is("keeper", 0) ? 1 : N("38") ? 2 : 6 + (N("42") ? 1 : 0) + (s.Has("hive") ? 2 : 0);
+    int Colony(Slot s) => Bees.Count(b => b.C.Slot == s);
     void Hatch(Cast c, Vector2 p, int n, int life)
     {
-        for (int i = 0; i < n && Bees.Count < BeeCap(c.Slot); i++) Bees.Add(new(p + Dir(i * 2.39f) * .65f, Tick + life, c) { Next = Tick + 5 + i * 4 });
+        for (int i = 0; i < n && Colony(c.Slot) < BeeCap(c.Slot); i++) Bees.Add(new(p + Dir(i * 2.39f) * .65f, Tick + life, c) { Next = Tick + 5 + i * 4 });
     }
     void LoseBee(Insect b, bool sacrifice)
     {
@@ -250,7 +245,7 @@ public sealed partial class Run
     void Swarm()
     {
         if (Bees.Count == 0) return;
-        if (Tick >= nextBee && Bees[0].C.Has("tithe")) { nextBee = Tick + 120; LoseBee(Bees[0], true); }
+        if (Tick >= nextBee && Bees.Find(b => b.C.Has("tithe")) is { } offered) { nextBee = Tick + 120; LoseBee(offered, true); }
         for (int i = Bees.Count - 1; i >= 0; i--)
         {
             var b = Bees[i]; var c = b.C;
@@ -330,12 +325,17 @@ public sealed partial class Run
                         else q.Life = 0;
                     }
                     else if (Is("hunt", 0) && !q.Skipped && e.Mark <= Tick) q.Skipped = true;
-                    else if (q.Returning || c.Id == "swarm" || c.Victims.Add(e.Id))
+                    else if (q.Returning || Tag(c.Id, "minion") || c.Victims.Add(e.Id))
                     {
+                        bool stopped = !Tag(c.Id, "minion") && !q.Returning && Guards(e, before);
                         Hit(e, c, q.Power, !q.Returning);
-                        if (q.Returning) Pin(e, 60); else Fork(c, e);
-                        if (c.Has("pierce") && ++q.Hits < 4) q.Power *= .85f;
-                        else if (!c.Has("orbit") && !c.Has("return")) q.Life = 0;
+                        if (stopped) { q.Life = 0; Cue("crack"); }
+                        else
+                        {
+                            if (q.Returning) Pin(e, 60); else Fork(c, e);
+                            if (c.Has("pierce") && ++q.Hits < 4) q.Power *= .85f;
+                            else if (!c.Has("orbit") && !c.Has("return")) q.Life = 0;
+                        }
                     }
                 }
             }

@@ -30,7 +30,7 @@ Ask in chat, and wait for a yes, before you: open a window, start or schedule an
 - **Numbers live in data files**, not in code: health, damage, speeds, times. The director can then ask for a change without a rewrite. Some are still in code; move one only when you are changing it anyway. When a number changes, update its table in `docs/GAME_DESIGN.md` too.
 - **Rules and pictures are separate.** The simulation runs at a fixed step, without graphics, with a seeded random generator. Automated players can then play whole fights, and the same seed always gives the same fight. In `Core`, never use `Random.Shared` or the clock.
 - The game must run with missing art. Use a plain stand-in shape and list it in the log.
-- Saved progress is on the player's computer (`VelnioNesti/oak-v1.json`). Do not break it without saying so.
+- Saved progress is on the player's computer (`VelnioNesti/oak-v2.json`). Do not break it without saying so.
 - Names are data, with full support for letters such as ž, ū and ė.
 
 **Engine:** C# on .NET 8 with MonoGame DesktopGL 3.8.6.1, 2D, 60 fixed steps a second. Rename or restructure nothing here without a reason the director would care about.
@@ -39,7 +39,8 @@ Ask in chat, and wait for a yes, before you: open a window, start or schedule an
 |---|---|
 | `Core/Oak/` | **The rules of the current game:** fights, damage, skills, loot, ranks. No graphics |
 | `Core/Oak/balance.json` | Heroes, enemies, skills, supports, the schedule of a fight, general numbers |
-| `Core/Oak/rules.json` | How supports fit together, the grove, patrons, prepared builds |
+| `Core/Oak/rules.json` | How supports fit together, patrons, prepared builds |
+| `Core/Oak/tree.json` | The lasting tree: steps, roads, places on the screen, points |
 | `Core/Oak/roster.json`, `scene.json` | Texts for enemy roles. The forest map |
 | `Game/Oak/`, `Game/Assets/` | Input, drawing, menus, saved progress. Art and sound |
 | `Checks/` | Rule checks, and an automated player (`Traveller.cs`) |

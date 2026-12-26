@@ -36,7 +36,12 @@ static class OakChecks
         Check(new Terrain().Fill(Pos(0)) == 14689, "forest connectivity");
         Console.WriteLine($"PASS  {tests.Skills.Length + tests.Enemies.Length} damage fixtures and 14,689 walkable tiles");
         Specials();
+        Clashes();
+        Habits();
+        Prices();
         Rewards();
+        Roads();
+        Newcomers();
         var gate = new Run(0);
         var sheet = gate.Spawn(Ranks["plague.sheet"], gate.P + Vector2.UnitX);
         gate.Tick = 1; gate.Impact(sheet, 10); int hp = gate.Hp; gate.Impact(sheet, 10); Check(gate.Hp == hp && gate.Sick > 0, "grace");
@@ -81,6 +86,107 @@ static class OakChecks
             Console.WriteLine($"PASS  {route.Stage.Name}  t={route.Tick / 60}  L{route.Level}  spawned {route.Spawned}  kills {route.Kills}  peak {route.Peak}  immunity enabled");
             route.Cross();
         }
+        var vigil = new Run(1, 5001, longFight: true); HashSet<string> met = [];
+        while (vigil.Mode is State.Fight or State.Draft)
+        {
+            if (vigil.Mode == State.Draft) { vigil.Choose(0); continue; }
+            vigil.Safe = vigil.Limit + 1;
+            vigil.Advance(Unit(Pos(0) + new Vector2(6 * MathF.Cos(vigil.Tick * .0105f), 4 * MathF.Sin(vigil.Tick * .0105f)) - vigil.P));
+            met.UnionWith(vigil.Mobs.Select(e => e.D.Id));
+        }
+        Check(vigil.Mode == State.Won && vigil.Tick == 54000 && vigil.WaveIndex == vigil.Arrivals.Length, "long fight");
+        Check(met.Count == B.Enemies.Length, "long fight misses " + string.Join(",", B.Enemies.Select(e => e.Id).Except(met)));
+        Console.WriteLine($"PASS  long fight  t={vigil.Tick / 60}  L{vigil.Level}  spawned {vigil.Spawned}  kills {vigil.Kills}  amber {vigil.Amber}  peak {vigil.Peak}  all {met.Count} enemy types, immunity enabled");
+    }
+    static void Clashes()
+    {
+        var r = new Run(1); r.Slots[0].Links = ["bolt"]; r.Slots.Add(new("bow"));
+        Check(r.Legal() && r.Fits(1, "pierce") && !r.Fits(1, "frost") && !r.Fits(0, "frost"), "one conversion in the whole build");
+        r = new Run(3); Check(!r.Fits(0, "rain") && r.Fits(0, "coals"), "fire and rain on one weapon");
+        r = new Run(7); r.Slots[0].Links = ["homing"]; Check(r.Fits(0, "pierce") && !r.Fits(0, "orbit"), "homing cannot orbit");
+        r = new Run(1); Check(!r.Fits(0, "mark"), "a mark nobody uses");
+        r.Slots.Add(new("bow")); Check(r.Fits(0, "mark"), "a mark for the bow");
+        r = new Run(1, nodes: ["00", "01", "02", "03", "04"]); Check(!r.Fits(0, "aidas"), "Wrong Choir without a voice");
+        r.Slots.Add(new("drum")); Check(r.Fits(0, "aidas"), "Wrong Choir with the drum");
+        Console.WriteLine("PASS  one conversion, fire against rain, homing, marks and Wrong Choir");
+    }
+    static void Habits()
+    {
+        Vector2 Open(Run r) => Enumerable.Range(0, 64).Select(i => Dir(i * MathF.Tau / 64)).First(v => Terrain.Sight(r.P, r.P + v * 10, .5f));
+        void Wait(Run r, int ticks) { for (int i = 0; i < ticks && r.Mode == State.Fight; i++) r.Advance(default); }
+        var a = new Run(1) { WaveIndex = 26 }; var way = Open(a);
+        var shield = a.Spawn(Ranks["livonian.shield"], a.P + way * 6); shield.Face = -way;
+        Check(a.Guards(shield, a.P) && !a.Guards(shield, a.P + way * 9), "shield covers only the front");
+        shield.Stunned = a.Tick + 60; Check(!a.Guards(shield, a.P), "stagger opens the shield");
+        a.Mobs.Clear();
+        a.Spawn(Ranks["teutonic.banner"], a.P + way * 9); var led = a.Spawn(Ranks["teutonic.levy"], a.P + way * 8); var other = a.Spawn(Ranks["livonian.levy"], a.P + way * 8);
+        Wait(a, 16); Check(led.Standard > a.Tick && other.Standard == 0, "standard drives its own side");
+        var b = new Run(1) { WaveIndex = 26 }; int full = b.Hp;
+        var knight = b.Spawn(Ranks["livonian.knight"], b.P + way * 7); knight.Ready = 0;
+        Wait(b, 3); Check(knight.Charging && knight.Wind > b.Tick, "knight announces his charge");
+        Wait(b, 105); Check(knight.Struck && b.Hp < full, "charge strikes a standing hero");
+        var c = new Run(1) { WaveIndex = 26 };
+        var priest = c.Spawn(Ranks["livonian.priest"], c.P + way * 9);
+        Soldier[] hurt = [c.Spawn(Ranks["livonian.shield"], c.P + way * 8), c.Spawn(Ranks["livonian.levy"], c.P + way * 7), c.Spawn(Ranks["teutonic.levy"], c.P + way * 6)];
+        foreach (var e in hurt) { e.Hp = 40; e.Pin = 1000; }
+        Wait(c, 125); Check(hurt[0].Hp > 40 && hurt[1].Hp > 40 && hurt[2].Hp == 40, "a prayer heals everyone of its Order");
+        priest.Stunned = c.Tick + 10; Wait(c, 2); Check(priest.Pray == 0 && priest.Broken > c.Tick, "a stagger breaks the prayer");
+        var d = new Run(1) { WaveIndex = 26 }; var archer = d.Spawn(Ranks["teutonic.bow"], d.P + way * 4);
+        Wait(d, 150); Check(Dist(archer.P, d.P) > 6.5f && d.Attacks > 0, "crossbowman takes a place at a distance and shoots");
+        Check(archer.Post is { } post && Terrain.Sight(post, d.P, .3f), "crossbowman chooses open ground");
+        var n = new Run(1, 5001, longFight: true); n.WaveIndex = Array.IndexOf(n.Arrivals, 89); n.Tick = 89 * 60; n.Advance(default);
+        var spirits = n.Mobs.Where(e => e.D.Faction == "night").ToArray();
+        Check(spirits.Length == T.Night.Group + T.Night.GroupPerMinute && spirits.Select(e => e.D.Id).Distinct().Count() == 4 && spirits.Count(e => e.Role == "wraith") == 1, "the night opens with a wave of spirits");
+        Console.WriteLine("PASS  shield front, standard, knight's charge, the healing circle, crossbowman's place and a wave of spirits");
+    }
+    static void Prices()
+    {
+        var r = new Run(1); double Pay(string id) => r.Power(new("bow") { Links = [id] });
+        Check(B.Supports.All(l => l.Power > 0) && Pay("volley") == 1, "a support that kills the weapon");
+        foreach (string id in new[] { "pierce", "chain", "split" }) Check(Pay(id) is > .5 and < 1, id + " is free");
+        Check(T.Waves.Share(1) == 1 && T.Waves.Share(T.Waves.FullTargets) == 1 && T.Waves.Share(T.Waves.FullTargets + 1) < 1 && T.Waves.Share(100) == T.Waves.Least, "a front fades in a crowd");
+        Console.WriteLine("PASS  Pierce, Chain and Split Shot cost damage, fronts fade in a crowd");
+    }
+    static void Roads()
+    {
+        var web = Grove.Web; string[] stats = ["area", "speed", "walk", "power", "health", "armour", "dash", "reach", "ward", "leech"];
+        Check(web.Nodes.All(n => n.Links.All(Grove.Steps.ContainsKey)), "tree links");
+        Check(web.Nodes.Where(n => n.Stats != null).All(n => n.Stats!.Keys.All(stats.Contains)), "tree stats");
+        Check(web.Nodes.Where(n => n.Kind == "Small").All(n => n.Stats != null && n.Needs == null), "small steps always help");
+        Check(web.Nodes.Where(n => n.Needs != null).All(n => n.Needs!.All(g => g.All(e => Grove.Sources(e).Any())) && Grove.Wants(n).Length > 3), "a step that nothing can wake");
+        Check(Grove.Cost(0, 1) == web.Price && Grove.Cost(5, 3) == 0 && Grove.Cost(0, 10) == Grove.Cost(0, 4) + Grove.Cost(4, 10), "price of steps");
+        Check(Enumerable.Range(1, web.Points - 1).All(k => Grove.Price(k) > Grove.Price(k - 1)) && Grove.Cost(0, web.Points) is > 40000 and < 60000, "the whole tree is a long-term goal");
+        int farthest = 0;
+        Check(Grove.Gates.Length == 6 && !B.Heroes.Any(h => Grove.Steps.ContainsKey(h.Id)), "the tree knows no heroes");
+        foreach (string gate in Grove.Gates)
+        {
+            foreach (var n in web.Nodes.Where(n => n.Kind != "Start"))
+            {
+                var road = Grove.Road(gate, [], n.Id); farthest = Math.Max(farthest, road.Count);
+                Check(road.Count > 0 && road[^1] == n.Id && Grove.Connected(gate, [.. road]), $"no road from {gate} to {n.Id}");
+                if (n.Kind == "Keystone") Check(road.SkipLast(1).All(k => Grove.Steps[k].Needs == null), "weapon step on the road to " + n.Name);
+            }
+        }
+        foreach (var b in Plan.Builds) Check(Grove.Gates.Any(gate => Grove.Valid(gate, [.. b.Nodes], web.Points)), b.Name + " tree");
+        Check(!Grove.Connected("gate-forge", ["song-1"]), "a step without a road");
+        var plain = new Run(1); var taught = new Run(1, nodes: web.Nodes.Where(n => n.Kind == "Small").Select(n => n.Id));
+        Check(taught.MaxHp > plain.MaxHp && taught.Armour > plain.Armour && taught.Ward > 0 && taught.BonusPower > 0 && taught.DashWait < plain.DashWait && taught.Stats.Speed > plain.Stats.Speed, "small steps count");
+        Console.WriteLine($"PASS  {web.Nodes.Length} steps and gates, longest road {farthest}, eight prepared trees");
+    }
+    // Stand-ins for weapons that do not exist yet. The tree must take them by their kind alone (decision 46).
+    static void Newcomers()
+    {
+        Arts["reed"] = Arts["song"] with { Id = "reed" }; Forms["reed"] = new("reed", ["wave", "area"], ["spirit", "crossing"]);
+        Arts["rats"] = Arts["swarm"] with { Id = "rats" }; Forms["rats"] = new("rats", ["minion"], ["physical", "poison"]);
+        var r = new Run(1, nodes: ["04"]); Check(!r.Fits(0, "aidas"), "Wrong Choir without a voice");
+        r.Slots.Add(new("reed")); Check(r.Fits(0, "aidas"), "Wrong Choir with a new voice");
+        r = new Run(1, nodes: ["38", "48"]) { WaveIndex = 26 }; r.Slots.Clear(); r.Slots.Add(new("rats"));
+        Check(r.Fits(0, "pierce") && r.Fits(0, "heavy"), "a new swarm takes the keystones of the Hive and the Storm");
+        r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 2);
+        // The first two live until tick 241 and the next two hatch at 251, so look before that.
+        Play(r, 200, true, false); Check(r.Bees.Count == 2, $"a new swarm keeps the limit of The Wrong Rod, {r.Bees.Count} alive");
+        foreach (string id in new[] { "reed", "rats" }) { Arts.Remove(id); Forms.Remove(id); }
+        Console.WriteLine("PASS  a new voice and a new swarm fit the tree");
     }
     static void Rewards()
     {
@@ -106,6 +212,10 @@ static class OakChecks
         var carrier = drop.Spawn(Ranks["livonian.levy"], at, true);
         drop.Damage(carrier, 500, "physical", null);
         Check(drop.Slots.Count == 1 && drop.Xp == 0 && drop.Amber == 0 && drop.Drops.Count(d => d.Weapon) == 1, "loot on ground");
+        while (drop.Tick < 20 && drop.Mode == State.Fight) drop.Advance(default);
+        Check(drop.Arming && drop.Options.Count == 3 && drop.Options.Select(o => o.Id).Append(drop.Slots[0].Id).Distinct().Count() == 4, "three new weapons");
+        drop.Amber += 5; drop.Reroll(); Check(drop.Arming && drop.Amber >= 5, "weapon choice has no redraw"); drop.Amber -= 5;
+        string wanted = drop.Options[2].Id; drop.Choose(2); Check(drop.Slots[1].Id == wanted, "chosen weapon");
         Play(drop, 20, true, false);
         Check(drop.Slots.Count == 2 && drop.Xp == 1 && drop.Amber == 2 && drop.Legal(), "collect and equip");
         drop.Caches.Add(new(at, 0, "empty"));
@@ -119,6 +229,7 @@ static class OakChecks
         drop.Reroll(); Check(drop.Amber == 5, "first redraw free");
         drop.Reroll(); Check(drop.Amber == 0 && drop.Options.All(x => x.Kind != "skill"), "paid redraw");
         var options = drop.Options.ToArray(); drop.Reroll(); Check(drop.Options.SequenceEqual(options), "cannot overdraw");
+        drop.Amber = 10; drop.Reroll(); Check(drop.Amber == 0 && drop.RollCost == 20, "each redraw in one choice costs twice as much");
         var nav = new Terrain();
         foreach (var center in Enumerable.Range(0, Map.Sites.Length).Select(Pos).Concat(new[] { navPoint(0, 0), navPoint(199, 134) }))
         {
@@ -131,8 +242,9 @@ static class OakChecks
             }
         }
         Vector2 navPoint(int x, int y) { nav.Fill(Pos(0)); return nav.Reachable(new(x, y)); }
-        Check(Plan.Nodes.Length == 72 && Plan.Nodes.All(n => n.Parents.All(Talents.ContainsKey)), "connected grove references");
-        Console.WriteLine("PASS  pooled lifesteal, rolling cap, overkill, carrier loot, XP, redraws, roar, rake, 432 spawn checks and 72 grove nodes");
+        var steps = new Run(0); int[] costs = [.. Enumerable.Range(1, 30).Select(l => { steps.Level = l; return steps.Need; })];
+        Check(costs[0] == 8 && costs.Zip(costs.Skip(1), (a, b) => b / (double)a).All(x => x is > 1.15 and < 1.35), "exponential levels");
+        Console.WriteLine("PASS  pooled lifesteal, rolling cap, overkill, carrier loot, XP, redraws, roar, rake, and 432 spawn checks");
     }
     static void Specials()
     {
@@ -176,6 +288,7 @@ static class OakChecks
         var beam = new Run(5); beam.Slots[0].Links = ["bolt", "charge", "release"];
         Check(beam.Legal(), "charge chain"); links.UnionWith(beam.Slots[0].Links);
         var cross = new Run(0); cross.Slots.Add(new("swarm") { Links = ["heir"] });
+        Check(!cross.Legal(), "curse offered before the fifth voice"); cross.Level = 5;
         Check(cross.Legal(), "global curse"); links.Add("heir");
         Check(links.Count == 42, "missing support " + string.Join(",", B.Supports.Select(l => l.Id).Except(links)));
         Console.WriteLine("PASS  12 skills cast, all 42 supports reachable");

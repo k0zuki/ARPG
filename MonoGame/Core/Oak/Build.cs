@@ -20,8 +20,14 @@ public sealed partial class Run
     public readonly HashSet<string> Nodes;
     public readonly string God;
     public readonly int Mastery, Seed;
-    public readonly bool Route, Showcase;
+    public readonly bool Route, Showcase, Long;
     public bool N(string key) => Nodes.Contains(key);
+    // The tree and the supports ask for a kind of weapon, never for one weapon, so a weapon added later fits in (decision 46).
+    // Tags and facts of each weapon are in rules.json. wave sings or drums, minion sends out a swarm, hearth leaves a standing fire.
+    static bool Tag(string weapon, string tag) => Forms[weapon].Tags.Contains(tag);
+    static bool Fact(string weapon, string fact) => Forms[weapon].Facts.Contains(fact);
+    // Wrong Choir sleeps until a weapon with a voice is carried.
+    bool Choir => N("04") && Slots.Any(s => Tag(s.Id, "wave"));
     public bool Is(string id, int spec = -1) => Hero.Id == id && (spec < 0 || Mastery == spec);
     public List<Option> Options = [];
     public bool Shuffled, Dressing;
@@ -31,13 +37,13 @@ public sealed partial class Run
     public string Source = "";
     public List<string> History = [];
     readonly Random draft;
-    public Run(int hero, int seed = 1259, bool route = false, IEnumerable<string>? nodes = null, int mastery = -1, string god = "none", Example? example = null)
+    public Run(int hero, int seed = 1259, bool route = false, IEnumerable<string>? nodes = null, int mastery = -1, string god = "none", Example? example = null, bool longFight = false)
     {
-        Seed = seed; Route = route; Showcase = example != null;
+        Seed = seed; Route = route; Long = longFight; Showcase = example != null;
         Hero = example == null ? B.Heroes[hero] : B.Heroes.Single(h => h.Id == example.Hero);
         Mastery = example?.Choice ?? mastery; God = example?.God ?? god;
         Nodes = new(example?.Nodes ?? nodes ?? []);
-        Recalculate(); MaxHp = Hp = Hero.Hp + 8 * HasNode("66");
+        Recalculate(); MaxHp = Hp = Hero.Hp + Round(Learned("health")); BonusPower = Round(Learned("power"));
         if (example == null) Slots.Add(new(Hero.Starter)); else foreach (var s in example.Slots) Slots.Add(new(s.Skill) { Links = [.. s.Links] });
         if (!Legal()) throw new InvalidOperationException("Incompatible loadout");
         draft = new(seed ^ 12921); StartRoom();
@@ -47,7 +53,10 @@ public sealed partial class Run
     {
         HashSet<string> global = [], used = [];
         if (N("27") || N("28") || Is("boatman", 1)) global.Add("wet");
-        if (Is("singer") && Slots.Any(s => s.Id == "song")) global.Add("curse");
+        if (Is("singer") && Level >= 5 && Slots.Any(s => s.Id == "song")) global.Add("curse");
+        // One conversion of damage in the whole build (decision 42).
+        if (Slots.Sum(s => s.Links.Count(k => Links[k].Group == "element")) > 1) return false;
+        if (Slots.Any(s => s.Has("homing") && s.Has("orbit") || s.Has("hive") && (Is("keeper", 0) || N("38")))) return false;
         if (Is("rider", 1)) global.Add("stun");
         var local = new List<(Slot slot, HashSet<string> facts, HashSet<string> tags)>();
         foreach (var s in Slots)
@@ -56,7 +65,7 @@ public sealed partial class Run
             var form = Forms[s.Id];
             HashSet<string> f = [.. form.Facts], tags = [.. form.Tags], groups = [];
             foreach (string k in s.Links) if (!used.Add(k) || Links[k].Group is { Length: > 0 } g && !groups.Add(g)) return false;
-            if (N("04") && tags.Contains("impact")) { tags.Add("wave"); f.Add("crossing"); }
+            if (Choir && tags.Contains("impact")) { tags.Add("wave"); f.Add("crossing"); }
             if (N("38") && tags.Contains("minion")) tags.Add("projectile");
             if (N("48") && tags.Contains("minion")) tags.Add("impact");
             if (N("14") && tags.Contains("impact")) f.Add("aftershock");
@@ -80,9 +89,10 @@ public sealed partial class Run
                 }
             if (N("53") && global.Contains("curse")) more |= global.Add("wet");
             if (N("49") && global.Contains("sacrifice")) more |= global.Add("curse");
-            if (N("58") && active.Contains("blood") && Slots.Any(s => s.Id == "swarm")) more |= global.Add("sacrifice");
+            if (N("58") && active.Contains("blood") && Slots.Any(s => Tag(s.Id, "minion"))) more |= global.Add("sacrifice");
         } while (more);
-        return active.Count == used.Count;
+        // Water puts out fire. One weapon never brings both.
+        return active.Count == used.Count && !local.Any(x => x.facts.Contains("wet") && x.facts.Contains("burn"));
     }
     public bool Fits(int at, string id)
     {
@@ -100,15 +110,21 @@ public sealed partial class Run
         else if (debt) { MaxHp -= 5; Hp = Math.Min(MaxHp, Hp); }
         return valid;
     }
-    public int Need => R.FirstCost + (Level - 1) * R.CostStep;
-    public int RollCost => Shuffled ? 5 : 0;
+    public int Need => Round(R.FirstCost * Math.Pow(R.CostGrowth, Level - 1));
+    public bool Arming => Mode == State.Draft && Options.Count > 0 && Options[0].Kind == "weapon";
+    // The first redraw of a fight is free. After that each one within the same choice costs twice as much as the last.
+    int redraws;
+    public int RollCost => Shuffled ? T.RedrawPrice << redraws : 0;
     public void Reroll()
     {
-        if (Mode != State.Draft || Amber < RollCost) return;
-        Amber -= RollCost; Shuffled = true; Deal(true);
+        if (Mode != State.Draft || Arming || Amber < RollCost) return;
+        Amber -= RollCost;
+        if (Shuffled) redraws++;
+        Shuffled = true; Deal(true);
     }
     void Deal(bool shuffle = false)
     {
+        if (!shuffle) redraws = 0;
         Mode = State.Draft; Options.Clear();
         var path = Hero.Path;
         var best = new List<(int order, Option card)>();
@@ -129,17 +145,32 @@ public sealed partial class Run
                 best.Add((weight, new("link", l.Id, i, l.Name, l.Effect, l.Cost)));
             }
         }
-        if (Room > 0 && !Dressing && R.RemedyLevels.Contains(Level) && Hp <= MaxHp * R.RemedyAtPct / 100 && !path.Any(x => x.More.ContainsKey(Level)))
+        if ((Room > 0 || Long && Minute >= 4) && !Dressing && R.RemedyLevels.Contains(Level) && Hp <= MaxHp * R.RemedyAtPct / 100 && !path.Any(x => x.More.ContainsKey(Level)))
             Options.Add(new("heal", "", 0, "Linen dressing", "Restore 15 health. Sickness reduces the heal.", "Once per fight. Uses this choice."));
         foreach (var q in best.OrderBy(p => p.order).DistinctBy(p => p.card.Id).Take(2 - Options.Count)) Options.Add(q.card);
         foreach (var t in Training.Where(t => t.Id is "health" or "power" || Stock(t.Id) < 3)
             .OrderBy(t => draft.Next()).Take(3 - Options.Count)) Options.Add(t);
         if (Options.Count < 3) Options.Add(new("heal", "", 0, "Linen dressing", "Restore 15 health.", "Recovery"));
     }
+    // A carrier's weapon is chosen when it is picked up, so weapons already held are never offered.
+    void Arm()
+    {
+        Mode = State.Draft; Options.Clear();
+        var pool = B.Skills.Where(a => Slots.All(s => s.Id != a.Id)).ToArray();
+        loot.Shuffle(pool);
+        foreach (var a in pool.Take(T.WeaponChoices))
+            Options.Add(new("weapon", a.Id, Slots.Count, a.Name, a.Effect, FormattableString.Invariant($"{a.Raw} {a.Type} damage every {a.Period} s")));
+    }
     public void Choose(int i)
     {
         if (Mode != State.Draft || i < 0 || i >= Options.Count) return;
         var b = Options[i];
+        if (b.Kind == "weapon")
+        {
+            Slots.Add(new(b.Id) { Due = Tick + 4 });
+            History.Add("Found  " + b.Name); Notify("Recovered   /   " + b.Name);
+            Options.Clear(); Mode = State.Fight; return;
+        }
         if (b.Kind == "trait") Train(b.Id);
         if (b.Kind == "link") Slots[b.Slot].Links.Add(b.Id);
         if (b.Kind == "heal") { Heal(R.RemedyHP); Dressing = true; }

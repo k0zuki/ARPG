@@ -6,6 +6,13 @@ name: Game checks
 
 on:
   workflow_dispatch:
+    inputs:
+      travel:
+        description: "Seeds for the automated player, such as 5001 5002. Empty: only the rule checks"
+        default: ""
+      before:
+        description: "Older commit to compare the automated player with. Empty: no comparison"
+        default: ""
 
 permissions:
   contents: read
@@ -29,3 +36,23 @@ jobs:
         run: dotnet build VelnioNesti.sln -c Release
       - name: Run the rule checks
         run: dotnet run --project Checks -c Release --no-build
+      # Slow, and only with the director's permission for this part too.
+      - name: Automated player, all ten heroes
+        if: inputs.travel != ''
+        env:
+          SEEDS: ${{ inputs.travel }}
+        run: for seed in $SEEDS; do echo "== seed $seed"; dotnet run --project Checks -c Release --no-build -- --travel "$seed"; echo "== long fight, seed $seed"; dotnet run --project Checks -c Release --no-build -- --travel-long "$seed"; done
+      - uses: actions/checkout@v7
+        if: inputs.travel != '' && inputs.before != ''
+        with:
+          ref: ${{ inputs.before }}
+          path: before
+          sparse-checkout: MonoGame
+      - name: Automated player, the older version
+        if: inputs.travel != '' && inputs.before != ''
+        working-directory: before/MonoGame
+        env:
+          SEEDS: ${{ inputs.travel }}
+        run: |
+          dotnet build Checks -c Release
+          for seed in $SEEDS; do echo "== before, seed $seed"; dotnet run --project Checks -c Release --no-build -- --travel "$seed"; done

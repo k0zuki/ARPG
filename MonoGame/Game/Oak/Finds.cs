@@ -47,6 +47,8 @@ public sealed partial class CrossingGame
             if (Dist(s.P, c.P) < 5) { Ring(p, 11, Gold * .72f, .42f, 20); Diamond(p - new Vec(0, 22), 3, Sand); }
             else if ((s.Tick + (int)c.P.X * 23) % 180 < 20) Dot(p - new Vec(4, 11), Paper, 2);
         }
+        // The choice is still open, so a dropped weapon shows every weapon the hero does not hold, in turn.
+        var unknown = B.Skills.Where(a => s.Slots.All(z => z.Id != a.Id)).ToArray();
         foreach (var d in s.Drops)
         {
             var p = Screen(d.P);
@@ -58,7 +60,7 @@ public sealed partial class CrossingGame
             {
                 Glow(p, 29, Gold * .43f); Ring(p, 14, Sand, .39f, 22);
                 Line(p, p - new Vec(0, 42), Gold * .58f); Diamond(p - new Vec(0, 42), 4, Gold, 2);
-                TileIcon(d.Kind, Round(pos.X) - 13, Round(pos.Y) - 29, 27);
+                TileIcon(unknown[s.Tick / 24 % unknown.Length].Id, Round(pos.X) - 13, Round(pos.Y) - 29, 27);
             }
             else
             {

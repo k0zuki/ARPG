@@ -44,9 +44,9 @@ public sealed partial class CrossingGame
         Wrap(e.Role switch
         {
             "bow" => company == 0 ? "Two bolts fan out along the pale lanes. Stay in the gap or cross both lines early." : "The chalk mantles fire a single fast bolt. Cut across the lane after the aim settles.",
-            "shield" => "A forward bash drives you back. A Teutonic shield pushes farther. Watch for a spear behind you.",
-            "banner" => "The raised cloth sends nearby troops rushing to your position every five seconds.",
-            "levy" => "The hatchet swings in a short arc. A taller carrier with a sword on his back holds a weapon.",
+            "shield" => "The bright edge of his shield stops arrows and thrusts, and most of any blow from the front. He turns slowly. A Teutonic shield shoves farther.",
+            "banner" => "Everyone within seven tiles of his cloth runs faster and is harder to stagger. He keeps behind them.",
+            "levy" => "Each footman heads for his own side of you, until the circle is closed. A taller carrier with a sword on his back holds a choice of weapons.",
             _ => role.Cue
         }, 61, 420, 667, 1, Paper, 24);
         Label("Counterplay", 61, 480, Green);
@@ -64,8 +64,8 @@ public sealed partial class CrossingGame
     }
     static string Describe(Art skill) => skill.Id switch
     {
-        "song" => "A 7.5 tile front. From level 2, answer after 1 s at 72% power. Each front weakens past four victims. Crossing voices stagger.",
-        "drum" => "Two fronts 1 s apart. Each adds 36 stagger. The answer deals 72% damage. Crowds weaken the wave, even on repeated beats.",
+        "song" => FormattableString.Invariant($"A 7.5 tile front. From level 2, answer after 1 s at {T.Waves.Answer * 100:0}% power. Each front weakens past {T.Waves.FullTargets} victims. Crossing voices stagger."),
+        "drum" => FormattableString.Invariant($"Two fronts 1 s apart. Each adds 36 stagger. The answer deals {T.Waves.Answer * 100:0}% damage. A crowd weakens both the damage and the stagger past {T.Waves.FullTargets} victims."),
         _ => skill.Effect
     };
     void Shelf()

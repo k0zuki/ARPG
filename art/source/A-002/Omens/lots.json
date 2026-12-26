@@ -1,0 +1,789 @@
+{
+  "status": "PROPOSED",
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "facing": "right",
+  "row": 9,
+  "start": 57,
+  "action": "omen",
+  "count": 5,
+  "draw": "Draw full, or gear over the matching Roster-B-02 figure row at the same origin. Keep the existing frame times and grip.",
+  "frames": {
+    "Austeja": [
+      {
+        "name": "Hold",
+        "rect": [
+          0,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            87,
+            64
+          ]
+        }
+      },
+      {
+        "name": "Gather",
+        "rect": [
+          160,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            86,
+            50
+          ]
+        }
+      },
+      {
+        "name": "Raise",
+        "rect": [
+          320,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            92,
+            42
+          ]
+        }
+      },
+      {
+        "name": "Mark",
+        "rect": [
+          480,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            98,
+            50
+          ]
+        }
+      },
+      {
+        "name": "Lower",
+        "rect": [
+          640,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            89,
+            63
+          ]
+        }
+      }
+    ],
+    "Birute": [
+      {
+        "name": "Hold",
+        "rect": [
+          0,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            87,
+            64
+          ]
+        }
+      },
+      {
+        "name": "Gather",
+        "rect": [
+          160,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            86,
+            50
+          ]
+        }
+      },
+      {
+        "name": "Raise",
+        "rect": [
+          320,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            92,
+            42
+          ]
+        }
+      },
+      {
+        "name": "Mark",
+        "rect": [
+          480,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            98,
+            50
+          ]
+        }
+      },
+      {
+        "name": "Lower",
+        "rect": [
+          640,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            89,
+            63
+          ]
+        }
+      }
+    ],
+    "Butautas": [
+      {
+        "name": "Hold",
+        "rect": [
+          0,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            87,
+            64
+          ]
+        }
+      },
+      {
+        "name": "Gather",
+        "rect": [
+          160,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            86,
+            50
+          ]
+        }
+      },
+      {
+        "name": "Raise",
+        "rect": [
+          320,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            92,
+            42
+          ]
+        }
+      },
+      {
+        "name": "Mark",
+        "rect": [
+          480,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            98,
+            50
+          ]
+        }
+      },
+      {
+        "name": "Lower",
+        "rect": [
+          640,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            89,
+            63
+          ]
+        }
+      }
+    ],
+    "Herkus": [
+      {
+        "name": "Hold",
+        "rect": [
+          0,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            87,
+            64
+          ]
+        }
+      },
+      {
+        "name": "Gather",
+        "rect": [
+          160,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            86,
+            50
+          ]
+        }
+      },
+      {
+        "name": "Raise",
+        "rect": [
+          320,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            92,
+            42
+          ]
+        }
+      },
+      {
+        "name": "Mark",
+        "rect": [
+          480,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            98,
+            50
+          ]
+        }
+      },
+      {
+        "name": "Lower",
+        "rect": [
+          640,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            89,
+            63
+          ]
+        }
+      }
+    ],
+    "Krivis": [
+      {
+        "name": "Hold",
+        "rect": [
+          0,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            87,
+            64
+          ]
+        }
+      },
+      {
+        "name": "Gather",
+        "rect": [
+          160,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            86,
+            50
+          ]
+        }
+      },
+      {
+        "name": "Raise",
+        "rect": [
+          320,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            95,
+            42
+          ]
+        }
+      },
+      {
+        "name": "Mark",
+        "rect": [
+          480,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            98,
+            50
+          ]
+        }
+      },
+      {
+        "name": "Lower",
+        "rect": [
+          640,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            89,
+            63
+          ]
+        }
+      }
+    ],
+    "Ragana": [
+      {
+        "name": "Hold",
+        "rect": [
+          0,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            87,
+            64
+          ]
+        }
+      },
+      {
+        "name": "Gather",
+        "rect": [
+          160,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            86,
+            50
+          ]
+        }
+      },
+      {
+        "name": "Raise",
+        "rect": [
+          320,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            92,
+            42
+          ]
+        }
+      },
+      {
+        "name": "Mark",
+        "rect": [
+          480,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            98,
+            50
+          ]
+        }
+      },
+      {
+        "name": "Lower",
+        "rect": [
+          640,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            89,
+            63
+          ]
+        }
+      }
+    ],
+    "Rimgaila": [
+      {
+        "name": "Hold",
+        "rect": [
+          0,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            87,
+            64
+          ]
+        }
+      },
+      {
+        "name": "Gather",
+        "rect": [
+          160,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            86,
+            50
+          ]
+        }
+      },
+      {
+        "name": "Raise",
+        "rect": [
+          320,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            92,
+            42
+          ]
+        }
+      },
+      {
+        "name": "Mark",
+        "rect": [
+          480,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            98,
+            50
+          ]
+        }
+      },
+      {
+        "name": "Lower",
+        "rect": [
+          640,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            89,
+            63
+          ]
+        }
+      }
+    ],
+    "Skirgaila": [
+      {
+        "name": "Hold",
+        "rect": [
+          0,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            87,
+            64
+          ]
+        }
+      },
+      {
+        "name": "Gather",
+        "rect": [
+          160,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            86,
+            50
+          ]
+        }
+      },
+      {
+        "name": "Raise",
+        "rect": [
+          320,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            92,
+            42
+          ]
+        }
+      },
+      {
+        "name": "Mark",
+        "rect": [
+          480,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            98,
+            50
+          ]
+        }
+      },
+      {
+        "name": "Lower",
+        "rect": [
+          640,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            89,
+            63
+          ]
+        }
+      }
+    ],
+    "Vaidilute": [
+      {
+        "name": "Hold",
+        "rect": [
+          0,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            87,
+            64
+          ]
+        }
+      },
+      {
+        "name": "Gather",
+        "rect": [
+          160,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            86,
+            50
+          ]
+        }
+      },
+      {
+        "name": "Raise",
+        "rect": [
+          320,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            92,
+            42
+          ]
+        }
+      },
+      {
+        "name": "Mark",
+        "rect": [
+          480,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            98,
+            50
+          ]
+        }
+      },
+      {
+        "name": "Lower",
+        "rect": [
+          640,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            89,
+            63
+          ]
+        }
+      }
+    ],
+    "Vingaudas": [
+      {
+        "name": "Hold",
+        "rect": [
+          0,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            87,
+            64
+          ]
+        }
+      },
+      {
+        "name": "Gather",
+        "rect": [
+          160,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            86,
+            50
+          ]
+        }
+      },
+      {
+        "name": "Raise",
+        "rect": [
+          320,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            92,
+            42
+          ]
+        }
+      },
+      {
+        "name": "Mark",
+        "rect": [
+          480,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            98,
+            50
+          ]
+        }
+      },
+      {
+        "name": "Lower",
+        "rect": [
+          640,
+          0,
+          160,
+          112
+        ],
+        "points": {
+          "hand": [
+            89,
+            63
+          ]
+        }
+      }
+    ]
+  }
+}

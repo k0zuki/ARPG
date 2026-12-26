@@ -174,7 +174,7 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 | PROPOSED | livonian.priest | Rebuke | spirit | 11 | 6.4 | 1.6 | 23 | heal 3 every 0.5 s for every wounded soldier within 4.5 tiles |
 | PROPOSED | livonian.marshal | Mace | physical | 23 | 5.5 | 1.35 | 27 | — |
 | PROPOSED | livonian.master | Sword sweep | physical | 28 | 6.2 | 1.8 | 27 | — |
-| PROPOSED | teutonic.levy | Hatchet | physical | 11 | 2.7 | 0.55 | 24 | — |
+| PROPOSED | teutonic.levy | Shortsword | physical | 11 | 2.7 | 0.55 | 24 | — |
 | PROPOSED | teutonic.spear | Thrust | physical | 15 | 3.5 | 0.8 | 23 | — |
 | PROPOSED | teutonic.bow | Bolt | physical | 14 | 5.1 | 1.1 | 23 | — |
 | PROPOSED | teutonic.shield | Bash | physical | 12 | 3.9 | 0.7 | 24 | frontReductionPct 70 |
@@ -192,7 +192,7 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 
 | Status | Role | Visual or audio cue from field guide | Intended response |
 |---|---|---|---|
-| PROPOSED | Footman / Levy | The elbow goes back before a short hatchet cut. | Leave through the widest gap before the circle closes. |
+| PROPOSED | Footman / Levy | The Livonian draws a hatchet back behind his head. The Teuton raises a shortsword in front of his face. | Leave through the widest gap before the circle closes. |
 | PROPOSED | Spearman | He stops at spear length and gives ground when you come closer. The spear drops to hip height before the thrust. | Step across the point, then stay close. The shaft cannot turn once level. |
 | PROPOSED | Crossbowman | He walks to open ground behind the others and stands. A winding click, then a short pale line locks onto the ground. | Move after the aim settles. Behind a trunk he must walk again before he can shoot. Hunt him first. |
 | PROPOSED | Shield Bearer | A rim strikes earth. The bright edge shows the side he covers. | Get to his side, he turns slowly. Or stagger him, and the shield drops. |

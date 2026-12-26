@@ -1,0 +1,245 @@
+{
+  "id": "livonian.priest.prayer",
+  "status": "PROPOSED",
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "facing": "right",
+  "hz": 60,
+  "frames": [
+    {
+      "name": "Kneel",
+      "rect": [
+        0,
+        0,
+        160,
+        112
+      ],
+      "points": {
+        "nearFoot": [
+          43,
+          96
+        ],
+        "farFoot": [
+          84,
+          96
+        ],
+        "knee": [
+          70,
+          96
+        ],
+        "spine": [
+          63,
+          82
+        ],
+        "brow": [
+          68,
+          58
+        ],
+        "nearPalm": [
+          39,
+          57
+        ],
+        "farPalm": [
+          82,
+          56
+        ]
+      }
+    },
+    {
+      "name": "Lift",
+      "rect": [
+        160,
+        0,
+        160,
+        112
+      ],
+      "points": {
+        "nearFoot": [
+          43,
+          96
+        ],
+        "farFoot": [
+          84,
+          96
+        ],
+        "knee": [
+          70,
+          96
+        ],
+        "spine": [
+          63,
+          82
+        ],
+        "brow": [
+          68,
+          57
+        ],
+        "nearPalm": [
+          39,
+          55
+        ],
+        "farPalm": [
+          82,
+          54
+        ]
+      }
+    },
+    {
+      "name": "Hold",
+      "rect": [
+        320,
+        0,
+        160,
+        112
+      ],
+      "points": {
+        "nearFoot": [
+          43,
+          96
+        ],
+        "farFoot": [
+          84,
+          96
+        ],
+        "knee": [
+          70,
+          96
+        ],
+        "spine": [
+          63,
+          82
+        ],
+        "brow": [
+          68,
+          56
+        ],
+        "nearPalm": [
+          39,
+          54
+        ],
+        "farPalm": [
+          82,
+          53
+        ]
+      }
+    },
+    {
+      "name": "Exhale",
+      "rect": [
+        480,
+        0,
+        160,
+        112
+      ],
+      "points": {
+        "nearFoot": [
+          43,
+          96
+        ],
+        "farFoot": [
+          84,
+          96
+        ],
+        "knee": [
+          70,
+          96
+        ],
+        "spine": [
+          63,
+          82
+        ],
+        "brow": [
+          68,
+          57
+        ],
+        "nearPalm": [
+          39,
+          56
+        ],
+        "farPalm": [
+          82,
+          55
+        ]
+      }
+    },
+    {
+      "name": "Broken",
+      "rect": [
+        640,
+        0,
+        160,
+        112
+      ],
+      "points": {
+        "nearFoot": [
+          43,
+          96
+        ],
+        "farFoot": [
+          84,
+          96
+        ],
+        "knee": [
+          70,
+          96
+        ],
+        "spine": [
+          63,
+          82
+        ],
+        "brow": [
+          74,
+          63
+        ],
+        "palm": [
+          88,
+          87
+        ],
+        "farPalm": [
+          88,
+          87
+        ],
+        "nearPalm": [
+          68,
+          77
+        ]
+      }
+    }
+  ],
+  "play": {
+    "pray": {
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ticks": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "loop": true,
+      "firstHealTick": 60,
+      "repeatHealTicks": 30
+    },
+    "interrupt": {
+      "frames": [
+        4
+      ],
+      "ticks": [
+        9
+      ],
+      "loop": false,
+      "trigger": "Weapon hit, stagger or ice during prayer. Return to combat after the recoil.",
+      "cooldownTicks": 240
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "heal",
+  "title": "Mending",
+  "status": "PROPOSED",
+  "tile": [
+    14,
+    14
+  ],
+  "anchor": [
+    7,
+    7
+  ],
+  "frames": [
+    {
+      "name": "Stitch",
+      "rect": [
+        0,
+        0,
+        14,
+        14
+      ]
+    },
+    {
+      "name": "Breathe in",
+      "rect": [
+        14,
+        0,
+        14,
+        14
+      ]
+    },
+    {
+      "name": "Hold",
+      "rect": [
+        0,
+        14,
+        14,
+        14
+      ]
+    },
+    {
+      "name": "Breathe out",
+      "rect": [
+        14,
+        14,
+        14,
+        14
+      ]
+    }
+  ],
+  "ticks": [
+    8,
+    7,
+    8,
+    7
+  ],
+  "loop": true,
+  "origin": "Above the recipient head, 7 px above its silhouette. Only while blessed. Carry phase across refreshes."
+}

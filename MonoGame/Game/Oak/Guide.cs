@@ -46,7 +46,7 @@ public sealed partial class CrossingGame
             "bow" => company == 0 ? "Two bolts fan out along the pale lanes. Stay in the gap or cross both lines early." : "The chalk mantles fire a single fast bolt. Cut across the lane after the aim settles.",
             "shield" => "The bright edge of his shield stops arrows and thrusts, and most of any blow from the front. He turns slowly. A Teutonic shield shoves farther.",
             "banner" => "Everyone within seven tiles of his cloth runs faster and is harder to stagger. He keeps behind them.",
-            "levy" => "Each footman heads for his own side of you, until the circle is closed. A taller carrier with a sword on his back holds a choice of weapons.",
+            "levy" => "Each footman heads for his own side of you, until the circle is closed. The one with a great sword on his back and a large gold mark above him holds a choice of weapons.",
             _ => role.Cue
         }, 61, 420, 667, 1, Paper, 24);
         Label("Counterplay", 61, 480, Green);
@@ -54,7 +54,8 @@ public sealed partial class CrossingGame
         for (int j = 0; j < rank.Length; j++)
         {
             var r = RankCell(j); Panel(r, j == enemy);
-            batch.Draw(Picture("units"), new Vector2(r.Center.X, r.Bottom - 8), enemyArt[rank[j].Id], Color.White, 0, new Vector2(20, 36), 1.85f, SpriteEffects.None, 0);
+            // The middle of his first pose, at its real size. The tops of the tallest are cut off.
+            if (Sheet("Figures/" + rank[j].Id) is { } figure) batch.Draw(figure, new Rectangle(r.X + 2, r.Y + 2, r.Width - 4, r.Height - 5), new Rectangle(FootX - 31, 99 - r.Height + 5, r.Width - 4, r.Height - 5), Color.White);
         }
         Text("Up / down    Faction     ·     Left / right    Enemy     ·     Tab    Weapons and supports", 61, 689, 0, Sand);
         var hero = Displayed; var starter = Arts[hero.Starter];

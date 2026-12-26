@@ -8,10 +8,8 @@ namespace Velnio;
 
 public sealed partial class CrossingGame
 {
-    record Icon(int[] Rect, int[] Grip, float Angle);
-    record Actor(int Row, int[][] Hand);
-    record Index(Dictionary<string, Icon> Weapons, Dictionary<string, Icon> Supports, Dictionary<string, Actor> Actors);
-    record FoeIcon(string Id, int[] Source);
+    record Icon(int[] Rect);
+    record Index(Dictionary<string, Icon> Supports);
     record SpriteCell(int[] Rect, int[] Origin);
     record Clip(float Duration, SpriteCell[] Frames);
     record BookFx(Dictionary<string, Clip> Clips);
@@ -34,7 +32,6 @@ public sealed partial class CrossingGame
     }
     readonly List<Prop> forest = [], nearby = [];
     readonly Dictionary<string, Texture2D> oakArt = [];
-    readonly Dictionary<string, Rectangle> enemyArt = [];
     string[] portraitFiles = null!;
     Index atlas = null!; BookFx vfx = null!;
     Texture2D mapTexture = null!;
@@ -45,7 +42,7 @@ public sealed partial class CrossingGame
         if (!oakArt.TryGetValue(key, out var tex))
         {
             tex = Read("Oak/" + key + ".png");
-            if (key is "alder" or "timber" or "undergrowth" or "effects-0" or "levies" or "command" or "night" or "plague")
+            if (key is "alder" or "timber" or "undergrowth" or "effects-0" or "levies" or "command" or "night" or "plague" || key.StartsWith("Signals/"))
             {
                 Color[] data = new Color[tex.Width * tex.Height]; tex.GetData(data);
                 for (int j = 0; j < data.Length; j++) if (data[j].A < 255) data[j] = Color.FromNonPremultiplied(data[j].ToVector4());
@@ -60,9 +57,12 @@ public sealed partial class CrossingGame
     {
         TDoc Load<TDoc>(string key) => JsonSerializer.Deserialize<TDoc>(File.ReadAllText(Asset("Oak/" + key + ".json")), new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
         atlas = Load<Index>("atlas"); vfx = Load<BookFx>("effects");
-        foreach (var f in Load<FoeIcon[]>("foes")) enemyArt[f.Id] = Rect(f.Source);
+        figures = Load<FigureBook>("figures");
         portraitFiles = Directory.GetFiles(Asset("Oak"), "??-*.png").OrderBy(f => f).Select(f => Path.GetFileNameWithoutExtension(f)).ToArray();
-        foreach (var k in new[] { "actors", "weapons", "seals", "units", "vaidilute", "floor", "alder", "timber", "undergrowth", "effects-0" }) Picture(k);
+        foreach (var k in new[] { "seals", "floor", "alder", "timber", "undergrowth", "effects-0" }) Picture(k);
+        // Read now, so that no enemy makes the fight stutter when he first appears.
+        foreach (var folder in new[] { "Figures", "Signals", "Icons", "Patrons" }) if (Directory.Exists(Asset("Oak/" + folder)))
+            foreach (var f in Directory.GetFiles(Asset("Oak/" + folder), "*.png")) Picture(folder + "/" + Path.GetFileNameWithoutExtension(f));
         mapTexture = new(GraphicsDevice, Map.Width, Map.Height);
         mapTexture.SetData(Map.Tiles.SelectMany(row => row.Select(c => c switch
         {

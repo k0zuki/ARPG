@@ -7,6 +7,9 @@ public sealed class Slot(string id)
     public string Id => Skill.Id;
     public List<string> Links = [];
     public int Due, Count, Connected;
+    // Only for the pictures: when it was last used, and in which direction.
+    public int Cast = -100;
+    public System.Numerics.Vector2 Aim;
     public System.Numerics.Vector2? Previous;
     public bool Has(string id) => Links.Contains(id);
     public float Interval => (float)(Skill.Period * (Has("heavy") ? 1.25 : 1) * (Has("after") ? 1.1 : 1) * (Has("release") ? 1.1 : 1) * (Has("haste") ? .7 : 1));

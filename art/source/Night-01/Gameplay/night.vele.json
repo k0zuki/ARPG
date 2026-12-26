@@ -1,0 +1,705 @@
+{
+  "id": "night.vele",
+  "title": "Night Spirits · Vėlė",
+  "status": "PROPOSED",
+  "weapon": "Drifting hem",
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "facing": "right",
+  "scale": "Native screen pixels at 1280 × 720",
+  "indices": "Zero-based. Row-major, six columns. Cell 17 is empty. Coordinates are cell-local.",
+  "timing": "The 60 Hz simulation owns hit timing and movement. First three attack poses warn, pose four releases and the last recovers. Preview intervals in ms.",
+  "actions": [
+    {
+      "id": "idle",
+      "start": 0,
+      "count": 4,
+      "poses": [
+        "Watch",
+        "Stir",
+        "Hold",
+        "Settle"
+      ],
+      "ticks": [
+        26,
+        22,
+        25,
+        21
+      ],
+      "intervals": [
+        433,
+        367,
+        417,
+        350
+      ],
+      "frames": [
+        {
+          "name": "Watch",
+          "rect": [
+            0,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "face": [
+              70,
+              33
+            ],
+            "farHand": [
+              60,
+              52
+            ],
+            "nearHand": [
+              70,
+              51
+            ],
+            "brooch": [
+              56,
+              47
+            ]
+          }
+        },
+        {
+          "name": "Stir",
+          "rect": [
+            160,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "face": [
+              71,
+              32
+            ],
+            "farHand": [
+              61,
+              51
+            ],
+            "nearHand": [
+              71,
+              50
+            ],
+            "brooch": [
+              57,
+              46
+            ]
+          }
+        },
+        {
+          "name": "Hold",
+          "rect": [
+            320,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "face": [
+              70,
+              32
+            ],
+            "farHand": [
+              60,
+              51
+            ],
+            "nearHand": [
+              70,
+              50
+            ],
+            "brooch": [
+              56,
+              46
+            ]
+          }
+        },
+        {
+          "name": "Settle",
+          "rect": [
+            480,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "face": [
+              69,
+              33
+            ],
+            "farHand": [
+              59,
+              52
+            ],
+            "nearHand": [
+              69,
+              51
+            ],
+            "brooch": [
+              55,
+              47
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "start": 4,
+      "count": 8,
+      "poses": [
+        "Begin",
+        "Shift",
+        "Pass",
+        "Lift",
+        "Return",
+        "Shift",
+        "Pass",
+        "Lift"
+      ],
+      "ticks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "intervals": [
+        167,
+        166,
+        167,
+        167,
+        166,
+        167,
+        167,
+        166
+      ],
+      "frames": [
+        {
+          "name": "Begin",
+          "rect": [
+            640,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              93
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "face": [
+              70,
+              33
+            ],
+            "farHand": [
+              60,
+              52
+            ],
+            "nearHand": [
+              70,
+              51
+            ],
+            "brooch": [
+              56,
+              47
+            ]
+          }
+        },
+        {
+          "name": "Shift",
+          "rect": [
+            800,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              75,
+              94
+            ],
+            "nearFoot": [
+              53,
+              96
+            ],
+            "face": [
+              71,
+              35
+            ],
+            "farHand": [
+              61,
+              54
+            ],
+            "nearHand": [
+              71,
+              53
+            ],
+            "brooch": [
+              57,
+              49
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            0,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              77,
+              96
+            ],
+            "nearFoot": [
+              51,
+              96
+            ],
+            "face": [
+              71,
+              33
+            ],
+            "farHand": [
+              61,
+              52
+            ],
+            "nearHand": [
+              71,
+              51
+            ],
+            "brooch": [
+              57,
+              47
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            160,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              75,
+              96
+            ],
+            "nearFoot": [
+              53,
+              94
+            ],
+            "face": [
+              71,
+              31
+            ],
+            "farHand": [
+              61,
+              50
+            ],
+            "nearHand": [
+              71,
+              49
+            ],
+            "brooch": [
+              57,
+              45
+            ]
+          }
+        },
+        {
+          "name": "Return",
+          "rect": [
+            320,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              93
+            ],
+            "face": [
+              70,
+              33
+            ],
+            "farHand": [
+              60,
+              52
+            ],
+            "nearHand": [
+              70,
+              51
+            ],
+            "brooch": [
+              56,
+              47
+            ]
+          }
+        },
+        {
+          "name": "Shift",
+          "rect": [
+            480,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              65,
+              96
+            ],
+            "nearFoot": [
+              63,
+              94
+            ],
+            "face": [
+              69,
+              35
+            ],
+            "farHand": [
+              59,
+              54
+            ],
+            "nearHand": [
+              69,
+              53
+            ],
+            "brooch": [
+              55,
+              49
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            640,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              63,
+              96
+            ],
+            "nearFoot": [
+              65,
+              96
+            ],
+            "face": [
+              69,
+              33
+            ],
+            "farHand": [
+              59,
+              52
+            ],
+            "nearHand": [
+              69,
+              51
+            ],
+            "brooch": [
+              55,
+              47
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            800,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              65,
+              94
+            ],
+            "nearFoot": [
+              63,
+              96
+            ],
+            "face": [
+              69,
+              31
+            ],
+            "farHand": [
+              59,
+              50
+            ],
+            "nearHand": [
+              69,
+              49
+            ],
+            "brooch": [
+              55,
+              45
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "start": 12,
+      "count": 5,
+      "poses": [
+        "Wake",
+        "Unfold",
+        "Raise linen",
+        "Cast out",
+        "Fold"
+      ],
+      "ticks": [
+        19,
+        26,
+        27,
+        13,
+        28
+      ],
+      "intervals": [
+        317,
+        433,
+        450,
+        217,
+        466
+      ],
+      "frames": [
+        {
+          "name": "Wake",
+          "rect": [
+            0,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "face": [
+              70,
+              34
+            ],
+            "farHand": [
+              60,
+              49
+            ],
+            "nearHand": [
+              70,
+              50
+            ],
+            "brooch": [
+              56,
+              48
+            ]
+          }
+        },
+        {
+          "name": "Unfold",
+          "rect": [
+            160,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "face": [
+              70,
+              32
+            ],
+            "farHand": [
+              90,
+              61
+            ],
+            "nearHand": [
+              46,
+              67
+            ],
+            "brooch": [
+              56,
+              46
+            ]
+          }
+        },
+        {
+          "name": "Raise linen",
+          "rect": [
+            320,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "face": [
+              70,
+              29
+            ],
+            "farHand": [
+              102,
+              30
+            ],
+            "nearHand": [
+              33,
+              31
+            ],
+            "brooch": [
+              58,
+              44
+            ]
+          }
+        },
+        {
+          "name": "Cast out",
+          "rect": [
+            480,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "face": [
+              73,
+              32
+            ],
+            "farHand": [
+              112,
+              42
+            ],
+            "nearHand": [
+              26,
+              44
+            ],
+            "brooch": [
+              59,
+              46
+            ]
+          }
+        },
+        {
+          "name": "Fold",
+          "rect": [
+            640,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "face": [
+              71,
+              35
+            ],
+            "farHand": [
+              88,
+              73
+            ],
+            "nearHand": [
+              50,
+              73
+            ],
+            "brooch": [
+              57,
+              49
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

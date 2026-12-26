@@ -1,0 +1,81 @@
+# VELNIO NEŠTI  /  Forest near Skuodas · Playtest 02
+
+**PROPOSED** · The numbers and rules below describe this playable experiment.
+
+**Žemaitija, 1259.** The boatman will take whoever remains at the Split Oak. Survive four minutes. The Teutonic standard arrives with forty seconds left. You can leave the bearer alive.
+
+## Get into the game
+
+Extract the entire archive and keep the executable, libraries and Assets folder together. The unsigned desktop builds include .NET 8 and use MonoGame DesktopGL. A 64-bit Windows or Linux desktop with a working OpenGL driver is required.
+
+- **Windows x64** · Open `VelnioNesti.exe`.
+- **Linux x64** · Run `./VelnioNesti` in the extracted folder. If your extractor drops the executable bit, run `chmod +x VelnioNesti` first.
+
+Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself and the patrol, then move across it. From level 2 the answer leaves your new position one second after the call. Catch one soldier with both fronts within 0.30 seconds to stagger him. From level 3, a marked enemy takes extra damage from Hunting Bow. For a melee comparison, start **Herkus the Smith**. Wait for the spear to commit, dash past its point and bring the hammer down behind the shields.
+
+## Controls
+
+| Where | Input | Action |
+|---|---|---|
+| Heroes | Left / right, 1–9 or 0, mouse | Pick among ten heroes. Enter or Space starts. |
+| Heroes | Tab | Switch between the 4-minute Split Oak fight and the 16-minute road. |
+| Heroes | B | Try eight prebuilt combinations. Left / right selects one. Enter starts. These runs give no grove points. |
+| Heroes | T | Open the sacred grove. Use up / down for a branch and left / right for a talent. Enter spends or refunds a point. X refunds the tree. H changes mastery after the first earned point. G opens the patron screen. Browse with arrows and press Enter to select. |
+| Heroes | J | Study the four factions. Up / down changes faction. Left / right changes rank. Tab opens the arsenal. |
+| Arsenal | Left / right, up / down | Compare skills and supports. The hint tests the skill alone, without talents or another source. |
+| Heroes | C | Play the original 90-second prototype. Press Tab from its loadout menu to return. See CLASSIC.md. |
+| Combat | WASD or arrows | Move. Skills aim and fire automatically. Spear Thrust follows movement when a target is in that lane, then falls back to a nearby foe. |
+| Combat | Space | Break Away moves five tiles on a seven-second cooldown. Trees and deep water stop a dash. |
+| Combat | Hold Tab or V | Show the forest map or the movement boundaries. Neither pauses combat. |
+| Combat | E | Eat Žemyna’s bread before the first crossing to heal and give up her roots. |
+| Combat | Esc or P | Pause and inspect your build. Losing focus also pauses live combat. |
+| Reward | 1–3, click or arrows and Enter | Take a card. R redraws free once per fight, then for 5 amber. Tab ends the attempt. |
+| Pause | Arrows, then 1–4 | Inspect a support and move it to a compatible skill. The panel warns about Velnias’s maximum HP cost. |
+| Pause or result | R / Tab | Retry this seed from the start or return to hero selection. At the final result Enter starts a new seed. |
+| Rest | Enter | Go on to the next fight. Entering a new clearing ends temporary effects. |
+| General | M / F / F11 | Toggle sound, lightning flashes or fullscreen. Disabling flashes leaves weather and damage rules intact. |
+
+Mouse selection and basic gamepad controls are included. Keyboard is the tested path. The combat view renders at 640 × 360 beneath a 1280 × 720 interface and scales with the window.
+
+## Building strength
+
+Each hero starts with their own weapon. In normal runs, hunt the larger sword-carrying levies with gold markers. Walk close to the dropped weapon to equip it. New active weapons only come from carriers. Four weapons fit. Each holds up to five links. A support may be fitted once across all weapons. The resolver applies conversion before checking requirements and rejects changes that would disable another link.
+
+Gather acorns to earn experience. Six XP earn the first choice, and every following level costs three more. Each level restores 2 HP. Pick a compatible link or a run trait. General lifesteal grants 0.5% per rank from primary damage after defences, ignoring overkill, ailments and repeat fire ticks. It accumulates fractions and caps recovery at two HP per rolling second. P shows current rates and HP stolen.
+
+Move or dash through a barrel, pot or crate. Bread heals, amber pays for redraws, an empty container can provoke a stunning shout and Velnias’s rake gathers acorns from the whole forest. Tab shows gold carrier diamonds, green weapon diamonds and sand-coloured cache markers.
+
+The grove has six connected branches, 72 nodes and a shared limit of 18 points, including at most two keystones. A regular attempt earns one point at levels 3, 7, 11 and every fourth level thereafter. Finish the attempt or return to the menu through Tab to bank points. Patrons are available immediately through G. The first point unlocks mastery. Each hero can use one of three masteries or keep the unmodified passive. Points and settings live in the local application data folder under **VelnioNesti/oak-v1.json**. Completed attempts also append a local summary to **oak-v1.runs.ndjson**. No network service is required. There is no mid-run save.
+
+## What to watch for
+
+- The entire 200 × 135 forest is open from the start. Trees, deep channels and props stop movement. The ford, bridge and outer loops provide escape routes. Hold V to see the rim or touch a boundary to reveal just the nearby edge.
+- Starting at 16:00 gives 80 seconds before nightfall. A day lasts eight real minutes. Daylight strengthens fire by up to 8%. Darkness strengthens spirit damage by up to 8%. Rain adds 10% cold and lightning damage. A puddle, shallows or a skill can apply Wet. Watch for Nightmare echoes and slowing spirits at night. Giltinė’s companions roll a 3% visit chance once per fight after the opening grace period.
+- A bright attack line shows the committed direction. Change course after it fixes in place. The main attack grants 0.7 seconds of hit immunity. Even a low-health enemy can deliver a full hit. Physical damage uses the multiplier `100 / (100 + armour)`. Other damage uses one matching resistance. Negative resistance increases damage.
+- The optional road uses four survival fights in one forest. It starts at the Split Oak, then moves to Alder Ford, the western road near the Burnt Cottage and the Watch Platform. A clear restores 30% of max HP and adds 12% of base weapon power. Later fights can offer one 15 HP dressing at 65% HP or lower on even levels 14–28 without a scheduled support. Two faction masters appear as mini-bosses. Major bosses and a village campaign are outside this build.
+
+## Test build scope
+
+The menu art, pixel characters, effects, weather, ambient sound and enemy guide use the current project assets. The smaller combatants still use limited poses and procedural motion. The road and recovery rules are experimental. The arena draws links directly into skill slots, with no separate inventory, keepsake economy or village quests. A timed trial can end while enemies remain alive.
+
+The earlier balance study used probabilistic avoidance. This build resolves world positions, collision, warnings and player input at 60 steps per second. The neutral fixtures remain. Offscreen reinforcements join the scheduled patrols. Ordinary levy attacks now use a 0.76 multiplier. Song and drum fronts start at 7.5 tiles, answers carry 72% power, and individual fronts lose power beyond four targets. Drum adds 36 stagger per hit. The old survival percentages do not predict this build. For comparisons, record the hero, seed, first support, time of death and whether a warning remained visible.
+
+## Build from source
+
+The source archive includes a .NET 8 solution, the checked-in JSON tables, the game assets and the checks. Install the .NET 8 SDK. The first restore needs the MonoGame DesktopGL packages from NuGet or a local cache.
+
+```sh
+dotnet build VelnioNesti.sln -c Release
+dotnet run --project Checks -c Release
+dotnet run --project Checks -c Release -- --travel 5001
+dotnet run --project Game -c Release
+dotnet run --project Game -c Release -- --oak-check
+dotnet run --project Game -c Release -- --oak-shots captures
+dotnet publish Game -c Release -r win-x64 --self-contained true -o publish/win
+dotnet publish Game -c Release -r linux-x64 --self-contained true -o publish/linux
+```
+
+The checks project needs no display. For the graphics tests on Linux with Mesa, use `SDL_VIDEODRIVER=offscreen`, `LIBGL_ALWAYS_SOFTWARE=1` and `ALSOFT_DRIVERS=null`. The two diagnostic modes skip the real player profile. Scripted captures include protected runs to inspect later combat. The original modes still support `--classic`, `--check-input`, `--capture` and `--reel`.
+
+**Core/Oak** contains the combat code, planner and embedded content. **Game/Oak** contains input, rendering, menus, profile storage and diagnostics. **Checks/OakChecks.cs** runs the imported balance fixtures and game checks. **Game/Assets/Oak** contains the art. The asset generators in Tools are optional. See TESTS.txt, THIRD-PARTY.txt and Notices for checks and credits.
+

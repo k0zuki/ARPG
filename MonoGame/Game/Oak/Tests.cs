@@ -39,6 +39,35 @@ public sealed partial class CrossingGame
         oak.Amber = 7; Press(Keys.P); Press(Keys.Tab); Test(memory.Amber == 7, "Amber comes home from an abandoned run"); Press(Keys.B); Press(Keys.Enter); Test(oak.Showcase && oak.Slots.Count == 2, "Build trials");
         Console.WriteLine("Skuodas input checks passed");
     }
+    void Parade(bool warn)
+    {
+        pick = 1; span = 2; examples = false; seed = 5001; StartOak(true);
+        var s = oak!; s.Tick = 900;
+        for (int i = 0; i < B.Enemies.Length; i++)
+        {
+            var e = s.Spawn(B.Enemies[i], s.P + new Vec(i % 9 * 4 - 16, i / 9 * 5 - 5.6f)); e.Hp = e.Max * 2 / 3;
+            e.Face = i % 9 < 5 ? Vec.UnitX : -Vec.UnitX; e.Moving = true; e.Walk = i * .4f;
+            if (warn) { e.Aim = e.P + e.Face * Skuodas.Run.Reach(e.Role); e.Wind = s.Tick + 12; }
+        }
+        s.Spawn(B.Enemies[0], s.P + new Vec(3, 7), true);
+        s.Slots[0].Cast = warn ? s.Tick : -100;
+    }
+    void Moments()
+    {
+        pick = 0; span = 2; examples = false; seed = 5001; StartOak(true);
+        var s = oak!; s.Tick = 14 * 60;
+        Soldier Put(string id, float x, float y) { var e = s.Spawn(B.Enemies.Single(d => d.Id == id), s.P + new Vec(x, y)); e.Face = x < 0 ? Vec.UnitX : -Vec.UnitX; return e; }
+        var charge = Put("livonian.knight", -14, -4); charge.Charging = true; charge.Aim = charge.P + charge.Face * 10; charge.Wind = s.Tick + 20;
+        Put("teutonic.knight", -9, 3).Rush = s.Tick + 20; Put("livonian.knight", -5, 5).Spent = s.Tick + 500;
+        var priest = Put("teutonic.priest", 8, -4); priest.Pray = s.Tick - 75;
+        for (int i = 0; i < 4; i++) { var e = Put("teutonic.spear", 5 + 2 * i, -6 + i % 2 * 4); e.Hp /= 2; e.Blessed = s.Tick + 20; }
+        Put("livonian.priest", 13, 2).Broken = s.Tick + Frames(Ways.PrayerBroken) - 4;
+        var quarry = Put("teutonic.master", 5, 4); s.Quarry = quarry; s.RescueUntil = s.Tick + 1700;
+        var grain = Put("plague.grain", 17, 7); grain.Aim = s.P + new Vec(10, 7); grain.Wind = s.Tick + 30;
+        var sheet = s.P + new Vec(-10, 8);
+        s.Areas.Add(new("plague", sheet - new Vec(3.2f, 0), .85f, s.Tick - 20, 240) { End = sheet + new Vec(3.2f, 0) });
+        s.Slots.Add(new("omen") { Cast = s.Tick - 2, Aim = Vec.UnitX });
+    }
     void OakSnapshot()
     {
         void Sim(int hero, int until, bool protect = true, int demo = -1)
@@ -80,6 +109,11 @@ public sealed partial class CrossingGame
             case 22: Sim(0, 0); oak!.P = oak.Nav.Reachable(new(94, 63)); Jump(); for (int j = 0; j < 20; j++) StepOak(Vec.Zero, false); break;
             case 23: Sim(0, 0); oak!.P = oak.Nav.Reachable(new(94, 68)); Jump(); for (int j = 0; j < 20; j++) StepOak(Vec.Zero, false); break;
             case 24: Sim(1, 0); oak!.P = Pos(1); Jump(); for (int j = 0; j < 20; j++) StepOak(Vec.Zero, false); break;
+            // Posed, not played: every enemy walking, then warning, then the special moments.
+            case 26: Parade(false); break;
+            case 27: Parade(true); break;
+            case 28: Moments(); break;
+            case 29: Moments(); oak!.Tick += 400; rescued = oak.Tick - 20; break;
             case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }

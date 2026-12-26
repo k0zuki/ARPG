@@ -23,6 +23,8 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     public int Scout;
     public bool Charging, Struck;
     public bool Moving, Second, EverCursed, Settled;
+    // Only for the pictures: when his last blow landed.
+    public int Released = -100;
     public float Walk;
     public Cast? Wound;
 }
@@ -90,6 +92,7 @@ public sealed partial class Run
     public int Hp90, Hp180, Attacks, RescueUntil, HealTotal, LapKills, Spirits, Visitors;
     public string Weapon = "", LastSource = "";
     public Soldier? Quarry;
+    public const int RescueFrames = 1800;
     public float Walk, Momentum;
     int still, castId, poisoned, sacrificed, offerCount, lastHeal, firstCurse, firstArc, firstWave, bread, rollExtra, finds;
     Vector2? priorAnswer;
@@ -120,7 +123,7 @@ public sealed partial class Run
         firstWave = firstArc = firstCurse = bread = 0; lastHeal = -60; nextBee = 120; Wall = -60; CastTick = -100; Hp90 = Hp180 = 0;
         Shuffled = Dressing = Moving = false; priorAnswer = null; bank = null; Momentum = 0;
         SiteIndex = new[] { 0, 2, 1, 4 }[Room]; P = Pos(SiteIndex); Nav.Fill(P); Scatter(); nextPush = 90; nextBearer = 14 * 60;
-        foreach (var s in Slots) { s.Due = 20; s.Previous = null; s.Count = 0; }
+        foreach (var s in Slots) { s.Due = 20; s.Previous = null; s.Count = 0; s.Cast = -100; }
         deck = new(Seed + Room * 5189); visit = deck.NextDouble() < T.Encounters.PlagueChance && !Long;
         if (God == "devil" && Room == 0 && !Showcase) rollExtra = 2;
     }
@@ -129,16 +132,19 @@ public sealed partial class Run
         if (Mode != State.Rest) return;
         Sick = 0; Heal(Round(MaxHp * R.RestHealPct / 100d)); Room++; StartRoom();
     }
-    public void Heal(int v)
+    // Giltinė's rescue heals in full, also during Sickness.
+    void Rescue() => Heal(Round(.4 * MaxHp), true);
+    public void Heal(int v, bool full = false)
     {
         if (Hp <= 0) return;
-        int n = Math.Min(MaxHp - Hp, Round(v * (Tick < Sick ? .7 : 1)));
+        int n = Math.Min(MaxHp - Hp, Round(v * (Tick < Sick && !full ? .7 : 1)));
         Hp += n; if (Hp == MaxHp) credit = 0; HealTotal += n;
         if (n > 0) Show("heal", P, 45, text: "+" + n);
     }
+    public bool CanEat => God == "earth" && !OfferedBread && bread == 0;
     public void Eat()
     {
-        if (God != "earth" || OfferedBread || bread > 0) return;
+        if (!CanEat) return;
         OfferedBread = true; Heal(Round(.3 * MaxHp));
     }
     public void Impact(Soldier source, int raw, string? type = null, bool status = true)
@@ -155,7 +161,7 @@ public sealed partial class Run
             if (God == "death" && !RescueUsed)
             {
                 RescueUsed = true; Hp = 1; Quarry = Mobs.Where(e => e.Elite && e.Alive && Dist(e.P, P) < 16).MinBy(e => Dist(e.P, P));
-                if (Quarry == null) Heal(Round(MaxHp * .4)); else RescueUntil = Tick + 1800;
+                if (Quarry == null) Rescue(); else RescueUntil = Tick + RescueFrames;
             }
             else { Lose(source); return; }
         }

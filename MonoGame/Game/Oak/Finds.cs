@@ -60,7 +60,7 @@ public sealed partial class CrossingGame
             {
                 Glow(p, 29, Gold * .43f); Ring(p, 14, Sand, .39f, 22);
                 Line(p, p - new Vec(0, 42), Gold * .58f); Diamond(p - new Vec(0, 42), 4, Gold, 2);
-                TileIcon(unknown[s.Tick / 24 % unknown.Length].Id, Round(pos.X) - 13, Round(pos.Y) - 29, 27);
+                TileIcon(unknown[s.Tick / 24 % unknown.Length].Id, Round(pos.X) - 16, Round(pos.Y) - 34, 32);
             }
             else
             {
@@ -88,29 +88,4 @@ public sealed partial class CrossingGame
             Line(end - cross * 14, end + cross * 14, Bronze, 4); Line(end - cross * 14, end + cross * 14, Sand, 2);
         }
     }
-    void ShortBow(Vec grip, int side, float z, int pose, Color tint, float? drawAngle = null)
-    {
-        // The stave bends away from the archer. The nock stays on the string.
-        float angle = drawAngle ?? (pose is 1 or 2 ? 0 : .29f);
-        Vec A(float x, float y) => grip + new Vec(side * (x * Cos(angle) - y * Sin(angle)), y * Cos(angle) + x * Sin(angle)) * z;
-        var nock = A(pose == 1 ? -13 : -6, 0);
-        for (int i = -1; i <= 1; i += 2)
-        {
-            Vec[] points = [grip, A(-.6f, i * 5), A(-3, i * 10), A(-6, i * 14), A(-5.3f, i * 16)];
-            Line(nock, points[^1], Sand * .88f, z * .8f);
-            for (int j = 0; j < points.Length - 1; j++)
-            {
-                Line(points[j], points[j + 1], new Color(38, 21, 14), 3 * z);
-                Line(points[j], points[j + 1], j == 1 ? Gold : new Color(192, 119, 57), 1.35f * z);
-            }
-        }
-        Line(A(0, -2), A(0, 2), Wine, 3 * z);
-        if (pose is 2 or 3) return;
-        var tip = A(pose == 1 ? 7 : 13, 0);
-        Line(nock, tip, Sand, z);
-        var left = Unit(tip - nock); var normal = Skuodas.Run.Cross(left);
-        Line(nock, nock + left * 4 * z, Wine, 3 * z);
-        for (int i = -1; i <= 1; i += 2) Line(tip, tip + (normal * i * 2 - left * 3) * z, tint, z);
-    }
 }
-

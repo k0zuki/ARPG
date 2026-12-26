@@ -201,7 +201,7 @@
       ],
       "power": 45,
       "seconds": 3,
-      "effect": "Two beats 1 s apart send the same fronts as the song from your feet. Each adds 55 stagger. The pair can cross even at level 1.",
+      "effect": "Two beats 1 s apart send the same fronts as the song from your feet. Each adds 36 stagger. The pair can cross even at level 1.",
       "stagger": 55
     }
   ],
@@ -1086,22 +1086,22 @@
     {
       "id": "thunderer",
       "name": "Perkūnas",
-      "effect": "Every 50 direct primary hits call a 200% lightning bolt on the last victim’s location. Secondary hits never advance the count."
+      "effect": "Every 50th primary hit calls down lightning for 200 damage on everyone within two tiles. Secondary hits do not count."
     },
     {
       "id": "devil",
       "name": "Velnias",
-      "effect": "Open two locked sockets within the normal caps. Removing a support from either costs 5 maximum HP until death or victory. Preview and refuse below 25 maximum HP."
+      "effect": "A normal run begins with two extra choices. Moving a support out of slot 2 or 3 of your starting weapon costs 5 maximum HP, and never takes you below 25."
     },
     {
       "id": "earth",
       "name": "Žemyna",
-      "effect": "Offering three morsels roots infantry near the first three successful crossing pairs each fight for 2 s. Eating the bread instead heals 30% once and forfeits the favour."
+      "effect": "In each fight, the first three times the call and the answer of a song or drum cross on an enemy, everyone near it is rooted for 2 s. Or eat the bread before the first crossing: it heals 30% once and ends the favour."
     },
     {
       "id": "death",
       "name": "Giltinė",
-      "effect": "Once per run, lethal damage gives 30 s at 1 HP to kill a marked elite and recover 40%. Supply a reachable substitute or give the heal immediately."
+      "effect": "Once per run, survive a fatal blow at 1 HP. Kill the marked elite within 30 s to restore 40% of your maximum HP, or die. With no elite near, you are healed at once."
     }
   ],
   "builds": [

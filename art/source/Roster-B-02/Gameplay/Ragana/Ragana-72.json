@@ -1,0 +1,1671 @@
+{
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "bodyFrame": [
+    24,
+    24,
+    80,
+    80
+  ],
+  "bodyAnchor": [
+    40,
+    72
+  ],
+  "facing": "right",
+  "scale": "One pixel per screen pixel at 1280 × 720",
+  "timing": "Suggested review intervals in ms. Poses are visual references. Combat timing remains undecided.",
+  "actions": [
+    {
+      "id": "idle",
+      "name": "Idle",
+      "start": 0,
+      "count": 4,
+      "intervals": [
+        480,
+        240,
+        350,
+        120
+      ],
+      "poses": [
+        "Gather",
+        "Lift",
+        "Pull taut",
+        "Ease"
+      ],
+      "frames": [
+        {
+          "name": "Gather",
+          "rect": [
+            0,
+            0,
+            160,
+            112
+          ],
+          "points": {}
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            160,
+            0,
+            160,
+            112
+          ],
+          "points": {}
+        },
+        {
+          "name": "Pull taut",
+          "rect": [
+            320,
+            0,
+            160,
+            112
+          ],
+          "points": {}
+        },
+        {
+          "name": "Ease",
+          "rect": [
+            480,
+            0,
+            160,
+            112
+          ],
+          "points": {}
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "name": "Walk",
+      "start": 4,
+      "count": 8,
+      "intervals": [
+        105,
+        105,
+        95,
+        95,
+        105,
+        105,
+        95,
+        95
+      ],
+      "poses": [
+        "Contact",
+        "Weight",
+        "Pass",
+        "Lift",
+        "Contact",
+        "Weight",
+        "Pass",
+        "Lift"
+      ],
+      "frames": [
+        {
+          "name": "Contact",
+          "rect": [
+            640,
+            0,
+            160,
+            112
+          ],
+          "points": {}
+        },
+        {
+          "name": "Weight",
+          "rect": [
+            800,
+            0,
+            160,
+            112
+          ],
+          "points": {}
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            960,
+            0,
+            160,
+            112
+          ],
+          "points": {}
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            1120,
+            0,
+            160,
+            112
+          ],
+          "points": {}
+        },
+        {
+          "name": "Contact",
+          "rect": [
+            0,
+            112,
+            160,
+            112
+          ],
+          "points": {}
+        },
+        {
+          "name": "Weight",
+          "rect": [
+            160,
+            112,
+            160,
+            112
+          ],
+          "points": {}
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            320,
+            112,
+            160,
+            112
+          ],
+          "points": {}
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            480,
+            112,
+            160,
+            112
+          ],
+          "points": {}
+        }
+      ]
+    },
+    {
+      "id": "hammer",
+      "name": "Hammer Blow",
+      "start": 12,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "frames": [
+        {
+          "name": "Raise",
+          "rect": [
+            640,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              73,
+              50
+            ]
+          }
+        },
+        {
+          "name": "Load",
+          "rect": [
+            800,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              74,
+              32
+            ]
+          }
+        },
+        {
+          "name": "Drive",
+          "rect": [
+            960,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              99,
+              49
+            ]
+          }
+        },
+        {
+          "name": "Strike",
+          "rect": [
+            1120,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              96,
+              72
+            ]
+          }
+        },
+        {
+          "name": "Return",
+          "rect": [
+            0,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              86,
+              67
+            ]
+          }
+        }
+      ],
+      "armouryRow": 1,
+      "row": 0
+    },
+    {
+      "id": "sweep",
+      "name": "Boat Pole Sweep",
+      "start": 17,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "frames": [
+        {
+          "name": "Plant",
+          "rect": [
+            160,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              57,
+              63
+            ],
+            "front": [
+              81,
+              45
+            ]
+          }
+        },
+        {
+          "name": "Coil",
+          "rect": [
+            320,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              47,
+              59
+            ],
+            "front": [
+              73,
+              46
+            ]
+          }
+        },
+        {
+          "name": "Sweep",
+          "rect": [
+            480,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              66,
+              62
+            ],
+            "front": [
+              98,
+              64
+            ]
+          }
+        },
+        {
+          "name": "Carry",
+          "rect": [
+            640,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              71,
+              64
+            ],
+            "front": [
+              99,
+              73
+            ]
+          }
+        },
+        {
+          "name": "Return",
+          "rect": [
+            800,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              63,
+              64
+            ],
+            "front": [
+              91,
+              58
+            ]
+          }
+        }
+      ],
+      "armouryRow": 2,
+      "row": 1
+    },
+    {
+      "id": "spear",
+      "name": "Spear Thrust",
+      "start": 22,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "frames": [
+        {
+          "name": "Set",
+          "rect": [
+            960,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              61,
+              61
+            ],
+            "front": [
+              80,
+              54
+            ]
+          }
+        },
+        {
+          "name": "Draw",
+          "rect": [
+            1120,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              48,
+              60
+            ],
+            "front": [
+              69,
+              55
+            ]
+          }
+        },
+        {
+          "name": "Thrust",
+          "rect": [
+            0,
+            336,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              80,
+              54
+            ],
+            "front": [
+              98,
+              52
+            ]
+          }
+        },
+        {
+          "name": "Extend",
+          "rect": [
+            160,
+            336,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              81,
+              56
+            ],
+            "front": [
+              100,
+              55
+            ]
+          }
+        },
+        {
+          "name": "Withdraw",
+          "rect": [
+            320,
+            336,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              61,
+              62
+            ],
+            "front": [
+              82,
+              57
+            ]
+          }
+        }
+      ],
+      "armouryRow": 5,
+      "row": 2
+    },
+    {
+      "id": "fork",
+      "name": "Pitchfork",
+      "start": 27,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "frames": [
+        {
+          "name": "Set",
+          "rect": [
+            480,
+            336,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              62,
+              62
+            ],
+            "front": [
+              79,
+              58
+            ]
+          }
+        },
+        {
+          "name": "Brace",
+          "rect": [
+            640,
+            336,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              52,
+              66
+            ],
+            "front": [
+              71,
+              64
+            ]
+          }
+        },
+        {
+          "name": "Jab",
+          "rect": [
+            800,
+            336,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              75,
+              66
+            ],
+            "front": [
+              95,
+              68
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            960,
+            336,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              77,
+              61
+            ],
+            "front": [
+              97,
+              58
+            ]
+          }
+        },
+        {
+          "name": "Withdraw",
+          "rect": [
+            1120,
+            336,
+            160,
+            112
+          ],
+          "points": {
+            "rear": [
+              66,
+              62
+            ],
+            "front": [
+              82,
+              56
+            ]
+          }
+        }
+      ],
+      "armouryRow": 9,
+      "row": 3
+    },
+    {
+      "id": "bow",
+      "name": "Hunting Bow",
+      "start": 32,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Nock",
+        "Raise",
+        "Draw",
+        "Loose",
+        "Lower"
+      ],
+      "frames": [
+        {
+          "name": "Nock",
+          "rect": [
+            0,
+            448,
+            160,
+            112
+          ],
+          "points": {
+            "grip": [
+              89,
+              65
+            ],
+            "string": [
+              78,
+              61
+            ],
+            "upperTip": [
+              78,
+              37
+            ],
+            "lowerTip": [
+              78,
+              93
+            ],
+            "arrowTail": [
+              78,
+              61
+            ],
+            "arrowHead": [
+              124,
+              61
+            ]
+          }
+        },
+        {
+          "name": "Raise",
+          "rect": [
+            160,
+            448,
+            160,
+            112
+          ],
+          "points": {
+            "grip": [
+              92,
+              52
+            ],
+            "string": [
+              75,
+              48
+            ],
+            "upperTip": [
+              80,
+              25
+            ],
+            "lowerTip": [
+              80,
+              79
+            ],
+            "arrowTail": [
+              75,
+              48
+            ],
+            "arrowHead": [
+              121,
+              48
+            ]
+          }
+        },
+        {
+          "name": "Draw",
+          "rect": [
+            320,
+            448,
+            160,
+            112
+          ],
+          "points": {
+            "grip": [
+              94,
+              45
+            ],
+            "string": [
+              67,
+              41
+            ],
+            "upperTip": [
+              78,
+              21
+            ],
+            "lowerTip": [
+              78,
+              69
+            ],
+            "arrowTail": [
+              67,
+              41
+            ],
+            "arrowHead": [
+              113,
+              41
+            ]
+          }
+        },
+        {
+          "name": "Loose",
+          "rect": [
+            480,
+            448,
+            160,
+            112
+          ],
+          "points": {
+            "grip": [
+              95,
+              46
+            ],
+            "string": [
+              84,
+              42
+            ],
+            "upperTip": [
+              84,
+              18
+            ],
+            "lowerTip": [
+              84,
+              74
+            ],
+            "arrowTail": [
+              105,
+              42
+            ],
+            "arrowHead": [
+              151,
+              42
+            ]
+          }
+        },
+        {
+          "name": "Lower",
+          "rect": [
+            640,
+            448,
+            160,
+            112
+          ],
+          "points": {
+            "grip": [
+              90,
+              58
+            ],
+            "string": [
+              79,
+              54
+            ],
+            "upperTip": [
+              79,
+              30
+            ],
+            "lowerTip": [
+              79,
+              86
+            ]
+          }
+        }
+      ],
+      "armouryRow": 7,
+      "row": 4
+    },
+    {
+      "id": "jar",
+      "name": "Rain Jar",
+      "start": 37,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Cradle",
+        "Wind up",
+        "Release",
+        "Flight",
+        "Recover"
+      ],
+      "frames": [
+        {
+          "name": "Cradle",
+          "rect": [
+            800,
+            448,
+            160,
+            112
+          ],
+          "points": {
+            "rim": [
+              81,
+              62
+            ]
+          }
+        },
+        {
+          "name": "Wind up",
+          "rect": [
+            960,
+            448,
+            160,
+            112
+          ],
+          "points": {
+            "rim": [
+              54,
+              31
+            ]
+          }
+        },
+        {
+          "name": "Release",
+          "rect": [
+            1120,
+            448,
+            160,
+            112
+          ],
+          "points": {
+            "center": [
+              105,
+              30
+            ]
+          }
+        },
+        {
+          "name": "Flight",
+          "rect": [
+            0,
+            560,
+            160,
+            112
+          ],
+          "points": {
+            "center": [
+              138,
+              35
+            ]
+          }
+        },
+        {
+          "name": "Recover",
+          "rect": [
+            160,
+            560,
+            160,
+            112
+          ],
+          "points": {}
+        }
+      ],
+      "armouryRow": 10,
+      "row": 5
+    },
+    {
+      "id": "song",
+      "name": "Sutartinė",
+      "start": 42,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Breathe",
+        "Listen",
+        "Call",
+        "Answer",
+        "Fall quiet"
+      ],
+      "frames": [
+        {
+          "name": "Breathe",
+          "rect": [
+            320,
+            560,
+            160,
+            112
+          ],
+          "points": {
+            "pin": [
+              70,
+              51
+            ]
+          }
+        },
+        {
+          "name": "Listen",
+          "rect": [
+            480,
+            560,
+            160,
+            112
+          ],
+          "points": {
+            "pin": [
+              67,
+              49
+            ]
+          }
+        },
+        {
+          "name": "Call",
+          "rect": [
+            640,
+            560,
+            160,
+            112
+          ],
+          "points": {
+            "pin": [
+              66,
+              47
+            ]
+          }
+        },
+        {
+          "name": "Answer",
+          "rect": [
+            800,
+            560,
+            160,
+            112
+          ],
+          "points": {
+            "pin": [
+              72,
+              50
+            ]
+          }
+        },
+        {
+          "name": "Fall quiet",
+          "rect": [
+            960,
+            560,
+            160,
+            112
+          ],
+          "points": {
+            "pin": [
+              70,
+              52
+            ]
+          }
+        }
+      ],
+      "armouryRow": 0,
+      "row": 6
+    },
+    {
+      "id": "altar",
+      "name": "Aukuras",
+      "start": 47,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Cradle",
+        "Lift",
+        "Kindle",
+        "Offer",
+        "Lower"
+      ],
+      "frames": [
+        {
+          "name": "Cradle",
+          "rect": [
+            1120,
+            560,
+            160,
+            112
+          ],
+          "points": {
+            "near": [
+              69,
+              70
+            ],
+            "far": [
+              83,
+              70
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            0,
+            672,
+            160,
+            112
+          ],
+          "points": {
+            "near": [
+              69,
+              64
+            ],
+            "far": [
+              86,
+              63
+            ]
+          }
+        },
+        {
+          "name": "Kindle",
+          "rect": [
+            160,
+            672,
+            160,
+            112
+          ],
+          "points": {
+            "near": [
+              76,
+              57
+            ],
+            "far": [
+              95,
+              53
+            ]
+          }
+        },
+        {
+          "name": "Offer",
+          "rect": [
+            320,
+            672,
+            160,
+            112
+          ],
+          "points": {
+            "near": [
+              78,
+              62
+            ],
+            "far": [
+              97,
+              58
+            ]
+          }
+        },
+        {
+          "name": "Lower",
+          "rect": [
+            480,
+            672,
+            160,
+            112
+          ],
+          "points": {
+            "near": [
+              71,
+              68
+            ],
+            "far": [
+              88,
+              68
+            ]
+          }
+        }
+      ],
+      "armouryRow": 3,
+      "row": 7
+    },
+    {
+      "id": "swarm",
+      "name": "Angry Swarm",
+      "start": 52,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Hold",
+        "Lift",
+        "Present",
+        "Send",
+        "Lower"
+      ],
+      "frames": [
+        {
+          "name": "Hold",
+          "rect": [
+            640,
+            672,
+            160,
+            112
+          ],
+          "points": {
+            "near": [
+              69,
+              70
+            ],
+            "far": [
+              83,
+              70
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            800,
+            672,
+            160,
+            112
+          ],
+          "points": {
+            "near": [
+              71,
+              64
+            ],
+            "far": [
+              88,
+              63
+            ]
+          }
+        },
+        {
+          "name": "Present",
+          "rect": [
+            960,
+            672,
+            160,
+            112
+          ],
+          "points": {
+            "near": [
+              82,
+              57
+            ],
+            "far": [
+              101,
+              53
+            ]
+          }
+        },
+        {
+          "name": "Send",
+          "rect": [
+            1120,
+            672,
+            160,
+            112
+          ],
+          "points": {
+            "near": [
+              84,
+              62
+            ],
+            "far": [
+              103,
+              58
+            ]
+          }
+        },
+        {
+          "name": "Lower",
+          "rect": [
+            0,
+            784,
+            160,
+            112
+          ],
+          "points": {
+            "near": [
+              71,
+              68
+            ],
+            "far": [
+              88,
+              68
+            ]
+          }
+        }
+      ],
+      "armouryRow": 4,
+      "row": 8
+    },
+    {
+      "id": "omen",
+      "name": "Omens",
+      "start": 57,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Hold",
+        "Gather",
+        "Raise",
+        "Mark",
+        "Lower"
+      ],
+      "frames": [
+        {
+          "name": "Hold",
+          "rect": [
+            160,
+            784,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              87,
+              64
+            ]
+          }
+        },
+        {
+          "name": "Gather",
+          "rect": [
+            320,
+            784,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              86,
+              50
+            ]
+          }
+        },
+        {
+          "name": "Raise",
+          "rect": [
+            480,
+            784,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              92,
+              42
+            ]
+          }
+        },
+        {
+          "name": "Mark",
+          "rect": [
+            640,
+            784,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              98,
+              50
+            ]
+          }
+        },
+        {
+          "name": "Lower",
+          "rect": [
+            800,
+            784,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              89,
+              63
+            ]
+          }
+        }
+      ],
+      "armouryRow": 6,
+      "row": 9
+    },
+    {
+      "id": "eye",
+      "name": "Evil Eye",
+      "start": 62,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Hold",
+        "Turn",
+        "Sight",
+        "Curse",
+        "Lower"
+      ],
+      "frames": [
+        {
+          "name": "Hold",
+          "rect": [
+            960,
+            784,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              86,
+              65
+            ],
+            "amber": [
+              83,
+              52
+            ],
+            "point": [
+              80,
+              38
+            ],
+            "thread": [
+              89,
+              67
+            ]
+          }
+        },
+        {
+          "name": "Turn",
+          "rect": [
+            1120,
+            784,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              87,
+              56
+            ],
+            "amber": [
+              85,
+              43
+            ],
+            "point": [
+              83,
+              28
+            ],
+            "thread": [
+              89,
+              59
+            ]
+          }
+        },
+        {
+          "name": "Sight",
+          "rect": [
+            0,
+            896,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              93,
+              48
+            ],
+            "amber": [
+              94,
+              35
+            ],
+            "point": [
+              95,
+              20
+            ],
+            "thread": [
+              95,
+              51
+            ]
+          }
+        },
+        {
+          "name": "Curse",
+          "rect": [
+            160,
+            896,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              102,
+              51
+            ],
+            "amber": [
+              109,
+              40
+            ],
+            "point": [
+              117,
+              27
+            ],
+            "thread": [
+              102,
+              55
+            ]
+          }
+        },
+        {
+          "name": "Lower",
+          "rect": [
+            320,
+            896,
+            160,
+            112
+          ],
+          "points": {
+            "hand": [
+              89,
+              64
+            ],
+            "amber": [
+              92,
+              51
+            ],
+            "point": [
+              96,
+              37
+            ],
+            "thread": [
+              90,
+              67
+            ]
+          }
+        }
+      ],
+      "armouryRow": 8,
+      "row": 10
+    },
+    {
+      "id": "drum",
+      "name": "Wake Drum",
+      "start": 67,
+      "count": 5,
+      "intervals": [
+        130,
+        160,
+        95,
+        125,
+        170
+      ],
+      "poses": [
+        "Set",
+        "Lift",
+        "Strike",
+        "Rebound",
+        "Settle"
+      ],
+      "frames": [
+        {
+          "name": "Set",
+          "rect": [
+            480,
+            896,
+            160,
+            112
+          ],
+          "points": {
+            "rim": [
+              94,
+              67
+            ],
+            "stick": [
+              63,
+              66
+            ],
+            "beater": [
+              76,
+              54
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            640,
+            896,
+            160,
+            112
+          ],
+          "points": {
+            "rim": [
+              92,
+              66
+            ],
+            "stick": [
+              55,
+              54
+            ],
+            "beater": [
+              43,
+              36
+            ]
+          }
+        },
+        {
+          "name": "Strike",
+          "rect": [
+            800,
+            896,
+            160,
+            112
+          ],
+          "points": {
+            "rim": [
+              96,
+              69
+            ],
+            "stick": [
+              74,
+              68
+            ],
+            "beater": [
+              88,
+              56
+            ]
+          }
+        },
+        {
+          "name": "Rebound",
+          "rect": [
+            960,
+            896,
+            160,
+            112
+          ],
+          "points": {
+            "rim": [
+              95,
+              67
+            ],
+            "stick": [
+              67,
+              65
+            ],
+            "beater": [
+              68,
+              45
+            ]
+          }
+        },
+        {
+          "name": "Settle",
+          "rect": [
+            1120,
+            896,
+            160,
+            112
+          ],
+          "points": {
+            "rim": [
+              94,
+              68
+            ],
+            "stick": [
+              63,
+              68
+            ],
+            "beater": [
+              78,
+              54
+            ]
+          }
+        }
+      ],
+      "armouryRow": 11,
+      "row": 11
+    }
+  ],
+  "subject": "Ragana",
+  "status": "PROPOSED",
+  "attacks": "Common B02, 5 phases per action. Use attacks.png OR draw gear.png over figure.png per row and column. Points are cell-local. Mirror the whole 160 × 112 cell and its anchors together. Preserve the pivot and never crop to the 80 px guide."
+}

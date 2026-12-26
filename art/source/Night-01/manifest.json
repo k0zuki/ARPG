@@ -1,0 +1,115 @@
+{
+  "order": "Night-01",
+  "base": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "status": "PROPOSED",
+  "scale": "B, native screen pixels at 1280 × 720",
+  "source": [
+    "Direct request for Wraith, Vėlė, Kaukas and Žaltys in the Orders format",
+    "art/concepts/Enemies/night.png",
+    "docs/GAME_DESIGN.md",
+    "docs/ART_DIRECTION.md",
+    "MonoGame/Core/Oak/roster.json",
+    "MonoGame/Core/Oak/Ranks.cs",
+    "MonoGame/Game/Oak/Battle.cs",
+    "Orders-02 at 4951ddd88b4de34fdd3d56b775be7dece0cd5d2b",
+    "Orders-03 at abc3b1576c5687e5c74fb77fb1cc0c32727cf4ee",
+    "Orders-04C at b7bf9583d23fa747203d2ec0b9d83f2c33336912",
+    "Roster-B-02 at 9155f21e8840922139d263139e21aca7d61e2f7c",
+    "Split Oak forest study"
+  ],
+  "method": "Original pixel drawings with pose-specific geometry and staged motion. No text-to-image prompt.",
+  "items": [
+    {
+      "file": "Gameplay/night.wraith.png",
+      "subject": "Night Spirits · Wraith",
+      "view": "Right-facing atlas with 4 idle, 8 travel and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Check the hem against black roots and keep the hand clear of the face. Review Reach against live hit effects.",
+      "prompt": null,
+      "sha256": "27497a570e8687729bcff6d0a46e597a65194e35dcf67120363b3d5f48ebc9e5"
+    },
+    {
+      "file": "Gameplay/night.wraith.json",
+      "subject": "Night Spirits · Wraith",
+      "view": "Cell rectangles, local points, preview intervals and 60 Hz ticks",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "f848ca2128b41b112b5d8e34969df9bdaaf64658092cdd631624612295db45f9"
+    },
+    {
+      "file": "Gameplay/night.vele.png",
+      "subject": "Night Spirits · Vėlė",
+      "view": "Right-facing atlas with 4 idle, 8 travel and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Check where the lifted linen crosses the safe gap. Review Drifting hem against live hit effects.",
+      "prompt": null,
+      "sha256": "d20de1f30296167b59b603a33f439757d15c8a02bdc907a70e2e3508341f9fd1"
+    },
+    {
+      "file": "Gameplay/night.vele.json",
+      "subject": "Night Spirits · Vėlė",
+      "view": "Cell rectangles, local points, preview intervals and 60 Hz ticks",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "6c0eeef8287d73b0e42b62f5eac558f4b6e5910b7a91faebf9702c29fdd8666e"
+    },
+    {
+      "file": "Gameplay/night.kaukas.png",
+      "subject": "Night Spirits · Kaukas",
+      "view": "Right-facing atlas with 4 idle, 8 travel and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Keep the sack knot visible through both hitches. Review Bound against live hit effects.",
+      "prompt": null,
+      "sha256": "217f0a51a599d3bdab0f88aaa429c8cd19301df325ed0b9bb9890213b81faf9c"
+    },
+    {
+      "file": "Gameplay/night.kaukas.json",
+      "subject": "Night Spirits · Kaukas",
+      "view": "Cell rectangles, local points, preview intervals and 60 Hz ticks",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "1c8a69c6ab94f8a245460a7161f5be32e00d087d22e6a4675fd2bf49e46d7efe"
+    },
+    {
+      "file": "Gameplay/night.zaltys.png",
+      "subject": "Night Spirits · Žaltys",
+      "view": "Right-facing atlas with 4 idle, 8 travel and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Check the two marks during the transition from coil to lunge. Review Lunge against live hit effects.",
+      "prompt": null,
+      "sha256": "89d185538ae59829468c6cc1610072e36a621dfd6e8e31533254e24d41d00002"
+    },
+    {
+      "file": "Gameplay/night.zaltys.json",
+      "subject": "Night Spirits · Žaltys",
+      "view": "Cell rectangles, local points, preview intervals and 60 Hz ticks",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "e941cd2b89f9d8337aed7939494aac4289fbf8a313891eeb2ea30d99ecc8f3dd"
+    }
+  ]
+}

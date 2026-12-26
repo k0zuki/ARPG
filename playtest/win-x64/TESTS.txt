@@ -1,4 +1,4 @@
-PROPOSED · Skuodas playtest 02
+PROPOSED · Skuodas playtest 02. For playtest 03 see coordination/LOG.md in the repository
 .NET 8.0.428, MonoGame DesktopGL 3.8.6.1
 Linux x64 with Mesa offscreen rendering and null audio.
 The Windows build was cross-published. No native Windows run was performed.

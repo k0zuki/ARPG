@@ -62,6 +62,11 @@ static class OakChecks
             }
         }
         Console.WriteLine("PASS  ten planner paths through level 19, hit immunity and non-lethal Sickness");
+        var saved = new Run(0, god: "death"); var blow = saved.Spawn(Ranks["livonian.levy"], saved.P + Vector2.UnitX);
+        saved.Tick = 1; saved.Sick = 9999; saved.Hp = 1; saved.Impact(blow, 500);
+        Check(saved.RescueUsed && saved.Hp == 1 + Round(.4 * saved.MaxHp), "Giltinė heals in full during Sickness");
+        Check(new Run(0, god: "earth").CanEat && !new Run(0).CanEat, "only Žemyna offers bread");
+        Console.WriteLine("PASS  Giltinė's full heal and Žemyna's bread");
         for (int i = 0; i < 10; i++)
         {
             var r = new Run(i, 5001); Play(r);

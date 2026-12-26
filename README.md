@@ -3,8 +3,8 @@
 <p align="center"><b>A dark action roguelite set in medieval Lithuania · the horror comes first, the humour is dry</b><br>
 Made by a director, Claude (code) and ChatGPT (art)</p>
 
-<p align="center"><img src="art/showcase/split-oak-night.png" alt="A night fight at the Split Oak: Herkus the Smith brings his hammer down among crusaders" width="100%"></p>
-<p align="center"><sub>Test picture from playtest 02. Art, balance and title are not final.</sub></p>
+<p align="center"><img src="art/showcase/split-oak-night.png" alt="A night fight at the Split Oak: Herkus the Smith fights among crusaders" width="100%"></p>
+<p align="center"><sub>Test picture from playtest 03. Art, balance and title are not final.</sub></p>
 
 <p align="center">
 <a href="design/BRIEF.md">Where we are</a> ·

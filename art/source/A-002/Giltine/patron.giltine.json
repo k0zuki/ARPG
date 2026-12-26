@@ -1,0 +1,841 @@
+{
+  "id": "patron.giltine",
+  "title": "Patron · Giltinė",
+  "status": "PROPOSED",
+  "weapon": "Reprieve",
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "facing": "right",
+  "scale": "Native screen pixels at 1280 × 720",
+  "indices": "Zero-based. Row-major, six columns. Cell 17 is empty. Coordinates are cell-local.",
+  "timing": "Proposed apparition only. Frame 15 releases the bead. Show the green mark when the simulation assigns a quarry. No attack, damage or delay to the rescue. Preview intervals in ms.",
+  "actions": [
+    {
+      "id": "idle",
+      "start": 0,
+      "count": 4,
+      "poses": [
+        "Watch",
+        "Stir",
+        "Hold",
+        "Settle"
+      ],
+      "ticks": [
+        30,
+        22,
+        32,
+        24
+      ],
+      "intervals": [
+        500,
+        367,
+        533,
+        400
+      ],
+      "frames": [
+        {
+          "name": "Watch",
+          "rect": [
+            0,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              68,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "bead": [
+              94,
+              23
+            ],
+            "farHand": [
+              93,
+              29
+            ],
+            "nearHand": [
+              43,
+              69
+            ],
+            "pin": [
+              57,
+              30
+            ],
+            "eye": [
+              69,
+              11
+            ],
+            "tongue": [
+              88,
+              16
+            ]
+          }
+        },
+        {
+          "name": "Stir",
+          "rect": [
+            160,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              68,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "bead": [
+              95,
+              23
+            ],
+            "farHand": [
+              94,
+              29
+            ],
+            "nearHand": [
+              46,
+              68
+            ],
+            "pin": [
+              58,
+              29
+            ],
+            "eye": [
+              70,
+              10
+            ],
+            "tongue": [
+              89,
+              16
+            ]
+          }
+        },
+        {
+          "name": "Hold",
+          "rect": [
+            320,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              68,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "bead": [
+              94,
+              20
+            ],
+            "farHand": [
+              93,
+              26
+            ],
+            "nearHand": [
+              43,
+              68
+            ],
+            "pin": [
+              57,
+              29
+            ],
+            "eye": [
+              69,
+              10
+            ],
+            "tongue": [
+              88,
+              15
+            ]
+          }
+        },
+        {
+          "name": "Settle",
+          "rect": [
+            480,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              68,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "bead": [
+              93,
+              20
+            ],
+            "farHand": [
+              92,
+              26
+            ],
+            "nearHand": [
+              40,
+              69
+            ],
+            "pin": [
+              56,
+              30
+            ],
+            "eye": [
+              68,
+              11
+            ],
+            "tongue": [
+              87,
+              15
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "start": 4,
+      "count": 8,
+      "poses": [
+        "Begin",
+        "Shift",
+        "Pass",
+        "Lift",
+        "Return",
+        "Shift",
+        "Pass",
+        "Lift"
+      ],
+      "ticks": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "intervals": [
+        183,
+        184,
+        183,
+        183,
+        184,
+        183,
+        183,
+        184
+      ],
+      "frames": [
+        {
+          "name": "Begin",
+          "rect": [
+            640,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              68,
+              92
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "bead": [
+              94,
+              24
+            ],
+            "farHand": [
+              93,
+              30
+            ],
+            "nearHand": [
+              43,
+              70
+            ],
+            "pin": [
+              57,
+              31
+            ],
+            "eye": [
+              69,
+              12
+            ],
+            "tongue": [
+              88,
+              17
+            ]
+          }
+        },
+        {
+          "name": "Shift",
+          "rect": [
+            800,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              93
+            ],
+            "nearFoot": [
+              50,
+              96
+            ],
+            "bead": [
+              96,
+              25
+            ],
+            "farHand": [
+              95,
+              31
+            ],
+            "nearHand": [
+              45,
+              70
+            ],
+            "pin": [
+              58,
+              31
+            ],
+            "eye": [
+              70,
+              12
+            ],
+            "tongue": [
+              89,
+              18
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            0,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              76,
+              96
+            ],
+            "nearFoot": [
+              48,
+              96
+            ],
+            "bead": [
+              97,
+              24
+            ],
+            "farHand": [
+              96,
+              30
+            ],
+            "nearHand": [
+              46,
+              69
+            ],
+            "pin": [
+              58,
+              30
+            ],
+            "eye": [
+              70,
+              11
+            ],
+            "tongue": [
+              89,
+              17
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            160,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              74,
+              96
+            ],
+            "nearFoot": [
+              50,
+              93
+            ],
+            "bead": [
+              96,
+              22
+            ],
+            "farHand": [
+              95,
+              28
+            ],
+            "nearHand": [
+              45,
+              68
+            ],
+            "pin": [
+              58,
+              29
+            ],
+            "eye": [
+              70,
+              10
+            ],
+            "tongue": [
+              89,
+              16
+            ]
+          }
+        },
+        {
+          "name": "Return",
+          "rect": [
+            320,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              68,
+              96
+            ],
+            "nearFoot": [
+              56,
+              92
+            ],
+            "bead": [
+              94,
+              20
+            ],
+            "farHand": [
+              93,
+              26
+            ],
+            "nearHand": [
+              43,
+              68
+            ],
+            "pin": [
+              57,
+              29
+            ],
+            "eye": [
+              69,
+              10
+            ],
+            "tongue": [
+              88,
+              15
+            ]
+          }
+        },
+        {
+          "name": "Shift",
+          "rect": [
+            480,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              62,
+              96
+            ],
+            "nearFoot": [
+              62,
+              93
+            ],
+            "bead": [
+              92,
+              19
+            ],
+            "farHand": [
+              91,
+              25
+            ],
+            "nearHand": [
+              41,
+              68
+            ],
+            "pin": [
+              56,
+              29
+            ],
+            "eye": [
+              68,
+              10
+            ],
+            "tongue": [
+              87,
+              14
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            640,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              60,
+              96
+            ],
+            "nearFoot": [
+              64,
+              96
+            ],
+            "bead": [
+              91,
+              20
+            ],
+            "farHand": [
+              90,
+              26
+            ],
+            "nearHand": [
+              40,
+              69
+            ],
+            "pin": [
+              56,
+              30
+            ],
+            "eye": [
+              68,
+              11
+            ],
+            "tongue": [
+              87,
+              15
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            800,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              62,
+              93
+            ],
+            "nearFoot": [
+              62,
+              96
+            ],
+            "bead": [
+              92,
+              22
+            ],
+            "farHand": [
+              91,
+              28
+            ],
+            "nearHand": [
+              41,
+              70
+            ],
+            "pin": [
+              56,
+              31
+            ],
+            "eye": [
+              68,
+              12
+            ],
+            "tongue": [
+              87,
+              16
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rescue",
+      "start": 12,
+      "count": 5,
+      "poses": [
+        "Arrive",
+        "Lift",
+        "Offer",
+        "Mark",
+        "Withdraw"
+      ],
+      "ticks": [
+        8,
+        10,
+        14,
+        9,
+        20
+      ],
+      "intervals": [
+        133,
+        167,
+        233,
+        150,
+        334
+      ],
+      "frames": [
+        {
+          "name": "Arrive",
+          "rect": [
+            0,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              68,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "bead": [
+              85,
+              37
+            ],
+            "farHand": [
+              84,
+              43
+            ],
+            "nearHand": [
+              42,
+              71
+            ],
+            "pin": [
+              56,
+              32
+            ],
+            "eye": [
+              67,
+              13
+            ],
+            "tongue": [
+              77,
+              18
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            160,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              68,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "bead": [
+              91,
+              26
+            ],
+            "farHand": [
+              90,
+              32
+            ],
+            "nearHand": [
+              45,
+              69
+            ],
+            "pin": [
+              57,
+              30
+            ],
+            "eye": [
+              69,
+              11
+            ],
+            "tongue": [
+              83,
+              17
+            ]
+          }
+        },
+        {
+          "name": "Offer",
+          "rect": [
+            320,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              68,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "bead": [
+              98,
+              23
+            ],
+            "farHand": [
+              97,
+              29
+            ],
+            "nearHand": [
+              45,
+              68
+            ],
+            "pin": [
+              58,
+              29
+            ],
+            "eye": [
+              71,
+              10
+            ],
+            "tongue": [
+              93,
+              16
+            ]
+          }
+        },
+        {
+          "name": "Mark",
+          "rect": [
+            480,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              68,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "bead": [
+              114,
+              28
+            ],
+            "farHand": [
+              105,
+              31
+            ],
+            "nearHand": [
+              43,
+              68
+            ],
+            "pin": [
+              58,
+              29
+            ],
+            "eye": [
+              73,
+              10
+            ],
+            "tongue": [
+              103,
+              15
+            ]
+          }
+        },
+        {
+          "name": "Withdraw",
+          "rect": [
+            640,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              68,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "bead": [
+              95,
+              34
+            ],
+            "farHand": [
+              93,
+              40
+            ],
+            "nearHand": [
+              40,
+              70
+            ],
+            "pin": [
+              56,
+              31
+            ],
+            "eye": [
+              68,
+              12
+            ],
+            "tongue": [
+              79,
+              16
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

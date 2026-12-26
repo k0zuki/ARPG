@@ -1,0 +1,178 @@
+{
+  "status": "PROPOSED",
+  "scale": "Final pixels in a 1280 × 720 frame",
+  "axis": "Offsets from the screen position of the feet. Negative Y goes up.",
+  "bar": "barFillY is the top of the four-pixel fill, with a two-pixel border. Keep position stable across all poses. Ordinary enemies keep the existing damaged-only rule.",
+  "intent": "intentCentreY is the pivot of the attack marker. Keep it fixed even when no bar is visible. Check overlap with neighbours separately.",
+  "timing": "The final lock interval in 60 Hz simulation ticks. The combat clock owns aim and release.",
+  "rows": [
+    {
+      "id": "livonian.levy",
+      "maxHeightPx": 74,
+      "barFillY": -84,
+      "intentCentreY": -97,
+      "lockTicks": 24
+    },
+    {
+      "id": "livonian.spear",
+      "maxHeightPx": 68,
+      "barFillY": -78,
+      "intentCentreY": -91,
+      "lockTicks": 23
+    },
+    {
+      "id": "livonian.shield",
+      "maxHeightPx": 65,
+      "barFillY": -75,
+      "intentCentreY": -88,
+      "lockTicks": 24
+    },
+    {
+      "id": "livonian.bow",
+      "maxHeightPx": 59,
+      "barFillY": -69,
+      "intentCentreY": -82,
+      "lockTicks": 23
+    },
+    {
+      "id": "livonian.knight",
+      "maxHeightPx": 95,
+      "barFillY": -105,
+      "intentCentreY": -118,
+      "lockTicks": 23
+    },
+    {
+      "id": "livonian.banner",
+      "maxHeightPx": 97,
+      "barFillY": -107,
+      "intentCentreY": -120,
+      "lockTicks": 27
+    },
+    {
+      "id": "livonian.priest",
+      "maxHeightPx": 63,
+      "barFillY": -73,
+      "intentCentreY": -86,
+      "lockTicks": 23
+    },
+    {
+      "id": "livonian.marshal",
+      "maxHeightPx": 86,
+      "barFillY": -96,
+      "intentCentreY": -109,
+      "lockTicks": 27
+    },
+    {
+      "id": "livonian.master",
+      "maxHeightPx": 80,
+      "barFillY": -90,
+      "intentCentreY": -103,
+      "lockTicks": 27
+    },
+    {
+      "id": "teutonic.levy",
+      "maxHeightPx": 67,
+      "barFillY": -77,
+      "intentCentreY": -90,
+      "lockTicks": 24
+    },
+    {
+      "id": "teutonic.spear",
+      "maxHeightPx": 73,
+      "barFillY": -83,
+      "intentCentreY": -96,
+      "lockTicks": 23
+    },
+    {
+      "id": "teutonic.shield",
+      "maxHeightPx": 65,
+      "barFillY": -75,
+      "intentCentreY": -88,
+      "lockTicks": 24
+    },
+    {
+      "id": "teutonic.bow",
+      "maxHeightPx": 59,
+      "barFillY": -69,
+      "intentCentreY": -82,
+      "lockTicks": 23
+    },
+    {
+      "id": "teutonic.knight",
+      "maxHeightPx": 95,
+      "barFillY": -105,
+      "intentCentreY": -118,
+      "lockTicks": 23
+    },
+    {
+      "id": "teutonic.banner",
+      "maxHeightPx": 97,
+      "barFillY": -107,
+      "intentCentreY": -120,
+      "lockTicks": 27
+    },
+    {
+      "id": "teutonic.priest",
+      "maxHeightPx": 64,
+      "barFillY": -74,
+      "intentCentreY": -87,
+      "lockTicks": 23
+    },
+    {
+      "id": "teutonic.marshal",
+      "maxHeightPx": 86,
+      "barFillY": -96,
+      "intentCentreY": -109,
+      "lockTicks": 27
+    },
+    {
+      "id": "teutonic.master",
+      "maxHeightPx": 96,
+      "barFillY": -106,
+      "intentCentreY": -119,
+      "lockTicks": 27
+    },
+    {
+      "id": "night.wraith",
+      "maxHeightPx": 94,
+      "barFillY": -104,
+      "intentCentreY": -117,
+      "lockTicks": 27
+    },
+    {
+      "id": "night.vele",
+      "maxHeightPx": 81,
+      "barFillY": -91,
+      "intentCentreY": -104,
+      "lockTicks": 27
+    },
+    {
+      "id": "night.kaukas",
+      "maxHeightPx": 60,
+      "barFillY": -70,
+      "intentCentreY": -83,
+      "lockTicks": 27
+    },
+    {
+      "id": "night.zaltys",
+      "maxHeightPx": 61,
+      "barFillY": -71,
+      "intentCentreY": -84,
+      "lockTicks": 27
+    },
+    {
+      "id": "plague.sheet",
+      "maxHeightPx": 90,
+      "barFillY": -100,
+      "intentCentreY": -113,
+      "lockTicks": 27
+    },
+    {
+      "id": "plague.grain",
+      "maxHeightPx": 86,
+      "barFillY": -96,
+      "intentCentreY": -109,
+      "lockTicks": 27
+    }
+  ]
+}

@@ -82,5 +82,8 @@ New decisions go here, with a number, a date and a reason. The 27 rows above cou
 | 57 | 2026-12-27 | Each level needs more experience than in playtest 04. | The director: "we can still increase xp needed to lvl up with each level". He gave no number. 35% more per level instead of 25% is Claude's choice. |
 | 58 | 2026-12-27 | A choice that disables other choices says so on its card. | The director: "so you know your alternatives". |
 | 59 | 2026-12-27 | Weapons are carried by one special strong unit, such as the marshal, who gets stronger each time he comes. It refines decision 37. | The director: "can just be marshal or some other bigger/stronger unit that gets stronger each time he comes". How strong and how often is Claude's choice. |
+| 60 | 2026-12-27 | Night spirits hit harder and survive much longer than soldiers. | The director: "they melt like regular units and you can't really see their attacks most of the time so they carry no weight/no fear". The numbers are Claude's choice. |
+| 61 | 2026-12-27 | Trees, huts and other things on the map also cover the enemies behind them in part, not only the hero. | The director: "enemy units behind map features should also be obscured somewhat, not only the player sprite". Such things now fade only for the hero, no longer for enemies. |
+| 62 | 2026-12-27 | Acorns and amber look bigger or different when they are worth more. | The director: "variations of amber depending on amount, and bigger/different acorns if they are dropped by stronger/bigger units and have more xp value". The four steps are Claude's choice. |
 
 The [open questions](OPEN_QUESTIONS.md) distinguish choices still under discussion from the decisions above.

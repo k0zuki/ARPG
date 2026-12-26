@@ -152,10 +152,10 @@ Base values precede stage scaling. Every resistance is a percentage. Pace is in 
 | PROPOSED | teutonic.priest | Priest | 110 | 8 | 10 | 5 | 0 | 25 | 5 | 1 | 3.7 | 9 | 2 | undecided |
 | PROPOSED | teutonic.marshal | Marshal | 445 | 45 | 10 | 15 | -10 | 10 | 10 | 3 | 3.7 | 5.5 | 6 | undecided |
 | PROPOSED | teutonic.master | Grand Master | 990 | 50 | 15 | 15 | -15 | 15 | 15 | 3 | 3.7 | 4 | 10 | undecided |
-| PROPOSED | night.wraith | Wraith | 110 | 8 | -15 | 25 | 0 | 20 | 25 | 1 | 3.3 | 8 | 2 | undecided |
-| PROPOSED | night.vele | Vėlė | 81 | 0 | -10 | 25 | 5 | 15 | 20 | 1 | 4.1 | 3.1 | 1 | undecided |
-| PROPOSED | night.kaukas | Kaukas | 76 | 10 | 0 | 10 | 0 | 5 | 15 | 1 | 4.95 | 5 | 1 | undecided |
-| PROPOSED | night.zaltys | Žaltys | 94 | 12 | 5 | -15 | 0 | 10 | 25 | 1 | 5.2 | 5 | 2 | undecided |
+| PROPOSED | night.wraith | Wraith | 110 | 8 | -15 | 25 | 0 | 20 | 25 | 1 | 3.3 | 8 | 4 | undecided |
+| PROPOSED | night.vele | Vėlė | 81 | 0 | -10 | 25 | 5 | 15 | 20 | 1 | 4.1 | 3.1 | 3 | undecided |
+| PROPOSED | night.kaukas | Kaukas | 76 | 10 | 0 | 10 | 0 | 5 | 15 | 1 | 4.95 | 5 | 3 | undecided |
+| PROPOSED | night.zaltys | Žaltys | 94 | 12 | 5 | -15 | 0 | 10 | 25 | 1 | 5.2 | 5 | 4 | undecided |
 | PROPOSED | plague.sheet | The Sheet Keeper | 320 | 10 | -15 | 10 | 5 | 20 | 45 | 2 | 2.9 | 10 | 5 | undecided |
 | PROPOSED | plague.grain | The Grain Widow | 290 | 15 | -10 | 5 | 0 | 15 | 40 | 2 | 2.9 | 10 | 5 | undecided |
 
@@ -220,7 +220,7 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 | PROPOSED | Banner | Radius 7. Soldiers of his own order inside it move 25% faster and take half the stagger | Keeps 5.5–7 tiles away while he has followers. Driven soldiers carry a small pennon. |
 | PROPOSED | Priest | Circle of 4.5 tiles, Teutonic 6. It opens in 1 s, then heals twice a second, 3 health each time, Teutonic 2. A broken prayer cannot begin again for 4 s | He kneels as soon as a wounded soldier of his Order is inside, and stays there. Any hit by a weapon breaks the prayer, also stagger and ice. Burning, poison and bleeding do not. Two circles on one soldier do not add up. Without wounded soldiers he uses rebuke. |
 | PROPOSED | Command | 10-tile command radius, 135 ticks of orders, 1.32× ordered movement | Banner, marshal or master can order allies on release. The master has a broad sweep and boss stun rules. |
-| PROPOSED | Night spirits | 20:00–05:00, the last wave before 04:00. The first patrol in the dark and every fourth after it is a wave of spirits alone: 4, and one more per minute. All from one side, at most one wraith at a time | Soldiers’ reinforcements hold back for 6 s. Wraith echoes, vėlė hem, kaukas bound and žaltys lunge. These units leave at dawn in the test. |
+| PROPOSED | Night spirits | 20:00–05:00, the last wave before 04:00. The first patrol in the dark and every fourth after it is a wave of spirits alone: 4, and one more every second minute. All from one side, at most one wraith at a time | Heavy, not many (60): see [their numbers](#night-spirits-in-numbers--proposed). Soldiers’ reinforcements hold back for 9 s. Wraith echoes, vėlė hem, kaukas bound and žaltys lunge. These units leave at dawn in the test. |
 | PROPOSED | Plague visitors | 3% roll per fight. At most one visit, first eligible patrol from 45 s. | The Sheet Keeper lays a strip. The Grain Widow plants sequential patches. Sickness applies on contact. |
 
 ## 5 · Combat, skills and supports · PROPOSED
@@ -789,7 +789,7 @@ Room multipliers stack with unit base values. Bonus weapon power is measured aga
 
 ### The long fight · PROPOSED
 
-One unbroken fight of 900 s at the Split Oak (decision 41). The numbers are in `trial.long` of [balance.json](../MonoGame/Core/Oak/balance.json). The first 200 s use the arrivals above, without the commander. After that a patrol comes every 9 s, the last one at 884 s. Two nights fall, at 80–260 s and 560–740 s. In the dark every fourth patrol is a wave of spirits alone (48): 5 to 7 of them in the first night, 13 to 15 in the second. The numbers are in `trial.night`. The Linen dressing can be offered once, from 4:00.
+One unbroken fight of 900 s at the Split Oak (decision 41). The numbers are in `trial.long` of [balance.json](../MonoGame/Core/Oak/balance.json). The first 200 s use the arrivals above, without the commander. After that a patrol comes every 9 s, the last one at 884 s. Two nights fall, at 80–260 s and 560–740 s. In the dark every fourth patrol is a wave of spirits alone (48): 4 to 6 of them in the first night, 8 to 10 in the second. The numbers are in `trial.night`. The Linen dressing can be offered once, from 4:00.
 
 | Status | From | HP × | Enemy hit × | Teutonic draw |
 |---|---|---|---|---|
@@ -806,6 +806,30 @@ One unbroken fight of 900 s at the Split Oak (decision 41). The numbers are in `
 | PROPOSED | 9:00 | The Grain Widow, alone |
 | PROPOSED | 11:30 | Master of Livonia, with three soldiers |
 | PROPOSED | 13:00 | Grand Master, with three soldiers |
+
+### Night spirits in numbers · PROPOSED
+
+That they are heavy is APPROVED (60). The numbers are not. They are in `trial.night` of [balance.json](../MonoGame/Core/Oak/balance.json) and multiply the health and damage in the tables above, before the scaling of the fight.
+
+| Status | Part | Rule | At 1:30 | At 10:00 |
+|---|---|---|---|---|
+| PROPOSED | Health | × 2.6, and 0.25 more each minute | × 3.0 | × 5.1 |
+| PROPOSED | Damage | × 1.5, and 0.03 more each minute | × 1.55 | × 1.8 |
+| PROPOSED | Stagger | They feel half of it | | |
+| PROPOSED | Number in a wave | 4, and one more every second minute | 4 | 9 |
+
+A spirit fixes its aim at once, so its warning is drawn during the whole wind-up. The blow then fills exactly the ground it strikes. The edges of the screen darken while a spirit is within 16 tiles.
+
+### Sizes of acorns and amber · PROPOSED
+
+That value can be seen is APPROVED (62). The steps are in `trial.heaps`. The rules do not change, only the picture.
+
+| Status | Picture | Acorn, by experience | Who drops it | Amber, by amount |
+|---|---|---|---|---|
+| PROPOSED | 1 | 1 | Footmen, bowmen, Livonian spearmen | 1 |
+| PROPOSED | 2 | 2–3 | Shields, priests, Teutonic spearmen, knights, vėlė, kaukas | 2–4 |
+| PROPOSED | 3 | 4–7 | Standards, wraith, žaltys, plague, marshals, boxes | 5–9 |
+| PROPOSED | 4 | 8 and more | Masters | 10 and more |
 
 ### The growing crowd · PROPOSED
 

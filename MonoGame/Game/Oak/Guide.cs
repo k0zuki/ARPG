@@ -37,7 +37,9 @@ public sealed partial class CrossingGame
         batch.End(); Begin();
         Label(side.Hours + "    /    " + e.Amber + " acorn XP", 60, 202, Gold);
         Text(e.Name, 57, 250, 4, Paper);
-        Text($"{e.Hp} HP    ·    {e.Armour} armour    ·    {a.Name}    {a.Raw} {a.Type}    ·    {a.Period:0.##} s", 61, 297, 1, Paper);
+        // Spirits grow with the minutes. The page shows them as they are when the run begins.
+        bool heavy = e.Faction == "night"; int hp = heavy ? Round(e.Hp * T.Night.Hp) : e.Hp, raw = heavy ? Round(a.Raw * T.Night.Hit) : a.Raw;
+        Text($"{hp} HP    ·    {e.Armour} armour    ·    {a.Name}    {raw} {a.Type}    ·    {a.Period:0.##} s", 61, 297, 1, Paper);
         Text(string.Join("     ", e.Resist.Select(q => q.Key + " " + q.Value + "%")), 61, 330, 1, Fog);
         Rule(61, 359, 656);
         Label($"Warning    /    {a.Tell:0.##} s", 61, 385, Gold);

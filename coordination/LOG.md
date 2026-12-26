@@ -2,6 +2,17 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-26 · Claude · Each weapon has its own supports
+
+- The director: "not all supports should fit all weapons, so the table from which we get the choice should only roll those that fit current weapon(s) in the run" (decision 55).
+- **Already so:** offers came only for weapons in the hand, and the card named the weapon. **Wrong until now:** eleven of the 42 supports fitted anything. Of all the pairs of weapon and support, 179 remain instead of 225.
+- **Now:** a support asks for a kind of weapon. New is the kind *sharp*: spear, pitchfork, arrows and stings. So a hammer no longer draws blood, and a jar no longer pierces. A weapon added later only states its kinds.
+- **Found on the way:** Battering Ram was offered for the Wake Drum but never pushed anything there. Raincaller was offered for the Rain Jar, which already makes everyone wet. Neither is offered now.
+- **New pairs:** Raincaller and Walking Coals on spear and pitchfork, Ilgesys and Tyla on the Evil Eye. For the Evil Eye and Omens, Ilgesys now costs two tiles of reach, as its text says. For Omens it was free before.
+- **Clearer:** the card says "For Hammer Blow" and shows that weapon's icon. The arsenal says whether a support fits, fits with help, or does not fit.
+- **Thin lists:** Evil Eye and Aukuras have 7 each, Omens 9. The strongest weapons have 19.
+- **Not checked:** nothing has been built or run. The lists were calculated from the data files, also for the eight prepared builds and the planned path of every hero, and all of them stay valid.
+
 ## 2026-12-26 · Claude · Playtest 03: the new art is in the game
 
 - The director said yes to building and checking the version with the art, after the new rules.

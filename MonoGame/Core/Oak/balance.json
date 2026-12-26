@@ -1563,7 +1563,7 @@
       "power": 0.85,
       "name": "Pierce",
       "fit": [
-        "projectile"
+        "projectile+sharp"
       ],
       "needs": [],
       "gives": [],
@@ -1577,7 +1577,7 @@
       "power": 0.8,
       "name": "Chain",
       "fit": [
-        "projectile"
+        "projectile+sharp"
       ],
       "needs": [],
       "gives": [],
@@ -1632,7 +1632,7 @@
       "id": "return",
       "name": "Barbed Return",
       "fit": [
-        "projectile"
+        "projectile+sharp"
       ],
       "needs": [],
       "gives": [],
@@ -1694,7 +1694,7 @@
       "power": 0.85,
       "name": "Shrapnel",
       "fit": [
-        "*"
+        "impact"
       ],
       "needs": [
         "break"
@@ -1711,7 +1711,8 @@
       "id": "echo",
       "name": "Echo",
       "fit": [
-        "*"
+        "impact",
+        "projectile"
       ],
       "needs": [
         "fragment"
@@ -1727,7 +1728,7 @@
       "power": 0.8,
       "name": "Battering Ram",
       "fit": [
-        "impact"
+        "melee"
       ],
       "needs": [],
       "gives": [
@@ -1744,8 +1745,8 @@
       "power": 0.9,
       "name": "Iron Tines",
       "fit": [
-        "melee",
-        "projectile"
+        "melee+sharp",
+        "projectile+sharp"
       ],
       "needs": [
         "physical"
@@ -1763,7 +1764,8 @@
       "power": 0.85,
       "name": "Raincaller",
       "fit": [
-        "area"
+        "wave",
+        "impact"
       ],
       "needs": [],
       "gives": [
@@ -1778,7 +1780,9 @@
       "id": "bolt",
       "name": "Perkūnas’ Favour",
       "fit": [
-        "*"
+        "melee",
+        "projectile",
+        "minion"
       ],
       "needs": [
         "physical"
@@ -1797,7 +1801,9 @@
       "power": 0.85,
       "name": "Conduction",
       "fit": [
-        "*"
+        "melee",
+        "projectile",
+        "minion"
       ],
       "needs": [
         "lightning",
@@ -1813,7 +1819,9 @@
       "id": "charge",
       "name": "Overcharge",
       "fit": [
-        "*"
+        "melee",
+        "projectile",
+        "minion"
       ],
       "needs": [
         "lightning"
@@ -1830,7 +1838,9 @@
       "id": "release",
       "name": "Discharge",
       "fit": [
-        "*"
+        "melee",
+        "projectile",
+        "minion"
       ],
       "needs": [
         "charge"
@@ -1845,7 +1855,9 @@
       "id": "frost",
       "name": "Winter Debt",
       "fit": [
-        "*"
+        "melee",
+        "projectile",
+        "minion"
       ],
       "needs": [
         "physical"
@@ -1909,7 +1921,8 @@
       "name": "Ilgesys",
       "fit": [
         "wave",
-        "area"
+        "hex",
+        "zone"
       ],
       "needs": [],
       "gives": [],
@@ -1951,7 +1964,8 @@
       "name": "Tyla",
       "fit": [
         "wave",
-        "area"
+        "hex",
+        "zone"
       ],
       "needs": [],
       "gives": [],
@@ -2069,7 +2083,7 @@
       "name": "Walking Coals",
       "fit": [
         "zone",
-        "area"
+        "melee"
       ],
       "needs": [],
       "gives": [
@@ -2084,7 +2098,10 @@
       "id": "blood",
       "name": "Blood Price",
       "fit": [
-        "*"
+        "melee",
+        "projectile",
+        "hex",
+        "zone"
       ],
       "needs": [],
       "gives": [],
@@ -2098,8 +2115,8 @@
       "power": 0.85,
       "name": "Serration",
       "fit": [
-        "melee",
-        "projectile"
+        "melee+sharp",
+        "projectile+sharp"
       ],
       "needs": [
         "physical"
@@ -2134,7 +2151,9 @@
       "power": 0.9,
       "name": "Last Word",
       "fit": [
-        "*"
+        "wave",
+        "hex",
+        "zone"
       ],
       "needs": [
         "+curse"
@@ -2150,7 +2169,9 @@
       "power": 0.9,
       "name": "Red Thread",
       "fit": [
-        "*"
+        "wave",
+        "projectile",
+        "hex"
       ],
       "needs": [
         "+seeks"
@@ -2167,7 +2188,8 @@
       "id": "crit",
       "name": "Flint",
       "fit": [
-        "*"
+        "melee",
+        "projectile"
       ],
       "needs": [],
       "gives": [

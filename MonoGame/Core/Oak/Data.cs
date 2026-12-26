@@ -9,7 +9,11 @@ public record Strike(string Name, string Type, int Raw, double Period, double Te
     int Heal, float HealRadius, int SlowPct, double SlowSeconds, int EchoRaw, double[] EchoAt, double MarkSeconds, bool Sickness, int Life, int Patches);
 public record Art(string Id, string Name, int Raw, double Period, string Type, int Stagger, string Effect);
 // Power multiplies the damage of the weapon that carries the support.
-public record Link(string Id, string Name, string Effect, string Cost, string Family, string Group, string[] Fit, string[] Needs, string[] Gives, double Power = 1);
+public record Link(string Id, string Name, string Effect, string Cost, string Family, string Group, string[] Fit, string[] Needs, string[] Gives, double Power = 1)
+{
+    // One entry of Fit is enough. "projectile+sharp" asks for both kinds at once. No support fits every weapon (decision 55).
+    public bool Suits(ICollection<string> tags) => Fit.Any(entry => entry.Split('+').All(tags.Contains));
+}
 public record Trait(string Id, string Name, string Effect);
 public record Form(string Id, string[] Tags, string[] Facts);
 public record Persona(string Id, string Passive, Trait[] Masteries);

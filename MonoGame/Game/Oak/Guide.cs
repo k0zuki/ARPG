@@ -86,8 +86,8 @@ public sealed partial class CrossingGame
         Text(l.Name, 650, 455, 3, Paper); Label(l.Family, 1202, 455, Gold, 2);
         Wrap(l.Effect, 650, 498, 541, 1, Paper, 24); Wrap(l.Cost, 650, 580, 545, 1, Gold, 24);
         var test = shelfTest ??= new Run(1); test.Slots.Clear(); test.Slots.Add(new(a.Id));
-        bool fits = test.Fits(0, l.Id);
-        Text(fits ? "Works on this skill alone" : "Needs a different form or another source", 650, 642, 1, fits ? Green : Warn);
+        bool suits = l.Suits(Forms[a.Id].Tags), alone = test.Fits(0, l.Id);
+        Text(alone ? "Fits this weapon" : suits ? "Fits, with help from another support or weapon" : "Not for this weapon", 650, 642, 1, alone ? Green : suits ? Gold : Warn);
         Text("Left / right    Skill     ·     Up / down    Support     ·     Tab    Enemies", 55, 688, 0, Fog);
     }
 }

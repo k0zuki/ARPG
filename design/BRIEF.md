@@ -4,6 +4,8 @@
 
 **Playtest 03 is ready: the new rules and the new art together. It has passed the rule checks, but nobody has played it yet.** All ten heroes and all 24 enemies have their new drawings, and the patrons have their paintings. It also holds: the unbroken 15-minute fight, steeper levels, more enemies every minute, a choice of three weapons, one conversion in a run (42), enemy ranks that behave differently, with crossbowmen who shoot from behind the others and night spirits as their own wave (43, 48), priests who heal a whole circle until you hit them (your idea, on trial), weaker Pierce, Chain, Split Shot, song and drum (47), a tree paid for with the amber you bring home (49), supports that no longer imitate other weapons, and [one connected tree](ideas/C-003-one-connected-tree.md) in which 98 of 150 steps always help. The tree is the same for all heroes, and its steps ask for kinds of weapons, so new heroes and new weapons can be added later without changing it (45, 46).
 
+**Being prepared:** each weapon has its own supports, and only those for the weapons you carry are offered (55). It is programmed, but not yet built or checked, and not in playtest 03. [Who takes what](../docs/GAME_DESIGN.md#which-weapon-takes-which-support).
+
 ## Question for you
 
 **Play playtest 03. Is it still too easy, or now too hard?** And do you accept the new figures as they look in the game? Earning heroes is [parked for later](ideas/C-006-heroes-to-earn-and-amber-to-keep.md), as you said.

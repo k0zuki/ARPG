@@ -18,6 +18,8 @@ public sealed partial class Run
     float Range(Slot s)
     {
         bool wave = Tag(s.Id, "wave");
+        // Ilgesys costs reach. Waves pay for it where they start, fires and jars with their radius.
+        float cost = Tag(s.Id, "hex") && s.Has("slow") ? 2 : 0;
         float range = s.Id switch
         {
             "hammer" => 3,
@@ -28,7 +30,7 @@ public sealed partial class Run
             "eye" => 9,
             _ => wave ? 7.5f : Tag(s.Id, "minion") ? 12 : 10
         };
-        return wave || s.Id is "hammer" or "sweep" ? range * Width(s) : range;
+        return wave || s.Id is "hammer" or "sweep" ? range * Width(s) : range - cost;
     }
     // Only for the pictures: will this weapon strike within so many ticks if nothing changes? The hero then raises it in time.
     public bool Poised(Slot s, int ticks) => s.Due > Tick && s.Due - Tick <= ticks && !(Tag(s.Id, "minion") && Colony(s) >= BeeCap(s))

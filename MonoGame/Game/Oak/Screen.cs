@@ -86,9 +86,10 @@ public sealed partial class CrossingGame
         {
             var o = s.Options[j]; var r = ChoiceCard(j); Panel(r, j == roll);
             int x = r.X + 25;
-            Label((j + 1) + "    /    " + (o.Kind == "weapon" ? $"Weapon {s.Slots.Count + 1} of 4" : o.Kind == "link" ? "Link to " + s.Slots[o.Slot].Skill.Name : o.Kind == "trait" ? "Run trait" : "Provision"), x, r.Y + 32, Gold);
+            Label((j + 1) + "    /    " + (o.Kind == "weapon" ? $"Weapon {s.Slots.Count + 1} of 4" : o.Kind == "link" ? "For " + s.Slots[o.Slot].Skill.Name : o.Kind == "trait" ? "Run trait" : "Provision"), x, r.Y + 32, Gold);
             if (o.Kind is "link" or "weapon") TileIcon(o.Id, x, r.Y + 58, 53);
             else { Diamond(new(x + 26, r.Y + 83), 23, Gold, 2); Diamond(new(x + 26, r.Y + 83), 17, Bronze); Text("+", x + 26, r.Y + 83, 3, o.Id == "life" ? Warn : Green, 1); }
+            if (o.Kind == "link") TileIcon(s.Slots[o.Slot].Id, r.Right - 45, r.Y + 14, 32);
             Text(o.Name, x + 67, r.Y + 83, Width(o.Name, 3) > 240 ? 2 : 3, Paper);
             Box(x, r.Y + 126, r.Width - 50, 1, Bronze);
             Wrap(o.Detail, x, r.Y + 157, 316, 1, Paper, 24);

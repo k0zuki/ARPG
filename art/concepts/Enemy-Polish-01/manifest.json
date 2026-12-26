@@ -1,0 +1,147 @@
+{
+  "order": "Enemy-Polish-01",
+  "base": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "status": "PROPOSED",
+  "scale": "B, native screen pixels at 1280 × 720",
+  "source": {
+    "Orders-02": "4951ddd88b4de34fdd3d56b775be7dece0cd5d2b",
+    "Orders-03": "abc3b1576c5687e5c74fb77fb1cc0c32727cf4ee",
+    "Orders-04C": "b7bf9583d23fa747203d2ec0b9d83f2c33336912",
+    "Night-01": "d838fb6dc5b034bad7cd1fc9692face9e1dbd510",
+    "Plague-01": "650587a7451a2f811f0847b661c9b95cf14a7f6f",
+    "Roster-B-02": "9155f21e8840922139d263139e21aca7d61e2f7c",
+    "Enemy-Review": "7c63b0a486de76a83dfd7d79f3f40ce947a03b2d"
+  },
+  "items": [
+    {
+      "file": "README.md",
+      "subject": "Review notes for Claude",
+      "view": "Art review",
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Proposed for review. Integration pending.",
+      "sha256": "41026c1528f9f37ef0022551cbc4117ed3d9311e93431b104209c91c576072ce"
+    },
+    {
+      "file": "Boards/Bars.png",
+      "subject": "Stationary bars and warning diamonds",
+      "view": "Staged comparison",
+      "size": [
+        1280,
+        924
+      ],
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Staged for review at B scale. No MonoGame capture.",
+      "sha256": "c192ddcc2b49993ddbb416468d7ccb3176a92f8c026455e3e8b0610708665ba9"
+    },
+    {
+      "file": "Boards/Changes.png",
+      "subject": "Two Livonian revisions and timing",
+      "view": "Staged comparison",
+      "size": [
+        1280,
+        1064
+      ],
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Staged for review at B scale. No MonoGame capture.",
+      "sha256": "63973c915b704bed6c898f42b8455270b9798da53f2211c97004d512c06868d2"
+    },
+    {
+      "file": "Boards/Field.png",
+      "subject": "Two Livonians in matching ranks",
+      "view": "Staged comparison",
+      "size": [
+        1280,
+        1028
+      ],
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Staged for review at B scale. No MonoGame capture.",
+      "sha256": "7896e2d7799c12fdd0c0d352484aa2bafda34158ec91aa902c026cfa8c1f8341"
+    },
+    {
+      "file": "Boards/Lanes.png",
+      "subject": "Spear, lunge, charge and both bolt patterns",
+      "view": "Staged comparison",
+      "size": [
+        1280,
+        1669
+      ],
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Staged for review at B scale. No MonoGame capture.",
+      "sha256": "02a66e61013427665f2004f5c7f9f7168fa69218bd006a1a83f647e8b98f9cfe"
+    },
+    {
+      "file": "Boards/Rain-reference.png",
+      "subject": "Before the change with the same 44 bodies",
+      "view": "Staged comparison",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Staged for review at B scale. No MonoGame capture.",
+      "sha256": "7fabab3034bd482f266a6dc96b80ec22e63b50a3ec3546e332ff1f2f16cc03d4"
+    },
+    {
+      "file": "Boards/Rain.png",
+      "subject": "Vaidilutė with four concurrent warnings in rain",
+      "view": "Staged comparison",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Staged for review at B scale. No MonoGame capture.",
+      "sha256": "54eaa1699e296cf54370f5cba3f716ec278d8ed20a4d234b5a50683832ec0912"
+    },
+    {
+      "file": "Boards/Spirits-and-priests.png",
+      "subject": "Kaukas, Vėlė and both priests",
+      "view": "Staged comparison",
+      "size": [
+        1280,
+        1372
+      ],
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Staged for review at B scale. No MonoGame capture.",
+      "sha256": "d0c1ae81fde4a09d91056975d7b1147a2878112b6b1cd3681b18a2f883f86fb9"
+    },
+    {
+      "file": "Boards/Units.gif",
+      "subject": "Two Livonian movement studies",
+      "view": "Matched motion, staged",
+      "size": [
+        1120,
+        564
+      ],
+      "frames": 96,
+      "fps": 20,
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Staged for review at B scale. No MonoGame capture.",
+      "sha256": "540f692a8c2d7ceaf034a7931aa8735de5980b0ac6b36bfb39c39d5533f07b74"
+    },
+    {
+      "file": "Boards/Warnings.gif",
+      "subject": "Six warnings in motion",
+      "view": "Matched motion, staged",
+      "size": [
+        1120,
+        662
+      ],
+      "frames": 156,
+      "fps": 20,
+      "prompt": "No generative prompt. Original pixel drawing sources, keyed animation and staged comparison from the listed project sheets.",
+      "status": "PROPOSED",
+      "notes": "Staged for review at B scale. No MonoGame capture.",
+      "sha256": "f23ea4a1f19ba81f7b07253a786bbbdfc3ca1b8850631b2fd365edea3bb7dc14"
+    }
+  ]
+}

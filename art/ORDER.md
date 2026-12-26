@@ -12,7 +12,8 @@
 
 1. **The sample**, five files, to `art/source/A-003/Sample/`. Branch `chatgpt/YYYY-MM-DD-HHMM-a003-sample`. Add one board in `art/concepts/A-003/Boards/` that shows them at game size on the dark forest, beside existing figures.
 2. **Stop and ask the director.** Go on only after the director has said yes to the sample.
-3. **Then the rest, one branch for each part:** `Weapons`, `Damage`, `Supports`, `Warnings`, in this order. A part that is finished can go into the game before the others.
+3. **Read this file again from the newest `main`,** because parts may have been added while you drew the sample.
+4. **Then the rest, one branch for each part:** `Weapons`, `Damage`, `Pickups`, `Night`, `Supports`, `Warnings`, in this order. A part that is finished can go into the game before the others.
 
 ## Rules for every effect
 
@@ -112,6 +113,38 @@ Follow the style of the warnings already in `art/source/Orders-04C/Signals/` and
 | `warn-master.png` | 160 × 288 | 6, 144 | Master, radius 128, arc 174° |
 | `warn-spot.png` | 96 × 96 | centre | Priest and wraith strike a spot, radius 42. Two rows: priest, wraith |
 | `arrow-enemy.png` | 48 × 16 | 40, 8 (the tip) | 2 frames, loop. Two rows: arrow, crossbow bolt. At once different from the player's arrow |
+
+## Part 5 · Things to pick up
+
+Added on 26 December 2026 at the director's wish. **Draw it after `Damage`.** Acorns are experience, amber is money. Today there is one coarse picture of each. The player should see from a distance which drop is worth a walk.
+
+Two files, `acorn.png` and `amber.png`. Each is one row of **four still pictures**, cells of 64 × 64, anchor 32, 56 (where it touches the ground). The game makes them hop and shine.
+
+| Cell | Height | `acorn.png` | `amber.png` |
+|---|---|---|---|
+| 1 | about 18 | **1 experience**, footmen, spearmen and bowmen. One plain acorn, small and quiet: the most common thing on the ground | **1 amber.** A raw crumb |
+| 2 | about 26 | **2 to 3**, shield bearers, priests and knights. A pair | **2 to 4.** A polished drop |
+| 3 | about 34 | **4 to 7**, standard bearers, night spirits, plague, marshals and boxes. A twig with three acorns and leaves | **5 to 9**, boxes and the first marshals. A large lump |
+| 4 | about 46 | **8 and more**, masters. An old golden acorn on an oak branch, tied with a red thread | **10 and more**, later marshals. A great piece with an insect inside |
+
+- **Acorns and amber differ in outline, not only in colour.** Each step has another outline than the one before, not only another size.
+- Cell 1 must also work alone as an icon at the top of the screen.
+- They lie on dark mud at night, often forty at once. Clear dark edge, no glow of their own.
+
+## Part 6 · Night spirits strike
+
+Added on 26 December 2026 at the director's wish. **Draw it after `Pickups`.** The night spirits should be feared, but today their blows show only a small puff. Their figures and warnings stay as they are. New is **the moment of the blow**, after the warning.
+
+| File | Cell | Anchor | Frames, seconds | What it shows |
+|---|---|---|---|---|
+| `strike-wraith.png` | 128 × 160 | 64, 112 | 8, 0.60 | Hands or torn cloth reach up out of the ground and close. Ground hit: radius 42 |
+| `nightmare.png` | 128 × 128 | centre | 10, 1.13 | The wraith's blow comes back at the hero's feet, radius 46. Frames 1 to 8 are a **warning** that closes in, frames 9 and 10 the blow |
+| `strike-vele.png` | 224 × 224 | centre | 8, 0.60 | A freezing hem sweeps once around her. Hit is the ring from radius 24 to 99. The middle is safe and stays open |
+| `strike-kaukas.png` | 128 × 128 | centre | 7, 0.50 | He lands with his whole weight: earth and roots fly up. Radius 42 |
+| `strike-zaltys.png` | 192 × 80 | 16, 40 | 7, 0.45 | Jaws snap shut at the end of a furrow, 160 long and 48 wide |
+
+- Larger and heavier than the blows of the soldiers, and strange rather than bright: bone, cold blue-grey, black earth. No red outline here, because the danger is already over when the blow is drawn. The first eight frames of `nightmare` are the exception: they keep a thin, warm edge.
+- The hero must stay visible in the middle of the blow.
 
 ## Not like this
 

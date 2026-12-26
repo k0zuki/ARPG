@@ -1,0 +1,682 @@
+{
+  "id": "teutonic.priest",
+  "title": "Teutonic Crusaders · Priest",
+  "status": "PROPOSED",
+  "weapon": "Rebuke",
+  "tile": [
+    160,
+    112
+  ],
+  "anchor": [
+    64,
+    96
+  ],
+  "facing": "right",
+  "scale": "Native screen pixels at 1280 × 720",
+  "indices": "Zero-based. Row-major, six columns. Cell 17 is empty. Coordinates are cell-local.",
+  "timing": "Preview ms. Use the combat clock for game events. Poses 0–2 show the wind-up, 3 is contact, 4 recovers.",
+  "actions": [
+    {
+      "id": "idle",
+      "start": 0,
+      "count": 4,
+      "poses": [
+        "Watch",
+        "Breathe",
+        "Scan",
+        "Settle"
+      ],
+      "intervals": [
+        480,
+        240,
+        350,
+        120
+      ],
+      "frames": [
+        {
+          "name": "Watch",
+          "rect": [
+            0,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "brow": [
+              74,
+              44
+            ],
+            "palm": [
+              77,
+              72
+            ],
+            "spine": [
+              78,
+              69
+            ],
+            "bookHand": [
+              71,
+              78
+            ]
+          }
+        },
+        {
+          "name": "Breathe",
+          "rect": [
+            160,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "brow": [
+              74,
+              43
+            ],
+            "palm": [
+              77,
+              71
+            ],
+            "spine": [
+              78,
+              68
+            ],
+            "bookHand": [
+              71,
+              77
+            ]
+          }
+        },
+        {
+          "name": "Scan",
+          "rect": [
+            320,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "brow": [
+              75,
+              43
+            ],
+            "palm": [
+              78,
+              71
+            ],
+            "spine": [
+              77,
+              68
+            ],
+            "bookHand": [
+              70,
+              77
+            ]
+          }
+        },
+        {
+          "name": "Settle",
+          "rect": [
+            480,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "brow": [
+              74,
+              44
+            ],
+            "palm": [
+              76,
+              72
+            ],
+            "spine": [
+              79,
+              69
+            ],
+            "bookHand": [
+              72,
+              78
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "start": 4,
+      "count": 8,
+      "poses": [
+        "Contact",
+        "Weight",
+        "Pass",
+        "Lift",
+        "Contact",
+        "Weight",
+        "Pass",
+        "Lift"
+      ],
+      "intervals": [
+        105,
+        105,
+        95,
+        95,
+        105,
+        105,
+        95,
+        95
+      ],
+      "frames": [
+        {
+          "name": "Contact",
+          "rect": [
+            640,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              57,
+              96
+            ],
+            "nearFoot": [
+              71,
+              96
+            ],
+            "brow": [
+              75,
+              44
+            ],
+            "palm": [
+              75,
+              72
+            ],
+            "spine": [
+              80,
+              69
+            ],
+            "bookHand": [
+              73,
+              78
+            ]
+          }
+        },
+        {
+          "name": "Weight",
+          "rect": [
+            800,
+            0,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              58,
+              92
+            ],
+            "nearFoot": [
+              68,
+              96
+            ],
+            "brow": [
+              75,
+              45
+            ],
+            "palm": [
+              76,
+              73
+            ],
+            "spine": [
+              79,
+              70
+            ],
+            "bookHand": [
+              72,
+              79
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            0,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              64,
+              90
+            ],
+            "nearFoot": [
+              64,
+              96
+            ],
+            "brow": [
+              75,
+              44
+            ],
+            "palm": [
+              77,
+              72
+            ],
+            "spine": [
+              78,
+              69
+            ],
+            "bookHand": [
+              71,
+              78
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            160,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              69,
+              92
+            ],
+            "nearFoot": [
+              60,
+              96
+            ],
+            "brow": [
+              75,
+              43
+            ],
+            "palm": [
+              78,
+              71
+            ],
+            "spine": [
+              77,
+              68
+            ],
+            "bookHand": [
+              70,
+              77
+            ]
+          }
+        },
+        {
+          "name": "Contact",
+          "rect": [
+            320,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              71,
+              96
+            ],
+            "nearFoot": [
+              57,
+              96
+            ],
+            "brow": [
+              75,
+              44
+            ],
+            "palm": [
+              79,
+              72
+            ],
+            "spine": [
+              76,
+              69
+            ],
+            "bookHand": [
+              69,
+              78
+            ]
+          }
+        },
+        {
+          "name": "Weight",
+          "rect": [
+            480,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              68,
+              96
+            ],
+            "nearFoot": [
+              58,
+              92
+            ],
+            "brow": [
+              75,
+              45
+            ],
+            "palm": [
+              78,
+              73
+            ],
+            "spine": [
+              77,
+              70
+            ],
+            "bookHand": [
+              70,
+              79
+            ]
+          }
+        },
+        {
+          "name": "Pass",
+          "rect": [
+            640,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              64,
+              96
+            ],
+            "nearFoot": [
+              64,
+              90
+            ],
+            "brow": [
+              75,
+              44
+            ],
+            "palm": [
+              77,
+              72
+            ],
+            "spine": [
+              78,
+              69
+            ],
+            "bookHand": [
+              71,
+              78
+            ]
+          }
+        },
+        {
+          "name": "Lift",
+          "rect": [
+            800,
+            112,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              60,
+              96
+            ],
+            "nearFoot": [
+              69,
+              92
+            ],
+            "brow": [
+              75,
+              43
+            ],
+            "palm": [
+              76,
+              71
+            ],
+            "spine": [
+              79,
+              68
+            ],
+            "bookHand": [
+              72,
+              77
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "start": 12,
+      "count": 5,
+      "poses": [
+        "Read",
+        "Open",
+        "Invoke",
+        "Rebuke",
+        "Close"
+      ],
+      "intervals": [
+        490,
+        725,
+        385,
+        175,
+        385
+      ],
+      "frames": [
+        {
+          "name": "Read",
+          "rect": [
+            0,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              70,
+              96
+            ],
+            "nearFoot": [
+              58,
+              96
+            ],
+            "brow": [
+              75,
+              44
+            ],
+            "palm": [
+              76,
+              70
+            ],
+            "spine": [
+              78,
+              69
+            ],
+            "bookHand": [
+              71,
+              78
+            ]
+          }
+        },
+        {
+          "name": "Open",
+          "rect": [
+            160,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              72,
+              96
+            ],
+            "nearFoot": [
+              56,
+              96
+            ],
+            "brow": [
+              75,
+              44
+            ],
+            "palm": [
+              86,
+              57
+            ],
+            "spine": [
+              77,
+              67
+            ],
+            "bookHand": [
+              70,
+              76
+            ]
+          }
+        },
+        {
+          "name": "Invoke",
+          "rect": [
+            320,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              73,
+              96
+            ],
+            "nearFoot": [
+              55,
+              96
+            ],
+            "brow": [
+              73,
+              43
+            ],
+            "palm": [
+              88,
+              45
+            ],
+            "spine": [
+              76,
+              65
+            ],
+            "bookHand": [
+              69,
+              74
+            ]
+          }
+        },
+        {
+          "name": "Rebuke",
+          "rect": [
+            480,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              75,
+              96
+            ],
+            "nearFoot": [
+              53,
+              96
+            ],
+            "brow": [
+              79,
+              46
+            ],
+            "palm": [
+              93,
+              58
+            ],
+            "spine": [
+              78,
+              69
+            ],
+            "bookHand": [
+              71,
+              78
+            ]
+          }
+        },
+        {
+          "name": "Close",
+          "rect": [
+            640,
+            224,
+            160,
+            112
+          ],
+          "points": {
+            "farFoot": [
+              73,
+              96
+            ],
+            "nearFoot": [
+              55,
+              96
+            ],
+            "brow": [
+              76,
+              47
+            ],
+            "palm": [
+              84,
+              71
+            ],
+            "spine": [
+              78,
+              69
+            ],
+            "bookHand": [
+              71,
+              78
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

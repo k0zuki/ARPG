@@ -1,0 +1,203 @@
+{
+  "order": "Orders-04",
+  "base": "46ccade481db91932057cab2ea2a5420d56121b4",
+  "status": "PROPOSED",
+  "scale": "B, native screen pixels at 1280 × 720",
+  "source": [
+    "Direct request for priests, marshals and grand masters of both Orders with different faces and clear mini-boss silhouettes at gameplay size",
+    "Orders-02 at 4951ddd88b4de34fdd3d56b775be7dece0cd5d2b for the first three roles",
+    "Orders-03 at abc3b1576c5687e5c74fb77fb1cc0c32727cf4ee for the next three roles",
+    "docs/GAME_DESIGN.md",
+    "docs/ART_DIRECTION.md",
+    "MonoGame/Core/Oak/Ranks.cs for the priest’s release and the two command attacks",
+    "Roster-B-02 at 9155f21e8840922139d263139e21aca7d61e2f7c for the scale comparison",
+    "Split Oak forest study for terrain"
+  ],
+  "method": "Original pixel drawings and staged board layouts. No text-to-image prompt.",
+  "items": [
+    {
+      "file": "Gameplay/livonian.priest.png",
+      "subject": "Livonian Order · Priest",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Rebuke against live hit effects.",
+      "prompt": null,
+      "sha256": "0bb8caf6036c0fc7e84ebd3d5e38571a513db5a2727677c9eb0d57be9f8ab8fb"
+    },
+    {
+      "file": "Gameplay/livonian.priest.json",
+      "subject": "Livonian Order · Priest",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "2f5fd12004693eef89f62aa7c64989ba765f264edffbcd8064b4583c7dc9908a"
+    },
+    {
+      "file": "Gameplay/livonian.marshal.png",
+      "subject": "Livonian Order · Marshal",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Flanged mace against live hit effects.",
+      "prompt": null,
+      "sha256": "f3a9b7ccab0ebdbe57779f550b2e6fb0dd7f28a98a64df6432574f529bc62104"
+    },
+    {
+      "file": "Gameplay/livonian.marshal.json",
+      "subject": "Livonian Order · Marshal",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "c945e41bfa59b7fd17ce11cda3513997653088cd389815a4609312de37321d28"
+    },
+    {
+      "file": "Gameplay/livonian.master.png",
+      "subject": "Livonian Order · Grand master",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Great sword against live hit effects.",
+      "prompt": null,
+      "sha256": "35253931f2f438b01ccab89bbff27835778d8eca3260b6ca0666a6461409f698"
+    },
+    {
+      "file": "Gameplay/livonian.master.json",
+      "subject": "Livonian Order · Grand master",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "0da2baf652315121f47c56b82a51cf2b0ed34277dc37414e907a48ecbce4235e"
+    },
+    {
+      "file": "Gameplay/teutonic.priest.png",
+      "subject": "Teutonic Crusaders · Priest",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Rebuke against live hit effects.",
+      "prompt": null,
+      "sha256": "08ec2bb67d6cb742d059dae8210d135cc06a55d87ab67aecd5c5a6cbb7d14f71"
+    },
+    {
+      "file": "Gameplay/teutonic.priest.json",
+      "subject": "Teutonic Crusaders · Priest",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "6edc8411ff115048481f20987bed9a2b65f88aa796af5b43e0d472e613a9414b"
+    },
+    {
+      "file": "Gameplay/teutonic.marshal.png",
+      "subject": "Teutonic Crusaders · Marshal",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Flanged mace against live hit effects.",
+      "prompt": null,
+      "sha256": "34ea9c9b4b19eb9e55d64095fe515f5b7b04745d26bf9047963ba6dd6f80a066"
+    },
+    {
+      "file": "Gameplay/teutonic.marshal.json",
+      "subject": "Teutonic Crusaders · Marshal",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "5471a7a283af18cb3bf505ebb2eace3521a95f06ee5ad7409078deade3d0f8a0"
+    },
+    {
+      "file": "Gameplay/teutonic.master.png",
+      "subject": "Teutonic Crusaders · Grand master",
+      "view": "Right-facing atlas with 4 idle, 8 walk and 5 attack poses",
+      "size": [
+        960,
+        336
+      ],
+      "status": "PROPOSED",
+      "notes": "17 occupied cells plus 1 empty cell. Retain the full 160 × 112 frame. Review Great sword against live hit effects.",
+      "prompt": null,
+      "sha256": "e92f996f46efb8b6bebe879d65da1595b819906497319e2504400be178c8dbee"
+    },
+    {
+      "file": "Gameplay/teutonic.master.json",
+      "subject": "Teutonic Crusaders · Grand master",
+      "view": "Cell rectangles, local points and preview intervals",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview time in milliseconds. Use the simulation for collision and hit timing.",
+      "prompt": null,
+      "sha256": "b7461c938e257d6092831aaef51b0a0aac143fd16ff6860c84243865ac1de09d"
+    },
+    {
+      "file": "Signals/livonian.priest.prayer.png",
+      "subject": "Livonian Order · Priest",
+      "view": "Five-pose healing prayer, right facing",
+      "size": [
+        800,
+        112
+      ],
+      "status": "PROPOSED",
+      "notes": "Match the regular wind-up. Switch to Bless on a healing release.",
+      "prompt": null,
+      "sha256": "d486ef36888404af2986d777d7a6a643242b4172ae6d1284e4e236b235dfe99e"
+    },
+    {
+      "file": "Signals/livonian.priest.prayer.json",
+      "subject": "Livonian Order · Priest",
+      "view": "Prayer positions, markers and proposed timing",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview intervals in milliseconds and a 96-tick warning followed by release and recovery.",
+      "prompt": null,
+      "sha256": "1c561d235e95c1ad1ab61465cd5fd232f57c409002fc555906690fc2e1405085"
+    },
+    {
+      "file": "Signals/teutonic.priest.prayer.png",
+      "subject": "Teutonic Crusaders · Priest",
+      "view": "Five-pose healing prayer, right facing",
+      "size": [
+        800,
+        112
+      ],
+      "status": "PROPOSED",
+      "notes": "Match the regular wind-up. Switch to Bless on a healing release.",
+      "prompt": null,
+      "sha256": "d7fe2c4d97fe41f383df5a3dbef3794ec3a989236cc25c1570ae650754906572"
+    },
+    {
+      "file": "Signals/teutonic.priest.prayer.json",
+      "subject": "Teutonic Crusaders · Priest",
+      "view": "Prayer positions, markers and proposed timing",
+      "size": null,
+      "status": "PROPOSED",
+      "notes": "Preview intervals in milliseconds and a 96-tick warning followed by release and recovery.",
+      "prompt": null,
+      "sha256": "ba2c724f7fa804b58db33a6358db255057a55d1f91a8a7838c4da70b2c22f7be"
+    }
+  ]
+}

@@ -92,11 +92,18 @@ Newest first. What was done, how it was checked, what is still open.
 - **Not checked:** the automated player that dodges, the graphics, and the game on Windows were not run by Claude.
 - **Open:** what comes first, ChatGPT's scheduled task, and how the fight felt.
 
+## 2026-12-26 · Claude · Second review of ChatGPT's art
+
+- ChatGPT delivered all six points of A-002 and the patrons Perkūnas, Velnias and Žemyna. By its note, the director chose the yellow cloth "02 Weld" for Skirgaila.
+- **Two comments** in [`art/ORDER.md`](../art/ORDER.md): the sticks of Omens still look like a hand, and the exhausted knight still looks ready to stab. The build does not have to wait for them.
+- **Found by ChatGPT, confirmed in the code:** the texts of Perkūnas and Velnias do not match what the game does. To be corrected.
+- **Checked:** pictures looked at, cells measured. **Not checked:** nothing is in the game, and the art is not merged.
+
 ## 2026-12-26 · Claude · Review of ChatGPT's art
 
 - ChatGPT delivered A-001, all ten heroes, all 24 enemies, warnings, and the first patron, Giltinė. Claude's comments are in [`art/ORDER.md`](../art/ORDER.md), as the director asked.
 - **Checked:** the main pictures were looked at, and the cells of all sheets measured. **Not checked:** nothing is in the game, and the art is not merged. The final files come to `main` with the build.
-- **The director answered the same day:** yes to charging and exhausted knights and to a new book for the priests. Priests should heal an area. Skirgaila gets patterned cloth in other colours, first as a sample. Rimgaila's lots wait for the new weapon effects. This is order A-002.
+- **The director answered the same day:** yes to charging and exhausted knights and to a new book for the priests. Priests should heal an area. Skirgaila gets patterned cloth in other colours, first as a sample. The sticks of Omens are redrawn now, for all ten heroes, and their effect is adapted later. Giltinė and the other patrons also get a wide painting. This is order A-002.
 - **Missing:** the patrons Perkūnas, Velnias and Žemyna, and a charging and an exhausted knight for the next version.
 - **Found by ChatGPT, confirmed in the code:** Sickness lowers Giltinė's healing from 40% to 28%, against the game's own text. To be corrected.
 

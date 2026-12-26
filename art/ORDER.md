@@ -118,19 +118,17 @@ Follow the style of the warnings already in `art/source/Orders-04C/Signals/` and
 
 Added on 26 December 2026 at the director's wish. **Draw it after `Damage`.** Acorns are experience, amber is money. Today there is one coarse picture of each. The player should see from a distance which drop is worth a walk.
 
-| File | Cell | For | What it shows |
-|---|---|---|---|
-| `acorn-1.png` | 24 × 24 | 1 experience, footmen | One plain acorn. The most common thing on the ground, so small and quiet |
-| `acorn-2.png` | 28 × 28 | 2 to 3, shield bearers and knights | A fat acorn with a dark, rough cap |
-| `acorn-3.png` | 36 × 36 | 4 to 6, standard bearers, plague, marshals | A twig with three acorns and a leaf |
-| `acorn-4.png` | 48 × 48 | 7 and more, masters | An old oak branch, heavy with acorns, tied with a red thread |
-| `amber-1.png` | 24 × 24 | 1 amber | A raw chip |
-| `amber-2.png` | 28 × 28 | 2 to 4 | A few pieces together |
-| `amber-3.png` | 36 × 36 | 5 to 9 | One large, polished lump with an insect inside |
-| `amber-4.png` | 48 × 48 | 10 and more | A spilled pouch or a string of amber beads |
+Two files, `acorn.png` and `amber.png`. Each is one row of **four still pictures**, cells of 64 × 64, anchor 32, 56 (where it touches the ground). The game makes them hop and shine.
 
-- Anchor: the middle of the bottom edge. 4 frames, loop 1.2 seconds: a glint runs over it. For `acorn-1` and `amber-1`, frame 1 must also work alone as an icon at the top of the screen.
-- **Acorns and amber differ in outline, not only in colour.** Each step is larger and has another outline than the one before.
+| Cell | Height | `acorn.png` | `amber.png` |
+|---|---|---|---|
+| 1 | about 18 | **1 experience**, footmen, spearmen and bowmen. One plain acorn, small and quiet: the most common thing on the ground | **1 amber.** A raw crumb |
+| 2 | about 26 | **2 to 3**, shield bearers, priests and knights. A pair | **2 to 4.** A polished drop |
+| 3 | about 34 | **4 to 7**, standard bearers, night spirits, plague, marshals and boxes. A twig with three acorns and leaves | **5 to 9**, boxes and the first marshals. A large lump |
+| 4 | about 46 | **8 and more**, masters. An old golden acorn on an oak branch, tied with a red thread | **10 and more**, later marshals. A great piece with an insect inside |
+
+- **Acorns and amber differ in outline, not only in colour.** Each step has another outline than the one before, not only another size.
+- Cell 1 must also work alone as an icon at the top of the screen.
 - They lie on dark mud at night, often forty at once. Clear dark edge, no glow of their own.
 
 ## Part 6 · Night spirits strike

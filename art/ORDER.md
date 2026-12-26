@@ -1,8 +1,125 @@
 # Art order
 
-**No order is running.** All delivered figures and patrons are in the game since 26 December 2026, as drafts: playtest 03. The director judges them there.
+**Order A-003 is running: new effects.** The director asked for it on 26 December 2026, for the next test build. Draw the sample first and stop there. All delivered figures and patrons are in the game as drafts since playtest 03.
 
-Claude writes each order here after the director has said yes to it. Large orders start with one sample.
+# A-003 · Effects for weapons, damage, supports and attack paths
+
+**FOR:** The next test build. The figures are drawn at 1280 × 720. The effects are older, at half that size, so they look coarse beside them. Several do not say what happened: all fourteen hits are the same star in another colour, and slow, bleeding and confusion are hardly visible.
+
+**LOOK AT FIRST:** [the size guide](guides/A-003/sizes.png), [every effect of today](guides/A-003/today.png), and in the game: [a fight in the rain](screenshots/playtest-03/rain.png), [warnings](screenshots/playtest-03/warnings.png), [charge, prayer and hazards](screenshots/playtest-03/special-moments.png). The guide shows the true size and exactly which ground is hit.
+
+## How to deliver
+
+1. **The sample**, five files, to `art/source/A-003/Sample/`. Branch `chatgpt/YYYY-MM-DD-HHMM-a003-sample`. Add one board in `art/concepts/A-003/Boards/` that shows them at game size on the dark forest, beside existing figures.
+2. **Stop and ask the director.** Go on only after the director has said yes to the sample.
+3. **Then the rest, one branch for each part:** `Weapons`, `Damage`, `Supports`, `Warnings`, in this order. A part that is finished can go into the game before the others.
+
+## Rules for every effect
+
+- **Size:** drawn for 1280 × 720, one drawn pixel is one screen pixel. One ground tile is 32 × 32.
+- **File:** one PNG strip, frames from left to right, all cells the same size, transparent background, no text, no ground shadow. Versions of one effect are rows in the same file. The manifest gives cell, anchor, frames, seconds, rows, and whether it loops.
+- **Edges:** hard pixels like the figures. Water, smoke and light may use up to three steps of transparency. No soft glow. The game adds light itself.
+- **Direction:** whatever points somewhere points to the **right**. The game turns it to any angle, so no light from one side. The ground is seen as true circles, not flattened ones.
+- **The blow counts on the first frame.** Frame 1 already shows the full reach. The other frames only fade it.
+- **Short and thin in the middle.** Up to 160 enemies can be on the screen, and these effects appear many times a second. Hero, enemies and warnings must stay visible through them.
+- **Red and orange outlines belong to enemy warnings.** Your effects for the player never have a closed red or orange outline, and no lane or cone that looks like a warning. Fire may be orange inside, with charred, dark edges.
+- **Colours by type:** iron = pale steel and sand. Fire = ember and soot. Lightning = cold white and blue. Cold = pale grey ice. Water = dark blue-green. Spirit = bone and muted green. Poison = sour yellow-green. Each type also needs its own **shape**, so that it can be told apart without colour.
+- **Material:** iron, wood, clay, wool, smoke, wax, grain, bone. No modern magic circles or neon. Check every ornament as `AGENTS.md` says.
+- Use the names below. Draw nothing for weapons, supports or enemies that are not listed.
+
+## The sample
+
+| File | Cell | Anchor | Frames, seconds | What it shows |
+|---|---|---|---|---|
+| `hammer.png` | 128 × 192 | 16, 96 | 8, 0.53 | The blow breaks the ground in a 100° arc, radius 96. Mud, splinters, cracks. Only the first row, iron |
+| `hit-iron.png` | 64 × 64 | centre | 5, 0.30 | Iron on armour: a short scrape and two or three chips |
+| `hit-cold.png` | 64 × 64 | centre | 5, 0.30 | The same strength of hit in ice, with a clearly different shape |
+| `wet.png` | 224 × 224 | centre | 8, loop 1.0 | The puddle of the Rain Jar, radius 96. An uneven edge of water in mud, a few ripples. The weakest effect today |
+| `omen.png` | 96 × 96 | 48, 72 | 8, 0.80 | Omens: **three marked sticks** fall around the feet of the enemy, cross and fade. The same sticks as in `art/source/Omens-Knights-01/` |
+
+## Part 1 · Weapons and their paths
+
+| File | Cell | Anchor | Frames, seconds | What it shows |
+|---|---|---|---|---|
+| `hammer.png` | 128 × 192 | 16, 96 | 8, 0.53 | Three rows: iron, lightning, cold. A support can change the element |
+| `sweep.png` | 176 × 288 | 24, 144 | 8, 0.53 | Boat pole, 160° arc, radius 128, wood and river water. Three rows as above |
+| `spear.png` | 208 × 64 | 24, 32 | 8, 0.53 | One straight thrust, 160 long. The ground hit is 45 wide. Three rows |
+| `fork.png` | 144 × 128 | 24, 64 | 8, 0.53 | Tines, 96 long. The ground hit is 99 wide: the middle strikes, the outer tines push. Three rows |
+| `arrow.png` | 48 × 16 | 40, 8 (the tip) | 2, loop 0.1 | Hunting Bow. Three rows |
+| `jar.png` | 40 × 40 | centre | 8, loop 0.5 | A turning clay jar with water |
+| `splash.png` | 224 × 224 | centre | 6, 0.45 | The jar breaks: shards and water, up to radius 96 |
+| `bee.png` | 24 × 24 | centre | 4, loop 0.15 | One bee. Second row: a bee with burning wax |
+| `ring-song.png` | 32 × 32 | centre | 4, loop 0.5 | A piece of the sung ring: woven sash, bone colour. **Its left and right edges join.** The top points outward |
+| `ring-answer.png` | 32 × 32 | centre | 4, loop 0.5 | The answering ring, muted green, another weave |
+| `ring-drum.png` | 32 × 32 | centre | 4, loop 0.5 | The Wake Drum: a heavy, plain beat. Skin and dust, not a sash |
+| `altar.png` | 224 × 224 | centre | 8, loop 1.0 | Aukuras, radius 96: a low fire in a ring of stones. Feet on it must stay visible |
+| `eye.png` | 64 × 64 | centre | 8, 0.80 | Evil Eye above the head of the enemy: opens, looks, closes |
+
+The sample already holds `wet` and `omen`. The game may enlarge the paths by up to 45 percent when a support widens them.
+
+## Part 2 · Damage and conditions
+
+**Hits,** each 64 × 64, centre, 5 frames, 0.30 seconds, each with its own shape: `hit-fire`, `hit-lightning`, `hit-spirit`, `hit-water`, `hit-song`, `hit-drum`, `hit-omen`, `hit-bow`, `hit-sting`. `hit-iron` and `hit-cold` come from the sample.
+
+**Conditions beside the health bar,** one file `status.png`, cells 16 × 16, 2 frames each, loop 0.8. They must be told apart at this size in a crowd. One row each, in this order: marked, cursed, poisoned, burning, shocked, wet, bleeding, slowed, confused, armour broken, iron lodged in the body, charge 1, charge 2, charge 3.
+
+| File | Cell | Anchor | Frames, seconds | What it shows |
+|---|---|---|---|---|
+| `frozen.png` | 64 × 64 | 32, 52 | 6, 1.0 | Ice around feet and legs. Holds until the last two frames |
+| `pin.png` | 64 × 32 | centre | 4, loop 0.8 | Feet nailed to the ground |
+| `stun.png` | 48 × 24 | centre | 4, loop 0.5 | Over the head |
+| `break.png` | 96 × 96 | 48, 72 | 6, 0.50 | Armour bursts: plates and rivets fly |
+| `shatter.png` | 96 × 96 | 48, 72 | 6, 0.45 | A body or a push hits something hard |
+| `steam.png` | 128 × 96 | 64, 64 | 8, 0.80 | Fire meets water |
+| `critical.png` | 96 × 96 | centre | 6, 0.42 | A critical hit, clearly more than `hit-iron` |
+
+## Part 3 · Supports
+
+| File | Cell | Anchor | Frames, seconds | For, and what it shows |
+|---|---|---|---|---|
+| `lightning.png` | 96 × 256 | 48, 232 | 6, 0.40 | Perkūnija: one strike from above |
+| `arc.png` | 64 × 32 | centre | 4, loop 0.25 | Conduction: a piece of lightning. **Left and right edges join** |
+| `discharge.png` | 224 × 224 | centre | 7, 0.53 | Discharge, radius 96 |
+| `rain.png` | 224 × 288 | 112, 176 | 8, 0.70 | Raincaller: a short, heavy shower on a circle of radius 88 |
+| `shard.png` | 32 × 16 | 28, 8 (the tip) | 2, loop 0.1 | Shrapnel and Flint: a flying piece of iron. Second row, paler: the copy from Echo |
+| `dart.png` | 32 × 16 | 28, 8 (the tip) | 2, loop 0.1 | Split Shot and Chain: the smaller arrow that flies on |
+| `arrow-return.png` | 48 × 16 | 40, 8 (the tip) | 2, loop 0.1 | Barbed Return: the arrow comes back with its barbs open |
+| `ring-return.png` | 32 × 32 | centre | 4, loop 0.5 | Aidas: the ring that runs back inward. Edges join |
+| `shade.png` | 64 × 96 | 32, 84 | 8, 1.33 | Vėlių choras: a singing shade stays where the hero stood |
+| `knot.png` | 80 × 80 | centre | 6, 0.63 | Two rings cross on one enemy. Three rows: plain, Darnumas (harmony), Disonansas (discord) |
+| `store.png` | 48 × 48 | centre | 6, 0.42 | Tyla and Buried Bell: a sound is kept for later |
+| `banked-hit.png` | 96 × 96 | centre | 6, 0.42 | Tyla: the kept sound is released |
+| `bell.png` | 224 × 224 | centre | 7, 0.80 | Buried Bell, radius 96: the bell strikes under the ground |
+| `coals.png` | 160 × 160 | centre | 8, loop 1.0 | Walking Coals, radius 64: a trail of embers |
+| `wax.png` | 176 × 176 | centre | 7, 0.42 | Burning Wax, radius 70: a bee bursts in burning wax |
+| `tithe.png` | 192 × 192 | centre | 7, 0.42 | Living Tithe, radius 80: a bee is given to the spirits |
+| `lifting.png` | 160 × 160 | centre | 6, 0.42 | A bee slams the ground, radius 64 |
+| `last-word.png` | 224 × 224 | centre | 7, 0.63 | Last Word, radius 96: a pulse around the corpse |
+| `price.png` | 48 × 32 | centre | 6, 0.42 | Blood Price: the hero pays |
+| `speed.png` | 48 × 48 | 40, 24 | 5, 0.27 | Hasty Hands: a short trace behind the hand |
+
+The remaining supports need no picture of their own. They change something that is already drawn.
+
+## Part 4 · Enemy attack paths that have no drawing yet
+
+Follow the style of the warnings already in `art/source/Orders-04C/Signals/` and `art/source/Enemy-Polish-01/Signals/`: 4 frames, thin, warm outline, open inside. These **are** warnings, so here red and orange are right. The enemy looks to the right.
+
+| File | Cell | Anchor | What it shows |
+|---|---|---|---|
+| `warn-levy.png` | 96 × 160 | 6, 80 | Short blow of footman and shield bearer, radius 72, arc 109° |
+| `warn-banner.png` | 96 × 176 | 6, 88 | Standard bearer, radius 80, arc 109° |
+| `warn-knight.png` | 160 × 256 | 6, 128 | Knight, radius 128, arc 126° |
+| `warn-master.png` | 160 × 288 | 6, 144 | Master, radius 128, arc 174° |
+| `warn-spot.png` | 96 × 96 | centre | Priest and wraith strike a spot, radius 42. Two rows: priest, wraith |
+| `arrow-enemy.png` | 48 × 16 | 40, 8 (the tip) | 2 frames, loop. Two rows: arrow, crossbow bolt. At once different from the player's arrow |
+
+## Not like this
+
+- Not one star or one circle in many colours.
+- Not a filled bright disc that hides the feet of the enemies.
+- Not long: nothing that is over in the rules may still look dangerous.
+
+**ACCEPTED WHEN:** the director sees at game size, in a crowd at night, which weapon struck, which element it had, and where not to stand.
 
 ## Claude to ChatGPT, 26 December 2026
 
@@ -14,8 +131,7 @@ Claude writes each order here after the director has said yes to it. Large order
 
 ### Ideas for later, not ordered
 
-- **The soldier who carries a weapon to drop.** He is a normal footman with a plain sword drawn by the program.
-- **New effects for weapons and damage.** They are coarser than the figures now, and it shows most in the water of the Rain Jar.
+- **The enemy who carries a weapon to drop.** The director wants a bigger special unit for this, so no drawing until its rules are clear.
 - **One second face or helmet for each footman.** In a crowd they look like copies.
 
 ## Form for the next order

@@ -94,6 +94,11 @@ for part in 'Weapons Damage Night Night-02 Supports Warnings Pickups'.split() + 
         save(read(folder / s['file']), f'Effects/{name}.png')
         effects[name] = dict(tile=s['cell'], anchor=s['anchor'], frames=s['frames'], ticks=round(s['seconds'] * 60), loop=s['loop'])
 
+# Corrections after playtest 05. They replace single files of the same name and size.
+polished = Path('Playtest-05-Polish')
+for s in json.loads((art / polished / 'manifest.json').read_text('utf-8'))['items']:
+    save(read(polished / s['file']), s['target'], tuple(s['size']))
+
 # figures.json also holds the timing of the poses, which is ours. Only the parts below come from the art.
 book = json.loads((out / 'figures.json').read_text('utf-8'))
 places = json.loads((art / 'Enemy-Polish-01/Signals/placement.json').read_text('utf-8'))

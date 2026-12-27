@@ -1,0 +1,29 @@
+{
+  "order": "A-003",
+  "status": "PROPOSED",
+  "part": "Blackthorn warning studies",
+  "base": "e623dc003605ccd9222011d43026fe9553abf082",
+  "reference": "261783d05011b4a55c91510f5132785c1d8a4f8e",
+  "items": [
+    {
+      "file": "Blackthorn.png",
+      "subject": "Blackthorn 03. Original, broken branches and scattered thorns.",
+      "status": "PROPOSED",
+      "view": "Staged comparisons on Split Oak. Daytime charge and night attacks animate at 1×. The charge detail is 3×. The 80-enemy rain scene holds still.",
+      "size": [
+        1280,
+        1058
+      ],
+      "format": "APNG",
+      "frames": 4,
+      "loop": true,
+      "seconds": 2.09,
+      "prompt": null,
+      "method": "Original pixel animation composed with the project sprites and terrain.",
+      "notes": "The director prefers the Blackthorn idea and wants the lines and shapes less obvious. B and C break the outlines into uneven clusters, remove the rectangular lane tint and lift the copper tips before the blow. Same attack limits. Review speed is slowed. No integrated build was tested.",
+      "sha256": "feb473b3700485bf7a7bd039709d4fb3c4142b41c0e0f1fe9a9afe5d502a2b10"
+    }
+  ],
+  "recommendation": "B keeps enough sprigs visible to infer the edge. In C, parts of the path are easy to lose under the figures. Retain the ground placement. Neither revision is approved for the build yet.",
+  "scope": "Comparison only. No replacement of any existing source or engine art."
+}

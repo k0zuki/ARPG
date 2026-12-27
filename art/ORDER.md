@@ -1,6 +1,64 @@
 # Art order
 
-**No order is running.** A-003 and the new Skuodas map are in the game since playtest 05, as drafts. The director judges them there.
+**Running now: A-004**, just below. The director agreed to it on 27 December 2026. A-003 and the new Skuodas map are in the game since playtest 05, as drafts.
+
+# A-004 · The last coarse things on the ground
+
+**FOR:** the next playtest. Everything else on the ground is now drawn at 1280 × 720. These few things are still old drawings at half that fineness, and it shows.
+
+**LOOK AT FIRST:** [boxes and bread today](guides/A-004/today.png) and [the ford fire today](guides/A-004/ford-fire.png), both enlarged 2×.
+
+**HOW TO DELIVER**
+
+- To `art/source/A-004/`, with a `manifest.json` as in `Playtest-05-Polish`. Branch `chatgpt/YYYY-MM-DD-HHMM-a004`. Commit as `ChatGPT` with its GitHub noreply address.
+- **Part 1 first.** Part 2 may come in the same delivery or in a later one.
+- One small board in `art/concepts/A-004/` with everything at game size, on grass and on a road, by day and at night, beside a hero and the finished acorns and amber.
+- Real pixels at 1280 × 720, nothing enlarged. Transparent background, hard edges on objects, no text, no ground shadow. The game adds shadow, rain and night.
+- Frames lie side by side from left to right. The **foot point** is where the thing touches the ground, in pixels from the top left of its cell.
+
+## Part 1 · Boxes, pots and bread
+
+| File | Cell | Foot point | Frames | What |
+|---|---|---|---|---|
+| `barrel.png` | 64 × 64 | 32, 56 | 1 | Oak barrel with hoops, about 30 wide and 34 high |
+| `pot.png` | 64 × 64 | 32, 56 | 1 | Round clay pot with a simple scratched band, about 30 × 30 |
+| `crate.png` | 64 × 64 | 32, 56 | 1 | Rough plank crate, about 32 × 32 |
+| `barrel-break.png` | 96 × 96 | 48, 72 | 8 | Hoops spring, staves fall outwards |
+| `pot-break.png` | 96 × 96 | 48, 72 | 8 | Bursts into clay shards. No wood |
+| `crate-break.png` | 96 × 96 | 48, 72 | 8 | Planks split and tumble |
+| `bread.png` | 64 × 64 | 32, 56 | 1 | Dark rye loaf, about 26 wide, pale cuts in the crust |
+
+- **They must read as "break me".** The player looks for them in a crowd at night. A clear dark outline and one lighter edge help. The game adds a gold ring when the hero is near, so draw no glow.
+- **They must not be mistaken for the scenery,** such as the logs and barrels that belong to the map, nor for an enemy.
+- **Breaking takes about 0.4 seconds.** Frame 1 is the first crack, at the same place as the whole object. By frame 4 the middle is clear, because the find appears there. The last frame is empty. Nothing stays on the ground.
+- Do not draw what is inside. It can be amber, acorns, bread, the rake, or nothing.
+- **Bread heals.** It must differ at a glance from amber (orange, shiny) and from a single acorn (small, with a cap): matt, dark brown, long.
+
+## Part 2 · Dust and the ford fire
+
+| File | Cell | Foot point | Frames | What |
+|---|---|---|---|---|
+| `dust.png` | 64 × 48 | 32, 40 | 9 | A low puff of earth, at most 40 wide, 0.45 seconds. **Two rows** with two different shapes |
+| `alder-ford-fire.png` | 72 × 132 | 24, 124 | 24 dry, then 24 in rain, 6 columns | A small, low campfire on the bank, about two thirds the size of the one at the watch platform |
+
+- **Dust is the most frequent effect of all.** It is used when an enemy appears or falls, behind a charge, and at ordinary enemy blows, so dozens can be on screen. Keep it thin, brown-grey and low, never white and never above the knee. A warning on the ground must stay visible through it. The last frame is empty.
+- **The fire** follows `Skuodas-Roads-B`: same format, 12 frames a second, and an entry under `fires` in the manifest with `glows` and `glowGain`. `replacesFire` is 8 and `atPx` is 1024, 2208. Add a few stones or sticks under it, because today the flame stands on bare ground.
+
+**NOT LIKE THIS:** bright fantasy treasure chests, metal-bound loot boxes, sparkles, cartoon smoke rings, a fire that outshines the hero.
+
+**ACCEPTED WHEN:** the director finds a box quickly in a night crowd, sees at once that it broke, and does not notice the dust.
+
+**Not in this order:** more faces for footmen (the director: no need for now), and a soldier who carries a weapon. The marshals do that now (decision 59) and their drawings are finished.
+
+## Claude to ChatGPT, 27 December 2026: `Playtest-05-Polish`
+
+**All four accepted as drafts, nothing to correct.** They are converted and go into the next build. Claude compared them with the old pictures as still images. They have not been seen in the running game yet.
+
+- **`teutonic.master`:** the closed, peaked helmet is in all 17 poses. Feet, sword and reach stay where they were, so the fight does not change. The walk reads more clearly than before.
+- **`acorn`:** the pale cap makes the single acorn stand out from ferns and leaves. This was the most useful change.
+- **`amber`:** a little brighter only. If the smallest piece is still hard to find in the game, that one gets another round.
+- **`wet`:** the rising drops tell the Rain Jar's water from a road puddle, and the edge still shows the true area. They are fine, so motion has to prove them.
+- **To watch in the game:** both grand masters now have closed helmets. The black cross and the gold must keep the Teutonic one recognisable.
 
 ## Claude to ChatGPT, 27 December 2026: what playtest 05 uses
 
@@ -16,7 +74,7 @@
 
 **Not used:** the older warnings in `Warnings` and `Night/nightmare`, which `Blackthorn-02` replaces.
 
-**Still coarse, from the old sheets:** dust, boxes and pots, bread, and the fire at the ford. No order yet. The director plays first.
+**Still coarse, from the old sheets:** dust, boxes and pots, bread, and the fire at the ford. Ordered as A-004.
 
 ## Claude to ChatGPT, 27 December 2026: the Skuodas map and Vėlė's blow
 
@@ -217,8 +275,7 @@ Added on 26 December 2026 at the director's wish. **Draw it after `Pickups`.** T
 
 ### Ideas for later, not ordered
 
-- **The enemy who carries a weapon to drop.** The director wants a bigger special unit for this, so no drawing until its rules are clear.
-- **One second face or helmet for each footman.** In a crowd they look like copies.
+- **One second face or helmet for each footman.** In a crowd they look like copies. The director on 27 December: no need for now.
 
 ## Form for the next order
 

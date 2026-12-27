@@ -1,0 +1,46 @@
+{
+  "order": "A-003",
+  "part": "Attack warning style study",
+  "status": "PROPOSED",
+  "base": "e623dc003605ccd9222011d43026fe9553abf082",
+  "guidance": "The director reports that warnings already sit on the ground in the playtest. Keep that placement. They want more stylised, muted marks in place of the plain bright red geometry. No style has been chosen.",
+  "supersedes": "The recommendation to raise bright contours over the crowd in the readability review at 16b6f3187be00d91b55830af7d9b99fc3776736f is withdrawn. The timing and reach observations in that review are separate.",
+  "screen": [
+    1280,
+    720
+  ],
+  "items": [
+    {
+      "file": "Marks.png",
+      "subject": "Three ways to show the same attacks beneath the figures",
+      "view": "Day charge, night attack arcs and targeted circle, 3× inset, then an 80-enemy night rain composition with the player’s attacks overlapping.",
+      "size": [
+        1280,
+        1084
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel drawings and staged compositions made with code using the existing game figures, anchors, terrain and effect sheets.",
+      "notes": "All pictures are at native size except the labelled detail. The geometry is held constant. No in-game testing. These are art studies for a decision, not a replacement pack.",
+      "sha256": "62200c99ee734900fb51b25603dee1cb33e31362b96c17126fb1492451cf5de6"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "01",
+      "name": "Scored earth",
+      "notes": "Uneven exposed clay and soil chips. Fine cuts can disappear against wet ground."
+    },
+    {
+      "id": "02",
+      "name": "Red thread",
+      "notes": "Recommended. Low rust-red cord and small flax knots with a travelling pale stitch. The repeating shapes can be recognised between feet."
+    },
+    {
+      "id": "03",
+      "name": "Blackthorn",
+      "notes": "Branching thorns point inward. Individual attacks read well, while overlapping arcs get busy."
+    }
+  ],
+  "handover": "Keep the original attack distances, ground anchors, safe spaces and release timing. Preserve the existing low placement. In a crowd, figures can still interrupt the marks. This branch contains only a comparison board and its manifest."
+}

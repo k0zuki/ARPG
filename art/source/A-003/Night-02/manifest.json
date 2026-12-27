@@ -1,0 +1,48 @@
+{
+  "order": "A-003",
+  "part": "Night-02",
+  "base": "7d66ae067585e389b35623beefb90d833bdcfa64",
+  "status": "PROPOSED",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "layout": "Straight alpha RGBA. Use nearest neighbour. Files relative to this manifest. Rows top to bottom. Anchors in pixels from cell top left. Seconds apply to a whole row.",
+  "items": [
+    {
+      "file": "strike-vele.png",
+      "subject": "Vėlė • freezing hem",
+      "view": "Frames left to right at game size",
+      "size": [
+        1792,
+        224
+      ],
+      "cell": [
+        224,
+        224
+      ],
+      "anchor": [
+        112,
+        112
+      ],
+      "frames": 8,
+      "seconds": 0.6,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "strike-vele"
+      ],
+      "radiusPx": 99,
+      "safeRadiusPx": 24,
+      "arcDegrees": 269,
+      "rearOpeningDegrees": 91,
+      "facing": "+X",
+      "notes": "Replaces only Night/strike-vele.png. Rotate from right using the same committed direction as Blackthorn-02/vele.png. The first frame shows the full reach. The crest travels clockwise from the upper lip to the lower lip without wrapping. Keep the rear opening and centre clear. This is the impact, with no change to the warning or damage timing.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "bad11d00d31adce79905192152f4ba50baddb643beef54e732b5aeed1c7fe4ff"
+    }
+  ]
+}

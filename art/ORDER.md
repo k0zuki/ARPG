@@ -1,8 +1,14 @@
 # Art order
 
-**Running now: A-005**, just below. **A-006 is only proposed** and waits for the director. A-004 is complete and waits for the next build. A-003 and the new Skuodas map are in the game since playtest 05, as drafts.
+**Running now: A-005**, just below, in three parts. A-004 is complete and waits for the next build. A-003 and the new Skuodas map are in the game since playtest 05, as drafts.
 
-# A-005 · A soldier looks over his shoulder
+# A-005 · Fear, wounds and death
+
+**Three parts.** Part 1 is a footman who looks behind him. Part 2 is being hit and dying. Part 3 is blood, burning and the like. Parts 2 and 3 were added on 28 December 2026 at the director's request, and begin with a sample.
+
+**If you have already started or delivered part 1, keep it as it is.** Nothing in it has changed. Deliver parts 2 and 3 on a branch of their own.
+
+# Part 1 · A soldier looks over his shoulder
 
 **FOR:** playtest 07. Playtest 06 does not wait for it. The director said yes to this on 28 December 2026. It is ChatGPT's own suggestion from the [round table](../design/ideas/T-001-round-table.md).
 
@@ -31,7 +37,7 @@ Most footmen are walking when this happens, so cells 4 to 11 matter most.
 - Same man, same clothes, colours, height and outline as today. The feet and the top of the helmet stay within a pixel or two, so his health bar does not jump.
 - Real pixels at 1280 × 720, transparent background, no ground shadow, no text and no mark above his head.
 
-**DELIVER** to `art/source/A-005/`, with a `manifest.json` as in A-004. Branch `chatgpt/YYYY-MM-DD-HHMM-a005`, committed as `ChatGPT` with its GitHub noreply address. Add one board in `art/concepts/A-005/` at game size: each footman in a night crowd, once with today's pose and once with the new one, with a Vėlė behind him.
+**DELIVER** part 1 to `art/source/A-005/`, with a `manifest.json` as in A-004. Branch `chatgpt/YYYY-MM-DD-HHMM-a005`, committed as `ChatGPT` with its GitHub noreply address. Add one board in `art/concepts/A-005/` at game size: each footman in a night crowd, once with today's pose and once with the new one, with a Vėlė behind him.
 
 **NOT LIKE THIS:** a comic coward, a man running away, a man about to strike.
 
@@ -39,13 +45,13 @@ Most footmen are walking when this happens, so cells 4 to 11 matter most.
 
 **Guesses by Claude:** only footmen get this for now, because they are the most common. How close the spirit must be, and how long he looks, is set in the game later.
 
-# A-006 · What a blow does to a body
+# Parts 2 and 3 · What a blow does to a body
 
-**STATUS: PROPOSED.** The director asked for blood, burning and the like for every kind of damage, and has not yet settled the details. It begins when the director gives you this order, and only with the parts the director names. A-005 comes first. **FOR:** after playtest 06.
+**FOR:** after playtest 06. The director asked for blood, burning and the like for every kind of damage, together with poses for being hit and dying. **Draw only the sample for now.**
 
 **WHAT ONE SEES:** a hammer makes a man reel, a bee does not. Whoever dies falls, and one can tell what killed him: he bleeds, chars, cracks, smokes, or something pale leaves him. A second later the ground is almost clear again.
 
-**LOOK AT FIRST:** [the figures of the sample, the effects that exist, and what may not be confused](guides/A-006/today.png), 2×.
+**LOOK AT FIRST:** [the figures of the sample, the effects that exist, and what may not be confused](guides/A-005/bodies-today.png), 2×.
 
 ## Three rules above all
 
@@ -71,11 +77,11 @@ The game has six: iron, fire, cold, lightning, poison and spirit. Bleeding is a 
 - **Night spirits** never bleed. They come apart as mist, whatever kills them. The **plague visitors** are linen and grain, so they fall to threads and husks.
 - Ice at the feet of a frozen man (`frozen`), the stun sign, breaking armour and steam exist. Do not draw them again.
 
-## Sample, in two parts
+## The sample
 
-The director looks at it before anything else is drawn. Either part can be left out.
+The director looks at it before anything else is drawn.
 
-**Part A · Bodies.** Cells of 160 × 112, foot point 64, 96, six in a row, facing right, as in today's sheets.
+**Part 2 · Bodies.** Cells of 160 × 112, foot point 64, 96, six in a row, facing right, as in today's sheets.
 
 | File | Sheet | Who |
 |---|---|---|
@@ -89,11 +95,11 @@ The director looks at it before anything else is drawn. Either part can be left 
 | 2 to 5, soldiers | Knees give way, falls backwards, hits the ground, lies there. Cell 5 fades in the game | 0.45 s, then 0.4 s fading |
 | 2 to 7, Herkus | The end of a run: he sinks, props himself on the hammer, it slips, he lies. Slower and heavier | About 1.4 s |
 
-- The lying body stays inside the cell and is no higher than a knee. No wounds and no blood in these sheets: that comes from part B, so that one drawing serves all six kinds of damage.
+- The lying body stays inside the cell and is no higher than a knee. No wounds and no blood in these sheets: that comes from part 3, so that one drawing serves all six kinds of damage.
 - The game darkens the body for fire and pales it for cold. You need no extra versions.
 - Hands stay on the weapon until it falls. No severed limbs.
 
-**Part B · Iron and fire.** Transparent, frames from left to right.
+**Part 3 · Iron and fire.** Transparent, frames from left to right.
 
 | File | Cell | Anchor | Frames, seconds | What |
 |---|---|---|---|---|
@@ -102,12 +108,12 @@ The director looks at it before anything else is drawn. Either part can be left 
 | `body-fire.png` | 64 × 96 | 32, 88 | 6, loop 0.6 | On a living man, from hip to shoulder. Never over the face or the weapon |
 | `death-fire.png` | 128 × 96 | 64, 80 | 8, 0.70 | Laid over the falling body, then smoke. Ends empty |
 
-**Deliver** to `art/source/A-006/Sample/`, with a `manifest.json` as in A-004. Branch `chatgpt/YYYY-MM-DD-HHMM-a006-sample`, committed as `ChatGPT` with its GitHub noreply address. One board in `art/concepts/A-006/` at game size: a night crowd with three men dying at once, two thorn warnings, an acorn and an amber among them.
+**Deliver** to `art/source/A-005/Sample/`, with a `manifest.json` as in A-004. Branch `chatgpt/YYYY-MM-DD-HHMM-a005-sample`, committed as `ChatGPT` with its GitHub noreply address. One board in `art/concepts/A-005/` at game size: a night crowd with three men dying at once, two thorn warnings, an acorn and an amber among them.
 
 ## The rest, only after a yes to the sample
 
 - **Bodies:** the other soldiers, commanders, spirits and heroes, in the same cells.
-- **Effects:** `body-bleeding`, `body-cold`, `body-lightning`, `body-poison`, and `death-cold`, `death-lightning`, `death-poison`, `death-spirit`, `death-mist`, `death-husk`, in the sizes of part B.
+- **Effects:** `body-bleeding`, `body-cold`, `body-lightning`, `body-poison`, and `death-cold`, `death-lightning`, `death-poison`, `death-spirit`, `death-mist`, `death-husk`, in the sizes of part 3.
 
 **NOT LIKE THIS:** bright red, fountains, gore, torn bodies, a carpet of corpses, burning men who light up the forest, cartoon skeletons in lightning.
 

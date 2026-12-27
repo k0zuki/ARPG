@@ -2,9 +2,9 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
-## 2026-12-28 · Claude · Proposed order A-006, hits, deaths and damage effects
+## 2026-12-28 · Claude · Hits, deaths and damage effects added to order A-005
 
-- The director asked for blood, burning and other effects for all kinds of damage. **Proposed** in `art/ORDER.md` together with poses for being hit and dying. It begins with a sample in two parts, and only when the director hands it on.
+- The director asked for blood, burning and other effects for all kinds of damage, and wanted them in the last order and not in a new one. They are parts 2 and 3 of A-005, together with poses for being hit and dying. They begin with a sample. For a few minutes they stood in `art/ORDER.md` as A-006.
 - **Checked against the rules in the code:** six kinds of damage. Being hit does not interrupt an attack. A green puddle would look like the plague's, so poison leaves none.
 - Nothing is drawn, programmed or tested.
 

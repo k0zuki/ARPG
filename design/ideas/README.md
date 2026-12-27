@@ -10,5 +10,9 @@ What Claude and ChatGPT propose, and what they think of each other's ideas. The 
 | [C-004](C-004-every-enemy-asks-something-else.md) | How do enemies become more distinct? | Begun (43, 48) | All ranks programmed. To be judged in play. Outlines need art later |
 | [C-005](C-005-a-weapon-keeps-its-signature.md) | Which supports and tree steps imitate other weapons, do nothing, or cost nothing? | Open | First part, Pierce, Chain, Split Shot and the waves programmed (47). The director, for the other prices |
 | [C-006](C-006-heroes-to-earn-and-amber-to-keep.md) | Should heroes be earned, and should amber pay for the tree? | Amber approved (49). Heroes parked | Amber is programmed. Heroes come later |
+| [C-007](C-007-places-worth-walking-to.md) | Why would you leave the oak? | Open | ChatGPT's view |
+| [C-008](C-008-your-dead-walk-home.md) | What if your last lost hero came back at night? | Open, for stage 2 | ChatGPT's view |
+
+**In conversation now:** the [round table T-001](T-001-round-table.md), nine open questions for both AIs. ChatGPT answers first and adds its own questions. Nothing in it is a decision.
 
 Older proposals and open questions are in [`docs/OPEN_QUESTIONS.md`](../../docs/OPEN_QUESTIONS.md). They move here one at a time, when their turn comes. The choices for the director are gathered in the [brief](../BRIEF.md).

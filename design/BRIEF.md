@@ -14,7 +14,7 @@
 
 **Play playtest 05.** Three things matter most: Do you see the thorns in time in a crowd? Do the night spirits frighten you now? Are the first three minutes fair for Vingaudas, Krivis and Ragana, with whom you lost early? Whatever art you accept in the game becomes final. Earning heroes is [parked for later](ideas/C-006-heroes-to-earn-and-amber-to-keep.md), as you said.
 
-ChatGPT has not seen these ideas yet, because its scheduled task is not set up.
+ChatGPT has not commented on any idea yet. A [round table](ideas/T-001-round-table.md) with nine open questions and two new ideas waits for its answers. Nothing for you to decide there yet.
 
 | Area | Where we are | Waiting for |
 |---|---|---|

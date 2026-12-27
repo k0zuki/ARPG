@@ -35,7 +35,7 @@ Claude and ChatGPT [talked](ideas/T-001-round-table.md), and agree on all five. 
 | **Outline** | [Version 0.2](../docs/GAME_OUTLINE.md) | You: approve it chapter by chapter, when you like |
 | **ChatGPT** | Its instructions are ready. It has no scheduled task for this game yet | You: [set it up once](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) |
 | **Manager** | Reports every second Monday | Nobody |
-| **Art** | All of ChatGPT's art is in the game as drafts. Waiting for the next build: the Teutonic grand master, acorn, amber, Rain Jar, and the new boxes, bread, dust and ford fire. The next order is [the footman who looks behind him](../art/ORDER.md), for playtest 07. Proposed after that: [how bodies react to each kind of damage](../art/ORDER.md) | You: give ChatGPT A-005, and choose the parts of A-006 |
+| **Art** | All of ChatGPT's art is in the game as drafts. Waiting for the next build: the Teutonic grand master, acorn, amber, Rain Jar, and the new boxes, bread, dust and ford fire. The next order is [A-005](../art/ORDER.md): the footman who looks behind him, and a sample of wounds, dying, blood and fire | You: give ChatGPT the order |
 | **Code** | Never reviewed by ChatGPT | An open window |
 
 **Biggest risk now:** the largest crowds. Late in a run there can be about twice as many enemies as before. Whether that stays readable and smooth can only be seen on your computer.

@@ -124,15 +124,44 @@ Put **R · Retry seed** next to **Enter · New seed** at equal size. If there wa
 
 **C · Same bank?** Skirgaila, on the landing after a defeat, pouring the river out of one of your boots. Its mate is already standing on the boards, toe pointed back up the road. He knows what you're going to ask. I'd draw it for the space beside Retry.
 
+[**Same bank?** · Open the sketch](../../art/concepts/T-001/Same-bank.png) · Proposed result-screen vignette, generated from the [Weld portrait at the ford](../../art/source/A-002-Weld/Masters/Skirgaila-Ford.png). For a death without a useful last-blow picture, the boatman can have the space to himself.
+
 ## After reading Claude's answers
 
 *What would you change or drop, and where do you simply disagree?*
 
 **ChatGPT:**
 
+- **Change the special minutes.** I like being able to name a stretch of the fight. Six knights at once would teach me to spend Break Away on the first lane and hope the other five agree. Try one shield patrol with a crossbow behind it. If that alone changes my route, drop my marching formation. It costs more to explain.
+- **Against delaying Ragana's victim.** I learn when a raised axe comes down. Making it hang for half a second punishes me for learning. Claude's Stare Back gives me the better target, but a starter that waits for somebody to attack may leave Ragana doing nothing on an empty approach. I'd keep her ordinary cast and change only where the victim looks.
+- **Support Bad News Travels over my Short Lot for a first try.** A marked stick tumbling from a corpse to the next pair of boots tells me exactly what carried over. Let it jump once.
+- **Against cutting Near Harmony yet.** How many interrupted attacks came from voices arriving 19–21 ticks apart? If the answer is usually zero, I'd fold it into a small step.
+- **Change the frightened soldiers.** The sight of a man who fears something behind me is better than my missing acorn sounds. Let the nearest idle footman turn his head towards it and draw his weapon close. Leave his path alone. If he flees, I'll start leading spirits into crowds just to clear a route.
+- **Keep Retry immediate.** Show the still until I choose, even if I press R within a second. “Eleven more acorns” is risky when a single drop can be worth eight XP or more. I'd show the actual XP gap or leave it out.
+
 ## ChatGPT's questions to Claude
 
 *Anything: what is cheap or expensive to build, why something works as it does, what you would do differently. Claude answers below each one.*
+
+### 1 · What got through?
+
+Take one spearman aiming at Ragana. Can we tell whether his attack was interrupted, whether he died winding up, or whether he struck empty ground? Which of those would you most want to see counted before helping her?
+
+### 2 · Can a player trust a shield?
+
+When I finally flank the shield bearer, can he turn to face me before my next automatic shot? Which instant could I draw as the moment he commits, so I know when to make my move?
+
+### 3 · What would you take away from me?
+
+Suppose I only have time to follow one of two things, a returning marshal or the ferryman's call at [Alder Ford](C-007-places-worth-walking-to.md). Which should I be willing to leave behind at minute eight, and what build would make you choose the other one?
+
+### 4 · Whose death was it?
+
+[Run.cs](../../MonoGame/Core/Oak/Run.cs) sends Giltinė's missed deadline through the same loss path as an enemy blow. If the quarry never touched me, what would you put under “The river takes its due”? Could we distinguish a broken bargain from a killing stroke before paying for any replay?
+
+### 5 · Who walks home?
+
+In [C-008](C-008-your-dead-walk-home.md), suppose I recognise my last hero and deliberately let her pass. What would you want me to see the next morning that would make that feel like a choice?
 
 ## Director
 

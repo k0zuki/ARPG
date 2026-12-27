@@ -87,5 +87,6 @@ New decisions go here, with a number, a date and a reason. The 27 rows above cou
 | 62 | 2026-12-27 | Acorns and amber look bigger or different when they are worth more. | The director: "variations of amber depending on amount, and bigger/different acorns if they are dropped by stronger/bigger units and have more xp value". The four steps are Claude's choice. |
 | 63 | 2026-12-27 | Night spirits come spread out in time and place, not in one bunch. It replaces the wave in decision 48. | The director: "night spirits also seem to spawn in one bunch together instead of spread out both in time and placement". One by one over half a minute is Claude's choice. |
 | 64 | 2026-12-27 | A run also offers general upgrades for the hero: experience, amber, area, attack speed, damage, healing over time, and what else is usual in such games. | The director's request. Seven of thirteen were already there. Which others are added, and all numbers, are Claude's choice. "Gold" is read as amber. |
+| 65 | 2026-12-27 | The 42 new sound effects are used. | The director listened to them on a page and picked 13 of them from three versions each. When each one plays, and how loud, is Claude's choice. |
 
 The [open questions](OPEN_QUESTIONS.md) distinguish choices still under discussion from the decisions above.

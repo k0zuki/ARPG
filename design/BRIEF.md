@@ -6,7 +6,7 @@
 
 **New in 04:** a support fits one or more weapons, depending on their type, and only supports for the weapons you carry are offered (55). [Who takes what](../docs/GAME_DESIGN.md#which-weapon-takes-which-support), and [all weapons in numbers](../docs/GAME_DESIGN.md#the-weapons-in-numbers--proposed). Evil Eye and Aukuras have only seven supports each.
 
-**Programmed from your first feedback, not yet built:** a slower rake (56), steeper levels (57), cards that say what they rule out (58), a marshal who carries the weapons and returns stronger (59), night spirits that are few but heavy (60) and come one by one from all sides (63), trees and huts that cover enemies too (61), and bigger acorns and amber for bigger values (62), and six new general upgrades for the hero, such as more experience, more amber and healing over time (64). On trial: new boxes appear out of sight.
+**Programmed from your first feedback, not yet built:** a slower rake (56), steeper levels (57), cards that say what they rule out (58), a marshal who carries the weapons and returns stronger (59), night spirits that are few but heavy (60) and come one by one from all sides (63), trees and huts that cover enemies too (61), bigger acorns and amber for bigger values (62), and six new general upgrades for the hero, such as more experience, more amber and healing over time (64). The 42 new sounds are in the same version (65). On trial: new boxes appear out of sight.
 
 ## Question for you
 

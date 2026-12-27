@@ -75,6 +75,7 @@ public sealed partial class CrossingGame
     }
     void DrawFinds(Run s)
     {
+        LandingPole(s);
         foreach (var c in s.Caches)
         {
             var p = Screen(c.P);

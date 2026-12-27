@@ -17,6 +17,12 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     public Vector2 P = p, Home = p, Aim, Face = -Vector2.UnitX, Seek, OrderPoint;
     public int Hp = hp, Armour = kind.Armour, Stagger, Stunned, Immune, LastForce, Flash, Wind, Ready = born + 40;
     public int Pin, Ice, CoolIce, Slow, Confuse, Order, Wet, Shock, Burn, Bleed, Mark, Curse, Stacks, Doom, Impale, Stored, Charges, ChargeEnd, LastCharge;
+    // Bad News Travels: 0 an ordinary omen, 1 one that will move on when he dies, 2 one that has moved already.
+    public int News;
+    // Staring Match: 0 not stared at, 1 his next attack that follows the hero will be fixed, 2 that has happened during this curse.
+    public int Stare;
+    // His aim does not follow the hero during this blow.
+    public bool Fixed;
     public List<int> Poison = [];
     // Standard: until when a banner drives him. Rush and Spent: a knight's charge and the opening after it. Pray: since when a priest prays.
     // Broken: until when he cannot begin again. Blessed: until when no other prayer heals this soldier.
@@ -38,6 +44,10 @@ public sealed class Area(string kind, Vector2 p, float radius, int start, int li
     public Vector2 P = p, End = p;
     public float Radius = radius;
     public int Start = start, Until = start + life, Next = start, Extra;
+    // Only for a fire. Fed: the ticks it has gained from the dead. Inside: who stood in it a tick ago. Welcomed: it has had its guest.
+    public int Fed;
+    public HashSet<int>? Inside;
+    public bool Welcomed;
     public Cast? C = cast; public Soldier? Owner = owner;
     public bool Includes(Vector2 pos) => Segment(pos, P, End) <= Radius;
 }
@@ -71,7 +81,7 @@ public sealed class Cast(Slot slot, int id, Vector2 origin, double power)
     public Vector2 Origin = origin;
     public bool Has(string key) => Slot.Has(key);
     public bool First = true, Crit, Arc, Charge, DotTransfer, DeathPulse, MarkSpread, Broken, Primed, Short, Thunder, Stolen;
-    public int Marked, Crosses;
+    public int Marked, Crosses, Embers;
     public Dictionary<int, (int voice, int tick)> Pairs = [];
     public HashSet<int> Victims = [];
 }
@@ -126,6 +136,7 @@ public sealed partial class Run
         firstWave = firstArc = firstCurse = bread = 0; lastHeal = -60; nextBee = 120; Wall = -60; CastTick = -100; Hp90 = Hp180 = 0;
         Shuffled = Dressing = Moving = false; priorAnswer = null; bank = null; Momentum = 0;
         SiteIndex = new[] { 0, 2, 1, 4 }[Room]; P = Pos(SiteIndex); Nav.Fill(P); Scatter(); nextPush = 90; haunts = came = 0; nextBearer = T.Marshal.First * 60;
+        Bell = -1; FerryUntil = 0; hush = null; hushed = false;
         foreach (var s in Slots) { s.Due = 20; s.Previous = null; s.Count = 0; s.Cast = -100; }
         deck = new(Seed + Room * 5189); visit = deck.NextDouble() < T.Encounters.PlagueChance && !Long;
         if (God == "devil" && Room == 0 && !Showcase) rollExtra = 2;
@@ -156,7 +167,7 @@ public sealed partial class Run
     {
         if (Tick < Safe || Mode != State.Fight) return;
         var a = source.D.Attack;
-        int n = Packet(raw, type ?? a.Type, Hero, Armour, Stage.Hit * (1 - Ward / 100d) * source.Might * (source.Role == "levy" ? .76 : 1) * (N("17") && Mobs.Any(e => e.Alive && e.Stunned > Tick && Dist(e.P, P) <= 2) ? .90 : 1));
+        int n = Packet(raw, type ?? a.Type, Hero, Armour, Stage.Hit * (1 - Ward / 100d) * source.Might * (source.Role == "levy" ? .76 : 1) * (N("17") && Mobs.Any(e => e.Alive && e.Stunned > Tick && Dist(e.P, P) <= 2) ? .90 : 1) * (Warm ? 1 - T.Hearth.WarmPct / 100d : 1));
         if (Shield > 0) { int spent = Math.Min(n, Shield); Shield -= spent; n -= spent; }
         Hp = Math.Max(0, Hp - n); Safe = Tick + Frames(R.HitGrace); Hits++; Hurt = Tick + 13;
         LastSource = source.D.Id;
@@ -187,7 +198,8 @@ public sealed partial class Run
             foreach (int delay in new[] { 120, 240, 360 }) Later(delay, () => { if (Sick == end) Hp = Math.Max(1, Hp - Math.Max(1, Round(MaxHp * .01))); });
         }
     }
-    void Lose(Soldier e) { Hp = 0; Mode = State.Lost; Cue("defeat"); Result = e.D.Name + "  /  " + e.D.Attack.Name; Source = Roles[e.Role].Answer; }
+    void Lose(Soldier e) => Lose(e.D.Name + "  /  " + e.D.Attack.Name, Roles[e.Role].Answer);
+    void Lose(string result, string source) { Hp = 0; Mode = State.Lost; Cue("defeat"); Result = result; Source = source; }
     void WalkStep(Vector2 move, bool dodge)
     {
         Moving = move.LengthSquared() > .025;
@@ -217,7 +229,11 @@ public sealed partial class Run
         while (events.TryPeek(out _, out var at) && at.Item1 <= Tick && Mode == State.Fight) events.Dequeue()();
         if (Mode != State.Fight) return;
         if (Is("hunt") && Tick % 180 == 1 && Closest(P, 16, e => e.Mark <= Tick) is { } marked) Mark(marked);
-        if (God == "death" && Quarry != null && Tick >= RescueUntil) { Lose(Quarry); return; }
+        if (God == "death" && Quarry != null && Tick >= RescueUntil)
+        {
+            // Nobody struck this blow, so nobody is blamed for it.
+            LastSource = "bargain"; Lose("Giltinė  /  The bargain ran out", $"You had thirty seconds. {Quarry.D.Name} is still walking."); return;
+        }
         if (Tick % 3 == 1) Status();
         foreach (var s in Slots) if (s.Due <= Tick) Use(s);
         ActiveEffects();
@@ -232,6 +248,7 @@ public sealed partial class Run
         if (Tick >= Limit) { Mode = Route && Room < 3 ? State.Rest : State.Won; if (Mode == State.Won) Cue("victory"); return; }
         if (finds > 0) { finds--; Arm(); return; }
         if (rollExtra > 0) { rollExtra--; Deal(); return; }
+        if (Board()) return;
         LevelUp();
     }
 }

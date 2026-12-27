@@ -37,6 +37,10 @@ public sealed partial class CrossingGame
     Fighter Displayed => examples ? B.Heroes.Single(h => h.Id == Demo.Hero) : Chosen;
     static Rectangle HeroCard(int j) => new(52 + j * 119, 498, 106, 100);
     static Rectangle ChoiceCard(int j) => new(73 + j * 385, 216, 364, 352);
+    // After a fight the same seed and a new one are two equal buttons, 0 and 1. A defeat has a picture on the left, and the text moves aside.
+    bool Lamented(Run s) => s.Mode == State.Lost && Sheet("Moments/same-bank") != null;
+    int EndCentre(Run s) => Lamented(s) ? 935 : 640;
+    Rectangle EndButton(Run s, int j) => new(EndCentre(s) - 296 + j * 302, 546, 290, 59);
     static readonly Rectangle MasteryCard = new(850, 446, 378, 94), PatronCard = new(850, 550, 378, 126);
     static int StepSize(Step n) => n.Kind switch { "Small" => 6, "Notable" => 10, "Crossing" => 9, "Keystone" => 15, _ => 13 };
     static Rectangle VowCard(int j) => new(82, 142 + j * 93, 470, 82);
@@ -112,6 +116,7 @@ public sealed partial class CrossingGame
                 s.Hp180,
                 s.FirstChoice,
                 s.LastSource,
+                s.Bell,
                 state = s.Mode.ToString(),
                 s.God,
                 s.Mastery,
@@ -188,6 +193,13 @@ public sealed partial class CrossingGame
         }
         if (s.Mode != State.Fight) { roll = 0; Finish(); }
     }
+    // Which music fits this moment. It draws back for a pause and a choice, and almost vanishes while a night spirit silences the acorns.
+    void OakMusic()
+    {
+        var s = oak; bool off = muted || !IsActive;
+        if (classic || s == null) { music?.Tick(classic ? "" : "title", off); return; }
+        music?.Tick(s.Mode switch { State.Won => "won", State.Lost => "lost", _ => s.Night ? "night" : "day" }, off, pausedOak, s.Mode == State.Draft, s.Mode == State.Fight && s.Hushed);
+    }
     static int Cycle(int x, int n) => (x % n + n) % n;
     void OakInput(KeyboardState k, MouseState m, GamePadState pad, bool active)
     {
@@ -225,9 +237,9 @@ public sealed partial class CrossingGame
                 if (tab || At(new(787, 38, 234, 49))) arsenal = !arsenal;
                 if (arsenal)
                 {
-                    tool = Cycle(tool + delta, 12); seal = Cycle(seal + vert, 42);
+                    tool = Cycle(tool + delta, 12); seal = Cycle(seal + vert, B.Supports.Length);
                     for (int i = 0; i < 12; i++) if (At(ToolCell(i))) tool = i;
-                    for (int i = 0; i < 42; i++) if (At(SealCell(i))) seal = i;
+                    for (int i = 0; i < B.Supports.Length; i++) if (At(SealCell(i))) seal = i;
                 }
                 else
                 {
@@ -270,7 +282,6 @@ public sealed partial class CrossingGame
         var s = oak;
         if (s.Mode == State.Draft)
         {
-            if (tab) { BankAmber(); oak = null; return; }
             int count = s.Options.Count; roll = Cycle(roll + delta, count);
             for (int j = 0; j < count; j++) if (digit == j || At(ChoiceCard(j))) { roll = j; ok = true; }
             if (Tap(Keys.R) || At(new(493, 578, 294, 49))) { s.Reroll(); roll = 0; }
@@ -281,7 +292,8 @@ public sealed partial class CrossingGame
         {
             if (s.Mode == State.Rest && (ok || click)) { s.Cross(); Jump(); return; }
             if (back || tab) { BankAmber(); oak = null; return; }
-            if (ok || click || Tap(Keys.R)) StartOak(Tap(Keys.R));
+            if (Tap(Keys.R) || Btn(Buttons.X) || At(EndButton(s, 0))) StartOak(true);
+            else if (ok || At(EndButton(s, 1))) StartOak();
             return;
         }
         if (pausedOak)

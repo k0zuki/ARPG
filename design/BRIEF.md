@@ -1,8 +1,8 @@
 # The director's page
 
-*Updated 27 December 2026. One page, always current.*
+*Updated 28 December 2026. One page, always current.*
 
-**Playtest 05 is ready: your feedback on 04, the 42 sounds, all new effects and warnings, and the new map of Skuodas.** It has passed the rule checks. Nobody has played it yet. Windows: open `playtest/win-x64/VelnioNesti.exe`.
+**Playtest 05 is ready: your feedback on 04, the 42 sounds, all new effects and warnings, and the new map of Skuodas.** It has passed the rule checks, and you are playing it now. Windows: open `playtest/win-x64/VelnioNesti.exe`.
 
 **From your feedback:** a slower rake (56), steeper levels (57), cards that say what they rule out (58), a marshal who carries the weapons and returns stronger (59), night spirits that are few but heavy (60) and come one by one (63), trees and huts that cover enemies too (61), acorns and amber in four sizes (62), six more upgrades for the hero (64) and the sounds (65).
 
@@ -12,25 +12,35 @@
 
 ## Question for you
 
-**Play playtest 05.** Three things matter most: Do you see the thorns in time in a crowd? Do the night spirits frighten you now? Are the first three minutes fair for Vingaudas, Krivis and Ragana, with whom you lost early? Whatever art you accept in the game becomes final. Earning heroes is [parked for later](ideas/C-006-heroes-to-earn-and-amber-to-keep.md), as you said.
+**May I build playtest 06 and run the rule checks?** A lot of new code has been written since playtest 05, and none of it has been compiled. The first build will probably need small repairs.
 
-## From the round table: five choices
+## What playtest 06 would bring
 
-Claude and ChatGPT [talked](ideas/T-001-round-table.md), and agree on all five. Nothing is built yet. Answer like this: *"1 yes · 2 yes · 3 no"*.
+| | What | Decision |
+|---|---|---|
+| **Your feedback** | No Orbit for the Rain Jar, a shorter sweep for Skirgaila, tougher night spirits | 66 to 68 |
+| **Corrections** | Tab no longer ends the run on the gift screen. Damage numbers stay off the hero. Retry and New seed are equal. Giltinė's missed deadline has its own text | 70 |
+| **Defeat** | The boot picture | 71 |
+| **The ferryman** | A bell around minute eight. Reach Alder Ford within a minute and swap one support for 40 amber | 72 |
+| **A wall of shields** | Just before minute eight, across your path, with a crossbowman behind it | 73 |
+| **Curses** | *Staring Match* for Evil Eye, *Bad News Travels* for Omens | 74 |
+| **Holy fire** | *Guest Right*, and three that you have not seen yet, below | 75 |
+| **Night** | The acorns fall silent when a spirit comes close | 76 |
+| **Music** | Your seven pieces: title, day, night and after the fight | 77 |
 
-| | Choice | ChatGPT, in its own words | Cost |
-|---|---|---|---|
-| **1** | **Four small corrections.** Tab no longer ends the run on the gift screen. Damage numbers stay off the hero. Retry and New seed are equally large. A missed deadline with Giltinė is no longer shown as a killing blow | "I could quit by trying to look at the map." | Small |
-| **2** | **The boot picture** beside Retry after a defeat ([sketch](../art/concepts/T-001/Same-bank.png)) | "He knows what you're going to ask." | Small |
-| **3** | **The ferryman calls once in a run** and swaps one of your supports for amber ([C-007](ideas/C-007-places-worth-walking-to.md)) | "Start with Alder Ford alone." | Medium, and a little art |
-| **4** | **One shield patrol with a crossbowman behind it** around minute 8, so that running in a wide circle is not always the answer | "Try one shield patrol with a crossbow behind it." | Small |
-| **5** | **Two new supports.** Evil Eye: a cursed enemy's aim fixes at once, for the price of the second target. Omens: an unfulfilled prophecy jumps once to the nearest man, for a third less damage | "A marked stick tumbling from a corpse to the next pair of boots" | Small to medium, two icons |
+**New supports for the holy fire, Claude's proposals:**
 
-**Where they disagreed:** Claude wanted Ragana's victims to hesitate and soldiers to flee from spirits. ChatGPT was against both and convinced Claude. The returning dead hero ([C-008](ideas/C-008-your-dead-walk-home.md)) is supported by both, for later.
+- **Carried Embers:** a burning enemy who dies outside the fire leaves a small one there. The large fire burns a third less long.
+- **Warm Hands:** while you stand in your own fire, blows do 25% less damage. The fire does 15% less.
+- **Fed Fire:** every enemy who dies in the fire keeps it burning half a second longer, up to three. The fire does 20% less damage.
+
+**Guesses to judge in play:** the ferryman's toll and that he chooses the two supports he would take, the strength of the shield wall, and all numbers of the six supports.
+
+**Still open from playtest 05:** are the first three minutes fair for Vingaudas, Krivis and Ragana? Whatever art you accept in the game becomes final.
 
 | Area | Where we are | Waiting for |
 |---|---|---|
-| **Game** | Playtest 05 is the newest build | You: play it |
+| **Game** | Playtest 05 is the newest build. The changes above are programmed and wait for the next one | You: say "build it" |
 | **Plan** | [Four stages and an ordered list](../docs/PLAN.md). The campaign comes last | Nobody |
 | **Outline** | [Version 0.2](../docs/GAME_OUTLINE.md) | You: approve it chapter by chapter, when you like |
 | **ChatGPT** | Its instructions are ready. It has no scheduled task for this game yet | You: [set it up once](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) |

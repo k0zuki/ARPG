@@ -44,9 +44,9 @@ The active game uses 60 simulation steps per second. The controls below apply to
 | PROPOSED | Combat | E | Eat Žemyna’s bread if still available. |
 | PROPOSED | Combat | Hold Tab or V | Map or boundary inspection. Combat continues. |
 | PROPOSED | Combat | P, Escape or focus loss | Pause. Inspect weapons and current traits. Arrow keys select a link, digits 1–4 move it when legal. |
-| PROPOSED | Draft | 1–3, click, arrows and Enter | Choose one reward. R redraws. Tab brings the amber home and exits. |
+| PROPOSED | Draft | 1–3, click, arrows and Enter | Choose one reward. R redraws. Tab does nothing here (APPROVED, 70). |
 | PROPOSED | Pause | R or Tab | Restart the same seed or return to selection. |
-| PROPOSED | Rest or results | Enter, R, Tab | Enter continues at rest or starts a fresh attempt at the result. R retries a result seed. Tab returns to selection. |
+| PROPOSED | Rest or results | Enter, R, Tab | Enter continues at rest or starts a fresh attempt at the result. R retries a result seed. At the result both are equal buttons (APPROVED, 70), and a click elsewhere does nothing. Tab returns to selection. |
 | PROPOSED | General | F, F11, M, Q | Toggle lightning flashes, fullscreen or sound. Q exits at selection. |
 | PROPOSED | Gamepad | Left stick, D-pad, A, B, X, Y, Start | Movement, browse, confirm or dash, back, patron screen, Tab function, pause. Complete gamepad parity undecided. |
 
@@ -255,7 +255,7 @@ Taken from [balance.json](../MonoGame/Core/Oak/balance.json), where the damage, 
 | Weapon | Types | Damage | Kind of damage | Every (s) | Per second, one enemy | Reach (tiles) | Hits | Stagger | Also |
 |---|---|---|---|---|---|---|---|---|---|
 | **Hammer Blow** | melee, area, impact | 120 | physical | 2 | 60 | 3 | All in a 100° arc | 45 | — |
-| **Boat Pole Sweep** | melee, area, impact | 85 | physical | 1.6 | 53 | 4 | All in a 160° arc | 0 | Pushes 3 tiles |
+| **Boat Pole Sweep** | melee, area, impact | 85 | physical | 1.6 | 53 | 3 | All in a 160° arc | 0 | Pushes 3 tiles |
 | **Spear Thrust** | melee, impact, line, sharp | 95 | physical | 1.3 | 73 | 5 | Up to 3 in a line 1.4 wide | 35 | 1 impale: 30 more damage on the next hit |
 | **Pitchfork** | melee, line, impact, sharp | 65 | physical | 1.1 | 59 | 3 | Up to 3 in a line 3.1 wide | 0 | Pushes the outer enemies 2 tiles. Double damage to pinned enemies |
 | **Hunting Bow** | projectile, line, sharp | 90 | physical | 1.9 | 47 | 15 | 1 | 0 | 50% more damage to marked enemies |
@@ -263,9 +263,9 @@ Taken from [balance.json](../MonoGame/Core/Oak/balance.json), where the damage, 
 | **Angry Swarm** | minion, sharp | 20 | physical | 3 | 80 | 12 | 1 per bee | 0 | Poison. 3 bees for 4 s, one sting a second each, at most 6 alive |
 | **Sutartinė** | wave, area | 60 | spirit | 3 | 32 | 7.5 | All the ring reaches | 0 | Answer after 1 s with 60% damage, from level 2. Crossing rings stun |
 | **Wake Drum** | wave, area, impact | 45 | spirit | 3 | 24 | 7.5 | All the rings reach | 36 | Answer after 1 s with 60% damage, from level 1. Crossing rings stun |
-| **Omens** | hex, area | 58 | spirit | 2.7 | 21 | 10 | 3, the others within 3.8 | 0 | Marks and curses. The next hit within 4 s deals 30 more |
-| **Evil Eye** | hex | 76 | spirit | 1.8 | 42 | 9 | 2, the other within 4 | 0 | Curses and poisons |
-| **Aukuras** | zone, area | 32 | fire | 4 | 40 | 10 | All within 3 | 0 | Burns. Fire for 5 s, one hit a second, at most 2 fires |
+| **Omens** | hex, area, lot | 58 | spirit | 2.7 | 21 | 10 | 3, the others within 3.8 | 0 | Marks and curses. The next hit within 4 s deals 30 more |
+| **Evil Eye** | hex, gaze | 76 | spirit | 1.8 | 42 | 9 | 2, the other within 4 | 0 | Curses and poisons |
+| **Aukuras** | zone, area, flame | 32 | fire | 4 | 40 | 10 | All within 3 | 0 | Burns. Fire for 5 s, one hit a second, at most 2 fires |
 
 - *Per second, one enemy* is calculated: no armour, no upgrades, every blow lands. It leaves out poison, burning, impales, marks and Omens' extra 30. Sutartinė, drum: call and answer together. Bees and fire: everything one use can deal in its whole life.
 - *Stagger*: at 100 a normal enemy is stunned for 1.2 s. Smaller values add up, but fade after a second without a hit.
@@ -279,7 +279,7 @@ A hero starts with their own weapon. Each further one takes a slot and needs a w
 | Status | Weapon | ID | Starting facts | Action |
 |---|---|---|---|---|
 | PROPOSED | Hammer Blow | hammer | physical | Slam a 100° arc 3 tiles toward the nearest foe. Add 45 stagger. A collision, heavy blow or second skill can complete the stun. |
-| PROPOSED | Boat Pole Sweep | sweep | physical, push, stun | Face the densest pack within 4 tiles. Sweep 160°, shove 3 tiles. A wall or body collision inflicts 40 physical per mass and 60 stagger. |
+| PROPOSED | Boat Pole Sweep | sweep | physical, push, stun | Face the densest pack within 3 tiles. Sweep 160°, shove 3 tiles. A wall or body collision inflicts 40 physical per mass and 60 stagger. |
 | PROPOSED | Spear Thrust | spear | physical, impale | Thrust 5 tiles through three enemies in your last movement direction. Add 35 stagger and one impale each. Aim at nearest if stationary. |
 | PROPOSED | Pitchfork | fork | physical, push, stun | Jab a 3-tile line at the nearest enemy. The outer tines push one neighbour each by 2 tiles. The centre hit doubles against pinned foes. |
 | PROPOSED | Hunting Bow | bow | physical | Shoot the closest marked foe within 15 tiles, otherwise the nearest. Consume a mark for 50% more damage. Stops at the first body. |
@@ -321,7 +321,7 @@ A real enemy death within four tiles of a ritual fire can award Auka once. A mas
 
 ### All support links · PROPOSED
 
-Four active slots, five support slots per active, one copy per support across the character. A support asks for a kind of weapon, and no support fits every weapon (APPROVED, 55). One of the listed kinds is enough. "Projectile and sharp" asks for both at once. *Sharp* means it pierces the body: the spear, the pitchfork, arrows and stings. Unprefixed requirements apply to the host skill. A plus prefix means any valid source in the build. Exclusive groups apply on a single skill, except the element group: a build converts damage only once (APPROVED, 42). A weapon never brings both water and fire. Homing and Orbit exclude each other. Brood Comb is not offered where the number of bees is fixed at one or two. Red Thread needs a bow, bees or Homing. Vaidilutė’s song counts as a curse from level 5. Conversion changes physical eligibility. The resolver adds granted facts until no more can be established. A proposed move must keep every existing link legal. A draft can offer at most two supports alongside run traits or treatment. The compatibility CSV records the older planner’s neutral test and cannot predict every live keystone or character case.
+Four active slots, five support slots per active, one copy per support across the character. A support asks for a kind of weapon, and no support fits every weapon (APPROVED, 55). One of the listed kinds is enough. "Projectile and sharp" asks for both at once. *Sharp* means it pierces the body: the spear, the pitchfork, arrows and stings. *Gaze* is a look (today Evil Eye), *lot* a prophecy (Omens), *flame* a standing fire (Aukuras). Unprefixed requirements apply to the host skill. A plus prefix means any valid source in the build. Exclusive groups apply on a single skill, except the element group: a build converts damage only once (APPROVED, 42). A weapon never brings both water and fire. Homing and Orbit exclude each other. Brood Comb is not offered where the number of bees is fixed at one or two. Red Thread needs a bow, bees or Homing. Vaidilutė’s song counts as a curse from level 5. Conversion changes physical eligibility. The resolver adds granted facts until no more can be established. A proposed move must keep every existing link legal. A draft can offer at most two supports alongside run traits or treatment. The compatibility CSV records the older planner’s neutral test and cannot predict every live keystone or character case.
 
 #### Which weapon takes which support
 
@@ -334,13 +334,13 @@ The list belongs to each weapon, and every offer names the weapon it is for (APP
 | **Spear Thrust** | 19 | Aftershock, Heavy Impact, Battering Ram, Iron Tines, Raincaller, Perkūnas’ Favour, Winter Debt, Walking Coals, Blood Price, Serration, Flint, Hasty Hands | Fracture, Shrapnel, Echo, Conduction, Overcharge, Discharge, Buried Bell |
 | **Pitchfork** | 19 | Aftershock, Heavy Impact, Fracture, Battering Ram, Iron Tines, Raincaller, Perkūnas’ Favour, Winter Debt, Walking Coals, Blood Price, Serration, Flint, Hasty Hands | Shrapnel, Echo, Conduction, Overcharge, Discharge, Buried Bell |
 | **Hunting Bow** | 19 | Split Shot, Pierce, Chain, Orbit, Homing, Volley, Barbed Return, Iron Tines, Perkūnas’ Favour, Winter Debt, Blood Price, Serration, Red Thread, Flint, Hasty Hands | Echo, Conduction, Overcharge, Discharge |
-| **Rain Jar** | 19 | Split Shot, Orbit, Homing, Volley, Perkūnas’ Favour, Winter Debt, Ilgesys, Tyla, Open Ground, Narrow Gate, Blood Price, Flint, Hasty Hands | Echo, Conduction, Overcharge, Discharge, Last Word, Red Thread |
+| **Rain Jar** | 18 | Split Shot, Homing, Volley, Perkūnas’ Favour, Winter Debt, Ilgesys, Tyla, Open Ground, Narrow Gate, Blood Price, Flint, Hasty Hands | Echo, Conduction, Overcharge, Discharge, Last Word, Red Thread |
 | **Angry Swarm** | 12 | Homing, Perkūnas’ Favour, Winter Debt, Brood Comb, Burning Wax, Living Tithe, Black Honey, Hasty Hands | Conduction, Overcharge, Discharge, Inheritance |
 | **Sutartinė** | 12 | Raincaller, Perkūnija, Aidas, Darnumas, Ilgesys, Disonansas, Vėlių choras, Tyla, Open Ground, Narrow Gate | Last Word, Red Thread |
 | **Wake Drum** | 18 | Aftershock, Heavy Impact, Fracture, Raincaller, Perkūnija, Aidas, Darnumas, Ilgesys, Disonansas, Vėlių choras, Tyla, Open Ground, Narrow Gate | Shrapnel, Echo, Buried Bell, Last Word, Red Thread |
-| **Omens** | 9 | Ilgesys, Tyla, Open Ground, Narrow Gate, Blood Price, Black Honey, Last Word, Hasty Hands | Red Thread |
-| **Evil Eye** | 7 | Ilgesys, Tyla, Blood Price, Black Honey, Last Word, Hasty Hands | Red Thread |
-| **Aukuras** | 7 | Ilgesys, Tyla, Open Ground, Narrow Gate, Walking Coals, Blood Price | Last Word |
+| **Omens** | 10 | Ilgesys, Tyla, Open Ground, Narrow Gate, Blood Price, Black Honey, Last Word, Bad News Travels, Hasty Hands | Red Thread |
+| **Evil Eye** | 8 | Ilgesys, Tyla, Blood Price, Black Honey, Last Word, Staring Match, Hasty Hands | Red Thread |
+| **Aukuras** | 11 | Ilgesys, Tyla, Open Ground, Narrow Gate, Walking Coals, Guest Right, Carried Embers, Warm Hands, Fed Fire, Blood Price | Last Word |
 
 #### Flight · PROPOSED
 
@@ -349,7 +349,7 @@ The list belongs to each weapon, and every offer names the weapon it is for (APP
 | PROPOSED | Split Shot | split | projectile | — | — | path | Split on the first hit into two 55% shots at fresh targets. | 20% less damage. The original shot ends there. |
 | PROPOSED | Pierce | pierce | projectile and sharp | — | — | path | Pass through three more bodies. | 15% less damage, and 15% less again per body crossed. |
 | PROPOSED | Chain | chain | projectile and sharp | — | — | path | Bounce twice to new foes within 5 tiles. | 20% less damage. Each jump retains 70% of the previous hit. |
-| PROPOSED | Orbit | orbit | projectile | — | — | path | Circle the caster at radius 3 for 2 s, hitting each target once. | Lose straight flight. |
+| PROPOSED | Orbit | orbit | projectile and sharp | — | — | path | Circle the caster at radius 3 for 2 s, hitting each target once. | Lose straight flight. |
 | PROPOSED | Homing | homing | projectile, minion | — | — | — | Seek marked enemies first and bend toward them each tick. | 20% slower flight or pursuit. |
 | PROPOSED | Volley | volley | projectile | — | — | — | Launch two extra shots at ±18°. One direct hit per target per volley. | Each shot deals 60%. |
 | PROPOSED | Barbed Return | return | projectile and sharp | — | — | path | Retrace flight once after expiry. Return hits for 50% and pins for 1 s. | Outward shots deal 15% less. |
@@ -401,6 +401,10 @@ The list belongs to each weapon, and every offer names the weapon it is for (APP
 | PROPOSED | Living Tithe | tithe | minion | — | sacrifice | — | Every 2 s consume the oldest bee for an 80% spirit burst at its position. | Costs one real bee. No amber or offering. |
 | PROPOSED | Inheritance | heir | minion | +curse | — | — | On cursed enemy death, redirect the nearest bee to its killer’s next target with +2 s life and 50% extra sting damage. | Each bee can inherit once. Base life falls by 1 s. |
 | PROPOSED | Walking Coals | coals | zone, melee | — | burn | — | Ignite an enemy on the first hit and leave a radius 2 fire patch for 2 s, once per cast. | Fire patches deal 25% per second. Direct hits lose 15%. |
+| PROPOSED | Guest Right | guest | flame | — | — | — | The first footman, spearman or other ordinary soldier who steps into the fire from outside stops there for 1.2 s. Once per fire. | The fire burns 1 s less. |
+| PROPOSED | Carried Embers | embers | flame | — | — | — | A burning enemy who dies outside the fire leaves a small one where he falls, for 3 s. Up to four per fire. | The large fire burns a third less long. |
+| PROPOSED | Warm Hands | warm | flame | — | — | — | While you stand in your own fire, every blow against you does 25% less damage. | 15% less hit damage. |
+| PROPOSED | Fed Fire | fed | flame | — | — | — | Every enemy who dies in the fire keeps it burning 0.5 s longer, up to 3 s. | 20% less hit damage. |
 
 #### Debt · PROPOSED
 
@@ -411,6 +415,8 @@ The list belongs to each weapon, and every offer names the weapon it is for (APP
 | PROPOSED | Black Honey | plague | hex, minion | — | poison | — | Apply two poison stacks per hit. At five stacks slow by 40%. | 20% less direct damage. |
 | PROPOSED | Last Word | wake | wave, hex, zone | +curse | — | — | On killing a cursed foe, deal a 70% spirit pulse around the corpse once per cast. | 10% less direct damage. |
 | PROPOSED | Red Thread | mark | wave, projectile, hex | +seeks | mark | — | Mark the first two targets per primary cast. The bow hits marked foes 50% harder, bees and Homing seek them. | 10% less hit damage. |
+| PROPOSED | Staring Match | stare | gaze | — | — | — | The first attack a cursed enemy aims at you stops following you at once. Step aside. Felt with bows and spears, hardly with footmen. | The Eye curses only one enemy. |
+| PROPOSED | Bad News Travels | news | lot | — | — | — | If the enemy dies before his omen comes true, it moves on to the nearest one. It moves only once. | The omen itself does a third less damage. |
 | PROPOSED | Flint | crit | melee, projectile | — | fragment | — | Every fourth primary cast that connects is a critical for 150% and fires two 30% physical shards from its first target. | Other casts deal 10% less. |
 | PROPOSED | Hasty Hands | haste | projectile, melee, hex, minion | — | — | — | Shorten the interval by 30%. | 25% less hit damage. Summon caps still apply. |
 
@@ -826,9 +832,26 @@ One unbroken fight of 900 s at the Split Oak (decision 41). The numbers are in `
 | PROPOSED | 4:00 | Marshal of the Livonian Order, with three soldiers |
 | PROPOSED | 5:30 | The Sheet Keeper, alone |
 | PROPOSED | 7:00 | Teutonic Marshal, with three soldiers |
+| PROPOSED | 7:59 | Four Teutonic shields in a row, with a crossbowman three tiles behind. They come from where the hero is heading (APPROVED, 73. The numbers are not) |
 | PROPOSED | 9:00 | The Grain Widow, alone |
 | PROPOSED | 11:30 | Master of Livonia, with three soldiers |
 | PROPOSED | 13:00 | Grand Master, with three soldiers |
+
+### The ferryman · PROPOSED
+
+That he calls once in the long fight and swaps a support for amber is APPROVED (72). The numbers are in `trial.ferry` of [balance.json](../MonoGame/Core/Oak/balance.json).
+
+| Status | Part | Rule |
+|---|---|---|
+| PROPOSED | When | Between 8:15 and 11:00, as soon as the hero is within 90 tiles of Alder Ford, about 15 s on foot, holds the toll and has a support that can be swapped. Otherwise there is no bell |
+| PROPOSED | How long | 60 s |
+| PROPOSED | Toll | 40 amber |
+| PROPOSED | Offer | Two exchanges, if possible for two different supports, and "Keep what you have". Each names what he takes, what he gives and what that rules out. No redraw |
+| PROPOSED | Sign | A bell. The end of a pole with an ochre and teal rag at the edge of the screen, with the time left. The same pole stands at the landing and is lowered when he leaves |
+
+### Supports for a standing fire and for curses, in numbers · PROPOSED
+
+They are in `trial.hearth` and `trial.news`. Carried Embers: small fires of radius 1.5 that deal 25 a second. Bad News Travels: 20 instead of 30, and it jumps at most 8 tiles. Staring Match works once for each curse: when the curse has run out, a new one works again.
 
 ### Night spirits in numbers · PROPOSED
 
@@ -836,13 +859,13 @@ That they are heavy is APPROVED (60). The numbers are not. They are in `trial.ni
 
 | Status | Part | Rule | At 1:30 | At 10:00 |
 |---|---|---|---|---|
-| PROPOSED | Health | × 2, and 0.35 more each minute | × 2.5 | × 5.5 |
+| PROPOSED | Health | × 2.3, and 0.4 more each minute | × 2.9 | × 6.3 |
 | PROPOSED | Damage | × 1.25, and 0.06 more each minute | × 1.35 | × 1.85 |
 | PROPOSED | Stagger | They feel half of it | | |
 | PROPOSED | Number in one haunting | 4, and one more every second minute | 4 | 9 |
 | PROPOSED | Time between two of them | 30 s shared among them, 40% more or less by chance | about 7 s | about 3 s |
 
-A spirit fixes its aim at once, so its warning is drawn during the whole wind-up. The blow then fills exactly the ground it strikes. The edges of the screen darken while a spirit is within 16 tiles.
+A spirit fixes its aim at once, so its warning is drawn during the whole wind-up. The blow then fills exactly the ground it strikes. The edges of the screen darken while a spirit is within 16 tiles. The first spirit of a haunting that comes within 9 tiles silences the acorns until it has struck, for 8 s at most (APPROVED, 76. The numbers are not).
 
 ### Sizes of acorns and amber · PROPOSED
 

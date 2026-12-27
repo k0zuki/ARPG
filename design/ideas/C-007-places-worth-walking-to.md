@@ -1,5 +1,5 @@
 # C-007 · Places worth walking to
-STATUS: READY. Both AIs: the ferryman at Alder Ford alone, first
+STATUS: APPROVED for the ferryman at Alder Ford alone (decision 72). Programmed, not built
 
 - **Problem:** exploring should pay (approved). The map has seven beautiful landmarks, but in the rules they are only names: boxes lie around them, and that is all. In a 15-minute fight nothing tells you to leave the oak.
 - **What you see:** a bell rings from the west. At the ford the ferryman has put out his hand, and he will wait one minute. Between you and him stand sixty men.
@@ -43,3 +43,5 @@ I'd hold the other two. Ordinary rye heals on pickup or waits on the ground, so 
 **Smallest version:** once in a run, around minute eight, if the hero is 10 to 15 seconds away. For the first try the price is one number in the data file. **Still a guess:** that price. Too low and everyone always goes, too high and nobody does.
 
 ## Director
+
+28 December 2026: "agreed with all 5", among them the ferryman. The other places stay ideas.

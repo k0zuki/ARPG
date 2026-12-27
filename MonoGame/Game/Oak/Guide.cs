@@ -15,7 +15,7 @@ public sealed partial class CrossingGame
     static Rectangle FactionCell(int i) => new(52 + 295 * i, 112, 280, 52);
     static Rectangle RankCell(int i) => new(60 + 80 * i, 563, 70, 83);
     static Rectangle ToolCell(int i) => new(55 + i % 6 * 86, 136 + i / 6 * 86, 77, 76);
-    static Rectangle SealCell(int i) => new(648 + i % 7 * 81, 132 + i / 7 * 47, 75, 43);
+    static Rectangle SealCell(int i) => new(648 + i % 8 * 71, 132 + i / 8 * 47, 66, 43);
     static readonly int[][] cuts = [[0, 330, 718, 1110, 1536], [0, 353, 621, 941, 1374, 1774], [0, 379, 716, 1124, 1536], [0, 768, 1536]];
     void Journal()
     {
@@ -80,7 +80,7 @@ public sealed partial class CrossingGame
         }
         for (int i = 0; i < B.Supports.Length; i++)
         {
-            var r = SealCell(i); Panel(r, i == seal); TileIcon(B.Supports[i].Id, r.X + 19, r.Y + 3, 37);
+            var r = SealCell(i); Panel(r, i == seal); TileIcon(B.Supports[i].Id, r.X + 14, r.Y + 3, 37);
         }
         var a = B.Skills[tool]; var l = B.Supports[seal];
         Text(a.Name, 55, 359, 4, Paper);

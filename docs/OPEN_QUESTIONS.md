@@ -34,7 +34,7 @@ An item in the executable is a working answer. Its presence does not establish a
 | UNDECIDED | Day, night and weather | Slightly changing light, rain, intermittent lightning, dark watchers and bright eyes are working ideas. The first forest viewer offers manual weather. The test uses a schedule. Final weights, durations, background frame rate and bonus groups remain undecided. |
 | UNDECIDED | Factions and personality | Four suggested factions and the ranks below are in the test. The tactical split between the two Orders is fiction. Drowned crusaders, cavalry and hounds remain ideas. Final rank behaviours, loot, mini-boss appointments and attack art are undecided. |
 | UNDECIDED | Night and sickness inconsistencies | The field guide describes finishing a warning at dawn, sickness affecting armies and a cleansing hearth. The trial removes night spirits at dawn and applies plague damage to the player. Final behaviour is undecided. |
-| UNDECIDED | Final art, animation and sound | Combatants still use limited poses. The synthetic voice, shout and ambient cues are temporary. The other sound effects were chosen by the director on 27 December 2026. Directional runs, stagger, death and gesture frames, actual sung material, music, mixing, local language and specialist review are undecided. |
+| UNDECIDED | Final art, animation and sound | Combatants still use limited poses. The synthetic voice, shout and ambient cues are temporary. The other sound effects were chosen by the director on 27 December 2026, and the music on 28 December. Directional runs, stagger, death and gesture frames, actual sung material, mixing, local language and specialist review are undecided. |
 
 ## Campaign backlog
 

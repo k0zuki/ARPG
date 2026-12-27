@@ -2,6 +2,12 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-28 · Claude · Order A-005, the footman who looks behind him
+
+- The director said yes to scarier nights. The picture for it is ordered in `art/ORDER.md`: when a spirit comes close, the nearest footman looks back and draws his weapon in. For playtest 07.
+- **Found while writing it:** soldiers are nearly always walking, so a standing pose alone would hardly be seen. The order asks for the walk as well.
+- Nothing is programmed for it yet.
+
 ## 2026-12-28 · Claude · Round table finished
 
 - ChatGPT answered all [nine questions](../design/ideas/T-001-round-table.md), commented on C-007 and C-008, asked five of its own and drew one sketch, "Same bank?". **Merged** unchanged. Claude answered. C-007 and C-008 are READY.

@@ -1,0 +1,239 @@
+{
+  "order": "A-003",
+  "part": "Warnings",
+  "base": "e623dc003605ccd9222011d43026fe9553abf082",
+  "status": "PROPOSED",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "layout": "Straight alpha RGBA. Use nearest neighbour. Files relative to this manifest. Rows top to bottom. Anchors in pixels from cell top left. Seconds apply to a whole row.",
+  "items": [
+    {
+      "file": "warn-levy.png",
+      "subject": "Footman and shield bearer",
+      "view": "Frames left to right at game size",
+      "size": [
+        384,
+        160
+      ],
+      "cell": [
+        96,
+        160
+      ],
+      "anchor": [
+        6,
+        80
+      ],
+      "frames": 4,
+      "seconds": null,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "warn-levy"
+      ],
+      "clock": "lock progress",
+      "frameNames": [
+        "Set",
+        "Advance",
+        "Near",
+        "Hold"
+      ],
+      "radiusPx": 72,
+      "arcDegrees": 109,
+      "facing": "right",
+      "notes": "Use four equal bins over the committed part of the attack, once. Hold frame 4 until release or cancellation. The game owns the duration and ground tint.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "b281a23cdf45e50d2eef5d2273ea8209a7cd4451a602b6f4cee9ddf91a75b46b"
+    },
+    {
+      "file": "warn-banner.png",
+      "subject": "Standard bearer",
+      "view": "Frames left to right at game size",
+      "size": [
+        384,
+        176
+      ],
+      "cell": [
+        96,
+        176
+      ],
+      "anchor": [
+        6,
+        88
+      ],
+      "frames": 4,
+      "seconds": null,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "warn-banner"
+      ],
+      "clock": "lock progress",
+      "frameNames": [
+        "Set",
+        "Advance",
+        "Near",
+        "Hold"
+      ],
+      "radiusPx": 80,
+      "arcDegrees": 109,
+      "facing": "right",
+      "notes": "Use four equal bins over the committed part of the attack, once. Hold frame 4 until release or cancellation. The game owns the duration and ground tint.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "4f8b52afe1a85dde21ebb10c5b9ef1681f941ffd4e4038457c03765f90528f14"
+    },
+    {
+      "file": "warn-knight.png",
+      "subject": "Brother knight",
+      "view": "Frames left to right at game size",
+      "size": [
+        640,
+        256
+      ],
+      "cell": [
+        160,
+        256
+      ],
+      "anchor": [
+        6,
+        128
+      ],
+      "frames": 4,
+      "seconds": null,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "warn-knight"
+      ],
+      "clock": "lock progress",
+      "frameNames": [
+        "Set",
+        "Advance",
+        "Near",
+        "Hold"
+      ],
+      "radiusPx": 128,
+      "arcDegrees": 126,
+      "facing": "right",
+      "notes": "Use four equal bins over the committed part of the attack, once. Hold frame 4 until release or cancellation. The game owns the duration and ground tint.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "040634e9d6c6ef0d7cfa1aa7909bee9e99442fa4922462bd6b40debcdf9a4d36"
+    },
+    {
+      "file": "warn-master.png",
+      "subject": "Grand master",
+      "view": "Frames left to right at game size",
+      "size": [
+        640,
+        288
+      ],
+      "cell": [
+        160,
+        288
+      ],
+      "anchor": [
+        6,
+        144
+      ],
+      "frames": 4,
+      "seconds": null,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "warn-master"
+      ],
+      "clock": "lock progress",
+      "frameNames": [
+        "Set",
+        "Advance",
+        "Near",
+        "Hold"
+      ],
+      "radiusPx": 128,
+      "arcDegrees": 174,
+      "facing": "right",
+      "notes": "Use four equal bins over the committed part of the attack, once. Hold frame 4 until release or cancellation. The game owns the duration and ground tint.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "75f7c17e0a9912ef20be31fcbce143190b91e6f07ea784a1d5e1f6036e73946c"
+    },
+    {
+      "file": "warn-spot.png",
+      "subject": "Ground strike",
+      "view": "Frames left to right at game size",
+      "size": [
+        384,
+        192
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "seconds": null,
+      "loop": false,
+      "rows": 2,
+      "rowNames": [
+        "priest",
+        "wraith"
+      ],
+      "clock": "lock progress",
+      "frameNames": [
+        "Set",
+        "Advance",
+        "Near",
+        "Hold"
+      ],
+      "radiusPx": 42,
+      "notes": "Use four equal bins over the committed part of the attack, once. Hold frame 4 until release or cancellation. The game owns the duration and ground tint.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "ad3f6e99c9959542356d81bb7b782324b53659105269e081bfd16d95308eadbc"
+    },
+    {
+      "file": "arrow-enemy.png",
+      "subject": "Enemy projectiles",
+      "view": "Frames left to right at game size",
+      "size": [
+        96,
+        32
+      ],
+      "cell": [
+        48,
+        16
+      ],
+      "anchor": [
+        40,
+        8
+      ],
+      "frames": 2,
+      "seconds": 0.1,
+      "loop": true,
+      "rows": 2,
+      "rowNames": [
+        "arrow",
+        "crossbow bolt"
+      ],
+      "facing": "right",
+      "notes": "The arrow is longer and the bolt has a squared tail and a heavier head. A two-frame 0.10 s loop follows the player arrows pending integration.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "d232775479e3e201ff6ff9ce28134670b79d774f76e1bf0db5ce47de4e54585d"
+    }
+  ]
+}

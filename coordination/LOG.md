@@ -2,6 +2,15 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-27 · Claude · Review of A-003, the new effects
+
+- ChatGPT delivered the whole order and more: about 70 strips, new warnings made of blackthorn, and a guide for keeping warnings visible in a crowd. **Merged into `main`,** originals unchanged. Nothing is in the game yet.
+- Every final strip was opened and measured against the order. All fit.
+- **One correction:** the vėlė's blow must leave the gap behind her open. The mistake was in Claude's order.
+- **Not merged, because newer versions replace them:** the first two samples and the first Blackthorn set. Their branches stay.
+- ChatGPT's files say that the director chose Hoarfrost, Blackthorn, its seven variations, and the two ways of keeping warnings visible. The final word comes in the game.
+- **Not checked:** nothing was seen in the game or in motion, only on boards.
+
 ## 2026-12-26 · Claude · Order A-003: new effects
 
 - The director asked for new pictures for weapon effects, damage, elements, supports and attack paths, for the next test. [The order](../art/ORDER.md) starts with a sample of five.

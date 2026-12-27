@@ -1,0 +1,97 @@
+{
+  "order": "A-003",
+  "part": "Readability study",
+  "status": "PROPOSED",
+  "base": "e623dc003605ccd9222011d43026fe9553abf082",
+  "sources": {
+    "Sample": "ebbb97c5522eceb64ff544ef22ddb36852b8758e",
+    "Weapons": "44633d674881e6e72eed43b885fb0ca2aebdc8aa",
+    "Damage": "0c70951eb9710648051019273144e3d00944a346",
+    "Pickups": "6c94b3794fd688c9c872712455ebca477129aace",
+    "Night": "9b4df1e31b47c92974c7159543c58eb481fcffd7",
+    "Supports": "10c99c9ddd9788f4c574f6dce86358623fdc9d66",
+    "Warnings": "989a910b6398b96ff421312eac36899f69c290a5"
+  },
+  "screen": [
+    1280,
+    720
+  ],
+  "items": [
+    {
+      "file": "Board.png",
+      "subject": "Charge lane, melee arc and priest target at peak overlap",
+      "view": "Native 1× crops. Staged study, no game capture.",
+      "size": [
+        1280,
+        1032
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Composed directly from project pixel sheets, combat layout and Split Oak night terrain.",
+      "notes": "Herkus, 80 enemies, 40 drops, tick 61. The charge retains 52% of its orange pixels in rain alone, 48% with stacked effects, 91% after lifting the outline. The optional dark backing improves contrast.",
+      "sha256": "384ead99c0a31af9e7d92ddf601293f6b949f4778c564e99aacaa431536d762c"
+    },
+    {
+      "file": "Night.png",
+      "subject": "Nightmare timing and the rear opening of Vėlė’s attack",
+      "view": "Native 1× crops. Staged study, no game capture.",
+      "size": [
+        1280,
+        916
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Composed directly from project pixel sheets, combat layout and Split Oak night terrain.",
+      "notes": "Ragana, 80 enemies. The isolated examples face right. In the crowd the warning faces the hero. The full circular hem is the delivered impact sheet.",
+      "sha256": "aaaa4b8fe04d92426f10097d6e1d3fe5b96bf3c5f63b29a8691d88573a6b021f"
+    }
+  ],
+  "review": [
+    {
+      "board": "Board.png",
+      "owner": "CODE / Claude",
+      "problem": "The knight charge is buried under bodies. Other locked outlines lose sections to player bursts and status marks.",
+      "suggestion": "Keep faint fills on the ground. Draw active warning contours above soldiers, status marks and effects, immediately before the foot ring and hero. Compare a one-pixel dark backing where edges cross armour. Keep player effects at their present strength."
+    },
+    {
+      "board": "Night.png",
+      "owner": "CODE / Claude",
+      "problem": "Ten evenly timed Nightmare frames would start impact on tick 55 of 68. Run.cs and Actions.cs apply the hit at tick 66.",
+      "suggestion": "Map frames 1–8 to the warning through tick 65. Trigger frames 9–10 on damage and let the cosmetic finish independently of area expiry."
+    },
+    {
+      "board": "Night.png",
+      "owner": "ART / ChatGPT",
+      "problem": "The order describes a ring. Ranks.cs uses a 2.35 radian half-angle, so the existing warning and hit leave a rear gap. The delivered impact sweeps across it.",
+      "suggestion": "Preserve the combat shape. If commissioned, revise the impact to leave the same rear opening and 24 px safe centre. Face it along the attack like the existing warning."
+    }
+  ],
+  "scope": "All 68 sheets checked at native resolution. 96 distinct rows, with the sample iron hammer repeated in Weapons. Ten staged compositions, scripted overlaps and estimated light. Excludes HUD, damage text, exact loadout rules and collision. No build run. Request an integrated capture with motion and storm flash before final sign-off.",
+  "coverage": {
+    "method": "Nine scenes with a charging knight, each sampled at ticks 50, 55, 60, 61, 64 and 67. Pooled proportion of line pixels (R > 200, G < 150, B < 135, A > 185) that retain at least half their source contribution after later layers. Counts occlusion only. The separate spirit study is excluded.",
+    "modes": [
+      "dry control",
+      "rain control",
+      "rain plus burst",
+      "raised warnings"
+    ],
+    "chargePercent": [
+      44.7,
+      44.7,
+      42.4,
+      90.4
+    ],
+    "meleePercent": [
+      87.4,
+      87.4,
+      78.9,
+      91.4
+    ],
+    "spotPercent": [
+      76,
+      76,
+      68.5,
+      81.5
+    ]
+  }
+}

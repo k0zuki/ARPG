@@ -1,0 +1,520 @@
+{
+  "order": "A-003",
+  "part": "Damage",
+  "base": "e623dc003605ccd9222011d43026fe9553abf082",
+  "status": "PROPOSED",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "layout": "Straight alpha RGBA. Use nearest neighbour. Files relative to this manifest. Rows top to bottom. Anchors in pixels from cell top left. Seconds apply to a whole row.",
+  "items": [
+    {
+      "file": "hit-fire.png",
+      "subject": "Fire hit",
+      "view": "Frames left to right at game size",
+      "size": [
+        320,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "frames": 5,
+      "seconds": 0.3,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "hit-fire"
+      ],
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "3eccb473954e5bfcea0d80ea4dad94c6d24d1a92592c08daab4fb0304dc4d558"
+    },
+    {
+      "file": "hit-lightning.png",
+      "subject": "Lightning hit",
+      "view": "Frames left to right at game size",
+      "size": [
+        320,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "frames": 5,
+      "seconds": 0.3,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "hit-lightning"
+      ],
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "f707a7c8965a2e736def603189f459a31b29d2fc7e8b4fa3529881caf908ebbc"
+    },
+    {
+      "file": "hit-spirit.png",
+      "subject": "Spirit hit",
+      "view": "Frames left to right at game size",
+      "size": [
+        320,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "frames": 5,
+      "seconds": 0.3,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "hit-spirit"
+      ],
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "284e2f7b8ac970c2956059f1f955e68e66d20e0dc29938d3663c3130609ab689"
+    },
+    {
+      "file": "hit-water.png",
+      "subject": "Water hit",
+      "view": "Frames left to right at game size",
+      "size": [
+        320,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "frames": 5,
+      "seconds": 0.3,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "hit-water"
+      ],
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "a72d04c0c0bfa41910a4899691564fb04313f2c7c0d1f41845d927fc3d45ffba"
+    },
+    {
+      "file": "hit-song.png",
+      "subject": "Song hit",
+      "view": "Frames left to right at game size",
+      "size": [
+        320,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "frames": 5,
+      "seconds": 0.3,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "hit-song"
+      ],
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "643dcd2e4aede4958fd668910ab7421b3d52cb2f67060d315ee9e240fc47d862"
+    },
+    {
+      "file": "hit-drum.png",
+      "subject": "Drum hit",
+      "view": "Frames left to right at game size",
+      "size": [
+        320,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "frames": 5,
+      "seconds": 0.3,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "hit-drum"
+      ],
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "f091f7ed085a3439775f72b72bfdc5911ac71dec7ed5ceddff622f16c2c73bbf"
+    },
+    {
+      "file": "hit-omen.png",
+      "subject": "Omens hit",
+      "view": "Frames left to right at game size",
+      "size": [
+        320,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "frames": 5,
+      "seconds": 0.3,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "hit-omen"
+      ],
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "5630ce38bc51360ccf3b88118470d54e356d949d3883f980923214c820c3891a"
+    },
+    {
+      "file": "hit-bow.png",
+      "subject": "Bow hit",
+      "view": "Frames left to right at game size",
+      "size": [
+        320,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "frames": 5,
+      "seconds": 0.3,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "hit-bow"
+      ],
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "74c483ab1638bde11cab794e452613b52b79c4abcca17e2cc7e25a1ba7db913b"
+    },
+    {
+      "file": "hit-sting.png",
+      "subject": "Sting hit",
+      "view": "Frames left to right at game size",
+      "size": [
+        320,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "frames": 5,
+      "seconds": 0.3,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "hit-sting"
+      ],
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "29a0db58db114ad13e97ecfc6a4c651e5c5bddf0a2a0be647c976d8bd84e1972"
+    },
+    {
+      "file": "status.png",
+      "subject": "Conditions beside the health bar",
+      "view": "Frames left to right at game size",
+      "size": [
+        32,
+        224
+      ],
+      "cell": [
+        16,
+        16
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "frames": 2,
+      "seconds": 0.8,
+      "loop": true,
+      "rows": 14,
+      "rowNames": [
+        "marked",
+        "cursed",
+        "poisoned",
+        "burning",
+        "shocked",
+        "wet",
+        "bleeding",
+        "slowed",
+        "confused",
+        "armour broken",
+        "iron lodged in the body",
+        "charge 1",
+        "charge 2",
+        "charge 3"
+      ],
+      "notes": "Health bar icons at native resolution. Charge counts use one, two or three lit notches.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "ed15ee3fd7b49b9942c212fdf16917b9aaee0e5d0f75870e3c52738274b4893a"
+    },
+    {
+      "file": "frozen.png",
+      "subject": "Frozen legs",
+      "view": "Frames left to right at game size",
+      "size": [
+        384,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        52
+      ],
+      "frames": 6,
+      "seconds": 1,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "frozen"
+      ],
+      "notes": "Hold the ice in frames 1–4. Frames 5–6 release it.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "fb2920acfb3036e8509d3d55b50ec190966377dbba55682bbf925ee48d88afe1"
+    },
+    {
+      "file": "pin.png",
+      "subject": "Pinned feet",
+      "view": "Frames left to right at game size",
+      "size": [
+        256,
+        32
+      ],
+      "cell": [
+        64,
+        32
+      ],
+      "anchor": [
+        32,
+        16
+      ],
+      "frames": 4,
+      "seconds": 0.8,
+      "loop": true,
+      "rows": 1,
+      "rowNames": [
+        "pin"
+      ],
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "888b3d061203ebab3e12872b365846250c84314bc15828c738bb0f1f7ebfc663"
+    },
+    {
+      "file": "stun.png",
+      "subject": "Stunned",
+      "view": "Frames left to right at game size",
+      "size": [
+        192,
+        24
+      ],
+      "cell": [
+        48,
+        24
+      ],
+      "anchor": [
+        24,
+        12
+      ],
+      "frames": 4,
+      "seconds": 0.5,
+      "loop": true,
+      "rows": 1,
+      "rowNames": [
+        "stun"
+      ],
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "8801ce41c59f145c03ba8d67fb788910e3a4637fabfcfd9b17ebf6ee241a63da"
+    },
+    {
+      "file": "break.png",
+      "subject": "Armour burst",
+      "view": "Frames left to right at game size",
+      "size": [
+        576,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        72
+      ],
+      "frames": 6,
+      "seconds": 0.5,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "break"
+      ],
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "96a8d40cde10933a686b653db2ca80becff86090c71b9164acd42ea0082108b8"
+    },
+    {
+      "file": "shatter.png",
+      "subject": "Collision",
+      "view": "Frames left to right at game size",
+      "size": [
+        576,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        72
+      ],
+      "frames": 6,
+      "seconds": 0.45,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "shatter"
+      ],
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "3ef923d0b1252c9b2c555b99555226a00350abe78296a2fe3a063d0f9248052e"
+    },
+    {
+      "file": "steam.png",
+      "subject": "Steam",
+      "view": "Frames left to right at game size",
+      "size": [
+        1024,
+        96
+      ],
+      "cell": [
+        128,
+        96
+      ],
+      "anchor": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "seconds": 0.8,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "steam"
+      ],
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "8b4f003b7adf7926cb6cd6b31d3e0bbb3221c14f63f3596c4b235517ee3871ed"
+    },
+    {
+      "file": "critical.png",
+      "subject": "Critical hit",
+      "view": "Frames left to right at game size",
+      "size": [
+        576,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "frames": 6,
+      "seconds": 0.42,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "critical"
+      ],
+      "notes": "Staged art review only. Check overlap and timing in play.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "sha256": "f542bcbfb662b780bdab9beb76f96a10415296b9b0b6ad178e8978f4869b5f8e"
+    }
+  ]
+}

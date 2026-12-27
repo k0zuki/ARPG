@@ -19,7 +19,7 @@ ChatGPT has not seen these ideas yet, because its scheduled task is not set up.
 | **Outline** | [Version 0.2](../docs/GAME_OUTLINE.md) | You: approve it chapter by chapter, when you like |
 | **ChatGPT** | Its instructions are ready. It has no scheduled task for this game yet | You: [set it up once](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) |
 | **Manager** | Reports every second Monday | Nobody |
-| **Art** | All delivered figures and patrons are in the game as drafts. Order [A-003](../art/ORDER.md), new effects, is written | You: give it to ChatGPT, then say yes or no to its sample of five effects |
+| **Art** | All delivered figures and patrons are in the game as drafts. Order [A-003](../art/ORDER.md), new effects, is delivered and reviewed. One picture is being corrected. Not in the game yet | You: say yes to putting them in and making a test build |
 | **Code** | Never reviewed by ChatGPT | An open window |
 
 **Biggest risk now:** the largest crowds. Late in a run there can be about twice as many enemies as before. Whether that stays readable and smooth can only be seen on your computer.

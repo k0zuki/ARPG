@@ -1,0 +1,42 @@
+{
+  "order": "A-003",
+  "part": "Blackthorn 02 • Gameplay scale",
+  "status": "PROPOSED",
+  "base": "e623dc003605ccd9222011d43026fe9553abf082",
+  "source": "art/source/A-003/Blackthorn-02/manifest.json",
+  "items": [
+    {
+      "file": "Warnings.png",
+      "subject": "Blackthorn 02 • seven attack families and shared intent",
+      "view": "Animated board at native scale against Split Oak terrain",
+      "format": "APNG",
+      "frames": 8,
+      "seconds": 2.32,
+      "loop": true,
+      "notes": "Attack preparations are slowed and synchronised for review. The paired Nightmare marks show the same warning alone and under Ragana.",
+      "sha256": "1c6fcc3ebcad5474705668d62868e97830aff529e08624e64a84e6cf12135f22",
+      "size": [
+        1280,
+        1278
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Staged with the project terrain, figures and effects. No live build was captured."
+    },
+    {
+      "file": "Rain.png",
+      "subject": "Herkus with 88 enemies, 40 drops and four simultaneous supports",
+      "view": "Staged 1280 × 720 frame in night rain, four ticks before release",
+      "format": "PNG",
+      "notes": "Raincaller, Perkūnija, Conduction and Discharge overlap the cold hammer. The warm stems help distinguish exposed blue tips from player lightning. About half of the ground warning pixels are covered at this instant. Recheck in motion after integration.",
+      "sha256": "a7d38df5d88b98e9f8020217c42e75d91a97b9a5595923fbe820165333b69e93",
+      "size": [
+        1280,
+        720
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Staged with the project terrain, figures and effects. No live build was captured."
+    }
+  ]
+}

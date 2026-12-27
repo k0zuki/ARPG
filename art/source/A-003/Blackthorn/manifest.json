@@ -1,0 +1,762 @@
+{
+  "order": "A-003",
+  "part": "Blackthorn B • Broken branches",
+  "base": "e623dc003605ccd9222011d43026fe9553abf082",
+  "status": "PROPOSED",
+  "direction": {
+    "status": "APPROVED",
+    "selection": "The director selected variant B for all enemy attack warnings.",
+    "study": "3cd04092f7c7c74428011d83b52449e2e970d863"
+  },
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "ticksPerSecond": 60,
+  "coverage": {
+    "enemyDefinitions": 24,
+    "sheets": 16,
+    "groundWarningCells": 76,
+    "intentCells": 2,
+    "retainedImpactAndHazardCells": 18
+  },
+  "layout": "Transparent straight-alpha RGBA PNG. Nearest sampling at 1×. Files relative to this manifest. Anchors from cell top left. Frames per row, left to right, then top to bottom. Row and cell indices start at zero. Ranges include both ends.",
+  "integration": [
+    "Use these 16 source sheets for the next build. Blackthorn takes precedence over the five warn-* strips in A-003 Warnings, the Nightmare strip in A-003 Night and the matching Oak Signals. No changes to the other effects, projectiles, beneficial signals or actual attacks.",
+    "Use the ground pass beneath figures for all paths and targets. In Figures.cs check both WarningSignal passes around Among. Only the small intent marker belongs over a figure. In Battle.cs suppress the duplicate primitive outlines, moving bars and lane fills whenever these sprites are present. Retain the old fallback if a sheet is unavailable.",
+    "Follow simulation timing. For attacks with a tracking phase, follow current aim with cell 0 at reduced opacity until lock. Then use full opacity and four equal progress bins over Run.Lock. Charge, night spirits and plague use the whole wind-up. Advance the warning once, hold its final cell until release and clear it immediately on cancellation.",
+    "Ticks describe the reference timing. Do not change simulation timing, aiming, ranges or colliders to match rounded artwork. Keep the two rows of warn-spot separate. The new plague packing uses eight columns and two rows per file. Source rectangles from the older four-column atlases must be recalculated.",
+    "The broken line is intentional. Gaps between twigs do not create safe tiles. Check both Livonian shots, the repeat strike, the hollow under Vėlė, both echoes and the late seed patches in the build."
+  ],
+  "provenance": {
+    "nightmareImpact": "9b4df1e31b47c92974c7159543c58eb481fcffd7, art/source/A-003/Night/nightmare.png",
+    "activeHazards": "Base commit, MonoGame/Game/Assets/Oak/Signals/plague.sheet.png and plague.grain.png, cells 8–15."
+  },
+  "review": "See art/concepts/A-003/Boards/Blackthorn-B/ for the animated board and the staged rain test. The hero reads clearly. Dense groups can cover short ground warnings. Check the last moments of lock under stacked supports in MonoGame. If necessary, reduce overlapping player effects locally. No build was tested here.",
+  "items": [
+    {
+      "file": "warn-levy.png",
+      "subject": "Footman and shield bearer",
+      "view": "Native ground warning, frames left to right",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original Blackthorn B artwork, with the selected study pixels unchanged.",
+      "size": [
+        384,
+        160
+      ],
+      "sha256": "876eabb34117fef624ecd14c9192e33569f2e12cbd02bdad69f10a8bd14ef51a",
+      "cell": [
+        96,
+        160
+      ],
+      "anchor": [
+        6,
+        80
+      ],
+      "frames": 4,
+      "rows": 1,
+      "rowNames": [
+        "warn-levy"
+      ],
+      "loop": false,
+      "seconds": 0.4,
+      "warningTicks": 24,
+      "clock": "Final lock",
+      "placement": "Attacker feet, +X along the current facing. Respect the committed aim.",
+      "units": [
+        "livonian.levy",
+        "teutonic.levy",
+        "livonian.shield",
+        "teutonic.shield"
+      ],
+      "radiusPx": 72,
+      "arcDegrees": 109,
+      "halfAngleRad": 0.95,
+      "notes": "Share the short swing. The shield guard arc is a separate defensive cue."
+    },
+    {
+      "file": "warn-banner.png",
+      "subject": "Standard bearer",
+      "view": "Native ground warning, frames left to right",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original Blackthorn B artwork, with the selected study pixels unchanged.",
+      "size": [
+        384,
+        176
+      ],
+      "sha256": "809da8a42e2da52cf5dc4d1195635a4f6c1b22b2b0b86ba8bbba1b30117cc35c",
+      "cell": [
+        96,
+        176
+      ],
+      "anchor": [
+        6,
+        88
+      ],
+      "frames": 4,
+      "rows": 1,
+      "rowNames": [
+        "warn-banner"
+      ],
+      "loop": false,
+      "seconds": 0.45,
+      "warningTicks": 27,
+      "clock": "Final lock",
+      "placement": "Attacker feet, +X along the current facing. Respect the committed aim.",
+      "units": [
+        "livonian.banner",
+        "teutonic.banner"
+      ],
+      "radiusPx": 80,
+      "arcDegrees": 109,
+      "halfAngleRad": 0.95,
+      "notes": "Staff strike only. Leave the rally aura alone."
+    },
+    {
+      "file": "warn-knight.png",
+      "subject": "Brother knight",
+      "view": "Native ground warning, frames left to right",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original Blackthorn B artwork, with the selected study pixels unchanged.",
+      "size": [
+        640,
+        256
+      ],
+      "sha256": "33c4040040ed84c49de3f8e7634cd7ba0d09d1cde384e534d93a2ec84e042e5e",
+      "cell": [
+        160,
+        256
+      ],
+      "anchor": [
+        6,
+        128
+      ],
+      "frames": 4,
+      "rows": 1,
+      "rowNames": [
+        "warn-knight"
+      ],
+      "loop": false,
+      "seconds": 0.38333333333333336,
+      "warningTicks": 23,
+      "clock": "Final lock",
+      "placement": "Attacker feet, +X along the current facing. Respect the committed aim.",
+      "units": [
+        "livonian.knight",
+        "teutonic.knight"
+      ],
+      "radiusPx": 128,
+      "arcDegrees": 126,
+      "halfAngleRad": 1.1,
+      "notes": "Restart on each Teutonic follow-up and read its new facing. Use charge for the rush instead."
+    },
+    {
+      "file": "warn-master.png",
+      "subject": "Grand master",
+      "view": "Native ground warning, frames left to right",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original Blackthorn B artwork, with the selected study pixels unchanged.",
+      "size": [
+        640,
+        288
+      ],
+      "sha256": "c7ab99cf1dcc58f1eaeb6037420b575a94de6dfcac52c8d7d5786b2ce998f017",
+      "cell": [
+        160,
+        288
+      ],
+      "anchor": [
+        6,
+        144
+      ],
+      "frames": 4,
+      "rows": 1,
+      "rowNames": [
+        "warn-master"
+      ],
+      "loop": false,
+      "seconds": 0.45,
+      "warningTicks": 27,
+      "clock": "Final lock",
+      "placement": "Attacker feet, +X along the current facing. Respect the committed aim.",
+      "units": [
+        "livonian.master",
+        "teutonic.master"
+      ],
+      "radiusPx": 128,
+      "arcDegrees": 174,
+      "halfAngleRad": 1.52,
+      "notes": "Keep the rear gap open."
+    },
+    {
+      "file": "warn-spot.png",
+      "subject": "Priest and wraith",
+      "view": "Native ground warning, frames left to right",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original Blackthorn B artwork, with the selected study pixels unchanged.",
+      "size": [
+        384,
+        192
+      ],
+      "sha256": "8b12b8fd9b1d055793e7aa67ac73732ab787789593e2e626a6dd8bcb49ff478c",
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "rows": 2,
+      "rowNames": [
+        "priest",
+        "wraith"
+      ],
+      "loop": false,
+      "seconds": null,
+      "warningTicks": null,
+      "clock": "By row",
+      "placement": "Centre on the simulation aim point. Keep upright.",
+      "units": [
+        "livonian.priest",
+        "teutonic.priest",
+        "night.wraith"
+      ],
+      "radiusPx": 42,
+      "notes": "Priest attack only. Keep the kneeling prayer separate. Place the wraith strike independently of later Nightmare echoes.",
+      "rowsByUnit": [
+        {
+          "row": 0,
+          "units": [
+            "livonian.priest",
+            "teutonic.priest"
+          ],
+          "clock": "Final lock",
+          "warningTicks": 23,
+          "seconds": 0.38333333333333336
+        },
+        {
+          "row": 1,
+          "units": [
+            "night.wraith"
+          ],
+          "clock": "Whole preparation",
+          "warningTicks": 60,
+          "seconds": 1
+        }
+      ]
+    },
+    {
+      "file": "spear.png",
+      "subject": "Spearman thrust",
+      "view": "Native ground warning, frames left to right",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original Blackthorn B artwork, with the selected study pixels unchanged.",
+      "size": [
+        584,
+        56
+      ],
+      "sha256": "1debcc7b6eefbe88a4dd964cf554d1b52e184e20984a461b75709a8fed5fab66",
+      "cell": [
+        146,
+        56
+      ],
+      "anchor": [
+        6,
+        28
+      ],
+      "frames": 4,
+      "rows": 1,
+      "rowNames": [
+        "spear"
+      ],
+      "loop": false,
+      "seconds": 0.38333333333333336,
+      "warningTicks": 23,
+      "clock": "Final lock",
+      "placement": "Attacker feet, +X along the current facing. Respect the committed aim.",
+      "units": [
+        "livonian.spear",
+        "teutonic.spear"
+      ],
+      "lengthPx": 134,
+      "halfWidthPx": 22,
+      "notes": "Reuse the spear signal slot. This is the enemy path, separate from the hero weapon."
+    },
+    {
+      "file": "marshal.png",
+      "subject": "Marshal advance",
+      "view": "Native ground warning, frames left to right",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original Blackthorn B artwork, with the selected study pixels unchanged.",
+      "size": [
+        752,
+        60
+      ],
+      "sha256": "7955b83f59478a0606a90bd2f4c3aee62684cb36d894967be1a763584dc84a96",
+      "cell": [
+        188,
+        60
+      ],
+      "anchor": [
+        6,
+        30
+      ],
+      "frames": 4,
+      "rows": 1,
+      "rowNames": [
+        "marshal"
+      ],
+      "loop": false,
+      "seconds": 0.45,
+      "warningTicks": 27,
+      "clock": "Final lock",
+      "placement": "Attacker feet, +X along the current facing. Respect the committed aim.",
+      "units": [
+        "livonian.marshal",
+        "teutonic.marshal"
+      ],
+      "lengthPx": 176,
+      "halfWidthPx": 24,
+      "notes": "Anchor to the marshal before the advance."
+    },
+    {
+      "file": "bow.png",
+      "subject": "Crossbow lanes",
+      "view": "Native ground warning, frames left to right",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original Blackthorn B artwork, with the selected study pixels unchanged.",
+      "size": [
+        1968,
+        32
+      ],
+      "sha256": "20307286550db5463491ec97e2c9e7ec93cd09e5c6242ce6cd0275b54a30b0a3",
+      "cell": [
+        492,
+        32
+      ],
+      "anchor": [
+        6,
+        16
+      ],
+      "frames": 4,
+      "rows": 1,
+      "rowNames": [
+        "bow"
+      ],
+      "loop": false,
+      "seconds": 0.38333333333333336,
+      "warningTicks": 23,
+      "clock": "Final lock",
+      "placement": "Attacker feet, +X along the current facing. Respect the committed aim.",
+      "units": [
+        "livonian.bow",
+        "teutonic.bow"
+      ],
+      "lengthPx": 480,
+      "halfWidthPx": 10,
+      "notes": "Draw one copy per bolt. The two Livonian lanes start together. Keep the moving bolt separate.",
+      "anglesRad": {
+        "livonian.bow": [
+          -0.095,
+          0.095
+        ],
+        "teutonic.bow": [
+          0
+        ]
+      }
+    },
+    {
+      "file": "charge.png",
+      "subject": "Brother knight charge",
+      "view": "Native ground warning, frames left to right",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original Blackthorn B artwork, with the selected study pixels unchanged.",
+      "size": [
+        1328,
+        86
+      ],
+      "sha256": "7028e586ee0337a9d1f533b9102ea35b9fb90804c7395972322141fd0be3114a",
+      "cell": [
+        332,
+        86
+      ],
+      "anchor": [
+        6,
+        43
+      ],
+      "frames": 4,
+      "rows": 1,
+      "rowNames": [
+        "charge"
+      ],
+      "loop": false,
+      "seconds": 1.1,
+      "warningTicks": 66,
+      "clock": "Whole preparation",
+      "placement": "Attacker feet, +X along the current facing. Respect the committed aim.",
+      "units": [
+        "livonian.knight",
+        "teutonic.knight"
+      ],
+      "lengthPx": 320,
+      "halfWidthPx": 36,
+      "notes": "Takes precedence over the knight swing. Keep the committed heading through the wind-up. Clear on departure or cancellation."
+    },
+    {
+      "file": "vele.png",
+      "subject": "Vėlė • drifting hem",
+      "view": "Native ground warning, frames left to right",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image prompt.",
+      "size": [
+        832,
+        208
+      ],
+      "sha256": "40dfc06243775850bcac1c4b81684afe29c5c20a1c5b2f9739298b105f1470d0",
+      "cell": [
+        208,
+        208
+      ],
+      "anchor": [
+        104,
+        104
+      ],
+      "frames": 4,
+      "rows": 1,
+      "rowNames": [
+        "vele"
+      ],
+      "loop": false,
+      "seconds": 1.2,
+      "warningTicks": 72,
+      "clock": "Whole preparation",
+      "placement": "Attacker feet, +X along the current facing. Respect the committed aim.",
+      "units": [
+        "night.vele"
+      ],
+      "innerSafeRadiusPx": 24,
+      "radiusPx": 99.2,
+      "halfAngleRad": 2.35,
+      "notes": "The centre and rear wedge are safe. Keep them free of marks. The separate post-hit sweep in A-003 Night runs full circle. Check its presentation against the open back of this warning."
+    },
+    {
+      "file": "kaukas.png",
+      "subject": "Kaukas • landing",
+      "view": "Native ground warning, frames left to right",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image prompt.",
+      "size": [
+        384,
+        96
+      ],
+      "sha256": "72fa8a05333e1136771220d7808fbb699ea8a44911948860af1a555f856ed4fc",
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "rows": 1,
+      "rowNames": [
+        "kaukas"
+      ],
+      "loop": false,
+      "seconds": 0.75,
+      "warningTicks": 45,
+      "clock": "Whole preparation",
+      "placement": "Centre on the simulation aim point. Keep upright.",
+      "units": [
+        "night.kaukas"
+      ],
+      "radiusPx": 42,
+      "notes": "Place over the landing point, with the broken roots at the bottom."
+    },
+    {
+      "file": "zaltys.png",
+      "subject": "Žaltys • lunge",
+      "view": "Native ground warning, frames left to right",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image prompt.",
+      "size": [
+        688,
+        60
+      ],
+      "sha256": "1f0fea10e6a69e6e527f36d49c7c4947c33aa0dac38046509c021c1e68680eb8",
+      "cell": [
+        172,
+        60
+      ],
+      "anchor": [
+        6,
+        30
+      ],
+      "frames": 4,
+      "rows": 1,
+      "rowNames": [
+        "zaltys"
+      ],
+      "loop": false,
+      "seconds": 0.85,
+      "warningTicks": 51,
+      "clock": "Whole preparation",
+      "placement": "Attacker feet, +X along the current facing. Respect the committed aim.",
+      "units": [
+        "night.zaltys"
+      ],
+      "lengthPx": 160,
+      "halfWidthPx": 24,
+      "notes": "Two fangs bend inward near the far end of the lane."
+    },
+    {
+      "file": "nightmare.png",
+      "subject": "Wraith • Nightmare echoes",
+      "view": "Ground warning followed by the two original impact frames",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image prompt.",
+      "size": [
+        1280,
+        128
+      ],
+      "sha256": "5c452dbc8c6624e745f76d9a05c194e5a9e435a1b5d2540bc0b000c93b286fc6",
+      "cell": [
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        64
+      ],
+      "frames": 10,
+      "rows": 1,
+      "rowNames": [
+        "nightmare"
+      ],
+      "loop": false,
+      "seconds": 1.1333333333333333,
+      "warningTicks": 66,
+      "clock": "Per echo from creation until damage",
+      "placement": "Centre each echo on its own area position, fixed at creation.",
+      "units": [
+        "night.wraith"
+      ],
+      "radiusPx": 46,
+      "notes": "Each delayed echo gets a fresh sequence. Keep the warning until the damage tick. Cells 8 and 9 are the original A-003 Night impact. Do not spread ten cells evenly across 68 ticks.",
+      "phases": [
+        {
+          "cells": [
+            0,
+            7
+          ],
+          "ticks": [
+            0,
+            65
+          ],
+          "name": "Warning"
+        },
+        {
+          "cells": [
+            8,
+            9
+          ],
+          "ticks": [
+            66,
+            67
+          ],
+          "name": "Impact"
+        }
+      ]
+    },
+    {
+      "file": "plague.sheet.png",
+      "subject": "Sheet Keeper • linen strip",
+      "view": "Upper row warns once. Lower row loops during exposure.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image prompt.",
+      "size": [
+        2176,
+        136
+      ],
+      "sha256": "87d229bb63287d58cef76d511a6386529aea0b7a8d00bcf7b58f18a762e1abe6",
+      "cell": [
+        272,
+        68
+      ],
+      "anchor": [
+        136,
+        34
+      ],
+      "frames": 8,
+      "rows": 2,
+      "rowNames": [
+        "warning",
+        "active hazard"
+      ],
+      "loop": false,
+      "seconds": 1.55,
+      "warningTicks": 93,
+      "clock": "Whole preparation",
+      "placement": "Aim point with long axis along Cross(e.Face). For an area, use the midpoint and the line between endpoints.",
+      "units": [
+        "plague.sheet"
+      ],
+      "halfSegmentPx": 102.4,
+      "radiusPx": 27.2,
+      "notes": "Both rounded ends follow the capsule. Use the existing active row after release.",
+      "layout": "Eight columns. Read both rows in sequence. Global indices 0–7 warn, 8–15 are the original active cells.",
+      "phases": [
+        {
+          "row": 0,
+          "seconds": 1.55,
+          "loop": false
+        },
+        {
+          "row": 1,
+          "seconds": 0.6666666666666666,
+          "loop": true,
+          "ticksPerFrame": 5,
+          "lifeTicks": 240
+        }
+      ]
+    },
+    {
+      "file": "plague.grain.png",
+      "subject": "Grain Widow • seed patches",
+      "view": "Upper row warns once. Lower row loops during exposure.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image prompt.",
+      "size": [
+        672,
+        168
+      ],
+      "sha256": "5d545eca726c71e3c16ba9030277b1764a875e4dd68cb1ebed51632b4ebc909a",
+      "cell": [
+        84,
+        84
+      ],
+      "anchor": [
+        42,
+        42
+      ],
+      "frames": 8,
+      "rows": 2,
+      "rowNames": [
+        "warning",
+        "active hazard"
+      ],
+      "loop": false,
+      "seconds": 1.4,
+      "warningTicks": 84,
+      "clock": "Whole preparation",
+      "placement": "All three Run.Patch positions, upright.",
+      "units": [
+        "plague.grain"
+      ],
+      "radiusPx": 35.2,
+      "spacingPx": 86.4,
+      "startOffsetsTicks": [
+        0,
+        15,
+        30
+      ],
+      "notes": "Show the warning at all three centres. Hold cell 7 at each waiting patch until its own start. Loop the active row independently.",
+      "layout": "Eight columns. Read both rows in sequence. Global indices 0–7 warn, 8–15 are the original active cells.",
+      "phases": [
+        {
+          "row": 0,
+          "seconds": 1.4,
+          "loop": false
+        },
+        {
+          "row": 1,
+          "seconds": 0.6666666666666666,
+          "loop": true,
+          "ticksPerFrame": 5,
+          "lifeTicks": 300
+        }
+      ]
+    },
+    {
+      "file": "intent.png",
+      "subject": "Shared attack intent",
+      "view": "Two HUD states, selected by combat state",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image prompt.",
+      "size": [
+        40,
+        20
+      ],
+      "sha256": "eefd4c286f8a6d56761e456ccd1411083393dbbb1b68b9228c78d17a9263fda7",
+      "cell": [
+        20,
+        20
+      ],
+      "anchor": [
+        10,
+        10
+      ],
+      "frames": 2,
+      "rows": 1,
+      "rowNames": [
+        "intent"
+      ],
+      "loop": false,
+      "seconds": null,
+      "warningTicks": null,
+      "clock": "Existing aim and lock states",
+      "placement": "Use the existing per-enemy intent anchor in the bar table.",
+      "units": [
+        "livonian.levy",
+        "livonian.spear",
+        "livonian.bow",
+        "livonian.shield",
+        "livonian.knight",
+        "livonian.banner",
+        "livonian.priest",
+        "livonian.marshal",
+        "livonian.master",
+        "teutonic.levy",
+        "teutonic.spear",
+        "teutonic.bow",
+        "teutonic.shield",
+        "teutonic.knight",
+        "teutonic.banner",
+        "teutonic.priest",
+        "teutonic.marshal",
+        "teutonic.master",
+        "night.wraith",
+        "night.vele",
+        "night.kaukas",
+        "night.zaltys",
+        "plague.sheet",
+        "plague.grain"
+      ],
+      "notes": "Cell 0 is an open bud while preparing. Cell 1 closes at the existing lock threshold. Hide on release or cancellation. Keep one small mark per attacker.",
+      "states": [
+        "aiming",
+        "locked"
+      ]
+    }
+  ]
+}

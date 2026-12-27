@@ -1,0 +1,42 @@
+{
+  "order": "A-003",
+  "base": "e623dc003605ccd9222011d43026fe9553abf082",
+  "status": "PROPOSED",
+  "part": "Blackthorn B • native-scale review",
+  "source": "art/source/A-003/Blackthorn/manifest.json",
+  "items": [
+    {
+      "file": "Warnings.png",
+      "subject": "Blackthorn B • enemy warnings",
+      "view": "Animated board with daylight and night crops at 1×",
+      "format": "APNG",
+      "frames": 8,
+      "loop": true,
+      "seconds": 2.32,
+      "notes": "Attack preparations are slowed and synchronised for review. The two Nightmare marks show the same warning alone and under Ragana.",
+      "size": [
+        1280,
+        1278
+      ],
+      "sha256": "197e33ba8a301bce8e6c3d2cc8ff6af615b1575a9c2f7f3682801051515b6b7a",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Staged with project sprites, effects and terrain. No capture from a playable build."
+    },
+    {
+      "file": "Crowd.png",
+      "subject": "Butautas in heavy rain",
+      "view": "Staged 1280 × 720 fight with 160 enemies, drops and overlapping supports",
+      "format": "PNG",
+      "notes": "The hero and intent cues remain visible. At peak density bodies and effects cover much of the ground, especially near the hero. Large persistent arcs belong to guarding and rallying. Recheck in motion after integration.",
+      "size": [
+        1280,
+        720
+      ],
+      "sha256": "c01710f35a97dc310970f2c6afa04bcddab9d6f3388d747bf1373b5345fb4c7a",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Staged with project sprites, effects and terrain. No capture from a playable build."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "order": "A-004",
+  "part": "Dust-02",
+  "status": "PROPOSED",
+  "base": "b6b7ef96250d273b2e8d327e47675243ee91224d",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "direction": "Dry earth lifts briefly at the feet. Keep the copper thorns and the way out clear.",
+  "layout": "Straight-alpha RGBA PNG at native resolution. Sample with nearest neighbour. The filename is relative to this manifest. The foot anchor is measured from the top left of each cell.",
+  "handoff": [
+    "Use this sheet in place of the first A-004 dust only. Choose one row per puff and play left to right once. Frames and seconds are per row. Both ninth cells are empty.",
+    "Reviewed at native size over Playtest 05 ground and the Blackthorn-02 master warning. The comparisons are staged. Visibility in the running game still needs review."
+  ],
+  "items": [
+    {
+      "file": "dust.png",
+      "subject": "Earth dust",
+      "view": "Low puff with two directions of drift, one variation per row.",
+      "status": "PROPOSED",
+      "replaces": "art/source/A-004/dust.png",
+      "size": [
+        576,
+        96
+      ],
+      "cell": [
+        64,
+        48
+      ],
+      "anchor": [
+        32,
+        40
+      ],
+      "columns": 9,
+      "rows": 2,
+      "rowNames": [
+        "drift right",
+        "drift left"
+      ],
+      "frames": 9,
+      "framesPerRow": 9,
+      "seconds": 0.45,
+      "loop": false,
+      "fps": 20,
+      "prompt": null,
+      "method": "Code-drawn pixel animation using the original A-004 motion and pixel positions. Repainted the fine earth, lower edge and flying clods separately, with opacity keyed by material and frame.",
+      "notes": "Maximum visible bounds are 34 × 14 px. In frames 2–5 the body uses alpha 90–114 and four denser flecks per frame use 153–176. The margins stay thinner. Frames 6–8 fade to clear in frame 9.",
+      "sha256": "658250efbe071a76d5c98c7f64a1ef7dea390b54377c14bf11c5863af49ab227"
+    }
+  ]
+}

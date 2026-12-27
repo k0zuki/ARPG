@@ -2,6 +2,12 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-28 · Claude · Proposed order A-006, hits, deaths and damage effects
+
+- The director asked for blood, burning and other effects for all kinds of damage. **Proposed** in `art/ORDER.md` together with poses for being hit and dying. It begins with a sample in two parts, and only when the director hands it on.
+- **Checked against the rules in the code:** six kinds of damage. Being hit does not interrupt an attack. A green puddle would look like the plague's, so poison leaves none.
+- Nothing is drawn, programmed or tested.
+
 ## 2026-12-28 · Claude · Order A-005, the footman who looks behind him
 
 - The director said yes to scarier nights. The picture for it is ordered in `art/ORDER.md`: when a spirit comes close, the nearest footman looks back and draws his weapon in. For playtest 07.

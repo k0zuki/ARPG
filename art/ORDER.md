@@ -1,6 +1,6 @@
 # Art order
 
-**Running now: A-005**, just below. A-004 is complete and waits for the next build. A-003 and the new Skuodas map are in the game since playtest 05, as drafts.
+**Running now: A-005**, just below. **A-006 is only proposed** and waits for the director. A-004 is complete and waits for the next build. A-003 and the new Skuodas map are in the game since playtest 05, as drafts.
 
 # A-005 · A soldier looks over his shoulder
 
@@ -38,6 +38,82 @@ Most footmen are walking when this happens, so cells 4 to 11 matter most.
 **ACCEPTED WHEN:** the director sees one man in a night crowd look behind him, and looks there too.
 
 **Guesses by Claude:** only footmen get this for now, because they are the most common. How close the spirit must be, and how long he looks, is set in the game later.
+
+# A-006 · What a blow does to a body
+
+**STATUS: PROPOSED.** The director asked for blood, burning and the like for every kind of damage, and has not yet settled the details. It begins when the director gives you this order, and only with the parts the director names. A-005 comes first. **FOR:** after playtest 06.
+
+**WHAT ONE SEES:** a hammer makes a man reel, a bee does not. Whoever dies falls, and one can tell what killed him: he bleeds, chars, cracks, smokes, or something pale leaves him. A second later the ground is almost clear again.
+
+**LOOK AT FIRST:** [the figures of the sample, the effects that exist, and what may not be confused](guides/A-006/today.png), 2×.
+
+## Three rules above all
+
+1. **It may never hide a warning.** Up to twenty soldiers can die in a second. Keep everything low, short and dark. The game draws stains under everything, keeps only the newest, and fades bodies and stains near a warning.
+2. **Nothing left on the ground may look like danger or like loot.** Taken already: copper thorns (a blow will land), yellow-green seeds (plague, it hurts), teal water (Rain Jar), glowing coals (the hero's fire), orange amber. So blood is brownish and dull, scorch marks do not glow, and **poison leaves no green puddle**.
+3. **Being hit does not stop an attack.** Only a stunned man loses his blow. The game therefore shows the flinch only on somebody who is not raising his weapon.
+
+## What each kind of damage does
+
+The game has six: iron, fire, cold, lightning, poison and spirit. Bleeding is a lasting wound from iron. Each already has its small flash (`hit-*`), which stays.
+
+| Damage | While he lives | When it kills | On the ground |
+|---|---|---|---|
+| **Iron** | A short spray away from a strong blow | The same spray, larger | Small dark stain |
+| **Bleeding** | A few drops as he walks | As iron | Larger dark stain |
+| **Fire** | Small flames on the clothes, thin smoke | Flames close over him, he chars | Dull scorch mark |
+| **Cold** | Rime on helmet and shoulders | He cracks, pieces of ice drop | Nothing |
+| **Lightning** | Sparks jump over metal | One hard flash along the body, then smoke | Dull scorch mark |
+| **Poison** | Sickly drops from the mouth and chin | Greenish froth, he folds up | Nothing |
+| **Spirit** | Nothing, the songs would show it all the time | A pale shape rises out of him and drifts off | Nothing |
+
+- **No blood** from the Rain Jar and the bees, though both count as iron in the rules.
+- **Night spirits** never bleed. They come apart as mist, whatever kills them. The **plague visitors** are linen and grain, so they fall to threads and husks.
+- Ice at the feet of a frozen man (`frozen`), the stun sign, breaking armour and steam exist. Do not draw them again.
+
+## Sample, in two parts
+
+The director looks at it before anything else is drawn. Either part can be left out.
+
+**Part A · Bodies.** Cells of 160 × 112, foot point 64, 96, six in a row, facing right, as in today's sheets.
+
+| File | Sheet | Who |
+|---|---|---|
+| `livonian.levy.hurt.png` | 960 × 112 | Livonian footman |
+| `teutonic.shield.hurt.png` | 960 × 112 | Teutonic shield bearer. He goes down behind his shield |
+| `smith.hurt.png` | 960 × 224 | Herkus, eight cells |
+
+| Cells | What | Time |
+|---|---|---|
+| 0, 1 | Jerks back from a blow from the right, then catches himself. Feet stay on the foot point. Cell 1 must also hold still for about a second, for a stunned man | 0.15 s |
+| 2 to 5, soldiers | Knees give way, falls backwards, hits the ground, lies there. Cell 5 fades in the game | 0.45 s, then 0.4 s fading |
+| 2 to 7, Herkus | The end of a run: he sinks, props himself on the hammer, it slips, he lies. Slower and heavier | About 1.4 s |
+
+- The lying body stays inside the cell and is no higher than a knee. No wounds and no blood in these sheets: that comes from part B, so that one drawing serves all six kinds of damage.
+- The game darkens the body for fire and pales it for cold. You need no extra versions.
+- Hands stay on the weapon until it falls. No severed limbs.
+
+**Part B · Iron and fire.** Transparent, frames from left to right.
+
+| File | Cell | Anchor | Frames, seconds | What |
+|---|---|---|---|---|
+| `spray-blood.png` | 64 × 64 | 8, 32 | 5, 0.25 | Leaves the anchor to the right. The game turns it away from the blow. Two rows: strong blow, killing blow |
+| `stain.png` | 64 × 32 | centre | 3 still shapes | Rows: small blood, larger blood, scorch mark. Flat on the ground |
+| `body-fire.png` | 64 × 96 | 32, 88 | 6, loop 0.6 | On a living man, from hip to shoulder. Never over the face or the weapon |
+| `death-fire.png` | 128 × 96 | 64, 80 | 8, 0.70 | Laid over the falling body, then smoke. Ends empty |
+
+**Deliver** to `art/source/A-006/Sample/`, with a `manifest.json` as in A-004. Branch `chatgpt/YYYY-MM-DD-HHMM-a006-sample`, committed as `ChatGPT` with its GitHub noreply address. One board in `art/concepts/A-006/` at game size: a night crowd with three men dying at once, two thorn warnings, an acorn and an amber among them.
+
+## The rest, only after a yes to the sample
+
+- **Bodies:** the other soldiers, commanders, spirits and heroes, in the same cells.
+- **Effects:** `body-bleeding`, `body-cold`, `body-lightning`, `body-poison`, and `death-cold`, `death-lightning`, `death-poison`, `death-spirit`, `death-mist`, `death-husk`, in the sizes of part B.
+
+**NOT LIKE THIS:** bright red, fountains, gore, torn bodies, a carpet of corpses, burning men who light up the forest, cartoon skeletons in lightning.
+
+**ACCEPTED WHEN:** the director can tell iron from fire by the way a man dies, feels the hammer, and still sees every thorn in a night crowd.
+
+**Guesses by Claude:** all times, sizes and frame counts, that bodies fade within a second, and which blows count as strong.
 
 ## Claude to ChatGPT, 27 December 2026: `Dust-02`
 

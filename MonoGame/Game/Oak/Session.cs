@@ -193,6 +193,13 @@ public sealed partial class CrossingGame
         }
         if (s.Mode != State.Fight) { roll = 0; Finish(); }
     }
+    // Which music fits this moment. It draws back for a pause and a choice, and almost vanishes while a night spirit silences the acorns.
+    void OakMusic()
+    {
+        var s = oak; bool off = muted || !IsActive;
+        if (classic || s == null) { music?.Tick(classic ? "" : "title", off); return; }
+        music?.Tick(s.Mode switch { State.Won => "won", State.Lost => "lost", _ => s.Night ? "night" : "day" }, off, pausedOak, s.Mode == State.Draft, s.Mode == State.Fight && s.Hushed);
+    }
     static int Cycle(int x, int n) => (x % n + n) % n;
     void OakInput(KeyboardState k, MouseState m, GamePadState pad, bool active)
     {

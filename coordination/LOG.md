@@ -2,6 +2,14 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-28 · Claude · Music
+
+- The director chose seven of 17 free recordings by ear. **Decision 77.** All are under Creative Commons Attribution 4.0, with their authors in [`THIRD-PARTY.txt`](../MonoGame/THIRD-PARTY.txt). The title screen names the piece that is playing.
+- **How it plays:** one piece at a time. At nightfall and at dawn the old one fades out and the new one fades in. The two day pieces take turns, and so do the two title pieces. M silences it with everything else.
+- **Claude's choices:** *Heavy Heart* after a victory and *Night Vigil* after a defeat. Half as loud in a pause, a little quieter at a choice of cards, and almost gone while a night spirit silences the acorns (76). The numbers are in `Game/Assets/Music/music.json`.
+- **Files:** `Game/Music.cs`, `Tools/music.py`, 25 MB in `Game/Assets/Music/`. The downloaded originals (about 70 MB) are not in the repository. The tool downloads them again from their authors.
+- **Not built, not run.** Claude cannot hear. Only length and loudness were measured. To be heard in play: whether the warnings still come through, and whether the pause between two pieces feels right.
+
 ## 2026-12-28 · Claude · Five ideas and a stronger holy fire, programmed
 
 - The director agreed to all five choices from the round table and to two more ideas. **Decisions 70 to 76.** All are programmed on top of the three changes after playtest 05 (66 to 68).

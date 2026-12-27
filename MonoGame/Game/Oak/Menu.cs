@@ -34,6 +34,8 @@ public sealed partial class CrossingGame
         Label("Žemaitija   /   1259", 55, 38, Gold);
         Text("VELNIO NEŠTI", 51, 100, 5, Paper, 0, 3);
         Rule(56, 154, 491);
+        // The licence of the music asks for this credit. All pieces are listed in THIRD-PARTY.txt.
+        if (music?.Playing is { } piece) Text($"Music    {piece.Name}    ·    {piece.By}    ·    CC BY 4.0", 1024, 44, 0, Fog, 2);
         Button(new(1048, 23, 195, 43), "C    OLD CROSSING");
         Button(new(1048, 76, 195, 43), "J    FIELD GUIDE");
         var pactBtn = new Rectangle(1048, 129, 195, 53);

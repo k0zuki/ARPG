@@ -26,6 +26,7 @@
 | **Curses** | *Staring Match* for Evil Eye, *Bad News Travels* for Omens | 74 |
 | **Holy fire** | *Guest Right*, and three that you have not seen yet, below | 75 |
 | **Night** | The acorns fall silent when a spirit comes close | 76 |
+| **Music** | Your seven pieces: title, day, night and after the fight | 77 |
 
 **New supports for the holy fire, Claude's proposals:**
 

@@ -15,6 +15,7 @@ public sealed partial class CrossingGame : Game
     RenderTarget2D ground = null!, frame = null!;
     Dictionary<string, int[]>[] chars = null!;
     Audio audio = null!;
+    Music? music;
     KeyboardState oldKeys;
     MouseState oldMouse;
     GamePadState oldPad;
@@ -73,12 +74,14 @@ public sealed partial class CrossingGame : Game
         ground = new(GraphicsDevice, 640, 360); frame = new(GraphicsDevice, 1280, 720, false, SurfaceFormat.Color, DepthFormat.None, 0, RenderTargetUsage.PreserveContents);
         audio = new Audio(Asset);
         if (!audio.Enabled) muted = true;
+        // Pictures, checks and the old crossing are made without music.
+        if (audio.Enabled && capture == null && args.FirstOrDefault() is not ("--oak-check" or "--check-input")) music = new Music(Asset);
         if (!classic) LoadOak();
     }
     protected override void UnloadContent()
     {
         UnloadOak();
-        reelAudio?.Dispose(); reelVideo?.Dispose(); audio?.Dispose(); ground?.Dispose(); frame?.Dispose(); cast?.Dispose(); ferry?.Dispose(); wood?.Dispose(); font?.Dispose();
+        reelAudio?.Dispose(); reelVideo?.Dispose(); music?.Dispose(); audio?.Dispose(); ground?.Dispose(); frame?.Dispose(); cast?.Dispose(); ferry?.Dispose(); wood?.Dispose(); font?.Dispose();
         pixel?.Dispose(); halo?.Dispose(); vignette?.Dispose(); batch?.Dispose();
     }
     void StartTrial(int id)
@@ -102,11 +105,13 @@ public sealed partial class CrossingGame : Game
             if (capture != null) return;
             if (args.FirstOrDefault() == "--oak-check") { OakTest(); Exit(); return; }
             OakInput(Keyboard.GetState(), Mouse.GetState(), GamePad.GetState(PlayerIndex.One), IsActive);
+            OakMusic();
             base.Update(gameTime); return;
         }
         if (capture != null) { if (args[0] == "--reel") ReelStep(); else SnapshotStep(); return; }
         if (args.Length > 0 && args[0] == "--check-input") { CheckInput(); Exit(); return; }
         ApplyInput(Keyboard.GetState(), Mouse.GetState(), GamePad.GetState(PlayerIndex.One), IsActive);
+        music?.Tick("", muted || !IsActive);
         base.Update(gameTime);
     }
     void ApplyInput(KeyboardState k, MouseState mouse, GamePadState pad, bool active)

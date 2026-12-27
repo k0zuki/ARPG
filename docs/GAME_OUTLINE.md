@@ -126,7 +126,7 @@ Pixel-style figures in the fight, realistic illustrations with a comic influence
 | Enemies | All ranks of four factions, few poses | The same |
 | Weapons, supports, effects | Complete for today's 12 weapons and 42 supports. Six new supports have no icons yet | Final look |
 | Maps | 1 forest | Other regions |
-| Sound | 42 sound effects chosen by the director. Temporary voices and ambience | Real singing, music, voices |
+| Sound | 42 sound effects and seven pieces of music chosen by the director. Temporary voices and ambience | Real singing, voices |
 
 ## 11. Next to other games
 

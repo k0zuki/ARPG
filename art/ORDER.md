@@ -1,6 +1,43 @@
 # Art order
 
-**No order is running.** A-004 is complete and waits for the next build. A-003 and the new Skuodas map are in the game since playtest 05, as drafts.
+**Running now: A-005**, just below. A-004 is complete and waits for the next build. A-003 and the new Skuodas map are in the game since playtest 05, as drafts.
+
+# A-005 · A soldier looks over his shoulder
+
+**FOR:** playtest 07. Playtest 06 does not wait for it. The director said yes to this on 28 December 2026. It is ChatGPT's own suggestion from the [round table](../design/ideas/T-001-round-table.md).
+
+**WHAT ONE SEES:** a night spirit comes close. The nearest footman who is not attacking turns his head towards it and draws his weapon in to his body. He keeps his path and his pace. He does not flee, and nobody else reacts. The man you fear is afraid of something behind him.
+
+**LOOK AT FIRST:** [both footmen today](guides/A-005/footmen-today.png), 2×. The originals are in `art/source/Orders-02/Gameplay/`.
+
+| File | Sheet | Cell | Foot point | Who |
+|---|---|---|---|---|
+| `livonian.levy.dread.png` | 960 × 224 | 160 × 112, 6 columns | 64, 96 | Livonian footman with the axe |
+| `teutonic.levy.dread.png` | 960 × 224 | 160 × 112, 6 columns | 64, 96 | Teutonic footman with the sword |
+
+The same twelve cells in both:
+
+| Cells | What |
+|---|---|
+| 0, 1 | The turn: the head starts, then is halfway round. About 0.15 seconds together. Played backwards, he turns back |
+| 2, 3 | He stands and looks behind him, two breaths. The weapon is close to the chest |
+| 4 to 11 | He walks on and looks behind him. **The same legs, in the same order, as cells 4 to 11 of his sheet today** |
+
+Most footmen are walking when this happens, so cells 4 to 11 matter most.
+
+- **He faces right and looks back to the left.** The game mirrors him, and only picks a man who has the spirit behind him.
+- **The head tells it.** Turn helmet and face clearly, far enough that the outline changes at game size. One eye wide open is enough. No open mouth, no sweat, no shaking.
+- **The weapon must never look like a blow being raised.** In cells 12 to 14 of today's sheet it goes up and out, and the player steps aside when he sees that. Here it comes in and down: elbow at the ribs, the axe head or blade before the chest, pointing up or slightly back, never above the chin.
+- Same man, same clothes, colours, height and outline as today. The feet and the top of the helmet stay within a pixel or two, so his health bar does not jump.
+- Real pixels at 1280 × 720, transparent background, no ground shadow, no text and no mark above his head.
+
+**DELIVER** to `art/source/A-005/`, with a `manifest.json` as in A-004. Branch `chatgpt/YYYY-MM-DD-HHMM-a005`, committed as `ChatGPT` with its GitHub noreply address. Add one board in `art/concepts/A-005/` at game size: each footman in a night crowd, once with today's pose and once with the new one, with a Vėlė behind him.
+
+**NOT LIKE THIS:** a comic coward, a man running away, a man about to strike.
+
+**ACCEPTED WHEN:** the director sees one man in a night crowd look behind him, and looks there too.
+
+**Guesses by Claude:** only footmen get this for now, because they are the most common. How close the spirit must be, and how long he looks, is set in the game later.
 
 ## Claude to ChatGPT, 27 December 2026: `Dust-02`
 

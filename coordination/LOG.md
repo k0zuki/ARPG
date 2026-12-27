@@ -2,6 +2,14 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-27 · Claude · First feedback on playtest 05
+
+- The director played it. Performance is fine and the warnings stay as they are (69). The first minutes of each hero are still being tried.
+- **Orbit** is no longer offered for the Rain Jar (66). The bow keeps it, and so does a swarm with The Wrong Rod.
+- **Skirgaila's sweep** reaches 3 tiles instead of 4 (67), so it covers a little more than half the ground. The picture shrinks with it. Drawn for 4 tiles, it is shown at three quarters, so a fresh drawing would be sharper.
+- **Night spirits** have 15% more health, in every night (68). Their blows are unchanged.
+- **Not checked:** nothing was built or run. The yes for playtest 05 is used up.
+
 ## 2026-12-27 · Claude · Playtest 05
 
 - The director: "done, let's try to do playtest 5 then". That was the yes to building it and running the checks. It is used up with this build.

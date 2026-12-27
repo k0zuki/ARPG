@@ -32,7 +32,7 @@
       ],
       "power": 85,
       "seconds": 1.6,
-      "effect": "Face the densest pack within 4 tiles. Sweep 160°, shove 3 tiles. A wall or body collision inflicts 40 physical per mass and 60 stagger.",
+      "effect": "Face the densest pack within 3 tiles. Sweep 160°, shove 3 tiles. A wall or body collision inflicts 40 physical per mass and 60 stagger.",
       "stagger": 0
     },
     {
@@ -253,7 +253,7 @@
       "id": "orbit",
       "name": "Orbit",
       "fit": [
-        "projectile"
+        "projectile+sharp"
       ],
       "needs": [],
       "gives": [],

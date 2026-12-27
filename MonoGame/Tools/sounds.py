@@ -192,6 +192,10 @@ def crackle():
     return click(.03, rng.uniform(700, 2000), rng.uniform(3000, 8000), rng.uniform(.001, .004))
 
 
+def rustle(seconds, count=26):
+    return scatter(seconds, count, lambda: click(.04, rng.uniform(900, 2200), rng.uniform(3000, 6500), rng.uniform(.003, .009)), 1.3)
+
+
 def saw(pitch, top=24):
     phase = 2 * np.pi * np.cumsum(pitch) / RATE
     return sum(np.sin(k * phase) / k for k in range(1, top))
@@ -228,9 +232,8 @@ def sweep():
 
 
 def spear():
-    return room(mix((0, .8, air(.17, [900, 2400, 1700], .6) * swell(.17, .09, 1.6)),
-                    (.085, 1, drive(thump(.18, about(260), about(110), .028), 1.8)),
-                    (.085, .35, click(.06, 1200, 5200, .006))), .1)
+    return room(mix((0, .5, air(.1, [1500, 3400], .45) * swell(.1, .07, 1.8)), (.06, 1, wood(.1, about(520), .012)),
+                    (.06, .7, click(.09, 900, 4500, .014))), .07)
 
 
 def fork():
@@ -240,9 +243,8 @@ def fork():
 
 
 def bow():
-    string = pluck(.32, about(128, .04), .965) * fade(.32, .06)
-    return room(mix((0, 1, string), (0, .6, wood(.1, about(410), .012)),
-                    (.012, .55, air(.24, [2600, 1900, 1100], .6) * swell(.24, .05, 1.6))), .1)
+    return room(mix((0, .8, click(.04, 700, 4000, .005)), (0, .5, wood(.06, about(640), .008)),
+                    (.01, .8, air(.34, [1700, 3100, 2300, 1500], .28) * swell(.34, .07, 1.3))), .1)
 
 
 def crossbow():
@@ -292,7 +294,7 @@ def drum():
 
 
 def crossing():
-    return room(mix((0, 1, bell(.8, 587.3, .13)), (.05, .8, bell(.8, 880, .11))), .25, .8)
+    return room(chord(.8, [440, 659.3], .992, .05), .25, .8)
 
 
 def iron_hit():
@@ -301,20 +303,16 @@ def iron_hit():
 
 
 def armour_break():
-    bits = scatter(.38, 8, lambda: iron(.2, rng.uniform(900, 2100), .025, 6), 1.5)
-    return room(mix((0, 1, iron(.7, about(420), .08)), (0, .7, click(.09, 900, 6000, .012)),
-                    (0, .8, drive(thump(.25, 230, 95, .04), 1.8)), (.05, .5, bits)), .18)
+    return room(mix((0, 1, wood(.16, about(290), .025)), (0, .9, scatter(.13, 12, crackle, 1.2)), (.02, .6, iron(.4, about(330), .05, 6))), .14)
 
 
 def wall_crash():
-    rocks = scatter(.35, 9, lambda: wood(.08, rng.uniform(260, 700), .012), 1.5)
-    return room(mix((0, 1, drive(thump(.5, 180, 52, .08), 2.6)), (0, .6, iron(.35, 380, .04)),
-                    (0, .6, click(.2, 100, 1800, .03)), (.04, .5, rocks)), .22, .8)
+    rubble = scatter(.5, 20, lambda: click(.05, rng.uniform(250, 700), rng.uniform(1500, 3500), rng.uniform(.004, .012)), 1.6)
+    return room(mix((0, 1, band(noise(.3), 130, 1500) * fade(.3, .035)), (0, .6, wood(.14, about(170), .025)), (.03, .8, rubble)), .15)
 
 
 def fall():
-    return mix((0, 1, thump(.2, about(150), about(78), .03)), (0, .8, band(noise(.18), 200, 1300) * fade(.18, .025)),
-               (.06, .3, thump(.14, 130, 82, .02)))
+    return mix((0, 1, wood(.08, about(260), .012)), (0, .4, click(.04, 300, 1500, .006)))
 
 
 def lightning():
@@ -360,9 +358,7 @@ def bread():
 
 
 def box_break():
-    planks = scatter(.24, 8, lambda: wood(.12, rng.uniform(300, 900), .017), 1.7)
-    return room(mix((0, 1, wood(.2, about(230), .03)), (0, .6, click(.1, 400, 4500, .012)),
-                    (0, .7, thump(.2, 200, 90, .03)), (.015, .8, planks)), .13)
+    return room(mix((0, .8, scatter(.3, 34, crackle, 1.5)), (0, .7, wood(.08, about(700), .01)), (.02, .5, rustle(.22, 14))), .08)
 
 
 def rake():
@@ -385,20 +381,19 @@ def choose():
 
 
 def heal():
-    t = clock(.8)
-    warm = sum(np.sin(2 * np.pi * f * t) * a for f, a in ((293.7, 1), (440, .7), (587.3, .5), (880, .2)))
-    return room(warm * swell(.8, .22, 1.3), .25, .8)
+    return room(ring(.9, [(587.3, 1, .13), (1174.7, .3, .08), (880, .4, .1)], .006), .3, .8)
 
 
 def hurt():
-    return room(mix((0, 1, drive(thump(.35, about(240), about(88), .045), 2.8)),
-                    (0, .9, band(noise(.2), 250, 2000) * fade(.2, .025)),
-                    (0, .3, ring(.2, [(311, 1, .03), (329, 1, .03)]))), .1)
+    t = clock(.45)
+    sink = np.sin(2 * np.pi * np.cumsum(np.interp(t, [0, .45], [330, 165])) / RATE) * fade(.45, .09, .004)
+    return room(mix((0, 1, wood(.14, about(190), .025)), (0, .6, band(noise(.1), 200, 1300) * fade(.1, .014)), (.01, .55, sink)), .1)
 
 
 def dash():
-    return mix((0, 1, air(.26, [420, 1300, 700], .7) * swell(.26, .08, 1.6)),
-               (0, .35, band(noise(.1), 150, 900) * fade(.1, .02)))
+    t = clock(.3)
+    flap = .45 + .55 * np.abs(np.sin(2 * np.pi * 17 * t))
+    return air(.3, [380, 800, 500], .8) * swell(.3, .08, 1.3) * flap
 
 
 def heartbeat():
@@ -411,12 +406,13 @@ def marshal():
 
 
 def orders():
-    return room(horn(.6, [(0, 220)], .9), .25, .9, 2600)
+    return room(mix((0, 1, bell(.9, 698.5, .12)), (.16, .8, bell(.9, 698.5, .12))), .22, .9)
 
 
 def charge():
-    steps = [(i * .125, .55 + .06 * i, mix((0, 1, thump(.12, 170, 80, .018)), (0, .5, iron(.09, about(1500, .2), .01, 5)))) for i in range(8)]
-    return room(mix(*steps, (0, .55, air(1.05, [180, 320, 700], .6) * swell(1.05, .95, 1.8))), .15)
+    t = clock(.85)
+    scrape = air(.85, [1500, 2100, 3900], .3) * (.6 + .4 * np.sign(np.sin(2 * np.pi * 46 * t))) * swell(.85, .74, 1.2)
+    return room(mix((0, .8, scrape), (.72, 1, iron(.6, 1480, .08, 7))), .2, .8)
 
 
 def spirits_near():
@@ -430,10 +426,8 @@ def spirits_near():
 
 
 def spirit_strike():
-    suck = air(.28, [2400, 500], .5) * swell(.28, .25, 2.2)
-    boom = drive(thump(.8, 190, 55, .12), 3.2)
-    return room(mix((0, .45, suck), (.26, 1, boom), (.26, .8, click(.25, 150, 2000, .035)),
-                    (.28, .55, air(.7, [900, 450, 220], .5) * fade(.7, .12, .02))), .35, 1.3)
+    return room(mix((0, .9, air(.42, [3600, 1500, 500], .4) * swell(.42, .3, 1.8)), (.3, 1, band(noise(.35), 250, 2600) * fade(.35, .04)),
+                    (.3, .5, ring(.5, [(1244.5, 1, .07), (1318.5, 1, .07), (1864.7, .5, .05)]))), .35, 1.1)
 
 
 def begin():
@@ -464,13 +458,18 @@ SOUNDS = {
     "acorn": (acorn, -9, 3, .045), "amber": (amber, -5, 2, .06), "bread": (bread, -4, 1, .1),
     "box-break": (box_break, -1, 2, .05), "rake": (rake, -3, 1, .5), "weapon-found": (weapon_found, -1, 1, .3),
     "level-up": (level_up, 0, 1, .3), "choose": (choose, -4, 1, .05), "heal": (heal, -9, 1, .4),
-    "hurt": (hurt, 3, 2, .1), "dash": (dash, -5, 2, .05), "heartbeat": (heartbeat, -1, 1, .8),
+    "hurt": (hurt, 3, 2, .1), "dash": (dash, -5, 2, .05), "heartbeat": (heartbeat, -1, 1, 1),
     "marshal": (marshal, 3, 1, 2), "orders": (orders, -2, 1, .6), "charge": (charge, 0, 1, .4),
     "spirits-near": (spirits_near, 2, 1, 3), "spirit-strike": (spirit_strike, 4, 2, .12),
     "crossbow": (crossbow, -4, 2, .06),
     "begin": (begin, 2, 1, 1), "victory": (victory, 2, 1, 1), "defeat": (defeat, 2, 1, 1),
 }
+# Take 1 of these is exactly the version that the director picked on 27 December 2026.
+PICKED = {"spear": "A", "bow": "B", "crossing": "A", "armour-break": "C", "wall-crash": "A", "fall": "C", "box-break": "B",
+          "hurt": "C", "dash": "A", "heal": "B", "orders": "C", "charge": "C", "spirit-strike": "A"}
 HAMMER = .50  # playing volume of the hammer. Every other volume follows from its loudness
+
+LOW_HEALTH = .25  # the heartbeat starts below this share of full health
 
 
 def loudness(x):
@@ -503,7 +502,7 @@ def build():
     for name, (make, _, takes, _) in SOUNDS.items():
         made[name] = []
         for take in range(takes):
-            rng = np.random.default_rng(zlib.crc32(f"{name}-{take}".encode()))
+            rng = np.random.default_rng(zlib.crc32(f"{name}-{PICKED.get(name, 0) if take == 0 else take}".encode()))
             x = finish(make())
             made[name].append(x)
             with wave.open(str(OUT / f"{name}-{take + 1}.wav"), "wb") as f:
@@ -515,6 +514,7 @@ def build():
         own = np.mean([loudness(x) for x in made[name]])
         volume = HAMMER * 10 ** ((base + loud - own) / 20)
         table[name] = {"takes": takes, "volume": round(min(1, volume), 3), "gap": gap}
+    table["heartbeat"]["below"] = LOW_HEALTH
     lines = ",\n".join(f"  {json.dumps(k)}: {json.dumps(v)}" for k, v in table.items())
     (OUT / "sounds.json").write_text("{\n" + lines + "\n}\n", encoding="utf-8")
     return made, table

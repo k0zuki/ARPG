@@ -2,14 +2,33 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
-## 2026-12-27 · Claude · New sound effects, for listening
+## 2026-12-27 · Claude · 42 new sound effects
 
-- The director asked for as many new sound effects as code can make simply. There are 42, in 72 files, made by [`sounds.py`](../MonoGame/Tools/sounds.py). They are in `MonoGame/Game/Assets/Sounds/`, with their playing volumes in `sounds.json`.
-- 29 would replace a sound of today. 13 are for moments that are silent today, such as acorns, amber, level up and freezing.
-- **The game does not play them yet.** The director listens first. They then go in after pull request 15, because it changes the same moments.
-- **The director's answer, the same night:** 29 are good, among them the heartbeat at low health. 13 should change: spear, bow, crossing waves, armour break, wall crash, fall, box break, being hit, dash, healing, orders, knight's charge, night spirit's blow. Claude made three versions of each in [`sound_options.py`](../MonoGame/Tools/sound_options.py), and the director picks.
-- **Not redone:** Sutartinė, the shout, wind, rain, fire and distant thunder.
-- **Checked:** length, loudness and clipping, by measuring. **Not checked:** how they sound. Claude cannot hear them. The game was not built or run.
+- The director asked for as many new sound effects as code can make simply, and chose them on a listening page in two rounds. 29 were good at once. For 13 the director picked one of three new versions.
+- They are made by [`sounds.py`](../MonoGame/Tools/sounds.py) and lie in `MonoGame/Game/Assets/Sounds/`. Volumes, the number of takes and the shortest gap between two are in `sounds.json` there.
+- **The game now plays them.** 13 moments were silent before: a stopped blow, freezing, steam, lightning from the sky, the jar breaking, acorns, amber, bread, level up, healing, low health, victory and defeat.
+- **Claude's choices:** healing is heard from 5 points up, because lifesteal heals all the time. The heartbeat starts below a quarter of full health. 32 sounds may play at once, before 16, because the new ones ring longer.
+- **Changed on the way:** the sounds of the fight stop when a card choice opens, but the sound of the level or the find is now heard.
+- **Not replaced:** Sutartinė, the shout, wind, rain, fire, distant thunder, the click before a crossbow shot or a leader's blow, and the interrupted prayer.
+- **Checked:** length, loudness and clipping by measuring, and the grammar of the changed code. **Not checked:** nothing was built or run, and nobody has heard the sounds in a real fight.
+
+## 2026-12-27 · Claude · Second feedback on playtest 04
+
+- **Night spirits (60):** about three times their old health in the first night and five times in the second, half again as much damage, half the stagger. Fewer come at once: 8 to 10 in the second night instead of 13 to 15. Their warning is drawn during the whole wind-up, and the blow lights up the ground it strikes. They are worth more experience.
+- **Spirits spread out (63):** they come one by one over about half a minute, each from another side, instead of in one bunch.
+- **Trees and huts (61):** what stands in front of an enemy covers part of him. Health bars, marks and warnings stay on top. The hero is covered much less. A tree no longer fades because an enemy is behind it.
+- **Acorns and amber (62):** four sizes each, by value. The new drawings are in order A-003. Until they arrive, heaps of the old ones serve as stand-ins.
+- **Not checked:** nothing has been built or run. How the covering looks, and what it costs in speed in a large crowd, must be seen on a screen.
+
+## 2026-12-27 · Claude · First feedback on playtest 04
+
+- The director is still testing. His first four points are programmed (56 to 59).
+- **Rake:** on the screen, acorns start slowly and gain speed. From the edge of the screen they need about two seconds. Before, most were there in less than one.
+- **Levels:** each costs 35% more than the last instead of 25%. Level 10 to 11 costs 119 instead of 60.
+- **Cards:** a support says what it rules out, on its weapon or in the whole run. The game works it out from its rules, so a new support needs no text.
+- **Marshal:** he replaces the footman with the sword. He comes after 20 seconds and then about every minute, stronger each time. There is never more than one of him.
+- **On trial, not decided by the director:** new boxes appear out of sight. He asked whether they do. They did not.
+- **Not checked:** nothing has been built or run. New rule checks are written and wait for his yes.
 
 ## 2026-12-26 · Claude · Order A-003: new effects
 

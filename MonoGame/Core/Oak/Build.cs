@@ -14,7 +14,7 @@ public sealed class Slot(string id)
     public bool Has(string id) => Links.Contains(id);
     public float Interval => (float)(Skill.Period * (Has("heavy") ? 1.25 : 1) * (Has("after") ? 1.1 : 1) * (Has("release") ? 1.1 : 1) * (Has("haste") ? .7 : 1));
 }
-public record Option(string Kind, string Id, int Slot, string Name, string Detail, string Cost);
+public record Option(string Kind, string Id, int Slot, string Name, string Detail, string Cost, string Excludes = "");
 
 public sealed partial class Run
 {
@@ -52,7 +52,8 @@ public sealed partial class Run
         draft = new(seed ^ 12921); StartRoom();
     }
     // Compute a least fixed point after conversion. Never offer an upgrade which disables an existing link.
-    public bool Legal()
+    // With room, a weapon may hold more supports than it has places. Only Excludes asks that way.
+    public bool Legal(bool room = false)
     {
         HashSet<string> global = [], used = [];
         if (N("27") || N("28") || Is("boatman", 1)) global.Add("wet");
@@ -64,7 +65,7 @@ public sealed partial class Run
         var local = new List<(Slot slot, HashSet<string> facts, HashSet<string> tags)>();
         foreach (var s in Slots)
         {
-            if (s.Links.Count > 5) return false;
+            if (s.Links.Count > 5 && !room) return false;
             var form = Forms[s.Id];
             HashSet<string> f = [.. form.Facts], tags = [.. form.Tags], groups = [];
             foreach (string k in s.Links) if (!used.Add(k) || Links[k].Group is { Length: > 0 } g && !groups.Add(g)) return false;
@@ -97,9 +98,20 @@ public sealed partial class Run
         // Water puts out fire. One weapon never brings both.
         return active.Count == used.Count && !local.Any(x => x.facts.Contains("wet") && x.facts.Contains("burn"));
     }
-    public bool Fits(int at, string id)
+    public bool Fits(int at, string id, bool room = false)
     {
-        var s = Slots[at]; s.Links.Add(id); bool ok = Legal(); s.Links.RemoveAt(s.Links.Count - 1); return ok;
+        var s = Slots[at]; s.Links.Add(id); bool ok = Legal(room); s.Links.RemoveAt(s.Links.Count - 1); return ok;
+    }
+    // What can no longer be chosen once this support is taken. A conversion counts for the whole run, everything else for its weapon.
+    public string Excludes(int at, string id)
+    {
+        bool element = Links[id].Group == "element"; var s = Slots[at];
+        var open = B.Supports.Where(l => l.Id != id && !(element && l.Group == "element") && Fits(at, l.Id, true)).ToArray();
+        s.Links.Add(id);
+        string here = string.Join(", ", open.Where(l => !Fits(at, l.Id, true)).Select(l => l.Name));
+        s.Links.RemoveAt(s.Links.Count - 1);
+        string run = element ? string.Join(", ", B.Supports.Where(l => l.Id != id && l.Group == "element").Select(l => l.Name)) : "";
+        return (run == "" ? "" : "Rules out for this run: " + run + ". ") + (here == "" ? "" : (run == "" ? "Rules out on this weapon: " : "On this weapon: ") + here + ".");
     }
     public bool MoveLink(int from, int index, int to, bool commit)
     {
@@ -150,12 +162,12 @@ public sealed partial class Run
         }
         if ((Room > 0 || Long && Minute >= 4) && !Dressing && R.RemedyLevels.Contains(Level) && Hp <= MaxHp * R.RemedyAtPct / 100 && !path.Any(x => x.More.ContainsKey(Level)))
             Options.Add(new("heal", "", 0, "Linen dressing", "Restore 15 health. Sickness reduces the heal.", "Once per fight. Uses this choice."));
-        foreach (var q in best.OrderBy(p => p.order).DistinctBy(p => p.card.Id).Take(2 - Options.Count)) Options.Add(q.card);
+        foreach (var q in best.OrderBy(p => p.order).DistinctBy(p => p.card.Id).Take(2 - Options.Count).ToArray()) Options.Add(q.card with { Excludes = Excludes(q.card.Slot, q.card.Id) });
         foreach (var t in Training.Where(t => t.Id is "health" or "power" || Stock(t.Id) < 3)
             .OrderBy(t => draft.Next()).Take(3 - Options.Count)) Options.Add(t);
         if (Options.Count < 3) Options.Add(new("heal", "", 0, "Linen dressing", "Restore 15 health.", "Recovery"));
     }
-    // A carrier's weapon is chosen when it is picked up, so weapons already held are never offered.
+    // The marshal's weapon is chosen when it is picked up, so weapons already held are never offered.
     void Arm()
     {
         Mode = State.Draft; Options.Clear();
@@ -184,7 +196,7 @@ public sealed partial class Run
     {
         if (Mode != State.Fight || Xp < Need) return;
         Xp -= Need; Level++; Heal(R.LevelHeal); if (Level == 2) FirstChoice = Tick;
-        Deal();
+        Cue("level-up"); Deal();
     }
 }
 

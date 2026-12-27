@@ -40,7 +40,7 @@ public sealed partial class Run
         e.Curse = Tick + (360 + (N("50") ? 60 : 0)) / (Is("witch", 1) ? 2 : 1);
     }
     void Wet(Soldier e) => e.Wet = Tick + (N("25") ? 240 : 180);
-    void Steam(Soldier e) { if (e.Wet > Tick && e.Burn > Tick) { e.Wet = e.Burn = 0; Show("steam", e.P); } }
+    void Steam(Soldier e) { if (e.Wet > Tick && e.Burn > Tick) { e.Wet = e.Burn = 0; Show("steam", e.P); Cue("steam"); } }
     void Burn(Soldier e, Cast c) { e.Burn = Tick + (N("45") ? 240 : 180); e.Wound = c; }
     void Poison(Soldier e, Cast c, int n = 1)
     {
@@ -52,6 +52,7 @@ public sealed partial class Run
     {
         if (points == 0 || !e.Alive || e.Boss && e.Immune > Tick) return;
         if (e.Standard > Tick) points = Round(points * Ways.BannerStagger);
+        if (e.D.Faction == "night") points = Round(points * T.Night.Stagger);
         e.Stagger += points; e.LastForce = Tick;
         if (e.Stagger < 100) return;
         e.Stagger = 0; e.Wind = 0; e.Stunned = Tick + (e.Boss ? 120 : N("11") ? 84 : 72);
@@ -97,7 +98,7 @@ public sealed partial class Run
         if (e.Alive) return;
         Kills++; LapKills++; Spoils(e);
         if (e == Quarry) { Quarry = null; Rescue(); }
-        Show("dust", e.P, 28); Cue("drop");
+        Show("dust", e.P, 28); Cue("fall");
         deaths.Enqueue(() => OnDeath(e, c, pulse));
     }
     void OnDeath(Soldier e, Cast? c, bool pulse)
@@ -109,7 +110,7 @@ public sealed partial class Run
             for (int j = 0; j < award; j++) switch (++Auka)
                 {
                     case 10: Heal(10); break;
-                    case 25: if (Closest(P, 25) is { } z) { Show("lightning", z.P); Damage(z, 200, "lightning", c); } break;
+                    case 25: if (Closest(P, 25) is { } z) { Show("lightning", z.P); Cue("lightning-strike"); Damage(z, 200, "lightning", c); } break;
                     case 50: foreach (var w in Near(P, 18).Take(2)) { Show("shade", w.P); Damage(w, 120, "spirit", c); } break;
                     case 100: foreach (var fire in Areas.Where(a => a.Kind == "altar")) foreach (var w in Near(fire.P, fire.Radius)) Damage(w, 64, "fire", c); break;
                     case 200: Hp = Math.Max(1, Hp - Round(Hp * .2)); Show("wax", P, 45, size: 3); foreach (var w in Near(P, 9)) Damage(w, 500, "fire", c); break;
@@ -156,7 +157,7 @@ public sealed partial class Run
         e.ChargeEnd = Tick + (N("33") ? 600 : 480);
         Show("charge-" + e.Charges, e.P, 22);
         if (e.Charges < 3 || !c.Has("release")) return;
-        e.Charges = 0; Show("discharge", e.P, 32); Cue("arc");
+        e.Charges = 0; Show("discharge", e.P, 32); Cue("lightning");
         foreach (var t in Near(e.P, 3)) Damage(t, 150, "lightning", c);
     }
     void Conduct(Soldier e, Cast c)
@@ -221,7 +222,7 @@ public sealed partial class Run
         if (k == "omen" && Is("seer", 0)) mult = 0;
         if (first && has("coals")) { Burn(e, c); Areas.Add(new("coals", e.P, 2, Tick, 120, c)); Show("coals", e.P, 120); }
         int guard = k is "spear" or "fork" or "hammer" or "sweep" or "bow" or "jar" && Guards(e, c.Origin) ? e.D.Attack.FrontReductionPct : 0;
-        if (guard > 0) Show("chip", e.P + e.Face * .5f, 18);
+        if (guard > 0) { Show("chip", e.P + e.Face * .5f, 18); Cue("iron-hit"); }
         var raw = (slam ? 60 : s.Raw) * c.Power * mult;
         Damage(e, raw, type, c, guard, direct: primary && (k != "altar" || c.Victims.Add(e.Id)));
         if (Fact(k, "curse")) Curse(e);
@@ -236,8 +237,8 @@ public sealed partial class Run
             if (Is("rider", 2)) Pin(e, 60);
             Show(e.Impale > 1 ? "extra-tines" : "impale", e.P, 24);
         }
-        if (primary && God == "thunderer" && ++globalHits % 50 == 0) { Show("lightning", e.P); foreach (var z in Near(e.P, 2)) Damage(z, 200, "lightning", c); }
-        if (primary && has("thunder") && c.Slot.Count % 3 == 0 && !c.Thunder) { c.Thunder = true; Damage(e, 100, "lightning", c); Show("lightning", e.P); }
+        if (primary && God == "thunderer" && ++globalHits % 50 == 0) { Show("lightning", e.P); Cue("lightning-strike"); foreach (var z in Near(e.P, 2)) Damage(z, 200, "lightning", c); }
+        if (primary && has("thunder") && c.Slot.Count % 3 == 0 && !c.Thunder) { c.Thunder = true; Damage(e, 100, "lightning", c); Show("lightning", e.P); Cue("lightning-strike"); }
         if (first && Is("seer") && Primary % 5 == 0)
         {
             var next = Is("seer", 2) ? Near(P, 12).MaxBy(t => t.Hp) : Closest(e.P, 5, t => t != e);
@@ -247,7 +248,7 @@ public sealed partial class Run
         if (first && N("18") && melee) Fragments(e, c, 2, 30);
         if (type == "lightning") Conduct(e, c);
         if (Tag(k, "minion") && N("39") && e.Shock > Tick && !c.Charge && Slots.Any(a => a.Has("charge"))) { Charge(e, c); c.Charge = true; }
-        if (type == "cold" && e.Wet > Tick && e.CoolIce <= Tick) { e.Wet = 0; e.CoolIce = Tick + 180; if (e.Boss) Force(e, 25); else e.Ice = Tick + 60; Show("ice", e.P, 50); }
+        if (type == "cold" && e.Wet > Tick && e.CoolIce <= Tick) { e.Wet = 0; e.CoolIce = Tick + 180; if (e.Boss) Force(e, 25); else e.Ice = Tick + 60; Show("ice", e.P, 50); Cue("ice"); }
         if (has("slow")) e.Slow = Tick + 60;
         Steam(e);
         if (raw > 0) Show("hit-" + (type switch { "fire" => "fire", "lightning" => "bolt", "cold" => "frost", "spirit" => k switch { "song" => "song", "drum" => "drum", "omen" => "bone", _ => "eye" }, _ => k switch { "swarm" => "honey", "bow" => "bow", "jar" => "water", _ => "iron" } }), e.P, 18);
@@ -263,7 +264,7 @@ public sealed partial class Run
         }
         if (has("fracture") && e.Armour > 0 && e.Stunned > Tick)
         {
-            e.Armour = 0; ArmourBreaks++; Show("break", e.P); Cue("crack");
+            e.Armour = 0; ArmourBreaks++; Show("break", e.P); Cue("armour-break");
             if (Is("smith") && !c.Broken) { Shield = Is("smith", 1) ? 20 : 10; ShieldUntil = Tick + 120; }
             c.Broken = true;
             if (N("16")) { e.Bleed = Tick + 180; e.Wound = c; }

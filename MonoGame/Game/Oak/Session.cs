@@ -36,7 +36,7 @@ public sealed partial class CrossingGame
     Example Demo => Plan.Builds[example];
     Fighter Displayed => examples ? B.Heroes.Single(h => h.Id == Demo.Hero) : Chosen;
     static Rectangle HeroCard(int j) => new(52 + j * 119, 498, 106, 100);
-    static Rectangle ChoiceCard(int j) => new(73 + j * 385, 224, 364, 317);
+    static Rectangle ChoiceCard(int j) => new(73 + j * 385, 216, 364, 352);
     static readonly Rectangle MasteryCard = new(850, 446, 378, 94), PatronCard = new(850, 550, 378, 126);
     static int StepSize(Step n) => n.Kind switch { "Small" => 6, "Notable" => 10, "Crossing" => 9, "Keystone" => 15, _ => 13 };
     static Rectangle VowCard(int j) => new(82, 142 + j * 93, 470, 82);
@@ -76,7 +76,7 @@ public sealed partial class CrossingGame
         if (!repeat) seed = Random.Shared.Next(1, 9999999);
         oak = new(pick, seed, span == 1, memory.Learned, memory.Spec[pick], Plan.Blessings[memory.Patron].Id, examples ? Demo : null, span == 0);
         roll = swap = earned = 0; recorded = pausedOak = overview = inspect = false;
-        audio.Stop(); if (!muted) audio.Play("start", .36f);
+        audio.Stop(); if (!muted) audio.Cue("begin");
         Jump();
     }
     void Jump() { foreach (var tree in forest) tree.Visibility = 1; camera = Terrain.Camera(oak!.P) * 16 - new Vec(320, 180); flock.Clear(); rescued = -1000; watchAt = 1450; flyAt = 250; watchEnd = 0; ambience = new Random(oak.Seed + oak.Room); }
@@ -174,17 +174,19 @@ public sealed partial class CrossingGame
         if (s.RescueUsed && !saved) { rescued = s.Tick; rescueLeft = !s.Left; }
         var target = Vec.Clamp(s.P * 16 - new Vec(320, 199), Vec.Zero, new Vec(Map.Width * 16 - 640, Map.Height * 16 - 360));
         camera = Vec.Lerp(camera, target, .2f); AmbientStep(s);
-        if (!muted && capture == null) foreach (string sound in s.Sounds)
-            {
-                if (sound == "thunder") audio.Play("rumble", .54f);
-                else audio.Play(sound, sound switch { "hurt" => .52f, "drop" => .075f, "bolt" => .13f, _ => .25f });
-            }
-        if (!muted && capture == null && s.Tick % 4 == 0)
+        // The noise of the fight ends with the fight. What ended it is still heard: a level, a find, victory or defeat.
+        if (s.Mode != State.Fight) audio.Stop();
+        if (!muted && capture == null)
+        {
+            foreach (string sound in s.Sounds) audio.Cue(sound);
+            if (s.Mode == State.Fight && s.Hp < s.MaxHp * audio.LowHealth) audio.Cue("heartbeat");
+        }
+        if (!muted && capture == null && s.Mode == State.Fight && s.Tick % 4 == 0)
         {
             float distance = Map.Fires.Min(f => Dist(new(f[0], f[1]), s.P));
             audio.Forest(.105f + .025f * Sin(s.Tick * .006f), s.Rain ? .14f : 0, .14f * Math.Max(0, 1 - distance / 10));
         }
-        if (s.Mode != State.Fight) { audio.Stop(); roll = 0; Finish(); }
+        if (s.Mode != State.Fight) { roll = 0; Finish(); }
     }
     static int Cycle(int x, int n) => (x % n + n) % n;
     void OakInput(KeyboardState k, MouseState m, GamePadState pad, bool active)
@@ -272,7 +274,7 @@ public sealed partial class CrossingGame
             int count = s.Options.Count; roll = Cycle(roll + delta, count);
             for (int j = 0; j < count; j++) if (digit == j || At(ChoiceCard(j))) { roll = j; ok = true; }
             if (Tap(Keys.R) || At(new(493, 578, 294, 49))) { s.Reroll(); roll = 0; }
-            else if (ok) { s.Choose(roll); roll = 0; if (!muted) audio.Play("start", .27f); }
+            else if (ok) { s.Choose(roll); roll = 0; if (!muted) audio.Cue("choose"); }
             return;
         }
         if (s.Mode != State.Fight)

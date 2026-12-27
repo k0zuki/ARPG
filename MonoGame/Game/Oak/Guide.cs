@@ -37,7 +37,9 @@ public sealed partial class CrossingGame
         batch.End(); Begin();
         Label(side.Hours + "    /    " + e.Amber + " acorn XP", 60, 202, Gold);
         Text(e.Name, 57, 250, 4, Paper);
-        Text($"{e.Hp} HP    ·    {e.Armour} armour    ·    {a.Name}    {a.Raw} {a.Type}    ·    {a.Period:0.##} s", 61, 297, 1, Paper);
+        // Spirits grow with the minutes. The page shows them as they are when the run begins.
+        bool heavy = e.Faction == "night"; int hp = heavy ? Round(e.Hp * T.Night.Hp) : e.Hp, raw = heavy ? Round(a.Raw * T.Night.Hit) : a.Raw;
+        Text($"{hp} HP    ·    {e.Armour} armour    ·    {a.Name}    {raw} {a.Type}    ·    {a.Period:0.##} s", 61, 297, 1, Paper);
         Text(string.Join("     ", e.Resist.Select(q => q.Key + " " + q.Value + "%")), 61, 330, 1, Fog);
         Rule(61, 359, 656);
         Label($"Warning    /    {a.Tell:0.##} s", 61, 385, Gold);
@@ -46,7 +48,8 @@ public sealed partial class CrossingGame
             "bow" => company == 0 ? "Two bolts fan out along the pale lanes. Stay in the gap or cross both lines early." : "The chalk mantles fire a single fast bolt. Cut across the lane after the aim settles.",
             "shield" => "The bright edge of his shield stops arrows and thrusts, and most of any blow from the front. He turns slowly. A Teutonic shield shoves farther.",
             "banner" => "Everyone within seven tiles of his cloth runs faster and is harder to stagger. He keeps behind them.",
-            "levy" => "Each footman heads for his own side of you, until the circle is closed. The one with a great sword on his back and a large gold mark above him holds a choice of weapons.",
+            "levy" => "Each footman heads for his own side of you, until the circle is closed.",
+            "marshal" => "An iron mace points down a single lane. Under a large gold mark he carries a choice of weapons, and each time he returns he is stronger.",
             _ => role.Cue
         }, 61, 420, 667, 1, Paper, 24);
         Label("Counterplay", 61, 480, Green);

@@ -28,7 +28,7 @@
       28
     ],
     "firstCost": 8,
-    "costGrowth": 1.25,
+    "costGrowth": 1.35,
     "dayFirePct": 8,
     "nightSpiritPct": 8,
     "rainColdLightningPct": 10,
@@ -124,6 +124,33 @@
     "weaponChoices": 3,
     "redrawPrice": 5,
     "amberOneIn": 15,
+    "heaps": {
+      "acorn": [1, 2, 4, 8],
+      "amber": [1, 2, 5, 10]
+    },
+    "rake": {
+      "seconds": 6,
+      "edge": 23,
+      "from": 2,
+      "gain": 8,
+      "top": 16
+    },
+    "boxes": {
+      "seconds": 8,
+      "near": 6,
+      "within": 35
+    },
+    "marshal": {
+      "first": 20,
+      "every": 55,
+      "hp": 0.55,
+      "hpPerMinute": 0.2,
+      "hit": 0.65,
+      "hitPerMinute": 0.05,
+      "pace": 4.6,
+      "amber": 5,
+      "amberPerVisit": 1
+    },
     "habits": {
       "strikers": 4,
       "minutesPerStriker": 3,
@@ -148,8 +175,14 @@
     "night": {
       "every": 4,
       "group": 4,
-      "groupPerMinute": 1,
-      "quietSeconds": 6
+      "groupPerMinute": 0.5,
+      "spreadSeconds": 30,
+      "quietSeconds": 9,
+      "hp": 2.6,
+      "hpPerMinute": 0.25,
+      "hit": 1.5,
+      "hitPerMinute": 0.03,
+      "stagger": 0.5
     },
     "waves": {
       "answer": 0.6,
@@ -1260,7 +1293,7 @@
         "poison": 25
       },
       "mass": 1,
-      "amber": 2,
+      "amber": 4,
       "attack": {
         "name": "Reach",
         "type": "spirit",
@@ -1291,7 +1324,7 @@
         "poison": 20
       },
       "mass": 1,
-      "amber": 1,
+      "amber": 3,
       "attack": {
         "name": "Drifting hem",
         "type": "cold",
@@ -1317,7 +1350,7 @@
         "poison": 15
       },
       "mass": 1,
-      "amber": 1,
+      "amber": 3,
       "attack": {
         "name": "Bound",
         "type": "physical",
@@ -1343,7 +1376,7 @@
         "poison": 25
       },
       "mass": 1,
-      "amber": 2,
+      "amber": 4,
       "attack": {
         "name": "Lunge",
         "type": "physical",

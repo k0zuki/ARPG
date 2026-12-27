@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Microsoft.Xna.Framework.Audio;
 using Crossing;
 namespace Velnio;
@@ -7,6 +8,13 @@ sealed class Audio : IDisposable
     readonly Dictionary<string, SoundEffect> sounds = new();
     readonly List<SoundEffectInstance> playing = new();
     readonly Dictionary<string, SoundEffectInstance> bed = new();
+    // How a new sound is played. The table and the files are made by Tools/sounds.py.
+    record Effect(int Takes, float Volume, float Gap, float Below = 0);
+    readonly Dictionary<string, Effect> effects = new();
+    readonly Dictionary<string, (int Take, long At)> heard = new();
+    static readonly JsonSerializerOptions Loose = new() { PropertyNameCaseInsensitive = true };
+    // The heartbeat starts below this share of full health.
+    public float LowHealth => effects.TryGetValue("heartbeat", out var beat) ? beat.Below : 0;
     public Action<string, float>? Record;
     public bool Enabled { get; private set; } = true;
     public Audio(Func<string, string> path)
@@ -20,6 +28,45 @@ sealed class Audio : IDisposable
             }
         }
         catch (Exception ex) { Enabled = false; Console.Error.WriteLine("Audio unavailable: " + ex.Message); }
+        if (Enabled) Load(path);
+    }
+    // A missing or broken new sound leaves that moment silent. Everything else still plays.
+    void Load(Func<string, string> path)
+    {
+        try
+        {
+            foreach (var (id, effect) in JsonSerializer.Deserialize<Dictionary<string, Effect>>(File.ReadAllText(path(Path.Combine("Sounds", "sounds.json"))), Loose)!)
+            {
+                try
+                {
+                    for (int take = 1; take <= effect.Takes; take++)
+                    {
+                        using var f = File.OpenRead(path(Path.Combine("Sounds", $"{id}-{take}.wav")));
+                        sounds[$"{id}-{take}"] = SoundEffect.FromStream(f);
+                    }
+                    effects[id] = effect;
+                }
+                catch (Exception ex) { Console.Error.WriteLine("Sound missing: " + id + "   /   " + ex.Message); }
+            }
+        }
+        catch (Exception ex) { Console.Error.WriteLine("New sounds unavailable: " + ex.Message); }
+    }
+    // Plays a moment of the current game. Takes follow one another, and the same sound keeps a short distance to itself.
+    public void Cue(string id)
+    {
+        if (!Enabled) return;
+        if (!effects.TryGetValue(id, out var effect))
+        {
+            if (id == "thunder") Play("rumble", .54f);
+            else if (sounds.ContainsKey(id)) Play(id, id == "bolt" ? .13f : .25f);
+            return;
+        }
+        long now = Environment.TickCount64;
+        bool again = heard.TryGetValue(id, out var last);
+        if (again && now - last.At < effect.Gap * 1000) return;
+        int take = again ? last.Take % effect.Takes + 1 : 1;
+        heard[id] = (take, now);
+        Play($"{id}-{take}", effect.Volume);
     }
     public void Play(string id, float volume = .35f, float pitch = 0)
     {
@@ -30,7 +77,7 @@ sealed class Audio : IDisposable
             var p = playing[i]; if (p.State != SoundState.Stopped) continue;
             p.Dispose(); playing.RemoveAt(i);
         }
-        if (playing.Count >= 16) return;
+        if (playing.Count >= 32) return;
         var a = sounds[id].CreateInstance(); a.Volume = volume; a.Pitch = pitch; a.Play(); playing.Add(a);
     }
     public void Tick(Arena s)

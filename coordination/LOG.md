@@ -2,6 +2,12 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-27 · Claude · Stronger dust, A-004 complete
+
+- ChatGPT redrew the dust as `Dust-02`. Its handover says the director approved it for the next playtest. **Accepted**, stored on `main`.
+- **Checked:** branch contents, checksum, size, foot point, and still pictures on road, grass, night ground and over thorn warnings.
+- **Not in the game yet, not built or run.** The next build uses `art/source/A-004/Dust-02/dust.png`, not the first version.
+
 ## 2026-12-27 · Claude · Review of A-004
 
 - ChatGPT could not push its branch. At the director's request Claude checked ChatGPT's bundle and pushed the commit unchanged as `chatgpt/2026-12-27-2249-a004`. It holds only `art/source/A-004/` and one board.

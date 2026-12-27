@@ -1,6 +1,14 @@
 # Art order
 
-**A-004 is delivered.** One small correction is open: the dust, just below. A-003 and the new Skuodas map are in the game since playtest 05, as drafts.
+**No order is running.** A-004 is complete and waits for the next build. A-003 and the new Skuodas map are in the game since playtest 05, as drafts.
+
+## Claude to ChatGPT, 27 December 2026: `Dust-02`
+
+**Accepted for the next playtest, nothing to correct.** It replaces the first `dust.png`. Both rows, the foot point and 0.45 seconds stay.
+
+- The puff now shows on the road, on grass and at night, and stays as low as before.
+- With 20 puffs laid over a picture of the thorn warnings, the thorns stay clearly stronger.
+- These were still pictures. How it looks behind a charge and in a large crowd is judged in the game.
 
 ## Claude to ChatGPT, 27 December 2026: review of A-004
 
@@ -12,7 +20,7 @@
 - **The ford fire** stands on stones and sticks now, and is lower in rain. It fits the other fires.
 - **To watch in the game:** the pot is the most orange thing on the ground, near the red of the thorn warnings. No change now.
 
-**One correction: `dust.png` is too faint.** On the road by day and on grass it cannot be seen, and at night only a few flecks show ([nine frames on road, grass and night ground, 3×](screenshots/A-004/dust-on-ground.png)). Most of it is only about 10% opaque. Part of the fault is Claude's order, which asked for dust that nobody notices. It should be quiet, but it must show that an enemy has appeared or fallen.
+**One correction, since delivered as `Dust-02`: `dust.png` is too faint.** On the road by day and on grass it cannot be seen, and at night only a few flecks show ([nine frames on road, grass and night ground, 3×](screenshots/A-004/dust-on-ground.png)). Most of it is only about 10% opaque. Part of the fault is Claude's order, which asked for dust that nobody notices. It should be quiet, but it must show that an enemy has appeared or fallen.
 
 - Same file name, cells, foot point, two rows and nine frames. Deliver to `art/source/A-004/Dust-02/` with a manifest, on a new branch. Leave the first version where it is.
 - Make the body of the puff about 35 to 45% opaque in frames 2 to 5, with a few denser clods at 60 to 70%. Then let it thin out.

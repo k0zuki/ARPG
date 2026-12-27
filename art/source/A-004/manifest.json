@@ -1,0 +1,351 @@
+{
+  "order": "A-004",
+  "status": "PROPOSED",
+  "base": "14929db701ddfc250f413644f17abb5fc101d7ed",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "direction": "Weathered breakables, dark rye, low dust and a bank fire for the next Skuodas playtest. Review in motion before approval.",
+  "layout": "Asset paths are relative to this manifest. Straight alpha RGBA, native pixels, nearest neighbour. Read cells left to right, then top to bottom. Each anchor is the ground contact in pixels from the top left of one cell.",
+  "board": {
+    "file": "art/concepts/A-004/Board.png",
+    "size": [
+      1280,
+      720
+    ],
+    "sha256": "56a3a820a3b7c6fca8086955a841b2012440508c8b196b6d24c97df00c80dfb5",
+    "notes": "Native-size composites over playtest 05 captures. Herkus and Teutonic troops are shown with the single acorn and amber from Playtest-05-Polish. Both fire samples use the same bank for comparison. The lower right shows 28 puffs over warn-master. These are still previews."
+  },
+  "handoff": [
+    "Part 1. Place the whole objects and bread at their foot points. Keep shadows, proximity ring, weather and light in the game. Bread is a healing find.",
+    "Switch from the intact sprite to the break at the same world point. Play once over 0.40 seconds. Cell 0 is the first crack. Show any find from cell 3 (frame 4, 0.15 seconds). The last cell is empty. The sheets contain no loot or permanent debris.",
+    "Part 2. Choose one dust row per puff. Play its nine cells once over 0.45 seconds. Both variants are translucent. Keep the end of each row empty.",
+    "Replace fire 8 at the ford. As in Skuodas-Roads-B, draw the glow under the fire with the existing sun and rain multipliers. Keep the same 0 to 23 beat for glowGain. Add 24 to the sheet index for rain. The stones and sticks are part of both loops.",
+    "Artwork checked at native size as still composites. In the next playtest check the find appearing during the break, the visibility of warnings in repeated dust, and the ford flame at the water's edge."
+  ],
+  "items": [
+    {
+      "file": "barrel.png",
+      "subject": "Oak barrel",
+      "view": "Whole, hooped staves and a recessed lid.",
+      "status": "PROPOSED",
+      "size": [
+        64,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        56
+      ],
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "seconds": null,
+      "loop": false,
+      "prompt": null,
+      "method": "Original pixel art drawn with code. No image generation prompt was used.",
+      "notes": "31 x 34 px silhouette. Cold iron hoops curve away from the lid.",
+      "sha256": "15c9914833d63db5e08e54cba24ed3cdf5873098bbd8018718e3567a10f506c9"
+    },
+    {
+      "file": "pot.png",
+      "subject": "Clay pot",
+      "view": "Whole, flared lip and a scratched band.",
+      "status": "PROPOSED",
+      "size": [
+        64,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        56
+      ],
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "seconds": null,
+      "loop": false,
+      "prompt": null,
+      "method": "Original pixel art drawn with code. No image generation prompt was used.",
+      "notes": "31 x 30 px silhouette. Rust-red fired clay with a pale rim.",
+      "sha256": "a516dc138745261247a16845df777c262b8e5ee59d9f878cbc80254e0d13b200"
+    },
+    {
+      "file": "crate.png",
+      "subject": "Plank crate",
+      "view": "Whole, rough boards with a diagonal brace.",
+      "status": "PROPOSED",
+      "size": [
+        64,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        56
+      ],
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "seconds": null,
+      "loop": false,
+      "prompt": null,
+      "method": "Original pixel art drawn with code. No image generation prompt was used.",
+      "notes": "32 x 32 px silhouette. Unpainted timber with a light edge.",
+      "sha256": "828203c7df240090e296409643f61ed04228aa99150e451135d4944a0bf05d82"
+    },
+    {
+      "file": "barrel-break.png",
+      "subject": "Oak barrel",
+      "view": "First crack to empty ground.",
+      "status": "PROPOSED",
+      "size": [
+        768,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        72
+      ],
+      "columns": 8,
+      "rows": 1,
+      "frames": 8,
+      "seconds": 0.4,
+      "loop": false,
+      "fps": 20,
+      "prompt": null,
+      "method": "Original pixel art drawn with code. No image generation prompt was used.",
+      "notes": "The hoops spring free and the staves fall outwards.",
+      "sha256": "1bafd175b9def8124abe3812652ce1fec8bcffa594311d027e0c926e1c16c5cf"
+    },
+    {
+      "file": "pot-break.png",
+      "subject": "Clay pot",
+      "view": "First crack to empty ground.",
+      "status": "PROPOSED",
+      "size": [
+        768,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        72
+      ],
+      "columns": 8,
+      "rows": 1,
+      "frames": 8,
+      "seconds": 0.4,
+      "loop": false,
+      "fps": 20,
+      "prompt": null,
+      "method": "Original pixel art drawn with code. No image generation prompt was used.",
+      "notes": "The lip, shoulder and belly burst into clay shards.",
+      "sha256": "a2ecc6c48f28009503a40e65270adfa45fd06a279ab51373d3c4fc44c84c9716"
+    },
+    {
+      "file": "crate-break.png",
+      "subject": "Plank crate",
+      "view": "First crack to empty ground.",
+      "status": "PROPOSED",
+      "size": [
+        768,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        72
+      ],
+      "columns": 8,
+      "rows": 1,
+      "frames": 8,
+      "seconds": 0.4,
+      "loop": false,
+      "fps": 20,
+      "prompt": null,
+      "method": "Original pixel art drawn with code. No image generation prompt was used.",
+      "notes": "The brace comes loose as the planks splinter and tumble.",
+      "sha256": "9c337ff681619b2c085579854edb44a36107c62f675297453fd83c2b5af505f3"
+    },
+    {
+      "file": "bread.png",
+      "subject": "Rye loaf",
+      "view": "Single healing find.",
+      "status": "PROPOSED",
+      "size": [
+        64,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        56
+      ],
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "seconds": null,
+      "loop": false,
+      "prompt": null,
+      "method": "Original pixel art drawn with code. No image generation prompt was used.",
+      "notes": "27 x 17 px silhouette. A long dark crust with pale cuts and a matt finish.",
+      "sha256": "2e7de605806c91d804b45e2a61a184b7a10486f26e04ee4c5b510d549cc6a87a"
+    },
+    {
+      "file": "dust.png",
+      "subject": "Earth dust",
+      "view": "Two rows of nine frames, one variation per row.",
+      "status": "PROPOSED",
+      "size": [
+        576,
+        96
+      ],
+      "cell": [
+        64,
+        48
+      ],
+      "anchor": [
+        32,
+        40
+      ],
+      "columns": 9,
+      "rows": 2,
+      "frames": 9,
+      "seconds": 0.45,
+      "loop": false,
+      "fps": 20,
+      "rowNames": [
+        "drift right",
+        "drift left"
+      ],
+      "framesPerRow": 9,
+      "prompt": null,
+      "method": "Original pixel art drawn with code. No image generation prompt was used.",
+      "notes": "At most 34 px wide and 14 px high. The densest flecks reach 40 percent opacity. Frames and seconds are per row.",
+      "sha256": "54c64ffe9f2eb8d7230a756c4885c66e79ea13e963c9b5d63ad3c82ea986c42d"
+    },
+    {
+      "file": "alder-ford-fire.png",
+      "subject": "Alder Ford bank fire",
+      "view": "Low flame, coals, stones and split sticks under a thread of smoke.",
+      "status": "PROPOSED",
+      "size": [
+        432,
+        1056
+      ],
+      "cell": [
+        72,
+        132
+      ],
+      "anchor": [
+        24,
+        124
+      ],
+      "columns": 6,
+      "rows": 8,
+      "frames": 48,
+      "seconds": 2,
+      "loop": true,
+      "fps": 12,
+      "framesPerCycle": 24,
+      "cycles": [
+        "dry",
+        "rain"
+      ],
+      "prompt": null,
+      "method": "Original pixel art drawn with code. No image generation prompt was used.",
+      "notes": "Two 2-second cycles. Cells 0 to 23 are dry and cells 24 to 47 are wet. Rain lowers the flame and suppresses sparks.",
+      "sha256": "0a9c6fc478437d7c258aa20285e8464d8293c85a61714b9e0d2d22329a072dfe"
+    }
+  ],
+  "fires": [
+    {
+      "file": "alder-ford-fire.png",
+      "replacesFire": 8,
+      "oldFire": [
+        32,
+        69,
+        0.65
+      ],
+      "atPx": [
+        1024,
+        2208
+      ],
+      "glows": [
+        [
+          1024,
+          2205,
+          33,
+          24,
+          222,
+          90,
+          25,
+          0.17
+        ],
+        [
+          1024,
+          2207,
+          15,
+          13,
+          214,
+          74,
+          21,
+          0.24
+        ]
+      ],
+      "glowGain": [
+        0.754,
+        0.749,
+        0.683,
+        0.755,
+        0.814,
+        0.715,
+        0.625,
+        0.628,
+        0.644,
+        0.716,
+        0.834,
+        0.8,
+        0.664,
+        0.669,
+        0.735,
+        0.663,
+        0.604,
+        0.702,
+        0.793,
+        0.79,
+        0.774,
+        0.701,
+        0.584,
+        0.617
+      ]
+    }
+  ]
+}

@@ -1,0 +1,585 @@
+{
+  "order": "A-003",
+  "part": "Dynamic warning visibility",
+  "base": "e623dc003605ccd9222011d43026fe9553abf082",
+  "status": "PROPOSED",
+  "direction": {
+    "status": "APPROVED",
+    "notes": "A first, then B only where a soldier still covers a committed ground warning. Keep the hero, attackers and heads opaque."
+  },
+  "dependency": {
+    "commit": "596035e5c8070440cc3b68639f5c987ed2dc1073",
+    "manifest": "art/source/A-003/Blackthorn-02/manifest.json"
+  },
+  "guide": "INTEGRATION.md",
+  "reference": "art/concepts/A-003/Boards/Dynamic-Visibility/Dynamic.png",
+  "screen": [
+    1280,
+    720
+  ],
+  "ticksPerSecond": 60,
+  "encoding": {
+    "channel": "alpha",
+    "core": "Blackthorn 02 alpha > 40/255",
+    "paddingPx": 32,
+    "distancePx": "32 * (1 - alpha / 255) for a byte sample. 255 marks the core. 0 means outside.",
+    "filter": "point, no mipmaps",
+    "drawToScene": false
+  },
+  "tuning": {
+    "status": "PROPOSED",
+    "A": {
+      "riseTicks": 8,
+      "tracking": 0.34,
+      "effects": {
+        "maxCut": 0.735,
+        "innerPx": 3,
+        "outerPx": 16
+      },
+      "drops": {
+        "maxCut": 0.73,
+        "innerPx": 10,
+        "outerPx": 31
+      },
+      "bars": {
+        "maxCut": 0.69,
+        "innerPx": 8,
+        "outerPx": 24
+      },
+      "soil": {
+        "rgb": [
+          11,
+          12,
+          15
+        ],
+        "cut": [
+          0.3,
+          0.43
+        ],
+        "innerPx": 1,
+        "outerPx": 8
+      },
+      "tipGain": 0.11
+    },
+    "B": {
+      "finalTicks": 24,
+      "riseTicks": 8,
+      "maxCut": 0.73,
+      "footprintPx": [
+        4,
+        48
+      ],
+      "protectedRows": [
+        0,
+        63
+      ],
+      "bodyMask": "lower-body.png"
+    }
+  },
+  "items": [
+    {
+      "file": "field-warn-levy.png",
+      "subject": "Footman and shield bearer",
+      "view": "Ground proximity • warning only",
+      "source": "warn-levy.png",
+      "sourceSha256": "876eabb34117fef624ecd14c9192e33569f2e12cbd02bdad69f10a8bd14ef51a",
+      "cell": [
+        160,
+        224
+      ],
+      "anchor": [
+        38,
+        112
+      ],
+      "frames": 4,
+      "rows": 1,
+      "sourceCells": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "notes": "Follow source placement and clock.",
+      "size": [
+        640,
+        224
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "b23c9a9c8567f7f5e8663a28f0ec7e11558ffa04f7675b76720830e94c30e37c"
+    },
+    {
+      "file": "field-warn-banner.png",
+      "subject": "Standard bearer",
+      "view": "Ground proximity • warning only",
+      "source": "warn-banner.png",
+      "sourceSha256": "809da8a42e2da52cf5dc4d1195635a4f6c1b22b2b0b86ba8bbba1b30117cc35c",
+      "cell": [
+        160,
+        240
+      ],
+      "anchor": [
+        38,
+        120
+      ],
+      "frames": 4,
+      "rows": 1,
+      "sourceCells": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "notes": "Follow source placement and clock.",
+      "size": [
+        640,
+        240
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "62cc599006af3f4b024b4b04aa84f3d7202e707e5d9bbb05f71b6403f834ef50"
+    },
+    {
+      "file": "field-warn-knight.png",
+      "subject": "Brother knight",
+      "view": "Ground proximity • warning only",
+      "source": "warn-knight.png",
+      "sourceSha256": "33c4040040ed84c49de3f8e7634cd7ba0d09d1cde384e534d93a2ec84e042e5e",
+      "cell": [
+        224,
+        320
+      ],
+      "anchor": [
+        38,
+        160
+      ],
+      "frames": 4,
+      "rows": 1,
+      "sourceCells": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "notes": "Follow source placement and clock.",
+      "size": [
+        896,
+        320
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "4c0aeb54f3d64e5ede3857adf6c37fd2a47ffc7236008e0c853306679fc7dcc3"
+    },
+    {
+      "file": "field-warn-master.png",
+      "subject": "Grand master",
+      "view": "Ground proximity • warning only",
+      "source": "warn-master.png",
+      "sourceSha256": "2e366837c589b263c4106ce4f4cf39a7b5cc8cc9e1cb5dbf39dc23290ebbe720",
+      "cell": [
+        224,
+        352
+      ],
+      "anchor": [
+        38,
+        176
+      ],
+      "frames": 4,
+      "rows": 1,
+      "sourceCells": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "notes": "Follow source placement and clock.",
+      "size": [
+        896,
+        352
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "5fc5a460f95501c8190f8d566ab089a1e40a1aad90459ea0217902a76772b28b"
+    },
+    {
+      "file": "field-warn-spot.png",
+      "subject": "Priest and wraith",
+      "view": "Ground proximity • priest above wraith",
+      "source": "warn-spot.png",
+      "sourceSha256": "673a101ab9cca27f53b7039a57cc61bbc07a089f0a16da16eecce5f48479bf7d",
+      "cell": [
+        160,
+        160
+      ],
+      "anchor": [
+        80,
+        80
+      ],
+      "frames": 4,
+      "rows": 2,
+      "sourceCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "notes": "Row 0 priest, row 1 wraith.",
+      "size": [
+        640,
+        320
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "7aa88f9351d0dad061fa263b010d4ff061ef033985da37b9297b0f0eccbff2f6"
+    },
+    {
+      "file": "field-spear.png",
+      "subject": "Spearman thrust",
+      "view": "Ground proximity • warning only",
+      "source": "spear.png",
+      "sourceSha256": "22f6f2c3b56361090110a154726593ab77805187bae37c73cfcd41288b8c6f92",
+      "cell": [
+        210,
+        120
+      ],
+      "anchor": [
+        38,
+        60
+      ],
+      "frames": 4,
+      "rows": 1,
+      "sourceCells": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "notes": "Follow source placement and clock.",
+      "size": [
+        840,
+        120
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "b685737a5426234a8c0a900e63e2d386efdb4e0fac3672d8d70e5de11be1848b"
+    },
+    {
+      "file": "field-marshal.png",
+      "subject": "Marshal advance",
+      "view": "Ground proximity • warning only",
+      "source": "marshal.png",
+      "sourceSha256": "e6f66efba2f555d9d49f8dc9074faa1a409c009ffc36ee3430f4c01e212085ef",
+      "cell": [
+        252,
+        124
+      ],
+      "anchor": [
+        38,
+        62
+      ],
+      "frames": 4,
+      "rows": 1,
+      "sourceCells": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "notes": "Follow source placement and clock.",
+      "size": [
+        1008,
+        124
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "26bec89691da581cd9df6444040a098d076373176cd0ab15e4732fab8036dcb0"
+    },
+    {
+      "file": "field-bow.png",
+      "subject": "Crossbow lanes",
+      "view": "Ground proximity • warning only",
+      "source": "bow.png",
+      "sourceSha256": "e3ef5baec008be2806dcd11e37179738793f27db76f372a9e98501a20994c641",
+      "cell": [
+        556,
+        96
+      ],
+      "anchor": [
+        38,
+        48
+      ],
+      "frames": 4,
+      "rows": 1,
+      "sourceCells": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "notes": "Follow source placement and clock.",
+      "size": [
+        2224,
+        96
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "657f064444dcbe53f13eafc047af20a6ad35627296d997cd914f0843eb7fb175"
+    },
+    {
+      "file": "field-charge.png",
+      "subject": "Brother knight charge",
+      "view": "Ground proximity • warning only",
+      "source": "charge.png",
+      "sourceSha256": "c42bf124138bb131b199b26969992fd995596bd0e1b8557bf1faf75323bf5ebc",
+      "cell": [
+        396,
+        150
+      ],
+      "anchor": [
+        38,
+        75
+      ],
+      "frames": 4,
+      "rows": 1,
+      "sourceCells": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "notes": "Follow source placement and clock.",
+      "size": [
+        1584,
+        150
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "ba22f4f9e3f128c1d1a01fbb32072ed4a424b888904d8cf007bfb97e530da662"
+    },
+    {
+      "file": "field-vele.png",
+      "subject": "Vėlė • drifting hem",
+      "view": "Ground proximity • warning only",
+      "source": "vele.png",
+      "sourceSha256": "e678dd62d5ab401311464076f0632e6b81bfdfc0fa86fcf2fd90964249f4ca8f",
+      "cell": [
+        272,
+        272
+      ],
+      "anchor": [
+        136,
+        136
+      ],
+      "frames": 4,
+      "rows": 1,
+      "sourceCells": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "notes": "Follow source placement and clock.",
+      "size": [
+        1088,
+        272
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "04d166fc9dd2a68fcb4272029ef044d7a6cfa92a5f62215f6f9c6f0d230d809d"
+    },
+    {
+      "file": "field-kaukas.png",
+      "subject": "Kaukas • landing",
+      "view": "Ground proximity • warning only",
+      "source": "kaukas.png",
+      "sourceSha256": "65f5fd23d689ee1f74e2245b43497c2a2643fb2e51f7b441726246e1150dc571",
+      "cell": [
+        160,
+        160
+      ],
+      "anchor": [
+        80,
+        80
+      ],
+      "frames": 4,
+      "rows": 1,
+      "sourceCells": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "notes": "Follow source placement and clock.",
+      "size": [
+        640,
+        160
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "3ed514ddcdbe3ef1ffd597ad5e7d8907303a221611c5810543e2261fbfff4312"
+    },
+    {
+      "file": "field-zaltys.png",
+      "subject": "Žaltys • lunge",
+      "view": "Ground proximity • warning only",
+      "source": "zaltys.png",
+      "sourceSha256": "bc4e41e2f5ce7c9255bf13660e12c48ceb701fe0e3d19821fc4ac8977f2fd061",
+      "cell": [
+        236,
+        124
+      ],
+      "anchor": [
+        38,
+        62
+      ],
+      "frames": 4,
+      "rows": 1,
+      "sourceCells": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "notes": "Follow source placement and clock.",
+      "size": [
+        944,
+        124
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "bb135cd1d19941f643ae1f350afef6c3b9e9a15a1ac5f16adf29728643bcae30"
+    },
+    {
+      "file": "field-nightmare.png",
+      "subject": "Wraith • Nightmare echoes",
+      "view": "Ground proximity • warning only",
+      "source": "nightmare.png",
+      "sourceSha256": "262a1f3615fe4ccfeea062dd81dc0d680b46b73a439bb6c46cfb2d477f39d3f7",
+      "cell": [
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        96
+      ],
+      "frames": 8,
+      "rows": 1,
+      "sourceCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "notes": "Skip impacts 8 and 9.",
+      "size": [
+        1536,
+        192
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "ac877c82489143ba71b8355afb6c61926634499dfb5e1d4529a00d57ed5ffcb2"
+    },
+    {
+      "file": "field-plague.sheet.png",
+      "subject": "Sheet Keeper • linen strip",
+      "view": "Ground proximity • warning only",
+      "source": "plague.sheet.png",
+      "sourceSha256": "5aecd14f8d66886bf9bdbac97fb4b18e27f29ecc2ad2443a0a4077d5e508ba4c",
+      "cell": [
+        336,
+        132
+      ],
+      "anchor": [
+        168,
+        66
+      ],
+      "frames": 8,
+      "rows": 1,
+      "sourceCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "notes": "Skip active row.",
+      "size": [
+        2688,
+        132
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "9a437f60cf8f83c7109d72fe6c0db0361a90237b15167f48c23ea42d2ba687f2"
+    },
+    {
+      "file": "field-plague.grain.png",
+      "subject": "Grain Widow • seed patches",
+      "view": "Ground proximity • warning only",
+      "source": "plague.grain.png",
+      "sourceSha256": "4b5b46eb291ee946e9728c987a3d4a048af5a06c18ffc104706e6f8446ce11c9",
+      "cell": [
+        148,
+        148
+      ],
+      "anchor": [
+        74,
+        74
+      ],
+      "frames": 8,
+      "rows": 1,
+      "sourceCells": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "notes": "Skip active row.",
+      "size": [
+        1184,
+        148
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "238a21033a6891f46e9f8f34b0812e3a9d77d2f2ea3c5c8fedce5959f72d0b7f"
+    },
+    {
+      "file": "lower-body.png",
+      "subject": "Idle or walking soldier blocking a committed warning",
+      "view": "Vertical fade weight",
+      "cell": [
+        160,
+        112
+      ],
+      "anchor": [
+        64,
+        96
+      ],
+      "frames": 1,
+      "rows": 1,
+      "notes": "Sample in local frame space with the same flip as the soldier. Zero preserves full opacity. White at the feet permits the maximum cut.",
+      "size": [
+        160,
+        112
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "536812271336622d2e3ba6bad7b991447e68d24cac4bd2c0255037741fe97e97"
+    }
+  ]
+}

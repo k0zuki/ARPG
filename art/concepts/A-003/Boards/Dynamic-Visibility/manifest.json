@@ -1,0 +1,33 @@
+{
+  "order": "A-003",
+  "part": "Under the shields",
+  "base": "e623dc003605ccd9222011d43026fe9553abf082",
+  "status": "PROPOSED",
+  "direction": {
+    "status": "APPROVED",
+    "notes": "Combine the treatments from panels A and B of the crowd study dynamically."
+  },
+  "study": "99b9700d2168fe977518da8eb2800cf5c199869f",
+  "source": "art/source/A-003/CrowdVisibility/manifest.json",
+  "items": [
+    {
+      "file": "Dynamic.png",
+      "subject": "Blackthorn 02 compared with dynamic A and B in night rain at Split Oak",
+      "status": "PROPOSED",
+      "view": "Two matched 616 × 395 pixel crops at 1× from 1280 × 720 scenes",
+      "size": [
+        1280,
+        606
+      ],
+      "format": "APNG",
+      "frames": 13,
+      "loop": true,
+      "seconds": 6.395,
+      "prompt": null,
+      "method": "Staged with project sprites, the Blackthorn 02 warning cells and the companion alpha masks. No game capture.",
+      "notes": "The first frame holds on the busiest moment. A forced cancellation clears all warnings, then the sequence repeats from aiming through lock. Timing slowed for review. Both views use identical weather, actors and supports. Only the right side uses A and B.",
+      "sha256": "ec47af682f4401752d17007a0a66d71dacac86722afecbf588d2a4a65c342271"
+    }
+  ],
+  "conditions": "Herkus with a cold hammer, 88 enemies, 40 drops, Raincaller, Conduction, Perkūnija and Discharge. Reset is a synthetic interruption of every pending warning, including independent patches and echoes. A normal release would clear only its own warning."
+}

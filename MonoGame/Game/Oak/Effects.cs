@@ -174,6 +174,12 @@ public sealed partial class CrossingGame
                     Line(splinter, splinter + d * 8, (j % 2 == 0 ? Sand : Bronze) * (1 - t), 4);
                 }
                 return;
+            // The pupil stops. The thorns on the ground stand still from here on.
+            case "stare":
+                Ring(p - new Vec(0, 76), 4 + 12 * (1 - t), Paper * (1 - t * .6f), .6f, 24, width: 2); Dot(p - new Vec(2, 78), Warn, 4); return;
+            // The marked stick tumbles from the dead man to the next pair of boots.
+            case "news":
+                Twig(Vec.Lerp(p, end, t) - new Vec(0, 6 + Sin(t * MathF.PI) * 46), t * 11); return;
             // The rings, the pools, the ice around a body and the signs beside the bar already show these.
             case "call" or "answer" or "beat" or "return" when Drawn("ring-song"):
             case "coals" when Drawn("coals"):

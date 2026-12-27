@@ -170,6 +170,7 @@ public sealed partial class CrossingGame
         int side = e.Face.X < 0 ? -1 : 1, x = (int)q.X, bar = (int)q.Y + spot.Bar, intent = (int)q.Y + spot.Intent, w = e.Boss ? 80 : e.Elite ? 52 : 36;
         bool warns = e.Wind > s.Tick, hurt = e.Hp < e.Max;
         if (e.Burn > s.Tick) Glow(q, 32, Warn * .65f);
+        if (e.News == 2 && e.Doom > s.Tick) Twig(q + new Vec(-16, 3), .3f);
         if (hurt || e.Elite)
         {
             Box(x - w / 2 - 2, bar - 2, w + 4, 8, Ink); Box(x - w / 2, bar, Math.Max(2, w * e.Hp / e.Max), 4, e.Elite ? Gold : Red);

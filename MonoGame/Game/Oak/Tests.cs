@@ -34,7 +34,8 @@ public sealed partial class CrossingGame
         Press(Keys.Escape); Press(); OakInput(default, default, default, false);
         Test(pausedOak, "Focus loss");
         Press(Keys.Escape); oak.Xp = oak.Need; Press(); Test(oak.Mode == State.Draft, "First level draft");
-        Press(Keys.D1); Test(oak.Mode == State.Fight && oak.Slots[0].Links.Count == 1, "Support equips");
+        Press(Keys.Tab); Test(oak?.Mode == State.Draft, "Tab does not end the run on the gift screen"); Press();
+        Press(Keys.D1); Test(oak!.Mode == State.Fight && oak.Slots[0].Links.Count == 1, "Support equips");
         Press(Keys.P); Press(Keys.R); Test(oak.Tick == 0 && oak.Level == 1, "Restart");
         oak.Amber = 7; Press(Keys.P); Press(Keys.Tab); Test(memory.Amber == 7, "Amber comes home from an abandoned run"); Press(Keys.B); Press(Keys.Enter); Test(oak.Showcase && oak.Slots.Count == 2, "Build trials");
         Console.WriteLine("Skuodas input checks passed");
@@ -129,6 +130,26 @@ public sealed partial class CrossingGame
         pick = 1; span = 2; examples = false; seed = 5001; StartOak(true);
         var s = oak!; s.Tick = second * 60; s.P = s.Nav.Reachable(Pos(site) + new Vec(0, 3)); Jump();
     }
+    // What came after the round table: 0 a broken bargain, 1 the ferryman's sign, 2 his landing, 3 his offer, 4 the row of shields and two moved omens.
+    void Crossings(int which)
+    {
+        pick = 0; span = 0; examples = false; seed = 5001; StartOak(true);
+        var s = oak!; s.Tick = 500 * 60; s.Slots.Add(new("bow")); s.Slots[1].Links.AddRange(["pierce", "volley"]); s.Amber = 55; s.WaveIndex = s.Arrivals.Length;
+        if (which == 0)
+        {
+            s = oak = new Run(0, 5001, god: "death", longFight: true) { Tick = 9000 }; s.Quarry = s.Spawn(Ranks["livonian.knight"], s.P + new Vec(9, 0)); s.RescueUntil = 9001; StepOak(Vec.Zero, false); return;
+        }
+        if (which == 4)
+        {
+            s.WaveIndex = Array.IndexOf(s.Arrivals, T.Long.Wall.Second); s.Safe = 99999; StepOak(Vec.Zero, false);
+            foreach (var e in s.Mobs) e.P = s.P + (e.P - s.P) * .4f;
+            foreach (var e in s.Mobs.Take(2)) { e.News = 2; e.Doom = s.Tick + 200; }
+            s.Show("news", s.P + new Vec(-6, 3), 32, end: s.P + new Vec(-2, 4)); s.Show("stare", s.P + new Vec(-6, -2), 40); return;
+        }
+        s.Tick--; StepOak(Vec.Zero, false);
+        if (which == 1) { for (int i = 0; i < 8; i++) StepOak(Vec.Zero, false); return; }
+        s.P = Skuodas.Run.Landing + new Vec(which == 2 ? 6 : 1, 0); Jump(); StepOak(Vec.Zero, false);
+    }
     void OakSnapshot()
     {
         void Sim(int hero, int until, bool protect = true, int demo = -1)
@@ -187,6 +208,7 @@ public sealed partial class CrossingGame
             case 39: Visit(5, 10); break;
             case 40: Visit(6, 165); break;
             case 41: Visit(0, 40); break;
+            case 42 or 43 or 44 or 45 or 46: Crossings(renderCount - 42); break;
             case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }

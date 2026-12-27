@@ -197,7 +197,9 @@
       "hpPerMinute": 0.4,
       "hit": 1.25,
       "hitPerMinute": 0.06,
-      "stagger": 0.5
+      "stagger": 0.5,
+      "hushWithin": 9,
+      "hushSeconds": 8
     },
     "waves": {
       "answer": 0.6,
@@ -260,7 +262,39 @@
           "second": 780,
           "enemy": "teutonic.master"
         }
-      ]
+      ],
+      "wall": {
+        "second": 479,
+        "front": ["teutonic.shield", "teutonic.shield", "teutonic.shield", "teutonic.shield"],
+        "behind": ["teutonic.bow"],
+        "gap": 1.4,
+        "depth": 3
+      }
+    },
+    "ferry": {
+      "from": 495,
+      "until": 660,
+      "wait": 60,
+      "price": 40,
+      "within": 90,
+      "reach": 2.2,
+      "x": 31,
+      "y": 71
+    },
+    "news": {
+      "share": 0.6667,
+      "reach": 8
+    },
+    "hearth": {
+      "guestStop": 1.2,
+      "guestCost": 1,
+      "emberLife": 0.67,
+      "emberSeconds": 3,
+      "emberRadius": 1.5,
+      "embers": 4,
+      "warmPct": 25,
+      "fedSeconds": 0.5,
+      "fedMost": 3
     },
     "arrivals": [
       0,
@@ -2179,6 +2213,60 @@
       "family": "Hearth"
     },
     {
+      "id": "guest",
+      "name": "Guest Right",
+      "fit": [
+        "flame"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "The first footman, spearman or other ordinary soldier who steps into the fire from outside stops there for 1.2 s. Once per fire.",
+      "cost": "The fire burns 1 s less.",
+      "group": "",
+      "family": "Hearth"
+    },
+    {
+      "id": "embers",
+      "name": "Carried Embers",
+      "fit": [
+        "flame"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "A burning enemy who dies outside the fire leaves a small one where he falls, for 3 s. Up to four per fire.",
+      "cost": "The large fire burns a third less long.",
+      "group": "",
+      "family": "Hearth"
+    },
+    {
+      "id": "warm",
+      "power": 0.85,
+      "name": "Warm Hands",
+      "fit": [
+        "flame"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "While you stand in your own fire, every blow against you does 25% less damage.",
+      "cost": "15% less hit damage.",
+      "group": "",
+      "family": "Hearth"
+    },
+    {
+      "id": "fed",
+      "power": 0.8,
+      "name": "Fed Fire",
+      "fit": [
+        "flame"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "Every enemy who dies in the fire keeps it burning 0.5 s longer, up to 3 s.",
+      "cost": "20% less hit damage.",
+      "group": "",
+      "family": "Hearth"
+    },
+    {
       "id": "blood",
       "name": "Blood Price",
       "fit": [
@@ -2265,6 +2353,32 @@
       ],
       "effect": "Mark the first two targets per primary cast. The bow hits marked foes 50% harder, bees and Homing seek them.",
       "cost": "10% less hit damage.",
+      "group": "",
+      "family": "Debt"
+    },
+    {
+      "id": "stare",
+      "name": "Staring Match",
+      "fit": [
+        "gaze"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "The first attack a cursed enemy aims at you stops following you at once. Step aside. Felt with bows and spears, hardly with footmen.",
+      "cost": "The Eye curses only one enemy.",
+      "group": "",
+      "family": "Debt"
+    },
+    {
+      "id": "news",
+      "name": "Bad News Travels",
+      "fit": [
+        "lot"
+      ],
+      "needs": [],
+      "gives": [],
+      "effect": "If the enemy dies before his omen comes true, it moves on to the nearest one. It moves only once.",
+      "cost": "The omen itself does a third less damage.",
       "group": "",
       "family": "Debt"
     },

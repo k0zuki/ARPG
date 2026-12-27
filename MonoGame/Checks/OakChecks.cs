@@ -43,6 +43,8 @@ static class OakChecks
         Rewards();
         Roads();
         Newcomers();
+        Bargains();
+        Fires();
         var gate = new Run(0);
         var sheet = gate.Spawn(Ranks["plague.sheet"], gate.P + Vector2.UnitX);
         gate.Tick = 1; gate.Impact(sheet, 10); int hp = gate.Hp; gate.Impact(sheet, 10); Check(gate.Hp == hp && gate.Sick > 0, "grace");
@@ -257,6 +259,67 @@ static class OakChecks
         foreach (string id in new[] { "reed", "rats" }) { Arts.Remove(id); Forms.Remove(id); }
         Console.WriteLine("PASS  a new voice and a new swarm fit the tree");
     }
+    // The ferryman, the row of shields, the two curses and Giltinė's bargain.
+    static void Bargains()
+    {
+        Run Rich(int hero = 7)
+        {
+            var r = new Run(hero, 5001, longFight: true) { Tick = T.Ferry.From * 60 + 59 }; r.WaveIndex = r.Arrivals.Length; r.Slots[0].Links = ["pierce", "volley"]; r.Amber = T.Ferry.Price; return r;
+        }
+        void Step(Run r) { r.Safe = r.Tick + 100; r.Mobs.Clear(); r.Advance(default); }
+        var a = Rich(); Check(Terrain.Free(Run.Landing) && Dist(a.P, Run.Landing) <= T.Ferry.Within, "the landing can be reached from the oak");
+        Step(a); Check(a.Calling && a.Bell == a.Tick, "the ferryman calls");
+        a.P = Run.Landing; Step(a); Check(a.Trading && a.Options.Count == 3 && a.Options[^1].Kind == "keep" && a.Options.Take(2).All(o => o.Kind == "swap"), "two offers and the way out");
+        var shown = a.Options.ToArray(); a.Reroll(); Check(a.Options.SequenceEqual(shown), "the ferryman's offer has no redraw");
+        a.Choose(0); Check(a.Legal() && a.Amber == 0 && !a.Calling && a.Slots[0].Has(shown[0].Id) && !a.Slots[0].Has(shown[0].Old) && a.Slots[0].Links.Count == 2, "a support for a support");
+        Step(a); Check(a.Mode == State.Fight && !a.Calling, "he calls only once");
+        var kept = Rich(); Step(kept); kept.P = Run.Landing; Step(kept); kept.Choose(2); Check(kept.Amber == T.Ferry.Price && kept.Slots[0].Links.SequenceEqual(["pierce", "volley"]), "keeping costs nothing");
+        var poor = Rich(); poor.Amber--; Step(poor); var empty = Rich(); empty.Slots[0].Links.Clear(); Step(empty);
+        Check(poor.Bell < 0 && empty.Bell < 0, "no bell without amber or without a support");
+
+        var w = new Run(1, 5001, longFight: true); w.WaveIndex = Array.IndexOf(w.Arrivals, T.Long.Wall.Second); w.Tick = T.Long.Wall.Second * 60; w.Advance(default);
+        int count = T.Long.Wall.Front.Length; var patrol = w.Mobs.TakeLast(count + 1).ToArray(); var row = patrol[..count]; var bow = patrol[count];
+        Check(row.All(e => e.Role == "shield") && bow.Role == "bow" && w.Mobs.All(e => !w.InView(e.P)) && row.Average(e => Dist(e.P, w.P)) < Dist(bow.P, w.P), "shields in front, the crossbow behind, all out of sight");
+
+        var v = new Run(8) { WaveIndex = 26 }; v.Slots[0].Links = ["stare"]; Check(v.Legal() && !new Run(6).Fits(0, "stare") && !v.Fits(0, "news"), "each curse has its own support");
+        var way = Enumerable.Range(0, 64).Select(i => Dir(i * MathF.Tau / 64)).First(d => Terrain.Sight(v.P, v.P + d * 10, .5f));
+        var archer = v.Spawn(Ranks["teutonic.bow"], v.P + way * 7); archer.Curse = 9999; archer.Stare = 1; archer.Ready = 0; archer.Post = archer.P; archer.Scout = 9999; v.Slots[0].Due = 9999;
+        for (int i = 0; i < 10 && archer.Wind == 0; i++) v.Advance(default);
+        var aim = archer.Aim; for (int i = 0; i < 20; i++) v.Advance(Vector2.UnitY);
+        Check(archer.Fixed && archer.Stare == 2 && archer.Aim == aim, "a stare fixes the aim");
+
+        var lots = new Run(6) { WaveIndex = 26 }; lots.Slots[0].Links = ["news"]; Check(lots.Legal(), "Omens carry the news"); lots.Slots[0].Due = 9999;
+        var one = lots.Spawn(Ranks["livonian.levy"], lots.P + Vector2.UnitX * 6); var two = lots.Spawn(Ranks["livonian.levy"], lots.P + Vector2.UnitX * 7); var three = lots.Spawn(Ranks["livonian.levy"], lots.P + Vector2.UnitX * 8);
+        one.Doom = 9999; one.News = 1; lots.Damage(one, 9999, "spirit", null); lots.Advance(default); Check(two.Doom > lots.Tick && two.News == 2, "the omen moves on");
+        lots.Damage(two, 9999, "spirit", null); lots.Advance(default); Check(three.Doom == 0, "but only once");
+
+        var g = new Run(0, god: "death") { WaveIndex = 26 }; g.Quarry = g.Spawn(Ranks["livonian.knight"], g.P + Vector2.UnitX * 12); g.RescueUntil = 1; g.Advance(default);
+        Check(g.Mode == State.Lost && g.Result.StartsWith("Giltinė") && g.LastSource == "bargain", "a missed bargain is not a blow");
+        Console.WriteLine("PASS  the ferryman, a row of shields, Staring Match, Bad News Travels and the missed bargain");
+    }
+    // The supports that only a standing fire takes, and the acorns that fall silent.
+    static void Fires()
+    {
+        string[] own = ["guest", "embers", "warm", "fed"];
+        foreach (string id in own) Check(new Run(3).Fits(0, id) && B.Skills.Where(s => s.Id != "altar").All(s => !Links[id].Suits(Forms[s.Id].Tags)), id + " belongs to a fire");
+        (Run r, Area fire) Lit(string id)
+        {
+            var r = new Run(3) { WaveIndex = 26 }; r.Slots[0].Links = [id]; r.Slots[0].Due = 9999;
+            var fire = new Area("altar", r.P + Vector2.UnitX * 6, 3, 0, 600, new Cast(r.Slots[0], 1, r.P, 1)) { Next = 9999 }; r.Areas.Add(fire); return (r, fire);
+        }
+        var (a, hearth) = Lit("guest"); var old = a.Spawn(Ranks["teutonic.levy"], hearth.P); a.Advance(default);
+        var guest = a.Spawn(Ranks["teutonic.levy"], hearth.P + Vector2.UnitY); a.Advance(default);
+        Check(guest.Stunned > a.Tick && old.Stunned == 0 && hearth.Welcomed, "the guest stops, whoever was there fights on");
+        var (b, large) = Lit("embers"); var man = b.Spawn(Ranks["teutonic.levy"], large.P + Vector2.UnitX * 5); man.Burn = 9999; man.Wound = large.C;
+        b.Damage(man, 9999, "fire", large.C); b.Advance(default); Check(b.Areas.Count(z => z.Kind == "coals") == 1, "a burning man carries the fire out");
+        var (c, home) = Lit("warm"); bool cold = c.Warm; c.P = home.P; Check(!cold && c.Warm, "warm only inside the fire");
+        var (d, fed) = Lit("fed"); int until = fed.Until;
+        for (int i = 0; i < 10; i++) d.Damage(d.Spawn(Ranks["teutonic.levy"], fed.P), 9999, "fire", null);
+        d.Advance(default); Check(fed.Until == until + Frames(T.Hearth.FedMost), "a fed fire burns longer, up to its limit");
+        var n = new Run(1) { WaveIndex = 26, Tick = 6000 }; var ghost = n.Spawn(Ranks["night.vele"], n.P + Vector2.UnitX * 6); n.Slots[0].Due = 99999; n.Advance(default);
+        Check(n.Night && n.Hushed, "a spirit takes the sound of the acorns"); ghost.Released = n.Tick + 1; Check(!n.Hushed, "until it has struck");
+        Console.WriteLine("PASS  four supports for a fire, and silent acorns");
+    }
     static void Rewards()
     {
         Run r = new Run(0, 5001, nodes: ["50", "70", "71"]) { WaveIndex = 26 };
@@ -384,8 +447,8 @@ static class OakChecks
         var cross = new Run(0); cross.Slots.Add(new("swarm") { Links = ["heir"] });
         Check(!cross.Legal(), "curse offered before the fifth voice"); cross.Level = 5;
         Check(cross.Legal(), "global curse"); links.Add("heir");
-        Check(links.Count == 42, "missing support " + string.Join(",", B.Supports.Select(l => l.Id).Except(links)));
-        Console.WriteLine("PASS  12 skills cast, all 42 supports reachable");
+        Check(links.Count == B.Supports.Length, "missing support " + string.Join(",", B.Supports.Select(l => l.Id).Except(links)));
+        Console.WriteLine($"PASS  12 skills cast, all {links.Count} supports reachable");
     }
 }
 

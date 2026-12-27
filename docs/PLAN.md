@@ -21,7 +21,7 @@ Nothing from a later stage is built early. A good idea for later goes to the [id
 | 2 | The unbroken 15-minute fight with every enemy type in it (33, 41) | Claude | Programmed and checked. To be played |
 | 3 | More distinct enemies, [C-004](../design/ideas/C-004-every-enemy-asks-something-else.md) | Claude, later ChatGPT for the look | Behaviour of all ranks programmed (43, 48) and checked. To be played |
 | 4 | A more Path of Exile-like tree, [C-003](../design/ideas/C-003-one-connected-tree.md) | Claude | Programmed (44) and checked. To be played |
-| 5 | Balance of all 12 weapons and 42 supports, in the 15-minute mode. Wave builds, Pierce, Chain and Split Shot are already weaker (47), by calculation only | Claude | 1 and 2, and a yes to testing |
+| 5 | Balance of all 12 weapons and 48 supports, in the 15-minute mode. Wave builds, Pierce, Chain and Split Shot are already weaker (47), by calculation only | Claude | 1 and 2, and a yes to testing |
 | 6 | Supports belong to certain weapons (55) | Claude | Programmed and checked. To be played |
 | 6b | The first feedback on playtest 04 (56 to 64) and the new sounds (65) | Claude | Built as playtest 05, together with the new effects, warnings and the new map, and checked. The director is playing it, and the first feedback on it (66 to 69) waits for the next build |
 | 7 | Set up ChatGPT's scheduled task for this game, [section 8](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) | Director | |

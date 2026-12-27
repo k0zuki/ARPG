@@ -27,11 +27,12 @@ Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself 
 | Combat | WASD or arrows | Move. Skills aim and fire automatically. Spear Thrust follows movement when a target is in that lane, then falls back to a nearby foe. |
 | Combat | Space | Break Away moves five tiles on a seven-second cooldown. Trees and deep water stop a dash. |
 | Combat | Hold Tab or V | Show the forest map or the movement boundaries. Neither pauses combat. |
+| Combat | Walk to the ferryman | Around minute eight of the 15-minute fight a bell may ring. A pole with a rag at the edge of the screen shows the way to Alder Ford. He swaps one support for 40 amber and waits a minute. |
 | Combat | E | Eat Žemyna’s bread before the first crossing to heal and give up her roots. |
 | Combat | Esc or P | Pause and inspect your build. Losing focus also pauses live combat. |
-| Reward | 1–3, click or arrows and Enter | Take a card. R redraws free once per fight, then for 5 amber, and twice as much for each further one in the same choice. Tab ends the attempt. |
+| Reward | 1–3, click or arrows and Enter | Take a card. R redraws free once per fight, then for 5 amber, and twice as much for each further one in the same choice. Tab does nothing here. |
 | Pause | Arrows, then 1–4 | Inspect a support and move it to a compatible skill. The panel warns about Velnias’s maximum HP cost. |
-| Pause or result | R / Tab | Retry this seed from the start or return to hero selection. At the final result Enter starts a new seed. |
+| Pause or result | R / Tab | Retry this seed from the start or return to hero selection. At the final result R and Enter are two equal buttons: the same seed or a new one. |
 | Rest | Enter | Go on to the next fight. Entering a new clearing ends temporary effects. |
 | General | M / F / F11 | Toggle sound, lightning flashes or fullscreen. Disabling flashes leaves weather and damage rules intact. |
 

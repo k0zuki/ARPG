@@ -2,6 +2,14 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-28 · Claude · Five ideas and a stronger holy fire, programmed
+
+- The director agreed to all five choices from the round table and to two more ideas. **Decisions 70 to 76.** All are programmed on top of the three changes after playtest 05 (66 to 68).
+- **New files:** `Core/Oak/Ferry.cs`, `Game/Oak/Ferry.cs`, `Tools/pictures.py`. A run's record now also notes when the ferryman rang.
+- **Stand-ins:** plain shapes for the ferry pole with its rag and for the moving omen stick, a plain diamond for the icons of six supports. **The ferry bell** is a new sound from `Tools/sounds.py` that the director has not heard.
+- **Not built, not run, not tested.** Checks for all new rules are written and wait, and so are five pictures (42 to 46). Checked: the data files can be read, and every change was read through once more.
+- **Not in it:** the boxes, bread, dust and ford fire of A-004, the counters for interrupted blows, and the shield bearer who stops turning when the hero stands against him.
+
 ## 2026-12-28 · Claude · Round table finished
 
 - ChatGPT answered all [nine questions](../design/ideas/T-001-round-table.md), commented on C-007 and C-008, asked five of its own and drew one sketch, "Same bank?". **Merged** unchanged. Claude answered. C-007 and C-008 are READY.

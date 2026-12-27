@@ -83,7 +83,8 @@ public sealed partial class Run
         {
             int cap = Is("priest", 0) || Is("priest", 2) ? 1 : s.Skill.Most;
             if (Areas.Count(x => x.Kind == "altar") >= cap) Areas.Remove(Areas.First(x => x.Kind == "altar"));
-            int life = Frames(s.Skill.Lasts) + (Is("priest", 0) ? 120 : 0);
+            int life = Frames(s.Skill.Lasts) + (Is("priest", 0) ? 120 : 0) - (has("guest") ? Frames(T.Hearth.GuestCost) : 0);
+            if (has("embers")) life = Round(life * T.Hearth.EmberLife);
             Areas.Add(new("altar", Is("priest", 2) ? P : focus, (Is("priest", 2) ? 2 : s.Skill.Radius) * w * (has("slow") ? .75f : 1), Tick, life, c));
             Cue("altar");
         }
@@ -97,7 +98,8 @@ public sealed partial class Run
         }
         if (k is "eye" or "omen")
         {
-            var pack = new[] { nearest }.Concat(Near(focus, s.Skill.Radius * w).Where(z => z != nearest).OrderBy(z => Dist(focus, z.P)).Take(s.Skill.Targets - 1 + (k == "omen" && Is("seer", 0) ? 2 : 0))).ToArray();
+            int others = has("stare") ? 0 : s.Skill.Targets - 1 + (k == "omen" && Is("seer", 0) ? 2 : 0);
+            var pack = new[] { nearest }.Concat(Near(focus, s.Skill.Radius * w).Where(z => z != nearest).OrderBy(z => Dist(focus, z.P)).Take(others)).ToArray();
             foreach (var z in pack) { Show(k, z.P, 48); Hit(z, c); }
             Cue(k);
         }
@@ -193,6 +195,7 @@ public sealed partial class Run
         for (int i = Areas.Count - 1; i >= 0; i--)
         {
             var a = Areas[i]; if (Tick >= a.Until) { Areas.RemoveAt(i); continue; }
+            if (a.Kind == "altar" && a.C!.Has("guest") && !a.Welcomed) Welcome(a);
             if (Tick < a.Next) continue;
             switch (a.Kind)
             {
@@ -215,6 +218,29 @@ public sealed partial class Run
                     break;
             }
         }
+    }
+    // Guest Right: the first ordinary soldier who steps into the fire from outside stops there. Whoever stood in it from the start fights on.
+    void Welcome(Area a)
+    {
+        var inside = Near(a.P, a.Radius).ToArray();
+        var guest = a.Inside == null ? null : inside.FirstOrDefault(e => !e.Elite && e.D.Faction != "night" && !a.Inside.Contains(e.Id));
+        a.Inside = [.. inside.Select(e => e.Id)];
+        if (guest == null) return;
+        a.Welcomed = true; guest.Wind = 0; guest.Stunned = Math.Max(guest.Stunned, Tick + Frames(T.Hearth.GuestStop)); Show("dust", guest.P, 30);
+    }
+    // Warm Hands: the hero stands in a fire that protects.
+    public bool Warm => Areas.Any(a => a.Kind == "altar" && a.C!.Has("warm") && a.Includes(P));
+    // What a death does for the fires. One who dies in a fed fire keeps it burning, one who carries embers out of it leaves a small fire where he falls.
+    void Feed(Soldier e)
+    {
+        var h = T.Hearth; bool within = false;
+        foreach (var a in Areas.Where(a => a.Kind == "altar" && a.Includes(e.P)))
+        {
+            within = true; if (!a.C!.Has("fed")) continue;
+            int more = Math.Min(Frames(h.FedSeconds), Frames(h.FedMost) - a.Fed); a.Until += more; a.Fed += more;
+        }
+        if (within || e.Burn <= Tick || e.Wound is not { } w || !w.Has("embers") || w.Embers >= h.Embers) return;
+        w.Embers++; Areas.Add(new("coals", e.P, h.EmberRadius, Tick, Frames(h.EmberSeconds), w));
     }
     int BeeCap(Slot s) => Is("keeper", 0) ? 1 : N("38") ? 2 : s.Skill.Most + (N("42") ? 1 : 0) + (s.Has("hive") ? 2 : 0);
     int Colony(Slot s) => Bees.Count(b => b.C.Slot == s);

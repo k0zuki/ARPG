@@ -444,6 +444,11 @@ def defeat():
     return room(mix((0, 1, toll), (0, .5, skin(.8, 65, .12)), (1.25, .75, bell(2.4, 185, .4))), .4, 1.8)
 
 
+def ferry_bell():
+    """A small bronze bell across the water: two pulls on the rope, the second one weaker."""
+    return room(mix((0, 1, bell(2.4, 392, .45)), (0, .15, click(.02, 1500, 5000)), (.85, .7, bell(2.2, 392, .4))), .45, 2.0)
+
+
 SOUNDS = {
     # id: (make, loudness, takes, gap)
     "hammer": (hammer, 0, 3, .05), "sweep": (sweep, -2, 3, .05), "spear": (spear, -2, 3, .05),
@@ -461,7 +466,7 @@ SOUNDS = {
     "hurt": (hurt, 3, 2, .1), "dash": (dash, -5, 2, .05), "heartbeat": (heartbeat, -1, 1, 1),
     "marshal": (marshal, 3, 1, 2), "orders": (orders, -2, 1, .6), "charge": (charge, 0, 1, .4),
     "spirits-near": (spirits_near, 2, 1, 3), "spirit-strike": (spirit_strike, 4, 2, .12),
-    "crossbow": (crossbow, -4, 2, .06),
+    "crossbow": (crossbow, -4, 2, .06), "ferry-bell": (ferry_bell, 1, 1, 2),
     "begin": (begin, 2, 1, 1), "victory": (victory, 2, 1, 1), "defeat": (defeat, 2, 1, 1),
 }
 # Take 1 of these is exactly the version that the director picked on 27 December 2026.

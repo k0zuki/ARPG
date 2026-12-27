@@ -65,7 +65,7 @@ Each hero has three masteries, of which one can be used. ◇
 An interlocking system of skills and supports, inspired by Path of Exile. ✔ Late builds may become deliberately excessive. ✔
 
 - **12 weapons:** the ten above, the Rain Jar and the Wake Drum. ◇ At most four at a time. ◇
-- **42 supports** in six families: Flight, Impact, Storm, Chorus, Hearth, Debt. ◇ At most five on each weapon, and each support only once in a build. ◇
+- **48 supports** in six families: Flight, Impact, Storm, Chorus, Hearth, Debt. ◇ At most five on each weapon, and each support only once in a build. ◇
 - A support changes how a weapon behaves, and has a price. ◇
 - Each weapon has its own list of supports. None fits every weapon, and only supports for the weapons you carry are offered. ✔ [Who takes what](GAME_DESIGN.md#which-weapon-takes-which-support) ◇
 - The weapon stays recognisable whatever is added to it. ✔
@@ -124,7 +124,7 @@ Pixel-style figures in the fight, realistic illustrations with a comic influence
 |---|---|---|
 | Heroes | 10 portraits, 10 small figures with few poses | Real walking, being hit, dying |
 | Enemies | All ranks of four factions, few poses | The same |
-| Weapons, supports, effects | Complete for today's 12 and 42 | Final look |
+| Weapons, supports, effects | Complete for today's 12 weapons and 42 supports. Six new supports have no icons yet | Final look |
 | Maps | 1 forest | Other regions |
 | Sound | 42 sound effects chosen by the director. Temporary voices and ambience | Real singing, music, voices |
 

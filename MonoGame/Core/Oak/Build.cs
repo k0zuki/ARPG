@@ -14,7 +14,7 @@ public sealed class Slot(string id)
     public bool Has(string id) => Links.Contains(id);
     public float Interval => (float)(Skill.Period * (Has("heavy") ? 1.25 : 1) * (Has("after") ? 1.1 : 1) * (Has("release") ? 1.1 : 1) * (Has("haste") ? .7 : 1));
 }
-public record Option(string Kind, string Id, int Slot, string Name, string Detail, string Cost, string Excludes = "");
+public record Option(string Kind, string Id, int Slot, string Name, string Detail, string Cost, string Excludes = "", string Old = "");
 
 public sealed partial class Run
 {
@@ -132,7 +132,7 @@ public sealed partial class Run
     public int RollCost => Shuffled ? T.RedrawPrice << redraws : 0;
     public void Reroll()
     {
-        if (Mode != State.Draft || Arming || Amber < RollCost) return;
+        if (Mode != State.Draft || Arming || Trading || Amber < RollCost) return;
         Amber -= RollCost;
         if (Shuffled) redraws++;
         Shuffled = true; Deal(true);
@@ -186,6 +186,7 @@ public sealed partial class Run
             History.Add("Found  " + b.Name); Notify("Recovered   /   " + b.Name);
             Options.Clear(); Mode = State.Fight; return;
         }
+        if (Trading) { Trade(b); return; }
         if (b.Kind == "trait") Train(b.Id);
         if (b.Kind == "link") Slots[b.Slot].Links.Add(b.Id);
         if (b.Kind == "heal") { Heal(R.RemedyHP); Dressing = true; }

@@ -126,7 +126,7 @@ Pixel-style figures in the fight, realistic illustrations with a comic influence
 | Enemies | All ranks of four factions, few poses | The same |
 | Weapons, supports, effects | Complete for today's 12 and 42 | Final look |
 | Maps | 1 forest | Other regions |
-| Sound | Temporary voices, effects and ambience | Real singing, music, voices |
+| Sound | 42 sound effects chosen by the director. Temporary voices and ambience | Real singing, music, voices |
 
 ## 11. Next to other games
 

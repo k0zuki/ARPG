@@ -68,6 +68,24 @@ public sealed partial class CrossingGame
         s.Areas.Add(new("plague", sheet - new Vec(3.2f, 0), .85f, s.Tick - 20, 240) { End = sheet + new Vec(3.2f, 0) });
         s.Slots.Add(new("omen") { Cast = s.Tick - 2, Aim = Vec.UnitX });
     }
+    // Spirits as they warn and as they strike, enemies behind the trees nearby, and every size of acorn and amber.
+    void Dread(bool strike)
+    {
+        pick = 0; span = 2; examples = false; seed = 5001; StartOak(true);
+        var s = oak!; s.Tick = 100 * 60; dread = 1;
+        string[] kinds = ["wraith", "vele", "kaukas", "zaltys"];
+        for (int i = 0; i < 4; i++)
+        {
+            var e = s.Spawn(B.Enemies.Single(d => d.Id == "night." + kinds[i]), s.P + new Vec(i * 7 - 12, -5));
+            e.Face = Vec.UnitY; e.Aim = e.P + e.Face * (i == 0 ? 4 : Skuodas.Run.Reach(kinds[i]));
+            if (strike) s.Show("spirit-" + kinds[i], i is 0 or 2 ? e.Aim : e.P, 24, Angle(e.Face), end: i == 3 ? e.Aim : null); else e.Wind = s.Tick + 30;
+        }
+        if (strike) s.Tick += 10;
+        foreach (var p in forest.Where(p => p.Box.Height >= 48 && Dist(new(p.Box.Center.X / 16f, p.Foot / 16), s.P) < 18))
+            s.Spawn(B.Enemies[1], new(p.Box.Center.X / 16f, p.Foot / 16 - .6f)).Face = Vec.UnitX;
+        int[] sizes = [1, 2, 5, 10];
+        for (int i = 0; i < 4; i++) foreach (var (kind, y) in new[] { ("acorn", 3), ("amber", 5) }) s.Drops.Add(new(kind, s.P + new Vec(i * 2 - 3, y), sizes[i], s.Tick - 60));
+    }
     void OakSnapshot()
     {
         void Sim(int hero, int until, bool protect = true, int demo = -1)
@@ -114,6 +132,8 @@ public sealed partial class CrossingGame
             case 27: Parade(true); break;
             case 28: Moments(); break;
             case 29: Moments(); oak!.Tick += 400; rescued = oak.Tick - 20; break;
+            case 30: Dread(false); break;
+            case 31: Dread(true); break;
             case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }

@@ -9,18 +9,26 @@ public sealed partial class Run
         [[3,3,1,1,2],[3,4,1,2,5],[3,3,1,2,6]]];
     Random deck = null!; bool visit;
     int nextPush, nextBearer, dark;
+    // How many spirits this haunting brings, how many of them have come, when the next one comes and from which side.
+    int haunts, came, nextSpirit;
+    float whence;
     // Minutes since the road began. The crowd keeps growing from one fight to the next.
     public int Minute => Room * T.Duration / 60 + Tick / 3600;
     int CrowdLimit => T.Crowd.Limit + T.Crowd.LimitPerMinute * Minute;
     void Pressure()
     {
+        Drift();
         if (Tick < nextPush && Tick < nextBearer) return;
         Nav.Fill(P);
         if (Tick >= nextBearer)
         {
-            nextBearer = Tick + deck.Next(49, 58) * 60;
-            var at = Nav.Spawn(P, deck.NextSingle() * MathF.Tau, 20);
-            Spawn(B.Enemies[deck.NextDouble() < Stage.Teutonic ? 9 : 0], at, true);
+            // While he still walks the forest, nobody else comes in his place.
+            if (Mobs.Any(e => e.Bearer && e.Alive)) nextBearer = Tick + 600;
+            else
+            {
+                var at = Nav.Spawn(P, deck.NextSingle() * MathF.Tau, 20);
+                Spawn(Ranks[deck.NextDouble() < Stage.Teutonic ? "teutonic.marshal" : "livonian.marshal"], at, true);
+            }
         }
         if (Tick < nextPush) return;
         nextPush = Tick + deck.Next(T.Crowd.PauseMin, T.Crowd.PauseMax + 1);
@@ -37,8 +45,14 @@ public sealed partial class Run
     }
     public Soldier Spawn(Fighter d, Vector2 p, bool bearer = false)
     {
-        Soldier e = new(d, ++Spawned, p, Round(d.Hp * Stage.Hp * (bearer ? 2.45 : 1)), Tick) { Bearer = bearer };
-        if (bearer) Bearers++;
+        var m = T.Marshal; double minutes = Room * T.Duration / 60d + Tick / 3600d;
+        Soldier e = new(d, ++Spawned, p, Round(d.Hp * Stage.Hp * (bearer ? m.Hp + m.HpPerMinute * minutes : d.Faction == "night" ? T.Night.Hp + T.Night.HpPerMinute * minutes : 1)), Tick) { Bearer = bearer };
+        if (d.Faction == "night") e.Might = T.Night.Hit + T.Night.HitPerMinute * minutes;
+        if (bearer)
+        {
+            e.Might = m.Hit + m.HitPerMinute * minutes; nextBearer = Tick + m.Every * 60; Cue("marshal");
+            Notify(++Bearers == 1 ? "The marshal   /   He carries a choice of weapons" : "The marshal returns   /   Stronger than before");
+        }
         e.Seek = P; Mobs.Add(e); Show("dust", p, 28);
         if (d.Faction == "night") Spirits++;
         if (d.Faction == "plague") Visitors++;
@@ -46,25 +60,29 @@ public sealed partial class Run
     }
     // Spirits steam away at dawn, so none come in the last hour of the night.
     bool Haunted => Night && (Hour >= T.Encounters.NightStart || Hour < T.Encounters.NightEnd - 1);
-    // All of them come from one side. Only one wraith walks at a time, or its echoes could not be read.
+    // Spirits do not march. They come one after another over half a minute, each from another side.
     void Haunt()
     {
-        int count = Math.Max(T.Night.Group, Math.Min(T.Night.Group + T.Night.GroupPerMinute * Minute, CrowdLimit - Mobs.Count));
-        float side = deck.NextSingle() * MathF.Tau;
-        for (int i = 0; i < count; i++)
-        {
-            int kind = i == 0 && !Mobs.Any(e => e.Role == "wraith") ? 18 : 19 + i % 3;
-            Vector2 v = Nav.Spawn(P, side + (i - count / 2) * .13f, 20 + i % 2 * 2);
-            for (int j = 0; j < 4 && Mobs.Any(e => Dist(e.P, v) < .9f); j++) v = Nav.Spawn(P, side + (i % 2 == 0 ? j : -j) * .4f, 21 + j);
-            Spawn(B.Enemies[kind], v);
-        }
+        haunts = T.Night.Count(Minute); came = 0; nextSpirit = Tick; whence = deck.NextSingle() * MathF.Tau;
         nextPush = Math.Max(nextPush, Tick + Frames(T.Night.QuietSeconds));
-        Notify("Night spirits   /   Approaching"); Cue("arc");
+        Notify("Night spirits   /   Approaching"); Cue("spirits-near");
+    }
+    // Only one wraith walks at a time, or its echoes could not be read.
+    void Drift()
+    {
+        if (came >= haunts || Tick < nextSpirit) return;
+        if (!Haunted) { haunts = 0; return; }
+        if (Mobs.Count >= CrowdLimit + T.Night.Group) { nextSpirit = Tick + 60; return; }
+        Nav.Fill(P);
+        int kind = came == 0 && !Mobs.Any(e => e.Role == "wraith") ? 18 : 19 + came % 3;
+        Spawn(B.Enemies[kind], Nav.Spawn(P, whence, 20 + deck.NextSingle() * 3));
+        came++; whence += 1.9f + deck.NextSingle();
+        nextSpirit = Tick + Round(Frames(T.Night.SpreadSeconds) / (double)haunts * (.6 + .8 * deck.NextDouble()));
     }
     void Patrol(int sec)
     {
         if (!Night) dark = 0;
-        bool commanded = Mobs.Any(e => e.Role is "master" or "marshal"), plague = Mobs.Any(e => e.D.Faction == "plague");
+        bool commanded = Mobs.Any(e => e.Role is "master" or "marshal" && !e.Bearer), plague = Mobs.Any(e => e.D.Faction == "plague");
         int army = deck.NextDouble() < Stage.Teutonic ? 1 : 0;
         List<int> units = [];
         if (Long && T.Long.Commands.FirstOrDefault(c => c.Second == sec) is { } command)
@@ -96,7 +114,8 @@ public sealed partial class Run
             float radius = 20 + deck.NextSingle() * 2.9f;
             Vector2 v = Nav.Spawn(P, a, radius);
             for (int j = 0; j < 4 && Mobs.Any(e => Dist(e.P, v) < .9f); j++) v = Nav.Spawn(P, a + j * .4f, radius + j);
-            Spawn(B.Enemies[units[i]], v);
+            // A marshal who leads a patrol is the one with the weapon, unless that one is here already.
+            Spawn(B.Enemies[units[i]], v, B.Enemies[units[i]].Role == "marshal" && !Showcase && !Mobs.Any(e => e.Bearer && e.Alive));
         }
     }
     public static float Reach(string role) => role switch
@@ -122,7 +141,7 @@ public sealed partial class Run
     public static Vector2 Patch(Soldier e, int i) => e.Aim + Cross(e.Face) * (2.7f * (i - 1));
     float Pace(Soldier e) => e.Role switch
     {
-        "levy" when e.Bearer => 5.2f,
+        _ when e.Bearer => T.Marshal.Pace,
         "levy" => e.D.Faction == "livonian" ? 4.18f : 4.05f,
         "shield" => 3.12f,
         "spear" => 3.85f,
@@ -143,7 +162,7 @@ public sealed partial class Run
         {
             var e = Mobs[i]; if (!e.Alive) continue;
             bool spirit = e.D.Faction == "night";
-            if (spirit && !Night) { e.Hp = 0; Show("steam", e.P); continue; }
+            if (spirit && !Night) { e.Hp = 0; Show("steam", e.P); Cue("steam"); continue; }
             if (e.Stunned > Tick || e.Ice > Tick) { e.Wind = e.Rush = 0; Disturb(e); continue; }
             if (e.Rush > Tick) { Rush(e); continue; }
             if (e.Spent > Tick) { e.Moving = false; continue; }
@@ -178,7 +197,7 @@ public sealed partial class Run
             {
                 e.Charging = true; e.Struck = e.Second = e.Moving = false;
                 e.Face = Unit(P - e.P); e.Aim = e.P + e.Face * Ways.ChargeTo;
-                e.Wind = Tick + Frames(Ways.ChargeTell); e.Ready = Tick + Frames(a.Period + Ways.ChargeTell); Cue("start");
+                e.Wind = Tick + Frames(Ways.ChargeTell); e.Ready = Tick + Frames(a.Period + Ways.ChargeTell); Cue("charge");
                 continue;
             }
             // A shield strikes only where it faces. Everyone else turns with the blow.
@@ -219,7 +238,7 @@ public sealed partial class Run
                 var archer = Closest(e.P, 4, x => x.Role == "bow" && x.D.Faction == e.D.Faction);
                 if (archer != null) to = Unit(archer.P + Unit(P - archer.P) * 1.5f - e.P);
             }
-            else if (e.Role == "levy" && !e.Bearer && d > 2.6f && d < 9)
+            else if (e.Role == "levy" && d > 2.6f && d < 9)
             {
                 // Each footman heads for his own side of the hero. Together they close the circle.
                 var place = P + Dir(e.Id * 2.39996f) * 2;
@@ -284,7 +303,7 @@ public sealed partial class Run
         if (!e.Struck && Dist(e.P, P) < 1.15f) { e.Struck = true; Attacks++; Impact(e, e.D.Attack.Raw); }
         if (Vector2.Dot(e.P - prior, e.Face) < step * .4f)
         {
-            e.Rush = 0; e.Stunned = Math.Max(e.Stunned, Tick + Frames(Ways.WallStun)); Show("shatter", e.P); Cue("impact");
+            e.Rush = 0; e.Stunned = Math.Max(e.Stunned, Tick + Frames(Ways.WallStun)); Show("shatter", e.P); Cue("wall-crash");
         }
         else if (e.Rush <= Tick + 1) e.Spent = Tick + Frames(Ways.SpentSeconds);
     }
@@ -321,14 +340,14 @@ public sealed partial class Run
             {
                 z.Order = Tick + 135; z.OrderPoint = k == "banner" ? e.P : e.Aim + Cross(e.Face) * (z.Id % 2 == 0 ? 1.7f : -1.7f);
             }
-            Show("bell", e.P, 40); Cue("impact");
+            Show("bell", e.P, 40); Cue("orders");
         }
         Attacks++;
         if (k == "bow")
         {
             if (e.D.Faction == "livonian") foreach (float offset in new[] { -.095f, .095f }) Shots.Add(new(e.P, Dir(Angle(e.Face) + offset) * .30f, 50, null, e, 1));
             else Shots.Add(new(e.P, e.Face * .36f, 42, null, e, 1));
-            Cue("bolt"); return;
+            Cue("crossbow"); return;
         }
         if (k == "grain" || k == "sheet")
         {
@@ -348,8 +367,13 @@ public sealed partial class Run
             if (open && k == "shield") P = Terrain.Slide(P, e.Face * (e.D.Faction == "teutonic" ? 2.3f : 1.55f));
         }
         if (k is "knight" or "marshal") e.P = Terrain.Slide(e.P, e.Face * Math.Clamp(Dist(P, e.P) - 1, 0, k == "marshal" ? 4.2f : 1.9f), .35f);
+        // A spirit's blow fills the ground it strikes, so that one sees what hit, or what one got away from.
+        if (e.D.Faction == "night")
+        {
+            Show("spirit-" + k, SpotAttack(k) ? e.Aim : e.P, 24, Angle(e.Face), end: k == "zaltys" ? e.Aim : null); Cue("spirit-strike");
+        }
+        else Show(k == "priest" ? "hit-eye" : "dust", SpotAttack(k) ? e.Aim : e.P + e.Face * 1.1f, 16);
         if (k == "kaukas" || k == "zaltys") e.P = Terrain.Slide(e.P, e.Aim - e.P, .35f);
-        Show(k is "priest" or "wraith" ? "hit-eye" : "dust", SpotAttack(k) ? e.Aim : e.P + e.Face * 1.1f, 16);
         if (a.SecondRaw > 0 && !e.Second) { e.Second = true; e.Face = Unit(P - e.P); e.Aim = e.P + e.Face * Reach(k); e.Wind = Tick + Frames(a.Delay); }
     }
     public static int Lock(Soldier e) => e.Role switch { "bow" or "priest" => 23, "levy" or "shield" => 24, "spear" or "knight" => 23, _ => 27 };

@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Skuodas;
 using static Skuodas.Data;
 using Vec = System.Numerics.Vector2;
@@ -14,9 +15,39 @@ public sealed partial class CrossingGame
         ["...oooooooo...","..ohhwmmwhho..","..omwwwwwmmo..","...owjjjwmo...","..owhhjjjwmo..",".owhjjwjjwmmo.","owhjwwwwwwwmmo","owjwhwhwhwhwmo","owhwhwhwhwhwmo","owwwwwwwwwmmmo",".omwwwwwwmmmo.",".oowwwwwmmmoo.","..ommmmmmmoo..","...ooooooo...."],
         ["..oooooooooo...",".ojwjwjwjwjjo..","ohhhjhhjhhhhho.","ommmmmmmmmmmmo.","ojhmwmmwmmhjmo.","ojwhwmmwmhjwmo.","ojwmhjwmhjmwmo.","ojwmwhmhjwmwmo.","ojwmwmhjwmjwmo.","ojwmwhmhjwjwmo.","ojmwhwmwhjmwmo.","ojwhjwmwwhmwmo.","ojhjwwmwmwhwmo.","ohhhhhjhhjjjjo.","oooooooooooooo."]
     ];
-    void FindIcon(int item, Vec at, int zoom = 1)
+    // Drawn finds: one row of four, from the smallest amount to the largest. Like the figures they go onto the fine frame. Heap is the stand-in.
+    const int FindCell = 64;
+    void DrawnFinds(Run s)
     {
-        string[] lines = Finds[item];
+        foreach (var d in s.Drops) if (d.Kind is "acorn" or "amber" && Sheet("Finds/" + d.Kind) is { } sheet)
+            {
+                var at = Double(Hop(s, d)); if (at.X < -40 || at.Y < -20 || at.X > 1320 || at.Y > 790) continue;
+                batch.Draw(sheet, P(at), new Rectangle(T.Heaps.Size(d.Kind, d.Amount) * FindCell, 0, FindCell, FindCell), Color.White, 0, new Vector2(32, 56), 1, SpriteEffects.None, 0);
+            }
+    }
+    // A drop jumps once when it falls, then rocks gently.
+    Vec Hop(Run s, Drop d)
+    {
+        float age = s.Tick - d.Born, jump = Math.Max(0, 1 - age / 16f);
+        return Screen(d.P) - new Vec(0, MathF.Abs(Sin(jump * MathF.PI)) * 7 + 1 + Sin(age * .064f));
+    }
+    static readonly string[] Crumb = [".oo..", "oyao.", "oaamo", ".ooo."];
+    void Heap(string kind, int size, Vec at)
+    {
+        int zoom = size == 3 ? 2 : 1; bool acorn = kind == "acorn";
+        if (size == 3) { Glow(at - new Vec(0, 8), 20, Gold * .4f); Ring(at, 13, Gold * .7f, .4f, 22); }
+        else Glow(at - new Vec(0, 4), 9 + 3 * size, (acorn ? Green : Gold) * .29f);
+        if (Sheet("Finds/" + kind) != null) return;
+        if (size == 0 && !acorn) { Pattern(Crumb, at); return; }
+        // One, a pair, a heap of three, one great piece.
+        if (size is 1 or 2 && (acorn || size == 2)) { FindIcon(acorn ? 0 : 1, at + new Vec(-4, -1)); FindIcon(acorn ? 0 : 1, at + new Vec(4, 0)); }
+        if (size == 2) FindIcon(acorn ? 0 : 1, at + new Vec(0, 3));
+        else if (size != 1 || !acorn) FindIcon(acorn ? 0 : 1, at, zoom);
+    }
+    void FindIcon(int item, Vec at, int zoom = 1)
+        => Pattern(Finds[item], at, zoom);
+    void Pattern(string[] lines, Vec at, int zoom = 1)
+    {
         int x = Round(at.X) - lines[0].Length * zoom / 2, y = Round(at.Y) - lines.Length * zoom;
         for (int j = 0; j < lines.Length; j++) for (int i = 0; i < lines[j].Length; i++)
             {
@@ -53,26 +84,19 @@ public sealed partial class CrossingGame
         {
             var p = Screen(d.P);
             if (p.X < -22 || p.Y < -15 || p.X > 662 || p.Y > 407) continue;
-            float age = s.Tick - d.Born;
-            float jump = Math.Max(0, 1 - age / 16f);
-            var pos = p - new Vec(0, MathF.Abs(Sin(jump * MathF.PI)) * 7 + 1 + Sin(age * .064f));
+            var pos = Hop(s, d);
             if (d.Weapon)
             {
                 Glow(p, 29, Gold * .43f); Ring(p, 14, Sand, .39f, 22);
                 Line(p, p - new Vec(0, 42), Gold * .58f); Diamond(p - new Vec(0, 42), 4, Gold, 2);
                 TileIcon(unknown[s.Tick / 24 % unknown.Length].Id, Round(pos.X) - 16, Round(pos.Y) - 34, 32);
             }
-            else
-            {
-                int item = d.Kind == "acorn" ? 0 : d.Kind == "amber" ? 1 : 2;
-                Glow(pos - new Vec(0, 4), 9, (item == 0 ? Green : Gold) * .29f);
-                FindIcon(item, pos);
-                if (item == 0 && d.Amount > 1) Dot(pos - new Vec(0, 8), Green, 2);
-            }
+            else if (d.Kind == "bread") { Glow(pos - new Vec(0, 4), 9, Gold * .29f); FindIcon(2, pos); }
+            else Heap(d.Kind, T.Heaps.Size(d.Kind, d.Amount), pos);
         }
         if (s.RakeUntil > s.Tick)
         {
-            float t = 1 - (s.RakeUntil - s.Tick) / 168f;
+            float t = 1 - (s.RakeUntil - s.Tick) / (float)Frames(T.Rake.Seconds);
             float swing = t * 5;
             float a = swing * MathF.Tau;
             var dir = Dir(a); var cross = Skuodas.Run.Cross(dir);

@@ -150,7 +150,7 @@
       ],
       "power": 55,
       "seconds": 2.4,
-      "effect": "Curse and poison the highest-health enemy within 9 tiles. If it dies cursed, pass one curse to two nearby foes once.",
+      "effect": "Curse and poison the highest-health enemy within 9 tiles and the one nearest to it. If it dies cursed, pass one curse to two nearby foes once.",
       "stagger": 0
     },
     {

@@ -1,0 +1,2011 @@
+{
+  "order": "A-005",
+  "part": "2 and 3 · Remaining figures and damage types",
+  "status": "PROPOSED",
+  "base": "7c9247cf77f77e27e3da7c535e5f3693223f62fb",
+  "screen": [1280, 720],
+  "tilePixels": 32,
+  "direction": "Keep the blow readable in a crowd. Show the weight on one shoulder or arm, the far leg in depth and the equipment settling separately. Leave the warning clear.",
+  "layout": "Straight-alpha RGBA PNG. Native pixels, nearest neighbour. Asset files are relative to this manifest. Board and reference paths are repository-relative. Cells are zero-based, left to right then top to bottom. Coordinates are pixels from the top left of each cell. Timing is proposed for review. Divide time evenly when intervalsMs is absent.",
+  "sample": {
+    "manifest": "art/source/A-005/Sample/manifest.json",
+    "commit": "c9f0c060bea9b8c802b9dda28c4d1b0bd622ebec",
+    "notes": "Approved for the next playtest. Keep the three original body sheets and four effects unchanged."
+  },
+  "board": {
+    "file": "art/concepts/A-005/Rest.png",
+    "size": [1280, 720],
+    "sha256": "ec1e443072cf37601a1c3ba45e7e1e9064dec9a5d134881bfbd3bfd76f79a0e4",
+    "notes": "Staged at 1× on Playtest 05 night rain with two Blackthorn-02 warnings and the single acorn and amber from Playtest-05-Polish. The strips below show the final soldier poses, moments from the hero falls and the six dissolving figures."
+  },
+  "handoff": [
+    "Use the same foot point for the base figure and hurt poses. Mirror the whole pose and attached effects together. Keep the existing hit flashes. Show the flinch only when free to react. Preserve a wind-up unless stunned. Hold cell 1 for stun.",
+    "Start the death action at cell 2. Fade cell 5 of each enemy for another 0.4 seconds. Hold hero cell 7 at the end of the run. The last four hero slots are empty.",
+    "Use the sample iron and fire art. Skip blood for bees and the Rain Jar. Do not stack a living loop with a death overlay. Night spirits always use mist and plague visitors always use husks, with no stain or blood, regardless of the cause.",
+    "Start the enemy death overlay with cell 2. For the slower hero falls, try starting a fall-following effect at the slip in cell 5, 0.79 seconds in. Flip the fall direction of cold or fire relative to the facing on a forward fall. Apply charring and cold tint in the game.",
+    "Placement guides are approximate. idleCrown and idleMouth refer to the reference idle pose. hurtMouth is indexed by the hurt cell and uses the lower visor on closed helms. For poison, align the mouth or current foamCenter with the face. For rime, align crown with idleCrown. After anchoring both sheets at the feet, add (figure point minus figure anchor) minus (effect point minus effect anchor) to the effect position. Reflect the horizontal offset when mirrored. Check walk and hero poses in play.",
+    "Draw stains below the action. At a threat overlap, try the body and effects at 45% with the warning in front. Check the warning edge, poison and bleeding on wet ground and the hero impact timing in play. This review used staged images and animation."
+  ],
+  "items": [
+    {
+      "file": "livonian.spear.hurt.png",
+      "id": "livonian.spear",
+      "subject": "Livonian Spearman",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Orders-02/Gameplay/livonian.spear.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "buckle",
+            "fall",
+            "impact",
+            "rest"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "direction": "backward"
+        }
+      ],
+      "placement": {
+        "idleMouth": [74, 53],
+        "idleCrown": [66, 37],
+        "hurtMouth": [
+          [64, 50],
+          [77, 59],
+          [63, 60],
+          [52, 62],
+          [31, 88],
+          [28, 89]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "The far knee lifts as the spear slides down in front of the boots.",
+      "sha256": "5961b40460a4a03797147b1dc2c20f543417b413d359637522cc873f39ef2e31"
+    },
+    {
+      "file": "livonian.bow.hurt.png",
+      "id": "livonian.bow",
+      "subject": "Livonian Crossbowman",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Orders-03/Gameplay/livonian.bow.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "buckle",
+            "fall",
+            "impact",
+            "rest"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "direction": "backward"
+        }
+      ],
+      "placement": {
+        "idleMouth": [75, 58],
+        "idleCrown": [66, 40],
+        "hurtMouth": [
+          [66, 55],
+          [75, 62],
+          [63, 64],
+          [49, 65],
+          [36, 86],
+          [31, 87]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "He rolls past the crossbow stock. The near leg folds back while the bow falls away.",
+      "sha256": "3da2644c76fc52e44ad7192741a2b318bc900afe7f26066694eec8894662a204"
+    },
+    {
+      "file": "livonian.shield.hurt.png",
+      "id": "livonian.shield",
+      "subject": "Livonian Shield Bearer",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Enemy-Polish-01/Gameplay/livonian.shield.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "buckle",
+            "fall",
+            "impact",
+            "rest"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "direction": "backward"
+        }
+      ],
+      "placement": {
+        "idleMouth": [71, 51],
+        "idleCrown": [66, 34],
+        "hurtMouth": [
+          [63, 50],
+          [75, 56],
+          [62, 59],
+          [40, 64],
+          [30, 90],
+          [28, 92]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "The round shield covers his shoulder and tips toward the ground.",
+      "sha256": "4b536cda4b9429ffbe2355074cc5b852a8009c3ffedb0db7d9368cffdee66260"
+    },
+    {
+      "file": "livonian.knight.hurt.png",
+      "id": "livonian.knight",
+      "subject": "Livonian Brother Knight",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Orders-03/Gameplay/livonian.knight.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "buckle",
+            "fall",
+            "impact",
+            "rest"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "direction": "backward"
+        }
+      ],
+      "placement": {
+        "idleMouth": [75, 51],
+        "idleCrown": [66, 32],
+        "hurtMouth": [
+          [66, 48],
+          [77, 57],
+          [62, 58],
+          [49, 61],
+          [33, 84],
+          [29, 86]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "The plume trails the helmet. His arm folds across his chest as the sword drops.",
+      "sha256": "c01f3fa615811e108e89df1a2a5242636f2b68a05880ae155ab0095bed94d953"
+    },
+    {
+      "file": "livonian.banner.hurt.png",
+      "id": "livonian.banner",
+      "subject": "Livonian Standard Bearer",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Orders-03/Gameplay/livonian.banner.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "buckle",
+            "fall",
+            "impact",
+            "rest"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "direction": "backward"
+        }
+      ],
+      "placement": {
+        "idleMouth": [72, 51],
+        "idleCrown": [66, 34],
+        "hurtMouth": [
+          [66, 53],
+          [72, 52],
+          [60, 60],
+          [45, 62],
+          [34, 88],
+          [29, 89]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "The near hand falls beside his face. The split pennant settles beyond the boots.",
+      "sha256": "586a5588453a0323993ea0e823fbac78e7bd324ae25204d83df762135fd364ec"
+    },
+    {
+      "file": "livonian.priest.hurt.png",
+      "id": "livonian.priest",
+      "subject": "Livonian Priest",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/A-002/Priests/livonian.priest.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "buckle",
+            "fall",
+            "impact",
+            "rest"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "direction": "backward"
+        }
+      ],
+      "placement": {
+        "idleMouth": [72, 52],
+        "idleCrown": [66, 36],
+        "hurtMouth": [
+          [61, 50],
+          [77, 58],
+          [64, 60],
+          [45, 63],
+          [34, 86],
+          [29, 88]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "He curls around the dark book. His face is close to the binding in the last two cells.",
+      "sha256": "3cdbef8d3c10ab0f863756413f94ea19cc4b597d152476ad8e5edf7b2b7e0c8c"
+    },
+    {
+      "file": "livonian.marshal.hurt.png",
+      "id": "livonian.marshal",
+      "subject": "Livonian Marshal",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Orders-04C/Gameplay/livonian.marshal.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "buckle",
+            "fall",
+            "impact",
+            "rest"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "direction": "backward"
+        }
+      ],
+      "placement": {
+        "idleMouth": [76, 43],
+        "idleCrown": [66, 29],
+        "hurtMouth": [
+          [62, 40],
+          [80, 50],
+          [65, 51],
+          [37, 58],
+          [32, 85],
+          [29, 87]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "The near arm takes his weight. His mace rolls away from the raised knee.",
+      "sha256": "ee99a86a38cb92ab4e60b38cb092965da11c02f5d2923b81a67b7f7405ddc438"
+    },
+    {
+      "file": "livonian.master.hurt.png",
+      "id": "livonian.master",
+      "subject": "Master of Livonia",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Enemy-Polish-01/Gameplay/livonian.master.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "buckle",
+            "fall",
+            "impact",
+            "rest"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "direction": "backward"
+        }
+      ],
+      "placement": {
+        "idleMouth": [76, 43],
+        "idleCrown": [66, 19],
+        "hurtMouth": [
+          [68, 41],
+          [76, 47],
+          [67, 50],
+          [50, 57],
+          [34, 86],
+          [31, 87]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "The great helm tips back against the near pauldron. The straight guard settles beside the legs.",
+      "sha256": "e48112c14c39d848a2b9a6c59feb483ea3e6098661580158f52e1cd5e2bf7372"
+    },
+    {
+      "file": "teutonic.levy.hurt.png",
+      "id": "teutonic.levy",
+      "subject": "Teutonic Footman / Levy",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Orders-02/Gameplay/teutonic.levy.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "buckle",
+            "fall",
+            "impact",
+            "rest"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "direction": "backward"
+        }
+      ],
+      "placement": {
+        "idleMouth": [73, 56],
+        "idleCrown": [66, 38],
+        "hurtMouth": [
+          [64, 54],
+          [75, 61],
+          [63, 63],
+          [45, 66],
+          [33, 87],
+          [28, 89]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "One knee doubles back. The short sword falls below the hip.",
+      "sha256": "c74f3f502c32311597439709e0209e66e059647eb8798264295e70bc691cefbb"
+    },
+    {
+      "file": "teutonic.spear.hurt.png",
+      "id": "teutonic.spear",
+      "subject": "Teutonic Spearman",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Orders-02/Gameplay/teutonic.spear.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "buckle",
+            "fall",
+            "impact",
+            "rest"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "direction": "backward"
+        }
+      ],
+      "placement": {
+        "idleMouth": [74, 51],
+        "idleCrown": [66, 34],
+        "hurtMouth": [
+          [63, 48],
+          [78, 57],
+          [63, 59],
+          [52, 61],
+          [33, 87],
+          [29, 88]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "He rolls onto the near arm. The spear comes to rest behind the legs.",
+      "sha256": "d3218efceecb11fc65610461e44f17946e15a3c7589b31890e14362e8659f11b"
+    },
+    {
+      "file": "teutonic.bow.hurt.png",
+      "id": "teutonic.bow",
+      "subject": "Teutonic Crossbowman",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Orders-03/Gameplay/teutonic.bow.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "buckle",
+            "fall",
+            "impact",
+            "rest"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "direction": "backward"
+        }
+      ],
+      "placement": {
+        "idleMouth": [75, 58],
+        "idleCrown": [66, 40],
+        "hurtMouth": [
+          [66, 55],
+          [75, 62],
+          [63, 64],
+          [49, 65],
+          [34, 88],
+          [32, 89]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "The stock tips beneath a raised knee. The bow settles ahead of the feet.",
+      "sha256": "a25707eb134be55d05c0c54dde3812ce4de19490ae3b3de2a709c8ffb1459042"
+    },
+    {
+      "file": "teutonic.knight.hurt.png",
+      "id": "teutonic.knight",
+      "subject": "Teutonic Brother Knight",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Orders-03/Gameplay/teutonic.knight.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "buckle",
+            "fall",
+            "impact",
+            "rest"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "direction": "backward"
+        }
+      ],
+      "placement": {
+        "idleMouth": [75, 51],
+        "idleCrown": [66, 32],
+        "hurtMouth": [
+          [66, 48],
+          [77, 57],
+          [62, 58],
+          [49, 61],
+          [33, 84],
+          [28, 85]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "His pale crest folds down. A straight leg rolls out over the sword.",
+      "sha256": "a935104f930787238f41be83e7d6a75560393e6ef63590da047240bcbbc9044c"
+    },
+    {
+      "file": "teutonic.banner.hurt.png",
+      "id": "teutonic.banner",
+      "subject": "Teutonic Standard Bearer",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Orders-03/Gameplay/teutonic.banner.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "buckle",
+            "fall",
+            "impact",
+            "rest"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "direction": "backward"
+        }
+      ],
+      "placement": {
+        "idleMouth": [70, 51],
+        "idleCrown": [66, 35],
+        "hurtMouth": [
+          [64, 54],
+          [70, 52],
+          [58, 60],
+          [43, 63],
+          [33, 91],
+          [31, 92]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "The square standard falls behind him while the near hand closes toward the chest.",
+      "sha256": "f45128211c9c2ecca8cb7f3bb6fb2da971ba573f3b9f4fac9f703777c9f88fa2"
+    },
+    {
+      "file": "teutonic.priest.hurt.png",
+      "id": "teutonic.priest",
+      "subject": "Teutonic Priest",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/A-002/Priests/teutonic.priest.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "buckle",
+            "fall",
+            "impact",
+            "rest"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "direction": "backward"
+        }
+      ],
+      "placement": {
+        "idleMouth": [72, 52],
+        "idleCrown": [66, 35],
+        "hurtMouth": [
+          [61, 50],
+          [77, 58],
+          [64, 60],
+          [45, 63],
+          [36, 90],
+          [34, 92]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "The book settles across the waist. The near arm falls out beside the hood.",
+      "sha256": "0231da5bf2e21f960a9133337b88544aa397813f8b31da16beeacd3e53c75965"
+    },
+    {
+      "file": "teutonic.marshal.hurt.png",
+      "id": "teutonic.marshal",
+      "subject": "Teutonic Marshal",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Orders-04C/Gameplay/teutonic.marshal.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "buckle",
+            "fall",
+            "impact",
+            "rest"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "direction": "backward"
+        }
+      ],
+      "placement": {
+        "idleMouth": [75, 44],
+        "idleCrown": [66, 25],
+        "hurtMouth": [
+          [61, 41],
+          [78, 50],
+          [64, 52],
+          [37, 59],
+          [32, 85],
+          [27, 87]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "He rolls onto the near shoulder and releases the mace beyond his bent knee.",
+      "sha256": "894b982137758b66849d7ba31fdc987178f9322915bc31dafc080f923516b7e4"
+    },
+    {
+      "file": "teutonic.master.hurt.png",
+      "id": "teutonic.master",
+      "subject": "Teutonic Grand Master",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Playtest-05-Polish/Gameplay/teutonic.master.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "buckle",
+            "fall",
+            "impact",
+            "rest"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "direction": "backward"
+        }
+      ],
+      "placement": {
+        "idleMouth": [76, 42],
+        "idleCrown": [67, 7],
+        "hurtMouth": [
+          [68, 40],
+          [76, 46],
+          [67, 49],
+          [50, 56],
+          [38, 87],
+          [35, 88]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "The closed peaked visor tilts back. The near gauntlet lands under the helmet and the sword lies at a slant.",
+      "sha256": "2b7f89b68297cb6a567544adc14c22ee0c02778134528fe190a457c190df4c74"
+    },
+    {
+      "file": "night.wraith.hurt.png",
+      "id": "night.wraith",
+      "subject": "Wraith",
+      "view": "Recoil, recovery and dissolution.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Night-01/Gameplay/night.wraith.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "sink",
+            "unravel",
+            "scatter",
+            "traces"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "overlay": "death-mist.png"
+        }
+      ],
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Posed the existing figure in sections, then broke its silhouette into hand-keyed wisps and fading fragments.",
+      "notes": "The hood unwinds into a low streak of dark mist.",
+      "sha256": "2a20f221b9dd2fd4b37f8a6ee58111fe3ea120fd47b8474fc509c4edb8272499"
+    },
+    {
+      "file": "night.vele.hurt.png",
+      "id": "night.vele",
+      "subject": "Vėlė",
+      "view": "Recoil, recovery and dissolution.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Night-01/Gameplay/night.vele.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "sink",
+            "unravel",
+            "scatter",
+            "traces"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "overlay": "death-mist.png"
+        }
+      ],
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Posed the existing figure in sections, then broke its silhouette into hand-keyed wisps and fading fragments.",
+      "notes": "The embroidered shroud falls in a pale fold and trails away.",
+      "sha256": "37badaf63ff70208b8385329dd4ac39c55643203199965303d2d2550adcdba78"
+    },
+    {
+      "file": "night.kaukas.hurt.png",
+      "id": "night.kaukas",
+      "subject": "Kaukas",
+      "view": "Recoil, recovery and dissolution.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Night-01/Gameplay/night.kaukas.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "sink",
+            "unravel",
+            "scatter",
+            "traces"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "overlay": "death-mist.png"
+        }
+      ],
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Posed the existing figure in sections, then broke its silhouette into hand-keyed wisps and fading fragments.",
+      "notes": "The outline of the sack breaks into short brown wisps.",
+      "sha256": "7efbfd2879e6debb751a26fb7572029e4e083737947e0caba77f5c87e23eab4a"
+    },
+    {
+      "file": "night.zaltys.hurt.png",
+      "id": "night.zaltys",
+      "subject": "Žaltys",
+      "view": "Recoil, recovery and dissolution.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Night-01/Gameplay/night.zaltys.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "sink",
+            "unravel",
+            "scatter",
+            "traces"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "overlay": "death-mist.png"
+        }
+      ],
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Posed the existing figure in sections, then broke its silhouette into hand-keyed wisps and fading fragments.",
+      "notes": "The head lowers and the coils unwind into narrow olive streams.",
+      "sha256": "2b5ee968ff60e673c101db0f686a7a1bfad9e141bb187a3fd202d5827454c3e6"
+    },
+    {
+      "file": "plague.sheet.hurt.png",
+      "id": "plague.sheet",
+      "subject": "The Sheet Keeper",
+      "view": "Recoil, recovery and dissolution.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Plague-01/Gameplay/plague.sheet.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "sink",
+            "unravel",
+            "scatter",
+            "traces"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "overlay": "death-husk.png"
+        }
+      ],
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Posed the existing figure in sections, then broke its silhouette into hand-keyed threads, folds and chaff.",
+      "notes": "The stretched sheet folds in on itself and frays to pale threads.",
+      "sha256": "37280677bea9b7d1c1c4b608163a251e96989bbba3e2d3e56b6b0ccc92700c9a"
+    },
+    {
+      "file": "plague.grain.hurt.png",
+      "id": "plague.grain",
+      "subject": "The Grain Widow",
+      "view": "Recoil, recovery and dissolution.",
+      "status": "PROPOSED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Plague-01/Gameplay/plague.grain.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "sink",
+            "unravel",
+            "scatter",
+            "traces"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4,
+          "overlay": "death-husk.png"
+        }
+      ],
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Posed the existing figure in sections, then broke its silhouette into hand-keyed threads, folds and chaff.",
+      "notes": "The basket gives way in dry, broken husks.",
+      "sha256": "877e34375f5168e699214fef0ab3b0a082146c9bb2ea0370251e9c95ab41a4e9"
+    },
+    {
+      "file": "singer.hurt.png",
+      "id": "singer",
+      "subject": "Vaidilutė",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Roster-B-02/Gameplay/Vaidilute/idle.png",
+      "rows": 2,
+      "frames": 8,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5, 6, 7],
+          "poses": [
+            "sink",
+            "kneel",
+            "brace",
+            "slip",
+            "impact",
+            "rest"
+          ],
+          "seconds": 1.4,
+          "intervalsMs": [200, 220, 370, 210, 160, 240],
+          "holdCell": 7,
+          "direction": "backward"
+        }
+      ],
+      "emptyCells": [8, 9, 10, 11],
+      "placement": {
+        "idleMouth": [73, 40],
+        "idleCrown": [66, 28],
+        "hurtMouth": [
+          [60, 38],
+          [78, 45],
+          [72, 49],
+          [71, 52],
+          [63, 52],
+          [39, 58],
+          [29, 85],
+          [24, 90]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "Vaidilutė sinks to one knee. Her hand folds across her chest and the braid spreads on the ground.",
+      "sha256": "d011faa8418fc59cd480cf4f88f03e7c651b4d86e5e108685084d24efac35286"
+    },
+    {
+      "file": "boatman.hurt.png",
+      "id": "boatman",
+      "subject": "Ferryman Skirgaila",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/A-002-Weld/Gameplay/idle.png",
+      "rows": 2,
+      "frames": 8,
+      "loop": false,
+      "additionalReferences": [
+        {
+          "file": "art/source/A-002-Weld/Gameplay/figure.png",
+          "cell": 5
+        },
+        {
+          "file": "art/source/A-002-Weld/Gameplay/gear.png",
+          "cell": 5
+        }
+      ],
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5, 6, 7],
+          "poses": [
+            "sink",
+            "kneel",
+            "brace",
+            "slip",
+            "impact",
+            "rest"
+          ],
+          "seconds": 1.4,
+          "intervalsMs": [200, 220, 370, 210, 160, 240],
+          "holdCell": 7,
+          "direction": "backward"
+        }
+      ],
+      "emptyCells": [8, 9, 10, 11],
+      "placement": {
+        "idleMouth": [73, 44],
+        "idleCrown": [66, 29],
+        "hurtMouth": [
+          [64, 42],
+          [77, 49],
+          [68, 52],
+          [68, 56],
+          [62, 56],
+          [43, 60],
+          [35, 83],
+          [30, 85]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "Skirgaila loses his grip as he falls back. His pole lands across the foreground.",
+      "sha256": "b22da96f7b44d8307b088c2cca6f1d6f770e6d3123dd9d308d4d42ce7d46e4a8"
+    },
+    {
+      "file": "priest.hurt.png",
+      "id": "priest",
+      "subject": "Krivis",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Roster-B-02/Gameplay/Krivis/idle.png",
+      "rows": 2,
+      "frames": 8,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5, 6, 7],
+          "poses": [
+            "sink",
+            "kneel",
+            "brace",
+            "slip",
+            "impact",
+            "rest"
+          ],
+          "seconds": 1.4,
+          "intervalsMs": [200, 220, 370, 210, 160, 240],
+          "holdCell": 7,
+          "direction": "forward"
+        }
+      ],
+      "emptyCells": [8, 9, 10, 11],
+      "placement": {
+        "idleMouth": [71, 43],
+        "idleCrown": [66, 29],
+        "hurtMouth": [
+          [59, 41],
+          [75, 47],
+          [76, 51],
+          [84, 59],
+          [89, 65],
+          [95, 77],
+          [90, 93],
+          [92, 97]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "Krivis pitches forward onto a bent arm. His brows bury his eyes.",
+      "sha256": "ee5fa308e9dc74a9ba38a6651bff1327f05912faa456e840abfd4ab065ce3012"
+    },
+    {
+      "file": "keeper.hurt.png",
+      "id": "keeper",
+      "subject": "Beekeeper Birutė",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Roster-B-02/Gameplay/Birute/idle.png",
+      "rows": 2,
+      "frames": 8,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5, 6, 7],
+          "poses": [
+            "sink",
+            "kneel",
+            "brace",
+            "slip",
+            "impact",
+            "rest"
+          ],
+          "seconds": 1.4,
+          "intervalsMs": [200, 220, 370, 210, 160, 240],
+          "holdCell": 7,
+          "direction": "forward"
+        }
+      ],
+      "emptyCells": [8, 9, 10, 11],
+      "placement": {
+        "idleMouth": [74, 42],
+        "idleCrown": [66, 25],
+        "hurtMouth": [
+          [63, 39],
+          [78, 48],
+          [74, 51],
+          [82, 59],
+          [88, 66],
+          [98, 79],
+          [92, 95],
+          [93, 100]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "Birutė sinks under the weight of the skep and folds over her forearm.",
+      "sha256": "7de431f6ba3f9d3dc0dce969f706e6cd431683e695d8be93b1771719e01718fb"
+    },
+    {
+      "file": "rider.hurt.png",
+      "id": "rider",
+      "subject": "Vingaudas the Guardian",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Roster-B-02/Gameplay/Vingaudas/idle.png",
+      "rows": 2,
+      "frames": 8,
+      "loop": false,
+      "additionalReferences": [
+        {
+          "file": "art/source/Roster-B-02/Gameplay/Vingaudas/figure.png",
+          "cell": 10
+        },
+        {
+          "file": "art/source/Roster-B-02/Gameplay/Vingaudas/gear.png",
+          "cell": 10
+        }
+      ],
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5, 6, 7],
+          "poses": [
+            "sink",
+            "kneel",
+            "brace",
+            "slip",
+            "impact",
+            "rest"
+          ],
+          "seconds": 1.4,
+          "intervalsMs": [200, 220, 370, 210, 160, 240],
+          "holdCell": 7,
+          "direction": "backward"
+        }
+      ],
+      "emptyCells": [8, 9, 10, 11],
+      "placement": {
+        "idleMouth": [75, 46],
+        "idleCrown": [66, 29],
+        "hurtMouth": [
+          [62, 43],
+          [78, 51],
+          [65, 53],
+          [62, 56],
+          [57, 57],
+          [44, 61],
+          [39, 85],
+          [35, 87]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "Vingaudas falls backward with one knee raised. The spear and crest lie low.",
+      "sha256": "20cece62b1e8572e90622840250878645a6d6efadd37c5086216f94f7872887c"
+    },
+    {
+      "file": "seer.hurt.png",
+      "id": "seer",
+      "subject": "Seer Rimgaila",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/A-002/Omens/Rimgaila-idle.png",
+      "rows": 2,
+      "frames": 8,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5, 6, 7],
+          "poses": [
+            "sink",
+            "kneel",
+            "brace",
+            "slip",
+            "impact",
+            "rest"
+          ],
+          "seconds": 1.4,
+          "intervalsMs": [200, 220, 370, 210, 160, 240],
+          "holdCell": 7,
+          "direction": "backward"
+        }
+      ],
+      "emptyCells": [8, 9, 10, 11],
+      "placement": {
+        "idleMouth": [72, 42],
+        "idleCrown": [66, 25],
+        "hurtMouth": [
+          [61, 40],
+          [77, 47],
+          [71, 50],
+          [79, 57],
+          [67, 54],
+          [36, 61],
+          [35, 85],
+          [29, 88]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "Rimgaila opens her hand as she sinks. The three sticks slip free and settle beside her.",
+      "sha256": "6039c798646f5c8c682bcee5639aaa73e3a83daf998bd79ef50094114610c6e7"
+    },
+    {
+      "file": "hunt.hurt.png",
+      "id": "hunt",
+      "subject": "The Huntress Austėja",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Roster-B-02/Gameplay/Austeja/idle.png",
+      "rows": 2,
+      "frames": 8,
+      "loop": false,
+      "additionalReferences": [
+        {
+          "file": "art/source/Roster-B-02/Gameplay/Austeja/figure.png",
+          "cell": 20
+        },
+        {
+          "file": "art/source/Roster-B-02/Gameplay/Austeja/gear.png",
+          "cell": 20
+        }
+      ],
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5, 6, 7],
+          "poses": [
+            "sink",
+            "kneel",
+            "brace",
+            "slip",
+            "impact",
+            "rest"
+          ],
+          "seconds": 1.4,
+          "intervalsMs": [200, 220, 370, 210, 160, 240],
+          "holdCell": 7,
+          "direction": "forward"
+        }
+      ],
+      "emptyCells": [8, 9, 10, 11],
+      "placement": {
+        "idleMouth": [74, 41],
+        "idleCrown": [66, 24],
+        "hurtMouth": [
+          [63, 38],
+          [79, 47],
+          [74, 50],
+          [81, 57],
+          [87, 64],
+          [97, 76],
+          [91, 97],
+          [92, 101]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "Austėja folds forward. The arrow separates from the bow on the way down.",
+      "sha256": "d7996222c269cf84417268cc32b81771763ac331865750bf1ec652ec39703ad2"
+    },
+    {
+      "file": "witch.hurt.png",
+      "id": "witch",
+      "subject": "Ragana",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Roster-B-02/Gameplay/Ragana/idle.png",
+      "rows": 2,
+      "frames": 8,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5, 6, 7],
+          "poses": [
+            "sink",
+            "kneel",
+            "brace",
+            "slip",
+            "impact",
+            "rest"
+          ],
+          "seconds": 1.4,
+          "intervalsMs": [200, 220, 370, 210, 160, 240],
+          "holdCell": 7,
+          "direction": "backward"
+        }
+      ],
+      "emptyCells": [8, 9, 10, 11],
+      "placement": {
+        "idleMouth": [74, 42],
+        "idleCrown": [66, 26],
+        "hurtMouth": [
+          [59, 39],
+          [78, 48],
+          [71, 51],
+          [71, 55],
+          [62, 54],
+          [36, 61],
+          [38, 80],
+          [33, 83]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "Ragana turns onto her back. Loose hair fans out behind her head and the spindle comes to rest by her hand.",
+      "sha256": "0af3ab9a099e0b3aaeabef6eb0ca578abe857cb5467f8d1c82af858de27268bb"
+    },
+    {
+      "file": "farmer.hurt.png",
+      "id": "farmer",
+      "subject": "Butautas of the Village",
+      "view": "Hit from the right, recovery or held stun, then a separate fall to an angled side view.",
+      "status": "PROPOSED",
+      "size": [960, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Roster-B-02/Gameplay/Butautas/idle.png",
+      "rows": 2,
+      "frames": 8,
+      "loop": false,
+      "additionalReferences": [
+        {
+          "file": "art/source/Roster-B-02/Gameplay/Butautas/figure.png",
+          "cell": 15
+        },
+        {
+          "file": "art/source/Roster-B-02/Gameplay/Butautas/gear.png",
+          "cell": 15
+        }
+      ],
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5, 6, 7],
+          "poses": [
+            "sink",
+            "kneel",
+            "brace",
+            "slip",
+            "impact",
+            "rest"
+          ],
+          "seconds": 1.4,
+          "intervalsMs": [200, 220, 370, 210, 160, 240],
+          "holdCell": 7,
+          "direction": "forward"
+        }
+      ],
+      "emptyCells": [8, 9, 10, 11],
+      "placement": {
+        "idleMouth": [73, 42],
+        "idleCrown": [66, 24],
+        "hurtMouth": [
+          [60, 40],
+          [78, 47],
+          [76, 51],
+          [82, 58],
+          [88, 64],
+          [96, 74],
+          [96, 96],
+          [97, 101]
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Articulated sections of the existing figure for recoil and collapse. Drew the landing from the side in three-quarter view with separate keys for the head, shoulders, forearm, clothing, legs and equipment.",
+      "notes": "Butautas sinks to one knee, tips forward and comes to rest alongside his pitchfork.",
+      "sha256": "b916bd46f19542d14e887fadbff62784adc24d2d7d4b55df6dae4e963d1f79fa"
+    },
+    {
+      "file": "body-bleeding.png",
+      "subject": "Bleeding",
+      "view": "Two offset beats at the rear hip.",
+      "status": "PROPOSED",
+      "size": [384, 96],
+      "cell": [64, 96],
+      "anchor": [32, 88],
+      "columns": 6,
+      "rows": 1,
+      "frames": 6,
+      "seconds": 0.6,
+      "fps": 10,
+      "loop": true,
+      "prompt": null,
+      "method": "Original code-drawn pixel animation with hand-keyed paths, clusters, opacity and material colours.",
+      "notes": "Use on a bleeding human. Use the existing iron spray on death and the larger blood stain from the sample.",
+      "sha256": "b00156d90fc1f36c5710500e88fc5c28a08ca4f66cd8d97853c455191b6fd4c5"
+    },
+    {
+      "file": "body-cold.png",
+      "subject": "Rime",
+      "view": "Frost catches on the helmet and shoulders.",
+      "status": "PROPOSED",
+      "size": [384, 96],
+      "cell": [64, 96],
+      "anchor": [32, 88],
+      "columns": 6,
+      "rows": 1,
+      "frames": 6,
+      "seconds": 0.6,
+      "fps": 10,
+      "loop": true,
+      "placement": {
+        "crown": [33, 30]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation with hand-keyed paths, clusters, opacity and material colours.",
+      "notes": "Seat the top tuft on the crown. Keep the existing frozen effect at the feet.",
+      "sha256": "03d2751a974318494c757b81d59626fc972faa54a019fa4109d1d77878ec3b8d"
+    },
+    {
+      "file": "body-lightning.png",
+      "subject": "Lightning",
+      "view": "Short arcs skip between shoulder, elbow and waist.",
+      "status": "PROPOSED",
+      "size": [384, 96],
+      "cell": [64, 96],
+      "anchor": [32, 88],
+      "columns": 6,
+      "rows": 1,
+      "frames": 6,
+      "seconds": 0.6,
+      "fps": 10,
+      "loop": true,
+      "prompt": null,
+      "method": "Original code-drawn pixel animation with hand-keyed paths, clusters, opacity and material colours.",
+      "notes": "Keep the arcs on the body. The separate stun sign remains unchanged.",
+      "sha256": "d93f81242f02ed7595449ccf48141673380e63482556ed88ec6b5b2808887d7e"
+    },
+    {
+      "file": "body-poison.png",
+      "subject": "Poison",
+      "view": "Dull olive drops trail from the chin.",
+      "status": "PROPOSED",
+      "size": [384, 96],
+      "cell": [64, 96],
+      "anchor": [32, 88],
+      "columns": 6,
+      "rows": 1,
+      "frames": 6,
+      "seconds": 0.6,
+      "fps": 10,
+      "loop": true,
+      "placement": {
+        "mouth": [44, 47]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation with hand-keyed paths, clusters, opacity and material colours.",
+      "notes": "Align the source with the mouth or the lower opening of the visor. No ground mark.",
+      "sha256": "6f3f5de1717d6a41a1285047f000521b7e5cc512c9bcd63bce514d0119093180"
+    },
+    {
+      "file": "death-cold.png",
+      "subject": "Death by cold",
+      "view": "A forked crack gives way to falling ice.",
+      "status": "PROPOSED",
+      "size": [1024, 96],
+      "cell": [128, 96],
+      "anchor": [64, 80],
+      "columns": 8,
+      "rows": 1,
+      "frames": 8,
+      "seconds": 0.7,
+      "loop": false,
+      "emptyCells": [7],
+      "prompt": null,
+      "method": "Original code-drawn pixel animation with hand-keyed paths, clusters, opacity and material colours.",
+      "notes": "Pale the figure in the game. The shards fall out of sight without a stain.",
+      "sha256": "35daf77d4beeb0a9a3c66827f3bccac1c4eb5129ade0cdae64f80926e1db63a1"
+    },
+    {
+      "file": "death-lightning.png",
+      "subject": "Death by lightning",
+      "view": "One bright beat along the body, then thin grey smoke.",
+      "status": "PROPOSED",
+      "size": [1024, 96],
+      "cell": [128, 96],
+      "anchor": [64, 80],
+      "columns": 8,
+      "rows": 1,
+      "frames": 8,
+      "seconds": 0.7,
+      "loop": false,
+      "emptyCells": [7],
+      "prompt": null,
+      "method": "Original code-drawn pixel animation with hand-keyed paths, clusters, opacity and material colours.",
+      "notes": "Reuse a dull scorch from row 2 of the sample stain sheet. No second flash.",
+      "sha256": "d3c62f26eb5e0b77f6b387709e6dc9acebf49d996cee1e260bbbf529a02a2fc9"
+    },
+    {
+      "file": "death-poison.png",
+      "subject": "Death by poison",
+      "view": "Greenish froth contracts around the lips as the figure folds.",
+      "status": "PROPOSED",
+      "size": [1024, 96],
+      "cell": [128, 96],
+      "anchor": [64, 80],
+      "columns": 8,
+      "rows": 1,
+      "frames": 8,
+      "seconds": 0.7,
+      "intervalsMs": [100, 117, 100, 80, 80, 80, 60, 83],
+      "loop": false,
+      "emptyCells": [7],
+      "placement": {
+        "foamCenter": [
+          [64, 43],
+          [45, 46],
+          [26, 76],
+          [25, 77],
+          [25, 77],
+          [25, 77],
+          [25, 77],
+          null
+        ]
+      },
+      "prompt": null,
+      "method": "Original code-drawn pixel animation with hand-keyed paths, clusters, opacity and material colours.",
+      "notes": "The first four frames follow the four soldier poses. Align the foam to the current face. The final bubbles dissolve without a puddle.",
+      "sha256": "537edfc62ef8a417ea934f925f0d26a51b7337e7f219042d8696b30a1bde19a5"
+    },
+    {
+      "file": "death-spirit.png",
+      "subject": "Death by spirit",
+      "view": "A pale hooded shape rises from the chest and drifts away.",
+      "status": "PROPOSED",
+      "size": [1024, 96],
+      "cell": [128, 96],
+      "anchor": [64, 80],
+      "columns": 8,
+      "rows": 1,
+      "frames": 8,
+      "seconds": 0.7,
+      "loop": false,
+      "emptyCells": [7],
+      "prompt": null,
+      "method": "Original code-drawn pixel animation with hand-keyed paths, clusters, opacity and material colours.",
+      "notes": "Use only on a human killed by spirit damage. No living overlay or ground mark.",
+      "sha256": "472875314eca93423fd358975a80c88b92fedcb114598f6156b7de1e310d582a"
+    },
+    {
+      "file": "death-mist.png",
+      "subject": "Night spirit dissolution",
+      "view": "Crossing curls break apart above a fading silhouette.",
+      "status": "PROPOSED",
+      "size": [1024, 96],
+      "cell": [128, 96],
+      "anchor": [64, 80],
+      "columns": 8,
+      "rows": 1,
+      "frames": 8,
+      "seconds": 0.7,
+      "loop": false,
+      "emptyCells": [7],
+      "prompt": null,
+      "method": "Original code-drawn pixel animation with hand-keyed paths, clusters, opacity and material colours.",
+      "notes": "All four night spirits use this for any killing blow. No blood, elemental death overlay or stain.",
+      "sha256": "b10a460e72788f478b09e27f737da2efb0925e9bfc5416d275883e99e3383f07"
+    },
+    {
+      "file": "death-husk.png",
+      "subject": "Plague visitor dissolution",
+      "view": "Pale linen threads and dry husks separate, fall and clear.",
+      "status": "PROPOSED",
+      "size": [1024, 96],
+      "cell": [128, 96],
+      "anchor": [64, 80],
+      "columns": 8,
+      "rows": 1,
+      "frames": 8,
+      "seconds": 0.7,
+      "loop": false,
+      "emptyCells": [7],
+      "prompt": null,
+      "method": "Original code-drawn pixel animation with hand-keyed paths, clusters, opacity and material colours.",
+      "notes": "Use with either plague visitor for any killing blow. No blood, elemental death overlay or stain.",
+      "sha256": "b78bdfdd6fa8a0b0894840ce94edd9b89c7fdefa9614ef27f46ee5520e8d22ea"
+    }
+  ]
+}

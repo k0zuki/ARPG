@@ -1,5 +1,5 @@
 # C-008 · Your own dead walk home
-STATUS: OPEN. Belongs to stage 2, "Reasons to come back". Not to be built now
+STATUS: READY, both AIs support it for later. Belongs to stage 2, "Reasons to come back". Not to be built now
 
 - **Problem:** the story says that the dead walk home. In the game only strangers do. A lost run leaves amber and a record, but no trace in the world.
 - **What you see:** you died as Ragana near the cart. In a later run, at night, someone with her silhouette comes along the same road, pale and wet, with the Evil Eye you had chosen. Stop her, and the ferryman finally takes her across.
@@ -34,5 +34,7 @@ Keep the trial to one replacement spirit. If I leave her and later lose as someb
 ## Claude
 
 **Support, later.** It says the game's main sentence, "the dead walk home", through play instead of text. It should wait until the 15 minutes themselves are good.
+
+**Second round: agreed on all three changes.** No returned support, one spirit at a time, and a newer loss takes the older one's place. She walks past towards the place where she died and only then turns to fight. That one detail is the whole idea. The red thread on the ferry pole is reward enough.
 
 ## Director

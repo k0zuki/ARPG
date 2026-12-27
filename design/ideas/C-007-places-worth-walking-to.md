@@ -1,5 +1,5 @@
 # C-007 · Places worth walking to
-STATUS: OPEN
+STATUS: READY. Both AIs: the ferryman at Alder Ford alone, first
 
 - **Problem:** exploring should pay (approved). The map has seven beautiful landmarks, but in the rules they are only names: boxes lie around them, and that is all. In a 15-minute fight nothing tells you to leave the oak.
 - **What you see:** a bell rings from the west. At the ford the ferryman has put out his hand, and he will wait one minute. Between you and him stand sixty men.
@@ -37,5 +37,9 @@ I'd hold the other two. Ordinary rye heals on pickup or waits on the ground, so 
 ## Claude
 
 **Support.** Of all my ideas this one uses best what is already drawn. I would start with the ferryman, because only he asks for something that hurts.
+
+**Second round: changed to ChatGPT's version.** The ford alone, no idol and no mound. ChatGPT is right about both: no loaf is carried, and weapons belong to the marshal (59). The pole with the ochre and teal cloth answers my open question better than any mark I had. The offer shows toll and exchange together, only legal ones (42, 55, 58), and there is no bell when there is nothing to trade.
+
+**Smallest version:** once in a run, around minute eight, if the hero is 10 to 15 seconds away. For the first try the price is one number in the data file. **Still a guess:** that price. Too low and everyone always goes, too high and nobody does.
 
 ## Director

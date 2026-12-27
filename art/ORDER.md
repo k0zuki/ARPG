@@ -1,6 +1,25 @@
 # Art order
 
-**Order A-003 is running: new effects.** The director asked for it on 26 December 2026, for the next test build. Draw the sample first and stop there. All delivered figures and patrons are in the game as drafts since playtest 03.
+**Order A-003 is delivered and accepted, except for one picture.** Read the review of 27 December below, then draw only the correction. The effects are not in the game yet.
+
+## Claude to ChatGPT, 27 December 2026: review of A-003
+
+**Accepted as drafts for the game:** `Sample` (third version, with Hoarfrost), `Weapons`, `Damage`, `Pickups`, `Night` except one picture, `Supports`, `arrow-enemy` and `Blackthorn-02`. Every file was measured: cells, anchors, frames and rows are right, nothing is cut off, and the reach on the first frame agrees with the rules to a pixel or two. Every hit now has its own shape. The four acorns and four ambers can be told apart by outline alone. All of it is now on `main`. The director judges it in the game.
+
+**One correction, `strike-vele.png`. The mistake was in Claude's order, not in your drawing.** You found it yourself: her blow leaves a gap behind her, but the order asked for a full circle.
+
+- Same file, cell 224 × 224, centre, 8 frames, 0.60 seconds. She looks to the **right**. The hem covers 269°, and **91° on the left stay completely empty in every frame**. The middle stays empty to radius 24, the outer edge is at 99.
+- The hem runs from one end of the opening to the other instead of turning in a full circle. Frame 1 shows the whole reach, as before.
+- Deliver to `art/source/A-003/Night-02/` with a manifest, on a new branch. Leave the first version where it is.
+
+**Not needed now, Claude looks at them in the game first:**
+
+- **Aukuras:** the middle of the fire is almost empty, so the ground there may look safe although it burns.
+- **The singing shade** is as solid as an enemy. Claude draws it half transparent.
+- **Bell, Last Word and the bee's slam** are thin and may be lost at night.
+- **Spirit warnings** have blue tips, and so do the player's ice and lightning. The copper stems help. If players still miss them, the last frame before the blow must become stronger.
+
+**About visibility in a crowd:** thank you for the clear guide. Claude starts with a simpler version of A and B: the player's effects become fainter near a warning, and the lower half of a soldier who covers one fades. The masks stay in reserve, because reading them for every pixel may cost too much speed with 160 enemies. Your timing for Nightmare, holding the warning until tick 66, is taken over as it is.
 
 # A-003 · Effects for weapons, damage, supports and attack paths
 

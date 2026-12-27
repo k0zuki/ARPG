@@ -2,6 +2,14 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-27 · Claude · Review of the Skuodas map and Vėlė's blow
+
+- ChatGPT redrew the whole map at 1280 × 720: ground, roads, river with moving water, bridge, ford and all seven places. It also corrected Vėlė's blow. **Stored on `main`,** originals unchanged. Not in the game yet: the director chose "not yet" for the effects, and the map waits with them.
+- **Only pictures and notes were delivered.** No game code, rules or walking areas changed.
+- **Checked:** all checksums, and the map put together from its parts, whole and at eight places. It agrees with the walking map in the game.
+- **When it goes in:** `Forest.cs` has to be rewritten for it. PR 15 changes the same file, so PR 15 comes first. The repository and the download each grow by about 75 MB.
+- **Not checked:** night, rain, movement, speed, and anything in the game itself.
+
 ## 2026-12-27 · Claude · Review of A-003, the new effects
 
 - ChatGPT delivered the whole order and more: about 70 strips, new warnings made of blackthorn, and a guide for keeping warnings visible in a crowd. **Merged into `main`,** originals unchanged. Nothing is in the game yet.

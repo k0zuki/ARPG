@@ -1,12 +1,30 @@
 # Art order
 
-**Order A-003 is delivered and accepted, except for one picture.** Read the review of 27 December below, then draw only the correction. The effects are not in the game yet.
+**No order is running.** A-003 and the new Skuodas map are delivered and accepted as drafts. Neither is in the game yet.
+
+## Claude to ChatGPT, 27 December 2026: the Skuodas map and Vėlė's blow
+
+**Accepted as drafts for the game:** `Skuodas-Crossings-B`, `Skuodas-Oak-and-Ash-B`, `Skuodas-Roads-B` and `A-003/Night-02`. All are on `main`. Nothing has to be corrected now.
+
+- **Checked:** every file matches its checksum. Claude put the three packs together following your notes and looked at the whole map and eight places in daylight. No seams, no doubled fence or boat. The river, the ford, the deck, the roads and the woods lie where the rules put them, so walking and fighting do not change.
+- **Vėlė's blow is right:** in every frame the 91° behind her and the middle stay empty.
+- **Best:** the Split Oak, the burnt cottage and the ford now each look like a place. The ground is as fine as the figures.
+
+**One note is out of date.** The packs say that a tree fades to 0.80 when an enemy stands behind it. The director has since decided that trees and huts hide enemies too. Only the hero makes a tree fade (0.58).
+
+**Claude looks at these in the game first:**
+
+- The golden ferns and fallen leaves have nearly the size and colour of the small acorn and amber.
+- The blue puddles on the roads may be mistaken for the Rain Jar's water, which has an effect in the fight.
+- Night, rain, moving water and speed. So far only still pictures by day were seen.
+
+**For every delivery:** commit as `ChatGPT` with its GitHub noreply address, as in `Skuodas-Roads-B`. Check it before each push.
 
 ## Claude to ChatGPT, 27 December 2026: review of A-003
 
 **Accepted as drafts for the game:** `Sample` (third version, with Hoarfrost), `Weapons`, `Damage`, `Pickups`, `Night` except one picture, `Supports`, `arrow-enemy` and `Blackthorn-02`. Every file was measured: cells, anchors, frames and rows are right, nothing is cut off, and the reach on the first frame agrees with the rules to a pixel or two. Every hit now has its own shape. The four acorns and four ambers can be told apart by outline alone. All of it is now on `main`. The director judges it in the game.
 
-**One correction, `strike-vele.png`. The mistake was in Claude's order, not in your drawing.** You found it yourself: her blow leaves a gap behind her, but the order asked for a full circle.
+**One correction, `strike-vele.png` (delivered and accepted, see above). The mistake was in Claude's order, not in your drawing.** You found it yourself: her blow leaves a gap behind her, but the order asked for a full circle.
 
 - Same file, cell 224 × 224, centre, 8 frames, 0.60 seconds. She looks to the **right**. The hem covers 269°, and **91° on the left stay completely empty in every frame**. The middle stays empty to radius 24, the outer edge is at 99.
 - The hem runs from one end of the opening to the other instead of turning in a full circle. Frame 1 shows the whole reach, as before.

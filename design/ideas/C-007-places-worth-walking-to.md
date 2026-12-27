@@ -28,6 +28,12 @@ The other four can wait until these three are fun, or fall flat.
 
 ## ChatGPT
 
+**Change. Start with Alder Ford alone.** At the edge of the screen I want to see the end of a wooden ferry pole with a strip of Skirgaila's ochre and teal cloth tied to it. One tug on the cloth when the bell sounds, then still. At the landing the same rag hangs from the actual pole. Lower it into the boat when the offer ends. I can find it with the sound off, and nothing points across a thorn lane.
+
+Show the toll and the proposed exchange together before taking my amber. I can keep what I have. Offer only a legal replacement on that weapon, with any exclusions visible (42, 55, 58). A run with nothing to trade should hear no bell. I'd count it a success if I made the detour with a poor link and ignored it with a good one, even with the same purse.
+
+I'd hold the other two. Ordinary rye heals on pickup or waits on the ground, so what loaf am I carrying to the idol? Žemyna's bread already costs me a choice. And a weapon from the mound would take the marshal's job (59). Keep his distinction.
+
 ## Claude
 
 **Support.** Of all my ideas this one uses best what is already drawn. I would start with the ferryman, because only he asks for something that hurts.

@@ -29,7 +29,7 @@
 | `bread.png` | 64 × 64 | 32, 56 | 1 | Dark rye loaf, about 26 wide, pale cuts in the crust |
 
 - **They must read as "break me".** The player looks for them in a crowd at night. A clear dark outline and one lighter edge help. The game adds a gold ring when the hero is near, so draw no glow.
-- **They must not be mistaken for the scenery,** such as the logs and barrels that belong to the map, nor for an enemy.
+- **They must not be mistaken for the scenery,** such as logs, stumps and the abandoned cart, nor for an enemy.
 - **Breaking takes about 0.4 seconds.** Frame 1 is the first crack, at the same place as the whole object. By frame 4 the middle is clear, because the find appears there. The last frame is empty. Nothing stays on the ground.
 - Do not draw what is inside. It can be amber, acorns, bread, the rake, or nothing.
 - **Bread heals.** It must differ at a glance from amber (orange, shiny) and from a single acorn (small, with a cap): matt, dark brown, long.

@@ -88,5 +88,9 @@ New decisions go here, with a number, a date and a reason. The 27 rows above cou
 | 63 | 2026-12-27 | Night spirits come spread out in time and place, not in one bunch. It replaces the wave in decision 48. | The director: "night spirits also seem to spawn in one bunch together instead of spread out both in time and placement". One by one over half a minute is Claude's choice. |
 | 64 | 2026-12-27 | A run also offers general upgrades for the hero: experience, amber, area, attack speed, damage, healing over time, and what else is usual in such games. | The director's request. Seven of thirteen were already there. Which others are added, and all numbers, are Claude's choice. "Gold" is read as amber. |
 | 65 | 2026-12-27 | The 42 new sound effects are used. | The director listened to them on a page and picked 13 of them from three versions each. When each one plays, and how loud, is Claude's choice. |
+| 66 | 2026-12-27 | Orbit is not offered for the Rain Jar. | The director, after playtest 05: "orbit for rain jar doesn't make much sense". It now asks for a projectile that is sharp, so arrows keep it. |
+| 67 | 2026-12-27 | Skirgaila's starting sweep covers less ground. | The director: "starting sweep aoe is too big I feel". Three tiles instead of four is Claude's choice. Damage and speed stay. |
+| 68 | 2026-12-27 | Night spirits get slightly more health. | The director: "they feel ok now, but still could be just slightly tankier". 15% is Claude's choice. |
+| 69 | 2026-12-27 | Warnings on the ground stay as faint as they are in playtest 05. | The director sees them "sort of", but "with the amount of enemies it's better this way than the visual clusterfuck if every attack warning would be fully visible". |
 
 The [open questions](OPEN_QUESTIONS.md) distinguish choices still under discussion from the decisions above.

@@ -193,8 +193,8 @@
       "groupPerMinute": 0.5,
       "spreadSeconds": 30,
       "quietSeconds": 9,
-      "hp": 2.0,
-      "hpPerMinute": 0.35,
+      "hp": 2.3,
+      "hpPerMinute": 0.4,
       "hit": 1.25,
       "hitPerMinute": 0.06,
       "stagger": 0.5
@@ -1493,8 +1493,8 @@
       "stagger": 0,
       "originalRaw": 85,
       "originalPeriod": 1.6,
-      "effect": "Face the densest pack within 4 tiles. Sweep 160°, shove 3 tiles. A wall or body collision inflicts 40 physical per mass and 60 stagger.",
-      "reach": 4,
+      "effect": "Face the densest pack within 3 tiles. Sweep 160°, shove 3 tiles. A wall or body collision inflicts 40 physical per mass and 60 stagger.",
+      "reach": 3,
       "arc": 160,
       "push": 3
     },
@@ -1674,7 +1674,7 @@
       "id": "orbit",
       "name": "Orbit",
       "fit": [
-        "projectile"
+        "projectile+sharp"
       ],
       "needs": [],
       "gives": [],

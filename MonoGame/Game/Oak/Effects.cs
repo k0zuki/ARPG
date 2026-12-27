@@ -196,7 +196,9 @@ public sealed partial class CrossingGame
         {
             // The second blow of Aftershock is the same swing, fainter.
             var slot = s.Slots.FirstOrDefault(z => z.Id == own);
-            Once(own, p, t, v.Angle, slot == null ? 0 : Element(slot.Has), v.Size, (after ? .5f : 1) * Quiet(v.P + Dir(v.Angle) * 2, 1)); return;
+            // The pole is drawn four tiles long. When its reach in balance.json changes, the picture follows.
+            float size = own == "sweep" ? v.Size * Arts[own].Reach / 4 : v.Size;
+            Once(own, p, t, v.Angle, slot == null ? 0 : Element(slot.Has), size, (after ? .5f : 1) * Quiet(v.P + Dir(v.Angle) * 2, 1)); return;
         }
         string key = own switch { "darnumas" or "discord" => "knot", "chip" => "hit-iron", _ when own.StartsWith("hit-") => Hit(own), _ => own };
         if (!Drawn(key))

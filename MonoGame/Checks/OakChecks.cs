@@ -110,6 +110,7 @@ static class OakChecks
         Check(r.Legal() && r.Fits(1, "pierce") && !r.Fits(1, "frost") && !r.Fits(0, "frost"), "one conversion in the whole build");
         r = new Run(3); Check(!r.Fits(0, "rain") && r.Fits(0, "coals"), "fire and rain on one weapon");
         r = new Run(7); r.Slots[0].Links = ["homing"]; Check(r.Fits(0, "pierce") && !r.Fits(0, "orbit"), "homing cannot orbit");
+        r.Slots[0].Links.Clear(); r.Slots.Add(new("jar")); Check(r.Fits(0, "orbit") && !r.Fits(1, "orbit"), "arrows orbit, a jar does not");
         r = new Run(1); r.Slots.Add(new("omen")); Check(!r.Fits(1, "mark"), "a mark nobody uses");
         r.Slots.Add(new("bow")); Check(r.Fits(1, "mark") && !r.Fits(0, "mark"), "a mark for the bow, but not from a hammer");
         r = new Run(1, nodes: ["00", "01", "02", "03", "04"]); Check(!r.Fits(0, "aidas"), "Wrong Choir without a voice");

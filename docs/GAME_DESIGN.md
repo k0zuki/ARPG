@@ -255,7 +255,7 @@ Taken from [balance.json](../MonoGame/Core/Oak/balance.json), where the damage, 
 | Weapon | Types | Damage | Kind of damage | Every (s) | Per second, one enemy | Reach (tiles) | Hits | Stagger | Also |
 |---|---|---|---|---|---|---|---|---|---|
 | **Hammer Blow** | melee, area, impact | 120 | physical | 2 | 60 | 3 | All in a 100° arc | 45 | — |
-| **Boat Pole Sweep** | melee, area, impact | 85 | physical | 1.6 | 53 | 4 | All in a 160° arc | 0 | Pushes 3 tiles |
+| **Boat Pole Sweep** | melee, area, impact | 85 | physical | 1.6 | 53 | 3 | All in a 160° arc | 0 | Pushes 3 tiles |
 | **Spear Thrust** | melee, impact, line, sharp | 95 | physical | 1.3 | 73 | 5 | Up to 3 in a line 1.4 wide | 35 | 1 impale: 30 more damage on the next hit |
 | **Pitchfork** | melee, line, impact, sharp | 65 | physical | 1.1 | 59 | 3 | Up to 3 in a line 3.1 wide | 0 | Pushes the outer enemies 2 tiles. Double damage to pinned enemies |
 | **Hunting Bow** | projectile, line, sharp | 90 | physical | 1.9 | 47 | 15 | 1 | 0 | 50% more damage to marked enemies |
@@ -279,7 +279,7 @@ A hero starts with their own weapon. Each further one takes a slot and needs a w
 | Status | Weapon | ID | Starting facts | Action |
 |---|---|---|---|---|
 | PROPOSED | Hammer Blow | hammer | physical | Slam a 100° arc 3 tiles toward the nearest foe. Add 45 stagger. A collision, heavy blow or second skill can complete the stun. |
-| PROPOSED | Boat Pole Sweep | sweep | physical, push, stun | Face the densest pack within 4 tiles. Sweep 160°, shove 3 tiles. A wall or body collision inflicts 40 physical per mass and 60 stagger. |
+| PROPOSED | Boat Pole Sweep | sweep | physical, push, stun | Face the densest pack within 3 tiles. Sweep 160°, shove 3 tiles. A wall or body collision inflicts 40 physical per mass and 60 stagger. |
 | PROPOSED | Spear Thrust | spear | physical, impale | Thrust 5 tiles through three enemies in your last movement direction. Add 35 stagger and one impale each. Aim at nearest if stationary. |
 | PROPOSED | Pitchfork | fork | physical, push, stun | Jab a 3-tile line at the nearest enemy. The outer tines push one neighbour each by 2 tiles. The centre hit doubles against pinned foes. |
 | PROPOSED | Hunting Bow | bow | physical | Shoot the closest marked foe within 15 tiles, otherwise the nearest. Consume a mark for 50% more damage. Stops at the first body. |
@@ -334,7 +334,7 @@ The list belongs to each weapon, and every offer names the weapon it is for (APP
 | **Spear Thrust** | 19 | Aftershock, Heavy Impact, Battering Ram, Iron Tines, Raincaller, Perkūnas’ Favour, Winter Debt, Walking Coals, Blood Price, Serration, Flint, Hasty Hands | Fracture, Shrapnel, Echo, Conduction, Overcharge, Discharge, Buried Bell |
 | **Pitchfork** | 19 | Aftershock, Heavy Impact, Fracture, Battering Ram, Iron Tines, Raincaller, Perkūnas’ Favour, Winter Debt, Walking Coals, Blood Price, Serration, Flint, Hasty Hands | Shrapnel, Echo, Conduction, Overcharge, Discharge, Buried Bell |
 | **Hunting Bow** | 19 | Split Shot, Pierce, Chain, Orbit, Homing, Volley, Barbed Return, Iron Tines, Perkūnas’ Favour, Winter Debt, Blood Price, Serration, Red Thread, Flint, Hasty Hands | Echo, Conduction, Overcharge, Discharge |
-| **Rain Jar** | 19 | Split Shot, Orbit, Homing, Volley, Perkūnas’ Favour, Winter Debt, Ilgesys, Tyla, Open Ground, Narrow Gate, Blood Price, Flint, Hasty Hands | Echo, Conduction, Overcharge, Discharge, Last Word, Red Thread |
+| **Rain Jar** | 18 | Split Shot, Homing, Volley, Perkūnas’ Favour, Winter Debt, Ilgesys, Tyla, Open Ground, Narrow Gate, Blood Price, Flint, Hasty Hands | Echo, Conduction, Overcharge, Discharge, Last Word, Red Thread |
 | **Angry Swarm** | 12 | Homing, Perkūnas’ Favour, Winter Debt, Brood Comb, Burning Wax, Living Tithe, Black Honey, Hasty Hands | Conduction, Overcharge, Discharge, Inheritance |
 | **Sutartinė** | 12 | Raincaller, Perkūnija, Aidas, Darnumas, Ilgesys, Disonansas, Vėlių choras, Tyla, Open Ground, Narrow Gate | Last Word, Red Thread |
 | **Wake Drum** | 18 | Aftershock, Heavy Impact, Fracture, Raincaller, Perkūnija, Aidas, Darnumas, Ilgesys, Disonansas, Vėlių choras, Tyla, Open Ground, Narrow Gate | Shrapnel, Echo, Buried Bell, Last Word, Red Thread |
@@ -349,7 +349,7 @@ The list belongs to each weapon, and every offer names the weapon it is for (APP
 | PROPOSED | Split Shot | split | projectile | — | — | path | Split on the first hit into two 55% shots at fresh targets. | 20% less damage. The original shot ends there. |
 | PROPOSED | Pierce | pierce | projectile and sharp | — | — | path | Pass through three more bodies. | 15% less damage, and 15% less again per body crossed. |
 | PROPOSED | Chain | chain | projectile and sharp | — | — | path | Bounce twice to new foes within 5 tiles. | 20% less damage. Each jump retains 70% of the previous hit. |
-| PROPOSED | Orbit | orbit | projectile | — | — | path | Circle the caster at radius 3 for 2 s, hitting each target once. | Lose straight flight. |
+| PROPOSED | Orbit | orbit | projectile and sharp | — | — | path | Circle the caster at radius 3 for 2 s, hitting each target once. | Lose straight flight. |
 | PROPOSED | Homing | homing | projectile, minion | — | — | — | Seek marked enemies first and bend toward them each tick. | 20% slower flight or pursuit. |
 | PROPOSED | Volley | volley | projectile | — | — | — | Launch two extra shots at ±18°. One direct hit per target per volley. | Each shot deals 60%. |
 | PROPOSED | Barbed Return | return | projectile and sharp | — | — | path | Retrace flight once after expiry. Return hits for 50% and pins for 1 s. | Outward shots deal 15% less. |
@@ -836,7 +836,7 @@ That they are heavy is APPROVED (60). The numbers are not. They are in `trial.ni
 
 | Status | Part | Rule | At 1:30 | At 10:00 |
 |---|---|---|---|---|
-| PROPOSED | Health | × 2, and 0.35 more each minute | × 2.5 | × 5.5 |
+| PROPOSED | Health | × 2.3, and 0.4 more each minute | × 2.9 | × 6.3 |
 | PROPOSED | Damage | × 1.25, and 0.06 more each minute | × 1.35 | × 1.85 |
 | PROPOSED | Stagger | They feel half of it | | |
 | PROPOSED | Number in one haunting | 4, and one more every second minute | 4 | 9 |

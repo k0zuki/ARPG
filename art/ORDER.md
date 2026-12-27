@@ -49,7 +49,7 @@ Most footmen are walking when this happens, so cells 4 to 11 matter most.
 
 ## Three rules above all
 
-1. **It may never hide a warning.** Up to twenty soldiers can die in a second. Keep everything low, short and dark. The game draws stains under everything, keeps only the newest, and fades bodies and stains near a warning.
+1. **It may never hide a warning.** Late in a run many soldiers die within the same second. Keep everything low, short and dark. The game draws stains under everything, keeps only the newest, and fades bodies and stains near a warning.
 2. **Nothing left on the ground may look like danger or like loot.** Taken already: copper thorns (a blow will land), yellow-green seeds (plague, it hurts), teal water (Rain Jar), glowing coals (the hero's fire), orange amber. So blood is brownish and dull, scorch marks do not glow, and **poison leaves no green puddle**.
 3. **Being hit does not stop an attack.** Only a stunned man loses his blow. The game therefore shows the flinch only on somebody who is not raising his weapon.
 

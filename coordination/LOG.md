@@ -2,6 +2,17 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-27 · Claude · Playtest 05
+
+- The director: "done, let's try to do playtest 5 then". That was the yes to building it and running the checks. It is used up with this build.
+- **In it:** pull request 15 (feedback 56 to 64), pull request 18 (sounds, 65), the effects and finds of A-003, the Blackthorn warnings, and the new map of Skuodas.
+- **New code:** `Effects.cs` draws effects at 1280 × 720, `Land.cs` the map. `Tools/map.py` brings the map into the game, `Tools/figures.py` now also effects, finds and warnings. Where one can walk did not change. The old ground picture was removed.
+- **Two lengths changed, only for the pictures:** a spirit's blow is seen for up to 0.6 seconds, and the end of a Nightmare echo for 0.2 seconds longer. When and how hard they hit is the same.
+- **Checked here:** build without warnings, all rule checks, the input checks, also with the finished Linux program, and 42 pictures by day, dusk, night and rain. On GitHub: ["Game checks"](https://github.com/k0zuki/ARPG/actions/runs/52092810511) passed on the same code.
+- **Not checked:** nobody has played it. Not run on Windows, and speed, sound by ear and motion are not measured. No automated players were run for the balance, so the milder first minutes are only calculated.
+- **Watch:** whether thin thorns are seen in a crowd, the empty middle of Aukuras, puddles on the road against the Rain Jar's water, golden ferns against acorns.
+- The download is about 75 MB larger because of the map.
+
 ## 2026-12-27 · Claude · Review of the Skuodas map and Vėlė's blow
 
 - ChatGPT redrew the whole map at 1280 × 720: ground, roads, river with moving water, bridge, ford and all seven places. It also corrected Vėlė's blow. **Stored on `main`,** originals unchanged. Not in the game yet: the director chose "not yet" for the effects, and the map waits with them.

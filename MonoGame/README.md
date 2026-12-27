@@ -1,4 +1,4 @@
-# VELNIO NEŠTI  /  Forest near Skuodas · Playtest 04
+# VELNIO NEŠTI  /  Forest near Skuodas · Playtest 05
 
 **PROPOSED** · The numbers and rules below describe this playable experiment.
 
@@ -35,7 +35,7 @@ Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself 
 | Rest | Enter | Go on to the next fight. Entering a new clearing ends temporary effects. |
 | General | M / F / F11 | Toggle sound, lightning flashes or fullscreen. Disabling flashes leaves weather and damage rules intact. |
 
-Mouse selection and basic gamepad controls are included. Keyboard is the tested path. The forest and the effects are drawn at 640 × 360 and doubled. Heroes, enemies, warnings and the interface are drawn at 1280 × 720. Everything scales with the window.
+Mouse selection and basic gamepad controls are included. Keyboard is the tested path. The forest, heroes, enemies, effects, warnings and the interface are drawn at 1280 × 720. Only boxes, rain, fog and a few marks on the ground are still half as fine and doubled. Everything scales with the window.
 
 ## Building strength
 
@@ -51,12 +51,13 @@ The grove is one web of 150 steps. All heroes share one tree, which begins at on
 
 - The entire 200 × 135 forest is open from the start. Trees, deep channels and props stop movement. The ford, bridge and outer loops provide escape routes. Hold V to see the rim or touch a boundary to reveal just the nearby edge.
 - Starting at 16:00 gives 80 seconds before nightfall. A day lasts eight real minutes. Daylight strengthens fire by up to 8%. Darkness strengthens spirit damage by up to 8%. Rain adds 10% cold and lightning damage. A puddle, shallows or a skill can apply Wet. Watch for Nightmare echoes and slowing spirits at night. Giltinė’s companions roll a 3% visit chance once per fight after the opening grace period.
-- A bright attack line shows the committed direction. Change course after it fixes in place. The main attack grants 0.7 seconds of hit immunity. Even a low-health enemy can deliver a full hit. Physical damage uses the multiplier `100 / (100 + armour)`. Other damage uses one matching resistance. Negative resistance increases damage.
+- Thorns on the ground show where a blow will land. They are faint while the enemy still aims and bright once the aim is fixed. Change course then. A soldier who stands on such a place lets the ground show through his legs just before the blow, and your own effects grow fainter there.
+- Small signs beside a health bar show marks, curses, poison, fire, shock, bleeding, iron in the body and charges. The main attack grants 0.7 seconds of hit immunity. Even a low-health enemy can deliver a full hit. Physical damage uses the multiplier `100 / (100 + armour)`. Other damage uses one matching resistance. Negative resistance increases damage.
 - The optional road uses four survival fights in one forest. It starts at the Split Oak, then moves to Alder Ford, the western road near the Burnt Cottage and the Watch Platform. A clear restores 30% of max HP and adds 12% of base weapon power. Later fights can offer one 15 HP dressing at 65% HP or lower on even levels 14–28 without a scheduled support. Two faction masters appear as mini-bosses. Major bosses and a village campaign are outside this build.
 
 ## Test build scope
 
-The menu art, pixel characters, effects, weather, ambient sound and enemy guide use the current project assets. Heroes and enemies have drawn poses for standing, walking and attacking. Weapon and damage effects are still the older, coarser ones. The road and recovery rules are experimental. The arena draws links directly into skill slots, with no separate inventory, keepsake economy or village quests. A timed trial can end while enemies remain alive.
+The menu art, pixel characters, effects, weather, ambient sound and enemy guide use the current project assets. Heroes and enemies have drawn poses for standing, walking and attacking. Weapons, hits, conditions and supports have their own effects. The road and recovery rules are experimental. The arena draws links directly into skill slots, with no separate inventory, keepsake economy or village quests. A timed trial can end while enemies remain alive.
 
 The earlier balance study used probabilistic avoidance. This build resolves world positions, collision, warnings and player input at 60 steps per second. The neutral fixtures remain. Offscreen reinforcements join the scheduled patrols. Ordinary levy attacks now use a 0.76 multiplier. Song and drum fronts start at 7.5 tiles, answers carry 60% power, and individual fronts lose power beyond three targets. Drum adds 36 stagger per hit, less in a crowd. The old survival percentages do not predict this build. For comparisons, record the hero, seed, first support, time of death and whether a warning remained visible.
 
@@ -78,5 +79,5 @@ dotnet publish Game -c Release -r linux-x64 --self-contained true -o publish/lin
 
 The checks project needs no display. For the graphics tests on Linux with Mesa, use `SDL_VIDEODRIVER=offscreen`, `LIBGL_ALWAYS_SOFTWARE=1` and `ALSOFT_DRIVERS=null`. The two diagnostic modes skip the real player profile. Scripted captures include protected runs to inspect later combat. The original modes still support `--classic`, `--check-input`, `--capture` and `--reel`.
 
-**Core/Oak** contains the combat code, planner and embedded content. **Game/Oak** contains input, rendering, menus, profile storage and diagnostics. **Checks/OakChecks.cs** runs the imported balance fixtures and game checks. **Game/Assets/Oak** contains the art. The asset generators in Tools are optional. `Tools/figures.py` puts the final art from `art/source` into the game. See TESTS.txt, THIRD-PARTY.txt and Notices for checks and credits.
+**Core/Oak** contains the combat code, planner and embedded content. **Game/Oak** contains input, rendering, menus, profile storage and diagnostics. **Checks/OakChecks.cs** runs the imported balance fixtures and game checks. **Game/Assets/Oak** contains the art. The asset generators in Tools are optional. `Tools/figures.py` puts figures, warnings, effects and finds from `art/source` into the game, `Tools/map.py` the map of Skuodas. See TESTS.txt, THIRD-PARTY.txt and Notices for checks and credits.
 

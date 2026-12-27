@@ -54,7 +54,7 @@
 |---|---|---|
 | PROPOSED | Camera | High three-quarter overhead, orthographic, no horizon in gameplay. Exact camera angle in degrees is undecided. Portraits and landscapes can show the horizon. |
 | PROPOSED | Reference view | 16:9, 40 × 22.5 ground tiles. Six tiles per second at 100% movement before surface and class adjustments. |
-| PROPOSED | Logical pixels | 16 per tile. The game draws 640 × 360 beneath a 1280 × 720 interface, then scales for the window. |
+| PROPOSED | Logical pixels | 32 per tile. Since playtest 05 the game draws everything at 1280 × 720, then scales for the window. Only boxes, rain, fog and small marks on the ground are still 640 × 360, doubled. |
 | PROPOSED | Units in the early brief | Ordinary infantry 20–24 logical pixels high. Hero 115–125% of infantry. Bosses larger. Costume width does not determine collision. |
 | PROPOSED | Detailed ford mockup | At 1280 × 720, compare hero heights 66, 78 and 96 pixels with soldiers around 54–57 pixels excluding weapons. These are comparison heights. |
 | PROPOSED | Standing figure plates | Cast II studies are 760 × 1040 with soles aligned near y = 1000. These are static studies. |

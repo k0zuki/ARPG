@@ -12,6 +12,14 @@ Newest first. What was done, how it was checked, what is still open.
 - **Not replaced:** Sutartinė, the shout, wind, rain, fire, distant thunder, the click before a crossbow shot or a leader's blow, and the interrupted prayer.
 - **Checked:** length, loudness and clipping by measuring, and the grammar of the changed code. **Not checked:** nothing was built or run, and nobody has heard the sounds in a real fight.
 
+## 2026-12-27 · Claude · Numbers checked against a full run
+
+- The director sent the end screen of a full 15 minutes on playtest 04 (level 25, 608 amber, 771 HP by lifesteal, 90 hits taken). The numbers are in [the rules](../docs/GAME_DESIGN.md).
+- **Amber:** the marshal and new boxes would have shortened the tree from about 81 such runs to about 65, and to fewer than 50 with the amber upgrade. Soldiers now drop it from every 25th instead of every 15th, and the upgrade gives 10% a rank instead of 15%.
+- **Lifesteal:** about 6,000 enemies give one rank more than the whole limit of 2 HP a second. One rank now gives at most 1, more ranks 2, and there are two ranks in a run instead of three.
+- **Levels:** left as they are. The same run would end at level 20 instead of 25.
+- **Not checked:** all of this is calculated, nothing was run.
+
 ## 2026-12-27 · Claude · General upgrades for the hero
 
 - The director asked for them (64). Damage, attack speed, area, health, lifesteal, walking and pickup range were already there. **New:** critical hits, healing over time, protection, a faster dash, more experience, more amber.

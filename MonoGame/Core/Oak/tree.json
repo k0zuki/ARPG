@@ -163,7 +163,7 @@
     {"id": "graves-2", "name": "Health", "kind": "Small", "branch": "Graves", "effect": "+3 maximum health.", "stats": {"health": 3}, "links": ["graves-3", "70"], "x": 85, "y": 418},
     {"id": "graves-3", "name": "Damage", "kind": "Small", "branch": "Graves", "effect": "+2% damage for every weapon.", "stats": {"power": 2}, "links": ["graves-4", "70"], "x": 85, "y": 350},
     {"id": "graves-4", "name": "Ward", "kind": "Small", "branch": "Graves", "effect": "Take 1% less damage of every type.", "stats": {"ward": 1}, "links": ["song-1"], "x": 101, "y": 283},
-    {"id": "70", "name": "Blood tithe", "kind": "Notable", "branch": "Graves", "effect": "0.5% lifesteal on direct hits of every type. Limit 2 HP per second.", "stats": {"leech": 1}, "links": ["graves-5", "graves-6", "graves-8"], "x": 132, "y": 384},
+    {"id": "70", "name": "Blood tithe", "kind": "Notable", "branch": "Graves", "effect": "0.5% lifesteal on direct hits of every type. Limit 1 HP per second, from the second rank 2.", "stats": {"leech": 1}, "links": ["graves-5", "graves-6", "graves-8"], "x": 132, "y": 384},
     {"id": "graves-5", "name": "Health", "kind": "Small", "branch": "Graves", "effect": "+3 maximum health.", "stats": {"health": 3}, "links": ["71"], "x": 206, "y": 384},
     {"id": "71", "name": "Red roots", "kind": "Notable", "branch": "Graves", "effect": "+0.5% lifesteal. Overkill, lingering damage and triggered effects give no life.", "stats": {"leech": 1}, "links": ["graves-12", "graves-10", "graves-11"], "x": 275, "y": 384},
     {"id": "graves-12", "name": "Ward", "kind": "Small", "branch": "Graves", "effect": "Take 1% less damage of every type.", "stats": {"ward": 1}, "links": ["graves-13"], "x": 345, "y": 384},

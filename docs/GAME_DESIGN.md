@@ -523,7 +523,7 @@ Arrows spend bees. Hot wax bursts, poison spreads, and every third genuine poiso
 |---|---|---|---|
 | PROPOSED | Acorn XP | Per-enemy amount in unit table | Collected by proximity or the rake. Spend the current threshold and retain excess. |
 | PROPOSED | Next level | 8 × 1.35^(current level − 1) XP, rounded | Exponential growth is APPROVED (35), steeper than in playtest 04 too (57), the numbers are not. 8, 11, 15, 20, 27, 36, 48, 65, 88, 119, 161, 217 and so on. Level 20 to 21 costs 2396. It was 1.25 before. Each level restores 2 HP. |
-| PROPOSED | Amber | 2 from an elite, otherwise 1 from every fifteenth soldier on average (`trial.amberOneIn`) | Heavy Purse adds 4 for an eligible marked elite. Collect to spend. What is left after the run is kept (APPROVED, 49). |
+| PROPOSED | Amber | 2 from an elite, otherwise 1 from every 25th soldier on average (`trial.amberOneIn`) | Heavy Purse adds 4 for an eligible marked elite. Collect to spend. What is left after the run is kept (APPROVED, 49). |
 | PROPOSED | Draft | One of three options | Links are fitted automatically to the named weapon. A card says which other supports it rules out (APPROVED, 58). Upgrades for the hero last through the road. |
 | PROPOSED | Redraw | First free per fight. Then 5 amber, and twice as much for each further one in the same choice: 5, 10, 20 | The draw is refused if the purse is too light. |
 | PROPOSED | Weapon | No amber price. Walk within 1.6 tiles. | Opens a choice of three random weapons the hero does not hold (three is APPROVED, 37). One must be taken, without redraw. Leave the drop on the ground to refuse. With four weapons, a leftover drop gives 5 amber. |
@@ -561,21 +561,21 @@ That a run offers general upgrades beside the supports is APPROVED (64). Which o
 | PROPOSED | Keen eye | Critical hits | 5% of your direct hits strike for double damage. | 3 | Yes |
 | PROPOSED | Oak marrow | Maximum health | Gain 10 maximum health and restore 10 HP. | None | No |
 | PROPOSED | Linden honey | Healing over time | Restore 10 HP a minute, a little at a time. Not while you are sick. | 3 | Yes |
-| PROPOSED | Blood tithe | Lifesteal, up to 2 HP per second | +0.5% lifesteal on direct hits of any type. Overkill and lingering effects give nothing. | 3 | No |
+| PROPOSED | Blood tithe | Lifesteal. 1 HP per second, from the second rank 2 | +0.5% lifesteal on direct hits of any type. Overkill and lingering effects give nothing. | 2 | No |
 | PROPOSED | Juniper smoke | Protection | Every blow against you does 4% less damage. | 3 | Yes |
 | PROPOSED | Sure footing | Movement speed | +5% walking speed. Dashes travel the usual distance. | 3 | No |
 | PROPOSED | Light heels | Dash | Your dash is ready 0.5 seconds sooner. | 3 | Yes |
 | PROPOSED | Elders’ tales | Experience gain | +10% experience from every acorn. | 3 | Yes |
-| PROPOSED | Amber fisher | Amber gain | +15% amber from everything you pick up. | 3 | Yes |
+| PROPOSED | Amber fisher | Amber gain | +10% amber from everything you pick up. | 3 | Yes |
 | PROPOSED | Gleaner | Pickup range | +1.2 tiles of pickup reach. Draw in acorns, food and amber. | 3 | No |
 
 Extra experience and amber below one whole point are kept for the next find. A double hit is only possible on direct hits, not on burning, poison or fragments. Healing over time pauses during Sickness.
 
 ### Lifesteal · PROPOSED
 
-Every rank grants 0.5% of actual primary damage taken by the victim, irrespective of type. Mitigation and remaining HP matter. With one rank, 200 qualifying damage returns one HP. Two grove ranks and three run ranks can reach 2.5% before the shared rate limit. Direct primary hits, including stings, share the same pool. An altar grants credit only on its first primary hit per target per cast. Damage-over-time ticks, secondary effects, repeated altar damage and overkill grant no credit. Sickness reduces credit by 30%.
+Every rank grants 0.5% of actual primary damage taken by the victim, irrespective of type. Mitigation and remaining HP matter. With one rank, 200 qualifying damage returns one HP. Two grove ranks and two run ranks can reach 2% before the shared rate limit. Direct primary hits, including stings, share the same pool. An altar grants credit only on its first primary hit per target per cast. Damage-over-time ticks, secondary effects, repeated altar damage and overkill grant no credit. Sickness reduces credit by 30%.
 
-Fractions accumulate until a whole HP is available. The limit is two HP in any rolling 60 simulation ticks across the entire character. Hitting full HP, reaching the cap or starting the next room clears excess credit. Hits at full health or at the cap cannot bank a future heal. The pause screen displays the rate and total recovery. The type split remains **UNDECIDED**.
+Fractions accumulate until a whole HP is available. The limit is one HP in any rolling 60 simulation ticks with one rank, and two with more, across the entire character. In a crowd a single rank would otherwise fill the whole limit, so that more ranks gave nothing. Hitting full HP, reaching the cap or starting the next room clears excess credit. Hits at full health or at the cap cannot bank a future heal. The pause screen displays the rate and total recovery. The type split remains **UNDECIDED**.
 
 ### Patron choice · PROPOSED
 
@@ -603,6 +603,8 @@ At most 40 steps and 3 keystones, paid for with amber (49). The tree is a long-t
 | PROPOSED | 20 | 1,040 | 9,050 | 18 |
 | PROPOSED | 30 | 1,920 | 24,160 | 48 |
 | PROPOSED | 40 | 2,970 | 49,020 | 98 |
+
+**The first full run of the director** (playtest 04, Vaidilutė, seed 6473373): 15:00, level 25, 6,009 slain, 90 hits taken, 6,870 XP, 608 amber, 54 boxes, 771 HP by lifesteal. At 608 amber the whole tree, 49,020, takes about 81 such runs. In playtest 05 the marshal and the new boxes bring more, estimated at 70 and 65, so soldiers drop amber less often: every 25th instead of every 15th. By calculation that keeps a run like this one near 600, and at about 780 with all three ranks of Amber fisher, or 63 runs. The same experience ends at level 20 on the new curve. None of this is measured yet.
 
 A good run is a full 15-minute fight that brings home about 500 amber. In the first check of the long fight a hero who could not be hurt killed 6,039 enemies and held 643 amber at the end. A real player brings home less, because of new offers and missed drops. If it turns out differently, the prices change with it, so that the whole tree stays near 100 good runs.
 
@@ -725,7 +727,7 @@ Masteries belong to a hero and patrons to a run. Both are chosen outside the tre
 | PROPOSED | 57 | Heavy Purse | Notable | Killing a marked elite grants 4 extra amber once per enemy. | Something that marks, such as Omens or Red Thread |
 | PROPOSED | 58 | The Parish Collects | Keystone | Pay for Blood Price with your oldest living minion if available. If none is alive, pay double HP. Both cases grant the usual bonus. | Blood Price |
 | PROPOSED | 59 | The Late Verse | Crossing | The first cursed death each phrase marks the nearest enemy. | Something that curses, such as Omens or Evil Eye |
-| PROPOSED | 70 | Blood tithe | Notable | 0.5% lifesteal on direct hits of every type. Limit 2 HP per second. | — |
+| PROPOSED | 70 | Blood tithe | Notable | 0.5% lifesteal on direct hits of every type. Limit 1 HP per second, from the second rank 2. | — |
 | PROPOSED | 71 | Red roots | Notable | +0.5% lifesteal. Overkill, lingering damage and triggered effects give no life. | — |
 
 ### Proposed village and buildings · PROPOSED

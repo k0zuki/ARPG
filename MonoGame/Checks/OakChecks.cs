@@ -168,7 +168,7 @@ static class OakChecks
         }
         Check(T.Training.Select(t => t.Id).Distinct().Count() == T.Training.Length && T.Training.All(t => !t.Card.Detail.Contains('{')), "texts of the hero's upgrades");
         Run Finds(Run r, string kind) { for (int i = 0; i < 20; i++) r.Drops.Add(new(kind, r.P, 1, -20)); r.Advance(default); return r; }
-        Check(Finds(Trained("wisdom", 1), "acorn").Collected == 22 && Finds(Trained("fortune", 2), "amber").Amber == 26, "more experience and more amber");
+        Check(Finds(Trained("wisdom", 1), "acorn").Collected == 22 && Finds(Trained("fortune", 2), "amber").Amber == 24, "more experience and more amber");
         var plain = new Run(1); var quick = Trained("dash", 2); var safe = Trained("ward", 1);
         Check(quick.DashWait == plain.DashWait - 60 && safe.Ward == plain.Ward + 4, "a faster dash and protection");
         var mended = Trained("mend", 1); mended.Hp = 50; int before = mended.HealTotal;
@@ -275,6 +275,8 @@ static class OakChecks
         r.Tick = 59; Strike(150, "spirit"); Check(r.Leached == 2, "rolling cap");
         r.Tick = 60; mob = r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 6);
         Strike(180, "physical"); Check(r.Leached == 3, "sliding recovery");
+        r = new Run(0, 5001, nodes: ["70"]) { WaveIndex = 26, Hp = 50 }; mob = r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 6); cast = new(r.Slots[0], 1, r.P, 1);
+        Strike(700, "fire"); Check(r.Lifesteal == .5 && r.Leached == 1, "one rank restores one HP a second");
         var drop = new Run(2) { WaveIndex = 26 };
         var at = drop.P;
         var carrier = drop.Spawn(Ranks["livonian.marshal"], at, true);

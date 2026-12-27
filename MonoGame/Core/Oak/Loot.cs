@@ -90,17 +90,19 @@ public sealed partial class Run
         Sip(); if (Hp == MaxHp) credit = 0;
     }
     // One unit of credit is 1/2000 HP. Two timestamps enforce a rolling window even at a second boundary.
+    // One rank restores at most one HP a second. In a crowd it would otherwise fill the whole limit alone, and a second rank would give nothing.
     int credit, oldest = -60, newest = -60;
+    bool Sated => Tick - (LifeSteps > 1 ? oldest : newest) < 60;
     void Siphon(int inflicted)
     {
-        if (LifeSteps == 0 || Hp <= 0 || Hp >= MaxHp || Tick - oldest < 60) return;
+        if (LifeSteps == 0 || Hp <= 0 || Hp >= MaxHp || Sated) return;
         credit += inflicted * LifeSteps * (Tick < Sick ? 7 : 10);
-        while (credit >= 2000 && Hp < MaxHp && Tick - oldest >= 60)
+        while (credit >= 2000 && Hp < MaxHp && !Sated)
         {
             oldest = newest; newest = Tick; credit -= 2000;
             Leached++; Sip();
         }
-        if (Hp >= MaxHp || Tick - oldest < 60) credit = 0;
+        if (Hp >= MaxHp || Sated) credit = 0;
     }
     Random loot = null!, stock = null!, luck = null!;
     static readonly string[] Prizes = ["amber", "bread", "rake", "empty", "amber", "bread", "acorn", "empty", "rake", "amber"];

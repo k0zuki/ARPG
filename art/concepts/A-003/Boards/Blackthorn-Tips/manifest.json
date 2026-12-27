@@ -1,0 +1,44 @@
+{
+  "order": "A-003",
+  "part": "Blackthorn • warning colours and shapes",
+  "status": "PROPOSED",
+  "base": "e623dc003605ccd9222011d43026fe9553abf082",
+  "reference": "eb8549ce598a16ba4e0be4c2b8a7939f8454a16a",
+  "scope": "Concept comparison only. Keep the existing Blackthorn B sources in place. The director has not chosen a replacement.",
+  "items": [
+    {
+      "file": "Blackthorn-Tips.png",
+      "status": "PROPOSED",
+      "subject": "Blackthorn B compared with seven attack families",
+      "view": "Two matched 616 × 360 crops per encounter. Each pixel is one pixel of a 1280 × 720 fight.",
+      "size": [
+        1280,
+        1418
+      ],
+      "prompt": null,
+      "method": "Original pixel animation drawn with code and staged with project sprites, effects and terrain.",
+      "format": "APNG",
+      "frames": 8,
+      "seconds": 3.845,
+      "loop": true,
+      "notes": "The first frame holds near release. The other seven show the approach in slow motion. The camera, figures, weather, timings and supports are identical across each pair.",
+      "sha256": "0af93d04733599bb003b5db79221d7ea3ce9f397214294ed70d234b6709fcac1"
+    }
+  ],
+  "scenes": [
+    "Daylight with the Teutonic Order",
+    "Night with all four spirits, Nightmare and plague",
+    "Night rain with 88 enemies, 40 drops, a cold hammer, Raincaller, Conduction, Perkūnija and Discharge"
+  ],
+  "trial": [
+    "Melee retains copper. Grand masters get knotted stems.",
+    "Spear and charge thorns lean forward in burnt orange.",
+    "Crossbows use amber splinters.",
+    "Priest attacks use gold leaf curls.",
+    "Night spirits use frosted blue forks.",
+    "Nightmare pulls violet roots inward.",
+    "Plague grows ochre seed heads."
+  ],
+  "review": "Herkus stays visible. Violet and ochre help separate the delayed attacks. Cold tips can disappear among lightning and player ice. Keep a little more copper on the spirit branches if progressing to a build.",
+  "check": "All 24 matched frame pairs differed only inside warning pixels. In the staged rain frame four ticks before release, 50.5% of B ground warning pixels and 50.2% of the trial pixels affected the final image. With player effects hidden those shares rose to 55.8% and 55.4%. Hiding incidental actors and loot as well raised them to 79.1% and 78.8%. These are pixel coverage checks on the full frame. They do not measure human recognition. No game build was tested."
+}

@@ -1,0 +1,84 @@
+{
+  "order": "A-003",
+  "part": "Pickups",
+  "base": "e623dc003605ccd9222011d43026fe9553abf082",
+  "status": "PROPOSED",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "layout": "Straight alpha RGBA. Use nearest neighbour. Files relative to this manifest. Rows top to bottom. Anchors in pixels from cell top left. Seconds apply to a whole row.",
+  "items": [
+    {
+      "file": "acorn.png",
+      "subject": "Acorns for experience",
+      "view": "Four still tiers from left to right",
+      "size": [
+        256,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        56
+      ],
+      "frames": 4,
+      "seconds": null,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "acorn"
+      ],
+      "values": [
+        "1",
+        "2–3",
+        "4–7",
+        "8+"
+      ],
+      "notes": "Anchor at ground contact. One acorn, a pair, three on a twig, then a golden acorn on red thread. The first cell doubles as a HUD icon.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel art drawn with code. No image generation prompt was used.",
+      "sha256": "959a6ba0f75e9cf64a322833d5daf689d87121b44f56e342cf1c191b73fd4274"
+    },
+    {
+      "file": "amber.png",
+      "subject": "Amber for currency",
+      "view": "Four still tiers from left to right",
+      "size": [
+        256,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        56
+      ],
+      "frames": 4,
+      "seconds": null,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "amber"
+      ],
+      "values": [
+        "1",
+        "2–4",
+        "5–9",
+        "10+"
+      ],
+      "notes": "Anchor at ground contact. A crumb, polished drop, rough lump and insect inclusion. Hop and shine are left to the game.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel art drawn with code. No image generation prompt was used.",
+      "sha256": "29e1a6ff383d2cdca72ea785d537f2d4f6c12ec8534f574d38d01f2c649e0d5c"
+    }
+  ]
+}

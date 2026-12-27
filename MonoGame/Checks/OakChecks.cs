@@ -158,6 +158,25 @@ static class OakChecks
         Check(Enumerable.Range(1, 12).Select(amount => T.Heaps.Size("acorn", amount)).SequenceEqual([0, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3]) && T.Heaps.Size("amber", 5) == 2 && T.Heaps.Size("amber", 10) == 3, "bigger finds look bigger");
         Console.WriteLine("PASS  shield front, standard, knight's charge, the healing circle, crossbowman's place and spirits from all sides");
     }
+    static void Training()
+    {
+        Run Trained(string id, int ranks)
+        {
+            var r = new Run(1) { WaveIndex = 26 }; r.Caches.Clear();
+            for (int i = 0; i < ranks; i++) { r.Mode = State.Draft; r.Options = [T.Training.Single(t => t.Id == id).Card]; r.Choose(0); }
+            return r;
+        }
+        Check(T.Training.Select(t => t.Id).Distinct().Count() == T.Training.Length && T.Training.All(t => !t.Card.Detail.Contains('{')), "texts of the hero's upgrades");
+        Run Finds(Run r, string kind) { for (int i = 0; i < 20; i++) r.Drops.Add(new(kind, r.P, 1, -20)); r.Advance(default); return r; }
+        Check(Finds(Trained("wisdom", 1), "acorn").Collected == 22 && Finds(Trained("fortune", 2), "amber").Amber == 26, "more experience and more amber");
+        var plain = new Run(1); var quick = Trained("dash", 2); var safe = Trained("ward", 1);
+        Check(quick.DashWait == plain.DashWait - 60 && safe.Ward == plain.Ward + 4, "a faster dash and protection");
+        var mended = Trained("mend", 1); mended.Hp = 50; int before = mended.HealTotal;
+        while (mended.Tick < 1800) { mended.Mobs.Clear(); mended.Safe = mended.Tick + 100; mended.Advance(default); if (mended.Mode == State.Draft) mended.Choose(2); }
+        Check(mended.HealTotal - before >= 5, "healing over time");
+        Check(Trained("keen", 3).Keen == 15 && Trained("speed", 1).Stats.Speed == plain.Stats.Speed + 8 && Trained("health", 1).MaxHp == plain.MaxHp + 10, "values of the upgrades");
+        Console.WriteLine($"PASS  {T.Training.Length} upgrades for the hero");
+    }
     static void Prices()
     {
         var r = new Run(1); double Pay(string id) => r.Power(new("bow") { Links = [id] });
@@ -345,6 +364,7 @@ static class OakChecks
         fresh.Choose(0); fresh.Xp = fresh.Need; fresh.Advance(default);
         Check(fresh.Options[0].Kind == "link" && fresh.Options[2].Kind == "trait", "trait draft");
         fresh.Choose(2); Check(fresh.Slots.Count == 1 && fresh.Legal(), "narrow build");
+        Training();
         Console.WriteLine("PASS  order-independent links, conversion, live break, shield, rain, night, Nightmare dodge and narrow build");
         var links = new HashSet<string>();
         foreach (var a in B.Skills)

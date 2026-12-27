@@ -37,6 +37,11 @@ public record Dark(int Every, int Group, double GroupPerMinute, double SpreadSec
 {
     public int Count(int minute) => Group + (int)(GroupPerMinute * minute);
 }
+// An upgrade for the hero, offered beside the supports. Step is what one rank gives, {0} in the text. Most is the number of ranks, 0 for no limit.
+public record Upgrade(string Id, string Name, string Detail, string Gives, int Most, double Step)
+{
+    public Option Card => new("trait", Id, 0, Name, string.Format(System.Globalization.CultureInfo.InvariantCulture, Detail, Step), Gives);
+}
 // From which amount on the next larger acorn or piece of amber lies on the ground.
 public record Heaps(int[] Acorn, int[] Amber)
 {
@@ -58,7 +63,7 @@ public record Rake(double Seconds, float Edge, float From, float Gain, float Top
 public record Boxes(double Seconds, int Near, float Within);
 // The marshal who carries the weapons. He returns after Every seconds, never twice at once. Hp and Hit are shares of a marshal's own values and grow with each minute.
 public record Champion(int First, int Every, double Hp, double HpPerMinute, double Hit, double HitPerMinute, float Pace, int Amber, int AmberPerVisit);
-public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices, int RedrawPrice, int AmberOneIn, Heaps Heaps, Rake Rake, Boxes Boxes, Champion Marshal, LongFight Long, Habits Habits, Dark Night, Fronts Waves);
+public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices, int RedrawPrice, int AmberOneIn, Upgrade[] Training, Heaps Heaps, Rake Rake, Boxes Boxes, Champion Marshal, LongFight Long, Habits Habits, Dark Night, Fronts Waves);
 public record Constants(int ArmourK, int MinResistPct, int MaxResistPct, double HitGrace, int LevelHeal, int RestHealPct, int RemedyHP,
     int RemedyAtPct, int[] RemedyLevels, int FirstCost, double CostGrowth, int DayFirePct, int NightSpiritPct, int RainColdLightningPct, int DaySeconds);
 public record Book(Fighter[] Heroes, Fighter[] Enemies, Art[] Skills, Link[] Supports, Schedule Trial, Constants Rules);

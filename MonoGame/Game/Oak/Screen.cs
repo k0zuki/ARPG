@@ -77,6 +77,11 @@ public sealed partial class CrossingGame
         Diamond(Marker(s.P), 8, Paper, 3);
         Box(813, 347, 444, 36, Ink * .9f); Text("Sand dots   Caches     /     Gold   Marshal     /     Green   Weapons", 1035, 365, 0, Sand, 1);
     }
+    static string Rank(Run s, string id)
+    {
+        int next = s.TrainingRanks.GetValueOrDefault(id) + 1, most = T.Training.Single(t => t.Id == id).Most;
+        return most == 0 ? $"Rank {next}" : $"{next} of {most}";
+    }
     void Draft(Run s)
     {
         Box(0, 0, 1280, 720, Ink * .84f);
@@ -86,7 +91,7 @@ public sealed partial class CrossingGame
         {
             var o = s.Options[j]; var r = ChoiceCard(j); Panel(r, j == roll);
             int x = r.X + 25;
-            Label((j + 1) + "    /    " + (o.Kind == "weapon" ? $"Weapon {s.Slots.Count + 1} of 4" : o.Kind == "link" ? "For " + s.Slots[o.Slot].Skill.Name : o.Kind == "trait" ? "Run trait" : "Provision"), x, r.Y + 32, Gold);
+            Label((j + 1) + "    /    " + (o.Kind == "weapon" ? $"Weapon {s.Slots.Count + 1} of 4" : o.Kind == "link" ? "For " + s.Slots[o.Slot].Skill.Name : o.Kind == "trait" ? "For the hero   /   " + Rank(s, o.Id) : "Provision"), x, r.Y + 32, Gold);
             if (o.Kind is "link" or "weapon") TileIcon(o.Id, x, r.Y + 58, 53);
             else { Diamond(new(x + 26, r.Y + 83), 23, Gold, 2); Diamond(new(x + 26, r.Y + 83), 17, Bronze); Text("+", x + 26, r.Y + 83, 3, o.Id == "life" ? Warn : Green, 1); }
             if (o.Kind == "link") TileIcon(s.Slots[o.Slot].Id, r.Right - 45, r.Y + 14, 32);
@@ -99,12 +104,15 @@ public sealed partial class CrossingGame
         if (!s.Arming) Button(new(493, 578, 294, 49), s.RollCost == 0 ? "R    REDRAW   /   FREE" : $"R    {s.RollCost} AMBER    /    {s.Amber} HELD");
         Label("1 – 3    Choose    /    Arrows and Enter    /    Tab    End run", 640, 666, Sand, 1);
     }
+    // The rarer values, shown once the hero has them.
+    static string Extras(Run s) => string.Concat(new[] { (s.Mend, "Healing {0} HP a minute"), (s.Keen, "Double hits {0}%"), (s.Ward, "Damage taken -{0}%"), (s.Wisdom, "XP +{0}%"), (s.Fortune, "Amber +{0}%") }
+        .Where(v => v.Item1 > 0).Select(v => "    ·    " + string.Format(v.Item2, v.Item1)));
     void PauseOak(Run s)
     {
         Box(0, 0, 1280, 720, Ink * .95f);
         Text(s.Hero.Name, 61, 58, 4, Paper); Label("Paused   /   " + s.Stage.Name + "    ·    " + Clock(s.Tick), 1216, 58, Gold, 2);
         Text($"{s.Hp} / {s.MaxHp} HP     ·     {s.Armour} armour     ·     " + string.Join("     ", s.Hero.Resist.Select(k => k.Key + " " + k.Value + "%")), 64, 116, 1, Sand);
-        Text($"Walk {s.Stats.Walk}%    ·    Attack {s.Stats.Speed}%    ·    Area {s.Stats.Area}%    ·    Pickup {s.Stats.Reach:0.0} tiles    ·    Lifesteal {s.Lifesteal:0.#}%   ({s.Leached} HP)    ·    {s.Amber} amber", 64, 139, 0, Green);
+        Text($"Walk {s.Stats.Walk}%    ·    Attack {s.Stats.Speed}%    ·    Area {s.Stats.Area}%    ·    Pickup {s.Stats.Reach:0.0} tiles    ·    Lifesteal {s.Lifesteal:0.#}%   ({s.Leached} HP)" + Extras(s) + $"    ·    {s.Amber} amber", 64, 139, 0, Green);
         var links = AllLinks();
         for (int j = 0; j < s.Slots.Count; j++)
         {

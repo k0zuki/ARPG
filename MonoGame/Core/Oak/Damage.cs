@@ -219,6 +219,7 @@ public sealed partial class Run
         if (sting) mult *= (Is("keeper", 0) ? 6 : Is("keeper", 2) ? .5 : 1) * (N("48") ? .5 : 1);
         if (N("35") && impact && Tick < e.Ice) mult *= 1.15;
         if (has("crit")) mult *= c.Crit ? 1.5 : .9;
+        if (primary && Keen > 0 && luck.Next(100) < Keen) { mult *= 2; Show("critical", e.P); }
         if (k == "omen" && Is("seer", 0)) mult = 0;
         if (first && has("coals")) { Burn(e, c); Areas.Add(new("coals", e.P, 2, Tick, 120, c)); Show("coals", e.P, 120); }
         int guard = k is "spear" or "fork" or "hammer" or "sweep" or "bow" or "jar" && Guards(e, c.Origin) ? e.D.Attack.FrontReductionPct : 0;

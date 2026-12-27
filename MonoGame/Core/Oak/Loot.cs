@@ -33,14 +33,6 @@ public record Cache(Vector2 P, int Kind, string Prize);
 
 public sealed partial class Run
 {
-    static readonly Option[] Training = [
-        new("trait","stride",0,"Sure footing","+5% walking speed. Dashes travel the usual distance.","Movement"),
-        new("trait","speed",0,"Quick hands","+8% attack speed for every weapon.","Attack speed"),
-        new("trait","area",0,"Long reach","+8% area radius and thrust width.","Area of effect"),
-        new("trait","reach",0,"Gleaner","+1.2 tiles of pickup reach. Draw in acorns, food and amber.","Pickup range"),
-        new("trait","life",0,"Blood tithe","+0.5% lifesteal on direct hits of any type. Overkill and lingering effects give nothing.","Up to 2 HP per second."),
-        new("trait","health",0,"Oak marrow","Gain 10 maximum health and restore 10 HP.","Vitality"),
-        new("trait","power",0,"Hone the edge","+6% base power for all weapons.","Damage")];
     public readonly Dictionary<string, int> TrainingRanks = [];
     public readonly List<Drop> Drops = [];
     public readonly List<Cache> Caches = [];
@@ -51,6 +43,19 @@ public sealed partial class Run
     public int LifeSteps { get; private set; }
     public double Lifesteal => LifeSteps * .5;
     int Stock(string id) => TrainingRanks.GetValueOrDefault(id);
+    // What the ranks of one upgrade give together.
+    double Gained(string id) => Stock(id) is var n and > 0 ? n * T.Training.Single(t => t.Id == id).Step : 0;
+    // In percent: more experience, more amber, the chance of a double hit. Mend is HP a minute.
+    public int Wisdom { get; private set; }
+    public int Fortune { get; private set; }
+    public int Keen { get; private set; }
+    public int Mend { get; private set; }
+    int wiser, richer;
+    // Adds so many percent. What is less than one whole waits for the next find.
+    static int More(int amount, int percent, ref int rest)
+    {
+        rest += amount * percent; int extra = rest / 100; rest %= 100; return amount + extra;
+    }
     // What the learned steps add. Armour and Ward protect the hero, Haste shortens the dash, in ticks.
     double Learned(string stat) => Nodes.Sum(k => Grove.Steps[k].Stats?.GetValueOrDefault(stat) ?? 0);
     public int Armour { get; private set; }
@@ -60,21 +65,30 @@ public sealed partial class Run
     void Recalculate()
     {
         var a = Aptitude.Of(Hero.Id);
-        Stats = new(a.Walk + 5 * Stock("stride") + Round(Learned("walk")),
-            a.Speed + 8 * Stock("speed") + Round(Learned("speed")),
-            a.Area + 8 * Stock("area") + Round(Learned("area")),
-            a.Reach + 1.2f * Stock("reach") + (float)Learned("reach"));
+        Stats = new(a.Walk + Round(Gained("stride")) + Round(Learned("walk")),
+            a.Speed + Round(Gained("speed")) + Round(Learned("speed")),
+            a.Area + Round(Gained("area")) + Round(Learned("area")),
+            a.Reach + (float)Gained("reach") + (float)Learned("reach"));
         LifeSteps = Stock("life") + Round(Learned("leech"));
-        Armour = Hero.Armour + Round(Learned("armour")); Ward = Round(Learned("ward")); Haste = Frames(Learned("dash"));
+        Wisdom = Round(Gained("wisdom")); Fortune = Round(Gained("fortune")); Keen = Round(Gained("keen")); Mend = Round(Gained("mend"));
+        Armour = Hero.Armour + Round(Learned("armour")); Ward = Round(Learned("ward") + Gained("ward")); Haste = Frames(Learned("dash") + Gained("dash"));
     }
     void Train(string id)
     {
         TrainingRanks[id] = Stock(id) + 1;
-        if (id == "health") { MaxHp += 10; Heal(10); }
-        if (id == "power") BonusPower += 6;
+        int step = Round(T.Training.Single(t => t.Id == id).Step);
+        if (id == "health") { MaxHp += step; Heal(step); }
+        if (id == "power") BonusPower += step;
         Recalculate();
     }
 
+    void Sip() { Hp++; HealTotal++; Show("heal", P, 35, text: "+1"); }
+    // One point at a time, evenly over the minute.
+    void Regrow()
+    {
+        if (Mend == 0 || Tick % (3600 / Mend) != 0 || Tick < Sick || Hp <= 0 || Hp >= MaxHp) return;
+        Sip(); if (Hp == MaxHp) credit = 0;
+    }
     // One unit of credit is 1/2000 HP. Two timestamps enforce a rolling window even at a second boundary.
     int credit, oldest = -60, newest = -60;
     void Siphon(int inflicted)
@@ -84,11 +98,11 @@ public sealed partial class Run
         while (credit >= 2000 && Hp < MaxHp && Tick - oldest >= 60)
         {
             oldest = newest; newest = Tick; credit -= 2000;
-            Hp++; Leached++; HealTotal++; Show("heal", P, 35, text: "+1");
+            Leached++; Sip();
         }
         if (Hp >= MaxHp || Tick - oldest < 60) credit = 0;
     }
-    Random loot = null!, stock = null!;
+    Random loot = null!, stock = null!, luck = null!;
     static readonly string[] Prizes = ["amber", "bread", "rake", "empty", "amber", "bread", "acorn", "empty", "rake", "amber"];
     // A trial: broken boxes are replaced by new ones out of sight, so the forest never runs empty.
     void Restock()
@@ -103,7 +117,7 @@ public sealed partial class Run
     {
         Drops.Clear(); Caches.Clear(); NoticeUntil = RakeUntil = credit = 0;
         oldest = newest = -60;
-        loot = new Random(Seed ^ (Room * 7039 + 48213)); stock = new Random(Seed ^ (Room * 9173 + 20611));
+        loot = new Random(Seed ^ (Room * 7039 + 48213)); stock = new Random(Seed ^ (Room * 9173 + 20611)); luck = new Random(Seed ^ (Room * 6151 + 33391));
         string[] prizes = [.. Prizes];
         for (int j = 0; j < Map.Sites.Length; j++)
         {
@@ -181,9 +195,9 @@ public sealed partial class Run
             Drops.RemoveAt(i);
             switch (d.Kind)
             {
-                case "acorn": Xp += d.Amount; Collected += d.Amount; break;
+                case "acorn": int learned = More(d.Amount, Wisdom, ref wiser); Xp += learned; Collected += learned; break;
                 case "bread": Heal(d.Amount); Notify("Rye bread"); break;
-                case "amber": Amber += d.Amount; break;
+                case "amber": Amber += More(d.Amount, Fortune, ref richer); break;
                 default:
                     if (Slots.Count + finds < 4) { finds++; Cue("start"); }
                     else { Amber += 5; Notify("Full pack   /   5 amber"); }

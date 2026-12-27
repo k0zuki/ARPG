@@ -209,7 +209,7 @@ public sealed partial class Run
         if (Mode != State.Fight) return;
         Tick++; Sounds.Clear(); Fx.RemoveAll(f => f.Start + f.Life <= Tick);
         if (ShieldUntil <= Tick) Shield = 0;
-        WalkStep(move, dash); Gather(); Pressure();
+        WalkStep(move, dash); Regrow(); Gather(); Pressure();
         if (WaveIndex < Arrivals.Length && Tick >= Arrivals[WaveIndex] * 60) { Nav.Fill(P); Patrol(Arrivals[WaveIndex++]); }
         if (Rain && Tick / 60 % 112 == 48 && Tick % 60 == 12) Cue("thunder");
         while (events.TryPeek(out _, out var at) && at.Item1 <= Tick && Mode == State.Fight) events.Dequeue()();

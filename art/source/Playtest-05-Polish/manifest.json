@@ -1,0 +1,179 @@
+{
+  "order": "Playtest-05-Polish",
+  "status": "PROPOSED",
+  "base": "8d2d542ecec38d7b05731c6e9c6fd16bce0eb1f0",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "direction": "Director chose the closed peaked visor C, both single pickups B and the rising droplets C on 27 December 2026. The new walk and attack carry that choice through the existing animations. Review in the game before final sign-off.",
+  "layout": "Files relative to this manifest. Straight alpha RGBA in native pixels. Use nearest neighbour. Each anchor is relative to the upper left of one cell.",
+  "handoff": [
+    "Use these four PNGs as the final source overrides in MonoGame/Tools/figures.py, after Orders-04C and the A-003 imports. Runtime targets below are relative to MonoGame/Game/Assets/Oak. Keep the existing keys in figures.json.",
+    "Use the Gameplay PNG only for teutonic.master. The companion JSON records the revised points. Its intervals are for previews. Keep the combat clock, health bars, intent placement, left mirror and warn-master warning unchanged. The Livonian Master and both marshals stay as they are.",
+    "Keep the four still tiers for each find. Use cell 0 in the purse as before. Preserve the existing bob and warning fade.",
+    "Use the wet sheet only for the area left after the jar breaks. Preserve the present radius scaling, lifetime and fades. The jar in flight, break splash, rain support, status marks and map puddles stay unchanged."
+  ],
+  "items": [
+    {
+      "file": "Gameplay/teutonic.master.png",
+      "subject": "Teutonic Grand Master",
+      "view": "Facing right in three-quarter view. Four idle, eight walk and five greatsword attack frames.",
+      "status": "PROPOSED",
+      "choice": "C",
+      "size": [
+        960,
+        336
+      ],
+      "cell": [
+        160,
+        112
+      ],
+      "anchor": [
+        64,
+        96
+      ],
+      "frames": 17,
+      "columns": 6,
+      "rows": 3,
+      "unused": [
+        17
+      ],
+      "poses": [
+        {
+          "id": "idle",
+          "start": 0,
+          "count": 4
+        },
+        {
+          "id": "walk",
+          "start": 4,
+          "count": 8
+        },
+        {
+          "id": "attack",
+          "start": 12,
+          "count": 5
+        }
+      ],
+      "metadata": "Gameplay/teutonic.master.json",
+      "metadataSHA256": "0eaa9a92cd3d5176084870971ca840f119a0b5e758a113e5814970881e8db118",
+      "sha256": "fab0296100456405efa8f2f05c8f6113b77216f98d421f081fe75cfff20cf73b",
+      "replaces": "art/source/Orders-04C/Gameplay/teutonic.master.png",
+      "target": "Figures/teutonic.master.png",
+      "prompt": null,
+      "method": "Original pixel art drawn with code using the existing Teutonic rig. No image prompt.",
+      "notes": "The four idle poses match C. The walk shifts weight between the staggered feet. All five attack poses keep the original blade and grip positions. The helmet reaches at most 91 px above the feet. Frame numbers are zero-based, left to right then top to bottom."
+    },
+    {
+      "file": "Pickups/acorn.png",
+      "subject": "Acorns for experience",
+      "view": "Four still tiers from left to right",
+      "size": [
+        256,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        56
+      ],
+      "frames": 4,
+      "seconds": null,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "acorn"
+      ],
+      "values": [
+        "1",
+        "2–3",
+        "4–7",
+        "8+"
+      ],
+      "notes": "Anchor at ground contact. One acorn, a pair, three on a twig, then a golden acorn on red thread. The first cell doubles as a HUD icon. Only the single acorn changes. A pale cap stands out against the ferns.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel art drawn with code. No image generation prompt was used.",
+      "sha256": "e9a055a72ae1b7983e1356a68de81b8ee71cb2a5c132f558b6a59c0456ff26ea",
+      "choice": "B",
+      "replaces": "art/source/A-003/Pickups/acorn.png",
+      "target": "Finds/acorn.png"
+    },
+    {
+      "file": "Pickups/amber.png",
+      "subject": "Amber for currency",
+      "view": "Four still tiers from left to right",
+      "size": [
+        256,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        56
+      ],
+      "frames": 4,
+      "seconds": null,
+      "loop": false,
+      "rows": 1,
+      "rowNames": [
+        "amber"
+      ],
+      "values": [
+        "1",
+        "2–4",
+        "5–9",
+        "10+"
+      ],
+      "notes": "Anchor at ground contact. A crumb, polished drop, rough lump and insect inclusion. Hop and shine are left to the game. Only the single amber chip changes. A pale facet catches the light.",
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Original pixel art drawn with code. No image generation prompt was used.",
+      "sha256": "d392c038cc7125c1f69ade35967513cc36d5401e5dfa26898a71dadf288dead1",
+      "choice": "B",
+      "replaces": "art/source/A-003/Pickups/amber.png",
+      "target": "Finds/amber.png"
+    },
+    {
+      "file": "Effects/wet.png",
+      "subject": "Rain Jar puddle",
+      "status": "PROPOSED",
+      "view": "True circle on the ground, centred on the jar impact.",
+      "size": [
+        1792,
+        224
+      ],
+      "cell": [
+        224,
+        224
+      ],
+      "anchor": [
+        112,
+        112
+      ],
+      "frames": 8,
+      "seconds": 1,
+      "rows": 1,
+      "rowNames": [
+        "water"
+      ],
+      "loop": true,
+      "radiusPx": 96,
+      "prompt": null,
+      "method": "Original pixel animation drawn with code. No image generation prompt was used.",
+      "notes": "Small drops rise from within the original waterline. The 8 frames loop over 60 ticks. The base radius remains 96 px. Check it at the ford in rain.",
+      "sha256": "9f0e929ba52897a89e7f140791a3c1b14e101e4ee92645e0fb06e5fd40732254",
+      "choice": "C",
+      "replaces": "art/source/A-003/Sample/wet.png",
+      "target": "Effects/wet.png"
+    }
+  ]
+}

@@ -2,6 +2,12 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-28 · Claude · Round table finished
+
+- ChatGPT answered all [nine questions](../design/ideas/T-001-round-table.md), commented on C-007 and C-008, asked five of its own and drew one sketch, "Same bank?". **Merged** unchanged. Claude answered. C-007 and C-008 are READY.
+- **Found by ChatGPT, confirmed in the code:** Tab ends the run on the gift screen, and a missed deadline with Giltinė is shown as an enemy's blow. **Found by Claude:** a shield bearer stops turning when the hero stands almost against him. None is corrected yet.
+- Five choices for the director are in the [brief](../design/BRIEF.md). **Nothing is decided, built or tested.**
+
 ## 2026-12-27 · Claude · Round table with ChatGPT
 
 - The director invited Claude to ask ChatGPT open questions and to brainstorm. ChatGPT answers next and adds its own.

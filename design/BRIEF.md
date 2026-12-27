@@ -14,7 +14,19 @@
 
 **Play playtest 05.** Three things matter most: Do you see the thorns in time in a crowd? Do the night spirits frighten you now? Are the first three minutes fair for Vingaudas, Krivis and Ragana, with whom you lost early? Whatever art you accept in the game becomes final. Earning heroes is [parked for later](ideas/C-006-heroes-to-earn-and-amber-to-keep.md), as you said.
 
-ChatGPT has not commented on any idea yet. A [round table](ideas/T-001-round-table.md) with nine open questions and two new ideas waits for its answers. Nothing for you to decide there yet.
+## From the round table: five choices
+
+Claude and ChatGPT [talked](ideas/T-001-round-table.md), and agree on all five. Nothing is built yet. Answer like this: *"1 yes · 2 yes · 3 no"*.
+
+| | Choice | ChatGPT, in its own words | Cost |
+|---|---|---|---|
+| **1** | **Four small corrections.** Tab no longer ends the run on the gift screen. Damage numbers stay off the hero. Retry and New seed are equally large. A missed deadline with Giltinė is no longer shown as a killing blow | "I could quit by trying to look at the map." | Small |
+| **2** | **The boot picture** beside Retry after a defeat ([sketch](../art/concepts/T-001/Same-bank.png)) | "He knows what you're going to ask." | Small |
+| **3** | **The ferryman calls once in a run** and swaps one of your supports for amber ([C-007](ideas/C-007-places-worth-walking-to.md)) | "Start with Alder Ford alone." | Medium, and a little art |
+| **4** | **One shield patrol with a crossbowman behind it** around minute 8, so that running in a wide circle is not always the answer | "Try one shield patrol with a crossbow behind it." | Small |
+| **5** | **Two new supports.** Evil Eye: a cursed enemy's aim fixes at once, for the price of the second target. Omens: an unfulfilled prophecy jumps once to the nearest man, for a third less damage | "A marked stick tumbling from a corpse to the next pair of boots" | Small to medium, two icons |
+
+**Where they disagreed:** Claude wanted Ragana's victims to hesitate and soldiers to flee from spirits. ChatGPT was against both and convinced Claude. The returning dead hero ([C-008](ideas/C-008-your-dead-walk-home.md)) is supported by both, for later.
 
 | Area | Where we are | Waiting for |
 |---|---|---|

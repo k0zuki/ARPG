@@ -26,7 +26,7 @@ public sealed partial class CrossingGame
         Meter(34, 54, 283, 14, s.Hp / (float)s.MaxHp, Red);
         Text("LV " + s.Level, 34, 81, 0, Gold);
         Meter(103, 76, 80, 10, s.Xp / (float)s.Need, Green); Text($"{s.Xp} / {s.Need}", 251, 81, 0, Sand, 2);
-        FindIcon(0, new(91, 90), 2); FindIcon(1, new(268, 89), 2); Text(s.Amber.ToString(), 317, 81, 0, Gold, 2);
+        Purse(0, new(91, 90)); Purse(1, new(268, 89)); Text(s.Amber.ToString(), 317, 81, 0, Gold, 2);
         Box(532, 14, 216, 72, Ink * .87f);
         Text(Clock(Math.Max(0, s.TimeLeft) + 59), 640, 39, 3, Paper, 1);
         Label(Site(s.SiteIndex), 640, 68, Gold, 1);

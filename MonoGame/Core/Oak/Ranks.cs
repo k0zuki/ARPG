@@ -370,7 +370,7 @@ public sealed partial class Run
         // A spirit's blow fills the ground it strikes, so that one sees what hit, or what one got away from.
         if (e.D.Faction == "night")
         {
-            Show("spirit-" + k, SpotAttack(k) ? e.Aim : e.P, 24, Angle(e.Face), end: k == "zaltys" ? e.Aim : null); Cue("spirit-strike");
+            Show("spirit-" + k, SpotAttack(k) ? e.Aim : e.P, k switch { "zaltys" => 27, "kaukas" => 30, _ => 36 }, Angle(e.Face), end: k == "zaltys" ? e.Aim : null); Cue("spirit-strike");
         }
         else Show(k == "priest" ? "hit-eye" : "dust", SpotAttack(k) ? e.Aim : e.P + e.Face * 1.1f, 16);
         if (k == "kaukas" || k == "zaltys") e.P = Terrain.Slide(e.P, e.Aim - e.P, .35f);

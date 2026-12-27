@@ -22,8 +22,14 @@ public sealed partial class CrossingGame
         foreach (var d in s.Drops) if (d.Kind is "acorn" or "amber" && Sheet("Finds/" + d.Kind) is { } sheet)
             {
                 var at = Double(Hop(s, d)); if (at.X < -40 || at.Y < -20 || at.X > 1320 || at.Y > 790) continue;
-                batch.Draw(sheet, P(at), new Rectangle(T.Heaps.Size(d.Kind, d.Amount) * FindCell, 0, FindCell, FindCell), Color.White, 0, new Vector2(32, 56), 1, SpriteEffects.None, 0);
+                batch.Draw(sheet, P(at), new Rectangle(T.Heaps.Size(d.Kind, d.Amount) * FindCell, 0, FindCell, FindCell), Color.White * Quiet(d.P), 0, new Vector2(32, 56), 1, SpriteEffects.None, 0);
             }
+    }
+    // The small sign for acorns or amber beside a number.
+    void Purse(int item, Vec at)
+    {
+        if (Sheet("Finds/" + (item == 0 ? "acorn" : "amber")) is { } sheet) batch.Draw(sheet, P(at), new Rectangle(0, 0, FindCell, FindCell), Color.White, 0, new Vector2(32, 56), 1, SpriteEffects.None, 0);
+        else FindIcon(item, at, 2);
     }
     // A drop jumps once when it falls, then rocks gently.
     Vec Hop(Run s, Drop d)

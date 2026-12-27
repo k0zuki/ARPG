@@ -178,7 +178,7 @@ public sealed partial class Run
         if (a.EchoRaw > 0 && Tick >= Nightmare)
         {
             Nightmare = Tick + Frames(a.MarkSeconds);
-            void Echo() { Areas.Add(new("nightmare", P, 1.45f, Tick, 68, owner: source) { Next = Tick + 66 }); }
+            void Echo() { Areas.Add(new("nightmare", P, 1.45f, Tick, 80, owner: source) { Next = Tick + 66 }); }
             Echo(); Later(120, Echo);
         }
         if (a.Sickness && Tick >= Sick)

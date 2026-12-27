@@ -62,6 +62,9 @@ signals = {s['id']: (f"Enemy-Polish-01/Signals/{s['id']}.png", s) for s in polis
 for path in ('A-002/Knights/charge', 'A-002/Priests/heal', 'Plague-01/Signals/plague.sheet',
              'Plague-01/Signals/plague.grain', 'Plague-01/Signals/patron.giltine'):
     signals[path.split('/')[-1]] = (path + '.png', json.loads((art / (path + '.json')).read_text('utf-8')))
+# Blackthorn replaces every warning on the ground. The healing mark and Giltinė's sign stay.
+for s in json.loads((art / 'A-003/Blackthorn-02/manifest.json').read_text('utf-8'))['items']:
+    signals[s['file'][:-4]] = ('A-003/Blackthorn-02/' + s['file'], dict(tile=s['cell'], anchor=s['anchor']))
 for key, (path, _) in signals.items():
     save(read(path), f'Signals/{key}.png')
 
@@ -77,17 +80,32 @@ for key, name in dict(thunderer='Perkunas', devil='Velnias', earth='Zemyna', dea
     save(read(wide).convert('RGB'), f'Patrons/{key}.png')
 save(read('A-002-Weld/Masters/Skirgaila-Ford.png').convert('RGB'), '03-Skirgaila.png', (1672, 941))
 
+# Finds and effects of order A-003. A later delivery of the same file wins.
+effects = {}
+for part in 'Weapons Damage Night Night-02 Supports Warnings Pickups'.split() + ['']:
+    folder = Path('A-003') / part
+    for s in json.loads((art / folder / 'manifest.json').read_text('utf-8'))['items']:
+        name = Path(s['file']).stem
+        if name.startswith('warn-') or name in ('nightmare', 'intent') or part == '' and name == 'hammer':
+            continue
+        if part == 'Pickups':
+            save(read(folder / s['file']), f'Finds/{name}.png', (256, 64))
+            continue
+        save(read(folder / s['file']), f'Effects/{name}.png')
+        effects[name] = dict(tile=s['cell'], anchor=s['anchor'], frames=s['frames'], ticks=round(s['seconds'] * 60), loop=s['loop'])
+
 # figures.json also holds the timing of the poses, which is ours. Only the parts below come from the art.
 book = json.loads((out / 'figures.json').read_text('utf-8'))
 places = json.loads((art / 'Enemy-Polish-01/Signals/placement.json').read_text('utf-8'))
 book['foes'] = {r['id']: {'bar': r['barFillY'], 'intent': r['intentCentreY']} for r in places['rows']}
 book['signals'] = {k: {'tile': s['tile'], 'anchor': s['anchor']} for k, (_, s) in sorted(signals.items())}
+book['effects'] = dict(sorted(effects.items()))
 
 
 def block(rows):
     return '{\n' + ',\n'.join(f'  {json.dumps(k)}: {json.dumps(v)}' for k, v in rows.items()) + '\n }'
 
 
-lines = [f' {json.dumps(k)}: ' + (block(v) if k in ('actions', 'foes', 'signals') else json.dumps(v)) for k, v in book.items()]
+lines = [f' {json.dumps(k)}: ' + (block(v) if k in ('actions', 'foes', 'signals', 'effects') else json.dumps(v)) for k, v in book.items()]
 (out / 'figures.json').write_text('{\n' + ',\n'.join(lines) + '\n}\n', 'utf-8')
-print(len(list((out / 'Figures').glob('*.png'))), 'figure sheets,', len(signals), 'warnings,', 2 * len(weapons), 'icons')
+print(len(list((out / 'Figures').glob('*.png'))), 'figure sheets,', len(signals), 'warnings,', len(effects), 'effects,', 2 * len(weapons), 'icons')

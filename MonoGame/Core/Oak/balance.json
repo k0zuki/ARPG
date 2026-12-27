@@ -124,6 +124,21 @@
     "weaponChoices": 3,
     "redrawPrice": 5,
     "amberOneIn": 15,
+    "training": [
+      {"id": "power", "name": "Hone the edge", "detail": "+{0}% base damage for all weapons.", "gives": "Damage", "most": 0, "step": 6},
+      {"id": "speed", "name": "Quick hands", "detail": "+{0}% attack speed for every weapon.", "gives": "Attack speed", "most": 3, "step": 8},
+      {"id": "area", "name": "Long reach", "detail": "+{0}% area radius and thrust width.", "gives": "Area of effect", "most": 3, "step": 8},
+      {"id": "keen", "name": "Keen eye", "detail": "{0}% of your direct hits strike for double damage.", "gives": "Critical hits", "most": 3, "step": 5},
+      {"id": "health", "name": "Oak marrow", "detail": "Gain {0} maximum health and restore {0} HP.", "gives": "Maximum health", "most": 0, "step": 10},
+      {"id": "mend", "name": "Linden honey", "detail": "Restore {0} HP a minute, a little at a time. Not while you are sick.", "gives": "Healing over time", "most": 3, "step": 10},
+      {"id": "life", "name": "Blood tithe", "detail": "+{0}% lifesteal on direct hits of any type. Overkill and lingering effects give nothing.", "gives": "Lifesteal, up to 2 HP per second", "most": 3, "step": 0.5},
+      {"id": "ward", "name": "Juniper smoke", "detail": "Every blow against you does {0}% less damage.", "gives": "Protection", "most": 3, "step": 4},
+      {"id": "stride", "name": "Sure footing", "detail": "+{0}% walking speed. Dashes travel the usual distance.", "gives": "Movement speed", "most": 3, "step": 5},
+      {"id": "dash", "name": "Light heels", "detail": "Your dash is ready {0} seconds sooner.", "gives": "Dash", "most": 3, "step": 0.5},
+      {"id": "wisdom", "name": "Elders’ tales", "detail": "+{0}% experience from every acorn.", "gives": "Experience gain", "most": 3, "step": 10},
+      {"id": "fortune", "name": "Amber fisher", "detail": "+{0}% amber from everything you pick up.", "gives": "Amber gain", "most": 3, "step": 15},
+      {"id": "reach", "name": "Gleaner", "detail": "+{0} tiles of pickup reach. Draw in acorns, food and amber.", "gives": "Pickup range", "most": 3, "step": 1.2}
+    ],
     "heaps": {
       "acorn": [1, 2, 4, 8],
       "amber": [1, 2, 5, 10]

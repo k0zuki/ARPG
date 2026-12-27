@@ -12,6 +12,13 @@ Newest first. What was done, how it was checked, what is still open.
 - **Not replaced:** Sutartinė, the shout, wind, rain, fire, distant thunder, the click before a crossbow shot or a leader's blow, and the interrupted prayer.
 - **Checked:** length, loudness and clipping by measuring, and the grammar of the changed code. **Not checked:** nothing was built or run, and nobody has heard the sounds in a real fight.
 
+## 2026-12-27 · Claude · General upgrades for the hero
+
+- The director asked for them (64). Damage, attack speed, area, health, lifesteal, walking and pickup range were already there. **New:** critical hits, healing over time, protection, a faster dash, more experience, more amber.
+- Their cards now say "For the hero" and which rank it is. The pause screen shows the new values.
+- Their numbers moved from the code into `balance.json`.
+- **Not checked:** nothing has been built or run.
+
 ## 2026-12-27 · Claude · Second feedback on playtest 04
 
 - **Night spirits (60):** about three times their old health in the first night and five times in the second, half again as much damage, half the stagger. Fewer come at once: 8 to 10 in the second night instead of 13 to 15. Their warning is drawn during the whole wind-up, and the blow lights up the ground it strikes. They are worth more experience.

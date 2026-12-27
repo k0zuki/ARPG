@@ -163,8 +163,8 @@ public sealed partial class Run
         if ((Room > 0 || Long && Minute >= 4) && !Dressing && R.RemedyLevels.Contains(Level) && Hp <= MaxHp * R.RemedyAtPct / 100 && !path.Any(x => x.More.ContainsKey(Level)))
             Options.Add(new("heal", "", 0, "Linen dressing", "Restore 15 health. Sickness reduces the heal.", "Once per fight. Uses this choice."));
         foreach (var q in best.OrderBy(p => p.order).DistinctBy(p => p.card.Id).Take(2 - Options.Count).ToArray()) Options.Add(q.card with { Excludes = Excludes(q.card.Slot, q.card.Id) });
-        foreach (var t in Training.Where(t => t.Id is "health" or "power" || Stock(t.Id) < 3)
-            .OrderBy(t => draft.Next()).Take(3 - Options.Count)) Options.Add(t);
+        foreach (var t in T.Training.Where(t => t.Most == 0 || Stock(t.Id) < t.Most)
+            .OrderBy(t => draft.Next()).Take(3 - Options.Count)) Options.Add(t.Card);
         if (Options.Count < 3) Options.Add(new("heal", "", 0, "Linen dressing", "Restore 15 health.", "Recovery"));
     }
     // The marshal's weapon is chosen when it is picked up, so weapons already held are never offered.

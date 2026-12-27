@@ -524,7 +524,7 @@ Arrows spend bees. Hot wax bursts, poison spreads, and every third genuine poiso
 | PROPOSED | Acorn XP | Per-enemy amount in unit table | Collected by proximity or the rake. Spend the current threshold and retain excess. |
 | PROPOSED | Next level | 8 × 1.35^(current level − 1) XP, rounded | Exponential growth is APPROVED (35), steeper than in playtest 04 too (57), the numbers are not. 8, 11, 15, 20, 27, 36, 48, 65, 88, 119, 161, 217 and so on. Level 20 to 21 costs 2396. It was 1.25 before. Each level restores 2 HP. |
 | PROPOSED | Amber | 2 from an elite, otherwise 1 from every fifteenth soldier on average (`trial.amberOneIn`) | Heavy Purse adds 4 for an eligible marked elite. Collect to spend. What is left after the run is kept (APPROVED, 49). |
-| PROPOSED | Draft | One of three options | Links are fitted automatically to the named weapon. A card says which other supports it rules out (APPROVED, 58). Run traits last through the road. |
+| PROPOSED | Draft | One of three options | Links are fitted automatically to the named weapon. A card says which other supports it rules out (APPROVED, 58). Upgrades for the hero last through the road. |
 | PROPOSED | Redraw | First free per fight. Then 5 amber, and twice as much for each further one in the same choice: 5, 10, 20 | The draw is refused if the purse is too light. |
 | PROPOSED | Weapon | No amber price. Walk within 1.6 tiles. | Opens a choice of three random weapons the hero does not hold (three is APPROVED, 37). One must be taken, without redraw. Leave the drop on the ground to refuse. With four weapons, a leftover drop gives 5 amber. |
 | PROPOSED | Marshal with a weapon | First at 20 s, then 55 s after he last came, but never while he is still alive (`trial.marshal`) | That he is a strong unit who returns stronger is APPROVED (59), the numbers are not. He drops one weapon choice while a place is free, afterwards 5 amber and 1 more for each time he has come. |
@@ -549,17 +549,27 @@ Ten candidate sites are sampled around each of seven landmarks. Nearby or overla
 | PROPOSED | Empty | 2 | A frustrated shout sends an expanding ripple. Interrupt and daze visible foes for 132 ticks, bosses for 36. |
 | PROPOSED | Velnias’s rake | 2 | The spinning rake calls all acorns for 6 s. On the screen they start at 2 tiles a second and gain speed up to 16, so one can watch them come (APPROVED, 56, the numbers are not). Those out of sight hurry to the edge first. |
 
-### Run traits · PROPOSED
+### Upgrades for the hero · PROPOSED
 
-| Status | Trait | Effect | Display text | Limit | Cost |
+That a run offers general upgrades beside the supports is APPROVED (64). Which ones, and their numbers, are Claude's choice. They are in `trial.training` of [balance.json](../MonoGame/Core/Oak/balance.json). They belong to the hero and not to a weapon, so the rule that supports ask for a kind of weapon (55) does not touch them. Each level offers one of them beside two supports, or more when fewer supports fit. They last for the whole run and add to the same values from the tree.
+
+| Status | Upgrade | Gives | One rank | Ranks | New in playtest 05 |
 |---|---|---|---|---|---|
-| PROPOSED | Sure footing | +5% walking speed. Dashes travel the usual distance. | Movement | 3 | One draft choice |
-| PROPOSED | Quick hands | +8% attack speed for every weapon. | Attack speed | 3 | One draft choice |
-| PROPOSED | Long reach | +8% area radius and thrust width. | Area of effect | 3 | One draft choice |
-| PROPOSED | Gleaner | +1.2 tiles of pickup reach. Draw in acorns, food and amber. | Pickup range | 3 | One draft choice |
-| PROPOSED | Blood tithe | +0.5% lifesteal on direct hits of any type. Overkill and lingering effects give nothing. | Up to 2 HP per second. | 3 | One draft choice |
-| PROPOSED | Oak marrow | Gain 10 maximum health and restore 10 HP. | Vitality | No explicit cap | One draft choice |
-| PROPOSED | Hone the edge | +6% base power for all weapons. | Damage | No explicit cap | One draft choice |
+| PROPOSED | Hone the edge | Damage | +6% base damage for all weapons. | None | No |
+| PROPOSED | Quick hands | Attack speed | +8% attack speed for every weapon. | 3 | No |
+| PROPOSED | Long reach | Area of effect | +8% area radius and thrust width. | 3 | No |
+| PROPOSED | Keen eye | Critical hits | 5% of your direct hits strike for double damage. | 3 | Yes |
+| PROPOSED | Oak marrow | Maximum health | Gain 10 maximum health and restore 10 HP. | None | No |
+| PROPOSED | Linden honey | Healing over time | Restore 10 HP a minute, a little at a time. Not while you are sick. | 3 | Yes |
+| PROPOSED | Blood tithe | Lifesteal, up to 2 HP per second | +0.5% lifesteal on direct hits of any type. Overkill and lingering effects give nothing. | 3 | No |
+| PROPOSED | Juniper smoke | Protection | Every blow against you does 4% less damage. | 3 | Yes |
+| PROPOSED | Sure footing | Movement speed | +5% walking speed. Dashes travel the usual distance. | 3 | No |
+| PROPOSED | Light heels | Dash | Your dash is ready 0.5 seconds sooner. | 3 | Yes |
+| PROPOSED | Elders’ tales | Experience gain | +10% experience from every acorn. | 3 | Yes |
+| PROPOSED | Amber fisher | Amber gain | +15% amber from everything you pick up. | 3 | Yes |
+| PROPOSED | Gleaner | Pickup range | +1.2 tiles of pickup reach. Draw in acorns, food and amber. | 3 | No |
+
+Extra experience and amber below one whole point are kept for the next find. A double hit is only possible on direct hits, not on burning, poison or fragments. Healing over time pauses during Sickness.
 
 ### Lifesteal · PROPOSED
 

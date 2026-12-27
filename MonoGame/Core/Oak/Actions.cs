@@ -62,7 +62,7 @@ public sealed partial class Run
         {
             Melee(c, origin, dir, range, 1, false);
             Repeat(c, at => Melee(c, at, dir, range, After(s), true));
-            Cue("impact");
+            Cue(k);
         }
         if (wave || impact && Choir && s.Count % 2 == 0)
         {
@@ -85,7 +85,7 @@ public sealed partial class Run
             if (Areas.Count(x => x.Kind == "altar") >= cap) Areas.Remove(Areas.First(x => x.Kind == "altar"));
             int life = Frames(s.Skill.Lasts) + (Is("priest", 0) ? 120 : 0);
             Areas.Add(new("altar", Is("priest", 2) ? P : focus, (Is("priest", 2) ? 2 : s.Skill.Radius) * w * (has("slow") ? .75f : 1), Tick, life, c));
-            Cue("crack");
+            Cue("altar");
         }
         if (minion)
         {
@@ -93,13 +93,13 @@ public sealed partial class Run
             var fire = Areas.Where(z => z.Kind == "altar").MinBy(z => Dist(z.P, P));
             var pos = Is("keeper", 1) && fire != null ? fire.P : P;
             int life = Frames(s.Skill.Lasts) - (has("wax") ? 60 : 0) - (has("heir") ? 60 : 0) + (Is("keeper", 1) ? fire == null ? -60 : 120 : 0);
-            Hatch(c, pos, s.Skill.Sends + extra + (has("hive") ? 2 : 0) - (N("44") ? 1 : 0), life); Cue("arc");
+            Hatch(c, pos, s.Skill.Sends + extra + (has("hive") ? 2 : 0) - (N("44") ? 1 : 0), life); Cue("swarm");
         }
         if (k is "eye" or "omen")
         {
             var pack = new[] { nearest }.Concat(Near(focus, s.Skill.Radius * w).Where(z => z != nearest).OrderBy(z => Dist(focus, z.P)).Take(s.Skill.Targets - 1 + (k == "omen" && Is("seer", 0) ? 2 : 0))).ToArray();
             foreach (var z in pack) { Show(k, z.P, 48); Hit(z, c); }
-            Cue("v3");
+            Cue(k);
         }
         if (k is "bow" or "jar")
         {
@@ -110,7 +110,7 @@ public sealed partial class Run
                 float speed = s.Skill.Flight / 60 * (has("homing") ? .8f : 1);
                 Shots.Add(new(P, Dir(angle) * speed, has("orbit") ? 120 : (int)MathF.Ceiling((k == "jar" ? Dist(P, focus) : range) / speed), c, null, (count == 3 ? .6f : 1) * (has("return") ? .85f : 1)));
             }
-            Cue("bolt");
+            Cue(k == "jar" ? "jar-throw" : k);
         }
     }
     double After(Slot s) => N("14") && s.Has("after") || Is("smith", 0) ? .8 : .6;
@@ -138,12 +138,12 @@ public sealed partial class Run
     void Front(Cast c, Vector2 p, int voice, float size, double power)
     {
         Waves.Add(new(p, c, voice, size, (Tag(c.Id, "wave") ? c.Slot.Skill.Flight : 4) * (voice < 0 && N("05") ? 1.2f : 1), power));
-        if (c.Id == "drum") Cue("impact"); else Cue("v" + ((Primary + (voice == 1 ? 2 : 0)) % 6));
+        if (c.Id == "drum") Cue("drum"); else Cue("v" + ((Primary + (voice == 1 ? 2 : 0)) % 6));
         Show(c.Id == "drum" ? "beat" : voice == 0 ? "call" : voice < 0 ? "return" : "answer", p, 56);
     }
     void CrossHit(Soldier e, Cast c, double share)
     {
-        c.Crosses++; Chains++; Show(c.Has("darna") ? "darnumas" : "knot", e.P, 38); Cue("start");
+        c.Crosses++; Chains++; Show(c.Has("darna") ? "darnumas" : "knot", e.P, 38); Cue("crossing");
         if (c.Has("confuse") && !e.Boss) { e.Confuse = Tick + 120; Show("discord", e.P); }
         else if (e.Boss) Force(e, 25);
         else { e.Stunned = Math.Max(e.Stunned, Tick + (N("03") ? 42 : 30)); e.Wind = 0; }
@@ -288,7 +288,7 @@ public sealed partial class Run
     void Shatter(Shot q)
     {
         var c = q.C!; float radius = c.Slot.Skill.Radius * Width(c.Slot) * (c.Has("slow") ? .75f : 1);
-        Pool(q.P, radius, Frames(c.Slot.Skill.Lasts)); Show("splash", q.P, 26);
+        Pool(q.P, radius, Frames(c.Slot.Skill.Lasts)); Show("splash", q.P, 26); Cue("jar-break");
         var targets = Near(q.P, radius).OrderBy(e => Dist(q.P, e.P)).ToArray();
         foreach (var e in targets) if (q.Returning ? q.Seen.Add(e.Id) : c.Victims.Add(e.Id))
             {
@@ -330,7 +330,7 @@ public sealed partial class Run
                     {
                         bool stopped = !Tag(c.Id, "minion") && !q.Returning && Guards(e, before);
                         Hit(e, c, q.Power, !q.Returning);
-                        if (stopped) { q.Life = 0; Cue("crack"); }
+                        if (stopped) { q.Life = 0; }
                         else
                         {
                             if (q.Returning) Pin(e, 60); else Fork(c, e);

@@ -26,7 +26,7 @@ public sealed partial class CrossingGame
         Meter(34, 54, 283, 14, s.Hp / (float)s.MaxHp, Red);
         Text("LV " + s.Level, 34, 81, 0, Gold);
         Meter(103, 76, 80, 10, s.Xp / (float)s.Need, Green); Text($"{s.Xp} / {s.Need}", 251, 81, 0, Sand, 2);
-        FindIcon(0, new(91, 90), 2); FindIcon(1, new(268, 89), 2); Text(s.Amber.ToString(), 317, 81, 0, Gold, 2);
+        Purse(0, new(91, 90)); Purse(1, new(268, 89)); Text(s.Amber.ToString(), 317, 81, 0, Gold, 2);
         Box(532, 14, 216, 72, Ink * .87f);
         Text(Clock(Math.Max(0, s.TimeLeft) + 59), 640, 39, 3, Paper, 1);
         Label(Site(s.SiteIndex), 640, 68, Gold, 1);
@@ -50,7 +50,7 @@ public sealed partial class CrossingGame
         Box(cx, 654, 170, 44, Ink * .88f);
         Text(s.Dash > s.Tick ? $"Dash    {(s.Dash - s.Tick) / 60f:0.0} s" : "Space    Break Away", cx + 85, 670, 0, s.Dash > s.Tick ? Sand : Paper, 1);
         Meter(cx + 10, 684, 150, 8, 1 - (s.Dash - s.Tick) / (float)s.DashWait, Teal);
-        string tip = s.NoticeUntil > s.Tick ? s.Notice : s.Tick < 340 ? "Walk through pots and barrels to break them" : s.Tick < 660 ? "Acorns give XP. Amber buys redraws. What is left pays for the grove." : s.Tick is > 850 and < 1240 && !s.Showcase ? "Hunt the footman under the large gold mark for a choice of three weapons." : "";
+        string tip = s.NoticeUntil > s.Tick ? s.Notice : s.Tick < 340 ? "Walk through pots and barrels to break them" : s.Tick < 660 ? "Acorns give XP. Amber buys redraws. What is left pays for the grove." : s.Tick is > 1200 and < 1560 && !s.Showcase ? "Slay the marshal under the large gold mark for a choice of three weapons." : "";
         if (tip != "")
         {
             int w = Width(tip, 0) + 44;
@@ -75,7 +75,12 @@ public sealed partial class CrossingGame
         foreach (var e in s.Mobs) if (e.Bearer) Diamond(Marker(e.P), 6, Gold, 2);
         foreach (var d in s.Drops) if (d.Weapon) Diamond(Marker(d.P), 5, Green, 2);
         Diamond(Marker(s.P), 8, Paper, 3);
-        Box(813, 347, 444, 36, Ink * .9f); Text("Sand dots   Caches     /     Gold   Carriers     /     Green   Weapons", 1035, 365, 0, Sand, 1);
+        Box(813, 347, 444, 36, Ink * .9f); Text("Sand dots   Caches     /     Gold   Marshal     /     Green   Weapons", 1035, 365, 0, Sand, 1);
+    }
+    static string Rank(Run s, string id)
+    {
+        int next = s.TrainingRanks.GetValueOrDefault(id) + 1, most = T.Training.Single(t => t.Id == id).Most;
+        return most == 0 ? $"Rank {next}" : $"{next} of {most}";
     }
     void Draft(Run s)
     {
@@ -86,25 +91,28 @@ public sealed partial class CrossingGame
         {
             var o = s.Options[j]; var r = ChoiceCard(j); Panel(r, j == roll);
             int x = r.X + 25;
-            Label((j + 1) + "    /    " + (o.Kind == "weapon" ? $"Weapon {s.Slots.Count + 1} of 4" : o.Kind == "link" ? "For " + s.Slots[o.Slot].Skill.Name : o.Kind == "trait" ? "Run trait" : "Provision"), x, r.Y + 32, Gold);
+            Label((j + 1) + "    /    " + (o.Kind == "weapon" ? $"Weapon {s.Slots.Count + 1} of 4" : o.Kind == "link" ? "For " + s.Slots[o.Slot].Skill.Name : o.Kind == "trait" ? "For the hero   /   " + Rank(s, o.Id) : "Provision"), x, r.Y + 32, Gold);
             if (o.Kind is "link" or "weapon") TileIcon(o.Id, x, r.Y + 58, 53);
             else { Diamond(new(x + 26, r.Y + 83), 23, Gold, 2); Diamond(new(x + 26, r.Y + 83), 17, Bronze); Text("+", x + 26, r.Y + 83, 3, o.Id == "life" ? Warn : Green, 1); }
             if (o.Kind == "link") TileIcon(s.Slots[o.Slot].Id, r.Right - 45, r.Y + 14, 32);
             Text(o.Name, x + 67, r.Y + 83, Width(o.Name, 3) > 240 ? 2 : 3, Paper);
             Box(x, r.Y + 126, r.Width - 50, 1, Bronze);
             Wrap(o.Detail, x, r.Y + 157, 316, 1, Paper, 24);
-            if (o.Kind == "link" && Links[o.Id].Group == "element") Text("The only conversion in this run.", x, r.Y + 292, 0, Fog);
+            if (o.Excludes != "") Wrap(o.Excludes, x, r.Y + 294, 318, 0, Warn, 17);
             Wrap(o.Cost, x, r.Y + (o.Kind == "weapon" ? 278 : 254), 318, 0, Gold, 19);
         }
         if (!s.Arming) Button(new(493, 578, 294, 49), s.RollCost == 0 ? "R    REDRAW   /   FREE" : $"R    {s.RollCost} AMBER    /    {s.Amber} HELD");
         Label("1 – 3    Choose    /    Arrows and Enter    /    Tab    End run", 640, 666, Sand, 1);
     }
+    // The rarer values, shown once the hero has them.
+    static string Extras(Run s) => string.Concat(new[] { (s.Mend, "Healing {0} HP a minute"), (s.Keen, "Double hits {0}%"), (s.Ward, "Damage taken -{0}%"), (s.Wisdom, "XP +{0}%"), (s.Fortune, "Amber +{0}%") }
+        .Where(v => v.Item1 > 0).Select(v => "    ·    " + string.Format(v.Item2, v.Item1)));
     void PauseOak(Run s)
     {
         Box(0, 0, 1280, 720, Ink * .95f);
         Text(s.Hero.Name, 61, 58, 4, Paper); Label("Paused   /   " + s.Stage.Name + "    ·    " + Clock(s.Tick), 1216, 58, Gold, 2);
         Text($"{s.Hp} / {s.MaxHp} HP     ·     {s.Armour} armour     ·     " + string.Join("     ", s.Hero.Resist.Select(k => k.Key + " " + k.Value + "%")), 64, 116, 1, Sand);
-        Text($"Walk {s.Stats.Walk}%    ·    Attack {s.Stats.Speed}%    ·    Area {s.Stats.Area}%    ·    Pickup {s.Stats.Reach:0.0} tiles    ·    Lifesteal {s.Lifesteal:0.#}%   ({s.Leached} HP)    ·    {s.Amber} amber", 64, 139, 0, Green);
+        Text($"Walk {s.Stats.Walk}%    ·    Attack {s.Stats.Speed}%    ·    Area {s.Stats.Area}%    ·    Pickup {s.Stats.Reach:0.0} tiles    ·    Lifesteal {s.Lifesteal:0.#}%   ({s.Leached} HP)" + Extras(s) + $"    ·    {s.Amber} amber", 64, 139, 0, Green);
         var links = AllLinks();
         for (int j = 0; j < s.Slots.Count; j++)
         {

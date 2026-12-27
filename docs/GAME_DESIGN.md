@@ -21,7 +21,7 @@ Pick a character, inspect their starter and optional mastery, choose a patron or
 | PROPOSED | Split Oak, 15 minutes | One hero, starter weapon, optional profile choices. The first choice in the menu | Alive after 900 s. One unbroken fight is APPROVED (41), its schedule is not. | Zero HP without a rescue ends the run. No rest, no healing between phases, no added weapon power. |
 | PROPOSED | Split Oak, 4 minutes | One hero, starter weapon, optional profile choices | Alive after 240 s. Killing the standard bearer is optional. | Zero HP without a rescue ends the run. |
 | PROPOSED | Four fights | Oak, ford, western road, platform | Four 240 s fights. Rest between fights restores 30% maximum HP. Each cleared fight adds 12% of base weapon power. | Dying before the fourth timer ends loses the attempt. Loose drops and active effects clear at transitions. |
-| PROPOSED | Build trials | Eight prebuilt combinations, B at selection | Use the selected survival duration. Prebuilt gear is retained. | No amber for the grove. Carriers do not add weapons. |
+| PROPOSED | Build trials | Eight prebuilt combinations, B at selection | Use the selected survival duration. Prebuilt gear is retained. | No amber for the grove. The marshal does not add weapons. |
 | PROPOSED | The Last Crossing | C at selection, separate legacy rules and four test loadouts | Hold the ford for 90 s. | See the full [legacy rules](../MonoGame/CLASSIC.md). |
 | PROPOSED | Campaign | Branching world proposal | Final win condition and ending undecided. | Persistent and lost resources beyond the test are undecided. |
 
@@ -152,10 +152,10 @@ Base values precede stage scaling. Every resistance is a percentage. Pace is in 
 | PROPOSED | teutonic.priest | Priest | 110 | 8 | 10 | 5 | 0 | 25 | 5 | 1 | 3.7 | 9 | 2 | undecided |
 | PROPOSED | teutonic.marshal | Marshal | 445 | 45 | 10 | 15 | -10 | 10 | 10 | 3 | 3.7 | 5.5 | 6 | undecided |
 | PROPOSED | teutonic.master | Grand Master | 990 | 50 | 15 | 15 | -15 | 15 | 15 | 3 | 3.7 | 4 | 10 | undecided |
-| PROPOSED | night.wraith | Wraith | 110 | 8 | -15 | 25 | 0 | 20 | 25 | 1 | 3.3 | 8 | 2 | undecided |
-| PROPOSED | night.vele | Vėlė | 81 | 0 | -10 | 25 | 5 | 15 | 20 | 1 | 4.1 | 3.1 | 1 | undecided |
-| PROPOSED | night.kaukas | Kaukas | 76 | 10 | 0 | 10 | 0 | 5 | 15 | 1 | 4.95 | 5 | 1 | undecided |
-| PROPOSED | night.zaltys | Žaltys | 94 | 12 | 5 | -15 | 0 | 10 | 25 | 1 | 5.2 | 5 | 2 | undecided |
+| PROPOSED | night.wraith | Wraith | 110 | 8 | -15 | 25 | 0 | 20 | 25 | 1 | 3.3 | 8 | 4 | undecided |
+| PROPOSED | night.vele | Vėlė | 81 | 0 | -10 | 25 | 5 | 15 | 20 | 1 | 4.1 | 3.1 | 3 | undecided |
+| PROPOSED | night.kaukas | Kaukas | 76 | 10 | 0 | 10 | 0 | 5 | 15 | 1 | 4.95 | 5 | 3 | undecided |
+| PROPOSED | night.zaltys | Žaltys | 94 | 12 | 5 | -15 | 0 | 10 | 25 | 1 | 5.2 | 5 | 4 | undecided |
 | PROPOSED | plague.sheet | The Sheet Keeper | 320 | 10 | -15 | 10 | 5 | 20 | 45 | 2 | 2.9 | 10 | 5 | undecided |
 | PROPOSED | plague.grain | The Grain Widow | 290 | 15 | -10 | 5 | 0 | 15 | 40 | 2 | 2.9 | 10 | 5 | undecided |
 
@@ -211,7 +211,7 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 | Status | Trial variation | Numbers | Action |
 |---|---|---|---|
 | PROPOSED | Ordinary levy | 76% raw multiplier. Up to 4 levy wind-ups at a time, one more every 3 minutes | From 9 tiles each footman heads for his own place around the hero, 2 tiles away. Together they close the circle. |
-| PROPOSED | Weapon carrier | Levy HP ×2.45 before rounding. Split Oak HP 176 Livonian or 206 Teutonic. Pace 5.2, full levy hit. | Larger silhouette with sword and gold marker. Elite drops and a weapon while slots remain. |
+| PROPOSED | Marshal with a weapon | A marshal's own values: HP × (0.55 + 0.2 per minute), blows × (0.65 + 0.05 per minute). At the start about 210 HP Livonian or 245 Teutonic, after ten minutes 980 or 1,135, before the stage scaling. Pace 4.6. The marshals of 4:00 and 7:00 are the same man, unless he is already there. | Sword on his back and gold marker. Elite drops, and a weapon while slots remain. |
 | PROPOSED | Spear | 1.24× approach speed at 4–7 tiles. Holds at 3–3.9 tiles, steps back below 3 | The spear turns into the thrust lane. He keeps you at the point of it. |
 | PROPOSED | Crossbow | Livonian pair at ±0.095 radians and 18 tiles/s. Teutonic single at 21.6 tiles/s. | Two lanes or one quick shot. Ground blocks bolts. Every half second he looks for a place 8–10 tiles away with a clear line, room around him, other soldiers in between and no second bow within 2 tiles. He shoots from there. Kept from it for 1.5 s, he shoots from where he is. Closer than 6 tiles he leaves. |
 | PROPOSED | Shield | Front arc of about 68° to each side. Turns 100° per second. Takes 60% less from the front, Teutonic 70%. 1.55 tiles of shove, 2.3 Teutonic | Arrows and thrusts stop at the shield. Bees, waves, fire and hexes pass. Stagger or ice opens it. He strikes only where he faces, and turns to screen a nearby crossbowman. |
@@ -220,7 +220,7 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 | PROPOSED | Banner | Radius 7. Soldiers of his own order inside it move 25% faster and take half the stagger | Keeps 5.5–7 tiles away while he has followers. Driven soldiers carry a small pennon. |
 | PROPOSED | Priest | Circle of 4.5 tiles, Teutonic 6. It opens in 1 s, then heals twice a second, 3 health each time, Teutonic 2. A broken prayer cannot begin again for 4 s | He kneels as soon as a wounded soldier of his Order is inside, and stays there. Any hit by a weapon breaks the prayer, also stagger and ice. Burning, poison and bleeding do not. Two circles on one soldier do not add up. Without wounded soldiers he uses rebuke. |
 | PROPOSED | Command | 10-tile command radius, 135 ticks of orders, 1.32× ordered movement | Banner, marshal or master can order allies on release. The master has a broad sweep and boss stun rules. |
-| PROPOSED | Night spirits | 20:00–05:00, the last wave before 04:00. The first patrol in the dark and every fourth after it is a wave of spirits alone: 4, and one more per minute. All from one side, at most one wraith at a time | Soldiers’ reinforcements hold back for 6 s. Wraith echoes, vėlė hem, kaukas bound and žaltys lunge. These units leave at dawn in the test. |
+| PROPOSED | Night spirits | 20:00–05:00, the last wave before 04:00. The first patrol in the dark and every fourth after it brings spirits instead of soldiers: 4, and one more every second minute. They come one by one over about 30 s, each from another side (63), at most one wraith at a time | Heavy, not many (60): see [their numbers](#night-spirits-in-numbers--proposed). Soldiers’ reinforcements hold back for 9 s. Wraith echoes, vėlė hem, kaukas bound and žaltys lunge. These units leave at dawn in the test. |
 | PROPOSED | Plague visitors | 3% roll per fight. At most one visit, first eligible patrol from 45 s. | The Sheet Keeper lays a strip. The Grain Widow plants sequential patches. Sickness applies on contact. |
 
 ## 5 · Combat, skills and supports · PROPOSED
@@ -264,7 +264,7 @@ Taken from [balance.json](../MonoGame/Core/Oak/balance.json), where the damage, 
 | **Sutartinė** | wave, area | 60 | spirit | 3 | 32 | 7.5 | All the ring reaches | 0 | Answer after 1 s with 60% damage, from level 2. Crossing rings stun |
 | **Wake Drum** | wave, area, impact | 45 | spirit | 3 | 24 | 7.5 | All the rings reach | 36 | Answer after 1 s with 60% damage, from level 1. Crossing rings stun |
 | **Omens** | hex, area | 58 | spirit | 2.7 | 21 | 10 | 3, the others within 3.8 | 0 | Marks and curses. The next hit within 4 s deals 30 more |
-| **Evil Eye** | hex | 76 | spirit | 1.8 | 42 | 9 | 1 | 0 | Curses and poisons |
+| **Evil Eye** | hex | 76 | spirit | 1.8 | 42 | 9 | 2, the other within 4 | 0 | Curses and poisons |
 | **Aukuras** | zone, area | 32 | fire | 4 | 40 | 10 | All within 3 | 0 | Burns. Fire for 5 s, one hit a second, at most 2 fires |
 
 - *Per second, one enemy* is calculated: no armour, no upgrades, every blow lands. It leaves out poison, burning, impales, marks and Omens' extra 30. Sutartinė, drum: call and answer together. Bees and fire: everything one use can deal in its whole life.
@@ -288,7 +288,7 @@ A hero starts with their own weapon. Each further one takes a slot and needs a w
 | PROPOSED | Sutartinė | song | spirit, crossing | Travel at 4 tiles/s to 7.5 tiles before area modifiers. From level 2 the answer starts at the new position after 1 s. Crossing two voices staggers. |
 | PROPOSED | Wake Drum | drum | spirit, crossing, stun | Two fronts a second apart can cross at level 1. Each adds 36 stagger before other effects. |
 | PROPOSED | Omens | omen | spirit, curse, mark | Mark and curse the strongest foe within 10 tiles and two neighbours. Their next direct hit taken within 4 s deals 30 extra spirit damage once. |
-| PROPOSED | Evil Eye | eye | spirit, curse, poison | Curse and poison the highest-health enemy within 9 tiles. If it dies cursed, pass one curse to two nearby foes once. |
+| PROPOSED | Evil Eye | eye | spirit, curse, poison | Curse and poison the highest-health enemy within 9 tiles and the one nearest to it. If it dies cursed, pass one curse to two nearby foes once. |
 | PROPOSED | Aukuras | altar | fire, burn | Set a fire under the nearest pack for 5 s. Radius 3, hit once per second and burn. Two fires maximum. Overlap refreshes burn. |
 
 ### Vaidilutė · PROPOSED
@@ -522,12 +522,12 @@ Arrows spend bees. Hot wax bursts, poison spreads, and every third genuine poiso
 | Status | Resource or action | Amount or cost | When it applies |
 |---|---|---|---|
 | PROPOSED | Acorn XP | Per-enemy amount in unit table | Collected by proximity or the rake. Spend the current threshold and retain excess. |
-| PROPOSED | Next level | 8 × 1.25^(current level − 1) XP, rounded | Exponential growth is APPROVED (35), the numbers are not. 8, 10, 13, 16, 20, 24, 31, 38, 48, 60, 75, 93 and so on. Level 20 to 21 costs 555. Each level restores 2 HP. |
-| PROPOSED | Amber | 2 from an elite, otherwise 1 from every fifteenth soldier on average (`trial.amberOneIn`) | Heavy Purse adds 4 for an eligible marked elite. Collect to spend. What is left after the run is kept (APPROVED, 49). |
-| PROPOSED | Draft | One of three options | Links are fitted automatically to the named weapon. Run traits last through the road. |
+| PROPOSED | Next level | 7 × 1.35^(current level − 1) XP, rounded | Exponential growth is APPROVED (35), steeper than in playtest 04 too (57), the numbers are not. 7, 9, 13, 17, 23, 31, 42, 57, 77, 104, 141, 190 and so on. Level 20 to 21 costs 2096. In playtest 04 it was 8 and 1.25. Each level restores 2 HP. |
+| PROPOSED | Amber | 2 from an elite, otherwise 1 from every 25th soldier on average (`trial.amberOneIn`) | Heavy Purse adds 4 for an eligible marked elite. Collect to spend. What is left after the run is kept (APPROVED, 49). |
+| PROPOSED | Draft | One of three options | Links are fitted automatically to the named weapon. A card says which other supports it rules out (APPROVED, 58). Upgrades for the hero last through the road. |
 | PROPOSED | Redraw | First free per fight. Then 5 amber, and twice as much for each further one in the same choice: 5, 10, 20 | The draw is refused if the purse is too light. |
-| PROPOSED | Weapon | No amber price. Walk within 1.6 tiles. | Opens a choice of three random weapons the hero does not hold (three is APPROVED, 37). One must be taken, without redraw. Leave the drop on the ground to refuse. With four weapons, carriers and leftover drops give 5 amber. |
-| PROPOSED | Weapon carrier | First at 14 s. Subsequent interval 49–57 s. | Drops one weapon choice while a place is free. The test does not offer normal active-skill drafts. |
+| PROPOSED | Weapon | No amber price. Walk within 1.6 tiles. | Opens a choice of three random weapons the hero does not hold (three is APPROVED, 37). One must be taken, without redraw. Leave the drop on the ground to refuse. With four weapons, a leftover drop gives 5 amber. |
+| PROPOSED | Marshal with a weapon | First at 20 s, then 55 s after he last came, but never while he is still alive (`trial.marshal`) | That he is a strong unit who returns stronger is APPROVED (59), the numbers are not. He drops one weapon choice while a place is free, afterwards 5 amber and 1 more for each time he has come. |
 | PROPOSED | Rest | 30% maximum HP | End an intermediate road fight and continue. |
 | PROPOSED | Linen dressing | One reward choice for 15 HP | Conditional after the first room, once per fight, at up to 65% HP, eligible even levels 14–28. |
 | PROPOSED | Profile | All amber left at the end of a run | Also after a lost or abandoned run. Closing the game during a run loses it. Build trials bring none. |
@@ -539,31 +539,43 @@ Arrows spend bees. Hot wax bursts, poison spreads, and every third genuine poiso
 
 Ten candidate sites are sampled around each of seven landmarks. Nearby or overlapping placements are skipped. The game shuffles the following ten-entry reward bag separately at each landmark before omissions. Break a pot, crate or barrel by moving within 1.24 tiles with sight, or two tiles while dashing. Rewards are hidden until the object breaks.
 
+**On trial (PROPOSED):** every 8 s a new object appears out of sight, if fewer than six stand within 35 tiles. Its content is drawn from the same bag. `trial.boxes` in [balance.json](../MonoGame/Core/Oak/balance.json) holds the numbers, and 0 seconds switches it off. Before, a broken object never came back.
+
 | Status | Contents | Entries per bag | Effect |
 |---|---|---|---|
 | PROPOSED | Amber | 3 | 5 amber. |
 | PROPOSED | Rye bread | 2 | 18 HP before sickness, waits on the ground while health is full. |
 | PROPOSED | Acorns | 1 | 4 XP. |
 | PROPOSED | Empty | 2 | A frustrated shout sends an expanding ripple. Interrupt and daze visible foes for 132 ticks, bosses for 36. |
-| PROPOSED | Velnias’s rake | 2 | The spinning rake draws all acorns toward the hero for 168 ticks. |
+| PROPOSED | Velnias’s rake | 2 | The spinning rake calls all acorns for 6 s. On the screen they start at 2 tiles a second and gain speed up to 16, so one can watch them come (APPROVED, 56, the numbers are not). Those out of sight hurry to the edge first. |
 
-### Run traits · PROPOSED
+### Upgrades for the hero · PROPOSED
 
-| Status | Trait | Effect | Display text | Limit | Cost |
+That a run offers general upgrades beside the supports is APPROVED (64). Which ones, and their numbers, are Claude's choice. They are in `trial.training` of [balance.json](../MonoGame/Core/Oak/balance.json). They belong to the hero and not to a weapon, so the rule that supports ask for a kind of weapon (55) does not touch them. Each level offers one of them beside two supports, or more when fewer supports fit. They last for the whole run and add to the same values from the tree.
+
+| Status | Upgrade | Gives | One rank | Ranks | New in playtest 05 |
 |---|---|---|---|---|---|
-| PROPOSED | Sure footing | +5% walking speed. Dashes travel the usual distance. | Movement | 3 | One draft choice |
-| PROPOSED | Quick hands | +8% attack speed for every weapon. | Attack speed | 3 | One draft choice |
-| PROPOSED | Long reach | +8% area radius and thrust width. | Area of effect | 3 | One draft choice |
-| PROPOSED | Gleaner | +1.2 tiles of pickup reach. Draw in acorns, food and amber. | Pickup range | 3 | One draft choice |
-| PROPOSED | Blood tithe | +0.5% lifesteal on direct hits of any type. Overkill and lingering effects give nothing. | Up to 2 HP per second. | 3 | One draft choice |
-| PROPOSED | Oak marrow | Gain 10 maximum health and restore 10 HP. | Vitality | No explicit cap | One draft choice |
-| PROPOSED | Hone the edge | +6% base power for all weapons. | Damage | No explicit cap | One draft choice |
+| PROPOSED | Hone the edge | Damage | +6% base damage for all weapons. | None | No |
+| PROPOSED | Quick hands | Attack speed | +8% attack speed for every weapon. | 3 | No |
+| PROPOSED | Long reach | Area of effect | +8% area radius and thrust width. | 3 | No |
+| PROPOSED | Keen eye | Critical hits | 5% of your direct hits strike for double damage. | 3 | Yes |
+| PROPOSED | Oak marrow | Maximum health | Gain 10 maximum health and restore 10 HP. | None | No |
+| PROPOSED | Linden honey | Healing over time | Restore 10 HP a minute, a little at a time. Not while you are sick. | 3 | Yes |
+| PROPOSED | Blood tithe | Lifesteal. 1.5 HP per second, from the second rank 2 | +0.5% lifesteal on direct hits of any type. Overkill and lingering effects give nothing. | 2 | No |
+| PROPOSED | Juniper smoke | Protection | Every blow against you does 4% less damage. | 3 | Yes |
+| PROPOSED | Sure footing | Movement speed | +5% walking speed. Dashes travel the usual distance. | 3 | No |
+| PROPOSED | Light heels | Dash | Your dash is ready 0.5 seconds sooner. | 3 | Yes |
+| PROPOSED | Elders’ tales | Experience gain | +10% experience from every acorn. | 3 | Yes |
+| PROPOSED | Amber fisher | Amber gain | +10% amber from everything you pick up. | 3 | Yes |
+| PROPOSED | Gleaner | Pickup range | +1.2 tiles of pickup reach. Draw in acorns, food and amber. | 3 | No |
+
+Extra experience and amber below one whole point are kept for the next find. A double hit is only possible on direct hits, not on burning, poison or fragments. Healing over time pauses during Sickness.
 
 ### Lifesteal · PROPOSED
 
-Every rank grants 0.5% of actual primary damage taken by the victim, irrespective of type. Mitigation and remaining HP matter. With one rank, 200 qualifying damage returns one HP. Two grove ranks and three run ranks can reach 2.5% before the shared rate limit. Direct primary hits, including stings, share the same pool. An altar grants credit only on its first primary hit per target per cast. Damage-over-time ticks, secondary effects, repeated altar damage and overkill grant no credit. Sickness reduces credit by 30%.
+Every rank grants 0.5% of actual primary damage taken by the victim, irrespective of type. Mitigation and remaining HP matter. With one rank, 200 qualifying damage returns one HP. Two grove ranks and two run ranks can reach 2% before the shared rate limit. Direct primary hits, including stings, share the same pool. An altar grants credit only on its first primary hit per target per cast. Damage-over-time ticks, secondary effects, repeated altar damage and overkill grant no credit. Sickness reduces credit by 30%.
 
-Fractions accumulate until a whole HP is available. The limit is two HP in any rolling 60 simulation ticks across the entire character. Hitting full HP, reaching the cap or starting the next room clears excess credit. Hits at full health or at the cap cannot bank a future heal. The pause screen displays the rate and total recovery. The type split remains **UNDECIDED**.
+Fractions accumulate until a whole HP is available. The limit across the entire character is one HP every 40 simulation ticks with one rank, and two in any rolling 60 with more. In a crowd a single rank would otherwise come close to the whole limit. Hitting full HP, reaching the cap or starting the next room clears excess credit. Hits at full health or at the cap cannot bank a future heal. The pause screen displays the rate and total recovery. The type split remains **UNDECIDED**.
 
 ### Patron choice · PROPOSED
 
@@ -591,6 +603,19 @@ At most 40 steps and 3 keystones, paid for with amber (49). The tree is a long-t
 | PROPOSED | 20 | 1,040 | 9,050 | 18 |
 | PROPOSED | 30 | 1,920 | 24,160 | 48 |
 | PROPOSED | 40 | 2,970 | 49,020 | 98 |
+
+**The first full run of the director** (playtest 04, Vaidilutė, seed 6473373): 15:00, level 25, 6,009 slain, 90 hits taken, 6,870 XP, 608 amber, 54 boxes, 771 HP by lifesteal. At 608 amber the whole tree, 49,020, takes about 81 such runs. In playtest 05 the marshal and the new boxes bring more, estimated at 70 and 65, so soldiers drop amber less often: every 25th instead of every 15th. By calculation that keeps a run like this one near 600, and at about 780 with all three ranks of Amber fisher, or 63 runs. The same experience ends at level 20 on the new curve. None of this is measured yet.
+
+**Four recorded runs of the director** (playtest 04, no tree steps, no patron):
+
+| Hero | Time | Level | Slain | Hits taken | Attacks by enemies for each enemy slain | Lifesteal | Level with the same XP in playtest 05 |
+|---|---|---|---|---|---|---|---|
+| Vingaudas | 1:37, lost | 9 | 180 | 17 | 0.51 | 0 | 8 |
+| Krivis | 3:10, lost | 13 | 462 | 28 | 0.31 | 107 HP | 11 |
+| Ragana | 5:54, lost | 16 | 1,058 | 40 | 0.52 | 227 HP | 14 |
+| Vaidilutė | 15:00, won | 25 | 6,009 | 90 | 0.10 | 771 HP | 20 |
+
+Vaidilutė let her enemies strike five times more rarely. Sutartinė, with confusion where rings cross, and the Wake Drum with its stagger hit whole crowds and stop them. Ragana struck one enemy at a time, and the crowd around her grew to 104. The first minutes of playtest 05 were therefore made milder, the later ones not.
 
 A good run is a full 15-minute fight that brings home about 500 amber. In the first check of the long fight a hero who could not be hurt killed 6,039 enemies and held 643 amber at the end. A real player brings home less, because of new offers and missed drops. If it turns out differently, the prices change with it, so that the whole tree stays near 100 good runs.
 
@@ -713,7 +738,7 @@ Masteries belong to a hero and patrons to a run. Both are chosen outside the tre
 | PROPOSED | 57 | Heavy Purse | Notable | Killing a marked elite grants 4 extra amber once per enemy. | Something that marks, such as Omens or Red Thread |
 | PROPOSED | 58 | The Parish Collects | Keystone | Pay for Blood Price with your oldest living minion if available. If none is alive, pay double HP. Both cases grant the usual bonus. | Blood Price |
 | PROPOSED | 59 | The Late Verse | Crossing | The first cursed death each phrase marks the nearest enemy. | Something that curses, such as Omens or Evil Eye |
-| PROPOSED | 70 | Blood tithe | Notable | 0.5% lifesteal on direct hits of every type. Limit 2 HP per second. | — |
+| PROPOSED | 70 | Blood tithe | Notable | 0.5% lifesteal on direct hits of every type. Limit 1.5 HP per second, from the second rank 2. | — |
 | PROPOSED | 71 | Red roots | Notable | +0.5% lifesteal. Overkill, lingering damage and triggered effects give no life. | — |
 
 ### Proposed village and buildings · PROPOSED
@@ -787,7 +812,7 @@ Room multipliers stack with unit base values. Bonus weapon power is measured aga
 
 ### The long fight · PROPOSED
 
-One unbroken fight of 900 s at the Split Oak (decision 41). The numbers are in `trial.long` of [balance.json](../MonoGame/Core/Oak/balance.json). The first 200 s use the arrivals above, without the commander. After that a patrol comes every 9 s, the last one at 884 s. Two nights fall, at 80–260 s and 560–740 s. In the dark every fourth patrol is a wave of spirits alone (48): 5 to 7 of them in the first night, 13 to 15 in the second. The numbers are in `trial.night`. The Linen dressing can be offered once, from 4:00.
+One unbroken fight of 900 s at the Split Oak (decision 41). The numbers are in `trial.long` of [balance.json](../MonoGame/Core/Oak/balance.json). The first 200 s use the arrivals above, without the commander. After that a patrol comes every 9 s, the last one at 884 s. Two nights fall, at 80–260 s and 560–740 s. In the dark every fourth patrol brings spirits instead of soldiers, spread over about 30 s and from all sides (63): 4 to 6 of them in the first night, 8 to 10 in the second. The numbers are in `trial.night`. The Linen dressing can be offered once, from 4:00.
 
 | Status | From | HP × | Enemy hit × | Teutonic draw |
 |---|---|---|---|---|
@@ -805,6 +830,31 @@ One unbroken fight of 900 s at the Split Oak (decision 41). The numbers are in `
 | PROPOSED | 11:30 | Master of Livonia, with three soldiers |
 | PROPOSED | 13:00 | Grand Master, with three soldiers |
 
+### Night spirits in numbers · PROPOSED
+
+That they are heavy is APPROVED (60). The numbers are not. They are in `trial.night` of [balance.json](../MonoGame/Core/Oak/balance.json) and multiply the health and damage in the tables above, before the scaling of the fight.
+
+| Status | Part | Rule | At 1:30 | At 10:00 |
+|---|---|---|---|---|
+| PROPOSED | Health | × 2, and 0.35 more each minute | × 2.5 | × 5.5 |
+| PROPOSED | Damage | × 1.25, and 0.06 more each minute | × 1.35 | × 1.85 |
+| PROPOSED | Stagger | They feel half of it | | |
+| PROPOSED | Number in one haunting | 4, and one more every second minute | 4 | 9 |
+| PROPOSED | Time between two of them | 30 s shared among them, 40% more or less by chance | about 7 s | about 3 s |
+
+A spirit fixes its aim at once, so its warning is drawn during the whole wind-up. The blow then fills exactly the ground it strikes. The edges of the screen darken while a spirit is within 16 tiles.
+
+### Sizes of acorns and amber · PROPOSED
+
+That value can be seen is APPROVED (62). The steps are in `trial.heaps`. The rules do not change, only the picture.
+
+| Status | Picture | Acorn, by experience | Who drops it | Amber, by amount |
+|---|---|---|---|---|
+| PROPOSED | 1 | 1 | Footmen, bowmen, Livonian spearmen | 1 |
+| PROPOSED | 2 | 2–3 | Shields, priests, Teutonic spearmen, knights, vėlė, kaukas | 2–4 |
+| PROPOSED | 3 | 4–7 | Standards, wraith, žaltys, plague, marshals, boxes | 5–9 |
+| PROPOSED | 4 | 8 and more | Masters | 10 and more |
+
 ### The growing crowd · PROPOSED
 
 More enemies with every minute is APPROVED (36). The numbers are not. They are in `trial.crowd` of [balance.json](../MonoGame/Core/Oak/balance.json). **Minute** counts from the start of the run, on the road through all its fights, and starts at 0.
@@ -815,7 +865,7 @@ More enemies with every minute is APPROVED (36). The numbers are not. They are i
 | PROPOSED | Extra soldiers in a patrol | 2 per minute | 0 | 6 | 14 | 30 |
 | PROPOSED | Crowd on the map where both stop growing | 60 + 8 per minute | 60 | 84 | 116 | 180 |
 
-The reinforcement stream begins at 90 ticks. The crowd limit does not apply to commanders, the five base soldiers of a patrol or carriers. Playtest 02 grew only until its fourth minute: groups of 2 to 5, up to 6 or 7 extra soldiers, and a limit of 52 to 85. Its first fight at seed 5001 spawned 601 enemies. In the first check of the new schedule, with a hero who could not be hurt, 672 enemies came in the first fight. In the 15-minute fight 6,103 came, with at most 163 on the map at once.
+The reinforcement stream begins at 90 ticks. The crowd limit does not apply to commanders, the five base soldiers of a patrol or the marshal with a weapon. Playtest 02 grew only until its fourth minute: groups of 2 to 5, up to 6 or 7 extra soldiers, and a limit of 52 to 85. Its first fight at seed 5001 spawned 601 enemies. In the first check of the new schedule, with a hero who could not be hurt, 672 enemies came in the first fight. In the 15-minute fight 6,103 came, with at most 163 on the map at once.
 
 ## 8 · Campaign, bosses and event branches · PROPOSED
 

@@ -13,20 +13,22 @@ public sealed partial class CrossingGame
     record SpriteCell(int[] Rect, int[] Origin);
     record Clip(float Duration, SpriteCell[] Frames);
     record BookFx(Dictionary<string, Clip> Clips);
-    record Prop(int Id, Rectangle From, Rectangle Box, bool Flip, float Shade, float Phase, float Foot) { public float Visibility = 1; }
-    readonly Dictionary<Texture2D, byte[]> opacity = [];
-    static bool Covers(Prop p, Rectangle b, Texture2D sheet, byte[] mask, Vec at)
+    // One plant, stone or landmark. Everything about it is in points of the 1280 × 720 screen, 32 to a tile. Id: its number in the plant sheets, -1 for a landmark.
+    record Prop(string Sheet, int Id, Rectangle From, Rectangle Box, bool Flip, float Shade, float Phase, float Foot) { public float Visibility = 1; }
+    readonly Dictionary<string, byte[]> opacity = [];
+    bool Covers(Prop p, Vec at)
     {
-        if (at.Y >= p.Foot || b.Height < 32) return false;
+        var b = p.Box;
+        if (at.Y >= p.Foot || b.Height < 64) return false;
         int x = Round(at.X), y = Round(at.Y);
-        if (x < b.Left - 4 || x >= b.Right + 4 || y - 25 > b.Bottom || y - 9 < b.Top) return false;
-        int covered = 0;
-        for (int i = -4; i <= 4; i += 4) for (int j = 9; j <= 25; j += 4)
+        if (x < b.Left - 8 || x >= b.Right + 8 || y - 50 > b.Bottom || y - 18 < b.Top) return false;
+        int covered = 0, wide = Picture(p.Sheet).Width; var mask = opacity[p.Sheet];
+        for (int i = -8; i <= 8; i += 8) for (int j = 18; j <= 50; j += 8)
             {
                 if (!b.Contains(x + i, y - j)) continue;
                 int u = (x + i - b.X) * p.From.Width / b.Width, v = (y - j - b.Y) * p.From.Height / b.Height;
                 if (p.Flip) u = p.From.Width - 1 - u;
-                if (mask[(p.From.Y + v) * sheet.Width + p.From.X + u] > 122 && ++covered >= 5) return true;
+                if (mask[(p.From.Y + v) * wide + p.From.X + u] > 122 && ++covered >= 5) return true;
             }
         return false;
     }
@@ -35,20 +37,15 @@ public sealed partial class CrossingGame
     string[] portraitFiles = null!;
     Index atlas = null!; BookFx vfx = null!;
     Texture2D mapTexture = null!;
+    RenderTarget2D field = null!;
     Vec scroll;
     static Rectangle Rect(int[] p) => new(p[0], p[1], p[2], p[3]);
     Texture2D Picture(string key)
     {
         if (!oakArt.TryGetValue(key, out var tex))
         {
-            tex = Read("Oak/" + key + ".png");
-            if (key is "alder" or "timber" or "undergrowth" or "effects-0" or "levies" or "command" or "night" or "plague" || key.StartsWith("Signals/"))
-            {
-                Color[] data = new Color[tex.Width * tex.Height]; tex.GetData(data);
-                for (int j = 0; j < data.Length; j++) if (data[j].A < 255) data[j] = Color.FromNonPremultiplied(data[j].ToVector4());
-                tex.SetData(data);
-                if (key is "alder" or "timber" or "undergrowth") opacity.Add(tex, Array.ConvertAll(data, c => c.A));
-            }
+            using var file = File.OpenRead(Asset("Oak/" + key + ".png"));
+            tex = Texture2D.FromStream(GraphicsDevice, file, DefaultColorProcessors.PremultiplyAlpha);
             oakArt.Add(key, tex);
         }
         return tex;
@@ -59,9 +56,9 @@ public sealed partial class CrossingGame
         atlas = Load<Index>("atlas"); vfx = Load<BookFx>("effects");
         figures = Load<FigureBook>("figures");
         portraitFiles = Directory.GetFiles(Asset("Oak"), "??-*.png").OrderBy(f => f).Select(f => Path.GetFileNameWithoutExtension(f)).ToArray();
-        foreach (var k in new[] { "seals", "floor", "alder", "timber", "undergrowth", "effects-0" }) Picture(k);
+        foreach (var k in new[] { "seals", "alder", "timber", "undergrowth", "effects-0" }) Picture(k);
         // Read now, so that no enemy makes the fight stutter when he first appears.
-        foreach (var folder in new[] { "Figures", "Signals", "Icons", "Patrons" }) if (Directory.Exists(Asset("Oak/" + folder)))
+        foreach (var folder in new[] { "Figures", "Signals", "Icons", "Patrons", "Finds", "Effects", "Map" }) if (Directory.Exists(Asset("Oak/" + folder)))
             foreach (var f in Directory.GetFiles(Asset("Oak/" + folder), "*.png")) Picture(folder + "/" + Path.GetFileNameWithoutExtension(f));
         mapTexture = new(GraphicsDevice, Map.Width, Map.Height);
         mapTexture.SetData(Map.Tiles.SelectMany(row => row.Select(c => c switch
@@ -73,15 +70,11 @@ public sealed partial class CrossingGame
             '5' => new Color(54, 48, 36),
             _ => new Color(99, 93, 68)
         })).ToArray());
-        foreach (var p in Map.Sprites)
-        {
-            int id = (int)p[0]; var a = Map.Boxes[id]; int w = Round(16 * p[3]), h = Round(w * a[3] / a[2]); bool flip = p[4] > 0;
-            forest.Add(new(id, new((int)a[0] + id % 3 * 512, (int)a[1] + id % 6 / 3 * 512, (int)a[2], (int)a[3]),
-                new(Round(p[1] * 16 - w * (flip ? 1 - a[4] : a[4])), Round(p[2] * 16 - h * a[5]), w, h), flip, p[5], forest.Count * 2.39f, p[2] * 16));
-        }
+        field = new(GraphicsDevice, 1280, 720);
+        land = Load<Land>("Map/map"); Settle();
         oakLoaded = true; Recall();
     }
-    void UnloadOak() { foreach (var texture in oakArt.Values) texture.Dispose(); mapTexture?.Dispose(); }
+    void UnloadOak() { foreach (var texture in oakArt.Values) texture.Dispose(); mapTexture?.Dispose(); field?.Dispose(); }
     Vec Screen(Vec p) => p * 16 - scroll;
     static float Sin(float v) => MathF.Sin(v);
     static float Cos(float v) => MathF.Cos(v);
@@ -105,6 +98,8 @@ public sealed partial class CrossingGame
             flyAt = t + ambience.Next(845, 2260) + (s.Night ? 760 : 0);
         }
         flock.RemoveAll(q => t - q.Start > 900);
+        steps.RemoveAll(q => t - q.Start >= 80 || t < q.Start);
+        if (s.Moving && t % 18 == 0 && Terrain.Water(s.P)) steps.Add((s.P, t));
         if (t >= watchAt)
         {
             watchAt = t + 290;
@@ -118,44 +113,14 @@ public sealed partial class CrossingGame
             }
         }
     }
+    // How near the spirits are, 0 to 1. The edges of the screen close in with them.
+    float dread;
     void Woodlands(Run s)
     {
-        scroll = new Vec(MathF.Round(camera.X), MathF.Round(camera.Y)); var view = new Rectangle((int)scroll.X, (int)scroll.Y, 640, 360);
-        batch.Draw(Picture("floor"), new Rectangle(0, 0, 640, 360), view, Color.White);
-        nearby.Clear();
-        foreach (var p in forest) if (p.Box.Intersects(view))
-            {
-                nearby.Add(p);
-                var b = p.Box; int w = b.Width;
-                batch.Draw(halo, new Rectangle(b.X - view.X - w / 3, b.Y - view.Y + b.Height * 8 / 10, w * 2, w / 3), new Color(4, 12, 15) * .64f);
-            }
-        batch.End(); batch.Begin(samplerState: SamplerState.LinearClamp);
-        Verge(view);
-        int tick = s.Tick / 5 * 5;
-        float t = tick / 60f;
-        foreach (var p in nearby)
-        {
-            var b = p.Box; b.Offset(-view.X, -view.Y);
-            var tex = Picture(p.Id < 6 ? "alder" : p.Id < 12 ? "timber" : "undergrowth");
-            var mask = opacity[tex];
-            bool hide = Covers(p, p.Box, tex, mask, s.P * 16);
-            float target = hide ? .58f : 1;
-            if (!hide && b.Height > 40)
-                foreach (var e in s.Mobs) if (Covers(p, p.Box, tex, mask, e.P * 16)) { target = .80f; break; }
-            if (!pausedOak && s.Mode == State.Fight) p.Visibility += (target - p.Visibility) * .16f;
-            var tint = Color.White * (p.Shade * p.Visibility);
-            var flip = p.Flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-            float sway = p.Id <= 4 ? .012f * Sin(t * 1.65f + p.Phase) + .009f * Sin(t * .77f) : 0;
-            var center = new Vector2(p.From.Width * .5f, p.From.Height * .94f);
-            b.Offset(b.Width / 2, Round(.94 * b.Height));
-            batch.Draw(tex, b, p.From, tint, sway, center, flip, 0);
-            if (p.Id == 0)
-            {
-                for (int j = 0; j < 20; j++) for (int k = 0; k < 2; k++)
-                        Box(b.X + 37 + k * 5 + Round(Sin(t * 3 - j * .17f + k) * j * .13f), b.Y - 74 + j, 2, 1, (k == 0 ? Wine : Sand) * p.Visibility);
-            }
-        }
-        batch.End(); Begin();
+        scroll = new Vec(MathF.Round(camera.X), MathF.Round(camera.Y));
+        Grounds(s);
+        int tick = s.Tick / 5 * 5; float t = tick / 60f;
+        batch.End(); BeginDoubled();
         // Silhouettes sit below the weather, fog and dusk colour pass.
         if (watchEnd > tick)
         {
@@ -181,8 +146,11 @@ public sealed partial class CrossingGame
             int u = (int)(i * 137 - scroll.X * .95f + t * 6 + 3200 * 10) % 910 - 183, v = (int)(i * 131 - scroll.Y * .96f + 3000) % 420 - 36;
             batch.Draw(halo, new Rectangle(u - 147, v - 27, 300, 46), Ice * (.08f + .09f * dark));
         }
-        foreach (var f in Map.Fires)
+        batch.End(); Begin(); Fires(s); batch.End(); BeginDoubled();
+        // A fire without a drawing of its own.
+        for (int n = 0; n < Map.Fires.Length; n++)
         {
+            var f = Map.Fires[n]; if (land.Fires.Any(a => a.Replaces == n && Sheet("Map/" + a.File) != null)) continue;
             var p = Screen(new(f[0], f[1])); if (p.X < -40 || p.X > 680 || p.Y < -40 || p.Y > 440) continue;
             float m = f[2];
             Glow(p, 33 * m, new Color(244, 108, 39) * (.30f + .04f * Sin(t * 18)));
@@ -209,33 +177,7 @@ public sealed partial class CrossingGame
                 float a = inspect ? .75f : Math.Max(0, 1 - Dist(pos, s.Contact) / 3) * (1 - (s.Tick - s.Wall) / 45f);
                 if (a > 0) Line(at, Screen(new(m[2], m[3])), (m[4] == 2 ? Ice : Gold) * a);
             }
-    }
-    void Verge(Rectangle view)
-    {
-        // The contour normal always points into the solid side. Offset and vary the brush
-        // inside that line so the profile follows collisions without outlining a tile grid.
-        foreach (var m in Map.Rims)
-        {
-            var a = new Vec(m[0] * 16 - view.X, m[1] * 16 - view.Y);
-            if (a.X < -24 || a.Y < -24 || a.X > 664 || a.Y > 394) continue;
-            var d = new Vec(m[2] - m[0], m[3] - m[1]); var n = Unit(Skuodas.Run.Cross(d));
-            int seed = (int)(m[0] * 83 + m[1] * 491);
-            if (m[4] == 2)
-            {
-                if (seed % 4 == 0) Line(a + n * 3, a + d * 9 + n * 3, Ice * .35f);
-                continue;
-            }
-            bool wood = m[4] == 1;
-            var at = a + 8 * d + n * ((wood ? 4 : 6) + seed % 4);
-            var tex = Picture("undergrowth");
-            int id = wood ? (seed % 10) switch { 0 => 16, 1 or 2 => 14, 3 => 12, _ => 17 } : seed % 4 == 0 ? 14 : seed % 3 == 0 ? 15 : 17;
-            int width = wood ? 19 + seed % 18 : 10 + seed % 8;
-            var src = Map.Boxes[id];
-            var dest = new Rectangle((int)at.X - width / 2, (int)at.Y - width / 2, width, width * 2 / 3);
-            var crop = new Rectangle((int)src[0] + id % 3 * 512, (int)src[1] + id % 6 / 3 * 512, (int)src[2], (int)src[3]);
-            batch.Draw(halo, new Rectangle(dest.X - 3, dest.Y + width / 4, width + 6, width / 2), Ink * .6f);
-            batch.Draw(tex, dest, crop, new Color(175, 177, 154) * (wood ? .95f : .85f), 0, Vector2.Zero, seed % 2 == 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
-        }
+        batch.End(); Begin();
     }
     void Weather(Run s)
     {
@@ -252,6 +194,8 @@ public sealed partial class CrossingGame
             }
         }
         batch.Draw(vignette, Vector2.Zero, Color.White);
+        if (!pausedOak && s.Mode == State.Fight) dread += ((s.Mobs.Any(e => e.Alive && e.D.Faction == "night" && Dist(e.P, s.P) < 16) ? 1 : 0) - dread) * .03f;
+        if (dread > .02f) batch.Draw(vignette, Vector2.Zero, Color.White * (dread * .85f));
         if (s.Hurt > s.Tick) Box(0, 0, 640, 360, Red * ((s.Hurt - s.Tick) * .013f));
     }
 }

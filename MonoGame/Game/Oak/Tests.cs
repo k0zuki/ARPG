@@ -68,6 +68,67 @@ public sealed partial class CrossingGame
         s.Areas.Add(new("plague", sheet - new Vec(3.2f, 0), .85f, s.Tick - 20, 240) { End = sheet + new Vec(3.2f, 0) });
         s.Slots.Add(new("omen") { Cast = s.Tick - 2, Aim = Vec.UnitX });
     }
+    // Spirits as they warn and as they strike, enemies behind the trees nearby, and every size of acorn and amber.
+    void Dread(bool strike)
+    {
+        pick = 0; span = 2; examples = false; seed = 5001; StartOak(true);
+        var s = oak!; s.Tick = 100 * 60; dread = 1;
+        string[] kinds = ["wraith", "vele", "kaukas", "zaltys"];
+        for (int i = 0; i < 4; i++)
+        {
+            var e = s.Spawn(B.Enemies.Single(d => d.Id == "night." + kinds[i]), s.P + new Vec(i * 7 - 12, -5));
+            e.Face = Vec.UnitY; e.Aim = e.P + e.Face * (i == 0 ? 4 : Skuodas.Run.Reach(kinds[i]));
+            if (strike) s.Show("spirit-" + kinds[i], i is 0 or 2 ? e.Aim : e.P, 24, Angle(e.Face), end: i == 3 ? e.Aim : null); else e.Wind = s.Tick + 30;
+        }
+        if (strike) s.Tick += 10;
+        foreach (var p in forest.Where(p => p.Box.Height >= 48 && Dist(new(p.Box.Center.X / 16f, p.Foot / 16), s.P) < 18))
+            s.Spawn(B.Enemies[1], new(p.Box.Center.X / 16f, p.Foot / 16 - .6f)).Face = Vec.UnitX;
+        int[] sizes = [1, 2, 5, 10];
+        for (int i = 0; i < 4; i++) foreach (var (kind, y) in new[] { ("acorn", 3), ("amber", 5) }) s.Drops.Add(new(kind, s.P + new Vec(i * 2 - 3, y), sizes[i], s.Tick - 60));
+    }
+    // Every effect at once, laid out in rows, at the middle of its life. Nothing here is played.
+    void Gallery(string[] ids, int hero, params string[] links)
+    {
+        pick = hero; span = 2; examples = false; seed = 5001; StartOak(true);
+        var s = oak!; s.Tick = 900; s.Slots[0].Links.AddRange(links); s.Slots[0].Cast = -100;
+        for (int i = 0; i < ids.Length; i++)
+        {
+            var at = s.P + new Vec(i % 7 * 5.4f - 16, i / 7 * 4.6f - 5.5f); string id = ids[i];
+            s.Show(id, at, 30, end: id is "arc" or "dart" or "shard" or "copy" ? at + new Vec(4, 1) : null);
+        }
+        s.Tick += 9;
+    }
+    void Conditions()
+    {
+        Parade(false); var s = oak!; int i = 0;
+        foreach (var e in s.Mobs)
+        {
+            int until = s.Tick + 40; e.Moving = false;
+            switch (i++ % 9)
+            {
+                case 0: e.Mark = e.Curse = e.Burn = until; break;
+                case 1: e.Poison.Add(until); e.Bleed = until; break;
+                case 2: e.Ice = until; break;
+                case 3: e.Pin = until; e.Shock = until; break;
+                case 4: e.Stunned = until; e.Charges = 2; break;
+                case 5: e.Impale = 2; e.Slow = until; break;
+                case 6: e.Confuse = until; e.Wet = until; break;
+                case 7: e.Armour = 0; e.Charges = 3; break;
+                case 8: e.Mark = e.Curse = e.Burn = e.Shock = e.Wet = e.Slow = until; break;
+            }
+        }
+        var cast = new Cast(s.Slots[0], 1, s.P, 1); var song = new Cast(new Slot("song"), 2, s.P, 1);
+        s.Waves.Add(new(s.P, song, 0, 9, 4, 1) { R = 5 }); s.Waves.Add(new(s.P, song, 1, 9, 4, 1) { R = 7 }); s.Waves.Add(new(s.P, song, -1, 9, 4, 1) { R = 3 });
+        s.Waves.Add(new(s.P + new Vec(12, 0), new Cast(new Slot("drum"), 3, s.P, 1), 0, 9, 4, 1) { R = 5 });
+        s.Areas.Add(new("wet", s.P + new Vec(-14, 6), 3, s.Tick - 30, 200)); s.Areas.Add(new("altar", s.P + new Vec(-7, 7), 3, s.Tick - 30, 200)); s.Areas.Add(new("coals", s.P + new Vec(8, 7), 2, s.Tick - 30, 200));
+        s.Areas.Add(new("nightmare", s.P + new Vec(14, 6), 1.45f, s.Tick - 40, 80));
+    }
+    // A place on the map at an hour of the day.
+    void Visit(int site, int second)
+    {
+        pick = 1; span = 2; examples = false; seed = 5001; StartOak(true);
+        var s = oak!; s.Tick = second * 60; s.P = s.Nav.Reachable(Pos(site) + new Vec(0, 3)); Jump();
+    }
     void OakSnapshot()
     {
         void Sim(int hero, int until, bool protect = true, int demo = -1)
@@ -114,6 +175,18 @@ public sealed partial class CrossingGame
             case 27: Parade(true); break;
             case 28: Moments(); break;
             case 29: Moments(); oak!.Tick += 400; rescued = oak.Tick - 20; break;
+            case 30: Dread(false); break;
+            case 31: Dread(true); break;
+            case 32: Gallery(["hammer", "sweep", "spear", "fork", "omen", "eye", "splash", "hit-iron", "hit-bolt", "hit-frost", "hit-fire", "hit-eye", "hit-song", "hit-drum", "hit-bone", "hit-bow", "hit-honey", "hit-water", "dust", "critical", "chip"], 1); break;
+            case 33: Gallery(["lightning", "discharge", "bell", "last-word", "rain", "wax", "tithe", "lifting", "knot", "darnumas", "discord", "store", "banked-hit", "price", "shade", "arc", "shard", "copy", "dart", "steam", "shatter", "break", "speed", "hammer-after"], 1, "bolt"); break;
+            case 34: Conditions(); break;
+            case 35: Visit(1, 10); break;
+            case 36: Visit(2, 50); break;
+            case 37: Visit(3, 10); break;
+            case 38: Visit(4, 130); break;
+            case 39: Visit(5, 10); break;
+            case 40: Visit(6, 165); break;
+            case 41: Visit(0, 40); break;
             case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }

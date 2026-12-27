@@ -7,7 +7,10 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     public readonly Fighter D = kind;
     public string Role => D.Role;
     public bool Boss => Role == "master";
+    // The marshal who carries a weapon.
     public bool Bearer;
+    // The share of his own blow that he strikes with. Not 1 for that marshal and for spirits.
+    public double Might = 1;
     public bool Elite => Bearer || Role is "master" or "knight" or "marshal" or "banner" || D.Faction == "plague";
     public bool Alive => Hp > 0;
     public readonly int Id = id, Max = hp, Born = born;
@@ -122,7 +125,7 @@ public sealed partial class Run
         Tick = WaveIndex = Dash = Safe = Slow = Sick = Nightmare = Hurt = Shield = ShieldUntil = LapKills = DashEnd = 0;
         firstWave = firstArc = firstCurse = bread = 0; lastHeal = -60; nextBee = 120; Wall = -60; CastTick = -100; Hp90 = Hp180 = 0;
         Shuffled = Dressing = Moving = false; priorAnswer = null; bank = null; Momentum = 0;
-        SiteIndex = new[] { 0, 2, 1, 4 }[Room]; P = Pos(SiteIndex); Nav.Fill(P); Scatter(); nextPush = 90; nextBearer = 14 * 60;
+        SiteIndex = new[] { 0, 2, 1, 4 }[Room]; P = Pos(SiteIndex); Nav.Fill(P); Scatter(); nextPush = 90; haunts = came = 0; nextBearer = T.Marshal.First * 60;
         foreach (var s in Slots) { s.Due = 20; s.Previous = null; s.Count = 0; s.Cast = -100; }
         deck = new(Seed + Room * 5189); visit = deck.NextDouble() < T.Encounters.PlagueChance && !Long;
         if (God == "devil" && Room == 0 && !Showcase) rollExtra = 2;
@@ -140,6 +143,8 @@ public sealed partial class Run
         int n = Math.Min(MaxHp - Hp, Round(v * (Tick < Sick && !full ? .7 : 1)));
         Hp += n; if (Hp == MaxHp) credit = 0; HealTotal += n;
         if (n > 0) Show("heal", P, 45, text: "+" + n);
+        // Lifesteal heals by one or two points, far too often to be heard. Bread has its own sound.
+        if (n >= 5 && !Sounds.Contains("bread")) Cue("heal");
     }
     public bool CanEat => God == "earth" && !OfferedBread && bread == 0;
     public void Eat()
@@ -151,7 +156,7 @@ public sealed partial class Run
     {
         if (Tick < Safe || Mode != State.Fight) return;
         var a = source.D.Attack;
-        int n = Packet(raw, type ?? a.Type, Hero, Armour, Stage.Hit * (1 - Ward / 100d) * (source.Role == "levy" && !source.Bearer ? .76 : 1) * (N("17") && Mobs.Any(e => e.Alive && e.Stunned > Tick && Dist(e.P, P) <= 2) ? .90 : 1));
+        int n = Packet(raw, type ?? a.Type, Hero, Armour, Stage.Hit * (1 - Ward / 100d) * source.Might * (source.Role == "levy" ? .76 : 1) * (N("17") && Mobs.Any(e => e.Alive && e.Stunned > Tick && Dist(e.P, P) <= 2) ? .90 : 1));
         if (Shield > 0) { int spent = Math.Min(n, Shield); Shield -= spent; n -= spent; }
         Hp = Math.Max(0, Hp - n); Safe = Tick + Frames(R.HitGrace); Hits++; Hurt = Tick + 13;
         LastSource = source.D.Id;
@@ -173,7 +178,7 @@ public sealed partial class Run
         if (a.EchoRaw > 0 && Tick >= Nightmare)
         {
             Nightmare = Tick + Frames(a.MarkSeconds);
-            void Echo() { Areas.Add(new("nightmare", P, 1.45f, Tick, 68, owner: source) { Next = Tick + 66 }); }
+            void Echo() { Areas.Add(new("nightmare", P, 1.45f, Tick, 80, owner: source) { Next = Tick + 66 }); }
             Echo(); Later(120, Echo);
         }
         if (a.Sickness && Tick >= Sick)
@@ -182,7 +187,7 @@ public sealed partial class Run
             foreach (int delay in new[] { 120, 240, 360 }) Later(delay, () => { if (Sick == end) Hp = Math.Max(1, Hp - Math.Max(1, Round(MaxHp * .01))); });
         }
     }
-    void Lose(Soldier e) { Hp = 0; Mode = State.Lost; Result = e.D.Name + "  /  " + e.D.Attack.Name; Source = Roles[e.Role].Answer; }
+    void Lose(Soldier e) { Hp = 0; Mode = State.Lost; Cue("defeat"); Result = e.D.Name + "  /  " + e.D.Attack.Name; Source = Roles[e.Role].Answer; }
     void WalkStep(Vector2 move, bool dodge)
     {
         Moving = move.LengthSquared() > .025;
@@ -206,7 +211,7 @@ public sealed partial class Run
         if (Mode != State.Fight) return;
         Tick++; Sounds.Clear(); Fx.RemoveAll(f => f.Start + f.Life <= Tick);
         if (ShieldUntil <= Tick) Shield = 0;
-        WalkStep(move, dash); Gather(); Pressure();
+        WalkStep(move, dash); Regrow(); Gather(); Pressure();
         if (WaveIndex < Arrivals.Length && Tick >= Arrivals[WaveIndex] * 60) { Nav.Fill(P); Patrol(Arrivals[WaveIndex++]); }
         if (Rain && Tick / 60 % 112 == 48 && Tick % 60 == 12) Cue("thunder");
         while (events.TryPeek(out _, out var at) && at.Item1 <= Tick && Mode == State.Fight) events.Dequeue()();
@@ -224,7 +229,7 @@ public sealed partial class Run
         Peak = Math.Max(Peak, Mobs.Count);
         if (Tick == 5400) Hp90 = Hp; if (Tick == 10800) Hp180 = Hp;
         if (Mode != State.Fight) return;
-        if (Tick >= Limit) { Mode = Route && Room < 3 ? State.Rest : State.Won; return; }
+        if (Tick >= Limit) { Mode = Route && Room < 3 ? State.Rest : State.Won; if (Mode == State.Won) Cue("victory"); return; }
         if (finds > 0) { finds--; Arm(); return; }
         if (rollExtra > 0) { rollExtra--; Deal(); return; }
         LevelUp();

@@ -6,7 +6,7 @@ Arsenal and balance data. The field guide shares a rank illustration between
 the two orders. Their combat sprites have separate liveries. Ambience and
 combat samples are synthesized by the project tools.
 
-The ferry illustration in Assets/Ferry.png was supplied in the VELNIO-NESTI-Production archive. Rights to that artwork remain with the rights holder. The character and terrain sprites and temporary sound cues were built for this trial. The trial uses a bitmap atlas of Noto Sans and Noto Serif. The font licence is alongside the atlas in Assets/Noto-LICENSE.txt.
+The ferry illustration in Assets/Ferry.png was supplied in the VELNIO-NESTI-Production archive. Rights to that artwork remain with the rights holder. The character and terrain sprites and sound effects were built for this trial. The sounds are calculated by Tools/sound.py and Tools/sounds.py and contain no recordings. The trial uses a bitmap atlas of Noto Sans and Noto Serif. The font licence is alongside the atlas in Assets/Noto-LICENSE.txt.
 
 Libraries supplied with the desktop builds
 

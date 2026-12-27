@@ -31,7 +31,7 @@ It is played in English, with Lithuanian names and letters. ✔
 | **The road** | Four fights of 4 minutes, with rests | Survive all four |
 | **Build trials** | As above | Try eight prepared builds. No lasting reward |
 
-The long fight is the next playtest. ✔ It is in playtest 04. Nobody has played it yet.
+The long fight is the next playtest. ✔ It is in the game since playtest 04, and the director has played it to the end once.
 
 1. Choose a hero, and perhaps a patron god. ✔ The choice of patron is easy to see. ◇ the details
 2. Fight, collect acorns and choose one of three gifts at each level. ◇ Each level needs much more experience than the last. ✔
@@ -126,7 +126,7 @@ Pixel-style figures in the fight, realistic illustrations with a comic influence
 | Enemies | All ranks of four factions, few poses | The same |
 | Weapons, supports, effects | Complete for today's 12 and 42 | Final look |
 | Maps | 1 forest | Other regions |
-| Sound | Temporary voices, effects and ambience | Real singing, music, voices |
+| Sound | 42 sound effects chosen by the director. Temporary voices and ambience | Real singing, music, voices |
 
 ## 11. Next to other games
 

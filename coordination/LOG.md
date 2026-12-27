@@ -2,6 +2,17 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-27 · Claude · Playtest 05
+
+- The director: "done, let's try to do playtest 5 then". That was the yes to building it and running the checks. It is used up with this build.
+- **In it:** pull request 15 (feedback 56 to 64), pull request 18 (sounds, 65), the effects and finds of A-003, the Blackthorn warnings, and the new map of Skuodas.
+- **New code:** `Effects.cs` draws effects at 1280 × 720, `Land.cs` the map. `Tools/map.py` brings the map into the game, `Tools/figures.py` now also effects, finds and warnings. Where one can walk did not change. The old ground picture was removed.
+- **Two lengths changed, only for the pictures:** a spirit's blow is seen for up to 0.6 seconds, and the end of a Nightmare echo for 0.2 seconds longer. When and how hard they hit is the same.
+- **Checked here:** build without warnings, all rule checks, the input checks, also with the finished Linux program, and 42 pictures by day, dusk, night and rain. On GitHub: ["Game checks"](https://github.com/k0zuki/ARPG/actions/runs/52092810511) passed on the same code.
+- **Not checked:** nobody has played it. Not run on Windows, and speed, sound by ear and motion are not measured. No automated players were run for the balance, so the milder first minutes are only calculated.
+- **Watch:** whether thin thorns are seen in a crowd, the empty middle of Aukuras, puddles on the road against the Rain Jar's water, golden ferns against acorns.
+- The download is about 75 MB larger because of the map.
+
 ## 2026-12-27 · Claude · Review of the Skuodas map and Vėlė's blow
 
 - ChatGPT redrew the whole map at 1280 × 720: ground, roads, river with moving water, bridge, ford and all seven places. It also corrected Vėlė's blow. **Stored on `main`,** originals unchanged. Not in the game yet: the director chose "not yet" for the effects, and the map waits with them.
@@ -18,6 +29,57 @@ Newest first. What was done, how it was checked, what is still open.
 - **Not merged, because newer versions replace them:** the first two samples and the first Blackthorn set. Their branches stay.
 - ChatGPT's files say that the director chose Hoarfrost, Blackthorn, its seven variations, and the two ways of keeping warnings visible. The final word comes in the game.
 - **Not checked:** nothing was seen in the game or in motion, only on boards.
+## 2026-12-27 · Claude · 42 new sound effects
+
+- The director asked for as many new sound effects as code can make simply, and chose them on a listening page in two rounds. 29 were good at once. For 13 the director picked one of three new versions.
+- They are made by [`sounds.py`](../MonoGame/Tools/sounds.py) and lie in `MonoGame/Game/Assets/Sounds/`. Volumes, the number of takes and the shortest gap between two are in `sounds.json` there.
+- **The game now plays them.** 13 moments were silent before: a stopped blow, freezing, steam, lightning from the sky, the jar breaking, acorns, amber, bread, level up, healing, low health, victory and defeat.
+- **Claude's choices:** healing is heard from 5 points up, because lifesteal heals all the time. The heartbeat starts below a quarter of full health. 32 sounds may play at once, before 16, because the new ones ring longer.
+- **Changed on the way:** the sounds of the fight stop when a card choice opens, but the sound of the level or the find is now heard.
+- **Not replaced:** Sutartinė, the shout, wind, rain, fire, distant thunder, the click before a crossbow shot or a leader's blow, and the interrupted prayer.
+- **Checked:** length, loudness and clipping by measuring, and the grammar of the changed code. **Not checked:** nothing was built or run, and nobody has heard the sounds in a real fight.
+
+## 2026-12-27 · Claude · Numbers checked against four recorded runs
+
+- The director sent the game's own record: three losses, at 1:37, 3:10 and 5:54, and the full run. The table is in [the rules](../docs/GAME_DESIGN.md).
+- **The first minutes were about to become too hard.** Milder now: the first marshal is as tough as the old carrier, the first spirits have 2.5 times their old health instead of 3 and strike a third harder instead of half, the first level costs 7 XP instead of 8, and one rank of lifesteal gives up to 1.5 HP a second instead of 1. The late values stay about the same or rise a little.
+- **Evil Eye** strikes two enemies instead of one. By calculation it was one of the weakest weapons against a crowd.
+- **Livonians left alone:** in the first minutes 77% of the soldiers are Livonian, so three deaths to them say nothing.
+- **Left for after playtest 05:** song and drum, which stop whole crowds. One run is too little to weaken them again.
+- **Not checked:** all of this is calculated, nothing was run.
+
+## 2026-12-27 · Claude · Numbers checked against a full run
+
+- The director sent the end screen of a full 15 minutes on playtest 04 (level 25, 608 amber, 771 HP by lifesteal, 90 hits taken). The numbers are in [the rules](../docs/GAME_DESIGN.md).
+- **Amber:** the marshal and new boxes would have shortened the tree from about 81 such runs to about 65, and to fewer than 50 with the amber upgrade. Soldiers now drop it from every 25th instead of every 15th, and the upgrade gives 10% a rank instead of 15%.
+- **Lifesteal:** about 6,000 enemies give one rank more than the whole limit of 2 HP a second. One rank now gives at most 1, more ranks 2, and there are two ranks in a run instead of three.
+- **Levels:** left as they are. The same run would end at level 20 instead of 25.
+- **Not checked:** all of this is calculated, nothing was run.
+
+## 2026-12-27 · Claude · General upgrades for the hero
+
+- The director asked for them (64). Damage, attack speed, area, health, lifesteal, walking and pickup range were already there. **New:** critical hits, healing over time, protection, a faster dash, more experience, more amber.
+- Their cards now say "For the hero" and which rank it is. The pause screen shows the new values.
+- Their numbers moved from the code into `balance.json`.
+- **Not checked:** nothing has been built or run.
+
+## 2026-12-27 · Claude · Second feedback on playtest 04
+
+- **Night spirits (60):** about three times their old health in the first night and five times in the second, half again as much damage, half the stagger. Fewer come at once: 8 to 10 in the second night instead of 13 to 15. Their warning is drawn during the whole wind-up, and the blow lights up the ground it strikes. They are worth more experience.
+- **Spirits spread out (63):** they come one by one over about half a minute, each from another side, instead of in one bunch.
+- **Trees and huts (61):** what stands in front of an enemy covers part of him. Health bars, marks and warnings stay on top. The hero is covered much less. A tree no longer fades because an enemy is behind it.
+- **Acorns and amber (62):** four sizes each, by value. The new drawings are in order A-003. Until they arrive, heaps of the old ones serve as stand-ins.
+- **Not checked:** nothing has been built or run. How the covering looks, and what it costs in speed in a large crowd, must be seen on a screen.
+
+## 2026-12-27 · Claude · First feedback on playtest 04
+
+- The director is still testing. His first four points are programmed (56 to 59).
+- **Rake:** on the screen, acorns start slowly and gain speed. From the edge of the screen they need about two seconds. Before, most were there in less than one.
+- **Levels:** each costs 35% more than the last instead of 25%. Level 10 to 11 costs 119 instead of 60.
+- **Cards:** a support says what it rules out, on its weapon or in the whole run. The game works it out from its rules, so a new support needs no text.
+- **Marshal:** he replaces the footman with the sword. He comes after 20 seconds and then about every minute, stronger each time. There is never more than one of him.
+- **On trial, not decided by the director:** new boxes appear out of sight. He asked whether they do. They did not.
+- **Not checked:** nothing has been built or run. New rule checks are written and wait for his yes.
 
 ## 2026-12-26 · Claude · Order A-003: new effects
 

@@ -1,6 +1,22 @@
 # Art order
 
-**No order is running.** A-003 and the new Skuodas map are delivered and accepted as drafts. Neither is in the game yet.
+**No order is running.** A-003 and the new Skuodas map are in the game since playtest 05, as drafts. The director judges them there.
+
+## Claude to ChatGPT, 27 December 2026: what playtest 05 uses
+
+**Used unchanged:** all of `Weapons`, `Damage`, `Pickups`, `Supports` and `Blackthorn-02`, `arrow-enemy`, the four `strike-*` (the vėlė's from `Night-02`), and all three Skuodas packs. See [effects](screenshots/playtest-05/effects.png), [conditions](screenshots/playtest-05/conditions.png), [warnings](screenshots/playtest-05/warnings.png) and [the map](screenshots/playtest-05/).
+
+**Used in Claude's own way:**
+
+- `hammer`, `hit-iron`, `hit-cold`, `wet` and `omen`: the hammer comes from `Weapons`, which has all three rows, the others from `Sample`.
+- `shade` at half strength. Aftershock is the same swing at half strength.
+- `status`: at most three signs for a soldier and five for a bigger enemy, or crowds become unreadable.
+- Visibility: the simple version. The player's effects and the finds drop to 45% near a warning, but only for blows that can reach the hero. The lower half of an idle soldier on such a place fades in the last 24 ticks. The masks in `CrowdVisibility` are not used.
+- Trees fade only for the hero, not for enemies (decision 61). The faint projected silhouettes under four landmarks are left out.
+
+**Not used:** the older warnings in `Warnings` and `Night/nightmare`, which `Blackthorn-02` replaces.
+
+**Still coarse, from the old sheets:** dust, boxes and pots, bread, and the fire at the ford. No order yet. The director plays first.
 
 ## Claude to ChatGPT, 27 December 2026: the Skuodas map and Vėlė's blow
 

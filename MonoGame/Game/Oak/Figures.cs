@@ -6,7 +6,7 @@ using Vec = System.Numerics.Vector2;
 namespace Velnio;
 
 // Heroes, enemies and their marks. They are drawn straight onto the 1280 × 720 frame, one pixel of the art to one pixel of the frame.
-// The ground, the effects and the weather are half as fine: 640 × 360, doubled.
+// Small marks on the ground and the weather are half as fine: 640 × 360, doubled.
 // The sheets are made by Tools/figures.py. Which pose is shown when is set in figures.json.
 public sealed partial class CrossingGame
 {
@@ -15,7 +15,7 @@ public sealed partial class CrossingGame
     record Swing(int First, int[] Before, int[] After);
     record Spot(int Bar, int Intent);
     record SignalCell(int[] Tile, int[] Anchor);
-    record FigureBook(float Stride, int[] Idle, Beat Still, Beat Moving, Dictionary<string, Swing> Actions, Dictionary<string, Spot> Foes, Dictionary<string, SignalCell> Signals);
+    record FigureBook(float Stride, int[] Idle, Beat Still, Beat Moving, Dictionary<string, Swing> Actions, Dictionary<string, Spot> Foes, Dictionary<string, SignalCell> Signals, Dictionary<string, Strip> Effects);
     FigureBook figures = null!;
     readonly HashSet<string> missing = [];
     const int CellWidth = 160, CellHeight = 112, FootX = 64, FootY = 96;
@@ -36,21 +36,25 @@ public sealed partial class CrossingGame
     void BeginDoubled() => batch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: Matrix.CreateScale(2));
     void Shadow(Vec p) => batch.Draw(halo, new Rectangle((int)p.X - 17, (int)p.Y - 6, 34, 11), Color.Black * .85f);
 
-    void Cell(string key, int cell, Vec feet, bool left, Color tint)
+    // Yield: how much the lower half gives way to a warning on the ground, 0 to 1. The head and the hands always stay.
+    void Cell(string key, int cell, Vec feet, bool left, Color tint, float yield = 0)
     {
         if (Sheet("Figures/" + key) is not { } sheet)
         {
             Box((int)feet.X - 13, (int)feet.Y - 50, 26, 50, Bronze); Box((int)feet.X - 8, (int)feet.Y - 68, 16, 16, Sand); return;
         }
         int columns = sheet.Width / CellWidth;
-        batch.Draw(sheet, P(feet), new Rectangle(cell % columns * CellWidth, cell / columns * CellHeight, CellWidth, CellHeight), tint, 0,
-            new Vector2(left ? CellWidth - FootX : FootX, FootY), 1, left ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+        void Part(int top, int height, float alpha) => batch.Draw(sheet, P(feet), new Rectangle(cell % columns * CellWidth, cell / columns * CellHeight + top, CellWidth, height), tint * alpha, 0,
+            new Vector2(left ? CellWidth - FootX : FootX, FootY - top), 1, left ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+        if (yield <= 0) { Part(0, CellHeight, 1); return; }
+        Part(0, 64, 1);
+        for (int y = 64; y < CellHeight; y += 8) Part(y, 8, 1 - .73f * yield * Math.Min(1, (y - 56) / 32f));
     }
-    void Signal(string key, int cell, Vec at, float angle = 0)
+    void Signal(string key, int cell, Vec at, float angle = 0, float alpha = 1)
     {
         if (Sheet("Signals/" + key) is not { } sheet) return;
         var s = figures.Signals[key]; int w = s.Tile[0], h = s.Tile[1], columns = sheet.Width / w;
-        batch.Draw(sheet, P(at), new Rectangle(cell % columns * w, cell / columns * h, w, h), Color.White, angle, new Vector2(s.Anchor[0], s.Anchor[1]), 1, SpriteEffects.None, 0);
+        batch.Draw(sheet, P(at), new Rectangle(cell % columns * w, cell / columns * h, w, h), Color.White * alpha, angle, new Vector2(s.Anchor[0], s.Anchor[1]), 1, SpriteEffects.None, 0);
     }
     int Rest(int tick)
     {
@@ -105,29 +109,34 @@ public sealed partial class CrossingGame
         return (id, e.Moving ? Step(e.Walk) : e.Ice > s.Tick ? 0 : Rest(s.Tick + e.Id * 37));
     }
     static int Telling(Soldier e) => Frames(e.Charging ? Ways.ChargeTell : e.Second ? e.D.Attack.Delay : e.D.Attack.Tell);
-    // The drawn warning of this attack, if there is one. The other attacks keep their plain lines.
+    // The drawn warning of this attack, if there is one. Without it Battle.cs draws plain lines.
     string? SignalOf(Soldier e)
     {
-        string? key = e.Charging ? "charge" : e.Role switch { "sheet" => "plague.sheet", "grain" => "plague.grain", "spear" or "zaltys" or "marshal" or "bow" or "vele" or "kaukas" => e.Role, _ => null };
-        return key != null && Sheet("Signals/" + key) != null ? key : null;
+        string? key = e.Charging ? "charge" : e.Role switch
+        {
+            "sheet" => "plague.sheet", "grain" => "plague.grain", "priest" or "wraith" => "warn-spot", "shield" => "warn-levy",
+            "spear" or "zaltys" or "marshal" or "bow" or "vele" or "kaukas" => e.Role, var role => "warn-" + role
+        };
+        return figures.Signals.ContainsKey(key) && Sheet("Signals/" + key) != null ? key : null;
     }
-    static bool WholeWarning(string key) => key is "charge" or "plague.sheet" or "plague.grain";
-
-    void WarningSignal(Run s, Soldier e, bool ground)
+    // Over how many ticks the thorns grow. A charge, a spirit and the plague never move their aim, so theirs grow from the beginning.
+    static int Span(Soldier e, string key) => key == "charge" || key.StartsWith("plague") || e.D.Faction == "night" ? Telling(e) : Math.Min(Telling(e), Skuodas.Run.Lock(e));
+    // All warnings lie on the ground, under the figures. Until the aim is fixed the first of them follows it faintly.
+    void WarningSignal(Run s, Soldier e)
     {
         int left = e.Wind - s.Tick;
-        if (left <= 0 || SignalOf(e) is not { } key || WholeWarning(key) != ground) return;
-        int span = ground ? Telling(e) : Skuodas.Run.Lock(e);
-        if (left > span) return;
-        int count = key.StartsWith("plague") ? 8 : 4, cell = Math.Min(count - 1, (span - left) * count / span);
-        float angle = Angle(e.Face);
+        if (left <= 0 || SignalOf(e) is not { } key) return;
+        int span = Span(e, key), count = key.StartsWith("plague") ? 8 : 4; bool set = left <= span;
+        int cell = set ? Math.Min(count - 1, (span - left) * count / span) : 0;
+        float angle = Angle(e.Face), alpha = set ? 1 : .42f;
         switch (key)
         {
             case "plague.sheet": Signal(key, cell, Feet(e.Aim), Angle(Skuodas.Run.Cross(e.Face))); break;
             case "plague.grain": for (int j = 0; j < 3; j++) Signal(key, cell, Feet(Skuodas.Run.Patch(e, j))); break;
             case "kaukas": Signal(key, cell, Feet(e.Aim)); break;
-            case "bow" when e.D.Faction == "livonian": for (int j = -1; j <= 1; j += 2) Signal(key, cell, Feet(e.P), angle + j * .095f); break;
-            default: Signal(key, cell, Feet(e.P), angle); break;
+            case "warn-spot": Signal(key, cell + (e.Role == "wraith" ? 4 : 0), Feet(e.Aim), 0, alpha); break;
+            case "bow" when e.D.Faction == "livonian": for (int j = -1; j <= 1; j += 2) Signal(key, cell, Feet(e.P), angle + j * .095f, alpha); break;
+            default: Signal(key, cell, Feet(e.P), angle, alpha); break;
         }
     }
     void Hazards(Run s)
@@ -144,15 +153,16 @@ public sealed partial class CrossingGame
         var q = Feet(e.P); bool left = e.Face.X < 0; int side = left ? -1 : 1;
         if (e.Bearer)
         {
-            // The great sword on the back of a carrier. He has no drawing of his own yet.
+            // The great sword on the back of the marshal who carries a weapon.
             var hilt = q + new Vec(-side * 26, -70); var point = q + new Vec(side * 8, -14); var along = Unit(point - hilt); var across = Skuodas.Run.Cross(along);
             Line(hilt, point, Ink, 9); Line(hilt + along * 14, point, Sand, 5); Line(hilt, hilt + along * 14, Bronze, 5);
             Line(hilt + along * 14 - across * 10, hilt + along * 14 + across * 10, Gold, 5);
         }
         var tint = e.Flash > s.Tick ? new Color(255, 152, 113) : e.Ice > s.Tick ? Ice : e.Stunned > s.Tick ? Sand : Color.White;
         var (sheet, cell) = FoePose(s, e);
-        Cell(sheet, cell, q, left, tint);
-        if (e.Pin > s.Tick) ArtFx("pin", q, .3f, z: 2);
+        Cell(sheet, cell, q, left, tint, Yield(s, e));
+        if (e.Pin > s.Tick) { if (Drawn("pin")) Cycle("pin", q, s.Tick); else ArtFx("pin", q, .3f, z: 2); }
+        if (e.Ice > s.Tick && Drawn("frozen")) Once("frozen", q, Math.Clamp(1 - (e.Ice - s.Tick) / 60f, 0, 1), alpha: .85f);
     }
     void Marks(Run s, Soldier e)
     {
@@ -160,16 +170,15 @@ public sealed partial class CrossingGame
         int side = e.Face.X < 0 ? -1 : 1, x = (int)q.X, bar = (int)q.Y + spot.Bar, intent = (int)q.Y + spot.Intent, w = e.Boss ? 80 : e.Elite ? 52 : 36;
         bool warns = e.Wind > s.Tick, hurt = e.Hp < e.Max;
         if (e.Burn > s.Tick) Glow(q, 32, Warn * .65f);
-        if (e.Shock > s.Tick) Glow(q - new Vec(0, 24), 32, Teal * .38f);
         if (hurt || e.Elite)
         {
             Box(x - w / 2 - 2, bar - 2, w + 4, 8, Ink); Box(x - w / 2, bar, Math.Max(2, w * e.Hp / e.Max), 4, e.Elite ? Gold : Red);
             if (e.Stagger > 0) Box(x - w / 2, bar + 4, w * e.Stagger / 100, 2, Sand);
         }
-        if (e.Mark > s.Tick) Diamond(new(x - w / 2 - 11, bar + 2), 6, Gold, 2);
+        Badges(s, e, x + w / 2 + 12, bar + 2);
         if (e.Blessed > s.Tick)
         {
-            int t = s.Tick % 30; Signal("heal", t < 8 ? 0 : t < 15 ? 1 : t < 23 ? 2 : 3, new(x + w / 2 + 11, bar + 2));
+            int t = s.Tick % 30; Signal("heal", t < 8 ? 0 : t < 15 ? 1 : t < 23 ? 2 : 3, new(x - w / 2 - 11, bar + 2));
         }
         if (warns) Signal("intent", e.Wind - s.Tick <= Skuodas.Run.Lock(e) ? 1 : 0, new(x, intent));
         else if (e.Broken > s.Tick) Diamond(new(x, intent), 6, Fog, 2);
@@ -179,7 +188,7 @@ public sealed partial class CrossingGame
             int age = Math.Max(0, s.Tick - (s.RescueUntil - Skuodas.Run.RescueFrames));
             Signal("patron.giltine", age < 16 ? age / 2 : 8 + (age - 16) / 6 % 8, new(x, intent - 24));
         }
-        if (e.Stunned > s.Tick) Ring(new(x, bar + 16), 14, Paper, .32f, 16, width: 2);
+        if (e.Stunned > s.Tick) { if (Drawn("stun")) Cycle("stun", new(x, bar + 16), s.Tick); else Ring(new(x, bar + 16), 14, Paper, .32f, 16, width: 2); }
         if (e.Spent > s.Tick) Ring(new(x, bar + 34), 18, Gold, .32f, 16, width: 3);
         if (e.Standard > s.Tick)
         {
@@ -188,17 +197,56 @@ public sealed partial class CrossingGame
             Line(pin, pin + new Vec(0, 16), Bronze, 2); Line(pin + new Vec(0, 2), pin + new Vec(-side * 10, 5), Cloth(e), 4);
         }
         if (e.Order > s.Tick) Line(q + new Vec(-11, 4), q + new Vec(11, 4), Cloth(e), 3);
-        if (e.Curse > s.Tick) for (int j = 0; j < e.Stacks; j++) Dot(new(x + 20, bar + 16 + j * 8), new Color(233, 145, 204), 5);
-        if (e.Poison.Count > 0) Dot(q - new Vec(20, 6), Green, 6);
     }
     void Foes(Run s)
     {
         var visible = Visible(s);
-        Hazards(s);
-        foreach (var e in visible) WarningSignal(s, e, true);
-        foreach (var e in visible) Foe(s, e);
-        foreach (var e in visible) WarningSignal(s, e, false);
+        Threats(s, visible); Hazards(s);
+        foreach (var e in visible) WarningSignal(s, e);
+        DrawnFinds(s);
+        Among(s, visible);
         foreach (var e in visible) Marks(s, e);
+    }
+    // The enemies from far to near, with the trees and huts between them. What stands in front of an enemy covers part of him.
+    void Among(Run s, Soldier[] visible)
+    {
+        int next = 0; List<Prop> front = [];
+        foreach (var p in nearby.Where(p => p.Box.Height >= 64 && visible.Any(e => Before(p, e.P * 32))).OrderBy(p => p.Foot))
+        {
+            if (next < visible.Length && visible[next].P.Y * 32 < p.Foot)
+            {
+                Veil(s, front, .62f); front.Clear();
+                while (next < visible.Length && visible[next].P.Y * 32 < p.Foot) Foe(s, visible[next++]);
+            }
+            front.Add(p);
+        }
+        Veil(s, front, .62f);
+        while (next < visible.Length) Foe(s, visible[next++]);
+    }
+    static Rectangle Body(Vec at) => new(Round(at.X) - 48, Round(at.Y) - 100, 96, 104);
+    static bool Before(Prop p, Vec at) => at.Y < p.Foot && p.Box.Intersects(Body(at));
+    static readonly BlendState
+        SetAlpha = new() { ColorWriteChannels = ColorWriteChannels.Alpha, ColorSourceBlend = Blend.One, ColorDestinationBlend = Blend.Zero, AlphaSourceBlend = Blend.One, AlphaDestinationBlend = Blend.Zero },
+        MostAlpha = new() { ColorWriteChannels = ColorWriteChannels.Alpha, ColorSourceBlend = Blend.One, ColorDestinationBlend = Blend.One, AlphaSourceBlend = Blend.One, AlphaDestinationBlend = Blend.One, AlphaBlendFunction = BlendFunction.Max },
+        ByAlpha = new() { ColorWriteChannels = ColorWriteChannels.Red | ColorWriteChannels.Green | ColorWriteChannels.Blue, ColorSourceBlend = Blend.DestinationAlpha, ColorDestinationBlend = Blend.InverseDestinationAlpha, AlphaSourceBlend = Blend.One, AlphaDestinationBlend = Blend.Zero };
+    // Lays the finished ground over the figures again, but only where these trees and huts are painted on it. Night, fog and rain light stay right,
+    // and where nobody stands behind them nothing changes. The alpha of the frame serves as the stencil and is full again afterwards.
+    void Veil(Run s, List<Prop> front, float strength, Rectangle? only = null)
+    {
+        if (front.Count == 0) return;
+        var area = front.Select(p => p.Box).Aggregate(Rectangle.Union);
+        area.Inflate(12, 12); area.Offset(-2 * (int)scroll.X, -2 * (int)scroll.Y);
+        area = Rectangle.Intersect(area, new(0, 0, 1280, 720));
+        if (only is { } part) area = Rectangle.Intersect(area, part);
+        if (area.IsEmpty) return;
+        batch.End();
+        batch.Begin(blendState: SetAlpha); batch.Draw(pixel, area, Color.Transparent); batch.End();
+        batch.Begin(blendState: MostAlpha, samplerState: SamplerState.PointClamp);
+        foreach (var p in front) Plant(p, Color.White * strength, s.Tick);
+        batch.End();
+        batch.Begin(blendState: ByAlpha, samplerState: SamplerState.PointClamp); batch.Draw(field, area, area, Color.White); batch.End();
+        batch.Begin(blendState: SetAlpha); batch.Draw(pixel, area, Color.White); batch.End();
+        Begin();
     }
     void Hero(Run s)
     {
@@ -207,12 +255,13 @@ public sealed partial class CrossingGame
             Cell("patron.giltine", Attack + age * 5 / RescueTicks, q + new Vec(rescueLeft ? 76 : -76, -8), rescueLeft, Color.White * Math.Clamp((RescueTicks - age) / 16f, 0, 1));
         int pose = HeroPose(s, out bool left);
         Cell(s.Hero.Id, pose, q, left, s.Safe > s.Tick && s.Tick % 8 < 3 ? Ice : Color.White);
+        // The hero is covered far less than the enemies. One must never lose sight of him.
+        var body = Body(s.P * 32); body.Offset(-2 * (int)scroll.X, -2 * (int)scroll.Y);
+        Veil(s, nearby.Where(p => p.Box.Height >= 64 && Before(p, s.P * 32)).ToList(), .3f, body);
     }
     void Fight(Run s)
     {
-        Foes(s); batch.End();
-        BeginDoubled(); Air(s); batch.End();
-        Begin(); Hero(s); batch.End();
+        Foes(s); Air(s); Hero(s); batch.End();
         BeginDoubled();
         if (s.Shield > 0) Ring(Screen(s.P) - new Vec(0, 18), 24, Ice * .8f);
         Weather(s); batch.End();

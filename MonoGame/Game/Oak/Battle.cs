@@ -25,20 +25,19 @@ public sealed partial class CrossingGame
     {
         int left = e.Wind - s.Tick;
         if (left <= 0) return;
-        // Drawn warnings take over: some from the beginning, the others once the aim is fixed. The faint fill stays on the ground.
-        var drawn = SignalOf(e); bool taken = drawn != null && (WholeWarning(drawn) || left <= Skuodas.Run.Lock(e));
+        // A drawn warning takes the place of these plain lines.
+        if (SignalOf(e) != null) return;
         var k = e.Role; var target = Screen(e.Aim);
         var tint = (e.D.Faction switch { "night" => Ice, "plague" => new Color(188, 209, 95), _ => e.Role switch { "bow" => new Color(255, 195, 114), "priest" => new Color(241, 162, 200), "shield" => new Color(225, 169, 95), "spear" => new Color(233, 92, 65), "marshal" or "master" => new Color(255, 66, 47), _ => Warn } }) * (left <= Skuodas.Run.Lock(e) ? 1 : .64f);
         float t = Math.Clamp(1 - left / (float)Frames(e.Charging ? Ways.ChargeTell : e.Second ? e.D.Attack.Delay : e.D.Attack.Tell), 0, 1);
         var d = Skuodas.Run.Cross(e.Face);
         void Lane(Vec a, Vec b, float width, Vec side)
         {
-            Line(a, b, tint * .13f, width * 2); if (taken) return;
+            Line(a, b, tint * .13f, width * 2);
             foreach (var sign in new[] { -1, 1 }) Line(a + side * width * sign, b + side * width * sign, tint);
             Line(Vec.Lerp(a, b, t) - side * width, Vec.Lerp(a, b, t) + side * width, tint);
         }
         if (e.Charging) Lane(p, target, 18, d);
-        else if (drawn != null && k is "sheet" or "grain") return;
         else if (k == "sheet") Lane(target - d * 52, target + d * 52, 14, e.Face);
         else if (k == "bow" && e.D.Faction == "livonian")
         {
@@ -48,13 +47,12 @@ public sealed partial class CrossingGame
             }
         }
         else if (Skuodas.Run.LineAttack(k)) Lane(p, target, Skuodas.Run.Lane(k) * 16, d);
-        else if (taken) return;
         else if (Skuodas.Run.SpotAttack(k))
         {
             for (int j = 0; j < (k == "grain" ? 3 : 1); j++)
             {
                 var a = k == "grain" ? Screen(Skuodas.Run.Patch(e, j)) : target;
-                Ring(a, k == "grain" ? 18 : 21, tint); Ring(a, 21 * (1 - t), tint * .8f);
+                Ring(a, k == "grain" ? 18 : 21, tint, width: k == "wraith" ? 2 : 1); Ring(a, 21 * (1 - t), tint * .8f);
             }
         }
         else
@@ -81,107 +79,35 @@ public sealed partial class CrossingGame
             if (open >= 1) Ring(p, reach * ((s.Tick - e.Pray) % 30 / 30f), Green * .35f, 1, 48);
         }
         if (e.Spent > s.Tick) Glow(p, 22, Gold * .3f);
+        if (e.D.Faction == "night")
+        {
+            // Cold light under a spirit. It swells while the blow is being drawn.
+            float drawn = e.Wind > s.Tick ? Math.Clamp(1 - (e.Wind - s.Tick) / (float)Telling(e), 0, 1) : 0;
+            Glow(p, 20 + 18 * drawn, Ice * (.2f + .3f * drawn));
+        }
         if (e.Wet > s.Tick) Ring(p, 13, Ice * .68f, .4f, 14);
         Warning(s, e, p);
     }
     Soldier[] Visible(Run s) => s.Mobs.Where(e => Math.Abs(Screen(e.P).X - 320) < 400 && Math.Abs(Screen(e.P).Y - 180) < 240).OrderBy(e => e.P.Y).ToArray();
     void GroundBattle(Run s)
     {
-        Woodlands(s);
-        foreach (var a in s.Areas)
-        {
-            if (a.Start > s.Tick) continue;
-            var at = Screen(a.P); float life = (s.Tick - a.Start) / (float)(a.Until - a.Start);
-            if (a.Kind == "plague")
-            {
-                if (Sheet("Signals/plague.sheet") != null && Sheet("Signals/plague.grain") != null) continue;
-                var end = Screen(a.End); var acid = new Color(181, 202, 79);
-                Line(at, end, acid * .23f, a.Radius * 32);
-                for (int j = 0; j < 13; j++) Dot(Vec.Lerp(at, end, j / 13f) + Dir(j * 2.39f + .015f * s.Tick) * a.Radius * 13, acid * .8f, 2);
-                if (a.End == a.P) Ring(at, a.Radius * 16, acid); else { var d = Unit(Skuodas.Run.Cross(end - at)) * a.Radius * 16; Line(at + d, end + d, acid); Line(at - d, end - d, acid); }
-            }
-            else if (a.Kind == "nightmare")
-            {
-                Ring(at, a.Radius * 16, Ice); Ring(at, a.Radius * 16 * (1 - life), Paper); Glow(at, 24, Ice * .33f);
-            }
-            else
-            {
-                var tone = a.Kind == "wet" ? Ice : Gold;
-                ArtFx(a.Kind, at, life, 0, a.Radius / 3, .86f);
-                Ring(at, a.Radius * 16, tone * .44f, 1, 42);
-            }
-        }
-        foreach (var w in s.Waves)
-        {
-            // Woven rings are sung. The drum beats plain, heavy ones.
-            bool drum = w.C.Id == "drum";
-            var tint = drum ? w.Voice == 0 ? Bronze : Sand : w.Voice switch { 0 => Paper, 1 => Green, -1 => Gold, _ => Ice };
-            if (drum) Ring(Screen(w.P), w.R * 16, tint * .79f, 1, 88, false, 0, MathF.Tau, 3);
-            else Ring(Screen(w.P), w.R * 16, tint * .79f, 1, 88, true);
-            Ring(Screen(w.P), w.R * 16 + 2, tint * .27f, 1, 88);
-        }
+        Woodlands(s); Pools(s);
+        batch.End(); BeginDoubled();
         DrawFinds(s);
         foreach (var e in Visible(s)) Footing(s, e, Screen(e.P));
         Shadow(Screen(s.P));
-    }
-    // Everything that flies or bursts between the enemies and the hero.
-    void Air(Run s)
-    {
-        var hero = Screen(s.P);
-        foreach (var b in s.Bees)
-        {
-            var pos = Screen(b.P) - new Vec(0, 12);
-            Glow(pos, 6, Gold * .33f); Dot(pos, Gold, 3); Dot(pos - new Vec(1, Sin(s.Tick * .72f) * 2), Paper, 2);
-        }
-        foreach (var q in s.Shots)
-        {
-            var p = Screen(q.P) - new Vec(0, 7); bool hostile = q.Owner != null;
-            Line(p - Unit(q.V) * 10, p, hostile ? Red : Gold, 2); Dot(p, Paper, 2);
-            if (q.C != null) ArtFx(q.C.Id switch { "jar" => "jar", _ when Forms[q.C.Id].Tags.Contains("minion") => "bee", _ => "arrow" }, p, 0, Angle(q.V));
-        }
-        foreach (var v in s.Fx)
-        {
-            var p = Screen(v.P); float t = (s.Tick - v.Start) / (float)v.Life;
-            if (v.Id == "roar")
-            {
-                float radius = t * 411;
-                Ring(p, radius, Paper * (1 - t), 1, 96, false, 0, MathF.Tau, 2);
-                Ring(p, radius * .87f, Sand * ((1 - t) * .48f), 1, 96);
-            }
-            else if (v.Id == "splinters")
-            {
-                for (int j = 0; j < 14; j++)
-                {
-                    var d = Dir(j * 2.39f); var splinter = p + d * ((10 + j) * t) + new Vec(0, -Sin(t * MathF.PI) * 16);
-                    Line(splinter, splinter + d * 4, (j % 2 == 0 ? Sand : Bronze) * (1 - t), 2);
-                }
-            }
-            else if (v.End is { } endpoint)
-            {
-                var end = Screen(endpoint); var dir = end - p;
-                if (v.Id == "arc")
-                {
-                    for (int i = 0; i < 6; i++) Line(p + dir * i / 6 + new Vec(0, Sin(i * 13.7f) * 3), p + dir * (i + 1) / 6 + new Vec(0, Sin((i + 1) * 13.7f) * 3), Ice * (1 - t), 2);
-                    ArtFx("arc", p, t, Angle(dir), dir.Length() / 52);
-                }
-                else { Line(p, end, Sand * .44f); ArtFx(v.Id, Vec.Lerp(p, end, t), t, Angle(dir)); }
-            }
-            else if (v.Text == "") ArtFx(v.Id, p, t, v.Angle, v.Size, v.Id is "call" or "answer" or "beat" or "return" ? .38f : 1);
-        }
-        Glow(hero - new Vec(0, 15), 36, Gold * .18f);
-        Ring(hero, 11, s.Safe > s.Tick ? Ice : Paper, .42f, 28);
     }
     void PaintOak()
     {
         if (oak != null)
         {
-            GraphicsDevice.SetRenderTarget(ground); GraphicsDevice.Clear(Ink); Begin(); GroundBattle(oak); batch.End();
+            GraphicsDevice.SetRenderTarget(field); GraphicsDevice.Clear(Ink); Begin(); GroundBattle(oak); batch.End();
         }
         GraphicsDevice.SetRenderTarget(frame); GraphicsDevice.Clear(Ink); Begin();
         if (oak == null) { if (pact) PatronScreen(); else if (grove) GroveScreen(); else HeroMenu(); }
         else
         {
-            batch.Draw(ground, new Rectangle(0, 0, 1280, 720), Color.White);
+            batch.Draw(field, Vector2.Zero, Color.White);
             Fight(oak); DisplayRun(oak);
         }
         batch.End();

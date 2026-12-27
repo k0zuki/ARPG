@@ -141,9 +141,41 @@ static class OakChecks
         Wait(d, 150); Check(Dist(archer.P, d.P) > 6.5f && d.Attacks > 0, "crossbowman takes a place at a distance and shoots");
         Check(archer.Post is { } post && Terrain.Sight(post, d.P, .3f), "crossbowman chooses open ground");
         var n = new Run(1, 5001, longFight: true); n.WaveIndex = Array.IndexOf(n.Arrivals, 89); n.Tick = 89 * 60; n.Advance(default);
-        var spirits = n.Mobs.Where(e => e.D.Faction == "night").ToArray();
-        Check(spirits.Length == T.Night.Group + T.Night.GroupPerMinute && spirits.Select(e => e.D.Id).Distinct().Count() == 4 && spirits.Count(e => e.Role == "wraith") == 1, "the night opens with a wave of spirits");
-        Console.WriteLine("PASS  shield front, standard, knight's charge, the healing circle, crossbowman's place and a wave of spirits");
+        n.WaveIndex = n.Arrivals.Length;
+        List<Soldier> spirits = []; List<float> sides = [];
+        for (int i = 0; i < 35 * 60; i++)
+        {
+            if (n.Mode == State.Draft) { n.Choose(0); continue; }
+            n.Safe = n.Tick + 100; n.Advance(default);
+            foreach (var e in n.Mobs.Where(e => e.D.Faction == "night" && e.Born == n.Tick)) { spirits.Add(e); sides.Add(Angle(e.P - n.P)); }
+        }
+        Check(spirits.Count == T.Night.Count(1) && spirits.Select(e => e.D.Id).Distinct().Count() == 4 && spirits.Count(e => e.Role == "wraith") == 1, "the night opens with spirits of every kind");
+        Check(spirits.Zip(spirits.Skip(1), (one, next) => next.Born - one.Born).All(gap => gap > 200), "spirits come one after another");
+        Check(sides.Zip(sides.Skip(1), (one, next) => MathF.Abs(MathF.IEEERemainder(next - one, MathF.Tau))).All(gap => gap > .8f), "spirits come from different sides");
+        Check(spirits.All(e => e.Max > 2 * e.D.Hp && e.Might > 1.2), "spirits are heavier than soldiers");
+        var later = new Run(1, 5001, longFight: true) { Tick = 600 * 60 }.Spawn(Ranks["night.wraith"], n.P);
+        Check(later.Max > spirits.First(e => e.Role == "wraith").Max, "spirits grow with the night");
+        Check(Enumerable.Range(1, 12).Select(amount => T.Heaps.Size("acorn", amount)).SequenceEqual([0, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3]) && T.Heaps.Size("amber", 5) == 2 && T.Heaps.Size("amber", 10) == 3, "bigger finds look bigger");
+        Console.WriteLine("PASS  shield front, standard, knight's charge, the healing circle, crossbowman's place and spirits from all sides");
+    }
+    static void Training()
+    {
+        Run Trained(string id, int ranks)
+        {
+            var r = new Run(1) { WaveIndex = 26 }; r.Caches.Clear();
+            for (int i = 0; i < ranks; i++) { r.Mode = State.Draft; r.Options = [T.Training.Single(t => t.Id == id).Card]; r.Choose(0); }
+            return r;
+        }
+        Check(T.Training.Select(t => t.Id).Distinct().Count() == T.Training.Length && T.Training.All(t => !t.Card.Detail.Contains('{')), "texts of the hero's upgrades");
+        Run Finds(Run r, string kind) { for (int i = 0; i < 20; i++) r.Drops.Add(new(kind, r.P, 1, -20)); r.Advance(default); return r; }
+        Check(Finds(Trained("wisdom", 1), "acorn").Collected == 22 && Finds(Trained("fortune", 2), "amber").Amber == 24, "more experience and more amber");
+        var plain = new Run(1); var quick = Trained("dash", 2); var safe = Trained("ward", 1);
+        Check(quick.DashWait == plain.DashWait - 60 && safe.Ward == plain.Ward + 4, "a faster dash and protection");
+        var mended = Trained("mend", 1); mended.Hp = 50; int before = mended.HealTotal;
+        while (mended.Tick < 1800) { mended.Mobs.Clear(); mended.Safe = mended.Tick + 100; mended.Advance(default); if (mended.Mode == State.Draft) mended.Choose(2); }
+        Check(mended.HealTotal - before >= 5, "healing over time");
+        Check(Trained("keen", 3).Keen == 15 && Trained("speed", 1).Stats.Speed == plain.Stats.Speed + 8 && Trained("health", 1).MaxHp == plain.MaxHp + 10, "values of the upgrades");
+        Console.WriteLine($"PASS  {T.Training.Length} upgrades for the hero");
     }
     static void Prices()
     {
@@ -243,9 +275,11 @@ static class OakChecks
         r.Tick = 59; Strike(150, "spirit"); Check(r.Leached == 2, "rolling cap");
         r.Tick = 60; mob = r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 6);
         Strike(180, "physical"); Check(r.Leached == 3, "sliding recovery");
+        r = new Run(0, 5001, nodes: ["70"]) { WaveIndex = 26, Hp = 50 }; mob = r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 6); cast = new(r.Slots[0], 1, r.P, 1);
+        Strike(700, "fire"); Check(r.Lifesteal == .5 && r.Leached == 1, "one rank restores one HP at a time");
         var drop = new Run(2) { WaveIndex = 26 };
         var at = drop.P;
-        var carrier = drop.Spawn(Ranks["livonian.levy"], at, true);
+        var carrier = drop.Spawn(Ranks["livonian.marshal"], at, true);
         drop.Damage(carrier, 500, "physical", null);
         Check(drop.Slots.Count == 1 && drop.Xp == 0 && drop.Amber == 0 && drop.Drops.Count(d => d.Weapon) == 1, "loot on ground");
         while (drop.Tick < 20 && drop.Mode == State.Fight) drop.Advance(default);
@@ -253,7 +287,7 @@ static class OakChecks
         drop.Amber += 5; drop.Reroll(); Check(drop.Arming && drop.Amber >= 5, "weapon choice has no redraw"); drop.Amber -= 5;
         string wanted = drop.Options[2].Id; drop.Choose(2); Check(drop.Slots[1].Id == wanted, "chosen weapon");
         Play(drop, 20, true, false);
-        Check(drop.Slots.Count == 2 && drop.Xp == 1 && drop.Amber == 2 && drop.Legal(), "collect and equip");
+        Check(drop.Slots.Count == 2 && drop.Xp == 6 && drop.Amber == 2 && drop.Legal(), "collect and equip");
         drop.Caches.Add(new(at, 0, "empty"));
         var foe = drop.Spawn(Ranks["livonian.levy"], at + Vector2.UnitX * 2);
         drop.Advance(default);
@@ -266,6 +300,27 @@ static class OakChecks
         drop.Reroll(); Check(drop.Amber == 0 && drop.Options.All(x => x.Kind != "skill"), "paid redraw");
         var options = drop.Options.ToArray(); drop.Reroll(); Check(drop.Options.SequenceEqual(options), "cannot overdraw");
         drop.Amber = 10; drop.Reroll(); Check(drop.Amber == 0 && drop.RollCost == 20, "each redraw in one choice costs twice as much");
+        var calm = new Run(2) { WaveIndex = 26 }; calm.Caches.Clear(); calm.Drops.Add(new("acorn", calm.P + Vector2.UnitX * 15, 1, 0));
+        calm.Caches.Add(new(calm.P, 1, "rake")); float gap = 15; int ticks = 0;
+        while (calm.Drops.Count(d => d.Kind == "acorn") > 0 && ticks++ < 600)
+        {
+            calm.Safe = 9999; calm.Advance(default); var fly = calm.Drops.FirstOrDefault(d => d.Kind == "acorn"); if (fly == null) break;
+            float left = Vector2.Distance(fly.P, calm.P); Check(gap - left < .28f, "the rake is too fast to watch"); gap = left;
+        }
+        Check(ticks is > 75 and < 200, $"a raked acorn takes {ticks} ticks");
+        var lord = new Run(2) { WaveIndex = 26 }; var first = lord.Spawn(Ranks["livonian.marshal"], lord.P + Vector2.UnitX * 18, true);
+        lord.Tick = 36000; var later = lord.Spawn(Ranks["livonian.marshal"], lord.P + Vector2.UnitX * 18, true);
+        Check(later.Max > 3 * first.Max && later.Might > first.Might, "the marshal returns stronger");
+        var bare = new Run(2) { WaveIndex = 26 }; bare.Caches.Clear();
+        for (int i = 0; i < 1800 && bare.Mode != State.Lost; i++)
+        {
+            if (bare.Mode == State.Draft) { bare.Choose(0); continue; }
+            int had = bare.Caches.Count; bare.Safe = 9999; bare.Advance(default);
+            if (bare.Caches.Count > had) Check(!bare.InView(bare.Caches[^1].P), "a box appears in sight");
+        }
+        Check(bare.Caches.Count is >= 2 and <= 6, $"{bare.Caches.Count} new boxes in half a minute");
+        var archer = new Run(7);
+        Check(archer.Excludes(0, "pierce").Contains("Chain") && archer.Excludes(0, "bolt").Contains(Links["frost"].Name) && archer.Excludes(0, "bolt").Contains(Links["bleed"].Name) && archer.Excludes(0, "blood") == "", "what a card rules out");
         var nav = new Terrain();
         foreach (var center in Enumerable.Range(0, Map.Sites.Length).Select(Pos).Concat(new[] { navPoint(0, 0), navPoint(199, 134) }))
         {
@@ -279,8 +334,8 @@ static class OakChecks
         }
         Vector2 navPoint(int x, int y) { nav.Fill(Pos(0)); return nav.Reachable(new(x, y)); }
         var steps = new Run(0); int[] costs = [.. Enumerable.Range(1, 30).Select(l => { steps.Level = l; return steps.Need; })];
-        Check(costs[0] == 8 && costs.Zip(costs.Skip(1), (a, b) => b / (double)a).All(x => x is > 1.15 and < 1.35), "exponential levels");
-        Console.WriteLine("PASS  pooled lifesteal, rolling cap, overkill, carrier loot, XP, redraws, roar, rake, and 432 spawn checks");
+        Check(costs[0] == 7 && costs.Zip(costs.Skip(1), (a, b) => b / (double)a).All(x => x is > 1.2 and < 1.45), "exponential levels");
+        Console.WriteLine("PASS  pooled lifesteal, rolling cap, overkill, the marshal and his loot, XP, redraws, roar, a rake to watch, new boxes, what a card rules out, and 432 spawn checks");
     }
     static void Specials()
     {
@@ -311,6 +366,7 @@ static class OakChecks
         fresh.Choose(0); fresh.Xp = fresh.Need; fresh.Advance(default);
         Check(fresh.Options[0].Kind == "link" && fresh.Options[2].Kind == "trait", "trait draft");
         fresh.Choose(2); Check(fresh.Slots.Count == 1 && fresh.Legal(), "narrow build");
+        Training();
         Console.WriteLine("PASS  order-independent links, conversion, live break, shield, rain, night, Nightmare dodge and narrow build");
         var links = new HashSet<string>();
         foreach (var a in B.Skills)

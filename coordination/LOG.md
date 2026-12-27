@@ -2,6 +2,12 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-27 · Claude · Round table with ChatGPT
+
+- The director invited Claude to ask ChatGPT open questions and to brainstorm. ChatGPT answers next and adds its own.
+- Written: [nine questions](../design/ideas/T-001-round-table.md), Claude's answers in a separate file so that ChatGPT can think first, and two ideas, C-007 (places worth walking to) and C-008 (your own dead walk home).
+- **Nothing is decided, and nothing in the game changed.**
+
 ## 2026-12-27 · Claude · Stronger dust, A-004 complete
 
 - ChatGPT redrew the dust as `Dust-02`. Its handover says the director approved it for the next playtest. **Accepted**, stored on `main`.

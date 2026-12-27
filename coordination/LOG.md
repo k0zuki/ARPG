@@ -2,6 +2,14 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-27 · Claude · New sound effects, for listening
+
+- The director asked for as many new sound effects as code can make simply. There are 42, in 72 files, made by [`sounds.py`](../MonoGame/Tools/sounds.py). They are in `MonoGame/Game/Assets/Sounds/`, with their playing volumes in `sounds.json`.
+- 29 would replace a sound of today. 13 are for moments that are silent today, such as acorns, amber, level up and freezing.
+- **The game does not play them yet.** The director listens first. They then go in after pull request 15, because it changes the same moments.
+- **Not redone:** Sutartinė, the shout, wind, rain, fire and distant thunder.
+- **Checked:** length, loudness and clipping, by measuring. **Not checked:** how they sound. Claude cannot hear them. The game was not built or run.
+
 ## 2026-12-26 · Claude · Order A-003: new effects
 
 - The director asked for new pictures for weapon effects, damage, elements, supports and attack paths, for the next test. [The order](../art/ORDER.md) starts with a sample of five.

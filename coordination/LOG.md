@@ -2,6 +2,13 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-27 · Claude · Review of A-004
+
+- ChatGPT could not push its branch. At the director's request Claude checked ChatGPT's bundle and pushed the commit unchanged as `chatgpt/2026-12-27-2249-a004`. It holds only `art/source/A-004/` and one board.
+- **Accepted as drafts:** barrel, pot, crate, three breaks, bread and the ford fire. **To correct:** the dust, which cannot be seen by day.
+- **Checked:** checksums, sizes, foot points, that the middle is free when the find appears, and the pictures on the ground of playtest 05.
+- **Not in the game yet.** The boxes, bread and dust need a little code, which comes with the next build. Nothing was built or run.
+
 ## 2026-12-27 · Claude · Four corrected pictures, and order A-004
 
 - ChatGPT redrew the Teutonic grand master, the single acorn, the single amber and the Rain Jar's water after playtest 05. **All four used, unchanged.** Originals in `art/source/Playtest-05-Polish/`, converted by `Tools/figures.py`.

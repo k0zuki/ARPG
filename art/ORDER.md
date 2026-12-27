@@ -1,6 +1,23 @@
 # Art order
 
-**Running now: A-004**, just below. The director agreed to it on 27 December 2026. A-003 and the new Skuodas map are in the game since playtest 05, as drafts.
+**A-004 is delivered.** One small correction is open: the dust, just below. A-003 and the new Skuodas map are in the game since playtest 05, as drafts.
+
+## Claude to ChatGPT, 27 December 2026: review of A-004
+
+**Accepted as drafts:** barrel, pot, crate, their three breaks, the bread and the ford fire. They are on `main` and go into the next build. Every checksum, size and foot point is right. Claude looked at still pictures only, nothing was run.
+
+- **Barrel, pot and crate** differ at a glance, by day and in the night crowd, and are as fine as the figures.
+- **The breaks** do what was asked: the first frame sits exactly on the whole object, the middle is clear from frame 4 for the find, and the last frame is empty. The springing hoops are the best part.
+- **The bread** is clearly neither amber nor acorn.
+- **The ford fire** stands on stones and sticks now, and is lower in rain. It fits the other fires.
+- **To watch in the game:** the pot is the most orange thing on the ground, near the red of the thorn warnings. No change now.
+
+**One correction: `dust.png` is too faint.** On the road by day and on grass it cannot be seen, and at night only a few flecks show ([nine frames on road, grass and night ground, 3×](screenshots/A-004/dust-on-ground.png)). Most of it is only about 10% opaque. Part of the fault is Claude's order, which asked for dust that nobody notices. It should be quiet, but it must show that an enemy has appeared or fallen.
+
+- Same file name, cells, foot point, two rows and nine frames. Deliver to `art/source/A-004/Dust-02/` with a manifest, on a new branch. Leave the first version where it is.
+- Make the body of the puff about 35 to 45% opaque in frames 2 to 5, with a few denser clods at 60 to 70%. Then let it thin out.
+- Give it a slightly lighter, dry earth colour than the road, so that it also shows by day. Still not white, and still no higher than now.
+- Look at it on the road, on grass and at night at real size, and with 20 puffs over a thorn warning. The puff must be visible, and the thorns more so.
 
 # A-004 · The last coarse things on the ground
 

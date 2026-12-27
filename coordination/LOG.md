@@ -2,6 +2,14 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-27 · Claude · Four corrected pictures, and order A-004
+
+- ChatGPT redrew the Teutonic grand master, the single acorn, the single amber and the Rain Jar's water after playtest 05. **All four used, unchanged.** Originals in `art/source/Playtest-05-Polish/`, converted by `Tools/figures.py`.
+- **Checked:** checksums, sizes, foot points and reach, and old against new as still pictures.
+- **Not checked:** not built and not seen in the running game. They come with the next build.
+- **Order A-004 is written** in `art/ORDER.md`: boxes and bread first, then dust and the ford fire. The director agreed to both parts, and wants no extra footman faces for now.
+- **Corrected:** the list of missing art still named a soldier who carries a weapon. The marshals took that over (decision 59), and their drawings are finished.
+
 ## 2026-12-27 · Claude · First feedback on playtest 05
 
 - The director played it. Performance is fine and the warnings stay as they are (69). The first minutes of each hero are still being tried.

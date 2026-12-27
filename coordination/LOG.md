@@ -7,6 +7,7 @@ Newest first. What was done, how it was checked, what is still open.
 - The director asked for as many new sound effects as code can make simply. There are 42, in 72 files, made by [`sounds.py`](../MonoGame/Tools/sounds.py). They are in `MonoGame/Game/Assets/Sounds/`, with their playing volumes in `sounds.json`.
 - 29 would replace a sound of today. 13 are for moments that are silent today, such as acorns, amber, level up and freezing.
 - **The game does not play them yet.** The director listens first. They then go in after pull request 15, because it changes the same moments.
+- **The director's answer, the same night:** 29 are good, among them the heartbeat at low health. 13 should change: spear, bow, crossing waves, armour break, wall crash, fall, box break, being hit, dash, healing, orders, knight's charge, night spirit's blow. Claude made three versions of each in [`sound_options.py`](../MonoGame/Tools/sound_options.py), and the director picks.
 - **Not redone:** Sutartinė, the shout, wind, rain, fire and distant thunder.
 - **Checked:** length, loudness and clipping, by measuring. **Not checked:** how they sound. Claude cannot hear them. The game was not built or run.
 

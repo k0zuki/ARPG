@@ -276,7 +276,7 @@ static class OakChecks
         r.Tick = 60; mob = r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 6);
         Strike(180, "physical"); Check(r.Leached == 3, "sliding recovery");
         r = new Run(0, 5001, nodes: ["70"]) { WaveIndex = 26, Hp = 50 }; mob = r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 6); cast = new(r.Slots[0], 1, r.P, 1);
-        Strike(700, "fire"); Check(r.Lifesteal == .5 && r.Leached == 1, "one rank restores one HP a second");
+        Strike(700, "fire"); Check(r.Lifesteal == .5 && r.Leached == 1, "one rank restores one HP at a time");
         var drop = new Run(2) { WaveIndex = 26 };
         var at = drop.P;
         var carrier = drop.Spawn(Ranks["livonian.marshal"], at, true);
@@ -334,7 +334,7 @@ static class OakChecks
         }
         Vector2 navPoint(int x, int y) { nav.Fill(Pos(0)); return nav.Reachable(new(x, y)); }
         var steps = new Run(0); int[] costs = [.. Enumerable.Range(1, 30).Select(l => { steps.Level = l; return steps.Need; })];
-        Check(costs[0] == 8 && costs.Zip(costs.Skip(1), (a, b) => b / (double)a).All(x => x is > 1.2 and < 1.45), "exponential levels");
+        Check(costs[0] == 7 && costs.Zip(costs.Skip(1), (a, b) => b / (double)a).All(x => x is > 1.2 and < 1.45), "exponential levels");
         Console.WriteLine("PASS  pooled lifesteal, rolling cap, overkill, the marshal and his loot, XP, redraws, roar, a rake to watch, new boxes, what a card rules out, and 432 spawn checks");
     }
     static void Specials()

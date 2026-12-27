@@ -27,7 +27,7 @@
       26,
       28
     ],
-    "firstCost": 8,
+    "firstCost": 7,
     "costGrowth": 1.35,
     "dayFirePct": 8,
     "nightSpiritPct": 8,
@@ -131,7 +131,7 @@
       {"id": "keen", "name": "Keen eye", "detail": "{0}% of your direct hits strike for double damage.", "gives": "Critical hits", "most": 3, "step": 5},
       {"id": "health", "name": "Oak marrow", "detail": "Gain {0} maximum health and restore {0} HP.", "gives": "Maximum health", "most": 0, "step": 10},
       {"id": "mend", "name": "Linden honey", "detail": "Restore {0} HP a minute, a little at a time. Not while you are sick.", "gives": "Healing over time", "most": 3, "step": 10},
-      {"id": "life", "name": "Blood tithe", "detail": "+{0}% lifesteal on direct hits of any type. Overkill and lingering effects give nothing.", "gives": "Lifesteal. 1 HP per second, from the second rank 2", "most": 2, "step": 0.5},
+      {"id": "life", "name": "Blood tithe", "detail": "+{0}% lifesteal on direct hits of any type. Overkill and lingering effects give nothing.", "gives": "Lifesteal. 1.5 HP per second, from the second rank 2", "most": 2, "step": 0.5},
       {"id": "ward", "name": "Juniper smoke", "detail": "Every blow against you does {0}% less damage.", "gives": "Protection", "most": 3, "step": 4},
       {"id": "stride", "name": "Sure footing", "detail": "+{0}% walking speed. Dashes travel the usual distance.", "gives": "Movement speed", "most": 3, "step": 5},
       {"id": "dash", "name": "Light heels", "detail": "Your dash is ready {0} seconds sooner.", "gives": "Dash", "most": 3, "step": 0.5},
@@ -158,10 +158,10 @@
     "marshal": {
       "first": 20,
       "every": 55,
-      "hp": 0.55,
+      "hp": 0.45,
       "hpPerMinute": 0.2,
-      "hit": 0.65,
-      "hitPerMinute": 0.05,
+      "hit": 0.5,
+      "hitPerMinute": 0.07,
       "pace": 4.6,
       "amber": 5,
       "amberPerVisit": 1
@@ -193,10 +193,10 @@
       "groupPerMinute": 0.5,
       "spreadSeconds": 30,
       "quietSeconds": 9,
-      "hp": 2.6,
-      "hpPerMinute": 0.25,
-      "hit": 1.5,
-      "hitPerMinute": 0.03,
+      "hp": 2.0,
+      "hpPerMinute": 0.35,
+      "hit": 1.25,
+      "hitPerMinute": 0.06,
       "stagger": 0.5
     },
     "waves": {
@@ -1578,9 +1578,10 @@
       "stagger": 0,
       "originalRaw": 55,
       "originalPeriod": 2.4,
-      "effect": "Curse and poison the highest-health enemy within 9 tiles. If it dies cursed, pass one curse to two nearby foes once.",
+      "effect": "Curse and poison the highest-health enemy within 9 tiles and the one nearest to it. If it dies cursed, pass one curse to two nearby foes once.",
       "reach": 9,
-      "targets": 1
+      "targets": 2,
+      "radius": 4
     },
     {
       "id": "fork",

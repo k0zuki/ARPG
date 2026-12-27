@@ -12,6 +12,15 @@ Newest first. What was done, how it was checked, what is still open.
 - **Not replaced:** Sutartinė, the shout, wind, rain, fire, distant thunder, the click before a crossbow shot or a leader's blow, and the interrupted prayer.
 - **Checked:** length, loudness and clipping by measuring, and the grammar of the changed code. **Not checked:** nothing was built or run, and nobody has heard the sounds in a real fight.
 
+## 2026-12-27 · Claude · Numbers checked against four recorded runs
+
+- The director sent the game's own record: three losses, at 1:37, 3:10 and 5:54, and the full run. The table is in [the rules](../docs/GAME_DESIGN.md).
+- **The first minutes were about to become too hard.** Milder now: the first marshal is as tough as the old carrier, the first spirits have 2.5 times their old health instead of 3 and strike a third harder instead of half, the first level costs 7 XP instead of 8, and one rank of lifesteal gives up to 1.5 HP a second instead of 1. The late values stay about the same or rise a little.
+- **Evil Eye** strikes two enemies instead of one. By calculation it was one of the weakest weapons against a crowd.
+- **Livonians left alone:** in the first minutes 77% of the soldiers are Livonian, so three deaths to them say nothing.
+- **Left for after playtest 05:** song and drum, which stop whole crowds. One run is too little to weaken them again.
+- **Not checked:** all of this is calculated, nothing was run.
+
 ## 2026-12-27 · Claude · Numbers checked against a full run
 
 - The director sent the end screen of a full 15 minutes on playtest 04 (level 25, 608 amber, 771 HP by lifesteal, 90 hits taken). The numbers are in [the rules](../docs/GAME_DESIGN.md).

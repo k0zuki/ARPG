@@ -90,9 +90,9 @@ public sealed partial class Run
         Sip(); if (Hp == MaxHp) credit = 0;
     }
     // One unit of credit is 1/2000 HP. Two timestamps enforce a rolling window even at a second boundary.
-    // One rank restores at most one HP a second. In a crowd it would otherwise fill the whole limit alone, and a second rank would give nothing.
+    // One rank waits 40 ticks between two points, so at most 1.5 HP a second. In a crowd it would otherwise nearly fill the limit alone.
     int credit, oldest = -60, newest = -60;
-    bool Sated => Tick - (LifeSteps > 1 ? oldest : newest) < 60;
+    bool Sated => LifeSteps > 1 ? Tick - oldest < 60 : Tick - newest < 40;
     void Siphon(int inflicted)
     {
         if (LifeSteps == 0 || Hp <= 0 || Hp >= MaxHp || Sated) return;

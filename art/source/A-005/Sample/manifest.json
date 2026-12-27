@@ -1,0 +1,361 @@
+{
+  "order": "A-005",
+  "part": "2 and 3 · Sample",
+  "status": "PROPOSED",
+  "base": "7c9247cf77f77e27e3da7c535e5f3693223f62fb",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "direction": "Sample only. The weight of the blow and the cause of death should read without obscuring a warning.",
+  "layout": "Straight-alpha RGBA PNG. Native pixels, nearest neighbour. Asset files are relative to this manifest. The board path is relative to the repository. Indices start at zero and run left to right, then top to bottom. Anchors are measured from the top left of each cell. Timing is proposed for review.",
+  "board": {
+    "file": "art/concepts/A-005/Sample.png",
+    "size": [
+      1280,
+      720
+    ],
+    "sha256": "8f932572bbaff3dc7083a189fdf56aa4e9af526ed12b6185637da6732c1f0f02",
+    "notes": "Staged night fight on Playtest 05 ground with two Blackthorn-02 warnings and the single acorn and amber from Playtest-05-Polish. Poses and overlays below are at the same scale."
+  },
+  "handoff": [
+    "Sample only. The three body sheets have no damage painted into them. Mirror the whole pose and any attached flame around the same foot point. Use the existing hit flashes.",
+    "Show the two-frame flinch on a strong hit from the right when the figure is free to react. Leave a wind-up intact. For a stun, hold cell 1. Start deaths at cell 2 and play once. A soldier stays in cell 5 for the additional fade. The last four smith slots are empty.",
+    "The iron spray has its own impact anchor. Turn the positive X axis away from the blow. Use row 1 for a killing hit. Skip blood for the Rain Jar, bees, night spirits and plague visitors. Keep small blood, larger blood and scorch as separate choices under the fight.",
+    "Loop the living flame at the feet. At a soldier’s death stop the loop, start death-fire on the same tick as cell 2, and darken the figure in the game. The overlay follows the backward fall. Herkus falls forward. For him only, try the living loop at +5, +10 and +14 px along his facing on cells 2, 3 and 4 respectively. At the slip (cell 5, 0.79 s), switch to death-fire at the foot point, flipped relative to his facing so the flames follow him forward. Let its smoke finish over the last pose.",
+    "Draw the newest stains under the fight. When a body crosses a warning, try drawing the body and effects at 45% with the warning in front. A full-strength burning shoulder covered part of a thorn in an overlap study.",
+    "The board and motion review are staged at 1×. Check the warning priority, small spray on dark ground, held stun, hammer contact and fade in play before extending the set."
+  ],
+  "items": [
+    {
+      "file": "livonian.levy.hurt.png",
+      "subject": "Livonian footman",
+      "view": "Hit from the right, recovery or held stun, then a separate fall.",
+      "status": "PROPOSED",
+      "size": [
+        960,
+        112
+      ],
+      "cell": [
+        160,
+        112
+      ],
+      "anchor": [
+        64,
+        96
+      ],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Orders-02/Gameplay/livonian.levy.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [
+            0,
+            1
+          ],
+          "seconds": 0.15,
+          "intervalsMs": [
+            67,
+            83
+          ],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "poses": [
+            "buckle",
+            "fall",
+            "impact",
+            "rest"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [
+            100,
+            117,
+            100,
+            133
+          ],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4
+        }
+      ],
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Posed the existing figure in articulated sections with new hand-keyed joints, grips, clothing and falling gear.",
+      "notes": "Knees buckle, the hatchet leaves the grip and lands beside the boots.",
+      "sha256": "85b37f1fc81e6fd3041a59906b29b40d77578f674fd8aafc364cfa5ede440e21"
+    },
+    {
+      "file": "teutonic.shield.hurt.png",
+      "subject": "Teutonic shield bearer",
+      "view": "Hit from the right, recovery or held stun, then a separate fall.",
+      "status": "PROPOSED",
+      "size": [
+        960,
+        112
+      ],
+      "cell": [
+        160,
+        112
+      ],
+      "anchor": [
+        64,
+        96
+      ],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Orders-02/Gameplay/teutonic.shield.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [
+            0,
+            1
+          ],
+          "seconds": 0.15,
+          "intervalsMs": [
+            67,
+            83
+          ],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "poses": [
+            "buckle",
+            "fall",
+            "impact",
+            "rest"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [
+            100,
+            117,
+            100,
+            133
+          ],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4
+        }
+      ],
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Posed the existing figure in articulated sections with new hand-keyed joints, grips, clothing and falling gear.",
+      "notes": "Folds behind the shield. The pointed end rolls down over the legs as the back lands.",
+      "sha256": "447834db1b763528562977e29b24f944256d137af6e3752b7ef24427bdb2ffc3"
+    },
+    {
+      "file": "smith.hurt.png",
+      "subject": "Herkus the Smith",
+      "view": "Hit from the right, recovery or held stun, then a separate fall.",
+      "status": "PROPOSED",
+      "size": [
+        960,
+        224
+      ],
+      "cell": [
+        160,
+        112
+      ],
+      "anchor": [
+        64,
+        96
+      ],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Roster-B-02/Gameplay/Herkus/idle.png",
+      "rows": 2,
+      "frames": 8,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [
+            0,
+            1
+          ],
+          "seconds": 0.15,
+          "intervalsMs": [
+            67,
+            83
+          ],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "poses": [
+            "sink",
+            "plant",
+            "brace",
+            "slip",
+            "land",
+            "rest"
+          ],
+          "seconds": 1.4,
+          "intervalsMs": [
+            200,
+            220,
+            370,
+            210,
+            160,
+            240
+          ]
+        }
+      ],
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Posed the existing figure in articulated sections with new hand-keyed joints, grips, clothing and falling gear.",
+      "notes": "Drops to a knee, plants the hammer head, braces with both hands, loses the support and falls forward.",
+      "sha256": "afd9ff53105f82f625536b735caf81e191868c35fb1047cec216752159263b44"
+    },
+    {
+      "file": "spray-blood.png",
+      "subject": "Iron hit",
+      "view": "Short directional spray. One row per strength.",
+      "status": "PROPOSED",
+      "size": [
+        320,
+        128
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        8,
+        32
+      ],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "strong blow",
+        "killing blow"
+      ],
+      "frames": 5,
+      "framesPerRow": 5,
+      "seconds": 0.25,
+      "fps": 20,
+      "loop": false,
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Separate dull red-brown drops move on short ballistic arcs.",
+      "notes": "One row per event. Place at the wound. Rotate away from the strike, play once, then remove.",
+      "sha256": "8ee468ece2f644442a70969c8b7cb9d427cd582be6f3754e736c15b21bc222b9"
+    },
+    {
+      "file": "stain.png",
+      "subject": "Blood and scorch",
+      "view": "Three still shapes per material. Flat ground, no light.",
+      "status": "PROPOSED",
+      "size": [
+        192,
+        96
+      ],
+      "cell": [
+        64,
+        32
+      ],
+      "anchor": [
+        32,
+        16
+      ],
+      "columns": 3,
+      "rows": 3,
+      "rowNames": [
+        "small blood",
+        "larger blood",
+        "scorch"
+      ],
+      "frames": 3,
+      "framesPerRow": 3,
+      "loop": false,
+      "animated": false,
+      "prompt": null,
+      "method": "Original code-drawn pixels. Broken, foreshortened patches with sparse satellite drops or charcoal flecks.",
+      "notes": "Pick one column and hold it while the game handles fading. The larger blood shape is for a bleeding victim. Scorch has no hot core.",
+      "sha256": "0581d3eeb13bcffe7030e6ff877fdb37bfcd583485cf7c51f1b54e5e6e248b9d"
+    },
+    {
+      "file": "body-fire.png",
+      "subject": "Burning clothes",
+      "view": "Living figure, rear hip to shoulder, facing right.",
+      "status": "PROPOSED",
+      "size": [
+        384,
+        96
+      ],
+      "cell": [
+        64,
+        96
+      ],
+      "anchor": [
+        32,
+        88
+      ],
+      "columns": 6,
+      "rows": 1,
+      "frames": 6,
+      "seconds": 0.6,
+      "fps": 10,
+      "loop": true,
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Six phases of overlapping flames, dark roots and thin smoke behind the shoulder.",
+      "notes": "Keep the face and weapon clear. Mirror with the figure. Stop when death-fire starts.",
+      "sha256": "5847324b657c73a2e78c4bf11e4d9af35c578a26035e7211cf4e1a641b525fe9"
+    },
+    {
+      "file": "death-fire.png",
+      "subject": "Death by fire",
+      "view": "Flame follows the falling soldiers to the left, then lifts away as smoke.",
+      "status": "PROPOSED",
+      "size": [
+        1024,
+        96
+      ],
+      "cell": [
+        128,
+        96
+      ],
+      "anchor": [
+        64,
+        80
+      ],
+      "columns": 8,
+      "rows": 1,
+      "frames": 8,
+      "seconds": 0.7,
+      "loop": false,
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Hand-keyed groups of flame and smoke follow the changing silhouette.",
+      "notes": "Frames 0–4 burn down, 5 and 6 are smoke only, 7 is clear. The game supplies charring and the separate scorch.",
+      "sha256": "5546414a68cd531a2488dd4b14f308559517903ab0ae94f3ead623f60258bce6"
+    }
+  ]
+}

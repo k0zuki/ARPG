@@ -1,0 +1,37 @@
+{
+  "order": "A-003",
+  "part": "Through the crowd • Ground warning readability",
+  "status": "PROPOSED",
+  "base": "e623dc003605ccd9222011d43026fe9553abf082",
+  "reference": "596035e5c8070440cc3b68639f5c987ed2dc1073",
+  "scope": "Concept comparison only. Keep the Blackthorn 02 sheets and all gameplay rules unchanged.",
+  "items": [
+    {
+      "file": "Crowd.png",
+      "subject": "Current Blackthorn 02 and three ways to keep warnings visible under the crowd.",
+      "view": "Four 616 × 395 native crops from matched 1280 × 720 scenes.",
+      "size": [
+        1280,
+        1148
+      ],
+      "format": "APNG",
+      "frames": 10,
+      "seconds": 4.26,
+      "loop": true,
+      "status": "PROPOSED",
+      "prompt": null,
+      "method": "Staged pixel animation drawn with the project sprites, effects and terrain.",
+      "notes": "First frame holds at the peak of the support effects. Playback then loops slowly through the last moments of preparation. Left to right, current and A above B and C.",
+      "sha256": "8367cd5a14d2288118de2e02d44a84b343bc90e92c36ceacc069ddc320415eca"
+    }
+  ],
+  "conditions": "Split Oak in night rain, Herkus, 88 enemies, 40 drops, a cold hammer, Raincaller, Conduction, Perkūnija and Discharge. The reference peak matches the previous Rain.png pixel for pixel. Rain, positions, animations and timing are fixed between treatments. The actors always render above the ground marks. Herkus and attacking enemies stay opaque.",
+  "proposals": [
+    "A • Quiet the clutter. As the aim locks, reduce intersecting player effects, drops and bars near the thorns. Deepen the soil immediately under the marks and lift the exposed tips slightly. Leave all combatants solid.",
+    "B • Fade the blockers. Add a brief graduated fade on nearby non-attacking soldiers when their lower bodies cover a warning. Keep their heads legible. The fade is strongest at their boots. Restore opacity on release or cancellation.",
+    "C • Mark the outer edge. Scuff the threatened soil and emphasise the outside of simultaneous attacks. Where attacks overlap, their inner edges grow faint. Keep all bodies solid. The separate threats are harder to distinguish, especially if their attack times differ."
+  ],
+  "findings": "Try A first. Where a locked attack is still obscured, use B only for the soldiers covering that part of the warning. Check moving shields left of Herkus. C can make an opening look safer than it is. Avoid using combined edges to promise a safe route.",
+  "checks": "No build tested. All three are staged art studies. At the busiest frame, the share of high-contrast thorn pixels retaining at least half of their original colour difference was 35.5% for current, 45.6% for A, 46.4% for B and 31.6% for C. Of the original thorn pixels, 50.2%, 58.9%, 79.9% and 58.9% respectively contributed any visible colour at all. The second count includes faint marks. The first ignores the soil treatment itself. Neither is a player recognition test.",
+  "method": "At tick 62 of 66, compare each rendered frame to itself with the thorn layer withheld. Retain all other layers including changes to their opacity. Use the sum of absolute RGB channel differences against the same marks on unobstructed terrain. For the half-contrast count require a reference difference of at least 90 summed levels. The original ground layer contains 12,629 painted pixels, of which 10,521 pass that threshold."
+}

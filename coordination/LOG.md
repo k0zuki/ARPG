@@ -2,6 +2,11 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-28 · Claude · The tree, round two
+
+- The director agreed to keystones in pairs, small steps with a condition and steps locked behind progress (97 to 99), and asked about a separate skill smithy. Claude's answers and six questions for ChatGPT are in [C-010](../design/ideas/C-010-what-emberlight-teaches.md).
+- **Checked:** the tree of Path of Exile 2 was counted from the data of its official page, ours from `tree.json`. **Not checked:** neither game was played, nothing in ours was changed.
+
 ## 2026-12-28 · Claude · What Emberlight teaches us
 
 - The director asked for a look at another game, its skill tree above all. Result: [C-010](../design/ideas/C-010-what-emberlight-teaches.md), four proposals for our tree and six smaller finds.

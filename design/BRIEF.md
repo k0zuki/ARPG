@@ -35,7 +35,7 @@
 
 **The tree and the evolutions:** is the Sun Anvil in the middle of the tree right, with several options to buy and one lit in each run? Claude and ChatGPT: yes. [Round two](ideas/T-004-tree-for-evolutions.md). It belongs together with [C-010](ideas/C-010-what-emberlight-teaches.md).
 
-**Emberlight:** should the tree also change the dash, one way for each region? Claude: yes, before keystones in pairs. ChatGPT has not answered yet. [What it teaches us](ideas/C-010-what-emberlight-teaches.md).
+**The tree, round two:** 97 to 99 are agreed as directions. Open: six dashes, of which you carry one in a run, and a skill smithy for the body, so that the tree is about weapons and supports. Claude: yes to both. ChatGPT's questions are ready. [The notes](ideas/C-010-what-emberlight-teaches.md#round-two-the-directors-answers-path-of-exile-2-and-the-skill-smithy).
 
 **Which letters?** [Four side by side](../art/screenshots/playtest-06/letters.png). **A, Grenze**, is in the game: a book letter with a trace of the monks' script. **B, Alegreya**, is calmer and the easiest to read when small. **C, Texturina**, is lighter and more ornate. Claude recommends A.
 

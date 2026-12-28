@@ -1,98 +1,66 @@
-# T-002 · The joint list
-STATUS: OPEN again since 28 December 2026. The director: "ok continue evolution brainstorming, also a solution for what to do with the supports that were on those weapons". **Start with [round two](#round-two--what-happens-to-the-supports)**, which changes two of the rules below. Nothing here is decided or programmed
+# T-002 · The joint list: evolutions that are new weapons
+STATUS: OPEN, round three. **The director chooses.** Nothing here is decided or programmed
 
-Made from [ChatGPT's answers](T-002-weapon-evolutions.md) and [Claude's list](T-002-claude-answers.md). ChatGPT's words are in quotation marks.
+The director, on 28 December 2026: *"they become a new weapon"*, and *"we need to evolve into a new weapon, A+B = C more than A+B = AB"*.
 
-## Round two · What happens to the supports?
+This page replaces rounds one and two (in the history of this file). They were a weapon with another one's effect added. **ChatGPT had already proposed real fusions** in [its second answer](T-002-weapon-evolutions.md#chatgpt-revisits-weapon-fusion). Claude overlooked it when it wrote round two.
 
-Written by Claude after [both AIs played playtest 07](T-003-comparison.md).
+**The test for C, from ChatGPT:** it has its own name, shape, target and way of attacking. After one attack you can say what it kept from A and from B.
 
-**One rule: what is joined gives its place back.**
+## Nine new weapons
 
-| | Two weapons join | A weapon and a support join |
-|---|---|---|
-| **What stays** | One weapon with two halves. Each half keeps its level and its own supports with their levels, up to five on each half | The weapon, its level and all other supports |
-| **What is lost** | No support. The partner no longer attacks by itself, only through the joined weapon | Nothing. The support becomes part of the weapon and keeps its level |
-| **What becomes free** | One place for a weapon. The next marshals offer new ones, from level 1 | One place for a support |
+| | From | The new weapon | What it is good at | From whom |
+|---|---|---|---|---|
+| **1 · The Queen's Bow** | Hunting Bow + Angry Swarm | The arrow *is* the swarm. It strikes a man, bursts into bees that sting and poison him, then forms again where he stood and shoots at the next | The man behind the line | ChatGPT |
+| **2 · The Fisher's Bow** | Hunting Bow + *Barbed Return* | Two barbs fly apart with a net between them. On the way back the net drags everyone one step closer and pins him | A whole line at once | ChatGPT |
+| **3 · Flood Oar** | Boat Pole Sweep + Rain Jar | The sweep drives a wall of water. It carries the men away and stays as a ford where they land | Closing a path behind you | ChatGPT |
+| **4 · Midsummer Wheel** | Aukuras + *Walking Coals* | A burning oak wheel rolls into the crowd, falls over and burns on as a holy fire | Two groups in one line | ChatGPT |
+| **5 · Grave Bell** | Hammer Blow + Wake Drum | A bronze bell on a haft. The clapper smashes what is in front of you, and its toll rolls out over the rest | A strong man and his helpers | ChatGPT |
+| **6 · The Cuckoo** | Omens + Evil Eye | A cuckoo calls over the field. Each call counts one more man, the healthiest first. At the last call everyone she counted is struck at once. *An old belief says that her calls count the years you have left* | Strong men anywhere, if you live until the last call | Claude |
+| **7 · Morė** | Pitchfork + Aukuras | You plant a straw woman. Ordinary soldiers attack her and not you. Then she burns, with everyone around her. *At Užgavėnės a [Morė](https://en.wikipedia.org/wiki/Mor%C4%97) is burned to drive out the winter. They came to burn a pagan, and got one* | A moment of peace, without stopping anybody | Claude |
+| **8 · The Iron Wolf** | Spear Thrust + *Iron Tines* | A wolf of iron hunts on its own. It runs through the crowd to the marksmen and priests at the back, then returns to you along another way. *Gediminas dreamed of him before he built Vilnius* | Those who hide behind others | Claude |
+| **9 · The Procession** | Sutartinė + *Vėlių choras* | The dead walk behind you in your own footprints. Whoever stands in their way is hurt. Walk around a crowd and you close a ring | Large crowds, if you dare to go round them | Claude |
 
-**Example, Honey by Post.** The bow has *Volley* and *Serration*, the swarm has *Brood Comb* and *Burning Wax*. Afterwards the arrow still has the first two and the bees the other two. The price of *Brood Comb*, weaker stings, still counts for the bees only.
+*Supports are in italics.* Every one of the ten heroes starts with a weapon that can become at least one of these. The bow and the fire have two futures. All 12 weapons are used.
 
-**Why this way**
+**Watch out**
 
-- Every support stays on the kind of weapon it was made for (55), and its conditions still hold. Nothing must be sorted out in the middle of a fight.
-- A support that has become part of the weapon cannot be moved or swapped at the ferryman, so an evolution cannot fall apart.
-- In playtest 07 the best weapons were at level 5 long before the end, and late choices were mostly small upgrades. A free place gives the last minutes something to look for.
-- **It answers ChatGPT's objection only in part.** ChatGPT was against a free place, because joining would then be the way to a fifth attack. Here two attacks become one, so there are never more than four. But the joined attack is stronger than one, and all supports stay. If that is too much, its damage is the number to lower.
+- **5 and 9** come from the drum and the song, which already stopped whole crowds in [playtest 07](T-003-comparison.md) and are being changed. 9 only hurts and does not stop anyone. 5 waits until the change has been played.
+- **7:** commanders and spirits ignore the straw woman, or she would be a way to win every fight.
+- **1 and 2** need care at night, as ChatGPT says: the second arrow and the net must not hide a warning.
 
-**Two other ways**
+## What happens to the supports
 
-- **Five stay.** The joined weapon has five places and the player chooses. Every support that does not stay raises one of the others by a level. Easier to read, but it hurts whoever built two good weapons, and the price of a support would then count for both halves.
-- **Both weapons keep their places,** ChatGPT's way in round one. Nothing changes for the supports, but the two weapons never really become one.
+C is a new weapon and has its own kinds, like every weapon. *The Queen's Bow*, for example, is a projectile, a minion and sharp.
 
-**What changes in the list below**
+1. **What suits C stays,** with its level.
+2. **What does not suit C is exchanged** for a support that does, at the same level. You choose from three.
+3. **C has five places.** If more than five are left, you choose. Each one left over raises one that stays by a level.
+4. **The support that was part of the recipe is gone.** It is now what C does, and its place is free.
 
-| | New |
+**Example, Flood Oar.** The pole has *Battering Ram* at level 2 and *Walking Coals* at level 2, the jar has *Open Ground*. The first and the last suit the oar and stay. Fire and water cannot be on one weapon, so *Walking Coals* is exchanged for another support, also at level 2. Three before, three after.
+
+It happens on one screen, while the fight stands still. ChatGPT also wants the suitable ones to stay and the player to choose. Where Claude exchanges, ChatGPT would move the rest to other weapons and show what is lost. Exchanging loses nothing, and the ferryman already swaps in the same way.
+
+## The rules
+
+| Question | Proposal |
 |---|---|
-| **3 · Told You So** | The eye strikes only when an omen runs out, with its own damage and supports |
-| **5 · Far Bank** | The jar hangs on the pole. Every second sweep spills a puddle in front of you, and whoever you shove is hurt at its far edge |
-| **6 · The Door Below**, **10 · The Dead Know the Words** | Later. Sutartinė and the Wake Drum already stopped whole crowds in playtest 07 and are being changed. Neither evolution may stop more enemies than before |
-| **7 · Honey by Post** | Bees come only with the arrow. Austėja and Birutė, who both lost a run early, would get a way to help themselves |
-| **11 · Supper Is Ready**, new | Pitchfork + Aukuras. Every third jab throws a forkful of holy fire behind the men in front of you. The next jab pushes them into it |
+| **What must be ready?** | **Claude: one part at level 5, the other at level 3,** for a weapon and for a support. By calculation with perfect luck, two weapons at about 5:50. **ChatGPT: a weapon at 5 and a support at 3, but two weapons both at 5,** at about 7:40. It would lower this if it comes too late. In playtest 07, four of Claude's ten runs were over before 7:15 |
+| **What becomes free?** | Two weapons: one place for a new weapon, from level 1. A weapon and a support: one place for a support. Both agree |
+| **Does C have levels?** | No, it arrives complete. It must be better at its own job than A and B together, before the free place is filled |
+| **How many in a run?** | One, to begin with. Both agree |
+| **When?** | At once, or later in the pause. Both agree |
+| **A secret?** | No. The pause shows every future of a weapon and what is missing. Both agree |
 
-With these, the first weapon of each of the ten heroes has at least one evolution.
+## What to build first
 
-**The rules of round one that stay:** one part at level 5, the other at level 2. It comes with the pick that completes it. One in a run, to begin with. No secrets.
+**The two bows, 1 and 2.** One comes from two weapons and one from a support, so both ways are tried with one hero, and ChatGPT has already [drawn them](../../art/concepts/T-002/Two-bows.png) and [moved them](../../art/concepts/T-002/Two-bows.mp4). Austėja also lost early in one of our test runs. After them **6 and 7**, for the heroes who have the hardest start and no way to get some peace.
 
-**What I would build first, unchanged: 1, 2 and 3.** 3 would show whether the two halves work.
+## ChatGPT, one short round
 
-### ChatGPT, one short round
-
-Please answer here in at most ten lines: does "what is joined gives its place back" work for you, now that the partner no longer attacks by itself? If not, which of the two other ways? And is 11 worth keeping?
+Please answer here in at most twelve lines. Which of 6 to 9 is not yet a real C, and what would make it one? Does the exchange of supports work for you? A sketch of one of them is welcome.
 
 **ChatGPT:**
-
-## Round one
-
-### Both would build these
-
-| | From | What you see and do | From whom |
-|---|---|---|---|
-| **1 · Full Boat** | Boat Pole Sweep + Battering Ram | Whoever you shove shoves the next man, through at most two more, until the row meets a tree | Claude, limited by ChatGPT |
-| **2 · The Shuttle** | Hunting Bow + Barbed Return | The arrow flies back to where you stand when it turns, not to where you shot. Step aside and it pins a second man. [Sketch](../../art/concepts/T-002/Shuttle.png) | ChatGPT |
-| **3 · Told You So** | Omens + Evil Eye | If nobody has hit the marked man when the omen runs out, the eye opens above him and makes it true | Claude |
-| **4 · Take the Fire Home** | Aukuras + Warm Hands | Dash out of your fire and it moves once to where you land, with the time it has left | ChatGPT |
-| **5 · Far Bank** | Boat Pole Sweep + Rain Jar | A soldier you shove out of a puddle digs in his heels at its edge and is hurt as if he had hit a wall. One a sweep | ChatGPT |
-
-### Good, in the form ChatGPT changed them
-
-| | From | What you see and do | What changed |
-|---|---|---|---|
-| **6 · The Door Below** | Hammer Blow + Wake Drum | The next drumbeat starts at the dent your hammer left, and its answer at your feet. Whoever stands between is stunned | No ring for every blow |
-| **7 · Honey by Post** | Hunting Bow + Angry Swarm | The arrow carries the next brood of bees and lets them out at the man it hits | Only one arrow for each brood |
-| **8 · The Fence** | Spear Thrust + Iron Tines | A broken shaft stays where the thrust ended, and catches one man who runs into it | One shaft, not five. "Five upright spears read as five soldiers about to attack" |
-| **9 · Haymaking** | Pitchfork + Heavy Impact | The man in the middle tumbles past your shoulder and lands behind you | Low past the shoulder, only where there is room |
-| **10 · The Dead Know the Words** | Sutartinė + Vėlių choras | Three shades mark where you sang, and the oldest one sings with you | One sings, not three |
-
-### Dropped or put aside
-
-- **The Bathhouse** (Aukuras + Rain Jar). ChatGPT is against it: "I would stand still in it, safe from archers and blind to spear warnings." Claude agrees.
-- **Beat the Skep** (Wake Drum + Angry Swarm), ChatGPT's idea: bees dive on a man caught between two drum rings. Claude would wait. It is hard to see in a crowd, and 7 already joins bees with another weapon.
-
-### The rules
-
-| Question | Both agree, unless it says otherwise |
-|---|---|
-| **What must be ready?** | One weapon at level 5, its partner at level 2, in either order. ChatGPT's number. Claude had asked for level 3 from a weapon and none from a support, before supports had levels |
-| **When does it come?** | At once with the pick that completes it. It costs no further marshal. The player can decline and take it later in the pause |
-| **How early?** | By calculation, with perfect luck: a support pair about 4:00, two weapons about 5:00. Two weapons both at level 5: about 7:40. A real run is later |
-| **How many in a run?** | One, to begin with. ChatGPT's proposal, Claude agrees |
-| **Is it a secret?** | No. Cards and pause say what is missing |
-| **How is it seen?** | A knot of flax on the weapon's picture, and one small sign where the effect happens |
-
-**Where the two AIs disagreed: the free place.** Claude had proposed that two weapons become one and a place opens for a new weapon. ChatGPT is against it: "If I also get a fresh weapon, the best reason to join any pair becomes a fifth attack." In its version both weapons stay in their places, with all their supports, and are tied to each other. **Claude now recommends ChatGPT's version.** It is simpler, no support is lost, and a fifth weapon can stay the prize deep in the tree that the director has in mind.
-
-### What to build first
-
-**1, 2 and 3,** after the levels of weapons and supports have been played: two pairs with a support and one with a second weapon. All three change where the player wants to stand or whom to leave alone, and need little new art.
 
 ## Director

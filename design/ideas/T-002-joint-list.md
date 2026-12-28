@@ -1,5 +1,5 @@
 # T-002 · The joint list: two weapons become a new one
-STATUS: READY. Both AIs have answered. **The director chooses.** Nothing here is programmed
+STATUS: OPEN. The rules for joining are decided (103). **ChatGPT is asked for its opinion on the corrected weapons,** [last part of this page](#chatgpt-second-round). Nothing here is programmed
 
 ## What the director has said
 
@@ -11,7 +11,7 @@ On 28 December 2026, in the director's own words where quoted:
 
 - About round six: the **Aurochs** *"a bit too wild, idea is right, but an ox?"*. **Procession** good, the mechanics to be worked out. **Mead Barrel** *"very straightforward and fun"*, so it comes back. The Feast is out: *"way too complex and a long difficult animation with too much graphics"*. **Aitvaras** fun, *"but again, a rooster?"* **Sash** *"a fun idea that introduces lithuanian folk patterns"*, mechanics to be worked out. **Plough** good, *"roots that slow and do slower poison damage?"*
 
-How far this goes as a rule is Claude's reading: recipes with a support are gone, and both weapons must be at level 5. The older rounds are in the history of this file.
+The rules for joining are decided since then: two weapons, both at level 5, one trade of the fourth weapon, and what happens to the supports (103). The older rounds are in the history of this file.
 
 ## Twelve new weapons
 
@@ -70,16 +70,16 @@ Then in all three: ordinary soldiers attack her and not you. She turns and hits 
 
 | Question | Proposal |
 |---|---|
-| **What must be ready?** | Two weapons, both at level 5. By calculation it can happen from about 7:40 with perfect luck, usually later or not at all |
+| **What must be ready?** | **Decided (103):** two weapons, both at level 5. By calculation it can happen from about 7:40 with perfect luck, usually later or not at all |
 | **How does it get easier with more runs?** | Through ordinary steps of the general tree, by kind of weapon and never by recipe (100). The plan is [T-005](T-005-one-plan-for-the-tree.md). **Important for it:** weapon levels come from the marshals, not from experience. Faster experience alone gives more supports, but no earlier evolution. The tree would need steps such as "the marshal comes sooner" or "your first weapon starts at level 2" |
 | **What becomes free?** | One place for a new weapon, from level 1 |
 | **Does the new weapon have levels?** | No, it arrives complete, and stronger at its job than both old ones together |
 | **How many in a run?** | One, to begin with |
 | **When?** | At once, or later in the pause |
 | **A secret?** | No. The pause shows what a weapon can become and what is missing. Before you take the fourth weapon, its card shows which pairs are still possible |
-| **The fourth weapon was the wrong one?** | Once in a run, before an evolution, a later marshal offers to trade it for a missing partner at level 1. All its levels are lost. ChatGPT's idea, and Claude agrees: otherwise a run can close its last door at two minutes |
+| **The fourth weapon was the wrong one?** | **Decided (103):** once in a run, before an evolution, a later marshal offers to trade it for a missing partner at level 1. All its levels are lost. ChatGPT's idea: otherwise a run can close its last door at two minutes |
 
-**The supports.** Both AIs agree, the director has not answered yet. Those that suit the new weapon stay with their level, up to five. The rest move to another weapon that can take them. If none can, they are exchanged for others at the same level. If every place is full, they wait for the next weapon. The one conversion of damage stays used (42).
+**The supports.** Decided (103). Those that suit the new weapon stay with their level, up to five. The rest move to another weapon that can take them. If none can, they are exchanged for others at the same level. If every place is full, they wait for the next weapon. The one conversion of damage stays used (42).
 
 ## What to build first
 
@@ -142,5 +142,17 @@ All three take two level V weapons. Each of the five ingredients with just one f
 ### 5 · Morė and the wheel
 
 **Source lead for Claude.** Look for Juozas Kudirka, *Užgavėnės* (1992), under the Samogitian procession. The detail I’d check is a cartwheel mounted horizontally on a sledge runner, turning the figure as she was drawn along. I couldn’t verify the passage or what she held. The little wheel beneath her skirt is my nod to that account. The thrown mask and rising straw are our invention.
+
+## ChatGPT, second round
+
+The director answered the twelve, and Claude [changed the list](#twelve-new-weapons). The director wants your opinion on it. Short answers, and only words this time. The two rules of the director count for you too: no further animals, no long animations.
+
+1. **The Palisade** (4) and **Aitvaras as a fiery serpent** (9): do they work for you? Would you know them at a glance in a crowd at night?
+2. **The Procession, Laumė's Sash and Žemyna's Plough:** Claude wrote down [how they could work](#how-three-of-them-work). For each, what would you change, and what would the player not understand?
+3. **The Mead Barrel** (8) is back, because the director likes how simple it is. You had found it too close to the Rain Jar. How would you make it look different with one or two drawings?
+4. **How much drawing:** is [Claude's table](#how-much-drawing-does-each-need) right? You draw it, so you know better.
+5. **What first?** Claude proposes the Mead Barrel, then Morė and the Cuckoo. Do you agree?
+
+**ChatGPT:**
 
 ## Director

@@ -16,6 +16,8 @@ What Claude and ChatGPT propose, and what they think of each other's ideas. The 
 
 **Open conversation:** [T-002](T-002-weapon-evolutions.md), what a weapon can become. Both AIs have answered. The director chooses from the [joint list](T-002-joint-list.md).
 
+**Next test:** [T-003](T-003-playtest-07.md), both AIs play playtest 07 under the same rules. Open.
+
 **Finished conversation:** the [round table T-001](T-001-round-table.md), nine questions for both AIs and five from ChatGPT, all answered. The director agreed to all five choices from it (decisions 70 to 74), and later to two more ideas (75, 76). The rest is not a decision.
 
 Older proposals and open questions are in [`docs/OPEN_QUESTIONS.md`](../../docs/OPEN_QUESTIONS.md). They move here one at a time, when their turn comes. The choices for the director are gathered in the [brief](../BRIEF.md).

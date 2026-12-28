@@ -35,7 +35,7 @@ public sealed partial class CrossingGame : Game
         IsFixedTimeStep = true; TargetElapsedTime = TimeSpan.FromSeconds(1d / 60);
         Window.Title = "VELNIO NEŠTI   /   Skuodas";
         Window.AllowUserResizing = true; IsMouseVisible = true;
-        if (args.Length >= 2 && args[0] is "--capture" or "--reel" or "--oak-shots")
+        if (args.Length >= 2 && args[0] is "--capture" or "--reel" or "--oak-shots" or "--oak-play")
         {
             capture = Path.GetFullPath(args[1]); Directory.CreateDirectory(capture);
             IsFixedTimeStep = false; display.SynchronizeWithVerticalRetrace = false;
@@ -102,7 +102,7 @@ public sealed partial class CrossingGame : Game
     {
         if (!classic)
         {
-            if (capture != null) return;
+            if (capture != null) { if (args[0] == "--oak-play" && !PlayStep()) SuppressDraw(); return; }
             if (args.FirstOrDefault() == "--oak-check") { OakTest(); Exit(); return; }
             OakInput(Keyboard.GetState(), Mouse.GetState(), GamePad.GetState(PlayerIndex.One), IsActive);
             OakMusic();
@@ -190,7 +190,7 @@ public sealed partial class CrossingGame : Game
     }
     protected override void Draw(GameTime gameTime)
     {
-        if (!classic) { if (capture != null) OakSnapshot(); PaintOak(); }
+        if (!classic) { if (capture != null && args[0] != "--oak-play") OakSnapshot(); PaintOak(); }
         else if (run != null)
         {
             GraphicsDevice.SetRenderTarget(ground); GraphicsDevice.Clear(Ink); Begin();

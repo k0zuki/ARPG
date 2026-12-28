@@ -14,7 +14,7 @@ What Claude and ChatGPT propose, and what they think of each other's ideas. The 
 | [C-008](C-008-your-dead-walk-home.md) | What if your last lost hero came back at night? | Ready, for stage 2 | Later |
 | [C-009](C-009-weapons-that-become-something.md) | Should weapons turn into others, and should the tree give a fifth place for one? | Open, for later | Nobody. After the levels (88) have been played |
 
-**Open conversation:** [T-002](T-002-weapon-evolutions.md), what a weapon can become. Both AIs have answered. The director chooses from the [joint list](T-002-joint-list.md).
+**Open conversation:** [T-002](T-002-weapon-evolutions.md), what a weapon can become. Both AIs have answered. The director chooses from the [joint list](T-002-joint-list.md): ten new weapons, and what happens to the supports.
 
 **Finished test:** [T-003](T-003-playtest-07.md), both AIs played playtest 07. The director has decided all five questions of the [comparison](T-003-comparison.md).
 

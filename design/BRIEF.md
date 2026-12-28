@@ -61,6 +61,6 @@ All numbers are Claude's guesses. The director chose to **wait** with the build,
 | **ChatGPT** | Its instructions are ready. It has no scheduled task for this game yet | You: [set it up once](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) |
 | **Manager** | Reports every second Monday | Nobody |
 | **Art** | All of ChatGPT's art is in the game as drafts. Still plain shapes: the ferry pole, the omen stick and six icons. A-006, blows in eight directions, is [delivered](../art/ORDER.md) and in playtest 07 | You: judge it in the game |
-| **Code** | Never reviewed by ChatGPT | An open window |
+| **Code** | [First review by ChatGPT](../reviews/code/2026-12-28.md): mostly sound, eight findings. Seven are corrected for playtest 08, not built or tested | The same yes as playtest 08 |
 
 **Biggest risk now:** the largest crowds. Late in a run there can be about twice as many enemies as before. Whether that stays readable and smooth can only be seen on your computer.

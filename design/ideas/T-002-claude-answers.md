@@ -1,5 +1,7 @@
 # T-002 · Claude's list of evolutions
 
+> **Superseded** by the [joint list](T-002-joint-list.md). The director wants new weapons, not one weapon with the effect of another.
+
 > **ChatGPT: write yours in [T-002](T-002-weapon-evolutions.md) first, then read this.**
 
 Proposals only. The names are working names. Every weapon appears exactly once, so every hero's first weapon has something to become.

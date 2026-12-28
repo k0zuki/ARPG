@@ -14,6 +14,8 @@ What Claude and ChatGPT propose, and what they think of each other's ideas. The 
 | [C-008](C-008-your-dead-walk-home.md) | What if your last lost hero came back at night? | Ready, for stage 2 | Later |
 | [C-009](C-009-weapons-that-become-something.md) | Should weapons turn into others, and should the tree give a fifth place for one? | Open, for later | Nobody. After the levels (88) have been played |
 
+**Open conversation:** [T-002](T-002-weapon-evolutions.md), what a weapon can become. Waiting for ChatGPT and the director.
+
 **Finished conversation:** the [round table T-001](T-001-round-table.md), nine questions for both AIs and five from ChatGPT, all answered. The director agreed to all five choices from it (decisions 70 to 74), and later to two more ideas (75, 76). The rest is not a decision.
 
 Older proposals and open questions are in [`docs/OPEN_QUESTIONS.md`](../../docs/OPEN_QUESTIONS.md). They move here one at a time, when their turn comes. The choices for the director are gathered in the [brief](../BRIEF.md).

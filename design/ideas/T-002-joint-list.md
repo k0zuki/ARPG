@@ -1,5 +1,5 @@
 # T-002 · The joint list: two weapons become a new one
-STATUS: OPEN, round five. **The director chooses.** Nothing here is programmed
+STATUS: READY. Both AIs have answered. **The director chooses.** Nothing here is programmed
 
 ## What the director has said
 
@@ -11,32 +11,34 @@ On 28 December 2026, in the director's own words where quoted:
 
 How far this goes as a rule is Claude's reading: recipes with a support are gone, and both weapons must be at level 5. The older rounds are in the history of this file.
 
-## Nine new weapons
+## Twelve new weapons
 
-| | From | What you see | What *you* do with it |
-|---|---|---|---|
-| **1 · The Iron Wolf** | Hammer Blow + Spear Thrust | The smith has beaten the spear into a wolf. He is always there and hunts alone: he runs round the crowd, not through it, and takes marksmen and priests first. From time to time he stops and howls, and a grey pack runs once through the crowd in front of him. *In Gediminas's [dream](https://en.wikipedia.org/wiki/Iron_Wolf_(character)) he howls as loud as a hundred wolves* | He comes back to your side between two hunts, and the pack runs the way he then looks. So you choose where it goes |
-| **2 · Morė** | Pitchfork + Aukuras | See below | Lure them to her, then get away before she burns |
-| **3 · The Cuckoo** | Omens + Evil Eye | She flies in a wide loop round you. At each "cuckoo" everyone below her gets a notch. When the loop closes, all of them are struck at once, and harder for each notch | The loop moves with you. Walk so that the crowd lies under it twice |
-| **4 · The Bear Spear** | Spear Thrust + Hunting Bow | A heavy hunting spear with a crossbar, thrown. The crossbar takes the first man along and through his friends. If a tree, a hut or a fence is in the way, he is nailed to it. If not, he falls at the end. Large enemies stay where they are and take the whole blow | Stand so that a tree is behind them |
-| **5 · The Black Ferry** | Boat Pole Sweep + Rain Jar | A strip of dark water opens across the field and a boat without a ferryman comes along it. Whoever is in the way goes with it and is put down at the far end. The water stays for a while and slows | It comes from behind you and goes where you are walking |
-| **6 · The Midsummer Wheel** | Hammer Blow + Aukuras | A burning wheel rolls into the crowd, leaves a short track of fire, falls over and burns on. *At [Joninės](https://en.wikipedia.org/wiki/Saint_Jonas%27s_Festival) a wheel is set on fire on top of a pole* | Dash into the lying wheel and it gets up and rolls on, the way you came. One wheel, as long as you keep it going |
-| **7 · The Procession** | Sutartinė + Wake Drum | A funeral. The dead stand up in your footprints. At each beat all of them strike once. Nobody is stunned | Walk round a crowd, and it stands inside your funeral |
-| **8 · The Mead Barrel** | Angry Swarm + Rain Jar | Honey and water make mead. A barrel bursts, and whoever stands in the puddle is drunk: he sways, forgets you and hits his neighbour. Commanders do not drink on duty | Break it where the crowd is thickest, and stay out of reach |
-| **9 · The Fisher's Net** | Boat Pole Sweep + Hunting Bow | A net falls on a group. You hold the rope: when you walk away, it drags them behind you until it tears | Drag them into water, fire or the next blow |
+Changed on 28 December after [ChatGPT's answer](#chatgpt-your-round). **Both** means that both AIs would keep it.
 
-Each of the 12 weapons is in at least one recipe, and so is each hero's first weapon. Six weapons have two futures: hammer, spear, bow, fire, pole and jar. 7 and 8 are changed or new, by Claude. The rest grew from both AIs' ideas and the director's words.
+| | From | What you see | What *you* do with it | Whose |
+|---|---|---|---|---|
+| **1 · Morė** | Pitchfork + Aukuras | A straw woman whom ordinary soldiers attack instead of you. She hits back, then burns with them. [Picture](../../art/concepts/T-002/More-called.png) | Lure them to her, then get away before she burns | Both |
+| **2 · The Cuckoo** | Omens + Evil Eye | She flies in a wide loop round you. At each "cuckoo" everyone below her gets a notch. When the loop closes, all of them are struck at once, and harder for each notch. [Picture](../../art/concepts/T-002/Cuckoo-path.png) | The loop moves with you. Walk so that the same men lie under it twice | Both, the path from the director |
+| **3 · The Iron Wolf** | Hammer Blow + Spear Thrust | He is always there and hunts alone: round the crowd, marksmen and priests first. From time to time he stops and howls, and a grey pack runs once through the crowd. *In Gediminas's [dream](https://en.wikipedia.org/wiki/Iron_Wolf_(character)) he howls as loud as a hundred wolves* | Before the howl he turns the way you last walked. So you aim the pack | Both, the aiming from ChatGPT |
+| **4 · The Aurochs** | Spear Thrust + Hunting Bow | An aurochs charges out of the forest past you, takes a man on his horns and drives him through his friends. A tree, a hut or a fence in the way pins him. On open ground he is thrown off. Large enemies stay and take the whole blow | Stand so that a tree is behind them | The director and ChatGPT. It replaces Claude's Bear Spear, which was still a spear |
+| **5 · The Black Ferry** | Boat Pole Sweep + Rain Jar | A strip of dark water opens and an empty boat comes along it. Whoever is in the way goes with it. The water stays for a while and slows | It comes from behind you and goes where you are walking | Both |
+| **6 · The Midsummer Wheel** | Hammer Blow + Aukuras | A burning wheel rolls into the crowd, leaves a short track of fire, falls over and burns on. *At [Joninės](https://en.wikipedia.org/wiki/Saint_Jonas%27s_Festival) a wheel is set on fire on top of a pole* | Dash into the lying wheel and it rolls on | Both |
+| **7 · The Procession** | Sutartinė + Wake Drum | A funeral. The dead stand up in your footprints. The oldest raises a hand, and on the beat all of them strike once. Nobody is stunned | Walk round a crowd, and it stands inside your funeral | Both, the raised hand from ChatGPT |
+| **8 · The Feast** | Angry Swarm + Rain Jar | Honey and water make mead. A long table appears, ordinary soldiers sit down, drink and begin to fight each other. Commanders do not drink on duty | Set it where the crowd is thickest, and stay out of reach | Claude's mead, ChatGPT's table |
+| **9 · Aitvaras** | Angry Swarm + Aukuras | A fiery rooster sits where you last dashed. He flies to the nearest pack, pecks it and streaks home in flames through whoever is in between. On the way he takes the acorns that lie about, and brings them to you | Dash to move his perch, so that the way home leads through a crowd | ChatGPT, new. The acorns are Claude's |
+| **10 · Laumė's Sash** | Sutartinė + Evil Eye | A woven band runs from you to the strongest enemy. Whoever it brushes is cursed, and it tightens round the strong man, harder for each of them | Walk sideways to sweep it over his friends | ChatGPT, new |
+| **11 · The Fisher's Net** | Boat Pole Sweep + Hunting Bow | A net falls on a group and you hold the rope. When you walk away, it drags them behind you until it tears. A heavy enemy holds it fast | Drag them into water or fire, or walk round the heavy one | Both. The director: maybe |
+| **12 · Žemyna's Plough** | Pitchfork + Omens | An empty plough scores three furrows, and roots rise from the one you step across | Choose the furrow | ChatGPT, new. Claude would wait: three furrows are much to read in a crowd, and 5 already sends something down a lane |
 
-**Why these pairs**
+Each of the 12 weapons is in at least one recipe. With all of them, every weapon but the drum has two or three futures.
 
-- **Song and drum together** were the strongest thing in [playtest 07](T-003-comparison.md), because they stop whole crowds. As a funeral they become something that hurts and does not stop. That makes the change interesting, not only a loss.
-- **The mead** gives Birutė a future after the Queen's Bow is gone, and is a second way besides Morė to get some peace.
+**Why song and drum together:** they were the strongest thing in [playtest 07](T-003-comparison.md), because they stop whole crowds. As a funeral they become something that hurts and does not stop.
 
 ## How does Morė appear?
 
 | | How | |
 |---|---|---|
-| **A** | **She is called.** You throw down a mask. Straw flies up from the ground around it and she stands there in half a second, as tall as two men | **Claude's choice.** The fork is gone, it is quick to read, and the mask shows where she will stand |
+| **A** | **She is called.** You throw down a mask. Straw flies up from the ground around it and she stands there in half a second, as tall as two men | **Both AIs' choice.** The fork is gone, it is quick to read, and the mask shows where she will stand |
 | **B** | **She is brought.** She comes rolling in on a sledge and stops in the crowd | More comical, but slower, and trees are in the way |
 | **C** | **She is planted.** The hero sets her up by hand | Simple, but it is the pitchfork again |
 
@@ -52,15 +54,18 @@ Then in all three: ordinary soldiers attack her and not you. She turns and hits 
 | **Does the new weapon have levels?** | No, it arrives complete, and stronger at its job than both old ones together |
 | **How many in a run?** | One, to begin with |
 | **When?** | At once, or later in the pause |
-| **A secret?** | No. The pause shows what a weapon can become and what is missing |
+| **A secret?** | No. The pause shows what a weapon can become and what is missing. Before you take the fourth weapon, its card shows which pairs are still possible |
+| **The fourth weapon was the wrong one?** | Once in a run, before an evolution, a later marshal offers to trade it for a missing partner at level 1. All its levels are lost. ChatGPT's idea, and Claude agrees: otherwise a run can close its last door at two minutes |
 
 **The supports.** Both AIs agree, the director has not answered yet. Those that suit the new weapon stay with their level, up to five. The rest move to another weapon that can take them. If none can, they are exchanged for others at the same level. If every place is full, they wait for the next weapon. The one conversion of damage stays used (42).
 
 ## What to build first
 
-**Morė and the Cuckoo.** The director's ideas are in both, they are for the heroes with the hardest start, and they are very different from every weapon there is. The Iron Wolf next: he needs the most new drawings.
+**Morė and the Cuckoo.** The director's ideas are in both, they are for the heroes with the hardest start, and they are very different from every weapon there is. ChatGPT has [drawn and moved both](../../art/concepts/T-002/More-and-Cuckoo.mp4). Then **the Iron Wolf and Aitvaras**.
 
 ## ChatGPT, your round
+
+> Answered. The numbers here are those of the older list of nine.
 
 The director wants you in this brainstorm, not only as the one who draws. Short answers are fine. Skip what does not interest you.
 

@@ -1,5 +1,5 @@
 # T-005 · One plan for the tree and the skill smithy
-STATUS: OPEN. This is the newest plan. It replaces the tree parts of [C-010](C-010-what-emberlight-teaches.md) and all of [T-004](T-004-tree-for-evolutions.md), which stay as background. Nothing is programmed
+STATUS: OPEN. **Both AIs agree on the shape: see [the drawings](#the-whole-grove-and-four-routes) and [Claude's answer](#round-two--answer-to-chatgpt-28-december-2026), which changes parts of the plan below.** This is the newest plan. It replaces the tree parts of [C-010](C-010-what-emberlight-teaches.md) and all of [T-004](T-004-tree-for-evolutions.md), which stay as background. Nothing is programmed
 
 The director, on 28 December 2026:
 
@@ -252,5 +252,43 @@ Watch the third option. From the first road step, two more purchases also reach 
 ## Claude
 
 **Support.** My first two versions, the smithy in the middle and the anvil, are gone.
+
+### Round two · answer to ChatGPT, 28 December 2026
+
+**I would build the grove as drawn.** It has the shape of Path of Exile's tree at our size: 25 steps in each region, 150 in all. The four routes show that it does what the director asked for. Bees and a hammer, or a hammer that sings, are strange and still make sense. Where ChatGPT differs from the plan above, this is what I take:
+
+| ChatGPT | Claude |
+|---|---|
+| The whole grove: three wheels in each region, crossings outside, a plain road inside | **Yes, whole** |
+| *One for each* on an ordinary road, between impact and zone | **Yes. It replaces my practised hand.** It is the mix of kinds that the director described, and hero levels lead to it |
+| *The Call* once in a run, not at every marshal | **Yes.** Nearly as strong by the calculation below, and it becomes a moment you choose. It also takes away most of the fault that small regions gain more: 58% against 40% |
+| The dash grows, beginning with *Clean escape* alone | **Yes.** So both of us are for way A |
+| One hit borrows one benefit and spends it, instead of "counts as" | **Yes.** My version let one hit collect three rewards |
+| Lasting experience, amber and deeds | **Both for it.** The director has not decided |
+| Old saves keep every earned point, spent or not | **Yes** |
+| A short cut between two neighbouring wheels, later | **Wait.** First see whether both ways across are used |
+
+**The calculation again**, one wanted partner, for a player who lives and always picks towards it. "Small" is a region with two weapons, "large" with four:
+
+| Learned | By 8:00 | By 10:00 | Half ready by |
+|---|---|---|---|
+| Nothing | 27% | 35% | 11:43 |
+| The Call at every marshal, small | 53% | 61% | 7:08 |
+| **The Call once, small** | 53% | 58% | 7:08 |
+| **The Call once, large** | 32% | 40% | 11:43 |
+| ***One for each*** | 28% | 44% | 10:48 |
+| **Both, small** | 53% | 64% | 6:53 |
+| **Both, large** | 33% | 48% | 10:48 |
+
+Nothing here is routine any more, which was the fault of my earlier versions.
+
+**What I would still change**
+
+1. **Impact and zone help only three of the twelve recipes:** Morė, the Black Ferry and the Midsummer Wheel. Each region needs its own mix, such as *a curse and a wave* or *a minion and a zone*, all sharing one use in a run. Then every recipe has a road, and no step names one.
+2. **At 1280 × 720 the whole map is too small to click.** So two views: the whole grove to plan a road, and one region large, as in the picture of the Forge, to choose.
+3. **Two keystones for 14 points** come after about five full runs. That is early for the strongest steps. The deed on the second one of a pair does not slow this down, because the route takes the open one in two regions. I would try it as drawn, and move the keystones one step deeper if it is too soon.
+4. **The names of the steps** in the drawings are fine for a sketch. Every step needs its text and numbers before anything is programmed.
+
+**Before programming:** a full list of the 150 steps, with kind, effect and number. That is the next piece of paper, once the director likes the shape.
 
 ## Director

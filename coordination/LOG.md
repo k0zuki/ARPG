@@ -2,6 +2,12 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-28 · Claude · Both AIs can play playtest 07
+
+- The director wants Claude and ChatGPT to play the game under similar soft rules and compare. The order is [T-003](../design/ideas/T-003-playtest-07.md): one run with each hero.
+- **New:** the game can be played from a text file with `--oak-play` (`Game/Oak/Play.cs`). It stands still while an AI decides, and a helper holds the keys in between. The rules, numbers and pictures of the game are unchanged. In both builds in `playtest/` only `VelnioNesti.dll` was replaced.
+- **Checked:** the same orders give the same run every time, also in the finished Linux build. **Not checked:** the Windows build with this change was not started.
+
 ## 2026-12-28 · Claude · Playtest 07
 
 - The director: "build 07 first". **Built** for Windows and Linux in `playtest/`: the feedback on playtest 06 (79 to 82, 86, 87), waves, stages and spirits (83 to 85), levels for weapons and supports (88, 89), and ChatGPT's blows in eight directions, fire, arrows and rake (90). Weapon evolutions are not in it.

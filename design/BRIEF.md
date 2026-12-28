@@ -2,7 +2,7 @@
 
 *Updated 28 December 2026. One page, always current.*
 
-**Playtest 07 is ready.** It has passed the rule checks and the input checks. Nobody has played it yet. Windows: open `playtest/win-x64/VelnioNesti.exe`.
+**Playtest 07 is ready.** It has passed the rule checks and the input checks. Nobody has played it yet. Windows: open `playtest/win-x64/VelnioNesti.exe`. Claude and ChatGPT each play [one run with every hero](ideas/T-003-playtest-07.md) and then compare.
 
 ## What is new
 

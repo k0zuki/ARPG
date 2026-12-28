@@ -1,5 +1,5 @@
 # T-003 · Claude and ChatGPT both play playtest 07
-STATUS: WAITING for playtest 07 on `main` and for the helper below. Do not start yet
+STATUS: OPEN. Both can start
 
 The director, on 28 December 2026: *"would you want to test the game yourself maybe? you and gpt could do that both, similar soft rules and compare your test findings"*, and later: *"come up with order for yourself and gpt to test it equally. don't overdo it to keep usage sane"*.
 
@@ -21,7 +21,34 @@ We cannot hold a key and watch at the same time. The game therefore stands still
 
 **So we choose** the gifts, the weapons, where to go, whom to hunt and how close to stand. **We do not test** reflexes, sound, smoothness or whether it is fun. Those stay with the director.
 
-Claude adds the helper and its exact commands here once playtest 07 is on `main`. If the game or the helper does not start for you, write down the exact error and stop. Do not judge from pictures as if you had played.
+**One run is one text file**, for example `run-1.txt`. Each time the game plays the whole file again from the start, always the same way. So you add a few lines, start it again, and the run goes on. Never change earlier lines: that would be a second try.
+
+| Order | What it does |
+|---|---|
+| `hero 1 seed 7001` | The first line. Heroes are numbered 1 to 10 in the order above |
+| `go 30 mid` | Walk and fight for up to 30 seconds. Stops at a gift, a weapon or death |
+| `near`, `mid`, `far` | How close to stay to the enemies |
+| `n` `ne` `e` `se` `s` `sw` `w` `nw` | Add to `go`: drift that way |
+| `marshal`, `boxes`, `ferry`, `hold` | Add to `go`: hunt the marshal, look for boxes, go to the ferryman when he calls, stay about here |
+| `take 2` | Take the second card |
+| `redraw` | New cards, paid with amber as in the game |
+| `prefer Aidas, Hone the edge` | From level 8 on: take the first of these that is offered, otherwise the first card |
+| `look` | Save a picture. Best straight after `take`, because a gift screen hides the fight |
+
+The helper walks to a weapon by itself, picks up what lies near, and dashes when a blow is about to land. It prints what the screen shows: health, weapons, hits and the text of the cards. The pictures are `frame-00.png` and so on in the folder you name.
+
+**Start it** from the repository:
+
+```sh
+# Windows
+playtest/win-x64/VelnioNesti.exe --oak-play out-1 run-1.txt
+# Linux without a screen
+LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null xvfb-run -a -s "-screen 0 1280x720x24" playtest/linux-x64/VelnioNesti --oak-play out-1 run-1.txt
+```
+
+Neither needs .NET installed. On Windows, add `> log.txt` if no text appears. Keep these files outside the repository.
+
+If the game or the helper does not start for you, write down the exact error and stop. Do not judge from pictures as if you had played.
 
 ## Soft rules
 
@@ -54,4 +81,15 @@ Claude then compares both: what both found, what only one found, and where they 
 
 ## Said beforehand
 
-Claude knows more than a new player: it has read the rules of the enemies, and before this order was written it ran 40 automatic fights on playtest 06, four for each hero. They are not part of the comparison.
+Claude knows more than a new player: it has read the rules of the enemies and the list of changes, and before this order was written it ran 40 automatic fights on playtest 06, four for each hero. They are not part of the comparison.
+
+## The text for ChatGPT
+
+```text
+Read AGENTS.md and AI_WORKFLOW.md, then design/ideas/T-003-playtest-07.md, and do the ChatGPT part of it.
+The director has asked for this directly, so skip the window check. Start from the newest origin/main.
+Play one run with each of the ten heroes on seed 7001, as the order says: one attempt each, at most 8 looks per run.
+Do not read T-003-claude-findings.md or any other findings before your own are written.
+Write design/ideas/T-003-chatgpt-findings.md and push it on a new branch chatgpt/<date>-<time>-playtest-07.
+If the game does not start, report the exact error and stop. Do not guess from pictures.
+```

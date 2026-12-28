@@ -79,6 +79,7 @@ dotnet run --project Checks -c Release -- --travel-long 5001
 dotnet run --project Game -c Release
 dotnet run --project Game -c Release -- --oak-check
 dotnet run --project Game -c Release -- --oak-shots captures
+dotnet run --project Game -c Release -- --oak-play pictures orders.txt
 dotnet publish Game -c Release -r win-x64 --self-contained true -o publish/win
 dotnet publish Game -c Release -r linux-x64 --self-contained true -o publish/linux
 ```

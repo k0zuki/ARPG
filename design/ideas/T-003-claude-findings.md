@@ -12,7 +12,7 @@ Ten runs, one with each hero, seed 7002, one attempt each, 48 looks in all. Play
 | **Krivis** | 15:00, survived | 20 | 5985 | 28 | Aukuras 5, Hammer 5, Wake Drum 5, Omens 3 | Good to play: lead them through the fire and turn round |
 | **Birutė** | 4:16 | 12 | 554 | 7 | Angry Swarm 5, Evil Eye 1 | *Blood Price* took most of her health, a spear the rest |
 | **Vingaudas** | 15:00, survived | 20 | 6037 | 52 | Spear 5, Wake Drum 5, Evil Eye 3, Aukuras 5 | Hit most of all, lived on healing |
-| **Rimgaila** | 15:00, survived | 20 | 6004 | 18 | Omens 3, Boat Pole 5, Sutartinė 5, Evil Eye 5 | Eight slain in the first 36 seconds, then 49 enemies around her. Strong only once she had the pole |
+| **Rimgaila** | 15:00, survived | 20 | 6004 | 18 | Omens 3, Boat Pole 5, Sutartinė 5, Evil Eye 5 | Eight slain in the first 36 seconds, then 49 enemies around him. Strong only once he had the pole |
 | **Austėja** | 7:12 | 15 | 1246 | 17 | Bow 4, Boat Pole 3, Spear 2, Omens 1 | Never got rid of the crowd at her feet |
 | **Ragana** | 14:13 | 20 | 5231 | 40 | Evil Eye 5, Angry Swarm 2, Bow 4, Sutartinė 5 | Lost in the last assault, the only run decided there |
 | **Butautas** | 4:42 | 13 | 646 | 3 | Pitchfork 3, Boat Pole 3 | *Blood Price*: from 113 to 4 health with only two hits taken |

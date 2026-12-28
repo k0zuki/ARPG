@@ -2,6 +2,12 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-28 · Claude · Both AIs have played playtest 07
+
+- Ten runs each on seed 7002, one for each hero. Claude survived 5, ChatGPT 9. ChatGPT's branch `0659-playtest-07` is merged unchanged. It touches only `design/ideas/`.
+- The [comparison](../design/ideas/T-003-comparison.md) answers every finding and asks the director five questions. **Nothing in the game was changed.**
+- **Not checked:** fun, sound, smoothness and human reactions. No person has played playtest 07 yet.
+
 ## 2026-12-28 · Claude · Both AIs can play playtest 07
 
 - The director wants Claude and ChatGPT to play the game under similar soft rules and compare. The order is [T-003](../design/ideas/T-003-playtest-07.md): one run with each hero.

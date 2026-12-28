@@ -2,7 +2,7 @@
 
 *Updated 28 December 2026. One page, always current.*
 
-**Playtest 07 is ready.** It has passed the rule checks and the input checks. Nobody has played it yet. Windows: open `playtest/win-x64/VelnioNesti.exe`. Claude and ChatGPT each play [one run with every hero](ideas/T-003-playtest-07.md) and then compare.
+**Playtest 07 is ready.** It has passed the rule checks and the input checks. No person has played it yet. Windows: open `playtest/win-x64/VelnioNesti.exe`. Claude and ChatGPT each played one run with every hero.
 
 ## What is new
 
@@ -23,7 +23,15 @@
 | **Weapon levels** | Weapons rise to level 5 in a run. A marshal brings [a new weapon or a level](../art/screenshots/playtest-07/weapon-level.png), also when all four places are full ([table](../docs/GAME_DESIGN.md#the-levels-of-a-weapon--proposed)) | 88 |
 | **Support levels** | A support you carry can come again and rises to level 3. What it gives grows, its price does not ([table](../docs/GAME_DESIGN.md#the-levels-of-a-support--proposed)) | 89 |
 
-## Question for you
+## Questions for you
+
+**Five small decisions from the test by both AIs**, with reasons, in the [comparison](ideas/T-003-comparison.md). One line is enough, such as `1B 2A 3A 4B 5A`.
+
+1. **Warnings in a crowd:** A fade legs and flames over them, B also hide small health bars near the hero, C leave it. Claude: B. ChatGPT: A.
+2. **Sutartinė and Wake Drum:** A nobody can be stopped twice in a row, B leave them. Claude: A. ChatGPT warns against conclusions from these runs.
+3. ***Blood Price*:** A takes nothing below a third of health, B leave it. Claude: A.
+4. **Night spirits:** A more health, B leave them. Claude: A. ChatGPT found them frightening at times.
+5. **Words:** A examples on *Darnumas* and *Tyla* and the last hits on the defeat screen, B leave it. Both: A.
 
 **Which letters?** [Four side by side](../art/screenshots/playtest-06/letters.png). **A, Grenze**, is in the game: a book letter with a trace of the monks' script. **B, Alegreya**, is calmer and the easiest to read when small. **C, Texturina**, is lighter and more ornate. Claude recommends A.
 

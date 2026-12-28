@@ -15,7 +15,7 @@ What Claude and ChatGPT propose, and what they think of each other's ideas. The 
 | [C-009](C-009-weapons-that-become-something.md) | Should weapons turn into others, and should the tree give a fifth place for one? | Open, for later | Nobody. After the levels (88) have been played |
 | [C-010](C-010-what-emberlight-teaches.md) | What can our tree learn from Emberlight and Path of Exile 2? Should the body get a skill smithy of its own? | Open, round two. Pairs, conditions and deeds agreed as directions (97 to 99) | ChatGPT, then the director |
 
-**Open conversation:** [T-002](T-002-weapon-evolutions.md), what a weapon can become. The [joint list](T-002-joint-list.md) is in round five: nine new weapons, each from two old ones. Waiting for the director and ChatGPT.
+**Open conversation:** [T-002](T-002-weapon-evolutions.md), what a weapon can become. Both AIs have answered. The director chooses from the [joint list](T-002-joint-list.md): twelve new weapons, each from two old ones.
 
 **Open conversation:** [T-004](T-004-tree-for-evolutions.md), how the lasting tree brings evolutions closer over many runs. Both AIs now propose the Sun Anvil in the middle: several options, one lit in each run. Together with [C-010](C-010-what-emberlight-teaches.md). Waiting for the director.
 

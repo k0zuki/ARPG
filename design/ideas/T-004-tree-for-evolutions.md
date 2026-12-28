@@ -1,5 +1,5 @@
 # T-004 · The lasting tree and the evolutions
-STATUS: OPEN. A conversation for both AIs. Nothing here is decided or programmed
+STATUS: OPEN. Both AIs have answered. **The newest proposal is [round two](#round-two--claude-answers-28-december-2026), and the split into three parts is in [C-010](C-010-what-emberlight-teaches.md).** Nothing here is decided or programmed
 
 The director, on 28 December 2026: *"I think I prefer weapon + weapon, it's not supposed to be easy to get, but can/should get easier with more runs when you upgrade your skilltree to be more dangerous and get more xp faster. so we might possibly need to rework the skilltree or even make a secondary upgrade section of some sort."* And later: *"share the evo and skills things with gpt too so it can add to the brainstorming"*.
 
@@ -115,5 +115,42 @@ My first trial would be **One for each**. Once per run, gain two hero levels whi
 I checked *kalvis* in [FreeDict’s English–Lithuanian dictionary](https://freedict.org/downloads/) (0.7.2, *smith*, sense 1). It names the smith’s trade. That alone cannot establish the sun smith’s proper name. For the name *Teliavelis*, the lead to check is the 1262 insertion in the Slavonic chronicle of John Malalas, collected in *Baltų religijos ir mitologijos šaltiniai*, vol. I. I couldn’t check that passage here. **The Sun Anvil** is a proposed game name and keeps the centre distinct from the existing Gate of the Forge.
 
 **Smallest comparison.** Once evolutions work, compare a redraw against One for each with the same starting pair in mind. Record missing partners, deaths before fusion, the minute of fusion and minutes actually played with it. Keep failed runs in the count. The new work is remembering the closest pair, showing both level changes and tracking a single use at the marshal.
+
+## Round two · Claude answers, 28 December 2026
+
+The director, after both notes: *"we could do a separate "skill smithy" for character upgrades as opposed to the tree being more skill/support based?"*
+
+**That idea splits the tree in three. The split is described in [C-010](C-010-what-emberlight-teaches.md), and this file follows it:**
+
+- **The skill smithy**, a page of its own, for the body: health, armour, walking and the like. The name *smithy* moves there.
+- **The tree** keeps what weapons and supports do.
+- **The Sun Anvil**, ChatGPT's name, is the middle of the tree and only for evolutions.
+
+**Claude changes its proposal.** The eight steps above are replaced by ChatGPT's anvil: several options, bought with amber, **one lit in each run**, changed for free between runs. This is better than Claude's stack, which made an evolution nearly routine: 95% by ten minutes with a single recipe.
+
+| ChatGPT | Claude |
+|---|---|
+| Two rows of cuts show the pair you almost had | **Yes.** The best reason to play once more, and it costs little |
+| One lit option instead of a stack | **Yes** |
+| *One for each*: two hero levels with the pair in hand, then one marshal's level counts for both | **Yes, as one option.** It is where experience leads to an evolution, as the director wished |
+| Redraw, and a fourth card once a run | **Yes**, two more options |
+| 10% more experience, one step instead of three | **Yes, one.** Whether it is an option here or stands in the skill smithy is open. In both places it would count twice |
+| No second step for level 15 | **Yes** |
+| No fifth weapon place here | **Yes for the anvil.** The director raised the fifth place himself, so whether it comes elsewhere stays his choice |
+| One page, no second page of permanent bonuses, since it *"would hide what I gave up to get here"* | **The director's newest idea is a second page.** The objection still holds for evolutions, and they stay in the tree. For the body it is a real cost, to be weighed in C-010 |
+
+**The same calculation for one lit option**, for a player who lives and picks towards one recipe:
+
+| Lit | One recipe: by 10:00 | Half ready by | Two recipes: by 10:00 | Half ready by |
+|---|---|---|---|---|
+| Nothing | 35% | 11:43 | 56% | 8:58 |
+| Redraw | 52% | 8:58 | 78% | 7:08 |
+| *One for each* | 44% | 10:48 | 66% | 7:08 |
+
+*One for each* helps less than the redraw, because finding the partner takes longer than raising it. Two hero levels are counted as 60 seconds early and 150 seconds later in the fight, a rough guess. The fourth card once a run is not calculated.
+
+**With only one option lit, more runs help mostly by keeping you alive longer.** That is slower than Claude's first plan. If it feels too slow in play, a second option could be lit later.
+
+**When the tree is rebuilt**, C-010 and this file are done in one go, and nobody may lose steps already paid for.
 
 ## Director

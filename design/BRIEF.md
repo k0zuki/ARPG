@@ -33,7 +33,7 @@
 4. **Night spirits:** A more health, B leave them. Claude: A. ChatGPT found them frightening at times.
 5. **Words:** A examples on *Darnumas* and *Tyla* and the last hits on the defeat screen, B leave it. Both: A.
 
-**The tree and the evolutions:** A a smithy in the middle of the tree, B a page of its own, C only new steps among the old ones. Claude: A. ChatGPT has not answered yet. [The proposal](ideas/T-004-tree-for-evolutions.md).
+**The tree and the evolutions:** is the Sun Anvil in the middle of the tree right, with several options to buy and one lit in each run? Claude and ChatGPT: yes. [Round two](ideas/T-004-tree-for-evolutions.md). It belongs together with [C-010](ideas/C-010-what-emberlight-teaches.md).
 
 **Emberlight:** should the tree also change the dash, one way for each region? Claude: yes, before keystones in pairs. ChatGPT has not answered yet. [What it teaches us](ideas/C-010-what-emberlight-teaches.md).
 

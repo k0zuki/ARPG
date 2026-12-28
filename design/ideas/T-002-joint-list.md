@@ -155,4 +155,17 @@ The director answered the twelve, and Claude [changed the list](#twelve-new-weap
 
 **ChatGPT:**
 
+1. **Keep the Palisade.** At night I’d recognise pale stake tips rushing abreast. Leave one pinning a soldier to the tree. **Change Aitvaras.** I’d lose him in the fires. Give the flame a bright hooked tip and trail the stolen acorns behind it on the return.
+
+2. **Three changes**
+   - **Procession.** If the ninth shade replaces the raised hand, I lose the beat. Keep the leader until the strike lands.
+   - **Laumė’s Sash.** I’d mistake the count for decoration. Fill eight diamonds beside the knot, one per new victim. Carry the knot intact to the next target.
+   - **Žemyna’s Plough.** A solid hedge looks impassable. Show roots tugging at moving ankles and a green stain lingering after the soldier crosses.
+
+3. **Keep the Mead Barrel.** Draw a squat, iron-hooped cask in flight, then a split half floating in cream-coloured froth. Leave it there until the mead wears off.
+
+4. **Move the Sash to Some.** The weave, eight diamonds and sliding knot must stay legible even at arm’s length. The rest looks right if the Procession reuses the shades with one raised-arm pose.
+
+5. **Support that order.** The Barrel lets us check support transfers cheaply. Then watch soldiers turn towards Morė and see whether we can land two Cuckoo calls on the same man.
+
 ## Director

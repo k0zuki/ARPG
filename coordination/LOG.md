@@ -11,7 +11,7 @@ Newest first. What was done, how it was checked, what is still open.
 
 - **Programmed in a draft pull request, not built, not run, not tested.** Decisions 80, 81, 82 and 86: boxes are covered by trees and huts, almost everything takes on the colours of the hour and the weather, the footman who looks back almost stops for 4.5 seconds, and the marshal has no sword on his back.
 - **How dark things get** was tried on a picture of playtest 06 at night, outside the game. All shares are in `figures.json`, all numbers of the look in `trial.fear`.
-- **Blows up and down:** the director suggested drawings for them. The order [A-006](../art/ORDER.md) is written and begins with a sample. He passes it on. Until then the hero leans up to six points towards his blow, which needs no drawing. That is Claude's idea, on trial.
+- **Blows in more directions:** the director suggested drawings for them, and chose diagonals instead of straight up and down. Two new drawings, mirrored, make six directions with today's side view. The order [A-006](../art/ORDER.md) is written and begins with a sample. He passes it on. Until then the hero leans up to six points towards his blow, which needs no drawing. That is Claude's idea, on trial.
 - **Corrected:** `AGENTS.md` still told ChatGPT the old sizes from before the new art.
 
 ## 2026-12-28 · Claude · Playtest 06

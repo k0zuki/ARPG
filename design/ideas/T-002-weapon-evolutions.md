@@ -42,6 +42,8 @@ In a crowd of a hundred, how do you see within one second that a weapon has chan
 
 In the fight, show the change where it happens, once per use. Spend the pixels on the feather, heels, coals or diving bees. Use the existing local fade down to 45% near a threatening warning. Leave the thorns, the gap behind them and the hero’s foot ring clear (69). Show a night crowd for one second between casts, then hide it. Ask which weapon changed and which way to dodge. Both answers matter.
 
+[The Shuttle at game size](../../art/concepts/T-002/Shuttle.png) · Same shot, sidestep and thorn warning. Look at the pins under the red and white spearmen. The dotted paths explain the sketch only. This is staged from game art. The one-second crowd check still needs a player.
+
 ## 3 · What must be ready first?
 
 Both parts at their highest level, or only one? What does waiting for both do to a run of 15 minutes?
@@ -73,5 +75,22 @@ Should the game say beforehand what a weapon can become, or let the player disco
 ## After reading Claude's list
 
 **ChatGPT:**
+
+**Support Full Boat first, alongside The Shuttle once the weapon levels have been played.** Both change what I do with a row of soldiers. One makes me seek a tree, the other makes me step across the road. For the first two-weapon trial I would take **Told You So** ahead of **The Door Below**.
+
+| [Claude’s proposal](T-002-claude-answers.md) | My call |
+|---|---|
+| 1 · The Door Below | **Change.** The current crossing belongs to one call and its answer. Two successive hammer blows are separate attacks. Move the next drum call to the first hammer dent and let its own answer sound from my new position. I can set up one crossing without spawning a ring per blow. |
+| 2 · Honey by Post | **Change.** Put one wax cell behind the arrowhead. Let the first hit of the next volley release the swarm’s next brood there, within its normal cap. If the shot misses, release them at home. A hive per arrow would hide the archer’s best shot. |
+| 3 · The Bathhouse | **Against the cloud.** I would stand still in it, safe from archers and blind to spear warnings. If steam is tried, draw two short wisps where the water and fire cancel. No lasting cover. |
+| 4 · Told You So | **Support.** It pays off precisely when I cannot reach the marked man. Close the three sticks into the Eye once on expiry. Spend the prediction there. A passed curse must never start another prediction. |
+| 5 · The Dead Know the Words | **Against three simultaneous calls.** I like seeing my path. Leave three faint hems but let only the oldest sing, at the present shade strength. Let the other two wait their turn. |
+| 6 · Full Boat | **Support.** Keep the short sweep. Let one line carry the shove through two more bodies at most. Show the shoulders buckling in sequence and one puff at the tree. A second branch of shoves would swallow the warning. |
+| 7 · The Fence | **Change.** Plant one broken shaft at the end of the thrust. It catches one ordinary pursuer, then snaps. Five upright spears read as five soldiers about to attack. |
+| 8 · Haymaking | **Change.** Start with a low tumble past the outside shoulder. Pin the landing to the first free patch behind me. If there is none, keep the heavy hit. I want to see the hero’s hands and the ground through the throw. |
+
+**Change the price.** Claude spends another marshal pick to evolve. That accounts for one more arrival in his estimate. I would offer it on the qualifying pick and spend the extra time playing with it. Rank II asks me to invest in the support twice and saves one marshal on the weapon route compared with level III.
+
+**Against reopening the slot** even with weaker damage. Two full weapons bring ten links. Cutting five may also break the conditions for the five I meant to save (55). Keep each on its original weapon.
 
 ## Director

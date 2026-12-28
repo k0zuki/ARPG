@@ -68,7 +68,7 @@ public sealed partial class CrossingGame
     }
     static string Describe(Art skill) => skill.Id switch
     {
-        "song" => FormattableString.Invariant($"A 7.5 tile front. From level 2, answer after 1 s at {T.Waves.Answer * 100:0}% power. Each front weakens past {T.Waves.FullTargets} victims. Crossing voices stagger."),
+        "song" => FormattableString.Invariant($"A 7.5 tile front. From your second level, answer after 1 s at {T.Waves.Answer * 100:0}% power. Each front weakens past {T.Waves.FullTargets} victims. Crossing voices stagger."),
         "drum" => FormattableString.Invariant($"Two fronts 1 s apart. Each adds {skill.Stagger} stagger. The answer deals {T.Waves.Answer * 100:0}% damage. A crowd weakens both the damage and the stagger past {T.Waves.FullTargets} victims."),
         _ => skill.Effect
     };
@@ -86,6 +86,7 @@ public sealed partial class CrossingGame
         Text(a.Name, 55, 359, 4, Paper);
         Label($"{a.Raw} {a.Type}    ·    {a.Period:0.##} s    ·    {a.Stagger} stagger", 57, 407, Gold);
         Wrap(Describe(a), 57, 456, 499, 2, Sand, 28);
+        if (a.Peak != null) Wrap($"Level {B.Weapons.Top}: {a.Peak.Text}", 57, 622, 499, 1, Gold, 24);
         Text(l.Name, 650, 455, 3, Paper); Label(l.Family, 1202, 455, Gold, 2);
         Wrap(l.Effect, 650, 498, 541, 1, Paper, 24); Wrap(l.Cost, 650, 580, 545, 1, Gold, 24);
         var test = shelfTest ??= new Run(1); test.Slots.Clear(); test.Slots.Add(new(a.Id));

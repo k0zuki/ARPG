@@ -149,7 +149,9 @@ public sealed partial class Run
         if (value > 0) Drops.Add(new("amber", Terrain.Slide(e.P, Dir(e.Id) * .7f, .12f), value, Tick));
         if (spirit && !Showcase) { rollExtra++; Notify(e.D.Name + " is at rest   /   Choose a gift"); }
         if (!e.Bearer || Showcase) return;
-        Drops.Add(Slots.Count < 4 ? new("weapon", e.P, 1, Tick) : new("amber", e.P, T.Marshal.Amber + T.Marshal.AmberPerVisit * Bearers, Tick));
+        // With four weapons he still leaves his amber, and a choice of levels as long as one is missing.
+        if (Wanting > 0) Drops.Add(new("weapon", e.P, 1, Tick));
+        if (Slots.Count >= 4) Drops.Add(new("amber", Terrain.Slide(e.P, Dir(e.Id + 3) * .7f, .12f), T.Marshal.Amber + T.Marshal.AmberPerVisit * Bearers, Tick));
     }
     void Break(Cache c)
     {
@@ -203,8 +205,8 @@ public sealed partial class Run
                 case "bread": Cue("bread"); Heal(d.Amount); Notify("Rye bread"); break;
                 case "amber": Amber += More(d.Amount, Fortune, ref richer); Cue("amber"); break;
                 default:
-                    if (Slots.Count + finds < 4) { finds++; Cue("weapon-found"); }
-                    else { Amber += 5; Cue("amber"); Notify("Full pack   /   5 amber"); }
+                    if (Wanting > finds) { finds++; Cue("weapon-found"); }
+                    else { Amber += 5; Cue("amber"); Notify("Nothing left to improve   /   5 amber"); }
                     break;
             }
         }

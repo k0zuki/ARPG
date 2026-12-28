@@ -3,7 +3,11 @@ namespace Skuodas;
 
 public sealed class Slot(string id)
 {
-    public readonly Art Skill = Arts[id];
+    // The numbers of the weapon at its present level. Levels last for the run (decision 88).
+    public Art Skill { get; private set; } = Arts[id];
+    public int Level { get; private set; } = 1;
+    public bool Full => Level >= B.Weapons.Top;
+    public void Rise() { Level++; Skill = B.Weapons.At(Arts[Id], Level); }
     public string Id => Skill.Id;
     public List<string> Links = [];
     public int Due, Count, Connected;
@@ -126,7 +130,7 @@ public sealed partial class Run
         return valid;
     }
     public int Need => Round(R.FirstCost * Math.Pow(R.CostGrowth, Level - 1));
-    public bool Arming => Mode == State.Draft && Options.Count > 0 && Options[0].Kind == "weapon";
+    public bool Arming => Mode == State.Draft && Options.Count > 0 && Options[0].Kind is "weapon" or "level";
     // The first redraw of a fight is free. After that each one within the same choice costs twice as much as the last.
     int redraws;
     public int RollCost => Shuffled ? T.RedrawPrice << redraws : 0;
@@ -167,14 +171,28 @@ public sealed partial class Run
             .OrderBy(t => draft.Next()).Take(3 - Options.Count)) Options.Add(t.Card);
         if (Options.Count < 3) Options.Add(new("heal", "", 0, "Linen dressing", "Restore 15 health.", "Recovery"));
     }
-    // The marshal's weapon is chosen when it is picked up, so weapons already held are never offered.
+    // How many more finds are of use: a free place for a weapon, or a level that a weapon still lacks.
+    public int Wanting => Math.Max(0, 4 - Slots.Count) + Slots.Sum(s => B.Weapons.Top - s.Level);
+    // What a marshal leaves is chosen when it is picked up: a weapon the hero does not hold, or a level for one that he does.
     void Arm()
     {
         Mode = State.Draft; Options.Clear();
         var pool = B.Skills.Where(a => Slots.All(s => s.Id != a.Id)).ToArray();
         loot.Shuffle(pool);
-        foreach (var a in pool.Take(T.WeaponChoices))
+        var lower = Enumerable.Range(0, Slots.Count).Where(i => !Slots[i].Full).ToArray();
+        loot.Shuffle(lower);
+        int levels = Math.Min(lower.Length, Slots.Count >= 4 ? T.WeaponChoices : Slots.Count >= B.Weapons.MixFrom ? 1 : 0);
+        foreach (var a in pool.Take(Slots.Count >= 4 ? 0 : T.WeaponChoices - levels))
             Options.Add(new("weapon", a.Id, Slots.Count, a.Name, a.Effect, FormattableString.Invariant($"{a.Raw} {a.Type} damage every {a.Period} s")));
+        foreach (int i in lower.Take(levels)) Options.Add(Higher(i));
+    }
+    Option Higher(int i)
+    {
+        var s = Slots[i]; var now = s.Skill; var next = B.Weapons.At(Arts[s.Id], s.Level + 1); var rung = B.Weapons.Rungs[s.Level - 1];
+        string gain = rung.Peak && now.Peak != null ? now.Peak.Text : rung.Speed > 0 ? $"{rung.Speed}% faster." : $"{rung.Power}% more damage.";
+        string numbers = next.Raw != now.Raw ? $"{now.Raw} damage becomes {next.Raw}."
+            : next.Period != now.Period ? FormattableString.Invariant($"Every {now.Period:0.##} s becomes every {next.Period:0.##} s.") : "";
+        return new("level", s.Id, i, now.Name, gain, (numbers + (s.Level + 1 == B.Weapons.Top ? " Its highest level." : "")).Trim());
     }
     public void Choose(int i)
     {
@@ -184,6 +202,12 @@ public sealed partial class Run
         {
             Slots.Add(new(b.Id) { Due = Tick + 4 });
             History.Add("Found  " + b.Name); Notify("Recovered   /   " + b.Name);
+            Options.Clear(); Mode = State.Fight; return;
+        }
+        if (b.Kind == "level")
+        {
+            var s = Slots[b.Slot]; s.Rise();
+            History.Add($"{b.Name}  level {s.Level}"); Notify($"{b.Name}   /   Level {s.Level}");
             Options.Clear(); Mode = State.Fight; return;
         }
         if (Trading) { Trade(b); return; }

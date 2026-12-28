@@ -211,7 +211,7 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 | Status | Trial variation | Numbers | Action |
 |---|---|---|---|
 | PROPOSED | Ordinary levy | 76% raw multiplier. Up to 4 levy wind-ups at a time, one more every 3 minutes | From 9 tiles each footman heads for his own place around the hero, 2 tiles away. Together they close the circle. |
-| PROPOSED | Marshal with a weapon | A marshal's own values: HP × (0.45 + 0.2 per minute), blows × (0.5 + 0.07 per minute). At the start about 175 HP Livonian or 200 Teutonic, after ten minutes 940 or 1,090, before the stage scaling. Pace 4.6. The marshals of 4:00 and 7:00 are the same man, unless he is already there. | Sword on his back and gold marker. Elite drops, and a weapon while slots remain. |
+| PROPOSED | Marshal with a weapon | A marshal's own values: HP × (0.45 + 0.2 per minute), blows × (0.5 + 0.07 per minute). At the start about 175 HP Livonian or 200 Teutonic, after ten minutes 940 or 1,090, before the stage scaling. Pace 4.6. The marshals of 4:00 and 7:00 are the same man, unless he is already there. | Sword on his back and gold marker. Elite drops, and a choice of weapons or levels until every weapon is at its highest. |
 | PROPOSED | Spear | 1.24× approach speed at 4–7 tiles. Holds at 3–3.9 tiles, steps back below 3 | The spear turns into the thrust lane. He keeps you at the point of it. |
 | PROPOSED | Crossbow | Livonian pair at ±0.095 radians and 18 tiles/s. Teutonic single at 21.6 tiles/s. | Two lanes or one quick shot. Ground blocks bolts. Every half second he looks for a place 8–10 tiles away with a clear line, room around him, other soldiers in between and no second bow within 2 tiles. He shoots from there. Kept from it for 1.5 s, he shoots from where he is. Closer than 6 tiles he leaves. |
 | PROPOSED | Shield | Front arc of about 68° to each side. Turns 100° per second. Takes 60% less from the front, Teutonic 70%. 1.55 tiles of shove, 2.3 Teutonic | Arrows and thrusts stop at the shield. Bees, waves, fire and hexes pass. Stagger or ice opens it. He strikes only where he faces, and turns to screen a nearby crossbowman. |
@@ -261,8 +261,8 @@ Taken from [balance.json](../MonoGame/Core/Oak/balance.json), where the damage, 
 | **Hunting Bow** | projectile, line, sharp | 90 | physical | 1.9 | 47 | 15 | 1 | 0 | 50% more damage to marked enemies |
 | **Rain Jar** | projectile, area, zone | 35 | physical | 3.2 | 11 | 10 | All within 3 | 0 | Wets. Puddle for 4 s |
 | **Angry Swarm** | minion, sharp | 20 | physical | 3 | 80 | 12 | 1 per bee | 0 | Poison. 3 bees for 4 s, one sting a second each, at most 6 alive |
-| **Sutartinė** | wave, area | 60 | spirit | 3 | 32 | 7.5 | All the ring reaches | 0 | Answer after 1 s with 60% damage, from level 2. Crossing rings stun |
-| **Wake Drum** | wave, area, impact | 45 | spirit | 3 | 24 | 7.5 | All the rings reach | 36 | Answer after 1 s with 60% damage, from level 1. Crossing rings stun |
+| **Sutartinė** | wave, area | 60 | spirit | 3 | 32 | 7.5 | All the ring reaches | 0 | Answer after 1 s with 60% damage, from the hero's level 2. Crossing rings stun |
+| **Wake Drum** | wave, area, impact | 45 | spirit | 3 | 24 | 7.5 | All the rings reach | 36 | Answer after 1 s with 60% damage, from the hero's level 1. Crossing rings stun |
 | **Omens** | hex, area, lot | 58 | spirit | 2.7 | 21 | 10 | 3, the others within 3.8 | 0 | Marks and curses. The next hit within 4 s deals 30 more |
 | **Evil Eye** | hex, gaze | 76 | spirit | 1.8 | 42 | 9 | 2, the other within 4 | 0 | Curses and poisons |
 | **Aukuras** | zone, area, flame | 32 | fire | 4 | 40 | 10 | All within 3 | 0 | Burns. Fire for 5 s, one hit a second, at most 2 fires |
@@ -271,6 +271,37 @@ Taken from [balance.json](../MonoGame/Core/Oak/balance.json), where the damage, 
 - *Stagger*: at 100 a normal enemy is stunned for 1.2 s. Smaller values add up, but fade after a second without a hit.
 - Arrows and jars fly 19.5 tiles a second, rings spread at 4.
 - Area bonuses make the reach of hammer, pole, Sutartinė and drum longer, thrusts wider, and jar, fire and Omens larger.
+
+### The levels of a weapon · PROPOSED
+
+That weapons gain levels in a run, and that marshals bring them, is APPROVED (88). The five levels and all numbers are Claude's choice. They are under `weapons` in [balance.json](../MonoGame/Core/Oak/balance.json), the last level as `peak` of each weapon. A weapon added later needs only its own `peak`.
+
+| Level | Every weapon gains |
+|---|---|
+| 2 | 12% more damage |
+| 3 | 10% faster |
+| 4 | Another 12% of its first damage |
+| 5 | Its own last step, below |
+
+| Weapon | Damage at levels 1, 2, 4 | Every (s) at level 1, from 3 | Level 5 |
+|---|---|---|---|
+| **Hammer Blow** | 120, 134, 149 | 2, 1.82 | Reaches 3.8 tiles instead of 3 |
+| **Boat Pole Sweep** | 85, 95, 105 | 1.6, 1.45 | Pushes 4.5 tiles instead of 3. Not a larger sweep (67) |
+| **Spear Thrust** | 95, 106, 118 | 1.3, 1.18 | Reaches 6 tiles instead of 5, through 5 enemies instead of 3 |
+| **Pitchfork** | 65, 73, 81 | 1.1, 1 | Reaches 4 tiles instead of 3, takes 5 enemies instead of 3 |
+| **Hunting Bow** | 90, 101, 112 | 1.9, 1.73 | 25 more damage and 30 stagger |
+| **Rain Jar** | 35, 39, 43 | 3.2, 2.91 | Puddle of 3.6 tiles instead of 3, for 6 s instead of 4 |
+| **Angry Swarm** | 20, 22, 25 | 3, 2.73 | Bees live 5.5 s instead of 4 |
+| **Sutartinė** | 60, 67, 74 | 3, 2.73 | The ring reaches 9 tiles instead of 7.5 |
+| **Wake Drum** | 45, 50, 56 | 3, 2.73 | The rings reach 9 tiles instead of 7.5 |
+| **Omens** | 58, 65, 72 | 2.7, 2.45 | Sees 12 tiles instead of 10, marks 5 instead of 3 |
+| **Evil Eye** | 76, 85, 94 | 1.8, 1.64 | Sees 11 tiles instead of 9, strikes 3 instead of 2 |
+| **Aukuras** | 32, 36, 40 | 4, 3.64 | Fires burn 7 s instead of 5 |
+
+- **The choice of three:** the first find offers three new weapons. With two or three weapons in hand it offers two new ones and a level for one the hero carries. With four it offers levels for up to three different weapons.
+- **By calculation:** levels 2 to 4 together make a weapon 36% stronger against one enemy. Filling everything takes 19 finds, and at most 17 marshals fit into 15 minutes, so no marshal comes for nothing and not every weapon reaches level 5.
+- Levels last for the run. Supports, upgrades and masteries count on top of them.
+- Some supports and masteries set a limit that a last step cannot lift: *Staring Match* still strikes one enemy, and one of the pitchfork's masteries too. The longer reach still counts.
 
 ### What each weapon does · PROPOSED
 
@@ -285,8 +316,8 @@ A hero starts with their own weapon. Each further one takes a slot and needs a w
 | PROPOSED | Hunting Bow | bow | physical | Shoot the closest marked foe within 15 tiles, otherwise the nearest. Consume a mark for 50% more damage. Stops at the first body. |
 | PROPOSED | Rain Jar | jar | physical, wet | Throw at a group within 10 tiles. Shatter on impact, leaving a radius 3 puddle for 4 s. The splash wets before damage. |
 | PROPOSED | Angry Swarm | swarm | physical, poison | Send three bees after the nearest marked foe, otherwise the nearest. Each stings once per second for 4 s and poisons. Six living bees per skill. |
-| PROPOSED | Sutartinė | song | spirit, crossing | Travel at 4 tiles/s to 7.5 tiles before area modifiers. From level 2 the answer starts at the new position after 1 s. Crossing two voices staggers. |
-| PROPOSED | Wake Drum | drum | spirit, crossing, stun | Two fronts a second apart can cross at level 1. Each adds 36 stagger before other effects. |
+| PROPOSED | Sutartinė | song | spirit, crossing | Travel at 4 tiles/s to 7.5 tiles before area modifiers. From the hero's level 2 the answer starts at the new position after 1 s. Crossing two voices staggers. |
+| PROPOSED | Wake Drum | drum | spirit, crossing, stun | Two fronts a second apart can cross at the hero's level 1. Each adds 36 stagger before other effects. |
 | PROPOSED | Omens | omen | spirit, curse, mark | Mark and curse the strongest foe within 10 tiles and two neighbours. Their next direct hit taken within 4 s deals 30 extra spirit damage once. |
 | PROPOSED | Evil Eye | eye | spirit, curse, poison | Curse and poison the highest-health enemy within 9 tiles and the one nearest to it. If it dies cursed, pass one curse to two nearby foes once. |
 | PROPOSED | Aukuras | altar | fire, burn | Set a fire under the nearest pack for 5 s. Radius 3, hit once per second and burn. Two fires maximum. Overlap refreshes burn. |
@@ -532,8 +563,8 @@ Arrows spend bees. Hot wax bursts, poison spreads, and every third genuine poiso
 | PROPOSED | Amber | 2 from an elite, otherwise 1 from every 25th soldier on average (`trial.amberOneIn`) | Heavy Purse adds 4 for an eligible marked elite. Collect to spend. What is left after the run is kept (APPROVED, 49). |
 | PROPOSED | Draft | One of three options | Links are fitted automatically to the named weapon. A card says which other supports it rules out (APPROVED, 58). Upgrades for the hero last through the road. |
 | PROPOSED | Redraw | First free per fight. Then 5 amber, and twice as much for each further one in the same choice: 5, 10, 20 | The draw is refused if the purse is too light. |
-| PROPOSED | Weapon | No amber price. Walk within 1.6 tiles. | Opens a choice of three random weapons the hero does not hold (three is APPROVED, 37). One must be taken, without redraw. Leave the drop on the ground to refuse. With four weapons, a leftover drop gives 5 amber. |
-| PROPOSED | Marshal with a weapon | First at 20 s, then 55 s after he last came, but never while he is still alive (`trial.marshal`) | That he is a strong unit who returns stronger is APPROVED (59), the numbers are not. He drops one weapon choice while a place is free, afterwards 5 amber and 1 more for each time he has come. |
+| PROPOSED | Weapon | No amber price. Walk within 1.6 tiles. | Opens a choice of three random weapons the hero does not hold (three is APPROVED, 37). With two or three weapons in hand one of the three cards is a level for a carried weapon, with four all are ([levels](#the-levels-of-a-weapon--proposed)). One must be taken, without redraw. Leave the drop on the ground to refuse. When nothing is left to improve, a leftover drop gives 5 amber. |
+| PROPOSED | Marshal with a weapon | First at 20 s, then 55 s after he last came, but never while he is still alive (`trial.marshal`) | That he is a strong unit who returns stronger is APPROVED (59), the numbers are not. He drops one choice of weapons or levels until every weapon is at its highest (88). With four weapons he also leaves 5 amber and 1 more for each time he has come, as before. |
 | PROPOSED | Rest | 30% maximum HP | End an intermediate road fight and continue. |
 | PROPOSED | Linen dressing | One reward choice for 15 HP | Conditional after the first room, once per fight, at up to 65% HP, eligible even levels 14–28. |
 | PROPOSED | Profile | All amber left at the end of a run | Also after a lost or abandoned run. Closing the game during a run loses it. Build trials bring none. |

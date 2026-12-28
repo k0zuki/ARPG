@@ -11,7 +11,7 @@ Extract the entire archive and keep the executable, libraries and Assets folder 
 - **Windows x64** · Open `VelnioNesti.exe`.
 - **Linux x64** · Run `./VelnioNesti` in the extracted folder. If your extractor drops the executable bit, run `chmod +x VelnioNesti` first.
 
-Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself and the patrol, then move across it. From level 2 the answer leaves your new position one second after the call. Catch one soldier with both fronts within 0.30 seconds to stagger him. From level 3, a marked enemy takes extra damage from Hunting Bow. For a melee comparison, start **Herkus the Smith**. Wait for the spear to commit, dash past its point and bring the hammer down behind the shields.
+Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself and the patrol, then move across it. From your second level the answer leaves your new position one second after the call. Catch one soldier with both fronts within 0.30 seconds to stagger him. From level 3, a marked enemy takes extra damage from Hunting Bow. For a melee comparison, start **Herkus the Smith**. Wait for the spear to commit, dash past its point and bring the hammer down behind the shields.
 
 ## Controls
 
@@ -40,7 +40,7 @@ Mouse selection and basic gamepad controls are included. Keyboard is the tested 
 
 ## Building strength
 
-Each hero starts with their own weapon. In normal runs, hunt the marshal with a great sword on his back and a large gold mark above him. He returns through the whole fight, and each time he is stronger. Walk close to the drop and choose one of three weapons you do not have. Leave it on the ground if you want none. New weapons only come from him. Four weapons fit. Each holds up to five links. A support may be fitted once across all weapons. Only supports that fit a weapon you carry are offered, each for one named weapon. The resolver applies conversion before checking requirements and rejects changes that would disable another link.
+Each hero starts with their own weapon. In normal runs, hunt the marshal with a great sword on his back and a large gold mark above him. He returns through the whole fight, and each time he is stronger. Walk close to the drop and choose one of three weapons you do not have. From your second weapon on, he also brings levels for the weapons you carry. Each has five, and the last one gives a weapon a step of its own. Leave it on the ground if you want none. New weapons only come from him. Four weapons fit. Each holds up to five links. A support may be fitted once across all weapons. Only supports that fit a weapon you carry are offered, each for one named weapon. The resolver applies conversion before checking requirements and rejects changes that would disable another link.
 
 Gather acorns to earn experience. Seven XP earn the first choice, and every following level costs 35% more. There are more enemies with every minute, through all four fights of the road. Each level restores 2 HP. Pick a compatible support or an upgrade for the hero, such as damage, experience, amber or healing over time. General lifesteal grants 0.5% per rank from primary damage after defences, ignoring overkill, ailments and repeat fire ticks. It accumulates fractions and caps recovery at 1.5 HP per second with one rank, two with more. P shows current rates and HP stolen.
 

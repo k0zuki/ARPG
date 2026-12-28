@@ -41,6 +41,7 @@ static class OakChecks
         Habits();
         Surges();
         Prices();
+        Rungs();
         Rewards();
         Roads();
         Newcomers();
@@ -204,6 +205,33 @@ static class OakChecks
         Check(mended.HealTotal - before >= 5, "healing over time");
         Check(Trained("keen", 3).Keen == 15 && Trained("speed", 1).Stats.Speed == plain.Stats.Speed + 8 && Trained("health", 1).MaxHp == plain.MaxHp + 10, "values of the upgrades");
         Console.WriteLine($"PASS  {T.Training.Length} upgrades for the hero");
+    }
+    // A weapon climbs to its peak in one run, and a marshal is worth hunting until every weapon is there (decision 88).
+    static void Rungs()
+    {
+        var w = B.Weapons; int top = w.Top;
+        Check(top > 1 && w.Rungs[^1].Peak && w.Rungs.Count(r => r.Peak) == 1, "the peak is the last level");
+        foreach (var a in B.Skills)
+        {
+            Check(w.At(a, 1) == a, a.Id + " changed at level 1"); var p = a.Peak!;
+            Check(p.Text != "" && p.Raw + p.Stagger + p.Reach + p.Radius + p.Targets + p.Push + p.Lasts > 0, a.Id + " has no peak");
+            for (int l = 2; l <= top; l++) { var x = w.At(a, l); var y = w.At(a, l - 1); Check(x != y && x.Raw >= y.Raw && x.Period <= y.Period, a.Id + " gains nothing"); }
+            var r = new Run(1) { WaveIndex = 26 }; r.Slots.Clear(); r.Slots.Add(new(a.Id));
+            while (!r.Slots[0].Full) r.Slots[0].Rise();
+            Check(Arts[a.Id] == a && r.Slots[0].Id == a.Id, "a level leaked into the next run");
+            r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 2); Play(r, 245, true, false); Check(r.Slots[0].Count > 0, a.Id + " did not cast at its peak");
+        }
+        var run = new Run(1) { WaveIndex = 26 }; int finds = 0, all = 3 + 4 * (top - 1);
+        Check(run.Wanting == 3 + top - 1, "three places and the levels of one weapon");
+        void Find() { run.Mobs.Clear(); run.Drops.Clear(); run.Safe = run.Tick + 999; run.Drops.Add(new("weapon", run.P, 1, run.Tick)); for (int i = 0; i < 40 && run.Mode == State.Fight; i++) run.Advance(default); }
+        for (Find(); run.Mode == State.Draft && finds <= all; Find())
+        {
+            finds++; Check(run.Arming, "a find is no level-up"); int held = run.Slots.Count, wanting = run.Wanting;
+            Check(run.Options.Count(o => o.Kind == "level") == (held >= 4 ? run.Options.Count : held >= w.MixFrom ? 1 : 0) && run.Options.Select(o => o.Id).Distinct().Count() == run.Options.Count, "new weapons and levels are mixed");
+            run.Choose(finds % run.Options.Count); Check(run.Wanting <= wanting + top - 2 && run.Legal(), "a find is used up");
+        }
+        Check(finds == all && run.Slots.Count == 4 && run.Slots.All(s => s.Full) && run.Wanting == 0 && run.Amber == 5, "every weapon reaches its peak, then a find gives amber");
+        Console.WriteLine($"PASS  12 weapons climb to level {top}, {finds} finds fill a run");
     }
     static void Prices()
     {

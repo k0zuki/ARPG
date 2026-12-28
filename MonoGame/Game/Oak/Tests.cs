@@ -143,6 +143,15 @@ public sealed partial class CrossingGame
         var s = oak!; int second = T.Long.Phases[1].From; s.Tick = second * 60 - 1; s.WaveIndex = Array.IndexOf(s.Arrivals, second); s.Safe = 99999;
         for (int i = 0; i < 90; i++) StepOak(Vec.Zero, false);
     }
+    // A marshal's find with so many weapons in hand: two new ones and a level, or three levels.
+    void Better(int held)
+    {
+        pick = 1; span = 0; examples = false; seed = 5001; StartOak(true);
+        var s = oak!; s.Safe = 99999;
+        foreach (string id in new[] { "song", "drum", "jar" }.Take(held - 1)) s.Slots.Add(new(id));
+        s.Slots[1].Rise(); for (int i = 0; i < 3; i++) s.Slots[0].Rise();
+        s.Drops.Add(new("weapon", s.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false);
+    }
     // What came after the round table: 0 a broken bargain, 1 the ferryman's sign, 2 his landing, 3 his offer, 4 the row of shields and two moved omens.
     void Crossings(int which)
     {
@@ -268,6 +277,8 @@ public sealed partial class CrossingGame
             case 47 or 48 or 49 or 50 or 51: Wounds(renderCount - 47); break;
             case 52: fell = -1000; Visit(4, 12); oak!.P = oak.Nav.Reachable(new(35, 71)); Jump(); break;
             case 53: Herald(); break;
+            case 54: Better(2); break;
+            case 55: Better(4); break;
             case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }

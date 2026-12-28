@@ -2,6 +2,15 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-28 · Claude · Weapons gain levels during a run
+
+- **Five levels (88):** more damage at 2 and 4, faster at 3, and at 5 one step that belongs to the weapon, such as a longer reach. The [table](../docs/GAME_DESIGN.md#the-levels-of-a-weapon--proposed) has all twelve.
+- **Marshals stay worth hunting:** with two or three weapons he offers two new ones and a level, with four up to three levels. With four weapons he still leaves his amber too, so the tree does not become slower.
+- The level is on the card, on the weapon's square in the fight, on the pause screen and in the record of a run. The page of weapons shows what level 5 gives.
+- **Prepared, not built:** each weapon's last step is its own entry in the data, so later it can lead to another weapon. That and a fifth place are written down as idea [C-009](../design/ideas/C-009-weapons-that-become-something.md).
+- **Watch:** this makes a hero stronger who kills every marshal. Song and drum reach farther at level 5, and they are already strong.
+- **Not checked:** nothing was built or run. A new check (`Rungs`) and pictures 54 and 55 are written but have never run.
+
 ## 2026-12-28 · Claude · Waves, harder stages and spirits as small bosses
 
 - **Waves (83):** in the 15-minute fight a wave comes every 30 seconds from one side, later from two and three, and then ebbs. Each minute brings 18% more. The short fights are unchanged.

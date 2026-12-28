@@ -1521,6 +1521,15 @@
       }
     }
   ],
+  "weapons": {
+    "mixFrom": 2,
+    "rungs": [
+      { "power": 12 },
+      { "speed": 10 },
+      { "power": 12 },
+      { "peak": true }
+    ]
+  },
   "skills": [
     {
       "id": "song",
@@ -1531,9 +1540,10 @@
       "stagger": 0,
       "originalRaw": 60,
       "originalPeriod": 3,
-      "effect": "A ring expands at 4 tiles/s to 7.5 tiles. From level 2, answer from your new position after 1 s. Each front hits each foe once. A crossing staggers.",
+      "effect": "A ring expands at 4 tiles/s to 7.5 tiles. From your second level, answer from your new position after 1 s. Each front hits each foe once. A crossing staggers.",
       "reach": 7.5,
-      "flight": 4
+      "flight": 4,
+      "peak": {"text": "The ring reaches 1.5 tiles farther.", "reach": 1.5}
     },
     {
       "id": "hammer",
@@ -1546,7 +1556,8 @@
       "originalPeriod": 2,
       "effect": "Slam a 100° arc 3 tiles toward the nearest foe. Add 45 stagger. A collision, heavy blow or second skill can complete the stun.",
       "reach": 3,
-      "arc": 100
+      "arc": 100,
+      "peak": {"text": "The blow reaches 0.8 tiles farther.", "reach": 0.8}
     },
     {
       "id": "sweep",
@@ -1560,7 +1571,8 @@
       "effect": "Face the densest pack within 3 tiles. Sweep 160°, shove 3 tiles. A wall or body collision inflicts 40 physical per mass and 60 stagger.",
       "reach": 3,
       "arc": 160,
-      "push": 3
+      "push": 3,
+      "peak": {"text": "Shoves 1.5 tiles farther. More of them meet a tree or each other.", "push": 1.5}
     },
     {
       "id": "altar",
@@ -1575,7 +1587,8 @@
       "reach": 10,
       "radius": 3,
       "lasts": 5,
-      "most": 2
+      "most": 2,
+      "peak": {"text": "Every fire burns 2 seconds longer.", "lasts": 2}
     },
     {
       "id": "swarm",
@@ -1590,7 +1603,8 @@
       "reach": 12,
       "lasts": 4,
       "sends": 3,
-      "most": 6
+      "most": 6,
+      "peak": {"text": "Every bee lives 1.5 seconds longer.", "lasts": 1.5}
     },
     {
       "id": "spear",
@@ -1604,7 +1618,8 @@
       "effect": "Thrust 5 tiles through three enemies in your last movement direction. Add 35 stagger and one impale each. Aim at nearest if stationary.",
       "reach": 5,
       "width": 1.4,
-      "targets": 3
+      "targets": 3,
+      "peak": {"text": "Reaches 1 tile farther and goes through two more enemies.", "reach": 1, "targets": 2}
     },
     {
       "id": "omen",
@@ -1618,7 +1633,8 @@
       "effect": "Mark and curse the strongest foe within 10 tiles and two neighbours. Their next direct hit taken within 4 s deals 30 extra spirit damage once.",
       "reach": 10,
       "radius": 3.8,
-      "targets": 3
+      "targets": 3,
+      "peak": {"text": "Sees 2 tiles farther and marks two more neighbours.", "reach": 2, "targets": 2}
     },
     {
       "id": "bow",
@@ -1631,7 +1647,8 @@
       "originalPeriod": 2,
       "effect": "Shoot the closest marked foe within 15 tiles, otherwise the nearest. Consume a mark for 50% more damage. Stops at the first body.",
       "reach": 15,
-      "flight": 19.5
+      "flight": 19.5,
+      "peak": {"text": "A heavier arrow: 25 more damage and 30 stagger.", "raw": 25, "stagger": 30}
     },
     {
       "id": "eye",
@@ -1645,7 +1662,8 @@
       "effect": "Curse and poison the highest-health enemy within 9 tiles and the one nearest to it. If it dies cursed, pass one curse to two nearby foes once.",
       "reach": 9,
       "targets": 2,
-      "radius": 4
+      "radius": 4,
+      "peak": {"text": "Sees 2 tiles farther and strikes one more enemy.", "reach": 2, "targets": 1}
     },
     {
       "id": "fork",
@@ -1660,7 +1678,8 @@
       "reach": 3,
       "width": 3.1,
       "targets": 3,
-      "push": 2
+      "push": 2,
+      "peak": {"text": "Reaches 1 tile farther and takes two more enemies.", "reach": 1, "targets": 2}
     },
     {
       "id": "jar",
@@ -1675,7 +1694,8 @@
       "reach": 10,
       "flight": 19.5,
       "radius": 3,
-      "lasts": 4
+      "lasts": 4,
+      "peak": {"text": "The puddle is 0.6 tiles larger and lasts 2 seconds longer.", "radius": 0.6, "lasts": 2}
     },
     {
       "id": "drum",
@@ -1686,9 +1706,10 @@
       "stagger": 36,
       "originalRaw": 45,
       "originalPeriod": 3,
-      "effect": "Two beats 1 s apart send the same fronts as the song from your feet. Each adds 36 stagger. The pair can cross even at level 1.",
+      "effect": "Two beats 1 s apart send the same fronts as the song from your feet. Each adds 36 stagger. The pair can cross even at your first level.",
       "reach": 7.5,
-      "flight": 4
+      "flight": 4,
+      "peak": {"text": "The rings reach 1.5 tiles farther.", "reach": 1.5}
     }
   ],
   "supports": [

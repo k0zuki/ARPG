@@ -11,7 +11,24 @@ public record Strike(string Name, string Type, int Raw, double Period, double Te
 // Reach is how far it finds a target, Radius the size of what it leaves or hits there. Width is the whole width of a thrust.
 // Targets is the most enemies one blow hits, zero is everyone in the area. Lasts is the life of a fire, a puddle or a bee. Sends is how many go out at once, Most how many may exist.
 public record Art(string Id, string Name, int Raw, double Period, string Type, int Stagger, string Effect,
-    float Reach = 0, float Radius = 0, float Arc = 0, float Width = 0, float Flight = 0, int Targets = 0, float Push = 0, double Lasts = 0, int Sends = 0, int Most = 0);
+    float Reach = 0, float Radius = 0, float Arc = 0, float Width = 0, float Flight = 0, int Targets = 0, float Push = 0, double Lasts = 0, int Sends = 0, int Most = 0, Peak? Peak = null);
+// What the last level adds to the weapon's own numbers. Later a weapon may turn into another one here, so only the weapon itself says what it is.
+public record Peak(string Text, int Raw = 0, int Stagger = 0, float Reach = 0, float Radius = 0, int Targets = 0, float Push = 0, double Lasts = 0);
+// One level of a weapon in a run: percent more damage or speed, counted from its first numbers, or its peak.
+public record Rung(int Power = 0, int Speed = 0, bool Peak = false);
+// The same rungs for every weapon, so a weapon added later needs only a peak of its own. With MixFrom weapons in hand a level is offered beside new ones.
+public record Ladder(int MixFrom, Rung[] Rungs)
+{
+    public int Top => Rungs.Length + 1;
+    public Art At(Art first, int level)
+    {
+        var climbed = Rungs.Take(level - 1).ToArray();
+        var a = first with { Raw = Data.Round(first.Raw * (1 + climbed.Sum(r => r.Power) / 100d)), Period = first.Period / (1 + climbed.Sum(r => r.Speed) / 100d) };
+        return first.Peak is { } p && climbed.Any(r => r.Peak)
+            ? a with { Raw = a.Raw + p.Raw, Stagger = a.Stagger + p.Stagger, Reach = a.Reach + p.Reach, Radius = a.Radius + p.Radius, Targets = a.Targets + p.Targets, Push = a.Push + p.Push, Lasts = a.Lasts + p.Lasts }
+            : a;
+    }
+}
 // Power multiplies the damage of the weapon that carries the support.
 public record Link(string Id, string Name, string Effect, string Cost, string Family, string Group, string[] Fit, string[] Needs, string[] Gives, double Power = 1)
 {
@@ -81,7 +98,7 @@ public record Champion(int First, int Every, double Hp, double HpPerMinute, doub
 public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices, int RedrawPrice, int AmberOneIn, Upgrade[] Training, Heaps Heaps, Rake Rake, Boxes Boxes, Champion Marshal, LongFight Long, Habits Habits, Dark Night, Fronts Waves, Ferry Ferry, Tidings News, Hearth Hearth);
 public record Constants(int ArmourK, int MinResistPct, int MaxResistPct, double HitGrace, int LevelHeal, int RestHealPct, int RemedyHP,
     int RemedyAtPct, int[] RemedyLevels, int FirstCost, double CostGrowth, int DayFirePct, int NightSpiritPct, int RainColdLightningPct, int DaySeconds);
-public record Book(Fighter[] Heroes, Fighter[] Enemies, Art[] Skills, Link[] Supports, Schedule Trial, Constants Rules);
+public record Book(Fighter[] Heroes, Fighter[] Enemies, Art[] Skills, Link[] Supports, Schedule Trial, Constants Rules, Ladder Weapons);
 public record Region(int Width, int Height, string[] Tiles, float[][] Sprites, float[][] Boxes, float[][] Fires, float[][] Rims, JsonElement[][] Sites);
 public record Role(string Id, string Cue, string Answer);
 public record Guide(Role[] Roles);

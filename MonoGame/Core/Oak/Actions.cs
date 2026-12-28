@@ -125,7 +125,7 @@ public sealed partial class Run
     void Melee(Cast c, Vector2 at, Vector2 dir, float reach, double mult, bool after)
     {
         var k = c.Id; var edge = at + dir * reach; bool thrust = k is "spear" or "fork";
-        Show(k + (after ? "-after" : ""), at, 32, Angle(dir), reach / c.Slot.Skill.Reach);
+        Show(k + (after ? "-after" : ""), at, 32, Angle(dir), reach / Arts[k].Reach);
         if (N("14")) mult *= after ? 1 : .75;
         float width = Width(c.Slot) * (k == "fork" && Is("farmer", 1) ? .55f : c.Slot.Skill.Width / 2);
         int most = c.Slot.Skill.Targets;

@@ -7,7 +7,7 @@ This text is Claude's proposal. The runs are a test the director asked for. They
 
 ## The same small amount for both
 
-**One run with each of the ten heroes, all on seed 7001.** The director: *"you can do 1 run each per character"*. Same order for both, as on the hero screen: Vaidilutė, Herkus, Skirgaila, Krivis, Birutė, Vingaudas, Rimgaila, Austėja, Ragana, Butautas.
+**One run with each of the ten heroes, all on seed 7002.** The director: *"you can do 1 run each per character"*. Same order for both, as on the hero screen: Vaidilutė, Herkus, Skirgaila, Krivis, Birutė, Vingaudas, Rimgaila, Austėja, Ragana, Butautas.
 
 - The 15-minute fight, with an empty tree, no patron and no mastery.
 - **One attempt each.** A run ends at death or at 15:00. No second try, also after an early death.
@@ -25,7 +25,7 @@ We cannot hold a key and watch at the same time. The game therefore stands still
 
 | Order | What it does |
 |---|---|
-| `hero 1 seed 7001` | The first line. Heroes are numbered 1 to 10 in the order above |
+| `hero 1 seed 7002` | The first line. Heroes are numbered 1 to 10 in the order above |
 | `go 30 mid` | Walk and fight for up to 30 seconds. Stops at a gift, a weapon or death |
 | `near`, `mid`, `far` | How close to stay to the enemies |
 | `n` `ne` `e` `se` `s` `sw` `w` `nw` | Add to `go`: drift that way |
@@ -81,14 +81,14 @@ Claude then compares both: what both found, what only one found, and where they 
 
 ## Said beforehand
 
-Claude knows more than a new player: it has read the rules of the enemies and the list of changes, and before this order was written it ran 40 automatic fights on playtest 06, four for each hero. They are not part of the comparison.
+Claude knows more than a new player: it has read the rules of the enemies and the list of changes, and before this order was written it ran 40 automatic fights on playtest 06, four for each hero. They are not part of the comparison. While trying out the helper it also played Vaidilutė once on seed 7001, and she and Krivis on seed 9999. The helper then still stood helplessly between heaps of acorns. That was corrected, so both AIs begin on a new seed, 7002.
 
 ## The text for ChatGPT
 
 ```text
 Read AGENTS.md and AI_WORKFLOW.md, then design/ideas/T-003-playtest-07.md, and do the ChatGPT part of it.
 The director has asked for this directly, so skip the window check. Start from the newest origin/main.
-Play one run with each of the ten heroes on seed 7001, as the order says: one attempt each, at most 8 looks per run.
+Play one run with each of the ten heroes on seed 7002, as the order says: one attempt each, at most 8 looks per run.
 Do not read T-003-claude-findings.md or any other findings before your own are written.
 Write design/ideas/T-003-chatgpt-findings.md and push it on a new branch chatgpt/<date>-<time>-playtest-07.
 If the game does not start, report the exact error and stop. Do not guess from pictures.

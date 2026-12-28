@@ -94,6 +94,9 @@ public sealed partial class CrossingGame
         var weapon = s.Drops.Where(d => d.Weapon).OrderBy(d => Dist(d.P, s.P)).FirstOrDefault(); if (weapon != null) goal = weapon.P;
         else if (how.Contains("boxes")) goal ??= s.Caches.Where(c => Dist(c.P, s.P) < 40).OrderBy(c => Dist(c.P, s.P)).FirstOrDefault()?.P;
         if (goal is { } far && !Terrain.Sight(s.P, far, .4f)) { s.Nav.Fill(far); goal = s.Nav.Towards(s.P, far); s.Nav.Fill(s.P); }
+        // One thing on the ground at a time, or heaps on both sides would hold the hero in the middle. Those lying together count more.
+        var lying = s.Drops.Where(d => !d.Weapon && !d.Flying && Dist(d.P, s.P) < 12 && (d.Kind != "bread" || s.Hp < s.MaxHp - 10)).ToArray();
+        var find = lying.MaxBy(d => (d.Kind == "bread" ? 8 : lying.Count(o => Dist(o.P, d.P) < 2) + 1) / (Dist(d.P, s.P) + 2) - (mobs.Any(e => Dist(e.P, d.P) < 1.5f) ? 1 : 0));
         float Danger(Vec q)
         {
             float sum = 0;
@@ -116,8 +119,7 @@ public sealed partial class CrossingGame
             foreach (var h in how) if (Compass.TryGetValue(h, out var to)) score += 3 * Vec.Dot(dir, to);
             if (how.Contains("hold")) score -= 1.3f * Math.Max(0, Dist(q, post) - 1.5f);
             if (goal is { } g) score += 1.6f * (Dist(s.P, g) - Dist(q, g));
-            foreach (var d in s.Drops)
-                if (Dist(d.P, s.P) < 12 && !d.Flying) score += (d.Kind == "bread" ? s.Hp < s.MaxHp - 10 ? 2 : 0 : d.Kind == "acorn" ? .3f : .2f) * (Dist(d.P, s.P) - Dist(d.P, q));
+            if (find != null) score += (find.Kind == "bread" ? 1.6f : 1.1f) * (Dist(find.P, s.P) - Dist(find.P, q));
             if (score > top) { top = score; best = dir; risk = danger; }
         }
         heading = best;

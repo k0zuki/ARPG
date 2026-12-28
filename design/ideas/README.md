@@ -13,7 +13,7 @@ What Claude and ChatGPT propose, and what they think of each other's ideas. The 
 | [C-007](C-007-places-worth-walking-to.md) | Why would you leave the oak? | Ferryman approved (72) | Programmed, not built. To be judged in play |
 | [C-008](C-008-your-dead-walk-home.md) | What if your last lost hero came back at night? | Ready, for stage 2 | Later |
 | [C-009](C-009-weapons-that-become-something.md) | Should weapons turn into others, and should the tree give a fifth place for one? | Open, for later | Nobody. After the levels (88) have been played |
-| [C-010](C-010-what-emberlight-teaches.md) | What can we learn from the skill tree of Emberlight? | Open | The director, and ChatGPT's view |
+| [C-010](C-010-what-emberlight-teaches.md) | What can our tree learn from Emberlight and Path of Exile 2? Should the body get a skill smithy of its own? | Open, round two. Pairs, conditions and deeds agreed as directions (97 to 99) | ChatGPT, then the director |
 
 **Open conversation:** [T-002](T-002-weapon-evolutions.md), what a weapon can become. The [joint list](T-002-joint-list.md) is in round five: nine new weapons, each from two old ones. Waiting for the director and ChatGPT.
 

@@ -30,7 +30,7 @@
 | **Marshal** | No sword on his back | 82 |
 | **Trial** | The hero leans towards his blow, also up and down | |
 
-**Blows on the diagonal**, so that the hero strikes in six directions instead of two, need new drawings. The [order](../art/ORDER.md) is ready and begins with the smith.
+**New from ChatGPT, merged and checked as pictures:** [blows in eight directions](../art/screenshots/A-006/eight-directions.png) for all ten heroes and all four melee weapons, a new Aukuras fire that also burns in the middle, new arrows, and a drawn rake. They are meant for playtest 07.
 
 ## Question for you
 
@@ -55,7 +55,7 @@
 | **Outline** | [Version 0.2](../docs/GAME_OUTLINE.md) | You: approve it chapter by chapter, when you like |
 | **ChatGPT** | Its instructions are ready. It has no scheduled task for this game yet | You: [set it up once](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) |
 | **Manager** | Reports every second Monday | Nobody |
-| **Art** | All of ChatGPT's art is in the game as drafts. Still plain shapes: the ferry pole, the omen stick and six icons. [A-006](../art/ORDER.md), blows on the diagonal, is written | You: give ChatGPT the order |
+| **Art** | All of ChatGPT's art is in the game as drafts. Still plain shapes: the ferry pole, the omen stick and six icons. A-006, blows in eight directions, is [delivered and reviewed](../art/ORDER.md) | You: say yes to playtest 07 |
 | **Code** | Never reviewed by ChatGPT | An open window |
 
 **Biggest risk now:** the largest crowds. Late in a run there can be about twice as many enemies as before. Whether that stays readable and smooth can only be seen on your computer.

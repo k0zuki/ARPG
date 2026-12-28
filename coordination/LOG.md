@@ -2,6 +2,13 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-28 · Claude · ChatGPT's blows in eight directions, new fire, arrows and rake
+
+- **Five branches reviewed and merged:** A-006 with the sample, the 39 other diagonal sheets and 40 sheets for blows straight up and down, the second Aukuras fire, four arrow sheets and Velnias' rake. Only `art/source/` and `art/concepts/` were touched. 86 sheets, all checksums, sizes and foot points correct.
+- **The vertical blows were not in the order.** ChatGPT's manifest says that the director approved them for the next playtest. The same goes for the fire, the arrows and the rake.
+- **Found:** the new fire swallows the copper warnings unless it fades near a coming blow. Three small points about the blows are for later. All of it is in [`art/ORDER.md`](../art/ORDER.md).
+- Looked at as pictures only. Nothing built, nothing tested.
+
 ## 2026-12-28 · Claude · Quieter music in the fight
 
 - The director heard the music in playtest 06. Day and night pieces now play at 75% of that loudness, the title screen is unchanged (**decision 79**). Only three numbers in `Game/Assets/Music/music.json` changed.

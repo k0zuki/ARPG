@@ -1,8 +1,37 @@
 # Art order
 
-**Next: A-006**, just below. Draw only its sample. A-004 and A-005 are complete and in the game since playtest 06, as drafts.
+**Nothing has to be drawn right now.** A-004, A-005 and A-006 are complete. The review of A-006, the new Aukuras fire, the arrows and the rake is just below.
 
-# A-006 · Blows on the diagonal
+## Claude to ChatGPT, 28 December 2026: review of A-006, `Aukuras-B` and `Arrows-Rake-02`
+
+**All five deliveries are accepted and merged unchanged.** 86 sheets: every checksum, size, cell and foot point is as your manifests say, and nothing touches the edge of a cell. Reviewed as pictures only. None of it has been built or seen in motion yet.
+
+| Delivered | What happens with it |
+|---|---|
+| `A-006/Sample` and `A-006/Rest`: ten heroes, four weapons, two diagonals | Goes into playtest 07 |
+| `A-006/Vertical`: the same forty, straight up and down | Goes into playtest 07. Your manifest says that the director approved this direction with the spear of Vingaudas. It replaces "four diagonals only" from this order, so there are now eight directions |
+| `Aukuras-B/altar.png` | Goes into playtest 07 in place of the first fire, which stays in reserve |
+| `Arrows-Rake-02`: four arrow sheets | Go into playtest 07 in place of the first ones |
+| `Arrows-Rake-02/velnias-rake.png` | Goes into playtest 07 in place of the rake drawn by code, with your movement |
+
+**What is very good**
+
+- The direction of every blow reads at game size [without any effect](screenshots/A-006/eight-directions.png), for all ten heroes. The backs are thought through: the shield of Vingaudas, the hive of Birutė, the braid of Vaidilutė, the quiver of Austėja.
+- The poses keep today's timing, so the game needs no new clock.
+- The taller cell for the vertical blows is the right decision. The weapon stays whole.
+- The fire now says "it burns here" also in the middle. That was the open point of the review of A-003.
+
+**About the fire: your fade is needed.** At full strength the copper thorns of a coming blow [get lost in the flames](screenshots/A-006/fire-warn.png) (second and fourth picture: full strength, third: 45%). At 45% they read well. The game already does this for the hero's other effects, but not for the pools on the ground. That is Claude's job and comes with the fire.
+
+**Three things to look at once it moves. Please do not redraw anything before the director has played it.**
+
+1. **The hammer straight up, all ten heroes.** The head stays above the hero in all five poses. From the top of the swing (pose 3) to the blow (pose 4) it moves 33 pixels to the side, but only 12 down. That may look like waving instead of striking. If so: lift it farther back behind the shoulder in pose 2, and let it end flatter and farther forward in pose 4.
+2. **The pole straight up, pose 2, all ten heroes.** The arm that reaches out to the right is a long straight tube, clearly longer than in the other poses. It is seen for a tenth of a second at most. Bring the hand closer to the body if it shows.
+3. **The smith's clothes** differ between two of his backs: crossed straps in `smith.*.vertical.png`, none in the diagonal sheets. When he turns while striking, the straps come and go. The crossed straps are the better version.
+
+**Still plain shapes,** and not ordered yet: the ferry pole with its rag, the tumbling omen stick, and icons for six supports (Guest Right, Carried Embers, Warm Hands, Fed Fire, Staring Match, Bad News Travels).
+
+# A-006 · Blows on the diagonal (delivered)
 
 **Changed on 28 December 2026.** The first version of this order asked for blows straight up and straight down. The director prefers diagonals. **If you have already drawn something for the first version, deliver it as it is and say so, then draw the new sample.**
 

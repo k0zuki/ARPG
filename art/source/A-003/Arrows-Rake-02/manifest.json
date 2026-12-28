@@ -1,0 +1,186 @@
+{
+  "order": "A-003",
+  "part": "Arrows and Velnias’ rake · 02",
+  "status": "APPROVED",
+  "purpose": "Arrow flights and Velnias’ rake. Visual replacements for playtest integration.",
+  "base": "7a91248ed42a61609a35c61da8c3284ae70a2ec1",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "layout": "Straight alpha RGBA. Each file is relative to this manifest. Rows, columns and anchors start at zero. Anchors are measured from the top left. Seconds apply to a whole row.",
+  "notes": [
+    "The release demonstration uses a stationary Austėja firing right. The loose pose already contains an arrow 54 px above the feet. In the trial, one flying sprite takes over from that pose, then eases toward torso height. The visual transition is separate from hits. Other figures, moving shots, spread, orbit and nearby targets still need review.",
+    "Rotate around the head rivet at (90, 40). The preview keeps five turns in six seconds. The head eases from 208 to 118 px and fades as it returns to the outside. Keep acorn pickup speed and timing unchanged."
+  ],
+  "items": [
+    {
+      "file": "arrow.png",
+      "subject": "Hunting Bow arrow",
+      "view": "Frames left to right at game size",
+      "size": [
+        96,
+        48
+      ],
+      "cell": [
+        48,
+        16
+      ],
+      "anchor": [
+        40,
+        8
+      ],
+      "frames": 2,
+      "seconds": 0.1,
+      "loop": true,
+      "rows": 3,
+      "rowNames": [
+        "iron",
+        "lightning",
+        "cold"
+      ],
+      "facing": "right",
+      "notes": "Keep the three damage rows and the point of impact. Check bow release separately.",
+      "status": "APPROVED",
+      "prompt": null,
+      "method": "Original code-drawn pixel art for a staged comparison.",
+      "sha256": "632448415b8d53b4aa7a9ec15577b770ee1fb54e4b9127136b91ddf3b98357af",
+      "columns": 2,
+      "framesPerRow": 2,
+      "supersedes": "art/source/A-003/Weapons/arrow.png",
+      "fps": 20
+    },
+    {
+      "file": "arrow-enemy.png",
+      "subject": "Enemy projectiles",
+      "view": "Frames left to right at game size",
+      "size": [
+        96,
+        32
+      ],
+      "cell": [
+        48,
+        16
+      ],
+      "anchor": [
+        40,
+        8
+      ],
+      "frames": 2,
+      "seconds": 0.1,
+      "loop": true,
+      "rows": 2,
+      "rowNames": [
+        "arrow",
+        "crossbow bolt"
+      ],
+      "facing": "right",
+      "notes": "Keep the long Teutonic arrow in row 0 and short Livonian bolt in row 1.",
+      "status": "APPROVED",
+      "prompt": null,
+      "method": "Original code-drawn pixel art for a staged comparison.",
+      "sha256": "a306c668507cecd84a6610bf575edb358096d0f657b3f5c136d077fe0163cee5",
+      "columns": 2,
+      "framesPerRow": 2,
+      "supersedes": "art/source/A-003/Warnings/arrow-enemy.png",
+      "fps": 20
+    },
+    {
+      "file": "arrow-return.png",
+      "subject": "Barbed Return",
+      "view": "Frames left to right at game size",
+      "size": [
+        96,
+        16
+      ],
+      "cell": [
+        48,
+        16
+      ],
+      "anchor": [
+        40,
+        8
+      ],
+      "frames": 2,
+      "seconds": 0.1,
+      "loop": true,
+      "rows": 1,
+      "rowNames": [
+        "arrow-return"
+      ],
+      "facing": "right",
+      "notes": "Use on the return flight only.",
+      "status": "APPROVED",
+      "prompt": null,
+      "method": "Original code-drawn pixel art for a staged comparison.",
+      "sha256": "92a502ee60243d268b2f94fe06e3a867c9f51d488079ae4c81b147d091bf0996",
+      "columns": 2,
+      "framesPerRow": 2,
+      "supersedes": "art/source/A-003/Supports/arrow-return.png",
+      "fps": 20
+    },
+    {
+      "file": "dart.png",
+      "subject": "Split Shot and Chain",
+      "view": "Frames left to right at game size",
+      "size": [
+        64,
+        16
+      ],
+      "cell": [
+        32,
+        16
+      ],
+      "anchor": [
+        28,
+        8
+      ],
+      "frames": 2,
+      "seconds": 0.1,
+      "loop": true,
+      "rows": 1,
+      "rowNames": [
+        "dart"
+      ],
+      "facing": "right",
+      "notes": "Shared by Chain and Split Shot.",
+      "status": "APPROVED",
+      "prompt": null,
+      "method": "Original code-drawn pixel art for a staged comparison.",
+      "sha256": "b1d9f41dacec03a62bb69a7fe95a80751791a32b63490a3035e77e65dee48744",
+      "columns": 2,
+      "framesPerRow": 2,
+      "supersedes": "art/source/A-003/Supports/dart.png",
+      "fps": 20
+    },
+    {
+      "file": "velnias-rake.png",
+      "status": "APPROVED",
+      "size": [
+        112,
+        80
+      ],
+      "prompt": null,
+      "method": "Original code-drawn pixel art for a staged comparison.",
+      "sha256": "ad426a86466d37e7a7051254dad33f187484906bb93c7e7326cdfcfd1519a56d",
+      "subject": "Velnias’ rake",
+      "view": "Head towards the right. Rotate about the central rivet. Tines face inward.",
+      "cell": [
+        112,
+        80
+      ],
+      "anchor": [
+        90,
+        40
+      ],
+      "frames": 1,
+      "rows": 1,
+      "columns": 1,
+      "loop": false,
+      "notes": "Use at native scale in place of the procedural rake. Test the spin, clearance around the feet and lift during the reset."
+    }
+  ],
+  "studyBase": "b5cb8c9db3ec4b704f451a2ff08266ff310d4dd7",
+  "approvalScope": "The director selected these five graphics. The release transition and rake movement below are suggestions for Claude to try in the game."
+}

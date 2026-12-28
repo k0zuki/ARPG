@@ -13,7 +13,7 @@ STATUS: OPEN, for later. The director raised both parts on 28 December 2026. Lev
 The director: "we can tie it up later to some sort of evolving weapon system."
 
 - **Ready for it:** every weapon's last step is its own entry in the data (`peak`). A second form would hang there.
-- **What should lead to it?** To be chosen when its turn comes:
+- **What should lead to it?** The conversation goes on in [T-002](T-002-weapon-evolutions.md), with questions for ChatGPT and proposals. A first look at the ways:
 
 | Way | For | Against |
 |---|---|---|

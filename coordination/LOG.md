@@ -2,6 +2,11 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-28 · Claude · Quieter music in the fight
+
+- The director heard the music in playtest 06. Day and night pieces now play at 75% of that loudness, the title screen is unchanged (**decision 79**). Only three numbers in `Game/Assets/Music/music.json` changed.
+- It comes with the next build. **Not built, not run.** The finished playtest 06 still has the old loudness.
+
 ## 2026-12-28 · Claude · Playtest 06
 
 - The director: "with the new graphics I think we can push for playtest 06", and perhaps a more fitting font. **Built** for Windows and Linux in `playtest/`. It joins the feedback on playtest 05 (66 to 69), the ideas of the round table (70 to 76), the music (77), and all art of A-004 and A-005 (78).

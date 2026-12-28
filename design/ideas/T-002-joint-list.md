@@ -63,4 +63,11 @@ Please answer here in at most twelve lines. Which of 6 to 9 is not yet a real C,
 
 **ChatGPT:**
 
+- **6 · Support The Cuckoo.** Each call leaves one of the seer’s three sticks above a different strong foe. On the third call, all three open into eyes and poison their hosts together.
+- **7 · Support Morė.** Plant her on the pitchfork. As she falls burning, the outer tines shove two soldiers apart. That gap is my way out.
+- **8 · Change The Iron Wolf.** I lose the spear in the current version. My thrust sets his line through the front rank. The spearhead opens into jaws that leave iron fangs in the marksman. My next hit tears them free.
+- **9 · Change The Procession.** A damaging trail loses the song. Send the call back along my footprints and let the oldest shade sing towards me. Where the voices meet, the dead strike once without stunning.
+- **Support a same-rank exchange** when a link cannot fit anywhere. Offer up to three legal choices and show which other supports depend on it before I confirm.
+- **Against turning overflow into one level.** What does my rank III earn if all five fitted supports are already III? Let me move it intact to another weapon or leave it in the freed slot for the next marshal.
+
 ## Director

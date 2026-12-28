@@ -1,0 +1,2214 @@
+{
+  "order": "A-006",
+  "part": "Vertical attacks",
+  "status": "PROPOSED",
+  "base": "a4c8f1dc867e8d9f564071bae615fe76bc818c2e",
+  "screen": [1280, 720],
+  "tilePixels": 32,
+  "layout": "Straight-alpha RGBA PNG. Native pixels, nearest neighbour. Sheet paths relative to this manifest. Other paths relative to repository root. Read each row left to right. Row and column indices start at zero. Points are cell-local pixels from the top left, one entry per pose.",
+  "sample": {
+    "file": "rider.spear.vertical.png",
+    "status": "APPROVED",
+    "approvalScope": "Next playtest only. Original upward back view and downward profile C. The other 39 sheets follow that direction and await playtest review.",
+    "sha256": "26e6af593de8cbe606e99e1d4e8136a7f90ce48f57deb71fb4dac011832cec3c"
+  },
+  "handoff": [
+    "Use these rows for vertical aim in place of the previous nearest-diagonal fallback. Keep all existing horizontal and diagonal sprites. The game selects the angle boundaries.",
+    "Only these vertical sheets use 160 × 144 cells with the feet at (64, 112). The extra 16 px above and below the normal cell allow full weapon extension. Keep the same world foot position.",
+    "Row 0 strikes up and row 1 strikes down. For a left-facing stance mirror the whole cell around the same foot point, including the weapon. Each pose already includes the weapon. Keep the existing shadow and foot ellipse.",
+    "Use the existing standing and moving clocks. Impact starts on pose 3 for the boat pole, spear and pitchfork and pose 4 for the hammer. Timing values are ticks per pose. The impact effect follows the true aim angle.",
+    "Check the turn from walking, the transition to diagonals and the visibility of the upward hammer against armour in a crowd. The board is a staged comparison."
+  ],
+  "items": [
+    {
+      "file": "boatman.sweep.vertical.png",
+      "subject": "Skirgaila · Boat Pole Sweep",
+      "hero": "boatman",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "sweep",
+        "sourceCells": [17, 18, 19, 20, 21],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[83, 78], [85, 79], [89, 68], [86, 62], [87, 77]],
+          "frontGrip": [[99, 58], [109, 70], [79, 44], [68, 47], [85, 54]],
+          "poleTip": [[127, 24], [145, 55], [63, 5], [32, 14], [82, 15]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[68, 77], [72, 72], [86, 77], [78, 81], [63, 80]],
+          "frontGrip": [[89, 85], [95, 69], [78, 98], [54, 92], [81, 94]],
+          "poleTip": [[129, 100], [139, 64], [63, 138], [13, 111], [111, 118]]
+        }
+      ],
+      "lowestStrikePixelY": 140,
+      "reference": "art/source/A-002-Weld/Gameplay/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The blade sweeps across the vertical line after contact.",
+      "sha256": "2ebe3f7607e4f4300e82ee977fd2470ef6a6ac4596ba36bfef9e8e5840b15262"
+    },
+    {
+      "file": "boatman.spear.vertical.png",
+      "subject": "Skirgaila · Spear Thrust",
+      "hero": "boatman",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "spear",
+        "sourceCells": [22, 23, 24, 25, 26],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[83, 82], [81, 92], [83, 65], [80, 62], [83, 75]],
+          "frontGrip": [[88, 61], [91, 73], [76, 44], [73, 41], [82, 54]],
+          "spearTip": [[96, 29], [106, 45], [63, 6], [62, 3], [80, 22]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[89, 61], [80, 55], [84, 79], [83, 84], [88, 67]],
+          "frontGrip": [[88, 81], [78, 76], [76, 99], [76, 103], [83, 88]],
+          "spearTip": [[86, 111], [75, 100], [62, 137], [62, 141], [75, 120]]
+        }
+      ],
+      "lowestStrikePixelY": 138,
+      "reference": "art/source/A-002-Weld/Gameplay/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The spear drives farther on extension. Check the return to walking.",
+      "sha256": "20b9b14f8b4eb8bd609c0857047bc3b4183d3f3fb86623acbfbc2eba3b9a2fc9"
+    },
+    {
+      "file": "boatman.fork.vertical.png",
+      "subject": "Skirgaila · Pitchfork",
+      "hero": "boatman",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "fork",
+        "sourceCells": [27, 28, 29, 30, 31],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[85, 81], [81, 89], [83, 70], [83, 61], [89, 78]],
+          "frontGrip": [[96, 63], [92, 76], [76, 48], [76, 38], [94, 57]],
+          "tineTips": [[[109, 33], [117, 39]], [[106, 51], [114, 57]], [[58, 16], [68, 12]], [[61, 10], [71, 6]], [[95, 27], [105, 29]]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[69, 82], [86, 65], [85, 83], [89, 80], [90, 69]],
+          "frontGrip": [[84, 96], [86, 87], [78, 101], [82, 97], [91, 92]],
+          "tineTips": [[[110, 114], [104, 122]], [[92, 111], [82, 111]], [[69, 137], [59, 133]], [[74, 132], [64, 128]], [[97, 120], [87, 120]]]
+        }
+      ],
+      "lowestStrikePixelY": 138,
+      "reference": "art/source/A-002-Weld/Gameplay/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The two tips are recorded separately. Keep the gap between the tines clear.",
+      "sha256": "4dc325992435f0da119deba1e9826baf23eb7575623812d8d14bac05fd658454"
+    },
+    {
+      "file": "boatman.hammer.vertical.png",
+      "subject": "Skirgaila · Hammer Blow",
+      "hero": "boatman",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "impactColumn": 3,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "hammer",
+        "sourceCells": [12, 13, 14, 15, 16],
+        "ticksPerSecond": 60,
+        "standingTicks": [4, 4, 4, 15, 7],
+        "movingTicks": [2, 2, 2, 10, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "grip": [[90, 53], [85, 38], [84, 36], [79, 42], [86, 53]],
+          "hammerHead": [[98, 32], [77, 18], [96, 17], [64, 29], [84, 32]]
+        },
+        {
+          "row": 1,
+          "grip": [[88, 47], [76, 32], [90, 36], [77, 102], [82, 93]],
+          "hammerHead": [[94, 25], [62, 14], [99, 16], [65, 123], [78, 114]]
+        }
+      ],
+      "lowestStrikePixelY": 129,
+      "reference": "art/source/A-002-Weld/Gameplay/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The grip is the hammer hand. Check the upward head against helmets and armour.",
+      "sha256": "be77c8e33d4d0c33460156a1b9f9d88846144b767c1b0814bac0bd8af3bd5d6c"
+    },
+    {
+      "file": "rider.sweep.vertical.png",
+      "subject": "Vingaudas · Boat Pole Sweep",
+      "hero": "rider",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "sweep",
+        "sourceCells": [17, 18, 19, 20, 21],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[83, 77], [85, 79], [89, 68], [86, 62], [87, 77]],
+          "frontGrip": [[99, 57], [109, 69], [79, 44], [68, 47], [85, 54]],
+          "poleTip": [[127, 23], [145, 54], [63, 5], [32, 14], [82, 14]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[68, 76], [71, 72], [87, 77], [80, 81], [64, 79]],
+          "frontGrip": [[89, 84], [94, 69], [79, 98], [55, 92], [82, 93]],
+          "poleTip": [[129, 99], [138, 63], [63, 138], [13, 111], [112, 117]]
+        }
+      ],
+      "lowestStrikePixelY": 140,
+      "reference": "art/source/Roster-B-02/Gameplay/Vingaudas/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The blade sweeps across the vertical line after contact.",
+      "sha256": "f7531da466f28f48b2a81267551e6566c047d49a4df86398e7f8ba59d2f8ba6d"
+    },
+    {
+      "file": "rider.spear.vertical.png",
+      "subject": "Vingaudas · Spear Thrust",
+      "hero": "rider",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "APPROVED",
+      "approvalScope": "Next playtest only.",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "spear",
+        "sourceCells": [22, 23, 24, 25, 26],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[83, 81], [81, 92], [83, 65], [80, 62], [83, 75]],
+          "frontGrip": [[88, 61], [91, 72], [76, 44], [73, 41], [82, 54]],
+          "spearTip": [[96, 28], [106, 44], [63, 6], [62, 3], [80, 21]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[87, 60], [78, 54], [85, 79], [85, 84], [87, 66]],
+          "frontGrip": [[87, 81], [77, 75], [77, 99], [77, 103], [82, 88]],
+          "spearTip": [[86, 110], [75, 99], [62, 137], [62, 141], [76, 119]]
+        }
+      ],
+      "lowestStrikePixelY": 138,
+      "reference": "art/source/Roster-B-02/Gameplay/Vingaudas/figure.png",
+      "method": "Original pixel animation drawn in code. The downward poses use the existing side-view legs, shield, mantle and mail. The head, arms and spear handling are redrawn for a downward thrust. The first row is pixel-identical to study 01.",
+      "prompt": null,
+      "notes": "Unchanged approved sheet with the original upward row and downward version C.",
+      "sha256": "26e6af593de8cbe606e99e1d4e8136a7f90ce48f57deb71fb4dac011832cec3c"
+    },
+    {
+      "file": "rider.fork.vertical.png",
+      "subject": "Vingaudas · Pitchfork",
+      "hero": "rider",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "fork",
+        "sourceCells": [27, 28, 29, 30, 31],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[85, 81], [81, 88], [83, 70], [83, 61], [89, 77]],
+          "frontGrip": [[96, 63], [92, 75], [76, 48], [76, 38], [94, 56]],
+          "tineTips": [[[109, 32], [117, 38]], [[106, 50], [114, 56]], [[58, 16], [68, 12]], [[61, 10], [71, 6]], [[95, 26], [105, 28]]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[66, 81], [83, 65], [86, 83], [91, 80], [88, 69]],
+          "frontGrip": [[82, 95], [84, 86], [78, 101], [83, 97], [90, 91]],
+          "tineTips": [[[110, 113], [104, 121]], [[91, 110], [81, 110]], [[69, 137], [59, 133]], [[74, 132], [64, 128]], [[98, 119], [88, 119]]]
+        }
+      ],
+      "lowestStrikePixelY": 138,
+      "reference": "art/source/Roster-B-02/Gameplay/Vingaudas/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The two tips are recorded separately. Keep the gap between the tines clear.",
+      "sha256": "2ba93b653ddc5dfff3ee251719a8dd6a9f0443bb675190c4a45a4e87bbe4e3e6"
+    },
+    {
+      "file": "rider.hammer.vertical.png",
+      "subject": "Vingaudas · Hammer Blow",
+      "hero": "rider",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "impactColumn": 3,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "hammer",
+        "sourceCells": [12, 13, 14, 15, 16],
+        "ticksPerSecond": 60,
+        "standingTicks": [4, 4, 4, 15, 7],
+        "movingTicks": [2, 2, 2, 10, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "grip": [[90, 53], [85, 38], [84, 36], [80, 39], [86, 53]],
+          "hammerHead": [[98, 32], [77, 18], [96, 17], [65, 23], [84, 32]]
+        },
+        {
+          "row": 1,
+          "grip": [[89, 47], [83, 31], [91, 36], [77, 102], [83, 93]],
+          "hammerHead": [[95, 25], [70, 13], [100, 16], [65, 123], [79, 114]]
+        }
+      ],
+      "lowestStrikePixelY": 129,
+      "reference": "art/source/Roster-B-02/Gameplay/Vingaudas/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The grip is the hammer hand. Check the upward head against helmets and armour.",
+      "sha256": "2aff46036069e700691dd4e42476de3ce517a575522441d51f6b146f1292056e"
+    },
+    {
+      "file": "farmer.sweep.vertical.png",
+      "subject": "Butautas · Boat Pole Sweep",
+      "hero": "farmer",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "sweep",
+        "sourceCells": [17, 18, 19, 20, 21],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[82, 78], [84, 79], [88, 68], [85, 62], [86, 77]],
+          "frontGrip": [[98, 58], [108, 70], [79, 44], [68, 47], [84, 54]],
+          "poleTip": [[126, 24], [144, 55], [63, 5], [32, 14], [81, 15]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[68, 77], [72, 72], [86, 77], [78, 81], [63, 80]],
+          "frontGrip": [[89, 85], [95, 69], [78, 98], [54, 92], [81, 94]],
+          "poleTip": [[129, 100], [139, 64], [63, 138], [13, 111], [111, 118]]
+        }
+      ],
+      "lowestStrikePixelY": 140,
+      "reference": "art/source/Roster-B-02/Gameplay/Butautas/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The blade sweeps across the vertical line after contact.",
+      "sha256": "ca4a8f66e7e18389b98389144fbcb0cb450f4fc1265955b2cb9c89b7d6a2c89f"
+    },
+    {
+      "file": "farmer.spear.vertical.png",
+      "subject": "Butautas · Spear Thrust",
+      "hero": "farmer",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "spear",
+        "sourceCells": [22, 23, 24, 25, 26],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[82, 82], [80, 92], [82, 65], [79, 62], [82, 75]],
+          "frontGrip": [[87, 61], [90, 73], [75, 44], [73, 41], [81, 54]],
+          "spearTip": [[95, 29], [105, 45], [63, 6], [62, 3], [79, 22]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[87, 61], [78, 55], [84, 79], [85, 84], [86, 67]],
+          "frontGrip": [[87, 81], [77, 76], [77, 99], [77, 103], [81, 88]],
+          "spearTip": [[86, 111], [75, 100], [62, 137], [62, 141], [75, 120]]
+        }
+      ],
+      "lowestStrikePixelY": 138,
+      "reference": "art/source/Roster-B-02/Gameplay/Butautas/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The spear drives farther on extension. Check the return to walking.",
+      "sha256": "2410080115c1f817178d7a0c35798eae500eeab63e10e2c73a0716abe53bc50e"
+    },
+    {
+      "file": "farmer.fork.vertical.png",
+      "subject": "Butautas · Pitchfork",
+      "hero": "farmer",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "fork",
+        "sourceCells": [27, 28, 29, 30, 31],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[84, 81], [80, 89], [83, 70], [82, 61], [88, 78]],
+          "frontGrip": [[95, 63], [91, 76], [75, 48], [75, 38], [93, 57]],
+          "tineTips": [[[108, 33], [116, 39]], [[105, 51], [113, 57]], [[58, 16], [68, 12]], [[61, 9], [71, 7]], [[94, 27], [104, 29]]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[66, 82], [84, 65], [85, 83], [89, 80], [87, 69]],
+          "frontGrip": [[82, 96], [85, 87], [78, 101], [82, 97], [89, 92]],
+          "tineTips": [[[110, 114], [104, 122]], [[92, 111], [82, 111]], [[69, 137], [59, 133]], [[74, 132], [64, 128]], [[97, 120], [87, 120]]]
+        }
+      ],
+      "lowestStrikePixelY": 138,
+      "reference": "art/source/Roster-B-02/Gameplay/Butautas/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The two tips are recorded separately. Keep the gap between the tines clear.",
+      "sha256": "53cc93f041346cb2d098d547c4523c3a4ec7c0f33ad4412b592cdec5ff04b2d4"
+    },
+    {
+      "file": "farmer.hammer.vertical.png",
+      "subject": "Butautas · Hammer Blow",
+      "hero": "farmer",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "impactColumn": 3,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "hammer",
+        "sourceCells": [12, 13, 14, 15, 16],
+        "ticksPerSecond": 60,
+        "standingTicks": [4, 4, 4, 15, 7],
+        "movingTicks": [2, 2, 2, 10, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "grip": [[89, 53], [84, 38], [83, 36], [78, 42], [85, 53]],
+          "hammerHead": [[97, 32], [76, 18], [95, 17], [64, 29], [83, 32]]
+        },
+        {
+          "row": 1,
+          "grip": [[87, 47], [75, 32], [89, 36], [76, 102], [81, 93]],
+          "hammerHead": [[93, 25], [61, 14], [98, 16], [65, 123], [77, 114]]
+        }
+      ],
+      "lowestStrikePixelY": 129,
+      "reference": "art/source/Roster-B-02/Gameplay/Butautas/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The grip is the hammer hand. Check the upward head against helmets and armour.",
+      "sha256": "49b85ff51d0ee4ef8102f696e440ba0eac4d28aa98ab5d32bf14d7da6a764f9d"
+    },
+    {
+      "file": "smith.sweep.vertical.png",
+      "subject": "Herkus · Boat Pole Sweep",
+      "hero": "smith",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "sweep",
+        "sourceCells": [17, 18, 19, 20, 21],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[84, 78], [86, 79], [90, 68], [86, 62], [88, 77]],
+          "frontGrip": [[100, 58], [110, 70], [79, 44], [69, 47], [86, 54]],
+          "poleTip": [[128, 24], [146, 55], [63, 5], [32, 14], [83, 15]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[70, 77], [74, 72], [87, 77], [79, 81], [65, 80]],
+          "frontGrip": [[91, 85], [97, 69], [79, 98], [55, 92], [83, 94]],
+          "poleTip": [[131, 100], [141, 64], [63, 138], [13, 111], [113, 118]]
+        }
+      ],
+      "lowestStrikePixelY": 140,
+      "reference": "art/source/Roster-B-02/Gameplay/Herkus/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The blade sweeps across the vertical line after contact.",
+      "sha256": "029cf3e8090e979bedce01dda609282e0dd046929a084ff6198b162fd0306a9e"
+    },
+    {
+      "file": "smith.spear.vertical.png",
+      "subject": "Herkus · Spear Thrust",
+      "hero": "smith",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "spear",
+        "sourceCells": [22, 23, 24, 25, 26],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[84, 82], [82, 92], [84, 65], [80, 62], [84, 75]],
+          "frontGrip": [[89, 61], [92, 73], [76, 44], [74, 41], [83, 54]],
+          "spearTip": [[97, 29], [107, 45], [63, 6], [62, 3], [81, 22]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[89, 61], [80, 55], [87, 79], [87, 84], [88, 67]],
+          "frontGrip": [[89, 81], [79, 76], [78, 99], [79, 103], [83, 88]],
+          "spearTip": [[88, 111], [77, 100], [62, 137], [62, 141], [77, 120]]
+        }
+      ],
+      "lowestStrikePixelY": 138,
+      "reference": "art/source/Roster-B-02/Gameplay/Herkus/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The spear drives farther on extension. Check the return to walking.",
+      "sha256": "8c5a4fc9077d4040ea52b0670019d385236c5f9757b4ae513aa35238a0978373"
+    },
+    {
+      "file": "smith.fork.vertical.png",
+      "subject": "Herkus · Pitchfork",
+      "hero": "smith",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "fork",
+        "sourceCells": [27, 28, 29, 30, 31],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[86, 81], [82, 89], [84, 70], [84, 61], [90, 78]],
+          "frontGrip": [[97, 63], [93, 76], [76, 48], [76, 38], [95, 57]],
+          "tineTips": [[[110, 33], [118, 39]], [[107, 51], [115, 57]], [[58, 16], [68, 12]], [[61, 10], [71, 6]], [[96, 27], [106, 29]]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[68, 82], [86, 65], [86, 83], [91, 80], [89, 69]],
+          "frontGrip": [[84, 96], [87, 87], [78, 101], [83, 97], [91, 92]],
+          "tineTips": [[[112, 114], [106, 122]], [[94, 111], [84, 111]], [[69, 137], [59, 133]], [[74, 132], [64, 128]], [[99, 120], [89, 120]]]
+        }
+      ],
+      "lowestStrikePixelY": 138,
+      "reference": "art/source/Roster-B-02/Gameplay/Herkus/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The two tips are recorded separately. Keep the gap between the tines clear.",
+      "sha256": "4e03cababd842deee8fbb21e4103bae2abaa8ba145c6ffac50a2ad640e40b07d"
+    },
+    {
+      "file": "smith.hammer.vertical.png",
+      "subject": "Herkus · Hammer Blow",
+      "hero": "smith",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "impactColumn": 3,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "hammer",
+        "sourceCells": [12, 13, 14, 15, 16],
+        "ticksPerSecond": 60,
+        "standingTicks": [4, 4, 4, 15, 7],
+        "movingTicks": [2, 2, 2, 10, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "grip": [[91, 53], [86, 38], [85, 36], [80, 42], [87, 53]],
+          "hammerHead": [[99, 32], [78, 18], [97, 17], [64, 29], [85, 32]]
+        },
+        {
+          "row": 1,
+          "grip": [[93, 47], [81, 32], [95, 36], [78, 102], [87, 93]],
+          "hammerHead": [[99, 25], [67, 14], [104, 16], [65, 123], [83, 114]]
+        }
+      ],
+      "lowestStrikePixelY": 129,
+      "reference": "art/source/Roster-B-02/Gameplay/Herkus/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The grip is the hammer hand. Check the upward head against helmets and armour.",
+      "sha256": "420cc7aa1f6b9b4059892302559074e103fb9892cff9e0cc2d9ccc0008fa0f00"
+    },
+    {
+      "file": "singer.sweep.vertical.png",
+      "subject": "Vaidilutė · Boat Pole Sweep",
+      "hero": "singer",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "sweep",
+        "sourceCells": [17, 18, 19, 20, 21],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[83, 77], [85, 79], [89, 68], [86, 62], [87, 76]],
+          "frontGrip": [[99, 57], [109, 69], [79, 44], [68, 47], [85, 53]],
+          "poleTip": [[127, 22], [145, 53], [63, 5], [32, 14], [82, 13]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[68, 76], [72, 72], [86, 77], [78, 81], [64, 79]],
+          "frontGrip": [[89, 83], [95, 68], [78, 98], [54, 92], [82, 92]],
+          "poleTip": [[129, 98], [139, 62], [63, 138], [13, 111], [112, 116]]
+        }
+      ],
+      "lowestStrikePixelY": 140,
+      "reference": "art/source/Roster-B-02/Gameplay/Vaidilute/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The blade sweeps across the vertical line after contact.",
+      "sha256": "fffbaa32b0cddbc860b5f6074ccc6d22efa2b375c994614ba24b7c39655c9bde"
+    },
+    {
+      "file": "singer.spear.vertical.png",
+      "subject": "Vaidilutė · Spear Thrust",
+      "hero": "singer",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "spear",
+        "sourceCells": [22, 23, 24, 25, 26],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[83, 81], [81, 91], [83, 65], [80, 62], [83, 74]],
+          "frontGrip": [[88, 60], [91, 72], [76, 44], [73, 41], [82, 53]],
+          "spearTip": [[96, 27], [106, 43], [63, 6], [62, 3], [80, 20]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[87, 60], [79, 54], [84, 79], [85, 84], [87, 66]],
+          "frontGrip": [[87, 80], [78, 75], [77, 99], [77, 103], [82, 87]],
+          "spearTip": [[86, 109], [76, 98], [62, 137], [62, 141], [76, 118]]
+        }
+      ],
+      "lowestStrikePixelY": 138,
+      "reference": "art/source/Roster-B-02/Gameplay/Vaidilute/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The spear drives farther on extension. Check the return to walking.",
+      "sha256": "578260242a1f514dfb75fd1870c8a6309c9aef02f68fd2fd111ad3d17d8cae8c"
+    },
+    {
+      "file": "singer.fork.vertical.png",
+      "subject": "Vaidilutė · Pitchfork",
+      "hero": "singer",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "fork",
+        "sourceCells": [27, 28, 29, 30, 31],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[85, 81], [81, 88], [83, 70], [83, 61], [89, 77]],
+          "frontGrip": [[96, 62], [92, 74], [76, 48], [76, 38], [94, 56]],
+          "tineTips": [[[109, 31], [117, 37]], [[106, 49], [114, 55]], [[58, 16], [68, 12]], [[61, 10], [71, 6]], [[95, 25], [105, 27]]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[67, 81], [85, 65], [85, 83], [89, 80], [88, 69]],
+          "frontGrip": [[83, 95], [86, 86], [78, 101], [82, 97], [90, 90]],
+          "tineTips": [[[111, 112], [105, 120]], [[93, 109], [83, 109]], [[69, 137], [59, 133]], [[74, 132], [64, 128]], [[98, 118], [88, 118]]]
+        }
+      ],
+      "lowestStrikePixelY": 138,
+      "reference": "art/source/Roster-B-02/Gameplay/Vaidilute/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The two tips are recorded separately. Keep the gap between the tines clear.",
+      "sha256": "9a9fef0ac9bf3568774227bc5b9a068ef09f0830950c01d9aff8a5be8027c03f"
+    },
+    {
+      "file": "singer.hammer.vertical.png",
+      "subject": "Vaidilutė · Hammer Blow",
+      "hero": "singer",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "impactColumn": 3,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "hammer",
+        "sourceCells": [12, 13, 14, 15, 16],
+        "ticksPerSecond": 60,
+        "standingTicks": [4, 4, 4, 15, 7],
+        "movingTicks": [2, 2, 2, 10, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "grip": [[90, 53], [85, 38], [84, 36], [79, 42], [86, 53]],
+          "hammerHead": [[98, 32], [77, 18], [96, 17], [64, 29], [84, 32]]
+        },
+        {
+          "row": 1,
+          "grip": [[87, 47], [75, 32], [89, 36], [77, 102], [81, 93]],
+          "hammerHead": [[93, 25], [61, 14], [98, 16], [65, 123], [77, 114]]
+        }
+      ],
+      "lowestStrikePixelY": 129,
+      "reference": "art/source/Roster-B-02/Gameplay/Vaidilute/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The grip is the hammer hand. Check the upward head against helmets and armour.",
+      "sha256": "ad9ab86a201af915e1e5bbfe3050631122691ea0424764ec2022a43bdfd40a7a"
+    },
+    {
+      "file": "priest.sweep.vertical.png",
+      "subject": "Krivis · Boat Pole Sweep",
+      "hero": "priest",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "sweep",
+        "sourceCells": [17, 18, 19, 20, 21],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[83, 77], [85, 79], [89, 68], [86, 62], [87, 76]],
+          "frontGrip": [[99, 57], [109, 69], [79, 44], [68, 47], [85, 53]],
+          "poleTip": [[127, 22], [145, 53], [63, 5], [32, 14], [82, 13]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[68, 76], [72, 72], [86, 77], [78, 81], [63, 79]],
+          "frontGrip": [[89, 83], [95, 68], [78, 98], [54, 92], [81, 92]],
+          "poleTip": [[129, 98], [139, 62], [63, 138], [13, 111], [111, 116]]
+        }
+      ],
+      "lowestStrikePixelY": 140,
+      "reference": "art/source/Roster-B-02/Gameplay/Krivis/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The blade sweeps across the vertical line after contact.",
+      "sha256": "35172024b174cc10713f0f0c448e1cd54635077995525e190e21c9c019c9845d"
+    },
+    {
+      "file": "priest.spear.vertical.png",
+      "subject": "Krivis · Spear Thrust",
+      "hero": "priest",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "spear",
+        "sourceCells": [22, 23, 24, 25, 26],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[83, 81], [81, 91], [83, 65], [80, 62], [83, 74]],
+          "frontGrip": [[88, 60], [91, 72], [76, 44], [73, 41], [82, 53]],
+          "spearTip": [[96, 27], [106, 43], [63, 6], [62, 3], [80, 20]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[87, 60], [78, 54], [84, 79], [83, 84], [86, 66]],
+          "frontGrip": [[87, 80], [77, 75], [76, 99], [76, 103], [81, 87]],
+          "spearTip": [[86, 109], [75, 98], [62, 137], [62, 141], [75, 118]]
+        }
+      ],
+      "lowestStrikePixelY": 138,
+      "reference": "art/source/Roster-B-02/Gameplay/Krivis/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The spear drives farther on extension. Check the return to walking.",
+      "sha256": "348eeb659237b0b62adaabd69d58ccd7e12ec851bc306b32947e1d1c349d845d"
+    },
+    {
+      "file": "priest.fork.vertical.png",
+      "subject": "Krivis · Pitchfork",
+      "hero": "priest",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "fork",
+        "sourceCells": [27, 28, 29, 30, 31],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[85, 81], [81, 88], [83, 70], [83, 61], [89, 77]],
+          "frontGrip": [[96, 62], [92, 74], [76, 48], [76, 38], [94, 56]],
+          "tineTips": [[[109, 31], [117, 37]], [[106, 49], [114, 55]], [[58, 16], [68, 12]], [[61, 10], [71, 6]], [[95, 25], [105, 27]]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[66, 81], [84, 65], [85, 83], [89, 80], [87, 69]],
+          "frontGrip": [[82, 95], [85, 86], [78, 101], [82, 97], [89, 90]],
+          "tineTips": [[[110, 112], [104, 120]], [[92, 109], [82, 109]], [[69, 137], [59, 133]], [[74, 132], [64, 128]], [[97, 118], [87, 118]]]
+        }
+      ],
+      "lowestStrikePixelY": 138,
+      "reference": "art/source/Roster-B-02/Gameplay/Krivis/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The two tips are recorded separately. Keep the gap between the tines clear.",
+      "sha256": "f000baee3e5f82985629b65f9e5442911abb4da8c8850b31d00699a7bfaef46a"
+    },
+    {
+      "file": "priest.hammer.vertical.png",
+      "subject": "Krivis · Hammer Blow",
+      "hero": "priest",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "impactColumn": 3,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "hammer",
+        "sourceCells": [12, 13, 14, 15, 16],
+        "ticksPerSecond": 60,
+        "standingTicks": [4, 4, 4, 15, 7],
+        "movingTicks": [2, 2, 2, 10, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "grip": [[90, 53], [85, 38], [84, 36], [79, 42], [86, 53]],
+          "hammerHead": [[98, 32], [77, 18], [96, 17], [64, 29], [84, 32]]
+        },
+        {
+          "row": 1,
+          "grip": [[89, 47], [77, 32], [91, 36], [77, 102], [83, 93]],
+          "hammerHead": [[95, 25], [63, 14], [100, 16], [65, 123], [79, 114]]
+        }
+      ],
+      "lowestStrikePixelY": 129,
+      "reference": "art/source/Roster-B-02/Gameplay/Krivis/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The grip is the hammer hand. Check the upward head against helmets and armour.",
+      "sha256": "9c24c27a5312a354d4cc213ef31baa22a81981032f7f28e4a3ec460ffd1c3725"
+    },
+    {
+      "file": "keeper.sweep.vertical.png",
+      "subject": "Birutė · Boat Pole Sweep",
+      "hero": "keeper",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "sweep",
+        "sourceCells": [17, 18, 19, 20, 21],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[83, 78], [85, 79], [89, 68], [86, 62], [87, 77]],
+          "frontGrip": [[99, 58], [109, 70], [79, 44], [68, 47], [85, 54]],
+          "poleTip": [[127, 24], [145, 55], [63, 5], [32, 14], [82, 15]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[68, 77], [72, 72], [86, 77], [78, 81], [64, 80]],
+          "frontGrip": [[89, 85], [95, 69], [78, 98], [54, 92], [82, 94]],
+          "poleTip": [[129, 100], [139, 64], [63, 138], [13, 111], [112, 118]]
+        }
+      ],
+      "lowestStrikePixelY": 140,
+      "reference": "art/source/Roster-B-02/Gameplay/Birute/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The blade sweeps across the vertical line after contact.",
+      "sha256": "2507781c28f2855b213344c1071ab9e54d7b7778e7c9d92c23729789d02678dd"
+    },
+    {
+      "file": "keeper.spear.vertical.png",
+      "subject": "Birutė · Spear Thrust",
+      "hero": "keeper",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "spear",
+        "sourceCells": [22, 23, 24, 25, 26],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[83, 82], [81, 92], [83, 65], [80, 62], [83, 75]],
+          "frontGrip": [[88, 61], [91, 73], [76, 44], [73, 41], [82, 54]],
+          "spearTip": [[96, 29], [106, 45], [63, 6], [62, 3], [80, 22]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[89, 61], [81, 55], [84, 79], [85, 84], [89, 67]],
+          "frontGrip": [[88, 81], [79, 76], [77, 99], [77, 103], [84, 88]],
+          "spearTip": [[86, 111], [76, 100], [62, 137], [62, 141], [76, 120]]
+        }
+      ],
+      "lowestStrikePixelY": 138,
+      "reference": "art/source/Roster-B-02/Gameplay/Birute/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The spear drives farther on extension. Check the return to walking.",
+      "sha256": "160c4115626896f715b272f351a634aedb6bf92e479aa49ba74152de28d7fc9b"
+    },
+    {
+      "file": "keeper.fork.vertical.png",
+      "subject": "Birutė · Pitchfork",
+      "hero": "keeper",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "fork",
+        "sourceCells": [27, 28, 29, 30, 31],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[85, 81], [81, 89], [83, 70], [83, 61], [89, 78]],
+          "frontGrip": [[96, 63], [92, 76], [76, 48], [76, 38], [94, 57]],
+          "tineTips": [[[109, 33], [117, 39]], [[106, 51], [114, 57]], [[58, 16], [68, 12]], [[61, 10], [71, 6]], [[95, 27], [105, 29]]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[70, 82], [87, 65], [85, 83], [89, 80], [91, 69]],
+          "frontGrip": [[85, 96], [87, 87], [78, 101], [82, 97], [92, 92]],
+          "tineTips": [[[111, 114], [105, 122]], [[93, 111], [83, 111]], [[69, 137], [59, 133]], [[74, 132], [64, 128]], [[98, 120], [88, 120]]]
+        }
+      ],
+      "lowestStrikePixelY": 138,
+      "reference": "art/source/Roster-B-02/Gameplay/Birute/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The two tips are recorded separately. Keep the gap between the tines clear.",
+      "sha256": "12221656d6e1f5a0a5549534f751f9b20315a319d868dd46051d41946dd4c05d"
+    },
+    {
+      "file": "keeper.hammer.vertical.png",
+      "subject": "Birutė · Hammer Blow",
+      "hero": "keeper",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "impactColumn": 3,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "hammer",
+        "sourceCells": [12, 13, 14, 15, 16],
+        "ticksPerSecond": 60,
+        "standingTicks": [4, 4, 4, 15, 7],
+        "movingTicks": [2, 2, 2, 10, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "grip": [[90, 53], [85, 38], [84, 36], [79, 42], [86, 53]],
+          "hammerHead": [[98, 32], [77, 18], [96, 17], [64, 29], [84, 32]]
+        },
+        {
+          "row": 1,
+          "grip": [[89, 47], [77, 32], [91, 36], [77, 102], [83, 93]],
+          "hammerHead": [[95, 25], [63, 14], [100, 16], [65, 123], [79, 114]]
+        }
+      ],
+      "lowestStrikePixelY": 129,
+      "reference": "art/source/Roster-B-02/Gameplay/Birute/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The grip is the hammer hand. Check the upward head against helmets and armour.",
+      "sha256": "81b9a9afb231c6e74226f9f65e77b1b49e64c914d1bd8342b62d520cd4552d8f"
+    },
+    {
+      "file": "seer.sweep.vertical.png",
+      "subject": "Rimgaila · Boat Pole Sweep",
+      "hero": "seer",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "sweep",
+        "sourceCells": [17, 18, 19, 20, 21],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[83, 77], [85, 79], [89, 68], [86, 62], [87, 76]],
+          "frontGrip": [[99, 57], [109, 69], [79, 44], [68, 47], [85, 53]],
+          "poleTip": [[127, 22], [145, 53], [63, 5], [32, 14], [82, 13]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[69, 76], [73, 72], [87, 77], [78, 81], [64, 79]],
+          "frontGrip": [[90, 83], [96, 68], [78, 98], [54, 92], [82, 92]],
+          "poleTip": [[130, 98], [140, 62], [63, 138], [13, 111], [112, 116]]
+        }
+      ],
+      "lowestStrikePixelY": 140,
+      "reference": "art/source/Roster-B-02/Gameplay/Rimgaila/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The blade sweeps across the vertical line after contact.",
+      "sha256": "b40157c2d53e9ee7e4a8cca798756c18cf4a2dd95cbf4d0a4de6f4e30a675865"
+    },
+    {
+      "file": "seer.spear.vertical.png",
+      "subject": "Rimgaila · Spear Thrust",
+      "hero": "seer",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "spear",
+        "sourceCells": [22, 23, 24, 25, 26],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[83, 81], [81, 91], [83, 65], [80, 62], [83, 74]],
+          "frontGrip": [[88, 60], [91, 72], [76, 44], [73, 41], [82, 53]],
+          "spearTip": [[96, 27], [106, 43], [63, 6], [62, 3], [80, 20]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[90, 60], [81, 54], [85, 79], [85, 84], [89, 66]],
+          "frontGrip": [[89, 80], [79, 75], [77, 99], [78, 103], [84, 87]],
+          "spearTip": [[87, 109], [76, 98], [62, 137], [62, 141], [76, 118]]
+        }
+      ],
+      "lowestStrikePixelY": 138,
+      "reference": "art/source/Roster-B-02/Gameplay/Rimgaila/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The spear drives farther on extension. Check the return to walking.",
+      "sha256": "df5d9132febd7e5e38beb242580319b0cf44c02539f7a7725c700772185e3434"
+    },
+    {
+      "file": "seer.fork.vertical.png",
+      "subject": "Rimgaila · Pitchfork",
+      "hero": "seer",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "fork",
+        "sourceCells": [27, 28, 29, 30, 31],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[85, 81], [81, 88], [83, 70], [83, 61], [89, 77]],
+          "frontGrip": [[96, 62], [92, 74], [76, 48], [76, 38], [94, 56]],
+          "tineTips": [[[109, 31], [117, 37]], [[106, 49], [114, 55]], [[58, 16], [68, 12]], [[61, 10], [71, 6]], [[95, 25], [105, 27]]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[70, 81], [87, 65], [85, 83], [90, 80], [91, 69]],
+          "frontGrip": [[85, 95], [87, 86], [78, 101], [83, 97], [92, 90]],
+          "tineTips": [[[111, 112], [105, 120]], [[93, 109], [83, 109]], [[69, 137], [59, 133]], [[74, 132], [64, 128]], [[98, 118], [88, 118]]]
+        }
+      ],
+      "lowestStrikePixelY": 138,
+      "reference": "art/source/Roster-B-02/Gameplay/Rimgaila/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The two tips are recorded separately. Keep the gap between the tines clear.",
+      "sha256": "66cf05f188624df46c80a058d230816651939f5d347bafc607d584db70e7a971"
+    },
+    {
+      "file": "seer.hammer.vertical.png",
+      "subject": "Rimgaila · Hammer Blow",
+      "hero": "seer",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "impactColumn": 3,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "hammer",
+        "sourceCells": [12, 13, 14, 15, 16],
+        "ticksPerSecond": 60,
+        "standingTicks": [4, 4, 4, 15, 7],
+        "movingTicks": [2, 2, 2, 10, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "grip": [[90, 53], [85, 38], [84, 36], [79, 42], [86, 53]],
+          "hammerHead": [[98, 32], [77, 18], [96, 17], [64, 29], [84, 32]]
+        },
+        {
+          "row": 1,
+          "grip": [[88, 47], [76, 32], [90, 36], [77, 102], [82, 93]],
+          "hammerHead": [[94, 25], [62, 14], [99, 16], [65, 123], [78, 114]]
+        }
+      ],
+      "lowestStrikePixelY": 129,
+      "reference": "art/source/Roster-B-02/Gameplay/Rimgaila/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The grip is the hammer hand. Check the upward head against helmets and armour.",
+      "sha256": "33b80143fbf5214dfa91e1534ed79b4761e99fb3bf5a9f0ee5e7924f60e21975"
+    },
+    {
+      "file": "hunt.sweep.vertical.png",
+      "subject": "Austėja · Boat Pole Sweep",
+      "hero": "hunt",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "sweep",
+        "sourceCells": [17, 18, 19, 20, 21],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[83, 77], [85, 79], [89, 68], [86, 62], [87, 77]],
+          "frontGrip": [[99, 57], [109, 69], [79, 44], [68, 47], [85, 54]],
+          "poleTip": [[127, 23], [145, 54], [63, 5], [32, 14], [82, 14]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[69, 76], [73, 72], [87, 77], [78, 81], [64, 79]],
+          "frontGrip": [[90, 84], [96, 69], [78, 98], [54, 92], [82, 93]],
+          "poleTip": [[130, 99], [140, 63], [63, 138], [13, 111], [112, 117]]
+        }
+      ],
+      "lowestStrikePixelY": 140,
+      "reference": "art/source/Roster-B-02/Gameplay/Austeja/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The blade sweeps across the vertical line after contact.",
+      "sha256": "688e6112a3fdb92354d73dd80576d84a7d36cf39b808d36ebdb8e2154dc05ef8"
+    },
+    {
+      "file": "hunt.spear.vertical.png",
+      "subject": "Austėja · Spear Thrust",
+      "hero": "hunt",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "spear",
+        "sourceCells": [22, 23, 24, 25, 26],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[83, 81], [81, 92], [83, 65], [80, 62], [83, 75]],
+          "frontGrip": [[88, 61], [91, 72], [76, 44], [73, 41], [82, 54]],
+          "spearTip": [[96, 28], [106, 44], [63, 6], [62, 3], [80, 21]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[89, 60], [80, 54], [85, 79], [85, 84], [88, 66]],
+          "frontGrip": [[88, 81], [78, 75], [77, 99], [78, 103], [83, 88]],
+          "spearTip": [[87, 110], [76, 99], [62, 137], [62, 141], [76, 119]]
+        }
+      ],
+      "lowestStrikePixelY": 138,
+      "reference": "art/source/Roster-B-02/Gameplay/Austeja/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The spear drives farther on extension. Check the return to walking.",
+      "sha256": "4a89d3312282694b2250784c4a6af809371bdf24ce157413c40aca49daaf9331"
+    },
+    {
+      "file": "hunt.fork.vertical.png",
+      "subject": "Austėja · Pitchfork",
+      "hero": "hunt",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "fork",
+        "sourceCells": [27, 28, 29, 30, 31],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[85, 81], [81, 88], [83, 70], [83, 61], [89, 77]],
+          "frontGrip": [[96, 63], [92, 75], [76, 48], [76, 38], [94, 56]],
+          "tineTips": [[[109, 32], [117, 38]], [[106, 50], [114, 56]], [[58, 16], [68, 12]], [[61, 10], [71, 6]], [[95, 26], [105, 28]]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[68, 81], [86, 65], [85, 83], [90, 80], [90, 69]],
+          "frontGrip": [[84, 95], [87, 86], [78, 101], [83, 97], [91, 91]],
+          "tineTips": [[[111, 113], [105, 121]], [[93, 110], [83, 110]], [[69, 137], [59, 133]], [[74, 132], [64, 128]], [[98, 119], [88, 119]]]
+        }
+      ],
+      "lowestStrikePixelY": 138,
+      "reference": "art/source/Roster-B-02/Gameplay/Austeja/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The two tips are recorded separately. Keep the gap between the tines clear.",
+      "sha256": "d73818fc8925528e99c73323636d2e28b88b9b17b110571708899a82dc3548fa"
+    },
+    {
+      "file": "hunt.hammer.vertical.png",
+      "subject": "Austėja · Hammer Blow",
+      "hero": "hunt",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "impactColumn": 3,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "hammer",
+        "sourceCells": [12, 13, 14, 15, 16],
+        "ticksPerSecond": 60,
+        "standingTicks": [4, 4, 4, 15, 7],
+        "movingTicks": [2, 2, 2, 10, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "grip": [[90, 53], [85, 38], [84, 36], [79, 42], [86, 53]],
+          "hammerHead": [[98, 32], [77, 18], [96, 17], [64, 29], [84, 32]]
+        },
+        {
+          "row": 1,
+          "grip": [[89, 47], [77, 32], [91, 36], [77, 102], [83, 93]],
+          "hammerHead": [[95, 25], [63, 14], [100, 16], [65, 123], [79, 114]]
+        }
+      ],
+      "lowestStrikePixelY": 129,
+      "reference": "art/source/Roster-B-02/Gameplay/Austeja/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The grip is the hammer hand. Check the upward head against helmets and armour.",
+      "sha256": "976da1e3440d3bb922eeee52e5aca7c0c9188272510d3fabe6a8142e91f22305"
+    },
+    {
+      "file": "witch.sweep.vertical.png",
+      "subject": "Ragana · Boat Pole Sweep",
+      "hero": "witch",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "sweep",
+        "sourceCells": [17, 18, 19, 20, 21],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[82, 77], [84, 79], [88, 68], [85, 62], [86, 77]],
+          "frontGrip": [[98, 57], [108, 69], [79, 44], [68, 47], [84, 54]],
+          "poleTip": [[126, 23], [144, 54], [63, 5], [32, 14], [81, 14]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[67, 76], [71, 72], [85, 77], [78, 81], [63, 79]],
+          "frontGrip": [[88, 84], [94, 69], [78, 98], [54, 92], [81, 93]],
+          "poleTip": [[128, 99], [138, 63], [63, 138], [13, 111], [111, 117]]
+        }
+      ],
+      "lowestStrikePixelY": 140,
+      "reference": "art/source/Roster-B-02/Gameplay/Ragana/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The blade sweeps across the vertical line after contact.",
+      "sha256": "fca97ce9d41d0c9ed29a02f02f1aa4f86007dcf2aa4478a27d9fc59104cbbcb3"
+    },
+    {
+      "file": "witch.spear.vertical.png",
+      "subject": "Ragana · Spear Thrust",
+      "hero": "witch",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "spear",
+        "sourceCells": [22, 23, 24, 25, 26],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[82, 81], [80, 92], [82, 65], [79, 62], [82, 75]],
+          "frontGrip": [[87, 61], [90, 72], [75, 44], [73, 41], [81, 54]],
+          "spearTip": [[95, 28], [105, 44], [63, 6], [62, 3], [79, 21]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[87, 60], [79, 54], [84, 79], [84, 84], [87, 66]],
+          "frontGrip": [[86, 81], [77, 75], [76, 99], [77, 103], [82, 88]],
+          "spearTip": [[85, 110], [75, 99], [62, 137], [62, 141], [75, 119]]
+        }
+      ],
+      "lowestStrikePixelY": 138,
+      "reference": "art/source/Roster-B-02/Gameplay/Ragana/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The spear drives farther on extension. Check the return to walking.",
+      "sha256": "c293df86ca8141e446f1d10112e8ff48331831a0be836411ec789a29b80990ab"
+    },
+    {
+      "file": "witch.fork.vertical.png",
+      "subject": "Ragana · Pitchfork",
+      "hero": "witch",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "fork",
+        "sourceCells": [27, 28, 29, 30, 31],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[84, 81], [80, 88], [83, 70], [82, 61], [88, 77]],
+          "frontGrip": [[95, 63], [91, 75], [75, 48], [75, 38], [93, 56]],
+          "tineTips": [[[108, 32], [116, 38]], [[105, 50], [113, 56]], [[58, 16], [68, 12]], [[61, 9], [71, 7]], [[94, 26], [104, 28]]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[67, 81], [85, 65], [84, 83], [89, 80], [89, 69]],
+          "frontGrip": [[83, 95], [86, 86], [77, 101], [82, 97], [90, 91]],
+          "tineTips": [[[110, 113], [104, 121]], [[92, 110], [82, 110]], [[69, 137], [59, 133]], [[74, 132], [64, 128]], [[97, 119], [87, 119]]]
+        }
+      ],
+      "lowestStrikePixelY": 138,
+      "reference": "art/source/Roster-B-02/Gameplay/Ragana/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The two tips are recorded separately. Keep the gap between the tines clear.",
+      "sha256": "dac445758709ea9c7fd044f9d0fc9de238a7bacc9328e68f715f463fa656fa65"
+    },
+    {
+      "file": "witch.hammer.vertical.png",
+      "subject": "Ragana · Hammer Blow",
+      "hero": "witch",
+      "view": "Back for the upward attack and side profile for the downward attack.",
+      "status": "PROPOSED",
+      "size": [800, 288],
+      "cell": [160, 144],
+      "anchor": [64, 112],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up",
+        "down"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "impactColumn": 3,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "hammer",
+        "sourceCells": [12, 13, 14, 15, 16],
+        "ticksPerSecond": 60,
+        "standingTicks": [4, 4, 4, 15, 7],
+        "movingTicks": [2, 2, 2, 10, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "grip": [[89, 53], [84, 38], [83, 36], [78, 42], [85, 53]],
+          "hammerHead": [[97, 32], [76, 18], [95, 17], [64, 29], [83, 32]]
+        },
+        {
+          "row": 1,
+          "grip": [[87, 47], [75, 32], [89, 36], [76, 102], [81, 93]],
+          "hammerHead": [[93, 25], [61, 14], [98, 16], [65, 123], [77, 114]]
+        }
+      ],
+      "lowestStrikePixelY": 129,
+      "reference": "art/source/Roster-B-02/Gameplay/Ragana/figure.png",
+      "method": "Original pixel animation drawn in code. The layered hero art supplies palette, costume and side-view details. Back views, profile stances, arms, grips and weapon paths follow the approved Vingaudas study.",
+      "prompt": null,
+      "notes": "The grip is the hammer hand. Check the upward head against helmets and armour.",
+      "sha256": "894ead146b25c4ca47186b9fba4f630462f882b3cc8e64efbb264e10af929768"
+    }
+  ],
+  "board": {
+    "file": "art/concepts/A-006/Vertical.png",
+    "size": [1280, 720],
+    "status": "PROPOSED",
+    "prompt": null,
+    "method": "Staged at native size from the exported sheets, a Playtest 06 Livonian footman and Playtest 05 Fallen Idol day and Burial Mound night rain captures.",
+    "notes": "The same target stands straight above or below the hero at contact. Spacing is 78 px for the pole, spear and pitchfork, 61 px for the hammer. No impact effects. These distances are for illustration only.",
+    "sha256": "7ecda8e8b2ded5d0ca9006e1ff3992738ebab840a4d9ed2625073b9da0eaea50"
+  }
+}

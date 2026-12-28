@@ -1,0 +1,2161 @@
+{
+  "order": "A-006",
+  "part": "Rest · Blows on the diagonal",
+  "status": "PROPOSED",
+  "base": "a4c8f1dc867e8d9f564071bae615fe76bc818c2e",
+  "screen": [1280, 720],
+  "tilePixels": 32,
+  "layout": "Straight-alpha RGBA PNG. Native pixels, nearest neighbour. Item files relative to this manifest. Other paths relative to the repository. Read each row left to right. Row and column indices start at zero. Points are cell-local pixels from the top left, one entry per pose.",
+  "sample": {
+    "commit": "c5e29256d9161f494d341dd14459d2e218038535",
+    "file": "art/source/A-006/Sample/smith.hammer.png",
+    "sha256": "a92d611d9bd743360a359f4bb02c9a0c578e66db3645944a1225264e0ee42807",
+    "status": "APPROVED",
+    "approvalScope": "Next playtest only. Herkus with Hammer Blow is supplied in the separate sample commit."
+  },
+  "guide": "art/guides/A-006/blows-today.png",
+  "handoff": [
+    "Add these 39 sheets to the approved sample for ten heroes with four melee attacks each. Each cell already includes its weapon. Use the existing shadow and foot ellipse.",
+    "Keep the original horizontal rows. Row 0 faces up right, row 1 down right. Mirror the whole cell around the foot point for left diagonals. Use the nearest diagonal for vertical aim. Leave the effect on the actual aim angle.",
+    "Use the existing standing and moving clocks. Impact starts on pose 3 for the boat pole, spear and pitchfork, and on pose 4 for the hammer. Timing values are ticks per pose.",
+    "Check the turn from walking and targets straight above and below in play. Long weapon tips pass to one side of vertical targets when using a diagonal."
+  ],
+  "items": [
+    {
+      "file": "boatman.sweep.png",
+      "subject": "Skirgaila · Boat Pole Sweep",
+      "step": 1,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "sweep",
+        "sourceCells": [17, 18, 19, 20, 21],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[64, 68], [57, 72], [75, 62], [77, 65], [64, 70]],
+          "frontGrip": [[86, 57], [74, 43], [97, 40], [101, 55], [85, 54]],
+          "poleTip": [[131, 36], [94, 9], [127, 11], [146, 37], [125, 24]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[57, 63], [55, 66], [63, 63], [69, 61], [60, 64]],
+          "frontGrip": [[80, 60], [78, 54], [85, 78], [88, 78], [82, 69]],
+          "poleTip": [[133, 54], [118, 32], [121, 105], [119, 106], [131, 80]]
+        }
+      ],
+      "lowestStrikePixelY": 108,
+      "reference": "art/source/A-002-Weld/Gameplay/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "Watch the pole tip as the sweep carries past contact.",
+      "sha256": "057c96d619181e1d1df856316169b1e8004101c15e31b28ac77b4ee086638b2c"
+    },
+    {
+      "file": "rider.spear.png",
+      "subject": "Vingaudas · Spear Thrust",
+      "step": 1,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "spear",
+        "sourceCells": [22, 23, 24, 25, 26],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[65, 65], [51, 66], [78, 61], [83, 58], [71, 67]],
+          "frontGrip": [[84, 50], [77, 53], [97, 39], [101, 39], [89, 51]],
+          "spearTip": [[115, 24], [104, 39], [124, 9], [128, 10], [121, 21]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[61, 61], [51, 57], [73, 64], [77, 66], [65, 64]],
+          "frontGrip": [[81, 71], [72, 64], [91, 81], [94, 81], [82, 74]],
+          "spearTip": [[116, 89], [106, 75], [119, 107], [123, 107], [117, 94]]
+        }
+      ],
+      "lowestStrikePixelY": 108,
+      "reference": "art/source/Roster-B-02/Gameplay/Vingaudas/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "Check the point against vertical targets during full extension.",
+      "sha256": "45061241f514f637c4220711f2a64d737dd1e245319004f7ae397b8fe73954de"
+    },
+    {
+      "file": "farmer.fork.png",
+      "subject": "Butautas · Pitchfork",
+      "step": 1,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "fork",
+        "sourceCells": [27, 28, 29, 30, 31],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[66, 70], [53, 67], [76, 64], [78, 62], [70, 68]],
+          "frontGrip": [[83, 54], [78, 57], [94, 48], [93, 44], [86, 52]],
+          "tineTips": [[[111, 23], [117, 31]], [[101, 42], [105, 52]], [[115, 22], [121, 30]], [[112, 12], [120, 18]], [[112, 21], [118, 29]]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[60, 63], [50, 61], [73, 65], [73, 59], [62, 64]],
+          "frontGrip": [[77, 71], [71, 64], [89, 78], [90, 71], [78, 71]],
+          "tineTips": [[[112, 83], [108, 91]], [[102, 64], [100, 74]], [[119, 97], [113, 105]], [[124, 89], [118, 97]], [[113, 79], [109, 89]]]
+        }
+      ],
+      "lowestStrikePixelY": 106,
+      "reference": "art/source/Roster-B-02/Gameplay/Butautas/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "The two tips are recorded separately for each pose. Keep the gap between them clear.",
+      "sha256": "2d691ad7c87d259d051e156023d8a1db5d54dcb23293af013c7ea82e488632e7"
+    },
+    {
+      "file": "boatman.spear.png",
+      "subject": "Skirgaila · Spear Thrust",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "spear",
+        "sourceCells": [22, 23, 24, 25, 26],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[62, 67], [47, 68], [75, 63], [80, 60], [68, 69]],
+          "frontGrip": [[81, 52], [73, 55], [94, 41], [98, 41], [86, 53]],
+          "spearTip": [[112, 26], [100, 41], [121, 11], [125, 12], [118, 23]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[58, 63], [48, 59], [70, 66], [74, 68], [62, 66]],
+          "frontGrip": [[78, 73], [69, 66], [88, 83], [91, 83], [79, 76]],
+          "spearTip": [[113, 91], [103, 77], [116, 109], [120, 109], [114, 96]]
+        }
+      ],
+      "lowestStrikePixelY": 110,
+      "reference": "art/source/A-002-Weld/Gameplay/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "Check the point against vertical targets during full extension.",
+      "sha256": "5bfdc2e4278cac291d4fc871b244e63bf6ad71ffd5cfe37da69285c2ce9f5ce3"
+    },
+    {
+      "file": "boatman.fork.png",
+      "subject": "Skirgaila · Pitchfork",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "fork",
+        "sourceCells": [27, 28, 29, 30, 31],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[65, 72], [51, 69], [76, 66], [78, 64], [69, 70]],
+          "frontGrip": [[82, 56], [76, 59], [94, 50], [93, 46], [85, 54]],
+          "tineTips": [[[110, 25], [116, 33]], [[99, 44], [103, 54]], [[115, 24], [121, 32]], [[112, 14], [120, 20]], [[111, 23], [117, 31]]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[60, 65], [50, 63], [73, 67], [73, 61], [62, 66]],
+          "frontGrip": [[77, 73], [71, 66], [89, 80], [90, 73], [78, 73]],
+          "tineTips": [[[112, 85], [108, 93]], [[102, 66], [100, 76]], [[119, 99], [113, 107]], [[124, 91], [118, 99]], [[113, 81], [109, 91]]]
+        }
+      ],
+      "lowestStrikePixelY": 108,
+      "reference": "art/source/A-002-Weld/Gameplay/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "The two tips are recorded separately for each pose. Keep the gap between them clear.",
+      "sha256": "53c6417f92cce718f8544d8a7e913b5d3cf62c1f9d2eb1fd0c335fe975aaa88a"
+    },
+    {
+      "file": "boatman.hammer.png",
+      "subject": "Skirgaila · Hammer Blow",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "impactColumn": 3,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "hammer",
+        "sourceCells": [12, 13, 14, 15, 16],
+        "ticksPerSecond": 60,
+        "standingTicks": [4, 4, 4, 15, 7],
+        "movingTicks": [2, 2, 2, 10, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "grip": [[82, 53], [80, 30], [93, 33], [97, 45], [88, 54]],
+          "hammerHead": [[90, 31], [72, 9], [101, 13], [103, 30], [103, 39]]
+        },
+        {
+          "row": 1,
+          "grip": [[80, 54], [76, 30], [94, 40], [87, 79], [89, 73]],
+          "hammerHead": [[88, 32], [68, 9], [105, 20], [95, 101], [104, 86]]
+        }
+      ],
+      "lowestStrikePixelY": 107,
+      "reference": "art/source/A-002-Weld/Gameplay/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "The grip is the hammer hand. Check the raised head and the low follow-through during movement.",
+      "sha256": "cde5cadfaf7390479711893fce107a435fd9e2b0527fe8aba03628ab18b32cc2"
+    },
+    {
+      "file": "rider.sweep.png",
+      "subject": "Vingaudas · Boat Pole Sweep",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "sweep",
+        "sourceCells": [17, 18, 19, 20, 21],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[67, 66], [61, 70], [78, 60], [80, 63], [67, 68]],
+          "frontGrip": [[89, 55], [78, 41], [100, 38], [104, 53], [88, 52]],
+          "poleTip": [[134, 34], [98, 7], [130, 9], [149, 35], [128, 22]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[60, 61], [58, 64], [66, 61], [72, 59], [63, 62]],
+          "frontGrip": [[83, 58], [81, 52], [88, 76], [91, 76], [85, 67]],
+          "poleTip": [[136, 52], [121, 30], [124, 103], [122, 104], [134, 78]]
+        }
+      ],
+      "lowestStrikePixelY": 106,
+      "reference": "art/source/Roster-B-02/Gameplay/Vingaudas/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "Watch the pole tip as the sweep carries past contact.",
+      "sha256": "a3d8f4f8eb7c0fc57e2501987f4acd8bf98efa5273660a7bd29313237adb415a"
+    },
+    {
+      "file": "rider.fork.png",
+      "subject": "Vingaudas · Pitchfork",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "fork",
+        "sourceCells": [27, 28, 29, 30, 31],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[68, 70], [55, 67], [79, 64], [81, 62], [72, 68]],
+          "frontGrip": [[85, 54], [80, 57], [97, 48], [96, 44], [88, 52]],
+          "tineTips": [[[113, 23], [119, 31]], [[103, 42], [107, 52]], [[118, 22], [124, 30]], [[115, 12], [123, 18]], [[114, 21], [120, 29]]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[63, 63], [53, 61], [76, 65], [76, 59], [65, 64]],
+          "frontGrip": [[80, 71], [74, 64], [92, 78], [93, 71], [81, 71]],
+          "tineTips": [[[115, 83], [111, 91]], [[105, 64], [103, 74]], [[122, 97], [116, 105]], [[127, 89], [121, 97]], [[116, 79], [112, 89]]]
+        }
+      ],
+      "lowestStrikePixelY": 106,
+      "reference": "art/source/Roster-B-02/Gameplay/Vingaudas/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "The two tips are recorded separately for each pose. Keep the gap between them clear.",
+      "sha256": "e2a3665011e9c5a2bd0d89d1620c9a3a66fe55f7f68f9e91feac96371e3c46e5"
+    },
+    {
+      "file": "rider.hammer.png",
+      "subject": "Vingaudas · Hammer Blow",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "impactColumn": 3,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "hammer",
+        "sourceCells": [12, 13, 14, 15, 16],
+        "ticksPerSecond": 60,
+        "standingTicks": [4, 4, 4, 15, 7],
+        "movingTicks": [2, 2, 2, 10, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "grip": [[86, 51], [88, 30], [93, 32], [100, 44], [88, 54]],
+          "hammerHead": [[94, 29], [80, 9], [101, 12], [106, 29], [103, 39]]
+        },
+        {
+          "row": 1,
+          "grip": [[84, 52], [84, 30], [94, 39], [86, 79], [89, 73]],
+          "hammerHead": [[92, 30], [76, 9], [105, 19], [94, 101], [104, 86]]
+        }
+      ],
+      "lowestStrikePixelY": 107,
+      "reference": "art/source/Roster-B-02/Gameplay/Vingaudas/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "The grip is the hammer hand. Check the raised head and the low follow-through during movement.",
+      "sha256": "066c2a188d905f5e865093c946ba532d6a2d0f7d49af55949d6961af9db414f4"
+    },
+    {
+      "file": "farmer.sweep.png",
+      "subject": "Butautas · Boat Pole Sweep",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "sweep",
+        "sourceCells": [17, 18, 19, 20, 21],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[64, 66], [59, 70], [75, 60], [77, 63], [65, 68]],
+          "frontGrip": [[86, 55], [76, 41], [97, 38], [101, 53], [86, 52]],
+          "poleTip": [[131, 34], [96, 7], [127, 9], [146, 35], [126, 22]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[57, 61], [55, 64], [63, 61], [69, 59], [60, 62]],
+          "frontGrip": [[80, 58], [78, 52], [85, 76], [88, 76], [82, 67]],
+          "poleTip": [[133, 52], [118, 30], [121, 103], [119, 104], [131, 78]]
+        }
+      ],
+      "lowestStrikePixelY": 106,
+      "reference": "art/source/Roster-B-02/Gameplay/Butautas/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "Watch the pole tip as the sweep carries past contact.",
+      "sha256": "9dbbab92c10c17aaf7961e42d7acd497924f9ddfa3d49dd13068fc88a450e9fd"
+    },
+    {
+      "file": "farmer.spear.png",
+      "subject": "Butautas · Spear Thrust",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "spear",
+        "sourceCells": [22, 23, 24, 25, 26],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[63, 65], [49, 66], [75, 61], [80, 58], [69, 67]],
+          "frontGrip": [[82, 50], [75, 53], [94, 39], [98, 39], [87, 51]],
+          "spearTip": [[113, 24], [102, 39], [121, 9], [125, 10], [119, 21]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[58, 61], [48, 57], [70, 64], [74, 66], [62, 64]],
+          "frontGrip": [[78, 71], [69, 64], [88, 81], [91, 81], [79, 74]],
+          "spearTip": [[113, 89], [103, 75], [116, 107], [120, 107], [114, 94]]
+        }
+      ],
+      "lowestStrikePixelY": 108,
+      "reference": "art/source/Roster-B-02/Gameplay/Butautas/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "Check the point against vertical targets during full extension.",
+      "sha256": "833847746a5504842b9d2e731a2373e375516413b298858b0f232b46c494c1a2"
+    },
+    {
+      "file": "farmer.hammer.png",
+      "subject": "Butautas · Hammer Blow",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "impactColumn": 3,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "hammer",
+        "sourceCells": [12, 13, 14, 15, 16],
+        "ticksPerSecond": 60,
+        "standingTicks": [4, 4, 4, 15, 7],
+        "movingTicks": [2, 2, 2, 10, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "grip": [[83, 51], [81, 30], [93, 31], [95, 44], [89, 53]],
+          "hammerHead": [[91, 29], [73, 9], [101, 11], [101, 29], [104, 38]]
+        },
+        {
+          "row": 1,
+          "grip": [[81, 52], [77, 30], [94, 38], [87, 79], [90, 72]],
+          "hammerHead": [[89, 30], [69, 9], [105, 18], [95, 101], [105, 85]]
+        }
+      ],
+      "lowestStrikePixelY": 107,
+      "reference": "art/source/Roster-B-02/Gameplay/Butautas/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "The grip is the hammer hand. Check the raised head and the low follow-through during movement.",
+      "sha256": "0abaa1fffb8e0e63d2d9d5cdf55cdc2e130010fd257e38a379e06e2e1a658cde"
+    },
+    {
+      "file": "smith.sweep.png",
+      "subject": "Herkus · Boat Pole Sweep",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "sweep",
+        "sourceCells": [17, 18, 19, 20, 21],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[66, 67], [58, 71], [77, 61], [79, 64], [67, 69]],
+          "frontGrip": [[88, 56], [75, 42], [99, 39], [103, 54], [88, 53]],
+          "poleTip": [[133, 35], [95, 8], [129, 10], [148, 36], [128, 23]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[59, 62], [57, 65], [65, 62], [71, 60], [62, 63]],
+          "frontGrip": [[82, 59], [80, 53], [87, 77], [90, 77], [84, 68]],
+          "poleTip": [[135, 53], [120, 31], [123, 104], [121, 105], [133, 79]]
+        }
+      ],
+      "lowestStrikePixelY": 107,
+      "reference": "art/source/Roster-B-02/Gameplay/Herkus/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "Watch the pole tip as the sweep carries past contact.",
+      "sha256": "7d0cee130685d9d6177089a0edd0b26f67a30f12d261c740d8f3dbbdf8fd5165"
+    },
+    {
+      "file": "smith.spear.png",
+      "subject": "Herkus · Spear Thrust",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "spear",
+        "sourceCells": [22, 23, 24, 25, 26],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[64, 66], [48, 67], [77, 62], [82, 59], [71, 68]],
+          "frontGrip": [[83, 51], [74, 54], [96, 40], [100, 40], [89, 52]],
+          "spearTip": [[114, 25], [101, 40], [123, 10], [127, 11], [121, 22]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[60, 62], [50, 58], [72, 65], [76, 67], [64, 65]],
+          "frontGrip": [[80, 72], [71, 65], [90, 82], [93, 82], [81, 75]],
+          "spearTip": [[115, 90], [105, 76], [118, 108], [122, 108], [116, 95]]
+        }
+      ],
+      "lowestStrikePixelY": 109,
+      "reference": "art/source/Roster-B-02/Gameplay/Herkus/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "Check the point against vertical targets during full extension.",
+      "sha256": "469bb7b273b95cb9d0c229e7257e8ebf60d65d2af42a2178599147115c3dbda8"
+    },
+    {
+      "file": "smith.fork.png",
+      "subject": "Herkus · Pitchfork",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "fork",
+        "sourceCells": [27, 28, 29, 30, 31],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[67, 71], [52, 68], [78, 65], [80, 63], [72, 69]],
+          "frontGrip": [[84, 55], [77, 58], [96, 49], [95, 45], [88, 53]],
+          "tineTips": [[[112, 24], [118, 32]], [[100, 43], [104, 53]], [[117, 23], [123, 31]], [[114, 13], [122, 19]], [[114, 22], [120, 30]]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[62, 64], [52, 62], [75, 66], [75, 60], [64, 65]],
+          "frontGrip": [[79, 72], [73, 65], [91, 79], [92, 72], [80, 72]],
+          "tineTips": [[[114, 84], [110, 92]], [[104, 65], [102, 75]], [[121, 98], [115, 106]], [[126, 90], [120, 98]], [[115, 80], [111, 90]]]
+        }
+      ],
+      "lowestStrikePixelY": 107,
+      "reference": "art/source/Roster-B-02/Gameplay/Herkus/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "The two tips are recorded separately for each pose. Keep the gap between them clear.",
+      "sha256": "0331c861059fd5018b15268473d0a0841e1432ea7d1701b8cc8a6dc3ffa30a0d"
+    },
+    {
+      "file": "singer.sweep.png",
+      "subject": "Vaidilutė · Boat Pole Sweep",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "sweep",
+        "sourceCells": [17, 18, 19, 20, 21],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[63, 65], [58, 69], [74, 59], [76, 62], [65, 67]],
+          "frontGrip": [[85, 54], [75, 40], [96, 37], [100, 52], [86, 51]],
+          "poleTip": [[130, 33], [95, 6], [126, 8], [145, 34], [126, 21]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[56, 60], [54, 63], [62, 60], [68, 58], [59, 61]],
+          "frontGrip": [[79, 57], [77, 51], [84, 75], [87, 75], [81, 66]],
+          "poleTip": [[132, 51], [117, 29], [120, 102], [118, 103], [130, 77]]
+        }
+      ],
+      "lowestStrikePixelY": 105,
+      "reference": "art/source/Roster-B-02/Gameplay/Vaidilute/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "Watch the pole tip as the sweep carries past contact.",
+      "sha256": "05076ea113eab1ee01e8a9db9c5a3077e49e54cf7659c02f2f15746a317ab55c"
+    },
+    {
+      "file": "singer.spear.png",
+      "subject": "Vaidilutė · Spear Thrust",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "spear",
+        "sourceCells": [22, 23, 24, 25, 26],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[63, 64], [48, 65], [74, 60], [79, 57], [69, 66]],
+          "frontGrip": [[82, 49], [74, 52], [93, 38], [97, 38], [87, 50]],
+          "spearTip": [[113, 23], [101, 38], [120, 8], [124, 9], [119, 20]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[57, 60], [47, 56], [69, 63], [73, 65], [61, 63]],
+          "frontGrip": [[77, 70], [68, 63], [87, 80], [90, 80], [78, 73]],
+          "spearTip": [[112, 88], [102, 74], [115, 106], [119, 106], [113, 93]]
+        }
+      ],
+      "lowestStrikePixelY": 107,
+      "reference": "art/source/Roster-B-02/Gameplay/Vaidilute/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "Check the point against vertical targets during full extension.",
+      "sha256": "99a9cf2e144bcca73729dd47f6aa3896292c063a0106a5d9d717425aabf4c222"
+    },
+    {
+      "file": "singer.fork.png",
+      "subject": "Vaidilutė · Pitchfork",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "fork",
+        "sourceCells": [27, 28, 29, 30, 31],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[66, 69], [52, 66], [75, 63], [77, 61], [70, 67]],
+          "frontGrip": [[83, 53], [77, 56], [93, 47], [92, 43], [86, 51]],
+          "tineTips": [[[111, 22], [117, 30]], [[100, 41], [104, 51]], [[114, 21], [120, 29]], [[111, 11], [119, 17]], [[112, 20], [118, 28]]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[59, 62], [49, 60], [72, 64], [72, 58], [61, 63]],
+          "frontGrip": [[76, 70], [70, 63], [88, 77], [89, 70], [77, 70]],
+          "tineTips": [[[111, 82], [107, 90]], [[101, 63], [99, 73]], [[118, 96], [112, 104]], [[123, 88], [117, 96]], [[112, 78], [108, 88]]]
+        }
+      ],
+      "lowestStrikePixelY": 105,
+      "reference": "art/source/Roster-B-02/Gameplay/Vaidilute/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "The two tips are recorded separately for each pose. Keep the gap between them clear.",
+      "sha256": "f0cb3cfd8c707bbf6b6fb0ee58164c2f580365818d6f159f044aa5f7240d6259"
+    },
+    {
+      "file": "singer.hammer.png",
+      "subject": "Vaidilutė · Hammer Blow",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "impactColumn": 3,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "hammer",
+        "sourceCells": [12, 13, 14, 15, 16],
+        "ticksPerSecond": 60,
+        "standingTicks": [4, 4, 4, 15, 7],
+        "movingTicks": [2, 2, 2, 10, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "grip": [[83, 51], [79, 30], [93, 31], [94, 43], [89, 53]],
+          "hammerHead": [[91, 29], [71, 9], [101, 11], [100, 28], [104, 38]]
+        },
+        {
+          "row": 1,
+          "grip": [[81, 52], [75, 30], [94, 38], [86, 79], [90, 72]],
+          "hammerHead": [[89, 30], [67, 9], [105, 18], [94, 101], [105, 85]]
+        }
+      ],
+      "lowestStrikePixelY": 107,
+      "reference": "art/source/Roster-B-02/Gameplay/Vaidilute/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "The grip is the hammer hand. Check the raised head and the low follow-through during movement.",
+      "sha256": "3b0ccb8e376c5046cea38054a234401320b0fdf1caf900312f0e8df4e3567664"
+    },
+    {
+      "file": "priest.sweep.png",
+      "subject": "Krivis · Boat Pole Sweep",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "sweep",
+        "sourceCells": [17, 18, 19, 20, 21],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[65, 66], [63, 70], [76, 60], [78, 63], [67, 68]],
+          "frontGrip": [[87, 55], [80, 41], [98, 38], [102, 53], [88, 52]],
+          "poleTip": [[132, 34], [100, 7], [128, 9], [147, 35], [128, 22]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[58, 61], [56, 64], [64, 61], [70, 59], [61, 62]],
+          "frontGrip": [[81, 58], [79, 52], [86, 76], [89, 76], [83, 67]],
+          "poleTip": [[134, 52], [119, 30], [122, 103], [120, 104], [132, 78]]
+        }
+      ],
+      "lowestStrikePixelY": 106,
+      "reference": "art/source/Roster-B-02/Gameplay/Krivis/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "Watch the pole tip as the sweep carries past contact.",
+      "sha256": "1bb9b84a8fa73267deb41c541c099420eaf0fcf8d46937a7f2ac94a26e471dc5"
+    },
+    {
+      "file": "priest.spear.png",
+      "subject": "Krivis · Spear Thrust",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "spear",
+        "sourceCells": [22, 23, 24, 25, 26],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[66, 65], [53, 66], [76, 61], [81, 58], [71, 67]],
+          "frontGrip": [[85, 50], [79, 53], [95, 39], [99, 39], [89, 51]],
+          "spearTip": [[116, 24], [106, 39], [122, 9], [126, 10], [121, 21]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[59, 61], [49, 57], [71, 64], [75, 66], [63, 64]],
+          "frontGrip": [[79, 71], [70, 64], [89, 81], [92, 81], [80, 74]],
+          "spearTip": [[114, 89], [104, 75], [117, 107], [121, 107], [115, 94]]
+        }
+      ],
+      "lowestStrikePixelY": 108,
+      "reference": "art/source/Roster-B-02/Gameplay/Krivis/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "Check the point against vertical targets during full extension.",
+      "sha256": "757eafa7a06e6327ebcb2961e46ca5ade7a17e4686e3ad626924bccdd66552f0"
+    },
+    {
+      "file": "priest.fork.png",
+      "subject": "Krivis · Pitchfork",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "fork",
+        "sourceCells": [27, 28, 29, 30, 31],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[69, 70], [57, 67], [77, 64], [79, 62], [72, 68]],
+          "frontGrip": [[86, 54], [82, 57], [95, 48], [94, 44], [88, 52]],
+          "tineTips": [[[114, 23], [120, 31]], [[105, 42], [109, 52]], [[116, 22], [122, 30]], [[113, 12], [121, 18]], [[114, 21], [120, 29]]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[61, 63], [51, 61], [74, 65], [74, 59], [63, 64]],
+          "frontGrip": [[78, 71], [72, 64], [90, 78], [91, 71], [79, 71]],
+          "tineTips": [[[113, 83], [109, 91]], [[103, 64], [101, 74]], [[120, 97], [114, 105]], [[125, 89], [119, 97]], [[114, 79], [110, 89]]]
+        }
+      ],
+      "lowestStrikePixelY": 106,
+      "reference": "art/source/Roster-B-02/Gameplay/Krivis/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "The two tips are recorded separately for each pose. Keep the gap between them clear.",
+      "sha256": "9334066909fa0e654a738466de4ffff02d9f9795cb21d5d06aea4358897e5db8"
+    },
+    {
+      "file": "priest.hammer.png",
+      "subject": "Krivis · Hammer Blow",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "impactColumn": 3,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "hammer",
+        "sourceCells": [12, 13, 14, 15, 16],
+        "ticksPerSecond": 60,
+        "standingTicks": [4, 4, 4, 15, 7],
+        "movingTicks": [2, 2, 2, 10, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "grip": [[83, 52], [86, 30], [93, 32], [96, 44], [88, 54]],
+          "hammerHead": [[91, 30], [78, 9], [101, 12], [102, 29], [103, 39]]
+        },
+        {
+          "row": 1,
+          "grip": [[81, 53], [82, 30], [94, 39], [85, 79], [89, 73]],
+          "hammerHead": [[89, 31], [74, 9], [105, 19], [93, 101], [104, 86]]
+        }
+      ],
+      "lowestStrikePixelY": 107,
+      "reference": "art/source/Roster-B-02/Gameplay/Krivis/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "The grip is the hammer hand. Check the raised head and the low follow-through during movement.",
+      "sha256": "2f09c1e86dc0ed94e596eabf08b9eb6c708eff0e3c77b07aa9c8d00014a1ff12"
+    },
+    {
+      "file": "keeper.sweep.png",
+      "subject": "Birutė · Boat Pole Sweep",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "sweep",
+        "sourceCells": [17, 18, 19, 20, 21],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[64, 67], [60, 71], [75, 61], [77, 64], [67, 69]],
+          "frontGrip": [[86, 56], [77, 42], [97, 39], [101, 54], [88, 53]],
+          "poleTip": [[131, 35], [97, 8], [127, 10], [146, 36], [128, 23]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[57, 62], [55, 65], [63, 62], [69, 60], [60, 63]],
+          "frontGrip": [[80, 59], [78, 53], [85, 77], [88, 77], [82, 68]],
+          "poleTip": [[133, 53], [118, 31], [121, 104], [119, 105], [131, 79]]
+        }
+      ],
+      "lowestStrikePixelY": 107,
+      "reference": "art/source/Roster-B-02/Gameplay/Birute/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "Watch the pole tip as the sweep carries past contact.",
+      "sha256": "21a9f4276321c8a41cfbd8fb666c86d5814d71557ed624cb0ab8ede8a885410f"
+    },
+    {
+      "file": "keeper.spear.png",
+      "subject": "Birutė · Spear Thrust",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "spear",
+        "sourceCells": [22, 23, 24, 25, 26],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[65, 66], [50, 67], [75, 62], [80, 59], [71, 68]],
+          "frontGrip": [[84, 51], [76, 54], [94, 40], [98, 40], [89, 52]],
+          "spearTip": [[115, 25], [103, 40], [121, 10], [125, 11], [121, 22]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[58, 62], [48, 58], [70, 65], [74, 67], [62, 65]],
+          "frontGrip": [[78, 72], [69, 65], [88, 82], [91, 82], [79, 75]],
+          "spearTip": [[113, 90], [103, 76], [116, 108], [120, 108], [114, 95]]
+        }
+      ],
+      "lowestStrikePixelY": 109,
+      "reference": "art/source/Roster-B-02/Gameplay/Birute/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "Check the point against vertical targets during full extension.",
+      "sha256": "bf960d5767bb6c8e0d58361cd4346004f686b7a04f98375dfca68b1222630014"
+    },
+    {
+      "file": "keeper.fork.png",
+      "subject": "Birutė · Pitchfork",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "fork",
+        "sourceCells": [27, 28, 29, 30, 31],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[68, 71], [54, 68], [76, 65], [78, 63], [72, 69]],
+          "frontGrip": [[85, 55], [79, 58], [94, 49], [93, 45], [88, 53]],
+          "tineTips": [[[113, 24], [119, 32]], [[102, 43], [106, 53]], [[115, 23], [121, 31]], [[112, 13], [120, 19]], [[114, 22], [120, 30]]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[60, 64], [50, 62], [73, 66], [73, 60], [62, 65]],
+          "frontGrip": [[77, 72], [71, 65], [89, 79], [90, 72], [78, 72]],
+          "tineTips": [[[112, 84], [108, 92]], [[102, 65], [100, 75]], [[119, 98], [113, 106]], [[124, 90], [118, 98]], [[113, 80], [109, 90]]]
+        }
+      ],
+      "lowestStrikePixelY": 107,
+      "reference": "art/source/Roster-B-02/Gameplay/Birute/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "The two tips are recorded separately for each pose. Keep the gap between them clear.",
+      "sha256": "0629320800c2a2cf6f5b1c2695663b328682d69c308906f764595d04e8b9d297"
+    },
+    {
+      "file": "keeper.hammer.png",
+      "subject": "Birutė · Hammer Blow",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "impactColumn": 3,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "hammer",
+        "sourceCells": [12, 13, 14, 15, 16],
+        "ticksPerSecond": 60,
+        "standingTicks": [4, 4, 4, 15, 7],
+        "movingTicks": [2, 2, 2, 10, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "grip": [[82, 51], [81, 30], [93, 31], [97, 43], [88, 53]],
+          "hammerHead": [[90, 29], [73, 9], [101, 11], [103, 28], [103, 38]]
+        },
+        {
+          "row": 1,
+          "grip": [[80, 52], [77, 30], [94, 38], [86, 79], [89, 72]],
+          "hammerHead": [[88, 30], [69, 9], [105, 18], [94, 101], [104, 85]]
+        }
+      ],
+      "lowestStrikePixelY": 107,
+      "reference": "art/source/Roster-B-02/Gameplay/Birute/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "The grip is the hammer hand. Check the raised head and the low follow-through during movement.",
+      "sha256": "b32692fe75c98eea9b08a2e5964cb8b0164d4e568eb433772c74dc7cdf99c9dd"
+    },
+    {
+      "file": "seer.sweep.png",
+      "subject": "Rimgaila · Boat Pole Sweep",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "sweep",
+        "sourceCells": [17, 18, 19, 20, 21],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[64, 66], [59, 70], [75, 60], [77, 63], [65, 68]],
+          "frontGrip": [[86, 55], [76, 41], [97, 38], [101, 53], [86, 52]],
+          "poleTip": [[131, 34], [96, 7], [127, 9], [146, 35], [126, 22]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[57, 61], [55, 64], [63, 61], [69, 59], [60, 62]],
+          "frontGrip": [[80, 58], [78, 52], [85, 76], [88, 76], [82, 67]],
+          "poleTip": [[133, 52], [118, 30], [121, 103], [119, 104], [131, 78]]
+        }
+      ],
+      "lowestStrikePixelY": 106,
+      "reference": "art/source/Roster-B-02/Gameplay/Rimgaila/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "Watch the pole tip as the sweep carries past contact.",
+      "sha256": "2942d12ec9e735ff77cdf933a09e3c0fb723922dca3242f4380c8af107ca83af"
+    },
+    {
+      "file": "seer.spear.png",
+      "subject": "Rimgaila · Spear Thrust",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "spear",
+        "sourceCells": [22, 23, 24, 25, 26],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[63, 65], [49, 66], [75, 61], [80, 58], [69, 67]],
+          "frontGrip": [[82, 50], [75, 53], [94, 39], [98, 39], [87, 51]],
+          "spearTip": [[113, 24], [102, 39], [121, 9], [125, 10], [119, 21]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[58, 61], [48, 57], [70, 64], [74, 66], [62, 64]],
+          "frontGrip": [[78, 71], [69, 64], [88, 81], [91, 81], [79, 74]],
+          "spearTip": [[113, 89], [103, 75], [116, 107], [120, 107], [114, 94]]
+        }
+      ],
+      "lowestStrikePixelY": 108,
+      "reference": "art/source/Roster-B-02/Gameplay/Rimgaila/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "Check the point against vertical targets during full extension.",
+      "sha256": "72179a5b589ea9e4556c8e8b258d7271524ce29877c076f2b3543674f6ab6967"
+    },
+    {
+      "file": "seer.fork.png",
+      "subject": "Rimgaila · Pitchfork",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "fork",
+        "sourceCells": [27, 28, 29, 30, 31],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[66, 70], [53, 67], [76, 64], [78, 62], [70, 68]],
+          "frontGrip": [[83, 54], [78, 57], [94, 48], [93, 44], [86, 52]],
+          "tineTips": [[[111, 23], [117, 31]], [[101, 42], [105, 52]], [[115, 22], [121, 30]], [[112, 12], [120, 18]], [[112, 21], [118, 29]]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[60, 63], [50, 61], [73, 65], [73, 59], [62, 64]],
+          "frontGrip": [[77, 71], [71, 64], [89, 78], [90, 71], [78, 71]],
+          "tineTips": [[[112, 83], [108, 91]], [[102, 64], [100, 74]], [[119, 97], [113, 105]], [[124, 89], [118, 97]], [[113, 79], [109, 89]]]
+        }
+      ],
+      "lowestStrikePixelY": 106,
+      "reference": "art/source/Roster-B-02/Gameplay/Rimgaila/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "The two tips are recorded separately for each pose. Keep the gap between them clear.",
+      "sha256": "3757fe9b3e0f1e6729d0c7caa26be446ba78556c6262d1d849614876787dd038"
+    },
+    {
+      "file": "seer.hammer.png",
+      "subject": "Rimgaila · Hammer Blow",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "impactColumn": 3,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "hammer",
+        "sourceCells": [12, 13, 14, 15, 16],
+        "ticksPerSecond": 60,
+        "standingTicks": [4, 4, 4, 15, 7],
+        "movingTicks": [2, 2, 2, 10, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "grip": [[83, 50], [80, 30], [93, 30], [94, 43], [89, 53]],
+          "hammerHead": [[91, 28], [72, 9], [101, 10], [100, 28], [104, 38]]
+        },
+        {
+          "row": 1,
+          "grip": [[81, 51], [76, 30], [94, 37], [86, 79], [90, 72]],
+          "hammerHead": [[89, 29], [68, 9], [105, 17], [94, 101], [105, 85]]
+        }
+      ],
+      "lowestStrikePixelY": 107,
+      "reference": "art/source/Roster-B-02/Gameplay/Rimgaila/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "The grip is the hammer hand. Check the raised head and the low follow-through during movement.",
+      "sha256": "cb675f8ce0a6b7c51fe721a13cd8e15c5762d32755c2437dcd648fc454ce54b7"
+    },
+    {
+      "file": "hunt.sweep.png",
+      "subject": "Austėja · Boat Pole Sweep",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "sweep",
+        "sourceCells": [17, 18, 19, 20, 21],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[66, 66], [61, 70], [77, 60], [79, 63], [67, 68]],
+          "frontGrip": [[88, 55], [78, 41], [99, 38], [103, 53], [88, 52]],
+          "poleTip": [[133, 34], [98, 7], [129, 9], [148, 35], [128, 22]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[59, 61], [57, 64], [65, 61], [71, 59], [62, 62]],
+          "frontGrip": [[82, 58], [80, 52], [87, 76], [90, 76], [84, 67]],
+          "poleTip": [[135, 52], [120, 30], [123, 103], [121, 104], [133, 78]]
+        }
+      ],
+      "lowestStrikePixelY": 106,
+      "reference": "art/source/Roster-B-02/Gameplay/Austeja/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "Watch the pole tip as the sweep carries past contact.",
+      "sha256": "038a61ad26712a5ce0f7d61b97d948537f4f528d6f6a2b3c8f261ef578de40eb"
+    },
+    {
+      "file": "hunt.spear.png",
+      "subject": "Austėja · Spear Thrust",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "spear",
+        "sourceCells": [22, 23, 24, 25, 26],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[64, 65], [51, 66], [77, 61], [82, 58], [71, 67]],
+          "frontGrip": [[83, 50], [77, 53], [96, 39], [100, 39], [89, 51]],
+          "spearTip": [[114, 24], [104, 39], [123, 9], [127, 10], [121, 21]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[60, 61], [50, 57], [72, 64], [76, 66], [64, 64]],
+          "frontGrip": [[80, 71], [71, 64], [90, 81], [93, 81], [81, 74]],
+          "spearTip": [[115, 89], [105, 75], [118, 107], [122, 107], [116, 94]]
+        }
+      ],
+      "lowestStrikePixelY": 108,
+      "reference": "art/source/Roster-B-02/Gameplay/Austeja/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "Check the point against vertical targets during full extension.",
+      "sha256": "761cb817dd440ccd23a3f9f82dfe22724ff8c8efb6309bd928dbc4ba686b5793"
+    },
+    {
+      "file": "hunt.fork.png",
+      "subject": "Austėja · Pitchfork",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "fork",
+        "sourceCells": [27, 28, 29, 30, 31],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[67, 70], [55, 67], [78, 64], [80, 62], [72, 68]],
+          "frontGrip": [[84, 54], [80, 57], [96, 48], [95, 44], [88, 52]],
+          "tineTips": [[[112, 23], [118, 31]], [[103, 42], [107, 52]], [[117, 22], [123, 30]], [[114, 12], [122, 18]], [[114, 21], [120, 29]]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[62, 63], [52, 61], [75, 65], [75, 59], [64, 64]],
+          "frontGrip": [[79, 71], [73, 64], [91, 78], [92, 71], [80, 71]],
+          "tineTips": [[[114, 83], [110, 91]], [[104, 64], [102, 74]], [[121, 97], [115, 105]], [[126, 89], [120, 97]], [[115, 79], [111, 89]]]
+        }
+      ],
+      "lowestStrikePixelY": 106,
+      "reference": "art/source/Roster-B-02/Gameplay/Austeja/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "The two tips are recorded separately for each pose. Keep the gap between them clear.",
+      "sha256": "cd2a266f14802433db4912dfecb168e4bce1187d9608d958d5d0043d9f1a83b1"
+    },
+    {
+      "file": "hunt.hammer.png",
+      "subject": "Austėja · Hammer Blow",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "impactColumn": 3,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "hammer",
+        "sourceCells": [12, 13, 14, 15, 16],
+        "ticksPerSecond": 60,
+        "standingTicks": [4, 4, 4, 15, 7],
+        "movingTicks": [2, 2, 2, 10, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "grip": [[83, 51], [82, 30], [93, 30], [96, 43], [90, 53]],
+          "hammerHead": [[91, 29], [74, 9], [101, 10], [102, 28], [105, 38]]
+        },
+        {
+          "row": 1,
+          "grip": [[81, 52], [78, 30], [94, 37], [87, 79], [91, 72]],
+          "hammerHead": [[89, 30], [70, 9], [105, 17], [95, 101], [106, 85]]
+        }
+      ],
+      "lowestStrikePixelY": 107,
+      "reference": "art/source/Roster-B-02/Gameplay/Austeja/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "The grip is the hammer hand. Check the raised head and the low follow-through during movement.",
+      "sha256": "7183a8e31f7b84c8b28cc7b94e4a806fa293d28c06471496f66164fe2fe36d70"
+    },
+    {
+      "file": "witch.sweep.png",
+      "subject": "Ragana · Boat Pole Sweep",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Plant",
+        "Coil",
+        "Sweep",
+        "Carry",
+        "Return"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "sweep",
+        "sourceCells": [17, 18, 19, 20, 21],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[65, 65], [59, 69], [76, 59], [78, 62], [65, 67]],
+          "frontGrip": [[87, 54], [76, 40], [98, 37], [102, 52], [86, 51]],
+          "poleTip": [[132, 33], [96, 6], [128, 8], [147, 34], [126, 21]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[58, 60], [56, 63], [64, 60], [70, 58], [61, 61]],
+          "frontGrip": [[81, 57], [79, 51], [86, 75], [89, 75], [83, 66]],
+          "poleTip": [[134, 51], [119, 29], [122, 102], [120, 103], [132, 77]]
+        }
+      ],
+      "lowestStrikePixelY": 105,
+      "reference": "art/source/Roster-B-02/Gameplay/Ragana/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "Watch the pole tip as the sweep carries past contact.",
+      "sha256": "a7b33af5b3c0fe2e6980c281dc58ecac10725cbf1c156b504dde71f26aed62b7"
+    },
+    {
+      "file": "witch.spear.png",
+      "subject": "Ragana · Spear Thrust",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Draw",
+        "Thrust",
+        "Extend",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "spear",
+        "sourceCells": [22, 23, 24, 25, 26],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[63, 64], [50, 65], [76, 60], [81, 57], [68, 66]],
+          "frontGrip": [[82, 49], [76, 52], [95, 38], [99, 38], [86, 50]],
+          "spearTip": [[113, 23], [103, 38], [122, 8], [126, 9], [118, 20]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[59, 60], [49, 56], [71, 63], [75, 65], [63, 63]],
+          "frontGrip": [[79, 70], [70, 63], [89, 80], [92, 80], [80, 73]],
+          "spearTip": [[114, 88], [104, 74], [117, 106], [121, 106], [115, 93]]
+        }
+      ],
+      "lowestStrikePixelY": 107,
+      "reference": "art/source/Roster-B-02/Gameplay/Ragana/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "Check the point against vertical targets during full extension.",
+      "sha256": "f2203c1ae481705f126adf6e6bdc56a13b0b432c8dbe75908282e5ca7c85034c"
+    },
+    {
+      "file": "witch.fork.png",
+      "subject": "Ragana · Pitchfork",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Set",
+        "Brace",
+        "Jab",
+        "Lift",
+        "Withdraw"
+      ],
+      "impactColumn": 2,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "fork",
+        "sourceCells": [27, 28, 29, 30, 31],
+        "ticksPerSecond": 60,
+        "standingTicks": [6, 6, 8, 7, 7],
+        "movingTicks": [3, 3, 5, 5, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "rearGrip": [[65, 69], [51, 66], [77, 63], [79, 61], [70, 67]],
+          "frontGrip": [[82, 53], [76, 56], [95, 47], [94, 43], [86, 51]],
+          "tineTips": [[[110, 22], [116, 30]], [[99, 41], [103, 51]], [[116, 21], [122, 29]], [[113, 11], [121, 17]], [[112, 20], [118, 28]]]
+        },
+        {
+          "row": 1,
+          "rearGrip": [[61, 62], [51, 60], [74, 64], [74, 58], [63, 63]],
+          "frontGrip": [[78, 70], [72, 63], [90, 77], [91, 70], [79, 70]],
+          "tineTips": [[[113, 82], [109, 90]], [[103, 63], [101, 73]], [[120, 96], [114, 104]], [[125, 88], [119, 96]], [[114, 78], [110, 88]]]
+        }
+      ],
+      "lowestStrikePixelY": 105,
+      "reference": "art/source/Roster-B-02/Gameplay/Ragana/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "The two tips are recorded separately for each pose. Keep the gap between them clear.",
+      "sha256": "922d1bf18d2b838cb5dd4bee1ed53cdae5fca82a1f1e1b06b153cbb132d9abcb"
+    },
+    {
+      "file": "witch.hammer.png",
+      "subject": "Ragana · Hammer Blow",
+      "step": 2,
+      "view": "Three-quarter rear and front attacks to the right for diagonal aim around 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "impactColumn": 3,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "hammer",
+        "sourceCells": [12, 13, 14, 15, 16],
+        "ticksPerSecond": 60,
+        "standingTicks": [4, 4, 4, 15, 7],
+        "movingTicks": [2, 2, 2, 10, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "grip": [[85, 50], [80, 30], [93, 30], [96, 43], [87, 53]],
+          "hammerHead": [[93, 28], [72, 9], [101, 10], [102, 28], [102, 38]]
+        },
+        {
+          "row": 1,
+          "grip": [[83, 51], [76, 30], [94, 37], [85, 79], [88, 72]],
+          "hammerHead": [[91, 29], [68, 9], [105, 17], [93, 101], [103, 85]]
+        }
+      ],
+      "lowestStrikePixelY": 107,
+      "reference": "art/source/Roster-B-02/Gameplay/Ragana/figure.png",
+      "method": "Pixel animation drawn in code. Palette and head details from the layered figure. Redrawn torso, clothing, arms and equipment follow hand-placed poses and weapon paths based on the A-006 sample.",
+      "prompt": null,
+      "notes": "The grip is the hammer hand. Check the raised head and the low follow-through during movement.",
+      "sha256": "71d6e5088870505d3e18e25ede51197760a964564f7d9aef2bb05866464e1a32"
+    }
+  ],
+  "board": {
+    "file": "art/concepts/A-006/Rest.png",
+    "size": [1280, 720],
+    "status": "PROPOSED",
+    "prompt": null,
+    "method": "Staged at native size from the exported sheets, Playtest 06 Livonian footman, and Playtest 05 Fallen Idol day and Burial Mound night rain captures.",
+    "notes": "Skirgaila, Vingaudas and Butautas on pose 3 with their starting weapons. For both times of day, the targets stand 50 px left or right and 60 px above or below the hero. No impact effects. Mirrored left attacks.",
+    "sha256": "cd5bacbe9a9c13a0a824e4eae3fbf6673261f7d06dfb2d63c994580442a82606"
+  }
+}

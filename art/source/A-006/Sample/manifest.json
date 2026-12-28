@@ -1,0 +1,102 @@
+{
+  "order": "A-006",
+  "part": "Sample · Blows on the diagonal",
+  "status": "PROPOSED",
+  "base": "7a91248ed42a61609a35c61da8c3284ae70a2ec1",
+  "screen": [1280, 720],
+  "tilePixels": 32,
+  "layout": "Straight-alpha RGBA PNG. Native pixels, nearest neighbour. Asset file relative to this manifest. Other paths relative to the repository. Read each row left to right. Row and column indices start at zero. Points in pixels from the top left of each cell.",
+  "reference": "art/source/Roster-B-02/Gameplay/Herkus/Herkus-72.png",
+  "guide": "art/guides/A-006/blows-today.png",
+  "handoff": [
+    "Herkus only. Keep the existing horizontal Hammer Blow at cells 12–16. Use the same five pose indices and the existing hammer clock for these two rows.",
+    "Row 0 faces up right, row 1 down right. Mirror the whole cell around the foot point for the two left diagonals. Use the nearest diagonal for vertical aim. Leave the effect on the actual aim angle.",
+    "The iron head sits to one side of a target exactly above or below the smith. Check that compromise and the turn out of a walking step before extending the set."
+  ],
+  "items": [
+    {
+      "file": "smith.hammer.png",
+      "subject": "Herkus the Smith · Hammer Blow",
+      "view": "Three-quarter rear and front swings to the right, each aimed at about 50 degrees from horizontal.",
+      "status": "PROPOSED",
+      "size": [800, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "up right",
+        "down right"
+      ],
+      "frames": 10,
+      "framesPerRow": 5,
+      "loop": false,
+      "poses": [
+        "Raise",
+        "Load",
+        "Drive",
+        "Strike",
+        "Return"
+      ],
+      "impactColumn": 3,
+      "timing": {
+        "reference": "MonoGame/Game/Assets/Oak/figures.json",
+        "action": "hammer",
+        "sourceCells": [12, 13, 14, 15, 16],
+        "ticksPerSecond": 60,
+        "standingTicks": [4, 4, 4, 15, 7],
+        "movingTicks": [2, 2, 2, 10, 4]
+      },
+      "pointsByRow": [
+        {
+          "row": 0,
+          "grip": [
+            [86, 51],
+            [82, 30],
+            [91, 32],
+            [91, 46],
+            [88, 55]
+          ],
+          "hammerHead": [
+            [94, 29],
+            [74, 9],
+            [99, 12],
+            [97, 32],
+            [103, 40]
+          ]
+        },
+        {
+          "row": 1,
+          "grip": [
+            [84, 52],
+            [78, 31],
+            [92, 39],
+            [85, 79],
+            [89, 74]
+          ],
+          "hammerHead": [
+            [92, 30],
+            [70, 9],
+            [103, 19],
+            [93, 101],
+            [104, 87]
+          ]
+        }
+      ],
+      "lowestStrikePixelY": 107,
+      "method": "Original pixel animation drawn in code with hand-placed facial features, cloth, apron, boots and iron facets. Each pose has a separate shoulder, elbow, hand and hammer path. Colours sampled from the original Herkus hammer row.",
+      "prompt": null,
+      "notes": "The down-right hammer reaches 11 px below the foot point. The sheet contains the complete figures with the weapon. Use the existing shadow, foot ellipse and separate impact effect.",
+      "sha256": "a92d611d9bd743360a359f4bb02c9a0c578e66db3645944a1225264e0ee42807"
+    }
+  ],
+  "board": {
+    "file": "art/concepts/A-006/Board.png",
+    "size": [1280, 720],
+    "status": "PROPOSED",
+    "prompt": null,
+    "method": "Native-size composition from the exported sheet, Playtest 06 smith and Livonian footman, and Playtest 05 Fallen Idol day and Burial Mound night rain captures.",
+    "notes": "Fourth pose in six directions plus two vertical targets using the right-facing rows. Footman offsets are 39 px across and 47 px along the diagonal’s vertical axis, or 61 px for a cardinal direction. Same positions by day and night. Both rows below. No impact effect. Staged outside the game.",
+    "sha256": "2c6bc386fae4ceb96ddd2509dc27332ef7f0d8e108490e869cc992197445a80f"
+  }
+}

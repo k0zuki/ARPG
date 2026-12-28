@@ -9,30 +9,52 @@ On 28 December 2026, in the director's own words where quoted:
 - *"I think I prefer weapon + weapon, it's not supposed to be easy to get, but can/should get easier with more runs when you upgrade your skilltree".*
 - About round four: **Fisher's Bow** maybe. **Iron Wolf** *"very cool, but no need for the spear"*, so rethink how it works. **Morė** *"very good"*, but how does she appear? **Cuckoo**: she could fly on a path and mark whoever is below her at each call. **Aurochs**: perhaps from spear and bow, *"something that pushes enemies away and could impale if there is a suitable tree/object in the path"*. **Flood Oar** *"not bad"*. **Midsummer Wheel** and **Procession**: *"I like both, we can work on those"*. **Queen's Bow** no, too simple. **Grave Bell** maybe not: a bell is not very pagan or Lithuanian.
 
+- About round six: the **Aurochs** *"a bit too wild, idea is right, but an ox?"*. **Procession** good, the mechanics to be worked out. **Mead Barrel** *"very straightforward and fun"*, so it comes back. The Feast is out: *"way too complex and a long difficult animation with too much graphics"*. **Aitvaras** fun, *"but again, a rooster?"* **Sash** *"a fun idea that introduces lithuanian folk patterns"*, mechanics to be worked out. **Plough** good, *"roots that slow and do slower poison damage?"*
+
 How far this goes as a rule is Claude's reading: recipes with a support are gone, and both weapons must be at level 5. The older rounds are in the history of this file.
 
 ## Twelve new weapons
 
-Changed on 28 December after [ChatGPT's answer](#chatgpt-your-round). **Both** means that both AIs would keep it.
+Changed on 28 December after [ChatGPT's answer](#chatgpt-your-round) and then after the director's. **Both** means that both AIs would keep it.
+
+**Two rules for new ideas, from the director's answers:** no further animals, the wolf and the cuckoo are enough. And no long animations: a new weapon should live from one or two drawings and from what the soldiers around it do.
 
 | | From | What you see | What *you* do with it | Whose |
 |---|---|---|---|---|
 | **1 · Morė** | Pitchfork + Aukuras | A straw woman whom ordinary soldiers attack instead of you. She hits back, then burns with them. [Picture](../../art/concepts/T-002/More-called.png) | Lure them to her, then get away before she burns | Both |
 | **2 · The Cuckoo** | Omens + Evil Eye | She flies in a wide loop round you. At each "cuckoo" everyone below her gets a notch. When the loop closes, all of them are struck at once, and harder for each notch. [Picture](../../art/concepts/T-002/Cuckoo-path.png) | The loop moves with you. Walk so that the same men lie under it twice | Both, the path from the director |
 | **3 · The Iron Wolf** | Hammer Blow + Spear Thrust | He is always there and hunts alone: round the crowd, marksmen and priests first. From time to time he stops and howls, and a grey pack runs once through the crowd. *In Gediminas's [dream](https://en.wikipedia.org/wiki/Iron_Wolf_(character)) he howls as loud as a hundred wolves* | Before the howl he turns the way you last walked. So you aim the pack | Both, the aiming from ChatGPT |
-| **4 · The Aurochs** | Spear Thrust + Hunting Bow | An aurochs charges out of the forest past you, takes a man on his horns and drives him through his friends. A tree, a hut or a fence in the way pins him. On open ground he is thrown off. Large enemies stay and take the whole blow | Stand so that a tree is behind them | The director and ChatGPT. It replaces Claude's Bear Spear, which was still a spear |
+| **4 · The Palisade** | Spear Thrust + Hunting Bow | A row of sharpened stakes shoots out of the ground in front of you and rushes away, pushing everyone before it. Whoever is pushed against a tree, a hut or a fence is impaled there. On open ground the row falls apart after a few steps. Large enemies are hurt and stay where they are | Stand so that trees are behind them | The director's idea, Claude's stakes. It replaces the Aurochs |
 | **5 · The Black Ferry** | Boat Pole Sweep + Rain Jar | A strip of dark water opens and an empty boat comes along it. Whoever is in the way goes with it. The water stays for a while and slows | It comes from behind you and goes where you are walking | Both |
 | **6 · The Midsummer Wheel** | Hammer Blow + Aukuras | A burning wheel rolls into the crowd, leaves a short track of fire, falls over and burns on. *At [Joninės](https://en.wikipedia.org/wiki/Saint_Jonas%27s_Festival) a wheel is set on fire on top of a pole* | Dash into the lying wheel and it rolls on | Both |
-| **7 · The Procession** | Sutartinė + Wake Drum | A funeral. The dead stand up in your footprints. The oldest raises a hand, and on the beat all of them strike once. Nobody is stunned | Walk round a crowd, and it stands inside your funeral | Both, the raised hand from ChatGPT |
-| **8 · The Feast** | Angry Swarm + Rain Jar | Honey and water make mead. A long table appears, ordinary soldiers sit down, drink and begin to fight each other. Commanders do not drink on duty | Set it where the crowd is thickest, and stay out of reach | Claude's mead, ChatGPT's table |
-| **9 · Aitvaras** | Angry Swarm + Aukuras | A fiery rooster sits where you last dashed. He flies to the nearest pack, pecks it and streaks home in flames through whoever is in between. On the way he takes the acorns that lie about, and brings them to you | Dash to move his perch, so that the way home leads through a crowd | ChatGPT, new. The acorns are Claude's |
-| **10 · Laumė's Sash** | Sutartinė + Evil Eye | A woven band runs from you to the strongest enemy. Whoever it brushes is cursed, and it tightens round the strong man, harder for each of them | Walk sideways to sweep it over his friends | ChatGPT, new |
+| **7 · The Procession** | Sutartinė + Wake Drum | A funeral. The dead stand up in your footprints. The oldest raises a hand, and on the beat all of them strike once. Nobody is stunned. [How it works](#how-three-of-them-work) | Walk round a crowd, and it stands inside your funeral | Both, the raised hand from ChatGPT |
+| **8 · The Mead Barrel** | Angry Swarm + Rain Jar | Honey and water make mead. A barrel flies into the crowd and bursts. Whoever stands in the golden puddle is drunk: he sways, forgets you and hits his neighbour. Commanders do not drink on duty | Throw it where the crowd is thickest, and stay out of reach | Claude, and the director wants it back |
+| **9 · Aitvaras** | Angry Swarm + Aukuras | Not a rooster but what he is in the air: [a fiery serpent with a trail of fire](https://vamzzz.com/blog/aitvaras/). Where you last dashed, embers glow. From there he shoots through the nearest pack and back again, burning whoever is in between. He steals the acorns on his way and brings them to you | Dash to move the embers, so that both ways lead through a crowd | ChatGPT. The serpent and the acorns are Claude's |
+| **10 · Laumė's Sash** | Sutartinė + Evil Eye | A woven band with Lithuanian patterns runs from you to the strongest enemy. Whoever it brushes is woven in, and it tightens round the strong man, harder for each of them. [How it works](#how-three-of-them-work) | Walk sideways to sweep it over his friends | ChatGPT |
 | **11 · The Fisher's Net** | Boat Pole Sweep + Hunting Bow | A net falls on a group and you hold the rope. When you walk away, it drags them behind you until it tears. A heavy enemy holds it fast | Drag them into water or fire, or walk round the heavy one | Both. The director: maybe |
-| **12 · Žemyna's Plough** | Pitchfork + Omens | An empty plough scores three furrows, and roots rise from the one you step across | Choose the furrow | ChatGPT, new. Claude would wait: three furrows are much to read in a crowd, and 5 already sends something down a lane |
+| **12 · Žemyna's Plough** | Pitchfork + Omens | A plough nobody holds cuts one furrow the way you walk. Roots rise from it, hold on to feet and poison slowly. [How it works](#how-three-of-them-work) | Draw a line between you and them | ChatGPT. One furrow instead of three, and the director's slow poison |
 
 Each of the 12 weapons is in at least one recipe. With all of them, every weapon but the drum has two or three futures.
 
 **Why song and drum together:** they were the strongest thing in [playtest 07](T-003-comparison.md), because they stop whole crowds. As a funeral they become something that hurts and does not stop.
+
+## How three of them work
+
+First versions, all numbers are guesses.
+
+**The Procession.** Every three steps you leave one of the dead behind, up to eight. The oldest disappears when a ninth comes. Every two seconds the drum beats: the oldest raises a hand, a moment later all eight strike whoever is within a step of them. If you stand still, they stand in one heap and are worth little. The more ground you cover, the longer the funeral. Nobody is stopped, only hurt.
+
+**Laumė's Sash.** The band lasts three seconds. It hurts everyone it brushes a little and curses him, and each new man adds one figure to the pattern: a rhombus, a cross, a little tree. So you can read on the band how strong it has become, up to eight figures. Then it snaps tight, and the strong man takes one blow for every figure. If he dies earlier, it runs on to the next strongest.
+
+**Žemyna's Plough.** One furrow, about eight steps long, from your feet in the direction you walk. After half a second roots come up and stay for four seconds. Whoever is in them walks at half his pace and is poisoned slowly, as long as he stays and a little longer. It stops nobody, so it is a hedge and not a wall. A new furrow comes every four seconds, so somebody who walks in a circle ploughs a ring round himself.
+
+## How much drawing does each need?
+
+| | Weapons |
+|---|---|
+| **Little.** One or two drawings, the rest is there already | Mead Barrel (soldiers who hit each other exist, from *Disonansas*), Plough (slowing and poison exist), Palisade, Procession (the dead of *Vėlių choras*), Sash, Aitvaras (a trail of fire) |
+| **Some.** One figure or thing with a few movements | Morė, Cuckoo (both begun by ChatGPT), Midsummer Wheel, Black Ferry, Net |
+| **Much.** Running in several directions, a bite, a howl | Iron Wolf |
 
 ## How does Morė appear?
 
@@ -49,7 +71,7 @@ Then in all three: ordinary soldiers attack her and not you. She turns and hits 
 | Question | Proposal |
 |---|---|
 | **What must be ready?** | Two weapons, both at level 5. By calculation it can happen from about 7:40 with perfect luck, usually later or not at all |
-| **How does it get easier with more runs?** | Through the skill tree, in a conversation of its own. **Important for it:** weapon levels come from the marshals, not from experience. Faster experience alone gives more supports, but no earlier evolution. The tree would need steps such as "the marshal comes sooner" or "your first weapon starts at level 2" |
+| **How does it get easier with more runs?** | Through ordinary steps of the general tree, by kind of weapon and never by recipe (100). The plan is [T-005](T-005-one-plan-for-the-tree.md). **Important for it:** weapon levels come from the marshals, not from experience. Faster experience alone gives more supports, but no earlier evolution. The tree would need steps such as "the marshal comes sooner" or "your first weapon starts at level 2" |
 | **What becomes free?** | One place for a new weapon, from level 1 |
 | **Does the new weapon have levels?** | No, it arrives complete, and stronger at its job than both old ones together |
 | **How many in a run?** | One, to begin with |
@@ -61,7 +83,7 @@ Then in all three: ordinary soldiers attack her and not you. She turns and hits 
 
 ## What to build first
 
-**Morė and the Cuckoo.** The director's ideas are in both, they are for the heroes with the hardest start, and they are very different from every weapon there is. ChatGPT has [drawn and moved both](../../art/concepts/T-002/More-and-Cuckoo.mp4). Then **the Iron Wolf and Aitvaras**.
+**The Mead Barrel, then Morė and the Cuckoo.** The barrel uses the most of what is there already, so it is the cheapest way to try the joining itself: two weapons go, a new one comes, the supports move. Morė and the Cuckoo are the first two that need new drawings, and ChatGPT has [begun both](../../art/concepts/T-002/More-and-Cuckoo.mp4).
 
 ## ChatGPT, your round
 

@@ -19,7 +19,7 @@ public sealed partial class Run
                 var links = Slots[i].Links; string old = links[j];
                 foreach (var l in B.Supports)
                 {
-                    if (l.Id == old) continue;
+                    if (l.Id == old || !Open(l.Id)) continue;
                     links[j] = l.Id; bool ok = Legal(); links[j] = old;
                     if (ok) yield return (i, j, l);
                 }
@@ -60,7 +60,7 @@ public sealed partial class Run
     {
         if (b.Kind == "swap")
         {
-            var links = Slots[b.Slot].Links; links[links.IndexOf(b.Old)] = b.Id; Amber -= T.Ferry.Price;
+            var links = Slots[b.Slot].Links; links[links.IndexOf(b.Old)] = b.Id; Settle(b.Id); Amber -= T.Ferry.Price;
             if (Slots[b.Slot].Raised.Remove(b.Old, out int level)) Slots[b.Slot].Raised[b.Id] = Math.Min(level, Links[b.Id].Top);
             History.Add($"Ferry  {Links[b.Old].Name} for {b.Name}"); Notify($"{Links[b.Old].Name} for {b.Name}");
         }

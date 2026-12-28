@@ -68,7 +68,8 @@ public sealed partial class Run
         if (has("blood"))
         {
             int price = Round(MaxHp * T.Blood.Price / 100 * (N("58") ? 2 : 1));
-            if (N("58") && Bees.Count > 0) { LoseBee(Bees[0], true); c.Power *= 1 + s.Of("blood") / 100; }
+            bool able = Hp >= MaxHp * T.Blood.Floor / 100; // Below a third neither health nor a bee buys anything (decision 93).
+            if (able && N("58") && Bees.Count > 0) { LoseBee(Bees[0], true); c.Power *= 1 + s.Of("blood") / 100; }
             else if (Hp - price >= MaxHp * T.Blood.Floor / 100) { Hp -= price; c.Power *= 1 + s.Of("blood") / 100; Show("price", P); }
         }
         if (has("rain")) { Show("rain", focus, 42); foreach (var z in Near(focus, 2.75f * w)) Wet(z); }
@@ -194,7 +195,7 @@ public sealed partial class Run
                 if (c.Id == "song")
                 {
                     if (Level >= 3) Mark(e);
-                    if (Level >= 4 && e.Wind > 0 && w.Voice == 0 && w.Seen.Count == 1) e.Wind = 0;
+                    if (Level >= 4 && e.Wind > 0 && e.Steady <= Tick && w.Voice == 0 && w.Seen.Count == 1) { e.Wind = 0; e.Steady = Tick + Frames(T.Waves.Steady); }
                     if (Level >= 5) Curse(e);
                     if (Level >= 7 && e.Stacks >= 3) { Damage(e, 50 * share, "spirit", c); e.Stacks = e.Curse = 0; Show("discord", e.P); }
                 }

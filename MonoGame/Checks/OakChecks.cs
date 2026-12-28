@@ -442,6 +442,11 @@ static class OakChecks
         var h = new Run(1) { WaveIndex = 26 }; h.Slots[0].Due = 99999; var foot = h.Spawn(Ranks["teutonic.levy"], h.P + Vector2.UnitX * 9);
         for (int i = 0; i < 6; i++) { h.Safe = 0; h.Hp = h.MaxHp; h.Impact(foot, 10); }
         Check(h.Blows.Count == 4 && h.Blows[^1].Left == h.Hp && h.Blows[^1].Damage == h.MaxHp - h.Hp, "the last four blows are kept");
+        var late = new Run(1, god: "death") { WaveIndex = 26 }; var killer = late.Spawn(Ranks["teutonic.levy"], late.P + Vector2.UnitX * 9);
+        for (int i = 0; i < 2; i++) { late.Safe = 0; late.Hp = 3; late.Impact(killer, 500); }
+        Check(late.Mode == State.Lost && late.Blows.Count == 2 && late.Blows[0].Saved && late.Blows[0].Left > 0 && !late.Blows[1].Saved && late.Blows.All(b => b.Damage == 3), "a rescue is not shown as a death");
+        var once = new Run(1); string[] turns = [.. B.Supports.Where(l => l.Group == "element" && once.Fits(0, l.Id)).Select(l => l.Id)];
+        once.Turned = turns[0]; Check(turns.Length > 1 && once.Fits(0, turns[0]) && turns.Skip(1).All(k => !once.Fits(0, k)), "the first conversion stays the only one, also when it is gone");
         Console.WriteLine("PASS  no second stop at once, Blood Price has a floor, examples and last blows");
     }
     static void Rewards()

@@ -834,7 +834,7 @@ Masteries belong to a hero and patrons to a run. Both are chosen outside the tre
 | PROPOSED | 55 | Undertow | Notable | Corpse pulses gain 1 tile of reach. | Something that curses, such as Omens or Evil Eye, and Last Word or Open Graves |
 | PROPOSED | 56 | Short Wake | Notable | A kill within 2 tiles reduces Break Away cooldown by 0.2 s, once per cast. | — |
 | PROPOSED | 57 | Heavy Purse | Notable | Killing a marked elite grants 4 extra amber once per enemy. | Something that marks, such as Omens or Red Thread |
-| PROPOSED | 58 | The Parish Collects | Keystone | Pay for Blood Price with your oldest living minion if available. If none is alive, pay double HP. Both cases grant the usual bonus. | Blood Price |
+| PROPOSED | 58 | The Parish Collects | Keystone | Pay for Blood Price with your oldest living minion if available. If none is alive, pay double HP. Both cases grant the usual bonus, but never below a third of health. | Blood Price |
 | PROPOSED | 59 | The Late Verse | Crossing | The first cursed death each phrase marks the nearest enemy. | Something that curses, such as Omens or Evil Eye |
 | PROPOSED | 70 | Blood tithe | Notable | 0.5% lifesteal on direct hits of every type. Limit 1.5 HP per second, from the second rank 2. | — |
 | PROPOSED | 71 | Red roots | Notable | +0.5% lifesteal. Overkill, lingering damage and triggered effects give no life. | — |

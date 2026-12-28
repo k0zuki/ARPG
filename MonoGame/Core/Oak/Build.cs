@@ -108,8 +108,13 @@ public sealed partial class Run
         // Water puts out fire. One weapon never brings both.
         return active.Count == used.Count && !local.Any(x => x.facts.Contains("wet") && x.facts.Contains("burn"));
     }
+    // The first conversion of damage in this run. It stays the only one, also after the ferryman has taken it away (decision 42).
+    public string Turned = "";
+    bool Open(string id) => Turned == "" || Turned == id || Links[id].Group != "element";
+    void Settle(string id) { if (Turned == "" && Links[id].Group == "element") Turned = id; }
     public bool Fits(int at, string id, bool room = false)
     {
+        if (!Open(id)) return false;
         var s = Slots[at]; s.Links.Add(id); bool ok = Legal(room); s.Links.RemoveAt(s.Links.Count - 1); return ok;
     }
     // What can no longer be chosen once this support is taken. A conversion counts for the whole run, everything else for its weapon.
@@ -135,15 +140,18 @@ public sealed partial class Run
         double held = bare * Weight(o.Id, next); var link = Links[o.Id];
         if (o.Id == "silence")
         {
+            if (s.Id == "omen" && Is("seer", 0)) return "Your omens strike for 0 themselves, so on them this only skips every third use.";
             double Bank(int rank) => Round(held * (1 + link.At(rank) / 100));
             return o.Kind == "rise" ? $"Example: the use after the silent one hits for {Bank(next)} instead of {Bank(now)}."
                 : $"Example: three uses hit for {Round(held)}, 0 and {Bank(next)} instead of {Round(bare)} each.";
         }
-        if (!Tag(s.Id, "wave")) return "";
-        double both = Is("singer", 0) && s.Id == "song" ? 1.6 : 1 + T.Waves.Answer;
+        // With Wrong Choir a heavy weapon calls too, at half strength and only on every second use.
+        bool wave = Tag(s.Id, "wave"), wrong = !wave && Choir && Tag(s.Id, "impact");
+        if (!wave && !wrong) return "";
+        double both = Is("singer", 0) && s.Id == "song" ? 1.6 : (1 + T.Waves.Answer) * (wrong ? .5 : 1); string when = wrong ? "on every second use, " : "";
         double Cross(int rank) => Round(held * both + s.Skill.Raw * CrossBonus * link.At(rank) / 100);
-        return o.Kind == "rise" ? $"Example: where call and answer cross, {Cross(next)} damage instead of {Cross(now)}."
-            : $"Example: call and answer hit for {Round(bare * both)}. With it {Round(held * both)}, but {Cross(next)} where they cross.";
+        return o.Kind == "rise" ? $"Example: {when}where call and answer cross, {Cross(next)} damage instead of {Cross(now)}."
+            : $"Example: {when}call and answer hit for {Round(bare * both)}. With it {Round(held * both)}, but {Cross(next)} where they cross.";
     }
     public bool MoveLink(int from, int index, int to, bool commit)
     {
@@ -254,7 +262,7 @@ public sealed partial class Run
         }
         if (Trading) { Trade(b); return; }
         if (b.Kind == "trait") Train(b.Id);
-        if (b.Kind == "link") Slots[b.Slot].Links.Add(b.Id);
+        if (b.Kind == "link") { Slots[b.Slot].Links.Add(b.Id); Settle(b.Id); }
         if (b.Kind == "rise") Slots[b.Slot].Raised[b.Id] = Slots[b.Slot].Rank(b.Id) + 1;
         if (b.Kind == "heal") { Heal(R.RemedyHP); Dressing = true; }
 

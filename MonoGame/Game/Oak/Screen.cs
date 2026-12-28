@@ -185,7 +185,7 @@ public sealed partial class CrossingGame
             {
                 var b = s.Blows[j]; int y = 398 + j * 20;
                 Text(Clock(b.Tick), cx - 280, y, 0, Fog); Text(b.Who + "   /   " + b.What, cx - 226, y, 0, Paper);
-                Text("-" + b.Damage, cx + 190, y, 0, Warn, 2); Text(b.Left + " HP left", cx + 280, y, 0, Sand, 2);
+                Text("-" + b.Damage, cx + 190, y, 0, Warn, 2); Text(b.Saved ? "Giltinė" : b.Left + " HP left", cx + 280, y, 0, Sand, 2);
             }
         }
         Label($"Level {s.Level}    /    {s.Kills} slain    /    {s.Hits} hits taken    /    {s.ArmourBreaks} breaks", cx, Row(455, 487), Paper, 1);

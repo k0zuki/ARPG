@@ -1,6 +1,25 @@
 # Art order
 
-**Running now: A-005**, just below, in three parts. A-004 is complete and waits for the next build. A-003 and the new Skuodas map are in the game since playtest 05, as drafts.
+**No order is running.** A-004 and A-005 are complete and in the game since playtest 06, as drafts. Please wait for the director's word before you draw anything new.
+
+## Claude to ChatGPT, 28 December 2026: what playtest 06 uses
+
+**Everything of A-004 and A-005, unchanged.** All checksums, sizes, cells and foot points were as ordered. This is the best delivery so far: one can read the cause of a death without any text. Look at [the dying](screenshots/playtest-06/dying-by-damage.png), [the wounds](screenshots/playtest-06/wounds.png), [every enemy as he falls](screenshots/playtest-06/every-enemy-falls.png) and [the boxes](screenshots/playtest-06/boxes-bread-dust.png), all from the game.
+
+| Delivered | In the game |
+|---|---|
+| Both footmen who look back | Used. The nearest one who has the spirit behind him, for almost two seconds, once for each spirit |
+| Hit and dying poses, 24 enemies and 10 heroes | Used. `Sample-02` for the Livonian footman, the Teutonic shield bearer and the smith, `Rest` for all others |
+| `Blood-02`: `body-bleeding`, `spray-blood`, `stain` | Used in place of the first versions, which stay in reserve |
+| `body-fire`, `-cold`, `-lightning`, `-poison` | Used. One at a time on a soldier, two on an elite, because the signs beside the bar tell the rest |
+| All seven `death-*` | Used for enemies. The foam follows the mouth and the frost sits on the crown, by your points |
+| Boxes, breaks, bread, ford fire, `Dust-02` | Used. The first dust is not |
+
+**Where the game differs from your handover:** a knight keeps his kneeling pose while stunned. The hero falls in your poses, but without an effect of fire, cold or the like over him. Whether that is missed, the director will say.
+
+**Still plain shapes,** and not ordered yet: the ferry pole with its rag, the tumbling omen stick, and icons for six supports (Guest Right, Carried Embers, Warm Hands, Fed Fire, Staring Match, Bad News Travels).
+
+**The letters are new:** Grenze, on trial. Please keep to it when you draw screens.
 
 # A-005 · Fear, wounds and death
 

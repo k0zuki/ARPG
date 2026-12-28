@@ -9,6 +9,8 @@ import shutil
 art = Path('../art/source')
 out = Path('Game/Assets/Oak/Map')
 packs = {k: json.loads((art / f'Skuodas-{k}/manifest.json').read_text('utf-8')) for k in ('Crossings-B', 'Oak-and-Ash-B', 'Roads-B')}
+# The fire at the ford came later, with order A-004.
+ford = json.loads((art / 'A-004/manifest.json').read_text('utf-8'))
 water, homes, roads = packs.values()
 cells = {i['file']: i for m in packs.values() for i in m['items']}
 shutil.rmtree(out, ignore_errors=True)
@@ -16,6 +18,11 @@ out.mkdir(parents=True)
 for key, m in packs.items():
     for i in m['items']:
         shutil.copyfile(art / f'Skuodas-{key}' / i['file'], out / i['file'])
+
+
+for f in ford['fires']:
+    cells[f['file']] = next(i for i in ford['items'] if i['file'] == f['file'])
+    shutil.copyfile(art / 'A-004' / f['file'], out / f['file'])
 
 
 def name(file):
@@ -63,7 +70,7 @@ book = dict(
     beds=[place(s['bed'], s['originPx']) for s in homes['sites']],
     details=[place(g['file'], g['originPx']) for g in roads['groundDetails']],
     contacts=contacts, props=props,
-    fires=[fire(f, s) for s in homes['sites'] for f in s['fires']] + [fire(f) for f in roads['fires']],
+    fires=[fire(f, s) for s in homes['sites'] for f in s['fires']] + [fire(f) for f in roads['fires'] + ford['fires']],
     leaves=[leaves(oak['leaves'], oak), leaves(roads['leaves'])],
     glints=[[*move(cottage, *g[:2]), *g[2:]] for g in cottage['glints']['paths']],
     plume=place(plume['file'], move(cottage, *plume['offsetPx'])) | dict(size=plume['drawSizePx'], cell=cells[plume['file']]['cell']),

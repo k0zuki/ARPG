@@ -94,11 +94,12 @@ public sealed partial class Run
         if (direct) Siphon(Math.Min(e.Hp, hit));
         e.Hp -= hit; e.Flash = Tick + 5;
         if (type == "lightning") e.Shock = Tick + 180 + (N("30") ? 60 : 0) - (c?.Has("charge") == true ? 60 : 0);
+        if (type == "cold") e.Rime = Tick + 90;
         if (hit >= 20) Show("number", e.P, 28, text: hit.ToString());
         if (e.Alive) return;
         Kills++; LapKills++; Spoils(e);
         if (e == Quarry) { Quarry = null; Rescue(); }
-        Show("dust", e.P, 28); Cue("fall");
+        Bury(e, type, c); if (Human(e)) Show("dust", e.P, 28); Cue("fall");
         deaths.Enqueue(() => OnDeath(e, c, pulse));
     }
     void OnDeath(Soldier e, Cast? c, bool pulse)
@@ -266,12 +267,14 @@ public sealed partial class Run
         if (!e.Alive) return;
         if (raw > 0) Disturb(e);
         int points = (slam ? 45 : s.Stagger) + (melee ? (Is("smith") ? 15 : 0) + (N("10") ? 10 : 0) : 0) + (has("heavy") && !repeat ? 60 : 0) + (impact && N("13") ? 30 : 0) + (N("19") && melee && e.Wet > Tick ? 50 : 0);
+        if (primary && (points >= Heavy || c.Crit || k == "bow" && raw >= e.Max * .3)) Reel(e, c, type == "physical");
         Force(e, Round(points * force * (repeat ? mult : 1) * (c.Primed && !Is("rider", 1) ? 2 : 1)));
         if (primary && melee)
         {
             float shove = k != "fork" && s.Push > 0 || k == "fork" && !first ? s.Push : c.Primed && Is("rider", 1) ? 4 : 0;
             if (has("ram")) shove += 3;
             if (shove > 0) Push(e, Unit(e.P - c.Origin), shove, c);
+            if (shove > 0) Reel(e, c, false);
         }
         if (has("fracture") && e.Armour > 0 && e.Stunned > Tick)
         {

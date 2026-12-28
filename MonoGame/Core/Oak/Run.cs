@@ -34,6 +34,12 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     public bool Moving, Second, EverCursed, Settled;
     // Only for the pictures: when his last blow landed.
     public int Released = -100;
+    // Also only for the pictures. Reeled: when a heavy blow last shook him, Recoil: which way, Cut: whether it drew blood.
+    // Rime: until when frost is seen on him. Glance: since when he looks back at a spirit, Ghost: where that stood.
+    public int Reeled = -100, Rime, Glance = -1000;
+    public float Recoil;
+    public bool Cut;
+    public Vector2 Ghost;
     public float Walk;
     public Cast? Wound;
 }
@@ -131,7 +137,7 @@ public sealed partial class Run
     public void StartRoom()
     {
         Mode = State.Fight;
-        Mobs.Clear(); Areas.Clear(); Bees.Clear(); Shots.Clear(); Waves.Clear(); Fx.Clear(); events.Clear(); deaths.Clear(); Sounds.Clear();
+        Mobs.Clear(); Areas.Clear(); Bees.Clear(); Shots.Clear(); Waves.Clear(); Fx.Clear(); events.Clear(); deaths.Clear(); Sounds.Clear(); Dead.Clear(); feared.Clear();
         Tick = WaveIndex = Dash = Safe = Slow = Sick = Nightmare = Hurt = Shield = ShieldUntil = LapKills = DashEnd = 0;
         firstWave = firstArc = firstCurse = bread = 0; lastHeal = -60; nextBee = 120; Wall = -60; CastTick = -100; Hp90 = Hp180 = 0;
         Shuffled = Dressing = Moving = false; priorAnswer = null; bank = null; Momentum = 0;
@@ -207,7 +213,7 @@ public sealed partial class Run
         if (dodge && Tick >= Dash)
         {
             DashDir = Face; Dash = Tick + DashWait; DashEnd = Tick + 12; Safe = Math.Max(Safe, Tick + 17);
-            if (N("27")) Pool(P, 1.8f, 120); Show("dust", P); Cue("dash");
+            if (N("27")) Pool(P, 1.8f, 120); Show("dust", P, 27); Cue("dash");
         }
         bool wet = Terrain.Water(P) || Areas.Any(z => z.Kind == "wet" && z.Includes(P));
         float rate = Stats.Walk * .001f * (Terrain.Water(P) && !N("20") ? .84f : 1) * (!wet && Is("boatman") && !Is("boatman", 2) ? .9f : 1) * (!wet && N("28") ? .88f : 1) * (Tick < Slow ? 1 - SlowPct * .01f : 1);
@@ -215,7 +221,7 @@ public sealed partial class Run
         var prev = P; P = Terrain.Slide(P, delta);
         if (Dist(P, prev + delta) > .028f) { Contact = P + Unit(delta) * .5f; Wall = Tick; }
         Walk += Dist(prev, P); Momentum += Dist(prev, P);
-        if (Tick < DashEnd && Tick % 3 == 0) Show("dust", prev, 15);
+        if (Tick < DashEnd && Tick % 3 == 0) Show("dust", prev, 27);
         if (Tick % 30 == 1) SiteIndex = Enumerable.Range(0, Map.Sites.Length).MinBy(i => Dist(Pos(i), P));
     }
     public void Advance(Vector2 move, bool dash = false)
@@ -235,6 +241,7 @@ public sealed partial class Run
             LastSource = "bargain"; Lose("Giltinė  /  The bargain ran out", $"You had thirty seconds. {Quarry.D.Name} is still walking."); return;
         }
         if (Tick % 3 == 1) Status();
+        Forget(); Fear();
         foreach (var s in Slots) if (s.Due <= Tick) Use(s);
         ActiveEffects();
         while (deaths.Count > 0) deaths.Dequeue()();

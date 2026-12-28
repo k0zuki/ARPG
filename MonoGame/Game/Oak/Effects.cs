@@ -167,6 +167,8 @@ public sealed partial class CrossingGame
         {
             case "roar":
                 Ring(p, t * 822, Paper * (1 - t), 1, 96, width: 4); Ring(p, t * 715, Sand * ((1 - t) * .48f), 1, 96, width: 2); return;
+            case "dust" when Drawn("dust"): Once("dust", p, t, 0, (int)(v.P.X * 13) + v.Start & 1, alpha: Quiet(v.P)); return;
+            case "splinters" when Drawn(Boxes[(int)v.Size] + "-break"): Once(Boxes[(int)v.Size] + "-break", p, t); return;
             case "splinters":
                 for (int j = 0; j < 14; j++)
                 {

@@ -151,7 +151,7 @@ public sealed partial class Run
     }
     void Break(Cache c)
     {
-        Broken++; Show("splinters", c.P, 25); Cue("box-break");
+        Broken++; Show("splinters", c.P, 25, size: c.Kind); Cue("box-break");
         switch (c.Prize)
         {
             case "empty":

@@ -38,6 +38,12 @@ public sealed partial class CrossingGame
         Press(Keys.D1); Test(oak!.Mode == State.Fight && oak.Slots[0].Links.Count == 1, "Support equips");
         Press(Keys.P); Press(Keys.R); Test(oak.Tick == 0 && oak.Level == 1, "Restart");
         oak.Amber = 7; Press(Keys.P); Press(Keys.Tab); Test(memory.Amber == 7, "Amber comes home from an abandoned run"); Press(Keys.B); Press(Keys.Enter); Test(oak.Showcase && oak.Slots.Count == 2, "Build trials");
+        // A lost run: the hero falls first, any key brings the result at once, and trying again needs neither.
+        void Lose() { oak = new Run(0, 5001, god: "death", longFight: true) { Tick = 9000 }; recorded = false; oak.Quarry = oak.Spawn(Ranks["livonian.knight"], oak.P + new Vec(9, 0)); oak.RescueUntil = 9001; Press(); }
+        Lose(); var lost = oak; Test(oak.Mode == State.Lost && Falling(oak), "The hero falls before the result");
+        Press(Keys.Enter); Test(oak == lost && !Falling(oak), "A key brings the result"); Press(); Press(Keys.Enter); Test(oak != lost && oak!.Mode == State.Fight, "A new seed");
+        Lose(); Press(Keys.R); Test(oak!.Tick == 0 && oak.Mode == State.Fight, "Trying again during the fall");
+        Lose(); for (int i = 0; i < FallTicks; i++) Press(); Test(oak!.Mode == State.Lost && !Falling(oak), "The result comes by itself");
         Console.WriteLine("Skuodas input checks passed");
     }
     void Parade(bool warn)
@@ -150,6 +156,49 @@ public sealed partial class CrossingGame
         if (which == 1) { for (int i = 0; i < 8; i++) StepOak(Vec.Zero, false); return; }
         s.P = Skuodas.Run.Landing + new Vec(which == 2 ? 6 : 1, 0); Jump(); StepOak(Vec.Zero, false);
     }
+    // Everything of art orders A-004 and A-005, posed: 0 wounds of the living, 1 the dying by what killed them, 2 all enemies as they fall, 3 boxes, 4 the hero's fall.
+    void Wounds(int which)
+    {
+        pick = 0; span = 2; examples = false; seed = 5001; StartOak(true);
+        var s = oak!; s.Tick = 900; int now = s.Tick;
+        Fighter Who(string id) => B.Enemies.Single(d => d.Id == id);
+        string[] crowd = ["teutonic.levy", "livonian.levy", "teutonic.shield", "livonian.spear", "teutonic.bow", "livonian.priest", "teutonic.knight"];
+        void Lay(Fighter d, float x, float y, string cause, int age, bool bled = false, bool left = false) => s.Dead.Add(new(d, s.Dead.Count, s.P + new Vec(x, y), now - age, cause, left, left ? 0 : MathF.PI, bled));
+        if (which == 0)
+        {
+            for (int row = 0; row < 7; row++) for (int i = 0; i < 7; i++)
+                {
+                    var e = s.Spawn(Who(crowd[i]), s.P + new Vec(i * 5 - 16, row * 3 - 9)); e.Face = i < 4 ? Vec.UnitX : -Vec.UnitX; e.Hp = e.Max * 2 / 3;
+                    switch (row)
+                    {
+                        case 0: e.Burn = now + 60; break;
+                        case 1: e.Rime = now + 60; break;
+                        case 2: e.Shock = now + 60; break;
+                        case 3: e.Poison.Add(now + 60); break;
+                        case 4: e.Bleed = now + 60; break;
+                        case 5: e.Reeled = now - (i % 2 == 0 ? 2 : 6); e.Cut = true; e.Recoil = i < 4 ? MathF.PI : 0; break;
+                        case 6: if (i < 2) { e.Glance = now - 30; e.Ghost = e.P - e.Face * 4; } else e.Stunned = now + 60; break;
+                    }
+                }
+        }
+        if (which == 1)
+        {
+            string[] causes = ["physical", "fire", "cold", "lightning", "poison", "spirit", "blunt"]; int[] ages = [2, 8, 15, 22, 32, 44, 200];
+            for (int row = 0; row < 7; row++) for (int i = 0; i < 7; i++) Lay(Who(crowd[row % 2]), i * 5 - 14, row * 3 - 9, causes[row], ages[i], row == 0 && i % 2 == 1);
+        }
+        if (which == 2) for (int i = 0; i < B.Enemies.Length; i++) for (int j = 0; j < 2; j++) Lay(B.Enemies[i], i % 8 * 4.6f - 17 + j * 2.3f, i / 8 * 6 - 7 + j * 2.5f, "physical", j == 0 ? 8 : 24, left: i % 2 == 1);
+        if (which == 3)
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                s.Caches.Add(new(s.P + new Vec(i * 3 - 12, -4), i, "acorn"));
+                for (int j = 0; j < 4; j++) s.Fx.Add(new("splinters", s.P + new Vec(j * 4 - 3, i * 4 - 6), now - 2 - j * 6, 25, 0, i, null, ""));
+            }
+            s.Drops.Add(new("bread", s.P + new Vec(-12, 0), 18, now - 60));
+            for (int j = 0; j < 8; j++) s.Fx.Add(new("dust", s.P + new Vec(j * 2 - 15, 5 + j % 2), now - 3 * j, 27, 0, 1, null, ""));
+        }
+        if (which == 4) { s.Spawn(Who("livonian.levy"), s.P + new Vec(4, 0)).Face = -Vec.UnitX; s.Hp = 0; s.Mode = State.Lost; fell = clock - 45; }
+    }
     void OakSnapshot()
     {
         void Sim(int hero, int until, bool protect = true, int demo = -1)
@@ -209,6 +258,8 @@ public sealed partial class CrossingGame
             case 40: Visit(6, 165); break;
             case 41: Visit(0, 40); break;
             case 42 or 43 or 44 or 45 or 46: Crossings(renderCount - 42); break;
+            case 47 or 48 or 49 or 50 or 51: Wounds(renderCount - 47); break;
+            case 52: fell = -1000; Visit(4, 12); oak!.P = oak.Nav.Reachable(new(35, 71)); Jump(); break;
             case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }

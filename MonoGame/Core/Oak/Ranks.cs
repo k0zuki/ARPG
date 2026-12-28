@@ -320,7 +320,7 @@ public sealed partial class Run
     {
         var prior = e.P; float step = Ways.ChargePace / 60;
         e.P = Terrain.Slide(e.P, e.Face * step, .35f); e.Walk += step; e.Moving = true;
-        if (Tick % 3 == 0) Show("dust", prior, 15);
+        if (Tick % 3 == 0) Show("dust", prior, 27);
         if (!e.Struck && Dist(e.P, P) < 1.15f) { e.Struck = true; Attacks++; Impact(e, e.D.Attack.Raw); }
         if (Vector2.Dot(e.P - prior, e.Face) < step * .4f)
         {
@@ -393,7 +393,7 @@ public sealed partial class Run
         {
             Show("spirit-" + k, SpotAttack(k) ? e.Aim : e.P, k switch { "zaltys" => 27, "kaukas" => 30, _ => 36 }, Angle(e.Face), end: k == "zaltys" ? e.Aim : null); Cue("spirit-strike");
         }
-        else Show(k == "priest" ? "hit-eye" : "dust", SpotAttack(k) ? e.Aim : e.P + e.Face * 1.1f, 16);
+        else Show(k == "priest" ? "hit-eye" : "dust", SpotAttack(k) ? e.Aim : e.P + e.Face * 1.1f, k == "priest" ? 16 : 27);
         if (k == "kaukas" || k == "zaltys") e.P = Terrain.Slide(e.P, e.Aim - e.P, .35f);
         if (a.SecondRaw > 0 && !e.Second) { e.Second = true; e.Fixed = false; e.Face = Unit(P - e.P); e.Aim = e.P + e.Face * Reach(k); e.Wind = Tick + Frames(a.Delay); }
     }

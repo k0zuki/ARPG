@@ -196,7 +196,7 @@ public sealed partial class CrossingGame
         batch.Draw(vignette, Vector2.Zero, Color.White);
         if (!pausedOak && s.Mode == State.Fight) dread += ((s.Mobs.Any(e => e.Alive && e.D.Faction == "night" && Dist(e.P, s.P) < 16) ? 1 : 0) - dread) * .03f;
         if (dread > .02f) batch.Draw(vignette, Vector2.Zero, Color.White * (dread * .85f));
-        if (s.Hurt > s.Tick) Box(0, 0, 640, 360, Red * ((s.Hurt - s.Tick) * .013f));
+        if (s.Hurt > s.Tick) Box(0, 0, 640, 360, Red * ((s.Hurt - s.Tick) * .013f * (s.Mode == State.Lost ? Math.Clamp(1 - (clock - fell) / 30f, 0, 1) : 1)));
     }
 }
 

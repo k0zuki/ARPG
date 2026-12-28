@@ -2,6 +2,17 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-28 · Claude · Playtest 06
+
+- The director: "with the new graphics I think we can push for playtest 06", and perhaps a more fitting font. **Built** for Windows and Linux in `playtest/`. It joins the feedback on playtest 05 (66 to 69), the ideas of the round table (70 to 76), the music (77), and all art of A-004 and A-005 (78).
+- **ChatGPT's A-005 reviewed and used completely.** The answer to ChatGPT is in [`art/ORDER.md`](../art/ORDER.md).
+- **New in the code:** `Core/Oak/Remains.cs` remembers who fell and of what, for the pictures only. `Game/Oak/Remains.cs` draws it. `Tools/type.py` draws the letters.
+- **The letters are Grenze, on trial.** Alegreya and Texturina are ready as alternatives ([side by side](../art/screenshots/playtest-06/letters.png)). Changing them takes one command and a build.
+- **Claude's choices:** the hero falls for 1.7 seconds before the result appears, and any key skips that. At most one effect on a soldier's body and two on an elite. At most 45 stains, gone after seven seconds. A footman looks back for almost two seconds.
+- **Corrected on the way:** the XP numbers no longer run into their bar, and an old message no longer shines through the cards.
+- **Checked here:** the rule checks passed, with the first runs of the checks for the ferryman, the holy fire and the rest. The input checks passed, with five new ones for the fall of the hero. 53 pictures were taken, and those of all new things and all menus looked at. The game started with music and reported no error.
+- **Not checked:** nobody has played it, nobody has heard the music in the game, it was not run on Windows, and no automated players were run for balance.
+
 ## 2026-12-28 · Claude · Hits, deaths and damage effects added to order A-005
 
 - The director asked for blood, burning and other effects for all kinds of damage, and wanted them in the last order and not in a new one. They are parts 2 and 3 of A-005, together with poses for being hit and dying. They begin with a sample. For a few minutes they stood in `art/ORDER.md` as A-006.

@@ -88,7 +88,8 @@ public sealed partial class CrossingGame
     {
         var s = oak!;
         if (recorded || s.Mode is not (State.Lost or State.Won)) return;
-        recorded = true; if (s.Showcase) return;
+        recorded = true; if (capture == null) fell = clock;
+        if (s.Showcase) return;
         BankAmber();
         if (capture != null || args.Contains("--oak-check")) return;
         try
@@ -290,6 +291,8 @@ public sealed partial class CrossingGame
         }
         if (s.Mode != State.Fight)
         {
+            // While the hero falls, any key brings the result at once. Only trying again needs no result.
+            if (Falling(s) && !Tap(Keys.R) && !Btn(Buttons.X)) { if (ok || back || tab || click) fell = -1000; return; }
             if (s.Mode == State.Rest && (ok || click)) { s.Cross(); Jump(); return; }
             if (back || tab) { BankAmber(); oak = null; return; }
             if (Tap(Keys.R) || Btn(Buttons.X) || At(EndButton(s, 0))) StartOak(true);

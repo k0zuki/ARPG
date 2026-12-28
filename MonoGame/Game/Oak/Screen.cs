@@ -31,7 +31,7 @@ public sealed partial class CrossingGame
         Text($"{s.Hp} / {s.MaxHp}", 317, 36, 0, Paper, 2);
         Meter(34, 54, 283, 14, s.Hp / (float)s.MaxHp, Red);
         Text("LV " + s.Level, 34, 81, 0, Gold);
-        Meter(103, 76, 80, 10, s.Xp / (float)s.Need, Green); Text($"{s.Xp} / {s.Need}", 251, 81, 0, Sand, 2);
+        string xp = $"{s.Xp} / {s.Need}"; Meter(103, 76, Math.Min(80, 140 - Width(xp, 0)), 10, s.Xp / (float)s.Need, Green); Text(xp, 251, 81, 0, Sand, 2);
         Purse(0, new(91, 90)); Purse(1, new(268, 89)); Text(s.Amber.ToString(), 317, 81, 0, Gold, 2);
         Box(532, 14, 216, 72, Ink * .87f);
         Text(Clock(Math.Max(0, s.TimeLeft) + 59), 640, 39, 3, Paper, 1);
@@ -57,7 +57,7 @@ public sealed partial class CrossingGame
         Text(s.Dash > s.Tick ? $"Dash    {(s.Dash - s.Tick) / 60f:0.0} s" : "Space    Break Away", cx + 85, 670, 0, s.Dash > s.Tick ? Sand : Paper, 1);
         Meter(cx + 10, 684, 150, 8, 1 - (s.Dash - s.Tick) / (float)s.DashWait, Teal);
         string tip = s.NoticeUntil > s.Tick ? s.Notice : s.Tick < 340 ? "Walk through pots and barrels to break them" : s.Tick < 660 ? "Acorns give XP. Amber buys redraws. What is left pays for the grove." : s.Tick is > 1200 and < 1560 && !s.Showcase ? "Slay the marshal under the large gold mark for a choice of three weapons." : "";
-        if (tip != "")
+        if (tip != "" && s.Mode == State.Fight)
         {
             int w = Width(tip, 0) + 44;
             Box(640 - w / 2, 589, w, 34, Ink * .85f);
@@ -69,7 +69,7 @@ public sealed partial class CrossingGame
             Box(972, 656, 288, 40, Ink * .84f); Text("Tab   Map    ·    V   Edges    ·    P   Build", 1116, 676, 0, Sand, 1);
         }
         else MapPanel(s);
-        if (pausedOak) PauseOak(s); else if (s.Mode == State.Draft) Draft(s); else if (s.Mode != State.Fight) Debrief(s);
+        if (pausedOak) PauseOak(s); else if (s.Mode == State.Draft) Draft(s); else if (s.Mode != State.Fight && !Falling(s)) Debrief(s);
     }
     void MapPanel(Run s)
     {

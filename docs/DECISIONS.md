@@ -118,5 +118,6 @@ New decisions go here, with a number, a date and a reason. The 27 rows above cou
 | 93 | 2026-12-28 | *Blood Price* never takes the hero below a third of health, and gives no bonus there. | "change or think of a new support instead". Claude chose the change, because nine of the twelve weapons can carry it, and only the end was the problem. |
 | 94 | 2026-12-28 | Night spirits get more health. Their blows stay as they are. | "more hp". Half as much again is Claude's choice. |
 | 95 | 2026-12-28 | *Darnumas* and *Tyla* show an example in the numbers of the weapon, and the defeat screen shows the last blows. | "ok". Four blows are Claude's choice. |
+| 96 | 2026-12-28 | The ferryman may swap a conversion of damage for the other one, or trade it away. It is an exception to decision 42: there is still only one conversion at a time, and gifts offer no second one while the hero has one. | The director, on finding 3 of the first code review: "ferryman swapping damage could be a good opportunity actually so keep it". That gifts may offer a conversion again after it was traded away is how the game already works. |
 
 The [open questions](OPEN_QUESTIONS.md) distinguish choices still under discussion from the decisions above.

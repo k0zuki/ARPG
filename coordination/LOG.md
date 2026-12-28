@@ -2,11 +2,11 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
-## 2026-12-28 · Claude · Seven corrections after the first code review
+## 2026-12-28 · Claude · Six corrections after the first code review
 
-- ChatGPT's [first code review](../reviews/code/2026-12-28.md) found eight points. Claude confirmed all eight in the code. Seven are corrected here. The eighth, the speed of crowds, is answered in the review and needs no change.
-- **What changes:** a save that cannot be read is kept and never replaced. One conversion of damage stays the only one, also at the ferryman. In Four Fights Giltinė's bargain ends when the hero crosses the river. The limits of the song and of *Blood Price* have no gaps. The examples on the cards and the last blows are right.
-- **Not built, not compiled, not tested.** Two new rule checks are written but have not run.
+- ChatGPT's [first code review](../reviews/code/2026-12-28.md) found eight points. Claude confirmed all eight in the code. Six are corrected here. The speed of crowds is answered in the review and needs no change. The ferryman may go on swapping a conversion of damage, because the director wants to keep it (decision 96).
+- **What changes:** a save that cannot be read is kept and never replaced. In Four Fights Giltinė's bargain ends when the hero crosses the river. The limits of the song and of *Blood Price* have no gaps. The examples on the cards and the last blows are right.
+- **Not built, not compiled, not tested.** One new rule check is written but has not run.
 - **Guesses:** that Giltinė's bargain ends at the river instead of travelling along.
 
 ## 2026-12-28 · Claude · Five changes after the test by both AIs

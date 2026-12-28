@@ -68,7 +68,7 @@ public sealed partial class Run
         HashSet<string> global = [], used = [];
         if (N("27") || N("28") || Is("boatman", 1)) global.Add("wet");
         if (Is("singer") && Level >= 5 && Slots.Any(s => s.Id == "song")) global.Add("curse");
-        // One conversion of damage in the whole build (decision 42).
+        // One conversion of damage at a time in the whole build (decision 42). The ferryman may trade it away or for another (decision 96).
         if (Slots.Sum(s => s.Links.Count(k => Links[k].Group == "element")) > 1) return false;
         if (Slots.Any(s => s.Has("homing") && s.Has("orbit") || s.Has("hive") && (Is("keeper", 0) || N("38")))) return false;
         if (Is("rider", 1)) global.Add("stun");
@@ -108,13 +108,8 @@ public sealed partial class Run
         // Water puts out fire. One weapon never brings both.
         return active.Count == used.Count && !local.Any(x => x.facts.Contains("wet") && x.facts.Contains("burn"));
     }
-    // The first conversion of damage in this run. It stays the only one, also after the ferryman has taken it away (decision 42).
-    public string Turned = "";
-    bool Open(string id) => Turned == "" || Turned == id || Links[id].Group != "element";
-    void Settle(string id) { if (Turned == "" && Links[id].Group == "element") Turned = id; }
     public bool Fits(int at, string id, bool room = false)
     {
-        if (!Open(id)) return false;
         var s = Slots[at]; s.Links.Add(id); bool ok = Legal(room); s.Links.RemoveAt(s.Links.Count - 1); return ok;
     }
     // What can no longer be chosen once this support is taken. A conversion counts for the whole run, everything else for its weapon.
@@ -262,7 +257,7 @@ public sealed partial class Run
         }
         if (Trading) { Trade(b); return; }
         if (b.Kind == "trait") Train(b.Id);
-        if (b.Kind == "link") { Slots[b.Slot].Links.Add(b.Id); Settle(b.Id); }
+        if (b.Kind == "link") Slots[b.Slot].Links.Add(b.Id);
         if (b.Kind == "rise") Slots[b.Slot].Raised[b.Id] = Slots[b.Slot].Rank(b.Id) + 1;
         if (b.Kind == "heal") { Heal(R.RemedyHP); Dressing = true; }
 

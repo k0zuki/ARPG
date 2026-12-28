@@ -44,7 +44,7 @@ You also lead the **visual side of the interface**: how buttons, icons and menus
 
 No single picture is approved as final yet. Everything marked PROPOSED is a draft.
 
-**Sizes today** (PROPOSED, they are what the game uses): the fight is drawn at 640 × 360 and scaled up, 16 pixels for each ground tile. Hero frames are 40 × 40. Weapon icons are 32 × 32, support icons 24 × 24. The order gives the exact size.
+**Sizes today** (PROPOSED, they are what the game uses): the fight is drawn at 1280 × 720, 32 pixels for each ground tile. Figures have cells of 160 × 112 with the foot point at 64, 96. Weapon icons are 32 × 32 and 64 × 64, support icons 24 × 24. The order gives the exact size.
 
 ## Art for the game is not concept art
 

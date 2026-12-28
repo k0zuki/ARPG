@@ -20,6 +20,18 @@
 | **Night** | The acorns fall silent when a spirit comes close, and a footman looks over his shoulder | 76 |
 | **Music** | Your seven pieces: title, day, night and after the fight | 77 |
 
+## Programmed for the next build, not built or tested
+
+| | What | Decision |
+|---|---|---|
+| **Night spirits** | A footman who looks back almost stops, for 4.5 seconds | 79 |
+| **Boxes** | Trees and huts cover them | 80 |
+| **Night and weather** | Almost everything takes on their colours. Boxes most, soldiers less, acorns, amber and the hero least. Warnings stay bright | 81 |
+| **Marshal** | No sword on his back | 82 |
+| **Trial** | The hero leans towards his blow, also up and down | |
+
+**Blows up and down** need new drawings. The [order](../art/ORDER.md) is ready and begins with the smith.
+
 ## Question for you
 
 **Which letters?** [Four side by side](../art/screenshots/playtest-06/letters.png). **A, Grenze**, is in playtest 06: a book letter with a trace of the monks' script. **B, Alegreya**, is calmer and the easiest to read when small. **C, Texturina**, is lighter and more ornate. Claude recommends A.
@@ -43,7 +55,7 @@
 | **Outline** | [Version 0.2](../docs/GAME_OUTLINE.md) | You: approve it chapter by chapter, when you like |
 | **ChatGPT** | Its instructions are ready. It has no scheduled task for this game yet | You: [set it up once](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) |
 | **Manager** | Reports every second Monday | Nobody |
-| **Art** | All of ChatGPT's art is in the game as drafts. Still plain shapes: the ferry pole, the omen stick and six icons. [No order is running](../art/ORDER.md) | You: say what may be ordered after you have played |
+| **Art** | All of ChatGPT's art is in the game as drafts. Still plain shapes: the ferry pole, the omen stick and six icons. [A-006](../art/ORDER.md), blows up and down, is written | You: give ChatGPT the order |
 | **Code** | Never reviewed by ChatGPT | An open window |
 
 **Biggest risk now:** the largest crowds. Late in a run there can be about twice as many enemies as before. Whether that stays readable and smooth can only be seen on your computer.

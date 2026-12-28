@@ -17,7 +17,7 @@ What Claude and ChatGPT propose, and what they think of each other's ideas. The 
 
 **Open conversation:** [T-002](T-002-weapon-evolutions.md), what a weapon can become. Both AIs have answered. The director chooses from the [joint list](T-002-joint-list.md): twelve new weapons, each from two old ones.
 
-**Open conversation:** [T-004](T-004-tree-for-evolutions.md), how the lasting tree brings evolutions closer over many runs. Both AIs now propose the Sun Anvil in the middle: several options, one lit in each run. Together with [C-010](C-010-what-emberlight-teaches.md). Waiting for the director.
+**Open conversation:** [T-005](T-005-one-plan-for-the-tree.md), one plan for the lasting tree and the skill smithy, and how evolutions come closer through general steps. It replaces [T-004](T-004-tree-for-evolutions.md) and the tree parts of C-010. Waiting for ChatGPT and the director.
 
 **Finished test:** [T-003](T-003-playtest-07.md), both AIs played playtest 07. The director chooses from the [comparison](T-003-comparison.md).
 

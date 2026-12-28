@@ -11,10 +11,36 @@ public record Strike(string Name, string Type, int Raw, double Period, double Te
 // Reach is how far it finds a target, Radius the size of what it leaves or hits there. Width is the whole width of a thrust.
 // Targets is the most enemies one blow hits, zero is everyone in the area. Lasts is the life of a fire, a puddle or a bee. Sends is how many go out at once, Most how many may exist.
 public record Art(string Id, string Name, int Raw, double Period, string Type, int Stagger, string Effect,
-    float Reach = 0, float Radius = 0, float Arc = 0, float Width = 0, float Flight = 0, int Targets = 0, float Push = 0, double Lasts = 0, int Sends = 0, int Most = 0);
-// Power multiplies the damage of the weapon that carries the support.
-public record Link(string Id, string Name, string Effect, string Cost, string Family, string Group, string[] Fit, string[] Needs, string[] Gives, double Power = 1)
+    float Reach = 0, float Radius = 0, float Arc = 0, float Width = 0, float Flight = 0, int Targets = 0, float Push = 0, double Lasts = 0, int Sends = 0, int Most = 0, Peak? Peak = null);
+// What the last level adds to the weapon's own numbers. Later a weapon may turn into another one here, so only the weapon itself says what it is.
+public record Peak(string Text, int Raw = 0, int Stagger = 0, float Reach = 0, float Radius = 0, int Targets = 0, float Push = 0, double Lasts = 0);
+// One level of a weapon in a run: percent more damage or speed, counted from its first numbers, or its peak.
+public record Rung(int Power = 0, int Speed = 0, bool Peak = false);
+// The same rungs for every weapon, so a weapon added later needs only a peak of its own. With MixFrom weapons in hand a level is offered beside new ones.
+public record Ladder(int MixFrom, Rung[] Rungs)
 {
+    public int Top => Rungs.Length + 1;
+    public Art At(Art first, int level)
+    {
+        var climbed = Rungs.Take(level - 1).ToArray();
+        var a = first with { Raw = Data.Round(first.Raw * (1 + climbed.Sum(r => r.Power) / 100d)), Period = first.Period / (1 + climbed.Sum(r => r.Speed) / 100d) };
+        return first.Peak is { } p && climbed.Any(r => r.Peak)
+            ? a with { Raw = a.Raw + p.Raw, Stagger = a.Stagger + p.Stagger, Reach = a.Reach + p.Reach, Radius = a.Radius + p.Radius, Targets = a.Targets + p.Targets, Push = a.Push + p.Push, Lasts = a.Lasts + p.Lasts }
+            : a;
+    }
+}
+// The one number of a support that grows with its levels, the first is that of level 1. Text names the old one {0} and the new one {1}. Its price never grows.
+// With Damage the number is percent more damage for the weapon, for supports whose effect is there or not.
+public record Climb(double[] At, string Text, bool Damage = false);
+// Chance: how often, in percent, a level for a support takes the second place in a choice of gifts. Favour: how much sooner one that has begun to grow comes again.
+public record SupportGrowth(int Chance, int Favour);
+// Power multiplies the damage of the weapon that carries the support.
+public record Link(string Id, string Name, string Effect, string Cost, string Family, string Group, string[] Fit, string[] Needs, string[] Gives, double Power = 1, Climb? Climb = null)
+{
+    public int Top => Climb?.At.Length ?? 1;
+    public double At(int level) => Climb!.At[Math.Clamp(level, 1, Top) - 1];
+    // What one level brings, compared with another.
+    public string Grows(int from, int to) => string.Format(System.Globalization.CultureInfo.InvariantCulture, Climb!.Text, At(from), At(to));
     // One entry of Fit is enough. "projectile+sharp" asks for both kinds at once. No support fits every weapon (decision 55).
     public bool Suits(ICollection<string> tags) => Fit.Any(entry => entry.Split('+').All(tags.Contains));
 }
@@ -24,29 +50,36 @@ public record Persona(string Id, string Passive, Trait[] Masteries);
 public record KitSlot(string Skill, string[] Links);
 public record Example(string Name, string Demo, string Risk, string Hero, int Choice, string God, string[] Nodes, KitSlot[] Slots);
 public record Planner(Form[] Skills, Persona[] Heroes, Trait[] Blessings, Example[] Builds);
-public record Stage(string Name, double Hp, double Hit, double Teutonic, string Boss);
+// From, Trained and Sides belong to the long fight: the second at which the stage begins, how many squads of trained soldiers each wave brings, and from how many sides it comes.
+public record Stage(string Name, double Hp, double Hit, double Teutonic, string Boss, int From = 0, int Trained = 0, int Sides = 1);
 public record Gates(int NightStart, int NightEnd, double PlagueChance, int PlagueEarliestSeconds);
 // Pauses are in ticks. The limit stops reinforcements and the growing part of patrols, never commanders.
 public record Crowd(int Group, int GroupPerMinute, int PatrolPerMinute, int PauseMin, int PauseMax, int Limit, int LimitPerMinute);
-// The long fight: one place, no rests. Its phases share the time equally. Commands bring a named enemy at a fixed second.
+// The long fight: one place, no rests. A wave comes Every so many seconds and pours in for Pour seconds. The first counts First soldiers, and Growth multiplies that every minute.
+// Between is the share that trickles in from all sides, also while a wave ebbs. The wave that opens a new stage is larger by Opening. Spread is how wide one side is, in radians.
+public record Surge(int Every, int Pour, double First, double Growth, double Between, double Opening, float Spread)
+{
+    public double Size(double minutes) => First * Math.Pow(Growth, minutes);
+}
+// Spirits are the seconds at which one spirit of the night comes. Commands bring a named enemy at a fixed second.
 public record Command(int Second, string Enemy);
 // One patrol of the long fight is a row of shields across the hero's path, with others behind it. Gap and Depth are in tiles.
 public record ShieldWall(int Second, string[] Front, string[] Behind, float Gap, float Depth);
-public record LongFight(int Duration, int ArrivalEvery, Stage[] Phases, Command[] Commands, ShieldWall Wall);
+public record LongFight(int Duration, Surge Surge, Stage[] Phases, int[] Spirits, Command[] Commands, ShieldWall Wall);
 // The ferryman calls once in the long fight, between two seconds, when the hero is within so many tiles and could pay him. He waits, in seconds. X and Y are his landing.
 public record Ferry(int From, int Until, int Wait, int Price, float Within, float Reach, float X, float Y);
 // Bad News Travels: what is left of the omen's damage, and how far it moves.
 public record Tidings(double Share, float Reach);
-// Supports for a standing fire. Guest: how long the guest stops and how much sooner the fire ends. Ember: the share of its life the fire keeps, and the small fires,
-// so many for each large one. Warm: percent less damage. Fed: seconds for each death, and the most of them.
-public record Hearth(double GuestStop, double GuestCost, double EmberLife, double EmberSeconds, float EmberRadius, int Embers, int WarmPct, double FedSeconds, double FedMost);
-// In the dark spirits come in place of every so many patrols, one by one over SpreadSeconds and from all sides. Soldiers' reinforcements hold back at first.
+// Supports for a standing fire. The number that grows with a level is in each support. Guest: how much sooner the fire ends. Ember: the share of its life the fire keeps, and the small fires.
+// Fed: seconds for each death.
+public record Hearth(double GuestCost, double EmberLife, double EmberSeconds, float EmberRadius, double FedSeconds);
+// A footman looks back at a spirit. Within: how near the spirit must be to the hero, Sees: and to him. Seconds: how long he looks. Pace: what is left of his walking speed meanwhile.
+public record Fright(float Within, float Sees, double Seconds, float Pace);
+// A spirit is a small boss of the night and comes alone. In the short fights it takes the place of every so many patrols in the dark. Soldiers' reinforcements hold back at first.
 // HushWithin and HushSeconds: how near the first of them makes the acorns fall silent, and for how long at most.
-// Spirits are few and heavy: Hp and Hit are shares of their own values in the list of enemies and grow with each minute. Stagger is the share of it that they feel.
-public record Dark(int Every, int Group, double GroupPerMinute, double SpreadSeconds, double QuietSeconds, double Hp, double HpPerMinute, double Hit, double HitPerMinute, double Stagger, float HushWithin, double HushSeconds)
-{
-    public int Count(int minute) => Group + (int)(GroupPerMinute * minute);
-}
+// Hp and Hit are shares of their own values in the list of enemies and grow with each minute. Stagger is the share of it that they feel.
+// Whoever fells one chooses a gift and finds so much Amber.
+public record Dark(int Every, double QuietSeconds, double Hp, double HpPerMinute, double Hit, double HitPerMinute, double Stagger, int Amber, float HushWithin, double HushSeconds);
 // An upgrade for the hero, offered beside the supports. Step is what one rank gives, {0} in the text. Most is the number of ranks, 0 for no limit.
 public record Upgrade(string Id, string Name, string Detail, string Gives, int Most, double Step)
 {
@@ -63,20 +96,20 @@ public record Fronts(double Answer, double Support, int FullTargets, double Loss
 {
     public double Share(int target) => Math.Max(Least, 1 - Loss * Math.Max(0, target - FullTargets));
 }
-// How the ranks behave. ShieldTurn is degrees per second, paces are tiles per second, except BannerPace, which multiplies.
+// How the ranks behave. LungePace: how fast a marshal, a knight or a snake throws himself forward with a blow. BoundSeconds: how long a kaukas is in the air. ShieldTurn is degrees per second, paces are tiles per second, except BannerPace, which multiplies.
 public record Habits(int Strikers, int MinutesPerStriker, double ShieldTurn, float BannerRadius, float BannerPace, double BannerStagger, float ChargeFrom, float ChargeTo,
     double ChargeTell, float ChargePace, double SpentSeconds, int SpentPct, double WallStun, double PrayerStart, double PrayerBroken,
-    float BowNear, float BowStand, double BowScout, double BowPatience);
+    float BowNear, float BowStand, double BowScout, double BowPatience, float LungePace, double BoundSeconds);
 // Acorns the rake calls start slowly and gain speed, in tiles per second. Those farther away than Edge first hurry there, out of sight.
 public record Rake(double Seconds, float Edge, float From, float Gain, float Top);
 // Every so many seconds a new box appears out of sight, if fewer than Near stand within that distance of the hero. Zero seconds switches it off.
 public record Boxes(double Seconds, int Near, float Within);
 // The marshal who carries the weapons. He returns after Every seconds, never twice at once. Hp and Hit are shares of a marshal's own values and grow with each minute.
 public record Champion(int First, int Every, double Hp, double HpPerMinute, double Hit, double HitPerMinute, float Pace, int Amber, int AmberPerVisit);
-public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices, int RedrawPrice, int AmberOneIn, Upgrade[] Training, Heaps Heaps, Rake Rake, Boxes Boxes, Champion Marshal, LongFight Long, Habits Habits, Dark Night, Fronts Waves, Ferry Ferry, Tidings News, Hearth Hearth);
+public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices, int RedrawPrice, int AmberOneIn, Upgrade[] Training, Heaps Heaps, Rake Rake, Boxes Boxes, Champion Marshal, LongFight Long, Habits Habits, Dark Night, Fright Fear, Fronts Waves, Ferry Ferry, Tidings News, Hearth Hearth);
 public record Constants(int ArmourK, int MinResistPct, int MaxResistPct, double HitGrace, int LevelHeal, int RestHealPct, int RemedyHP,
     int RemedyAtPct, int[] RemedyLevels, int FirstCost, double CostGrowth, int DayFirePct, int NightSpiritPct, int RainColdLightningPct, int DaySeconds);
-public record Book(Fighter[] Heroes, Fighter[] Enemies, Art[] Skills, Link[] Supports, Schedule Trial, Constants Rules);
+public record Book(Fighter[] Heroes, Fighter[] Enemies, Art[] Skills, Link[] Supports, Schedule Trial, Constants Rules, Ladder Weapons, SupportGrowth SupportLevels);
 public record Region(int Width, int Height, string[] Tiles, float[][] Sprites, float[][] Boxes, float[][] Fires, float[][] Rims, JsonElement[][] Sites);
 public record Role(string Id, string Cue, string Answer);
 public record Guide(Role[] Roles);
@@ -96,9 +129,8 @@ public static class Data
     public static readonly Dictionary<string, Link> Links = B.Supports.ToDictionary(x => x.Id);
     public static readonly Dictionary<string, Persona> People = Plan.Heroes.ToDictionary(x => x.Id);
     public static readonly Dictionary<string, Fighter> Ranks = B.Enemies.ToDictionary(x => x.Id);
-    // The first 200 seconds follow the short fight. The last patrol leaves eight seconds to play.
-    public static readonly int[] LongArrivals = [.. B.Trial.Arrivals.Where(s => s < 200)
-        .Concat(Enumerable.Range(0, (B.Trial.Long.Duration - 208) / B.Trial.Long.ArrivalEvery + 1).Select(i => 200 + i * B.Trial.Long.ArrivalEvery))
+    // Every wave, every spirit, every commander and the wall of shields.
+    public static readonly int[] LongArrivals = [.. Enumerable.Range(0, B.Trial.Long.Duration / B.Trial.Long.Surge.Every).Select(i => i * B.Trial.Long.Surge.Every).Concat(B.Trial.Long.Spirits)
         .Concat(B.Trial.Long.Commands.Select(c => c.Second)).Append(B.Trial.Long.Wall.Second).Distinct().Order()];
     public static Habits Ways => B.Trial.Habits;
     public static Constants R => B.Rules;

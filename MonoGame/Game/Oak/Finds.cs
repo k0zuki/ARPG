@@ -18,19 +18,20 @@ public sealed partial class CrossingGame
     // Drawn finds: one row of four, from the smallest amount to the largest. Like the figures they go onto the fine frame. Heap is the stand-in.
     const int FindCell = 64;
     static readonly string[] Boxes = ["barrel", "pot", "crate"];
+    // Boxes stand among the figures: a tree or a hut in front covers them, and they are as dark as the ground around them.
+    void Chest(Run s, Cache c)
+    {
+        if (Sheet("Finds/" + Boxes[c.Kind]) is { } box)
+            batch.Draw(box, P(Feet(c.P)), new Rectangle(0, 0, FindCell, FindCell), Dimmed(s, "box") * Quiet(c.P), 0, new Vector2(32, 56), 1, SpriteEffects.None, 0);
+    }
     void DrawnFinds(Run s)
     {
-        foreach (var c in s.Caches) if (Sheet("Finds/" + Boxes[c.Kind]) is { } box)
-            {
-                var at = Feet(c.P); if (at.X < -40 || at.Y < -20 || at.X > 1320 || at.Y > 790) continue;
-                batch.Draw(box, P(at), new Rectangle(0, 0, FindCell, FindCell), Color.White * Quiet(c.P), 0, new Vector2(32, 56), 1, SpriteEffects.None, 0);
-            }
         foreach (var d in s.Drops) if (d.Kind is "acorn" or "amber" or "bread" && Sheet("Finds/" + d.Kind) is { } sheet)
             {
                 // What was in a box is seen once the box has come apart.
                 if (s.Tick - d.Born < 10 && s.Fx.Any(v => v.Id == "splinters" && v.P == d.P)) continue;
                 var at = Double(Hop(s, d)); if (at.X < -40 || at.Y < -20 || at.X > 1320 || at.Y > 790) continue;
-                batch.Draw(sheet, P(at), new Rectangle((d.Kind == "bread" ? 0 : T.Heaps.Size(d.Kind, d.Amount)) * FindCell, 0, FindCell, FindCell), Color.White * Quiet(d.P), 0, new Vector2(32, 56), 1, SpriteEffects.None, 0);
+                batch.Draw(sheet, P(at), new Rectangle((d.Kind == "bread" ? 0 : T.Heaps.Size(d.Kind, d.Amount)) * FindCell, 0, FindCell, FindCell), Dimmed(s, d.Kind == "bread" ? "box" : "find") * Quiet(d.P), 0, new Vector2(32, 56), 1, SpriteEffects.None, 0);
             }
     }
     // The small sign for acorns or amber beside a number.
@@ -93,8 +94,9 @@ public sealed partial class CrossingGame
             if (Dist(s.P, c.P) < 5) { Ring(p, 11, Gold * .72f, .42f, 20); Diamond(p - new Vec(0, 22), 3, Sand); }
             else if ((s.Tick + (int)c.P.X * 23) % 180 < 20) Dot(p - new Vec(4, 11), Paper, 2);
         }
-        // The choice is still open, so a dropped weapon shows every weapon the hero does not hold, in turn.
-        var unknown = B.Skills.Where(a => s.Slots.All(z => z.Id != a.Id)).ToArray();
+        // The choice is still open, so a dropped weapon shows every weapon the hero does not hold, in turn. With four weapons it shows those that can still improve.
+        var shown = s.Slots.Count < 4 ? B.Skills.Where(a => s.Slots.All(z => z.Id != a.Id)).Select(a => a.Id).ToArray() : s.Slots.Where(z => !z.Full).Select(z => z.Id).ToArray();
+        if (shown.Length == 0) shown = [.. s.Slots.Select(z => z.Id)];
         foreach (var d in s.Drops)
         {
             var p = Screen(d.P);
@@ -104,12 +106,12 @@ public sealed partial class CrossingGame
             {
                 Glow(p, 29, Gold * .43f); Ring(p, 14, Sand, .39f, 22);
                 Line(p, p - new Vec(0, 42), Gold * .58f); Diamond(p - new Vec(0, 42), 4, Gold, 2);
-                TileIcon(unknown[s.Tick / 24 % unknown.Length].Id, Round(pos.X) - 16, Round(pos.Y) - 34, 32);
+                TileIcon(shown[s.Tick / 24 % shown.Length], Round(pos.X) - 16, Round(pos.Y) - 34, 32);
             }
             else if (d.Kind == "bread") { Glow(pos - new Vec(0, 4), 9, Gold * .29f); if (Sheet("Finds/bread") == null) FindIcon(2, pos); }
             else Heap(d.Kind, T.Heaps.Size(d.Kind, d.Amount), pos);
         }
-        if (s.RakeUntil > s.Tick)
+        if (s.RakeUntil > s.Tick && !Drawn("velnias-rake"))
         {
             float t = 1 - (s.RakeUntil - s.Tick) / (float)Frames(T.Rake.Seconds);
             float swing = t * 5;

@@ -135,6 +135,27 @@ for part in 'Sample Rest Sample-02 Blood-02'.split():
 wounds.setdefault('livonian.levy', wounds['teutonic.levy'])
 wounds.setdefault('teutonic.shield', wounds['livonian.shield'])
 
+# The second Aukuras fire, the second arrows and Velnias' rake replace the first ones.
+for folder in ('A-003/Aukuras-B', 'A-003/Arrows-Rake-02'):
+    for s in items(folder):
+        effect(Path(folder), s)
+
+# Blows in more directions, order A-006. One sheet for each hero and melee weapon, with four rows: straight up, up to the side,
+# down to the side, straight down. The two diagonal rows have lower cells, so they get 16 empty points above and below.
+TALL = (160, 144)
+for key in heroes:
+    for weapon in ('hammer', 'sweep', 'spear', 'fork'):
+        straight = read(f'A-006/Vertical/{key}.{weapon}.vertical.png')
+        slanted = read(f"A-006/{'Sample' if (key, weapon) == ('smith', 'hammer') else 'Rest'}/{key}.{weapon}.png")
+        if straight.size != (800, 288) or slanted.size != (800, 224):
+            raise SystemExit(f'{key}.{weapon} is {straight.size} and {slanted.size}')
+        sheet = Image.new('RGBA', (800, 4 * TALL[1]))
+        sheet.paste(straight.crop((0, 0, 800, 144)), (0, 0))
+        sheet.paste(slanted.crop((0, 0, 800, 112)), (0, 144 + 16))
+        sheet.paste(slanted.crop((0, 112, 800, 224)), (0, 288 + 16))
+        sheet.paste(straight.crop((0, 144, 800, 288)), (0, 432))
+        save(sheet, f'Figures/{key}.{weapon}.png')
+
 # figures.json also holds the timing of the poses, which is ours. Only the parts below come from the art.
 book = json.loads((out / 'figures.json').read_text('utf-8'))
 places = json.loads((art / 'Enemy-Polish-01/Signals/placement.json').read_text('utf-8'))

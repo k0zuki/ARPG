@@ -37,7 +37,7 @@ public sealed partial class CrossingGame
         batch.End(); Begin();
         Label(side.Hours + "    /    " + e.Amber + " acorn XP", 60, 202, Gold);
         Text(e.Name, 57, 250, 4, Paper);
-        // Spirits grow with the minutes. The page shows them as they are when the run begins.
+        // Spirits grow stronger with the minutes. The page shows them as they are when the run begins.
         bool heavy = e.Faction == "night"; int hp = heavy ? Round(e.Hp * T.Night.Hp) : e.Hp, raw = heavy ? Round(a.Raw * T.Night.Hit) : a.Raw;
         Text($"{hp} HP    ·    {e.Armour} armour    ·    {a.Name}    {raw} {a.Type}    ·    {a.Period:0.##} s", 61, 297, 1, Paper);
         Text(string.Join("     ", e.Resist.Select(q => q.Key + " " + q.Value + "%")), 61, 330, 1, Fog);
@@ -68,7 +68,7 @@ public sealed partial class CrossingGame
     }
     static string Describe(Art skill) => skill.Id switch
     {
-        "song" => FormattableString.Invariant($"A 7.5 tile front. From level 2, answer after 1 s at {T.Waves.Answer * 100:0}% power. Each front weakens past {T.Waves.FullTargets} victims. Crossing voices stagger."),
+        "song" => FormattableString.Invariant($"A 7.5 tile front. From your second level, answer after 1 s at {T.Waves.Answer * 100:0}% power. Each front weakens past {T.Waves.FullTargets} victims. Crossing voices stagger."),
         "drum" => FormattableString.Invariant($"Two fronts 1 s apart. Each adds {skill.Stagger} stagger. The answer deals {T.Waves.Answer * 100:0}% damage. A crowd weakens both the damage and the stagger past {T.Waves.FullTargets} victims."),
         _ => skill.Effect
     };
@@ -86,11 +86,13 @@ public sealed partial class CrossingGame
         Text(a.Name, 55, 359, 4, Paper);
         Label($"{a.Raw} {a.Type}    ·    {a.Period:0.##} s    ·    {a.Stagger} stagger", 57, 407, Gold);
         Wrap(Describe(a), 57, 456, 499, 2, Sand, 28);
+        if (a.Peak != null) Wrap($"Level {B.Weapons.Top}: {a.Peak.Text}", 57, 622, 499, 1, Gold, 24);
         Text(l.Name, 650, 455, 3, Paper); Label(l.Family, 1202, 455, Gold, 2);
         Wrap(l.Effect, 650, 498, 541, 1, Paper, 24); Wrap(l.Cost, 650, 580, 545, 1, Gold, 24);
+        if (l.Top > 1) Wrap($"Level {l.Top}: {l.Grows(1, l.Top)}", 650, 630, 545, 0, Sand, 17);
         var test = shelfTest ??= new Run(1); test.Slots.Clear(); test.Slots.Add(new(a.Id));
         bool suits = l.Suits(Forms[a.Id].Tags), alone = test.Fits(0, l.Id);
-        Text(alone ? "Fits this weapon" : suits ? "Fits, with help from another support or weapon" : "Not for this weapon", 650, 642, 1, alone ? Green : suits ? Gold : Warn);
+        Text(alone ? "Fits this weapon" : suits ? "Fits, with help from another support or weapon" : "Not for this weapon", 650, 655, 1, alone ? Green : suits ? Gold : Warn);
         Text("Left / right    Skill     ·     Up / down    Support     ·     Tab    Enemies", 55, 688, 0, Fog);
     }
 }

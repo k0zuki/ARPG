@@ -12,6 +12,7 @@ What Claude and ChatGPT propose, and what they think of each other's ideas. The 
 | [C-006](C-006-heroes-to-earn-and-amber-to-keep.md) | Should heroes be earned, and should amber pay for the tree? | Amber approved (49). Heroes parked | Amber is programmed. Heroes come later |
 | [C-007](C-007-places-worth-walking-to.md) | Why would you leave the oak? | Ferryman approved (72) | Programmed, not built. To be judged in play |
 | [C-008](C-008-your-dead-walk-home.md) | What if your last lost hero came back at night? | Ready, for stage 2 | Later |
+| [C-009](C-009-weapons-that-become-something.md) | Should weapons turn into others, and should the tree give a fifth place for one? | Open, for later | Nobody. After the levels (88) have been played |
 
 **Open conversation:** [T-002](T-002-weapon-evolutions.md), what a weapon can become. Both AIs have answered. The director chooses from the [joint list](T-002-joint-list.md).
 

@@ -39,7 +39,10 @@ static class OakChecks
         Clashes();
         Fitting();
         Habits();
+        Surges();
         Prices();
+        Rungs();
+        Climbs();
         Rewards();
         Roads();
         Newcomers();
@@ -119,6 +122,25 @@ static class OakChecks
         r.Slots.Add(new("drum")); Check(r.Fits(0, "aidas"), "Wrong Choir with the drum");
         Console.WriteLine("PASS  one conversion, fire against rain, homing, marks and Wrong Choir");
     }
+    static void Surges()
+    {
+        var w = T.Long.Surge; var stages = T.Long.Phases;
+        Check(w.Growth > 1 && w.Pour < w.Every && stages[0].From == 0 && stages.All(p => p.From % w.Every == 0 && 2 * p.Trained <= w.Pour), "the plan of the waves");
+        Check(stages.Zip(stages.Skip(1), (a, b) => b.From > a.From && b.Hp > a.Hp && b.Hit > a.Hit && b.Trained > a.Trained).All(x => x), "every stage is harder than the one before");
+        var r = new Run(1, 5001, longFight: true); r.Slots[0].Due = 99999; int[] born = new int[w.Every]; List<float> from = [];
+        for (int i = 0; i < w.Every * 60 - 1; i++)
+        {
+            int had = r.Spawned; r.Safe = r.Tick + 100; r.Advance(default); born[r.Tick / 60] += r.Spawned - had;
+            if (r.Spawned > had && r.Tick < w.Pour * 60) from.AddRange(r.Mobs.TakeLast(r.Spawned - had).Select(e => Angle(e.P - r.P)));
+        }
+        int body = born.Take(w.Pour + 1).Sum(), ebb = born.Skip(w.Pour + 1).Sum();
+        Check(body > 3 * ebb && ebb > 0 && Math.Abs(body + ebb - w.First) < 6, $"a wave comes and ebbs  {body} and {ebb}");
+        float side = Angle(from.Aggregate(Vector2.Zero, (sum, a) => sum + Dir(a)));
+        Check(from.Count(a => MathF.Abs(MathF.IEEERemainder(a - side, MathF.Tau)) < 1) > from.Count * .6f, "the first wave comes from one side");
+        r.Mobs.Clear(); r.Tick = stages[1].From * 60 - 1; r.WaveIndex = Array.IndexOf(r.Arrivals, stages[1].From); r.Advance(default);
+        Check(r.Stage == stages[1] && r.Wave == stages[1].From / w.Every + 1 && r.Mobs.Any(e => e.Role == "marshal"), "a stage opens with its commander");
+        Console.WriteLine($"PASS  waves of the long fight: {body} soldiers, then {ebb}, and {stages.Length} stages");
+    }
     static void Habits()
     {
         Vector2 Open(Run r) => Enumerable.Range(0, 64).Select(i => Dir(i * MathF.Tau / 64)).First(v => Terrain.Sight(r.P, r.P + v * 10, .5f));
@@ -134,6 +156,17 @@ static class OakChecks
         var knight = b.Spawn(Ranks["livonian.knight"], b.P + way * 7); knight.Ready = 0;
         Wait(b, 3); Check(knight.Charging && knight.Wind > b.Tick, "knight announces his charge");
         Wait(b, 105); Check(knight.Struck && b.Hp < full, "charge strikes a standing hero");
+        foreach (string id in new[] { "livonian.marshal", "night.zaltys", "night.kaukas" })
+            foreach (bool aside in new[] { false, true })
+            {
+                var l = new Run(1) { WaveIndex = 26, Tick = 6000 }; l.Slots[0].Due = 99999; l.Caches.Clear(); int whole = l.Hp;
+                var chief = l.Spawn(Ranks[id], l.P + way * 4.5f); chief.Ready = 0; float most = 0;
+                for (int i = 0; i < 130 && chief.Released < 0; i++) { var was = chief.P; l.Advance(default); most = MathF.Max(most, Dist(was, chief.P)); }
+                if (aside) l.P += Run.Cross(way) * 2;
+                for (int i = 0; i < 30; i++) { var was = chief.P; l.Advance(default); most = MathF.Max(most, Dist(was, chief.P)); }
+                Check(most < .25f, $"{id} jumps {most} tiles at once");
+                if (id != "night.kaukas") Check(aside == (l.Hp == whole), id + (aside ? " strikes beside his lane" : " misses a standing hero"));
+            }
         var c = new Run(1) { WaveIndex = 26 };
         var priest = c.Spawn(Ranks["livonian.priest"], c.P + way * 9);
         Soldier[] hurt = [c.Spawn(Ranks["livonian.shield"], c.P + way * 8), c.Spawn(Ranks["livonian.levy"], c.P + way * 7), c.Spawn(Ranks["teutonic.levy"], c.P + way * 6)];
@@ -143,23 +176,17 @@ static class OakChecks
         var d = new Run(1) { WaveIndex = 26 }; var archer = d.Spawn(Ranks["teutonic.bow"], d.P + way * 4);
         Wait(d, 150); Check(Dist(archer.P, d.P) > 6.5f && d.Attacks > 0, "crossbowman takes a place at a distance and shoots");
         Check(archer.Post is { } post && Terrain.Sight(post, d.P, .3f), "crossbowman chooses open ground");
-        var n = new Run(1, 5001, longFight: true); n.WaveIndex = Array.IndexOf(n.Arrivals, 89); n.Tick = 89 * 60; n.Advance(default);
-        n.WaveIndex = n.Arrivals.Length;
-        List<Soldier> spirits = []; List<float> sides = [];
-        for (int i = 0; i < 35 * 60; i++)
+        var n = new Run(1, 5001, longFight: true); n.Slots[0].Due = 99999; List<Soldier> spirits = [];
+        foreach (int second in T.Long.Spirits)
         {
-            if (n.Mode == State.Draft) { n.Choose(0); continue; }
-            n.Safe = n.Tick + 100; n.Advance(default);
-            foreach (var e in n.Mobs.Where(e => e.D.Faction == "night" && e.Born == n.Tick)) { spirits.Add(e); sides.Add(Angle(e.P - n.P)); }
+            n.Mobs.Clear(); n.WaveIndex = Array.IndexOf(n.Arrivals, second); n.Tick = second * 60 - 1; n.Safe = n.Tick + 100; n.Advance(default);
+            spirits.AddRange(n.Mobs.Where(e => e.D.Faction == "night"));
         }
-        Check(spirits.Count == T.Night.Count(1) && spirits.Select(e => e.D.Id).Distinct().Count() == 4 && spirits.Count(e => e.Role == "wraith") == 1, "the night opens with spirits of every kind");
-        Check(spirits.Zip(spirits.Skip(1), (one, next) => next.Born - one.Born).All(gap => gap > 200), "spirits come one after another");
-        Check(sides.Zip(sides.Skip(1), (one, next) => MathF.Abs(MathF.IEEERemainder(next - one, MathF.Tau))).All(gap => gap > .8f), "spirits come from different sides");
-        Check(spirits.All(e => e.Max > 2 * e.D.Hp && e.Might > 1.2), "spirits are heavier than soldiers");
-        var later = new Run(1, 5001, longFight: true) { Tick = 600 * 60 }.Spawn(Ranks["night.wraith"], n.P);
-        Check(later.Max > spirits.First(e => e.Role == "wraith").Max, "spirits grow with the night");
+        Check(spirits.Count == T.Long.Spirits.Length && spirits.Select(e => e.D.Id).Distinct().Count() == 4 && spirits[^1].Role == "wraith", "spirits come one at a time, and every kind comes");
+        Check(spirits.All(e => e.Boss && e.Elite && e.Max > 4 * e.D.Hp && e.Might > 1.5) && spirits[3].Max > 2 * spirits[0].Max, "spirits are small bosses and grow with the night");
+        n.Damage(spirits[^1], 99999, "physical", null); n.Advance(default); Check(n.Mode == State.Draft && n.Options.Count == 3, "a spirit leaves a gift");
         Check(Enumerable.Range(1, 12).Select(amount => T.Heaps.Size("acorn", amount)).SequenceEqual([0, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3]) && T.Heaps.Size("amber", 5) == 2 && T.Heaps.Size("amber", 10) == 3, "bigger finds look bigger");
-        Console.WriteLine("PASS  shield front, standard, knight's charge, the healing circle, crossbowman's place and spirits from all sides");
+        Console.WriteLine("PASS  shield front, standard, knight's charge, the healing circle, crossbowman's place and spirits as small bosses");
     }
     static void Training()
     {
@@ -179,6 +206,66 @@ static class OakChecks
         Check(mended.HealTotal - before >= 5, "healing over time");
         Check(Trained("keen", 3).Keen == 15 && Trained("speed", 1).Stats.Speed == plain.Stats.Speed + 8 && Trained("health", 1).MaxHp == plain.MaxHp + 10, "values of the upgrades");
         Console.WriteLine($"PASS  {T.Training.Length} upgrades for the hero");
+    }
+    // A weapon climbs to its peak in one run, and a marshal is worth hunting until every weapon is there (decision 88).
+    static void Rungs()
+    {
+        var w = B.Weapons; int top = w.Top;
+        Check(top > 1 && w.Rungs[^1].Peak && w.Rungs.Count(r => r.Peak) == 1, "the peak is the last level");
+        foreach (var a in B.Skills)
+        {
+            Check(w.At(a, 1) == a, a.Id + " changed at level 1"); var p = a.Peak!;
+            Check(p.Text != "" && p.Raw + p.Stagger + p.Reach + p.Radius + p.Targets + p.Push + p.Lasts > 0, a.Id + " has no peak");
+            for (int l = 2; l <= top; l++) { var x = w.At(a, l); var y = w.At(a, l - 1); Check(x != y && x.Raw >= y.Raw && x.Period <= y.Period, a.Id + " gains nothing"); }
+            var r = new Run(1) { WaveIndex = 26 }; r.Slots.Clear(); r.Slots.Add(new(a.Id));
+            while (!r.Slots[0].Full) r.Slots[0].Rise();
+            Check(Arts[a.Id] == a && r.Slots[0].Id == a.Id, "a level leaked into the next run");
+            r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 2); Play(r, 245, true, false); Check(r.Slots[0].Count > 0, a.Id + " did not cast at its peak");
+        }
+        var run = new Run(1) { WaveIndex = 26 }; int finds = 0, all = 3 + 4 * (top - 1);
+        Check(run.Wanting == 3 + top - 1, "three places and the levels of one weapon");
+        void Find() { run.Mobs.Clear(); run.Drops.Clear(); run.Safe = run.Tick + 999; run.Drops.Add(new("weapon", run.P, 1, run.Tick)); for (int i = 0; i < 40 && run.Mode == State.Fight; i++) run.Advance(default); }
+        for (Find(); run.Mode == State.Draft && finds <= all; Find())
+        {
+            finds++; Check(run.Arming, "a find is no level-up"); int held = run.Slots.Count, wanting = run.Wanting;
+            Check(run.Options.Count(o => o.Kind == "level") == (held >= 4 ? run.Options.Count : held >= w.MixFrom ? 1 : 0) && run.Options.Select(o => o.Id).Distinct().Count() == run.Options.Count, "new weapons and levels are mixed");
+            run.Choose(finds % run.Options.Count); Check(run.Wanting <= wanting + top - 2 && run.Legal(), "a find is used up");
+        }
+        Check(finds == all && run.Slots.Count == 4 && run.Slots.All(s => s.Full) && run.Wanting == 0 && run.Amber == 5, "every weapon reaches its peak, then a find gives amber");
+        Console.WriteLine($"PASS  12 weapons climb to level {top}, {finds} finds fill a run");
+    }
+    // Every support grows by one number, its price does not, and a level comes only for a support that is carried (decision 89).
+    static void Climbs()
+    {
+        foreach (var l in B.Supports)
+        {
+            Check(l.Top > 1 && l.Grows(1, 2) != l.Grows(2, l.Top) && !l.Grows(1, l.Top).Contains('{'), l.Id + " cannot grow");
+            for (int i = 2; i <= l.Top; i++) Check(l.Id == "heavy" ? l.At(i) < l.At(i - 1) : l.At(i) > l.At(i - 1), l.Id + " gains nothing");
+            // At its highest level it still works in a fight, on the first weapon that takes it.
+            var user = B.Skills.Select(a => { var t = new Run(1) { WaveIndex = 26 }; t.Slots.Clear(); t.Slots.Add(new(a.Id)); return t; }).FirstOrDefault(t => t.Fits(0, l.Id));
+            if (user == null) continue;
+            var s = user.Slots[0]; s.Links.Add(l.Id); double before = user.Power(s); s.Raised[l.Id] = l.Top;
+            Check(s.Grown(l.Id) && (l.Climb!.Damage ? user.Power(s) > before : user.Power(s) == before), l.Id + " price");
+            for (int i = 0; i < 3; i++) user.Spawn(Ranks["teutonic.master"], user.P + new Vector2(2, i - 1)); Play(user, 245, true, false); Check(s.Count > 0, l.Id + " at its highest level");
+        }
+        int offers = 0, rises = 0;
+        for (int seed = 1; seed <= 20; seed++)
+        {
+            var r = new Run(7, seed);
+            for (int k = 0; k < 24; k++)
+            {
+                r.Mobs.Clear(); r.Safe = r.Tick + 99; r.Xp = r.Need; r.Advance(default); if (r.Mode != State.Draft) break;
+                offers++; int at = r.Options.FindIndex(o => o.Kind == "rise");
+                Check(r.Options.Count == 3 && r.Options.Select(o => o.Kind + o.Id).Distinct().Count() == 3, "three different cards");
+                foreach (var o in r.Options.Where(o => o.Kind == "rise")) Check(r.Slots[o.Slot].Has(o.Id) && !r.Slots[o.Slot].Grown(o.Id), "a level for a support that is carried");
+                if (at < 0) { r.Choose(0); continue; }
+                var c = r.Options[at]; int was = r.Slots[c.Slot].Rank(c.Id); rises++; r.Choose(at); Check(r.Slots[c.Slot].Rank(c.Id) == was + 1 && r.Legal(), "the support rises");
+            }
+        }
+        Check(rises > offers / 5, $"only {rises} levels in {offers} choices");
+        var m = new Run(7); m.Slots.Add(new("spear")); m.Slots[0].Links = ["bleed"]; m.Slots[0].Raised["bleed"] = 2;
+        Check(m.MoveLink(0, 0, 1, true) && m.Slots[1].Rank("bleed") == 2 && m.Slots[0].Rank("bleed") == 1, "a moved support keeps its level");
+        Console.WriteLine($"PASS  {B.Supports.Length} supports grow, {rises} levels in {offers} choices");
     }
     static void Prices()
     {
@@ -315,7 +402,7 @@ static class OakChecks
         var (c, home) = Lit("warm"); bool cold = c.Warm; c.P = home.P; Check(!cold && c.Warm, "warm only inside the fire");
         var (d, fed) = Lit("fed"); int until = fed.Until;
         for (int i = 0; i < 10; i++) d.Damage(d.Spawn(Ranks["teutonic.levy"], fed.P), 9999, "fire", null);
-        d.Advance(default); Check(fed.Until == until + Frames(T.Hearth.FedMost), "a fed fire burns longer, up to its limit");
+        d.Advance(default); Check(fed.Until == until + Frames(Links["fed"].At(1)), "a fed fire burns longer, up to its limit");
         var n = new Run(1) { WaveIndex = 26, Tick = 6000 }; var ghost = n.Spawn(Ranks["night.vele"], n.P + Vector2.UnitX * 6); n.Slots[0].Due = 99999; n.Advance(default);
         Check(n.Night && n.Hushed, "a spirit takes the sound of the acorns"); ghost.Released = n.Tick + 1; Check(!n.Hushed, "until it has struck");
         Console.WriteLine("PASS  four supports for a fire, and silent acorns");

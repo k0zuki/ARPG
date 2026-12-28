@@ -2,6 +2,8 @@ using System.Numerics;
 using static Skuodas.Data;
 namespace Skuodas;
 public enum State { Fight, Draft, Rest, Won, Lost }
+// One blow the hero took: when, from whom, with what, how much health it cost and how much was left.
+public record Blow(int Tick, string Who, string What, int Damage, int Left);
 public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
 {
     public readonly Fighter D = kind;
@@ -19,6 +21,8 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     public int Pin, Ice, CoolIce, Slow, Confuse, Order, Wet, Shock, Burn, Bleed, Mark, Curse, Stacks, Doom, Impale, Stored, Charges, ChargeEnd, LastCharge;
     // Bad News Travels: 0 an ordinary omen, 1 one that will move on when he dies, 2 one that has moved already.
     public int News;
+    // Until when song and drum cannot stop him again.
+    public int Steady;
     // Staring Match: 0 not stared at, 1 his next attack that follows the hero will be fixed, 2 that has happened during this curse.
     public int Stare;
     // His aim does not follow the hero during this blow.
@@ -115,6 +119,8 @@ public sealed partial class Run
     public int Room, Tick, Hp, Level = 1, Amber, Kills, Hits, Peak, Spawned, WaveIndex, Dash, Safe, Wall = -60, Hurt, ArmourBreaks, Shield, ShieldUntil, Slow, SlowPct, Sick, Nightmare, Auka, FirstChoice, CastTick = -100, Primary, Chains, BestChain;
     public int Hp90, Hp180, Attacks, RescueUntil, HealTotal, LapKills, Spirits, Visitors;
     public string Weapon = "", LastSource = "";
+    // The last blows the hero took, the newest at the end. For the defeat screen.
+    public readonly List<Blow> Blows = [];
     public Soldier? Quarry;
     public const int RescueFrames = 1800;
     public float Walk, Momentum;
@@ -185,6 +191,7 @@ public sealed partial class Run
         if (Shield > 0) { int spent = Math.Min(n, Shield); Shield -= spent; n -= spent; }
         Hp = Math.Max(0, Hp - n); Safe = Tick + Frames(R.HitGrace); Hits++; Hurt = Tick + 13;
         LastSource = source.D.Id;
+        Blows.Add(new(Tick, source.D.Name, a.Name, n, Hp)); if (Blows.Count > 4) Blows.RemoveAt(0);
         Show("hurt", P, 30, text: "-" + n); Cue("hurt");
         if (Hp <= 0)
         {

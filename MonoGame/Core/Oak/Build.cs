@@ -123,6 +123,28 @@ public sealed partial class Run
         string run = element ? string.Join(", ", B.Supports.Where(l => l.Id != id && l.Group == "element").Select(l => l.Name)) : "";
         return (run == "" ? "" : "Rules out for this run: " + run + ". ") + (here == "" ? "" : (run == "" ? "Rules out on this weapon: " : "On this weapon: ") + here + ".");
     }
+    // The effect in the numbers of this weapon, for supports whose words alone are hard to follow. Empty for all others.
+    public string InNumbers(Option o)
+    {
+        if (o.Kind is not ("link" or "rise" or "swap") || o.Id is not ("darna" or "silence")) return "";
+        var s = Slots[o.Slot]; int now = s.Rank(o.Id), next = o.Kind == "rise" ? now + 1 : o.Kind == "swap" ? s.Rank(o.Old) : 1;
+        // The blow without this support, and without the one it replaces.
+        double bare = s.Skill.Raw * Power(s);
+        if (s.Has(o.Id)) bare /= Weight(o.Id, now);
+        if (o.Kind == "swap") bare /= Weight(o.Old, next);
+        double held = bare * Weight(o.Id, next); var link = Links[o.Id];
+        if (o.Id == "silence")
+        {
+            double Bank(int rank) => Round(held * (1 + link.At(rank) / 100));
+            return o.Kind == "rise" ? $"Example: the use after the silent one hits for {Bank(next)} instead of {Bank(now)}."
+                : $"Example: three uses hit for {Round(held)}, 0 and {Bank(next)} instead of {Round(bare)} each.";
+        }
+        if (!Tag(s.Id, "wave")) return "";
+        double both = Is("singer", 0) && s.Id == "song" ? 1.6 : 1 + T.Waves.Answer;
+        double Cross(int rank) => Round(held * both + s.Skill.Raw * CrossBonus * link.At(rank) / 100);
+        return o.Kind == "rise" ? $"Example: where call and answer cross, {Cross(next)} damage instead of {Cross(now)}."
+            : $"Example: call and answer hit for {Round(bare * both)}. With it {Round(held * both)}, but {Cross(next)} where they cross.";
+    }
     public bool MoveLink(int from, int index, int to, bool commit)
     {
         if (from == to || to < 0 || to >= Slots.Count) return false;

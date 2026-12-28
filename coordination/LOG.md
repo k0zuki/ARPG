@@ -2,6 +2,12 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-28 · Claude · Five changes after the test by both AIs
+
+- The director answered all five questions of [T-003](../design/ideas/T-003-comparison.md) (decisions 91 to 95): fading over warnings, no second stop at once by Sutartinė and Wake Drum, a floor for *Blood Price*, tougher night spirits, clearer cards and defeat screen.
+- **Not built, not compiled, not tested.** New rule checks are written but have not run. A build needs the director's yes.
+- **To look at in the first pictures:** whether the last blows fit on the defeat screen, whether the example fits on the cards, and whether a holy fire fades too much near a blow.
+
 ## 2026-12-28 · Claude · Both AIs have played playtest 07
 
 - Ten runs each on seed 7002, one for each hero. Claude survived 5, ChatGPT 9. ChatGPT's branch `0659-playtest-07` is merged unchanged. It touches only `design/ideas/`.

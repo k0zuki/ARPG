@@ -48,15 +48,17 @@ public sealed partial class Run
         for (int j = 0; j < n; j++) { if (e.Poison.Count >= 5) e.Poison.RemoveAt(0); e.Poison.Add(Tick + life); }
         e.Wound = c;
     }
-    void Force(Soldier e, int points)
+    // Ring: the stagger comes from a front of song or drum.
+    void Force(Soldier e, int points, bool ring = false)
     {
-        if (points == 0 || !e.Alive || e.Boss && e.Immune > Tick) return;
+        if (points == 0 || !e.Alive || e.Boss && e.Immune > Tick || ring && e.Steady > Tick) return;
         if (e.Standard > Tick) points = Round(points * Ways.BannerStagger);
         if (e.D.Faction == "night") points = Round(points * T.Night.Stagger);
         e.Stagger += points; e.LastForce = Tick;
         if (e.Stagger < 100) return;
         e.Stagger = 0; e.Wind = 0; e.Stunned = Tick + (e.Boss ? 120 : N("11") ? 84 : 72);
         if (e.Boss) e.Immune = e.Stunned + 240;
+        if (ring) e.Steady = e.Stunned + Frames(T.Waves.Steady);
         Show("shatter", e.P, 22);
     }
     void Pin(Soldier e, int length) { if (e.Boss) Force(e, 25); else e.Pin = Math.Max(e.Pin, Tick + length); }
@@ -194,7 +196,7 @@ public sealed partial class Run
             if (c.Has("echo")) Later(15, () => { Show("copy", at, 15, end: n.P); Damage(n, power * c.Of("echo") / 100, "physical", c); });
         }
     }
-    void Hit(Soldier e, Cast c, double mult = 1, bool primary = true, bool repeat = false, bool slam = false, double force = 1)
+    void Hit(Soldier e, Cast c, double mult = 1, bool primary = true, bool repeat = false, bool slam = false, double force = 1, bool ring = false)
     {
         if (!e.Alive) return;
         string k = c.Id; var s = c.Slot.Skill; bool has(string id) => c.Has(id);
@@ -268,7 +270,7 @@ public sealed partial class Run
         if (raw > 0) Disturb(e);
         int points = (slam ? 45 : s.Stagger) + (melee ? (Is("smith") ? 15 : 0) + (N("10") ? 10 : 0) : 0) + (has("heavy") && !repeat ? 60 : 0) + (impact && N("13") ? 30 : 0) + (N("19") && melee && e.Wet > Tick ? 50 : 0);
         if (primary && (points >= Heavy || c.Crit || k == "bow" && raw >= e.Max * .3)) Reel(e, c, type == "physical");
-        Force(e, Round(points * force * (repeat ? mult : 1) * (c.Primed && !Is("rider", 1) ? 2 : 1)));
+        Force(e, Round(points * force * (repeat ? mult : 1) * (c.Primed && !Is("rider", 1) ? 2 : 1)), ring);
         if (primary && melee)
         {
             float shove = k != "fork" && s.Push > 0 || k == "fork" && !first ? s.Push : c.Primed && Is("rider", 1) ? 4 : 0;

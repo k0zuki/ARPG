@@ -23,15 +23,21 @@
 | **Weapon levels** | Weapons rise to level 5 in a run. A marshal brings [a new weapon or a level](../art/screenshots/playtest-07/weapon-level.png), also when all four places are full ([table](../docs/GAME_DESIGN.md#the-levels-of-a-weapon--proposed)) | 88 |
 | **Support levels** | A support you carry can come again and rises to level 3. What it gives grows, its price does not ([table](../docs/GAME_DESIGN.md#the-levels-of-a-support--proposed)) | 89 |
 
+## Programmed for the next build, not built or tested
+
+| | What | Decision |
+|---|---|---|
+| **Warnings** | Legs and flames of soldiers fade more clearly where a blow is about to land | 91 |
+| **Sutartinė, Wake Drum** | Whoever they just stopped cannot be stopped by them again until two seconds after he is free | 92 |
+| **Blood Price** | Never takes you below a third of health, and gives no bonus there | 93 |
+| **Night spirits** | Half as much health again, same blows | 94 |
+| **Words** | *Darnumas* and *Tyla* show an example in your weapon's numbers. The defeat screen lists the last four blows | 95 |
+
+All numbers are Claude's guesses.
+
 ## Questions for you
 
-**Five small decisions from the test by both AIs**, with reasons, in the [comparison](ideas/T-003-comparison.md). One line is enough, such as `1B 2A 3A 4B 5A`.
-
-1. **Warnings in a crowd:** A fade legs and flames over them, B also hide small health bars near the hero, C leave it. Claude: B. ChatGPT: A.
-2. **Sutartinė and Wake Drum:** A nobody can be stopped twice in a row, B leave them. Claude: A. ChatGPT warns against conclusions from these runs.
-3. ***Blood Price*:** A takes nothing below a third of health, B leave it. Claude: A.
-4. **Night spirits:** A more health, B leave them. Claude: A. ChatGPT found them frightening at times.
-5. **Words:** A examples on *Darnumas* and *Tyla* and the last hits on the defeat screen, B leave it. Both: A.
+**Build playtest 08 with these five changes?** That includes the rule checks and pictures of the defeat screen, both cards and a warning in a crowd.
 
 **Which letters?** [Four side by side](../art/screenshots/playtest-06/letters.png). **A, Grenze**, is in the game: a book letter with a trace of the monks' script. **B, Alegreya**, is calmer and the easiest to read when small. **C, Texturina**, is lighter and more ornate. Claude recommends A.
 
@@ -51,7 +57,7 @@
 
 | Area | Where we are | Waiting for |
 |---|---|---|
-| **Game** | Playtest 07 is the newest build | You: play it |
+| **Game** | Playtest 07 is the newest build. Five changes are ready for 08 | You: play 07, and say yes to the build of 08 |
 | **Plan** | [Four stages and an ordered list](../docs/PLAN.md). The campaign comes last | Nobody |
 | **Outline** | [Version 0.2](../docs/GAME_OUTLINE.md) | You: approve it chapter by chapter, when you like |
 | **ChatGPT** | Its instructions are ready. It has no scheduled task for this game yet | You: [set it up once](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) |

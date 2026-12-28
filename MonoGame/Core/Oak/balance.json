@@ -192,8 +192,8 @@
     "night": {
       "every": 10,
       "quietSeconds": 9,
-      "hp": 3,
-      "hpPerMinute": 1.4,
+      "hp": 4.5,
+      "hpPerMinute": 2.1,
       "hit": 1.6,
       "hitPerMinute": 0.06,
       "stagger": 0.35,
@@ -212,7 +212,12 @@
       "support": 0.5,
       "fullTargets": 3,
       "loss": 0.12,
-      "least": 0.2
+      "least": 0.2,
+      "steady": 2
+    },
+    "blood": {
+      "price": 3,
+      "floor": 33.3
     },
     "long": {
       "duration": 900,
@@ -2374,7 +2379,7 @@
       "needs": [],
       "gives": [],
       "effect": "Gain 40% hit damage when paid.",
-      "cost": "Spend 3% maximum HP on cast. At or below cost skip both cost and bonus.",
+      "cost": "Spend 3% maximum HP on cast. It never takes you below a third of your health, and gives no bonus there.",
       "group": "",
       "family": "Debt",
       "climb": {"at": [40, 55, 70], "text": "Gains {1}% hit damage when paid instead of {0}%."}

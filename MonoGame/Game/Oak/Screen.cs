@@ -114,7 +114,8 @@ public sealed partial class CrossingGame
             Text(o.Name, x + 67, r.Y + 83, Width(o.Name, 3) > 240 ? 2 : 3, Paper);
             Box(x, r.Y + 126, r.Width - 50, 1, Bronze);
             Wrap(o.Detail, x, r.Y + 157, 316, 1, Paper, 24);
-            if (o.Excludes != "") Wrap(o.Excludes, x, r.Y + 294, 318, 0, Warn, 17);
+            string example = s.InNumbers(o); if (example != "") Wrap(example, x, r.Y + 294, 318, 0, Green, 17);
+            if (o.Excludes != "") Wrap(o.Excludes, x, r.Y + (example == "" ? 294 : 332), 318, 0, Warn, 17);
             Wrap(o.Cost, x, r.Y + (o.Kind == "weapon" ? 278 : 254), 318, 0, Gold, 19);
         }
         if (s.Trading) Text($"His toll is {T.Ferry.Price} amber.   You have {s.Amber}.", 640, 602, 2, Gold, 1);
@@ -164,6 +165,8 @@ public sealed partial class CrossingGame
         Box(0, 0, 1280, 720, Ink * .85f);
         bool rest = s.Mode == State.Rest, lost = s.Mode == State.Lost, picture = Lamented(s);
         int cx = EndCentre(s); string gap = picture ? "   ·   " : "     ·     ";
+        // A defeat also shows the last blows. Everything else moves together for them.
+        bool blows = lost && s.Blows.Count > 0; int Row(int plain, int tight) => blows ? tight : plain;
         if (picture)
         {
             var r = new Rectangle(64, 172, 540, 360);
@@ -171,13 +174,23 @@ public sealed partial class CrossingGame
             Text("“Same bank?”", r.Center.X, 566, 2, Sand, 1);
         }
         Label(Upper(s.Stage.Name) + "   /   " + Clock(s.Tick) + "   /   SEED " + s.Seed, cx, 113, Gold, 1);
-        Text(lost ? "The river takes its due" : rest ? "A moment by the fire" : "The ferryman calls", cx, 187, 4, Paper, 1);
-        Rule(cx - 280, 248, 560);
-        Text(lost ? s.Result : rest ? "Next   /   " + T.Phases[s.Room + 1].Name : s.Hero.Name + " survived the crossing", cx, 295, 3, lost ? Warn : Green, 1);
-        Wrap(lost ? s.Source : rest ? "Carry your build forward. Recover 30% of max HP and gain 12% of base weapon power." : "The boatman counts his passengers twice. For once, the numbers agree.", cx, 351, picture ? 570 : 664, 2, Sand, 28, 1);
-        Label($"Level {s.Level}    /    {s.Kills} slain    /    {s.Hits} hits taken    /    {s.ArmourBreaks} breaks", cx, 455, Paper, 1);
-        Text(string.Join(gap, $"{s.Collected} XP collected", $"{s.Amber} amber left", $"{s.Broken} caches broken", $"{s.Leached} HP stolen"), cx, 481, 0, Fog, 1);
-        Text(s.Showcase ? "Build trial    ·    No amber for the grove" : rest ? "The road continues." : FormattableString.Invariant($"+{earned:N0} amber for the grove    ·    {memory.Amber:N0} in all"), cx, 507, 1, Gold, 1);
+        Text(lost ? "The river takes its due" : rest ? "A moment by the fire" : "The ferryman calls", cx, Row(187, 163), 4, Paper, 1);
+        Rule(cx - 280, Row(248, 209), 560);
+        Text(lost ? s.Result : rest ? "Next   /   " + T.Phases[s.Room + 1].Name : s.Hero.Name + " survived the crossing", cx, Row(295, 245), 3, lost ? Warn : Green, 1);
+        Wrap(lost ? s.Source : rest ? "Carry your build forward. Recover 30% of max HP and gain 12% of base weapon power." : "The boatman counts his passengers twice. For once, the numbers agree.", cx, Row(351, 286), picture ? 570 : 664, 2, Sand, Row(28, 25), 1);
+        if (blows)
+        {
+            Label("The last blows", cx, 375, Gold, 1);
+            for (int j = 0; j < s.Blows.Count; j++)
+            {
+                var b = s.Blows[j]; int y = 398 + j * 20;
+                Text(Clock(b.Tick), cx - 280, y, 0, Fog); Text(b.Who + "   /   " + b.What, cx - 226, y, 0, Paper);
+                Text("-" + b.Damage, cx + 190, y, 0, Warn, 2); Text(b.Left + " HP left", cx + 280, y, 0, Sand, 2);
+            }
+        }
+        Label($"Level {s.Level}    /    {s.Kills} slain    /    {s.Hits} hits taken    /    {s.ArmourBreaks} breaks", cx, Row(455, 487), Paper, 1);
+        Text(string.Join(gap, $"{s.Collected} XP collected", $"{s.Amber} amber left", $"{s.Broken} caches broken", $"{s.Leached} HP stolen"), cx, Row(481, 507), 0, Fog, 1);
+        Text(s.Showcase ? "Build trial    ·    No amber for the grove" : rest ? "The road continues." : FormattableString.Invariant($"+{earned:N0} amber for the grove    ·    {memory.Amber:N0} in all"), cx, Row(507, 527), 1, Gold, 1);
         if (rest) Button(new(444, 546, 392, 59), "ENTER    CONTINUE", true);
         else { Button(EndButton(s, 0), "R    RETRY SEED", true); Button(EndButton(s, 1), "ENTER    NEW SEED", true); }
         Label(rest ? "Tab   Return to heroes" : "Tab    Heroes", cx, 650, Sand, 1);

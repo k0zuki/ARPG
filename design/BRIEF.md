@@ -33,11 +33,9 @@
 | **Night spirits** | Half as much health again, same blows | 94 |
 | **Words** | *Darnumas* and *Tyla* show an example in your weapon's numbers. The defeat screen lists the last four blows | 95 |
 
-All numbers are Claude's guesses.
+All numbers are Claude's guesses. The director chose to **wait** with the build, so more feedback can still go into it.
 
 ## Questions for you
-
-**Build playtest 08 with these five changes?** That includes the rule checks and pictures of the defeat screen, both cards and a warning in a crowd.
 
 **Which letters?** [Four side by side](../art/screenshots/playtest-06/letters.png). **A, Grenze**, is in the game: a book letter with a trace of the monks' script. **B, Alegreya**, is calmer and the easiest to read when small. **C, Texturina**, is lighter and more ornate. Claude recommends A.
 
@@ -57,7 +55,7 @@ All numbers are Claude's guesses.
 
 | Area | Where we are | Waiting for |
 |---|---|---|
-| **Game** | Playtest 07 is the newest build. Five changes are ready for 08 | You: play 07, and say yes to the build of 08 |
+| **Game** | Playtest 07 is the newest build. Five changes are ready for 08 | You: play 07, and say when to build 08 |
 | **Plan** | [Four stages and an ordered list](../docs/PLAN.md). The campaign comes last | Nobody |
 | **Outline** | [Version 0.2](../docs/GAME_OUTLINE.md) | You: approve it chapter by chapter, when you like |
 | **ChatGPT** | Its instructions are ready. It has no scheduled task for this game yet | You: [set it up once](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) |

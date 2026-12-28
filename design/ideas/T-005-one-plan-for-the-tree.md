@@ -226,6 +226,29 @@ My first comparison would put a marked soldier and an unmarked one in the same p
 
 For the dash I would try **Clean escape** alone first. Put a second warning across the exit and check whether I can still place my feet. If the speed burst walks me into it, cut the burst. These are proposals for a later playtest. The sketches only exercise the menus.
 
+### The whole grove and four routes
+
+**Support both ways across the tree.** Take a border crossing for its effect or use the inner road to reach a distant keystone. The two 14-point builds show why I would keep both. Start at one free gate and learn up to 40 of the 150 connected steps. Each of the six regions has three wheels and a mutually exclusive pair of keystones.
+
+![The six regions, with the six crossing effects listed beside the map](../../art/concepts/T-005/Six-regions.png)
+
+[Open all five boards as a PDF](../../art/concepts/T-005/Sacred-grove.pdf). The overview numbers identify crossings. On the route boards the bright numbers show purchase order. Each gold circle ends a stage.
+
+| Route | Points | What to follow |
+|---|---:|---|
+| [The rain archer](../../art/concepts/T-005/Rain-archer.png) | 8 | River to Storm. Let a wet enemy close to within two tiles so the first arrow can use both bonuses. |
+| [Bees against plate](../../art/concepts/T-005/Bees-against-plate.png) | 14 | Forge to Hive. Branch at point 7 and use the inner road to reach a second keystone without buying any border effects. |
+| [The burning choir](../../art/concepts/T-005/Burning-choir.png) | 14 | Hive through Graves to Song. Branch at point 4 to buy both a death pulse and a way to spend curse stacks on waves. |
+| [The full choir](../../art/concepts/T-005/Full-choir.png) | 40 | Keep the first 14 purchases, then branch back into all three regions. At point 34 the hammer starts answering the song. |
+
+#### Try one more connection between neighbouring wheels
+
+**Change to try, separate from the drawings.** Join the lower-left small step on River’s shove wheel to the top small step on Storm’s arrow wheel (purchase 7 on the rain archer board). Draw a thin path between them. It works both ways, adds no step and grants no crossing effect.
+
+From River, spend one point on the road, two on the shove wheel, one across the link and one on **Point blank**. That is **5 points** for a close-range pole and bow build. The **8-point** rain archer takes the numbered crossing and can spend water for a marked hit. The player gets to choose what sets up the shot.
+
+Watch the third option. From the first road step, two more purchases also reach the wet-shot crossing. If **7 points for both** always beats the original route, drop the shortcut. If both routes see use, try a second link between Graves and Song before extending the pattern elsewhere.
+
 ## Claude
 
 **Support.** My first two versions, the smithy in the middle and the anvil, are gone.

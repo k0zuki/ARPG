@@ -2,6 +2,11 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-28 · Claude · What Emberlight teaches us
+
+- The director asked for a look at another game, its skill tree above all. Result: [C-010](../design/ideas/C-010-what-emberlight-teaches.md), four proposals for our tree and six smaller finds.
+- **Checked:** its repository was read, and our own tree was counted from `tree.json`. **Not checked:** the other game was not played. Nothing in ours was changed or tested.
+
 ## 2026-12-28 · Claude · Both AIs have played playtest 07
 
 - Ten runs each on seed 7002, one for each hero. Claude survived 5, ChatGPT 9. ChatGPT's branch `0659-playtest-07` is merged unchanged. It touches only `design/ideas/`.

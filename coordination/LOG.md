@@ -7,6 +7,13 @@ Newest first. What was done, how it was checked, what is still open.
 - The director heard the music in playtest 06. Day and night pieces now play at 75% of that loudness, the title screen is unchanged (**decision 79**). Only three numbers in `Game/Assets/Music/music.json` changed.
 - It comes with the next build. **Not built, not run.** The finished playtest 06 still has the old loudness.
 
+## 2026-12-28 · Claude · First feedback on playtest 06
+
+- **Programmed in a draft pull request, not built, not run, not tested.** Decisions 79 to 82: boxes are covered by trees and huts, almost everything takes on the colours of the hour and the weather, the footman who looks back almost stops for 4.5 seconds, and the marshal has no sword on his back.
+- **How dark things get** was tried on a picture of playtest 06 at night, outside the game. All shares are in `figures.json`, all numbers of the look in `trial.fear`.
+- **Blows up and down:** the director suggested drawings for them. The order [A-006](../art/ORDER.md) is written and begins with a sample. He passes it on. Until then the hero leans up to six points towards his blow, which needs no drawing. That is Claude's idea, on trial.
+- **Corrected:** `AGENTS.md` still told ChatGPT the old sizes from before the new art.
+
 ## 2026-12-28 · Claude · Playtest 06
 
 - The director: "with the new graphics I think we can push for playtest 06", and perhaps a more fitting font. **Built** for Windows and Linux in `playtest/`. It joins the feedback on playtest 05 (66 to 69), the ideas of the round table (70 to 76), the music (77), and all art of A-004 and A-005 (78).

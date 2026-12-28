@@ -110,7 +110,7 @@ public sealed partial class CrossingGame
             else if (d.Kind == "bread") { Glow(pos - new Vec(0, 4), 9, Gold * .29f); if (Sheet("Finds/bread") == null) FindIcon(2, pos); }
             else Heap(d.Kind, T.Heaps.Size(d.Kind, d.Amount), pos);
         }
-        if (s.RakeUntil > s.Tick)
+        if (s.RakeUntil > s.Tick && !Drawn("velnias-rake"))
         {
             float t = 1 - (s.RakeUntil - s.Tick) / (float)Frames(T.Rake.Seconds);
             float swing = t * 5;

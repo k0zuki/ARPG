@@ -28,9 +28,9 @@
 | **Boxes** | Trees and huts cover them | 80 |
 | **Night and weather** | Almost everything takes on their colours. Boxes most, soldiers less, acorns, amber and the hero least. Warnings stay bright | 81 |
 | **Marshal** | No sword on his back | 82 |
-| **Trial** | The hero leans towards his blow, also up and down | |
-
-**New from ChatGPT, merged and checked as pictures:** [blows in eight directions](../art/screenshots/A-006/eight-directions.png) for all ten heroes and all four melee weapons, a new Aukuras fire that also burns in the middle, new arrows, and a drawn rake. They are meant for playtest 07.
+| **Blows** | [Eight directions](../art/screenshots/A-006/eight-directions.png) instead of two, for all ten heroes and all four melee weapons. The hero already turns while raising the weapon | 90 |
+| **Holy fire** | Burns in the middle too. It fades when a blow is about to land in it, so that the thorns stay visible. Puddles fade the same way | |
+| **Bow and rake** | New arrows that leave from the height of the bow. Velnias' rake is a drawing now | |
 
 ## Question for you
 

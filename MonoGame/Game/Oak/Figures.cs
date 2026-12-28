@@ -17,7 +17,8 @@ public sealed partial class CrossingGame
     record Spot(int Bar, int Intent, int[]? Crown = null, int[]? Mouth = null, int[][]? Fallen = null);
     record SignalCell(int[] Tile, int[] Anchor);
     // Air: how much of the night and the weather each kind of thing takes on, from 0 to 1. The ground takes all of it. Warnings and effects are missing here: they stay bright.
-    record FigureBook(float Stride, int[] Idle, Beat Still, Beat Moving, Dictionary<string, float> Air, Dictionary<string, Swing> Actions, Dictionary<string, Spot> Foes, Dictionary<string, SignalCell> Signals, Dictionary<string, Strip> Effects);
+    // Turn: from how many degrees above or below the horizontal the hero strikes on the diagonal, and from how many straight up or down.
+    record FigureBook(float Stride, int[] Idle, Beat Still, Beat Moving, float[] Turn, Dictionary<string, float> Air, Dictionary<string, Swing> Actions, Dictionary<string, Spot> Foes, Dictionary<string, SignalCell> Signals, Dictionary<string, Strip> Effects);
     FigureBook figures = null!;
     readonly HashSet<string> missing = [];
     const int CellWidth = 160, CellHeight = 112, FootX = 64, FootY = 96;
@@ -66,22 +67,45 @@ public sealed partial class CrossingGame
     }
     int Step(float walked) => 4 + (int)(walked / figures.Stride * 8) % 8;
 
-    // The starting weapon always shows its swing. Another weapon shows its own only while the starting weapon rests.
-    int HeroPose(Run s, out bool left)
+    // The rows of a .hammer, .sweep, .spear or .fork sheet. Its cells are taller than the others, because the weapon reaches farther up and down.
+    enum Way { Up, UpSide, DownSide, Down, Side }
+    const int TallCell = 144, TallFoot = 112;
+    Way Turned(Vec aim)
     {
-        left = s.Left;
+        float steep = MathF.Atan2(Math.Abs(aim.Y), Math.Abs(aim.X)) * 180 / MathF.PI; bool up = aim.Y < 0;
+        return steep < figures.Turn[0] ? Way.Side : steep < figures.Turn[1] ? up ? Way.UpSide : Way.DownSide : up ? Way.Up : Way.Down;
+    }
+    // The hero with a melee weapon, struck in one of eight directions. False when the blow goes to the side or the sheet is missing.
+    bool Blow(string hero, string weapon, Way way, int pose, Vec feet, bool left, Color tint)
+    {
+        if (way == Way.Side || Sheet($"Figures/{hero}.{weapon}") is not { } sheet) return false;
+        batch.Draw(sheet, P(feet), new Rectangle(pose * CellWidth, (int)way * TallCell, CellWidth, TallCell), tint, 0,
+            new Vector2(left ? CellWidth - FootX : FootX, TallFoot), 1, left ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
+        return true;
+    }
+
+    // The starting weapon always shows its swing. Another weapon shows its own only while the starting weapon rests.
+    int HeroPose(Run s, out bool left, out string weapon, out Way way)
+    {
+        left = s.Left; weapon = ""; way = Way.Side;
         var beat = s.Moving ? figures.Moving : figures.Still;
         var own = s.Slots.FirstOrDefault(a => a.Id == s.Hero.Starter) ?? s.Slots[0];
         foreach (var a in s.Slots.OrderByDescending(a => a == own ? int.MaxValue : a.Cast))
         {
             if (!figures.Actions.TryGetValue(a.Id, out var act)) continue;
-            int age = s.Tick - a.Cast;
+            int age = s.Tick - a.Cast; bool melee = a.Id is "hammer" or "sweep" or "spear" or "fork";
             if (age < beat.After)
             {
                 if (Math.Abs(a.Aim.X) > .1f) left = a.Aim.X < 0;
+                if (melee) { weapon = a.Id; way = Turned(a.Aim); }
                 return act.First + act.After[age * act.After.Length / beat.After];
             }
-            if (a == own && s.Poised(a, beat.Lead)) return act.First + act.Before[(beat.Lead - (a.Due - s.Tick)) * act.Before.Length / beat.Lead];
+            if (a == own && s.Poised(a, beat.Lead))
+            {
+                // The turn towards the enemy belongs to the raising of the weapon.
+                if (melee && s.Aiming(a) is { } aim) { if (Math.Abs(aim.X) > .1f) left = aim.X < 0; weapon = a.Id; way = Turned(aim); }
+                return act.First + act.Before[(beat.Lead - (a.Due - s.Tick)) * act.Before.Length / beat.Lead];
+            }
         }
         return s.Moving ? Step(s.Walk) : Rest(s.Tick);
     }
@@ -200,7 +224,7 @@ public sealed partial class CrossingGame
     void Foes(Run s)
     {
         var visible = Visible(s);
-        Threats(s, visible); Hazards(s);
+        Hazards(s);
         foreach (var e in visible) WarningSignal(s, e);
         DrawnFinds(s);
         Among(s, visible);
@@ -252,23 +276,16 @@ public sealed partial class CrossingGame
         batch.Begin(blendState: SetAlpha); batch.Draw(pixel, area, Color.White); batch.End();
         Begin();
     }
-    // The figures only face left and right. With a melee weapon the hero also leans a little towards the blow, up and down as well.
-    Vec Lunge(Run s)
-    {
-        if (s.Mode != State.Fight) return Vec.Zero;
-        int time = (s.Moving ? figures.Moving : figures.Still).After; Slot? last = null;
-        foreach (var a in s.Slots) if (a.Id is "hammer" or "sweep" or "spear" or "fork" && s.Tick - a.Cast < time && (last == null || a.Cast > last.Cast)) last = a;
-        if (last == null) return Vec.Zero;
-        var way = last.Aim * (6 * Sin(MathF.PI * (s.Tick - last.Cast) / time)); return new(MathF.Round(way.X), MathF.Round(way.Y));
-    }
     void Hero(Run s)
     {
         var q = Feet(s.P); int age = s.Tick - rescued;
         if (age >= 0 && age < RescueTicks)
             Cell("patron.giltine", Attack + age * 5 / RescueTicks, q + new Vec(rescueLeft ? 76 : -76, -8), rescueLeft, Color.White * Math.Clamp((RescueTicks - age) / 16f, 0, 1));
-        int pose = HeroPose(s, out bool left);
+        int pose = HeroPose(s, out bool left, out string weapon, out var way);
         var hurt = HeroShaken(s, pose);
-        Cell(hurt == null ? s.Hero.Id : s.Hero.Id + ".hurt", hurt ?? pose, q + Lunge(s), left, s.Safe > s.Tick && s.Tick % 8 < 3 ? Ice : Dimmed(s, "hero"));
+        var tint = s.Safe > s.Tick && s.Tick % 8 < 3 ? Ice : Dimmed(s, "hero");
+        if (hurt != null || weapon == "" || !Blow(s.Hero.Id, weapon, way, pose - figures.Actions[weapon].First, q, left, tint))
+            Cell(hurt == null ? s.Hero.Id : s.Hero.Id + ".hurt", hurt ?? pose, q, left, tint);
         // The hero is covered far less than the enemies. One must never lose sight of him.
         var body = Body(s.P * 32); body.Offset(-2 * (int)scroll.X, -2 * (int)scroll.Y);
         Veil(s, nearby.Where(p => p.Box.Height >= 64 && Before(p, s.P * 32)).ToList(), .3f, body);

@@ -26,21 +26,34 @@ public sealed partial class Run
     // Only for the pictures: will this weapon strike within so many ticks if nothing changes? The hero then raises it in time.
     public bool Poised(Slot s, int ticks) => s.Due > Tick && s.Due - Tick <= ticks && !(Tag(s.Id, "minion") && Colony(s) >= BeeCap(s))
         && Closest(P, Range(s) + .3f, z => Terrain.Sight(P, z.P)) != null;
+    // Where this weapon would strike now. The hero turns that way while raising it. Null when nobody is in reach.
+    public Vector2? Aiming(Slot s) => Target(s) is { } to ? Toward(s, to) : null;
+    Soldier? Target(Slot s)
+    {
+        string k = s.Id; float range = Range(s);
+        var nearest = Closest(P, range + .3f, z => Terrain.Sight(P, z.P));
+        if (nearest == null) return null;
+        if (Fact(k, "seeks") || s.Has("homing")) nearest = Closest(P, range, z => z.Mark > Tick && Terrain.Sight(P, z.P)) ?? nearest;
+        if (k is "eye" or "omen") nearest = Near(P, range + .3f).Where(z => Terrain.Sight(P, z.P)).MaxBy(z => z.Hp) ?? nearest;
+        if (k is "altar" or "jar" or "sweep") nearest = Near(P, range + .3f).Where(z => Terrain.Sight(P, z.P)).MaxBy(z => Near(z.P, 2.7f).Count()) ?? nearest;
+        return nearest;
+    }
+    Vector2 Toward(Slot s, Soldier target)
+    {
+        float range = Range(s);
+        return s.Id == "spear" && Moving && Near(P, range).Any(z => Segment(z.P, P, P + Face * range) < .68f) ? Face : Unit(target.P - P);
+    }
     void Use(Slot s)
     {
         string k = s.Id; float w = Width(s), range = Range(s);
         bool has(string link) => s.Has(link);
         bool melee = Tag(k, "melee"), impact = Tag(k, "impact"), wave = Tag(k, "wave"), minion = Tag(k, "minion");
         if (minion && Colony(s) >= BeeCap(s)) { s.Due = Tick + 10; return; }
-        var nearest = Closest(P, range + .3f, z => Terrain.Sight(P, z.P));
+        var nearest = Target(s);
         if (nearest == null) { s.Due = Tick + 4; return; }
-        if (Fact(k, "seeks") || has("homing")) nearest = Closest(P, range, z => z.Mark > Tick && Terrain.Sight(P, z.P)) ?? nearest;
-        if (k is "eye" or "omen") nearest = Near(P, range + .3f).Where(z => Terrain.Sight(P, z.P)).MaxBy(z => z.Hp) ?? nearest;
-        if (k is "altar" or "jar" or "sweep") nearest = Near(P, range + .3f).Where(z => Terrain.Sight(P, z.P)).MaxBy(z => Near(z.P, 2.7f).Count()) ?? nearest;
         Primary++; s.Count++; CastTick = Tick; Weapon = k;
         s.Due = Tick + Frames(Interval(s));
-        var origin = P; var focus = nearest.P; var dir = Unit(focus - P);
-        if (k == "spear" && Moving && Near(P, range).Any(z => Segment(z.P, P, P + Face * range) < .68f)) dir = Face;
+        var origin = P; var focus = nearest.P; var dir = Toward(s, nearest);
         CastDir = s.Aim = dir; s.Cast = Tick;
         if (Math.Abs(dir.X) > .1) Left = dir.X < 0;
         var c = new Cast(s, ++castId, P, Power(s));

@@ -8,6 +8,7 @@ Newest first. What was done, how it was checked, what is still open.
 - **The vertical blows were not in the order.** ChatGPT's manifest says that the director approved them for the next playtest. The same goes for the fire, the arrows and the rake.
 - **Found:** the new fire swallows the copper warnings unless it fades near a coming blow. Three small points about the blows are for later. All of it is in [`art/ORDER.md`](../art/ORDER.md).
 - Looked at as pictures only. Nothing built, nothing tested.
+- **Put into the code of the next build, also not built and not tested:** all five deliveries. Blows change to the diagonal above 25 degrees and to straight up or down above 68 (`turn` in `figures.json`). The rules only gained a question the picture may ask: where would this weapon strike now? The lean towards the blow, Claude's own trial, is gone, because the drawings do it better.
 
 ## 2026-12-28 · Claude · Quieter music in the fight
 
@@ -18,7 +19,7 @@ Newest first. What was done, how it was checked, what is still open.
 
 - **Programmed in a draft pull request, not built, not run, not tested.** Decisions 80, 81, 82 and 86: boxes are covered by trees and huts, almost everything takes on the colours of the hour and the weather, the footman who looks back almost stops for 4.5 seconds, and the marshal has no sword on his back.
 - **How dark things get** was tried on a picture of playtest 06 at night, outside the game. All shares are in `figures.json`, all numbers of the look in `trial.fear`.
-- **Blows in more directions:** the director suggested drawings for them, and chose diagonals instead of straight up and down. Two new drawings, mirrored, make six directions with today's side view. The order [A-006](../art/ORDER.md) is written and begins with a sample. He passes it on. Until then the hero leans up to six points towards his blow, which needs no drawing. That is Claude's idea, on trial.
+- **Blows in more directions:** the director suggested drawings for them, and chose diagonals instead of straight up and down. Two new drawings, mirrored, make six directions with today's side view. The order [A-006](../art/ORDER.md) is written and begins with a sample. He passes it on.
 - **Corrected:** `AGENTS.md` still told ChatGPT the old sizes from before the new art.
 
 ## 2026-12-28 · Claude · Playtest 06

@@ -878,6 +878,16 @@ That he slows down and looks for longer is APPROVED (86). The numbers are in `tr
 | PROPOSED | How long | 4.5 s, or until he strikes. In playtest 06 it was 1.8 s |
 | PROPOSED | Walking speed meanwhile | 10%. In playtest 06 it was 100% |
 
+### Blows in eight directions · PROPOSED
+
+That there are eight is APPROVED for the next playtest (90). The angles are `turn` in `figures.json`, measured from the horizontal. The blow itself has always followed the exact angle.
+
+| Status | Drawing | Angle |
+|---|---|---|
+| PROPOSED | To the side | Below 25° |
+| PROPOSED | On the diagonal | 25° to 68° |
+| PROPOSED | Straight up or down | Above 68° |
+
 ### Night and weather on the things in the forest · PROPOSED
 
 That they darken with the hour and the weather is APPROVED (81). The shares are in `air` in `figures.json`. The ground takes 100%.

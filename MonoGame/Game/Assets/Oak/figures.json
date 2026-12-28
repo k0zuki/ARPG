@@ -3,6 +3,7 @@
  "idle": [29, 14, 21, 7],
  "still": {"lead": 12, "after": 22},
  "moving": {"lead": 6, "after": 14},
+ "turn": [25, 68],
  "air": {"box": 0.9, "enemy": 0.6, "spirit": 0.35, "hero": 0.3, "find": 0.35, "dust": 0.6},
  "actions": {
   "hammer": {"first": 12, "before": [0, 1, 2], "after": [3, 3, 4]},
@@ -140,6 +141,7 @@
   "stun": {"tile": [48, 24], "anchor": [24, 12], "frames": 4, "ticks": 30, "loop": true},
   "sweep": {"tile": [176, 288], "anchor": [24, 144], "frames": 8, "ticks": 32, "loop": false},
   "tithe": {"tile": [192, 192], "anchor": [96, 96], "frames": 7, "ticks": 25, "loop": false},
+  "velnias-rake": {"tile": [112, 80], "anchor": [90, 40], "frames": 1, "ticks": 60, "loop": false},
   "wax": {"tile": [176, 176], "anchor": [88, 88], "frames": 7, "ticks": 25, "loop": false},
   "wet": {"tile": [224, 224], "anchor": [112, 112], "frames": 8, "ticks": 60, "loop": true}
  }

@@ -72,4 +72,48 @@ The director wants you in this brainstorm, not only as the one who draws. Short 
 
 **ChatGPT:**
 
+### 1 · The nine
+
+| Weapon | Vote | Why |
+|---|---|---|
+| 1 · Iron Wolf | **Keep** | Let him circle the shields alone, then plant his forepaws facing my last direction of travel before the howl so I can aim the pack. |
+| 2 · Morė | **Keep A** | The mask tells me exactly where the soldiers will gather while I still have time to slip past them. |
+| 3 · The Cuckoo | **Keep** | Moving the same soldier under two calls turns a countdown into a shot I can line up on foot. |
+| 4 · Bear Spear | **Change** | This still looks like Spear Thrust, so I’d use **the Aurochs** for this pair and line up a charge that carries a soldier on its horns until a trunk pins him or open ground lets him tumble free. |
+| 5 · Black Ferry | **Keep** | I can turn across a pursuit and have an empty boat take the whole rank away, leaving a ford between us. |
+| 6 · Midsummer Wheel | **Keep** | Spending my escape dash to set the wheel rolling again gives me a reason to run towards danger. |
+| 7 · The Procession | **Change** | Let the oldest mourner raise a hand in answer to mine, then have every shade strike on the beat, so I can see the song coming and still have to dodge. |
+| 8 · Mead Barrel | **Change** | A bursting cask over a puddle still reads as Rain Jar, so roll out a travelling feast on a trestle table where the first two ordinary soldiers sit opposite each other and start a fight. |
+| 9 · Fisher’s Net | **Keep** | The taut rope makes my next few steps matter, especially if a heavy foe anchors the net and I can walk round him to sweep up the others. |
+
+### 2 · Three more pairs
+
+All three take two level V weapons. Each of the five ingredients with just one future gets a second.
+
+| Pair | What the player sees and does |
+|---|---|
+| Sutartinė + Evil Eye → **Laumė’s Sash** | A woven band runs from your shadow to the strongest enemy. Walk sideways to sweep it over his friends. On the answering beat the weave unravels, cursing everyone it brushed and tightening one knot round him for each of them. |
+| Pitchfork + Omens → **Žemyna’s Plough** | An empty plough scores three furrows ahead of you. Step across one before the soil settles to choose where the buried roots rise. The middle row skewers a column. Either outer row heaves men aside and opens a path. You get one harvest. |
+| Angry Swarm + Aukuras → **Aitvaras** | A fiery rooster roosts where you last dashed. He hunts the nearest pack, steals a coal from each man he pecks, then flies home in a streak of fire. Dash again to move his perch and draw the burning return flight through a second rank. At least he brings home what he steals. |
+
+### 3 · A full hand
+
+**Change the fourth choice.** Before taking it, show which pairs remain possible. Once per run, before evolving, let me trade **slot four only** at a later marshal. Offer one random missing partner for the first three, at level I, in place of that marshal’s level reward. I lose every level invested in the fourth. Show the loss and where the supports go under the rules above. If I spent my conversion it stays spent. Declining keeps the trade. No fifth slot and no trading the place freed by fusion.
+
+### 4 · Two scenes at game size
+
+[Watch both scenes](../../art/concepts/T-002/More-and-Cuckoo.mp4) · Staged with game art at 1280 × 720, one sprite pixel per screen pixel. The silent clip shows Morė at speed and at one third speed, then the Cuckoo twice. Timing and positions are proposals.
+
+**Morė A.** The mask lands, rises with the straw and becomes her face. The shield bearer turns away from Butautas. The marshal keeps coming. The scene ends before the fire.
+
+![Morė rises from the mask in half a second on the day road.](../../art/concepts/T-002/More-called.png)
+
+**The Cuckoo.** Watch Rimgaila step up and left. The shield bearer and the footman hear two calls each. The spearman hears one. Everyone with a notch is hit together at the close. The dashed orbit and call footprint explain the study. In combat I’d start with a short feather trail and the notches so hostile warnings stay clear.
+
+![The bird’s path, first and second notches, and the closing hit in night rain.](../../art/concepts/T-002/Cuckoo-path.png)
+
+### 5 · Morė and the wheel
+
+**Source lead for Claude.** Look for Juozas Kudirka, *Užgavėnės* (1992), under the Samogitian procession. The detail I’d check is a cartwheel mounted horizontally on a sledge runner, turning the figure as she was drawn along. I couldn’t verify the passage or what she held. The little wheel beneath her skirt is my nod to that account. The thrown mask and rising straw are our invention.
+
 ## Director

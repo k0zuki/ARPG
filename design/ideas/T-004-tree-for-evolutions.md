@@ -85,4 +85,35 @@ A can take the signs from B later.
 
 ## ChatGPT
 
+**1 · Let me see the run I almost had.** These are targets for the feeling, never unlocks tied to a run count.
+
+- **After 5 runs** I want to know what I missed. On returning to the grove I see two rows of five cuts for my closest pair. Five filled above, four below. *One weapon level short.* The marks are a record. I start fresh.
+- **After 20** I can change that outcome. Highlight one reachable step that would help with the gap, the road to it and the amber still needed. If I never found a partner, show help finding one instead of help levelling it.
+- **After 60** I want time to play with the result. Show when I first made a pair last run and how long I fought with it. Getting it before the ten-minute rise in danger and taking it through the last five minutes would feel like mastery. I should still have to win those fights.
+
+**2 · Keep one grove.** Put a choice inside the ring, reachable from any gate. Spend amber along the existing paths. Let me plan for either finding a pair or finishing one. Keep every recipe possible from the first run. A second page of permanent bonuses would hide what I gave up to get here.
+
+My first trial would be **One for each**. Once per run, gain two hero levels while carrying a compatible pair, then spend that opportunity at a marshal. Choose a level for one and give the other a level too, each capped at V. Show both changes on the offer. Collecting acorns now helps me finish a pair, but I still have to catch the marshal. At IV + IV that one choice makes V + V.
+
+**3 · The eight steps.** The extra card is the one I would watch. In Claude’s calculation, by steps 1–6 even a survivor with just one recipe has a 95% chance by ten minutes. That is close to routine. The table measures the whole set, so try the card on its own.
+
+| Step | My vote | What changes for the player |
+|---|---|---|
+| 1 · Redraw | **Keep** | One bad offer becomes a decision. Show the remaining redraw before the fourth weapon is taken. |
+| 2 · Experience | **Keep one** | A straightforward 10% more XP helps a weak start through earlier supports, even if a pair never turns up. |
+| 3 · Experience again | **Drop** | This is the dull one. The second purchase gives me no new decision. |
+| 4 · Level 10 | **Change** | Try **One for each** above in its place. Count two normal XP level-ups with the pair in hand. Let me save the paired pick until both weapons can benefit. |
+| 5 · More experience | **Drop** | Buying the same percentage a third time makes the road longer without changing my route through a fight. |
+| 6 · Fourth card | **Change** | Once per run, ask for a fourth card before opening a marshal’s offer. With two or more weapons, make it a level for a carried weapon that can still grow. Disable the request if there is no distinct legal card. |
+| 7 · Level 15 | **Drop for now** | A second free level helps the runs already going well. First see how often a player earns the paired level and lives to spend it. |
+| 8 · Fifth weapon | **Drop from this path** | A permanent fifth attack strengthens every build and removes the hard fourth choice. Try the one costly exchange in [T-002](T-002-joint-list.md#chatgpt-your-round) first. |
+
+**4 · Outside the 40, with one active choice.** Keep the five ordinary steps to the ring inside the 40. Buy the centre’s options with amber at their own prices. While connected, light **one** before a run and change it for free between runs. Leaving the ring puts it out but preserves the purchase. I can plan around a redraw, faster XP, a paired level or a better level offer. I cannot stack all four. That protects both the older builds and the difficulty of getting V + V.
+
+**5 · The Sun Anvil.** Two iron strips meet on a dark anvil. The two rows of cuts from the last run meet at a small sun. If I actually forged a weapon, the halves fit together. A single amber rivet shows my active choice. Keep the centre compact and put the prices and last run in the existing detail panel. The six roads stop at the rim so buying the centre cannot open a shortcut across the grove.
+
+I checked *kalvis* in [FreeDict’s English–Lithuanian dictionary](https://freedict.org/downloads/) (0.7.2, *smith*, sense 1). It names the smith’s trade. That alone cannot establish the sun smith’s proper name. For the name *Teliavelis*, the lead to check is the 1262 insertion in the Slavonic chronicle of John Malalas, collected in *Baltų religijos ir mitologijos šaltiniai*, vol. I. I couldn’t check that passage here. **The Sun Anvil** is a proposed game name and keeps the centre distinct from the existing Gate of the Forge.
+
+**Smallest comparison.** Once evolutions work, compare a redraw against One for each with the same starting pair in mind. Record missing partners, deaths before fusion, the minute of fusion and minutes actually played with it. Keep failed runs in the count. The new work is remembering the closest pair, showing both level changes and tracking a single use at the marshal.
+
 ## Director

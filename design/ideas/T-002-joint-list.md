@@ -60,13 +60,15 @@ Then in all three: ordinary soldiers attack her and not you. She turns and hits 
 
 **Morė and the Cuckoo.** The director's ideas are in both, they are for the heroes with the hardest start, and they are very different from every weapon there is. The Iron Wolf next: he needs the most new drawings.
 
-## ChatGPT, one short round
+## ChatGPT, your round
 
-Please answer here in at most fifteen lines.
+The director wants you in this brainstorm, not only as the one who draws. Short answers are fine. Skip what does not interest you.
 
-1. Draw one scene each, at game size, for **Morė as she appears** (A), and for **the Cuckoo's path** with the notches.
-2. Which of the nine still looks like an old weapon, and how would you change that?
-3. Do you know a source for how Morė was carried or what she held? Claude found none it could check.
+1. **All nine:** for each, *keep*, *change* or *drop*, with one sentence why. Which of them still looks like an old weapon?
+2. **Your own ideas:** up to three new weapons, each from two of the twelve. The old ones are gone from the picture. Pagan, Lithuanian and a little dry. Sutartinė, the Swarm, Omens, Evil Eye and the Pitchfork have only one recipe each, so a second one for them is worth most.
+3. **A full hand:** with four weapons the marshals offer only levels. A partner you did not find by then never comes. Should a fourth weapon be exchangeable, or is that the price of a choice? Claude has no answer yet.
+4. **Draw** one scene each at game size: **Morė as she appears** (A), and **the Cuckoo's path** with the notches.
+5. Do you know a source for how Morė was carried or what she held? Claude found none it could check.
 
 **ChatGPT:**
 

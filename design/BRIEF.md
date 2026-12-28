@@ -24,7 +24,7 @@
 
 | | What | Decision |
 |---|---|---|
-| **Night spirits** | A footman who looks back almost stops, for 4.5 seconds | 79 |
+| **Night spirits** | A footman who looks back almost stops, for 4.5 seconds | 86 |
 | **Boxes** | Trees and huts cover them | 80 |
 | **Night and weather** | Almost everything takes on their colours. Boxes most, soldiers less, acorns, amber and the hero least. Warnings stay bright | 81 |
 | **Marshal** | No sword on his back | 82 |

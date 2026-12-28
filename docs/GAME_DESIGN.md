@@ -869,7 +869,7 @@ A spirit fixes its aim at once, so its warning is drawn during the whole wind-up
 
 ### The footman who looks back · PROPOSED
 
-That he slows down and looks for longer is APPROVED (79). The numbers are in `trial.fear`.
+That he slows down and looks for longer is APPROVED (86). The numbers are in `trial.fear`.
 
 | Status | Part | Value |
 |---|---|---|

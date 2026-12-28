@@ -27,6 +27,8 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     // Standard: until when a banner drives him. Rush and Spent: a knight's charge and the opening after it. Pray: since when a priest prays.
     // Broken: until when he cannot begin again. Blessed: until when no other prayer heals this soldier.
     public int Standard, Rush, Spent, Pray, Broken, Blessed;
+    // Until when he throws himself forward with a blow, and which way.
+    public int Leap; public Vector2 Thrown;
     // Where a crossbowman wants to stand, and when he looks for a better place.
     public Vector2? Post;
     public int Scout;

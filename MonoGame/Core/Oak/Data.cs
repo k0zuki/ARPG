@@ -68,10 +68,10 @@ public record Fronts(double Answer, double Support, int FullTargets, double Loss
 {
     public double Share(int target) => Math.Max(Least, 1 - Loss * Math.Max(0, target - FullTargets));
 }
-// How the ranks behave. ShieldTurn is degrees per second, paces are tiles per second, except BannerPace, which multiplies.
+// How the ranks behave. LungePace: how fast a marshal, a knight or a snake throws himself forward with a blow. BoundSeconds: how long a kaukas is in the air. ShieldTurn is degrees per second, paces are tiles per second, except BannerPace, which multiplies.
 public record Habits(int Strikers, int MinutesPerStriker, double ShieldTurn, float BannerRadius, float BannerPace, double BannerStagger, float ChargeFrom, float ChargeTo,
     double ChargeTell, float ChargePace, double SpentSeconds, int SpentPct, double WallStun, double PrayerStart, double PrayerBroken,
-    float BowNear, float BowStand, double BowScout, double BowPatience);
+    float BowNear, float BowStand, double BowScout, double BowPatience, float LungePace, double BoundSeconds);
 // Acorns the rake calls start slowly and gain speed, in tiles per second. Those farther away than Edge first hurry there, out of sight.
 public record Rake(double Seconds, float Edge, float From, float Gain, float Top);
 // Every so many seconds a new box appears out of sight, if fewer than Near stand within that distance of the hero. Zero seconds switches it off.

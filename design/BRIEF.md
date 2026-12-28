@@ -32,6 +32,7 @@
 | **Harder stages** | At 4:00, 7:00, 10:00 and 13:00, each with a commander and its name on the screen | 84 |
 | **Spirits** | Five small bosses instead of about 65 spirits. Each leaves a choice of three gifts | 85 |
 | **Music** | Quieter in the fight | 79 |
+| **Marshal's attack** | He runs at you for about half a second instead of jumping there | 87 |
 | **Trial** | The hero leans towards his blow, also up and down | |
 
 **Blows on the diagonal**, so that the hero strikes in six directions instead of two, need new drawings. The [order](../art/ORDER.md) is ready and begins with the smith.

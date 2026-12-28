@@ -185,7 +185,9 @@
       "bowNear": 6,
       "bowStand": 10,
       "bowScout": 0.5,
-      "bowPatience": 1.5
+      "bowPatience": 1.5,
+      "lungePace": 9,
+      "boundSeconds": 0.4
     },
     "night": {
       "every": 10,

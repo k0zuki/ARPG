@@ -220,8 +220,9 @@ public sealed partial class Run
             bool spirit = e.D.Faction == "night";
             if (spirit && !hushed && Dist(e.P, P) < T.Night.HushWithin) { hushed = true; hush = e; hushFrom = Tick; }
             if (spirit && !Night) { e.Hp = 0; Show("steam", e.P); Cue("steam"); continue; }
-            if (e.Stunned > Tick || e.Ice > Tick) { e.Wind = e.Rush = 0; Disturb(e); continue; }
+            if (e.Stunned > Tick || e.Ice > Tick) { e.Wind = e.Rush = e.Leap = 0; Disturb(e); continue; }
             if (e.Rush > Tick) { Rush(e); continue; }
+            if (e.Leap > Tick) { Lunge(e); continue; }
             if (e.Spent > Tick) { e.Moving = false; continue; }
             if (e.Role == "banner" && Tick % 15 == e.Id % 15)
                 foreach (var ally in Near(e.P, Ways.BannerRadius)) if (ally != e && ally.D.Faction == e.D.Faction) ally.Standard = Tick + 30;
@@ -237,6 +238,8 @@ public sealed partial class Run
                     e.Face = Unit(target - e.P);
                     e.Aim = e.Role == "priest" ? target : e.P + e.Face * (e.Role == "bow" ? 15 : Reach(e.Role));
                 }
+                // A kaukas is in the air while his mark is still on the ground, and strikes as he lands.
+                if (e.Role == "kaukas" && left > 0 && left <= Frames(Ways.BoundSeconds)) e.P = Terrain.Slide(e.P, (e.Aim - e.P) / left, .35f);
                 if (Tick >= e.Wind) { e.Wind = 0; Release(e); }
                 continue;
             }
@@ -367,6 +370,22 @@ public sealed partial class Run
         }
         else if (e.Rush <= Tick + 1) e.Spent = Tick + Frames(Ways.SpentSeconds);
     }
+    // How far ahead of himself a marshal or a snake strikes while he runs down his lane.
+    const float Ahead = 1.3f;
+    static bool Runs(string role) => role is "marshal" or "zaltys";
+    void Throw(Soldier e, Vector2 dir, float tiles) { e.Thrown = dir; e.Leap = Tick + 1 + Round(tiles / Ways.LungePace * 60); }
+    // Every step of the way is seen. A marshal and a snake strike whom they meet, so one can still step out of the lane. A knight has struck already.
+    void Lunge(Soldier e)
+    {
+        var prior = e.P; float step = Ways.LungePace / 60;
+        if (Runs(e.Role) && !e.Struck && Segment(P, e.P, e.P + e.Thrown * Ahead) <= Lane(e.Role) && Terrain.Sight(e.P, P))
+        {
+            e.Struck = true; bool open = Tick >= Safe; Impact(e, e.D.Attack.Raw);
+            if (open) { e.Leap = 0; return; }
+        }
+        e.P = Terrain.Slide(e.P, e.Thrown * step, .35f); e.Walk += Dist(prior, e.P); e.Moving = true;
+        if (Tick % 4 == 0) Show("dust", prior, 27);
+    }
     // A priest kneels and prays while wounded men of his Order stand in his circle. Twice a second it heals all of them.
     // Circles do not add up. A weapon that hits him, a stagger or ice breaks the prayer.
     void Tend(Soldier e)
@@ -418,6 +437,12 @@ public sealed partial class Run
             }
             return;
         }
+        if (Runs(k))
+        {
+            e.Struck = false; Throw(e, Unit(e.Aim - e.P), Reach(k) - Ahead);
+            if (k == "zaltys") { Show("spirit-zaltys", e.P, 27, Angle(e.Face), end: e.Aim); Cue("spirit-strike"); }
+            return;
+        }
         bool strike = LineAttack(k) ? Segment(P, e.P, e.Aim) <= Lane(k) : SpotAttack(k) ? Dist(P, e.Aim) <= 1.32f :
             Dist(P, e.P) <= Reach(k) && Vector2.Dot(Unit(P - e.P), e.Face) >= MathF.Cos(Arc(k)) && (k != "vele" || Dist(P, e.P) > .75f);
         if (strike && Terrain.Sight(e.P, P))
@@ -426,14 +451,13 @@ public sealed partial class Run
             Impact(e, e.Second ? a.SecondRaw : a.Raw);
             if (open && k == "shield") P = Terrain.Slide(P, e.Face * (e.D.Faction == "teutonic" ? 2.3f : 1.55f));
         }
-        if (k is "knight" or "marshal") e.P = Terrain.Slide(e.P, e.Face * Math.Clamp(Dist(P, e.P) - 1, 0, k == "marshal" ? 4.2f : 1.9f), .35f);
+        if (k == "knight" && Dist(P, e.P) > 1) Throw(e, e.Face, Math.Min(Dist(P, e.P) - 1, 1.9f));
         // A spirit's blow fills the ground it strikes, so that one sees what hit, or what one got away from.
         if (e.D.Faction == "night")
         {
-            Show("spirit-" + k, SpotAttack(k) ? e.Aim : e.P, k switch { "zaltys" => 27, "kaukas" => 30, _ => 36 }, Angle(e.Face), end: k == "zaltys" ? e.Aim : null); Cue("spirit-strike");
+            Show("spirit-" + k, SpotAttack(k) ? e.Aim : e.P, k == "kaukas" ? 30 : 36, Angle(e.Face)); Cue("spirit-strike");
         }
         else Show(k == "priest" ? "hit-eye" : "dust", SpotAttack(k) ? e.Aim : e.P + e.Face * 1.1f, k == "priest" ? 16 : 27);
-        if (k == "kaukas" || k == "zaltys") e.P = Terrain.Slide(e.P, e.Aim - e.P, .35f);
         if (a.SecondRaw > 0 && !e.Second) { e.Second = true; e.Fixed = false; e.Face = Unit(P - e.P); e.Aim = e.P + e.Face * Reach(k); e.Wind = Tick + Frames(a.Delay); }
     }
     // Whose aim follows a running hero during the wind-up.

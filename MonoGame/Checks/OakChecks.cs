@@ -154,6 +154,17 @@ static class OakChecks
         var knight = b.Spawn(Ranks["livonian.knight"], b.P + way * 7); knight.Ready = 0;
         Wait(b, 3); Check(knight.Charging && knight.Wind > b.Tick, "knight announces his charge");
         Wait(b, 105); Check(knight.Struck && b.Hp < full, "charge strikes a standing hero");
+        foreach (string id in new[] { "livonian.marshal", "night.zaltys", "night.kaukas" })
+            foreach (bool aside in new[] { false, true })
+            {
+                var l = new Run(1) { WaveIndex = 26, Tick = 6000 }; l.Slots[0].Due = 99999; l.Caches.Clear(); int whole = l.Hp;
+                var chief = l.Spawn(Ranks[id], l.P + way * 4.5f); chief.Ready = 0; float most = 0;
+                for (int i = 0; i < 130 && chief.Released < 0; i++) { var was = chief.P; l.Advance(default); most = MathF.Max(most, Dist(was, chief.P)); }
+                if (aside) l.P += Run.Cross(way) * 2;
+                for (int i = 0; i < 30; i++) { var was = chief.P; l.Advance(default); most = MathF.Max(most, Dist(was, chief.P)); }
+                Check(most < .25f, $"{id} jumps {most} tiles at once");
+                if (id != "night.kaukas") Check(aside == (l.Hp == whole), id + (aside ? " strikes beside his lane" : " misses a standing hero"));
+            }
         var c = new Run(1) { WaveIndex = 26 };
         var priest = c.Spawn(Ranks["livonian.priest"], c.P + way * 9);
         Soldier[] hurt = [c.Spawn(Ranks["livonian.shield"], c.P + way * 8), c.Spawn(Ranks["livonian.levy"], c.P + way * 7), c.Spawn(Ranks["teutonic.levy"], c.P + way * 6)];

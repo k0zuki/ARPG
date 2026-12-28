@@ -136,6 +136,55 @@ public sealed partial class CrossingGame
         pick = 1; span = 2; examples = false; seed = 5001; StartOak(true);
         var s = oak!; s.Tick = second * 60; s.P = s.Nav.Reachable(Pos(site) + new Vec(0, 3)); Jump();
     }
+    // A harder stage opens: its name on the screen and its first wave.
+    void Herald()
+    {
+        pick = 1; span = 0; examples = false; seed = 5001; StartOak(true);
+        var s = oak!; int second = T.Long.Phases[1].From; s.Tick = second * 60 - 1; s.WaveIndex = Array.IndexOf(s.Arrivals, second); s.Safe = 99999;
+        for (int i = 0; i < 90; i++) StepOak(Vec.Zero, false);
+    }
+    // A marshal's find with so many weapons in hand: two new ones and a level, or three levels.
+    void Better(int held)
+    {
+        pick = 1; span = 0; examples = false; seed = 5001; StartOak(true);
+        var s = oak!; s.Safe = 99999;
+        foreach (string id in new[] { "song", "drum", "jar" }.Take(held - 1)) s.Slots.Add(new(id));
+        s.Slots[1].Rise(); for (int i = 0; i < 3; i++) s.Slots[0].Rise();
+        s.Drops.Add(new("weapon", s.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false);
+    }
+    // A level-up that offers a level for a support, beside a new one.
+    void Growth()
+    {
+        pick = 7; span = 0; examples = false; seed = 5001; StartOak(true);
+        var s = oak!; s.Slots[0].Links.AddRange(["pierce", "volley", "haste"]); s.Slots[0].Raised["pierce"] = 2;
+        for (int i = 0; i < 40; i++)
+        {
+            s.Safe = s.Tick + 999; s.Mobs.Clear(); s.Xp = s.Need; StepOak(Vec.Zero, false);
+            if (s.Mode != State.Draft || s.Options.Any(o => o.Kind == "rise")) break;
+            s.Choose(2);
+        }
+    }
+    // A real blow at one enemy: 0 straight up, 1 straight down, 2 up to the left, 3 down to the right, 4 while the weapon is still being raised.
+    void Strike(int which)
+    {
+        (string hero, float x, float y) = which switch { 0 => ("smith", 0f, -1f), 1 => ("rider", 0, 1), 2 => ("farmer", -.7f, -.7f), 3 => ("boatman", .7f, .7f), _ => ("smith", .7f, -.7f) };
+        pick = Array.FindIndex(B.Heroes, h => h.Id == hero); span = 2; examples = false; seed = 5001; StartOak(true);
+        var s = oak!; var own = s.Slots[0]; int began = own.Cast;
+        for (int i = 0; i < 400; i++)
+        {
+            s.Safe = s.Tick + 999; s.Mobs.Clear(); s.Spawn(Ranks["teutonic.shield"], s.P + new Vec(x, y) * 1.9f).Face = new Vec(-x, -y);
+            if (which == 4 ? s.Poised(own, 4) : own.Cast != began && s.Tick - own.Cast == 9) break;
+            StepOak(Vec.Zero, false);
+        }
+        s.Safe = 0;
+    }
+    // The hero's fire under a blow that is about to land: 0 far from the hero, so the fire burns on, 1 on the hero, so it gives way.
+    void Hearthside(int which)
+    {
+        pick = Array.FindIndex(B.Heroes, h => h.Id == "priest"); span = 2; examples = false; seed = 5001; StartOak(true);
+        var s = oak!; s.Tick = 30 * 60; s.Areas.Add(new("altar", s.P + new Vec(1, 0), 3.4f, s.Tick - 60, 600));
+        var e = s.Spawn(Ranks["teutonic.levy"], s.P + new Vec(which == 0 ? 7 : 2, 0)); e.Face = -Vec.UnitX; e.Aim = s.P; e.Wind = s.Tick + 6;
+    }
     // What came after the round table: 0 a broken bargain, 1 the ferryman's sign, 2 his landing, 3 his offer, 4 the row of shields and two moved omens.
     void Crossings(int which)
     {
@@ -177,7 +226,7 @@ public sealed partial class CrossingGame
                         case 3: e.Poison.Add(now + 60); break;
                         case 4: e.Bleed = now + 60; break;
                         case 5: e.Reeled = now - (i % 2 == 0 ? 2 : 6); e.Cut = true; e.Recoil = i < 4 ? MathF.PI : 0; break;
-                        case 6: if (i < 2) { e.Glance = now - 30; e.Ghost = e.P - e.Face * 4; } else e.Stunned = now + 60; break;
+                        case 6: if (i < 2) { e.Glance = now - 30; e.Ghost = new(B.Enemies.First(d => d.Faction == "night"), 0, e.P - e.Face * 4, 1, now); } else e.Stunned = now + 60; break;
                     }
                 }
         }
@@ -260,6 +309,12 @@ public sealed partial class CrossingGame
             case 42 or 43 or 44 or 45 or 46: Crossings(renderCount - 42); break;
             case 47 or 48 or 49 or 50 or 51: Wounds(renderCount - 47); break;
             case 52: fell = -1000; Visit(4, 12); oak!.P = oak.Nav.Reachable(new(35, 71)); Jump(); break;
+            case 53: Herald(); break;
+            case 54: Better(2); break;
+            case 55: Better(4); break;
+            case 56: Growth(); break;
+            case 57 or 58 or 59 or 60 or 61: Strike(renderCount - 57); break;
+            case 62 or 63: Hearthside(renderCount - 62); break;
             case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }

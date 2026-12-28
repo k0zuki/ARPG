@@ -19,10 +19,10 @@ public sealed partial class CrossingGame
             new Vector2(a.Anchor[0], over ? h - a.Anchor[1] : a.Anchor[1]), new Vector2(scale.X, scale.Y), over ? SpriteEffects.FlipVertically : SpriteEffects.None, 0);
     }
     // Plays once: time runs from 0 to 1.
-    void Once(string key, Vec at, float time, float angle = 0, int row = 0, float z = 1, float alpha = 1)
+    void Once(string key, Vec at, float time, float angle = 0, int row = 0, float z = 1, float alpha = 1, Color? tint = null)
     {
         int n = figures.Effects[key].Frames;
-        Stamp(key, Math.Clamp((int)(time * n), 0, n - 1), row, at, angle, new(z, z), Color.White * alpha);
+        Stamp(key, Math.Clamp((int)(time * n), 0, n - 1), row, at, angle, new(z, z), (tint ?? Color.White) * alpha);
     }
     int Turn(string key, int tick) { var a = figures.Effects[key]; return tick % a.Ticks * a.Frames / a.Ticks; }
     void Cycle(string key, Vec at, int tick, float angle = 0, int row = 0, float z = 1, float alpha = 1) => Stamp(key, Turn(key, tick), row, at, angle, new(z, z), Color.White * alpha);
@@ -105,9 +105,13 @@ public sealed partial class CrossingGame
         Sign(Row("bare"), e.Armour == 0 && e.D.Armour > 0); Sign(Row("wet"), e.Wet > s.Tick);
     }
 
+    // How strongly each fire and puddle shows. It gives way to a warning gently, because a large fire must not flicker.
+    readonly Dictionary<Skuodas.Area, float> calm = [];
+    float Calm(Skuodas.Area pool, float to) => calm[pool] = calm.TryGetValue(pool, out float now) ? now + (to - now) * .25f : to;
     // What the hero leaves on the ground, under all figures.
     void Pools(Run s)
     {
+        foreach (var gone in calm.Keys.Where(k => !s.Areas.Contains(k)).ToArray()) calm.Remove(gone);
         foreach (var a in s.Areas)
         {
             if (a.Start > s.Tick || a.Kind == "plague") continue;
@@ -118,7 +122,7 @@ public sealed partial class CrossingGame
                 else { Ring(at, r, Ice, width: 2); Ring(at, r * (1 - Math.Min(1, age / 66f)), Paper, width: 2); }
                 continue;
             }
-            float fade = Math.Clamp(Math.Min(age / 8f, (a.Until - s.Tick) / 16f), 0, 1);
+            float fade = Math.Clamp(Math.Min(age / 8f, (a.Until - s.Tick) / 16f), 0, 1) * Calm(a, Quiet(a.P, a.Radius));
             if (Drawn(a.Kind)) Cycle(a.Kind, at, s.Tick + (int)(a.P.X * 7), z: r / (a.Kind == "coals" ? 64 : 96), alpha: fade);
             else { ArtFx(a.Kind, at, age / (float)(a.Until - a.Start), 0, 2 * a.Radius / 3, .86f); Ring(at, r, (a.Kind == "wet" ? Ice : Gold) * .44f, 1, 42, width: 2); }
         }
@@ -151,7 +155,17 @@ public sealed partial class CrossingGame
             string key = hostile ? "arrow-enemy" : q.C!.Id == "jar" ? "jar" : Forms[q.C.Id].Tags.Contains("minion") ? "bee" : q.Returning && Drawn("arrow-return") ? "arrow-return" : "arrow";
             if (!Drawn(key)) { Line(p - Unit(q.V) * 20, p, hostile ? Red : Gold, 4); Dot(p, Paper, 4); continue; }
             int row = key switch { "arrow-enemy" => q.Owner!.D.Faction == "livonian" ? 1 : 0, "arrow" => Element(q.C!.Has), "bee" => q.C!.Has("wax") ? 1 : 0, _ => 0 };
+            // The hero looses an arrow from the height of the bow. It sinks to the height of a chest within the first three tiles.
+            if (q.C?.Id == "bow" && !q.Returning && Dist(q.Start, s.P) < 3) p.Y -= 40 * Math.Max(0, 1 - Dist(q.P, q.Start) / 3);
             Cycle(key, p, s.Tick, key == "jar" ? 0 : a, row);
+        }
+        if (s.RakeUntil > s.Tick && Drawn("velnias-rake"))
+        {
+            // Five turns around the hero. Each time the rake is drawn in from far away, and fades on the way back out.
+            float turn = (1 - (s.RakeUntil - s.Tick) / (float)Frames(T.Rake.Seconds)) * 5, part = turn % 1, angle = turn * MathF.Tau;
+            float reach = part < .85f ? 208 - 90 * part / .85f : 118 + 90 * (part - .85f) / .15f;
+            float seen = part < .1f ? part / .1f : part < .85f ? 1 : 1 - (part - .85f) / .15f;
+            Cycle("velnias-rake", hero + Dir(angle) * reach, 0, angle, alpha: seen);
         }
         foreach (var v in s.Fx) if (v.Text == "") Show(s, v);
         Glow(hero - new Vec(0, 30), 72, Gold * .18f);
@@ -167,8 +181,8 @@ public sealed partial class CrossingGame
         {
             case "roar":
                 Ring(p, t * 822, Paper * (1 - t), 1, 96, width: 4); Ring(p, t * 715, Sand * ((1 - t) * .48f), 1, 96, width: 2); return;
-            case "dust" when Drawn("dust"): Once("dust", p, t, 0, (int)(v.P.X * 13) + v.Start & 1, alpha: Quiet(v.P)); return;
-            case "splinters" when Drawn(Boxes[(int)v.Size] + "-break"): Once(Boxes[(int)v.Size] + "-break", p, t); return;
+            case "dust" when Drawn("dust"): Once("dust", p, t, 0, (int)(v.P.X * 13) + v.Start & 1, alpha: Quiet(v.P), tint: Dimmed(s, "dust")); return;
+            case "splinters" when Drawn(Boxes[(int)v.Size] + "-break"): Once(Boxes[(int)v.Size] + "-break", p, t, tint: Dimmed(s, "box")); return;
             case "splinters":
                 for (int j = 0; j < 14; j++)
                 {

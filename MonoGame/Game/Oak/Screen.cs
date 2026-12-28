@@ -41,7 +41,7 @@ public sealed partial class CrossingGame
         Label($"{(int)s.Hour:00}:{(int)(s.Hour % 1 * 60):00}    {sky}   /   " + (s.Rain ? "Rain" : "Clear"), 1118, 36, Ice, 1);
         string bonus = (s.Sun > 0 ? $"Fire +{s.Sky("fire"):0.#}%   " : "") + (s.Sun < 1 ? $"Spirit +{s.Sky("spirit"):0.#}%" : "");
         Text(bonus.Trim(), 1118, 60, 0, Paper, 1);
-        Text(s.Rain ? "Cold and lightning +10%" : $"{s.Kills} slain   ·   Patrol {s.WaveIndex} / {s.Arrivals.Length}", 1118, 82, 0, Sand, 1);
+        Text(s.Rain ? "Cold and lightning +10%" : $"{s.Kills} slain   ·   " + (s.Long ? $"Wave {s.Wave} / {Skuodas.Run.AllWaves}" : $"Patrol {s.WaveIndex} / {s.Arrivals.Length}"), 1118, 82, 0, Sand, 1);
         string status = s.Quarry != null ? "Giltinė    " + Clock(s.RescueUntil - s.Tick) : s.Sick > s.Tick ? "Sickness" : s.Nightmare > s.Tick ? "Nightmare" : s.Slow > s.Tick ? "Slowed" : s.Shield > 0 ? "Shield  +" + s.Shield :
             s.Is("rider") && s.Momentum >= (s.Mastery == 0 ? 4 : 6) ? "Thrust primed" : s.Is("priest") ? "Auka   " + s.Auka : s.Is("seer") ? "Omen   " + s.Primary % 5 + " / 5" : s.CanEat ? "E   Eat bread" : "";
         if (status != "") { Box(20, 101, 222, 31, Ink * .83f); Label(status, 34, 117, Gold); }
@@ -49,7 +49,8 @@ public sealed partial class CrossingGame
         {
             int x = 22 + 64 * i; var slot = s.Slots[i];
             Box(x, 640, 56, 59, Ink * .9f); Border(new(x, 640, 56, 59), Bronze); TileIcon(slot.Id, x + 6, 641, 44);
-            for (int j = 0; j < slot.Links.Count; j++) Diamond(new(x + 8 + j * 10, 685), 3, Gold);
+            if (slot.Level > 1) { Box(x + 40, 641, 15, 16, Ink * .9f); Text(slot.Level.ToString(), x + 47, 649, 0, Gold, 1); }
+            for (int j = 0; j < slot.Links.Count; j++) Diamond(new(x + 8 + j * 10, 685), 2 + slot.Rank(slot.Links[j]), Gold);
             Meter(x + 3, 691, 50, 6, 1 - (slot.Due - s.Tick) / (float)Frames(s.Interval(slot)), Green);
         }
         int cx = 33 + 64 * s.Slots.Count;
@@ -64,6 +65,12 @@ public sealed partial class CrossingGame
             Text(tip, 640, 606, 0, Paper, 1);
         }
         FerrySign(s);
+        // A harder stage of the long fight announces itself for four seconds.
+        if (s.Long && s.Mode == State.Fight && s.Stage.From > 0 && s.Tick - s.Stage.From * 60 is >= 0 and < 240 and var shown)
+        {
+            float a = Math.Clamp(Math.Min(shown / 20f, (240 - shown) / 40f), 0, 1);
+            Text(s.Stage.Name, 640, 136, 3, Gold * a, 1); Label("Stronger from now on", 640, 166, Paper * a, 1);
+        }
         if (!overview)
         {
             Box(972, 656, 288, 40, Ink * .84f); Text("Tab   Map    ·    V   Edges    ·    P   Build", 1116, 676, 0, Sand, 1);
@@ -94,15 +101,15 @@ public sealed partial class CrossingGame
     {
         Box(0, 0, 1280, 720, Ink * .84f);
         Label($"Level {s.Level}    /    {s.Hp} health    /    {s.Kills} slain", 640, 106, Gold, 1);
-        Text(s.Trading ? "The ferryman holds out his hand" : s.Arming ? "Choose a weapon" : "Choose a gift", 640, 159, 4, Paper, 1);
+        Text(s.Trading ? "The ferryman holds out his hand" : s.Arming ? s.Options[0].Kind == "level" ? "Improve a weapon" : s.Options[^1].Kind == "level" ? "A new weapon, or a better one" : "Choose a weapon" : "Choose a gift", 640, 159, 4, Paper, 1);
         for (int j = 0; j < s.Options.Count; j++)
         {
             var o = s.Options[j]; var r = ChoiceCard(j); Panel(r, j == roll);
             int x = r.X + 25;
-            Label((j + 1) + "    /    " + (o.Kind == "weapon" ? $"Weapon {s.Slots.Count + 1} of 4" : o.Kind == "swap" ? "For " + s.Slots[o.Slot].Skill.Name : o.Kind == "keep" ? "Stay on this bank" : o.Kind == "link" ? "For " + s.Slots[o.Slot].Skill.Name : o.Kind == "trait" ? "For the hero   /   " + Rank(s, o.Id) : "Provision"), x, r.Y + 32, Gold);
-            if (o.Kind is "link" or "weapon" or "swap") TileIcon(o.Id, x, r.Y + 58, 53);
+            Label((j + 1) + "    /    " + (o.Kind == "weapon" ? $"Weapon {s.Slots.Count + 1} of 4" : o.Kind == "level" ? $"Your weapon   /   Level {s.Slots[o.Slot].Level + 1} of {B.Weapons.Top}" : o.Kind == "swap" ? "For " + s.Slots[o.Slot].Skill.Name : o.Kind == "keep" ? "Stay on this bank" : o.Kind == "link" ? "For " + s.Slots[o.Slot].Skill.Name : o.Kind == "rise" ? $"Level {s.Slots[o.Slot].Rank(o.Id) + 1} of {Links[o.Id].Top}" : o.Kind == "trait" ? "For the hero   /   " + Rank(s, o.Id) : "Provision"), x, r.Y + 32, Gold);
+            if (o.Kind is "link" or "rise" or "weapon" or "level" or "swap") TileIcon(o.Id, x, r.Y + 58, 53);
             else { Diamond(new(x + 26, r.Y + 83), 23, Gold, 2); Diamond(new(x + 26, r.Y + 83), 17, Bronze); if (o.Kind != "keep") Text("+", x + 26, r.Y + 83, 3, o.Id == "life" ? Warn : Green, 1); }
-            if (o.Kind is "link" or "swap") TileIcon(s.Slots[o.Slot].Id, r.Right - 45, r.Y + 14, 32);
+            if (o.Kind is "link" or "rise" or "swap") TileIcon(s.Slots[o.Slot].Id, r.Right - 45, r.Y + 14, 32);
             if (o.Kind == "swap") Text("He takes  " + Links[o.Old].Name, x + 67, r.Y + 111, 0, Warn);
             Text(o.Name, x + 67, r.Y + 83, Width(o.Name, 3) > 240 ? 2 : 3, Paper);
             Box(x, r.Y + 126, r.Width - 50, 1, Bronze);
@@ -129,24 +136,26 @@ public sealed partial class CrossingGame
             var a = s.Slots[j]; int x = 61 + j * 293;
             Panel(new(x, 155, 278, 297)); TileIcon(a.Id, x + 9, 171, 47);
             Text((j + 1) + "   " + a.Skill.Name, x + 62, 186, 2, Paper);
-            Text($"{a.Skill.Raw * s.Power(a):0.#}  ·  {s.Interval(a):0.##} s", x + 62, 213, 0, Gold);
+            Text($"Level {a.Level}  ·  {a.Skill.Raw * s.Power(a):0.#}  ·  {s.Interval(a):0.##} s", x + 62, 213, 0, Gold);
             for (int i = 0; i < a.Links.Count; i++)
             {
                 string id = a.Links[i]; int y = 255 + i * 39;
                 if (links[swap].id == id) Box(x + 5, y - 17, 268, 34, new Color(72, 64, 43));
                 TileIcon(id, x + 15, y - 13, 27); Text(Links[id].Name, x + 53, y, 1, Paper);
+                if (a.Rank(id) > 1) Text(a.Rank(id).ToString(), x + 262, y, 1, a.Grown(id) ? Gold : Sand, 1);
             }
         }
         if (links.Length > 0)
         {
             var v = links[swap]; var item = Links[v.id];
             Text(item.Name, 64, 488, 3, Paper);
-            Wrap(item.Effect + " " + item.Cost, 64, 528, 1085, 1, Sand, 23);
+            int rank = s.Slots[v.slot].Rank(v.id);
+            Wrap(item.Effect + " " + item.Cost + (rank > 1 ? $" At level {rank}: {item.Grows(1, rank)}" : ""), 64, 528, 1085, 1, Sand, 23);
             var targets = Enumerable.Range(0, s.Slots.Count).Where(i => s.MoveLink(v.slot, v.index, i, false)).Select(i => (i + 1).ToString()).ToArray();
             Text("Arrows   Inspect    ·    " + (targets.Length == 0 ? "No other compatible slot" : "Move with " + string.Join(" / ", targets)) +
                 (s.God == "devil" && v.slot == 0 && v.index is 1 or 2 ? "   ·   Moving costs 5 maximum HP" : ""), 64, 590, 0, Gold);
         }
-        else Wrap(Describe(s.Slots[0].Skill), 64, 510, 900, 2, Sand, 26);
+        else Wrap(Describe(s.Slots[0].Skill) + (s.Slots[0].Full ? " " + s.Slots[0].Skill.Peak?.Text : ""), 64, 510, 900, 2, Sand, 26);
         Label($"Seed {s.Seed}   ·   {s.Kills} slain   ·   {s.Hits} hits taken", 64, 650, Fog);
         Text("Esc   Resume    ·    R   Retry seed    ·    Tab   Heroes", 1216, 650, 1, Paper, 2);
     }

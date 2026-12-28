@@ -35,7 +35,7 @@ The long fight is the next playtest. ✔ It is in the game since playtest 04, an
 
 1. Choose a hero, and perhaps a patron god. ✔ The choice of patron is easy to see. ◇ the details
 2. Fight, collect acorns and choose one of three gifts at each level. ◇ Each level needs much more experience than the last. ✔
-3. Hunt big enemies: only they carry new weapons, and you choose one of three. ✔
+3. Hunt big enemies: only they carry new weapons, and you choose one of three. ✔ They also bring levels for the weapons you have. ✔
 4. Break pots and crates, and find supplies and strange powers. ✔ Exploring pays.
 5. Win or die. Points for the lasting tree stay with you. ◇
 
@@ -65,8 +65,9 @@ Each hero has three masteries, of which one can be used. ◇
 An interlocking system of skills and supports, inspired by Path of Exile. ✔ Late builds may become deliberately excessive. ✔
 
 - **12 weapons:** the ten above, the Rain Jar and the Wake Drum. ◇ At most four at a time. ◇
+- **Weapons gain levels in a run.** ✔ Five levels, the last with a step of its own. ◇ Later a weapon may turn into another one, and the tree may give a fifth place. ◇
 - **48 supports** in six families: Flight, Impact, Storm, Chorus, Hearth, Debt. ◇ At most five on each weapon, and each support only once in a build. ◇
-- A support changes how a weapon behaves, and has a price. ◇
+- A support changes how a weapon behaves, and has a price. ◇ Supports gain levels in a run. ✔ Three, and the price does not grow. ◇
 - Each weapon has its own list of supports. None fits every weapon, and only supports for the weapons you carry are offered. ✔ [Who takes what](GAME_DESIGN.md#which-weapon-takes-which-support) ◇
 - The weapon stays recognisable whatever is added to it. ✔
 - Damage can be converted only once in a run. After physical to cold, physical to lightning is no longer offered for any weapon. ✔

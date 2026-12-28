@@ -24,15 +24,22 @@ public record Persona(string Id, string Passive, Trait[] Masteries);
 public record KitSlot(string Skill, string[] Links);
 public record Example(string Name, string Demo, string Risk, string Hero, int Choice, string God, string[] Nodes, KitSlot[] Slots);
 public record Planner(Form[] Skills, Persona[] Heroes, Trait[] Blessings, Example[] Builds);
-public record Stage(string Name, double Hp, double Hit, double Teutonic, string Boss);
+// From, Trained and Sides belong to the long fight: the second at which the stage begins, how many squads of trained soldiers each wave brings, and from how many sides it comes.
+public record Stage(string Name, double Hp, double Hit, double Teutonic, string Boss, int From = 0, int Trained = 0, int Sides = 1);
 public record Gates(int NightStart, int NightEnd, double PlagueChance, int PlagueEarliestSeconds);
 // Pauses are in ticks. The limit stops reinforcements and the growing part of patrols, never commanders.
 public record Crowd(int Group, int GroupPerMinute, int PatrolPerMinute, int PauseMin, int PauseMax, int Limit, int LimitPerMinute);
-// The long fight: one place, no rests. Its phases share the time equally. Commands bring a named enemy at a fixed second.
+// The long fight: one place, no rests. A wave comes Every so many seconds and pours in for Pour seconds. The first counts First soldiers, and Growth multiplies that every minute.
+// Between is the share that trickles in from all sides, also while a wave ebbs. The wave that opens a new stage is larger by Opening. Spread is how wide one side is, in radians.
+public record Surge(int Every, int Pour, double First, double Growth, double Between, double Opening, float Spread)
+{
+    public double Size(double minutes) => First * Math.Pow(Growth, minutes);
+}
+// Spirits are the seconds at which one spirit of the night comes. Commands bring a named enemy at a fixed second.
 public record Command(int Second, string Enemy);
 // One patrol of the long fight is a row of shields across the hero's path, with others behind it. Gap and Depth are in tiles.
 public record ShieldWall(int Second, string[] Front, string[] Behind, float Gap, float Depth);
-public record LongFight(int Duration, int ArrivalEvery, Stage[] Phases, Command[] Commands, ShieldWall Wall);
+public record LongFight(int Duration, Surge Surge, Stage[] Phases, int[] Spirits, Command[] Commands, ShieldWall Wall);
 // The ferryman calls once in the long fight, between two seconds, when the hero is within so many tiles and could pay him. He waits, in seconds. X and Y are his landing.
 public record Ferry(int From, int Until, int Wait, int Price, float Within, float Reach, float X, float Y);
 // Bad News Travels: what is left of the omen's damage, and how far it moves.
@@ -40,13 +47,11 @@ public record Tidings(double Share, float Reach);
 // Supports for a standing fire. Guest: how long the guest stops and how much sooner the fire ends. Ember: the share of its life the fire keeps, and the small fires,
 // so many for each large one. Warm: percent less damage. Fed: seconds for each death, and the most of them.
 public record Hearth(double GuestStop, double GuestCost, double EmberLife, double EmberSeconds, float EmberRadius, int Embers, int WarmPct, double FedSeconds, double FedMost);
-// In the dark spirits come in place of every so many patrols, one by one over SpreadSeconds and from all sides. Soldiers' reinforcements hold back at first.
+// A spirit is a small boss of the night and comes alone. In the short fights it takes the place of every so many patrols in the dark. Soldiers' reinforcements hold back at first.
 // HushWithin and HushSeconds: how near the first of them makes the acorns fall silent, and for how long at most.
-// Spirits are few and heavy: Hp and Hit are shares of their own values in the list of enemies and grow with each minute. Stagger is the share of it that they feel.
-public record Dark(int Every, int Group, double GroupPerMinute, double SpreadSeconds, double QuietSeconds, double Hp, double HpPerMinute, double Hit, double HitPerMinute, double Stagger, float HushWithin, double HushSeconds)
-{
-    public int Count(int minute) => Group + (int)(GroupPerMinute * minute);
-}
+// Hp and Hit are shares of their own values in the list of enemies and grow with each minute. Stagger is the share of it that they feel.
+// Whoever fells one chooses a gift and finds so much Amber.
+public record Dark(int Every, double QuietSeconds, double Hp, double HpPerMinute, double Hit, double HitPerMinute, double Stagger, int Amber, float HushWithin, double HushSeconds);
 // An upgrade for the hero, offered beside the supports. Step is what one rank gives, {0} in the text. Most is the number of ranks, 0 for no limit.
 public record Upgrade(string Id, string Name, string Detail, string Gives, int Most, double Step)
 {
@@ -96,9 +101,8 @@ public static class Data
     public static readonly Dictionary<string, Link> Links = B.Supports.ToDictionary(x => x.Id);
     public static readonly Dictionary<string, Persona> People = Plan.Heroes.ToDictionary(x => x.Id);
     public static readonly Dictionary<string, Fighter> Ranks = B.Enemies.ToDictionary(x => x.Id);
-    // The first 200 seconds follow the short fight. The last patrol leaves eight seconds to play.
-    public static readonly int[] LongArrivals = [.. B.Trial.Arrivals.Where(s => s < 200)
-        .Concat(Enumerable.Range(0, (B.Trial.Long.Duration - 208) / B.Trial.Long.ArrivalEvery + 1).Select(i => 200 + i * B.Trial.Long.ArrivalEvery))
+    // Every wave, every spirit, every commander and the wall of shields.
+    public static readonly int[] LongArrivals = [.. Enumerable.Range(0, B.Trial.Long.Duration / B.Trial.Long.Surge.Every).Select(i => i * B.Trial.Long.Surge.Every).Concat(B.Trial.Long.Spirits)
         .Concat(B.Trial.Long.Commands.Select(c => c.Second)).Append(B.Trial.Long.Wall.Second).Distinct().Order()];
     public static Habits Ways => B.Trial.Habits;
     public static Constants R => B.Rules;

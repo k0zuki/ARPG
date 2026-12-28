@@ -136,6 +136,13 @@ public sealed partial class CrossingGame
         pick = 1; span = 2; examples = false; seed = 5001; StartOak(true);
         var s = oak!; s.Tick = second * 60; s.P = s.Nav.Reachable(Pos(site) + new Vec(0, 3)); Jump();
     }
+    // A harder stage opens: its name on the screen and its first wave.
+    void Herald()
+    {
+        pick = 1; span = 0; examples = false; seed = 5001; StartOak(true);
+        var s = oak!; int second = T.Long.Phases[1].From; s.Tick = second * 60 - 1; s.WaveIndex = Array.IndexOf(s.Arrivals, second); s.Safe = 99999;
+        for (int i = 0; i < 90; i++) StepOak(Vec.Zero, false);
+    }
     // What came after the round table: 0 a broken bargain, 1 the ferryman's sign, 2 his landing, 3 his offer, 4 the row of shields and two moved omens.
     void Crossings(int which)
     {
@@ -260,6 +267,7 @@ public sealed partial class CrossingGame
             case 42 or 43 or 44 or 45 or 46: Crossings(renderCount - 42); break;
             case 47 or 48 or 49 or 50 or 51: Wounds(renderCount - 47); break;
             case 52: fell = -1000; Visit(4, 12); oak!.P = oak.Nav.Reachable(new(35, 71)); Jump(); break;
+            case 53: Herald(); break;
             case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }

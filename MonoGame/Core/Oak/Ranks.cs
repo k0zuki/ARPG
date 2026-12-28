@@ -7,12 +7,16 @@ public sealed partial class Run
     static readonly int[][][] Armies = [
         [[0,0,1,2,3],[0,1,1,2,4],[0,0,2,5,6]],
         [[3,3,1,1,2],[3,4,1,2,5],[3,3,1,2,6]]];
+    // The first two waves of the long fight have no knights and no priests.
+    static readonly int[][] Recruits = [[0, 0, 0, 1, 2], [0, 0, 1, 0, 1], [0, 0, 1, 2, 3]];
     Random deck = null!; bool visit;
+    // The wave that pours in: footmen and trained squads still to come, footmen in one second, the squads that came, the next one, and its side.
+    int coming, trained, squad, squads, nextSquad;
+    float front, drip;
     int nextPush, nextBearer, dark;
-    // How many spirits this haunting brings, how many of them have come, when the next one comes and from which side.
-    int haunts, came, nextSpirit;
-    float whence;
-    // The first spirit of a haunting that comes close takes the sound of the acorns with it, until it has struck once.
+    // How many spirits have come in this fight, and the order of the three lighter kinds.
+    int ghosts; readonly int[] kinds = [19, 20, 21];
+    // A spirit that comes close takes the sound of the acorns with it, until it has struck once.
     Soldier? hush; bool hushed; int hushFrom;
     public bool Hushed => hush is { Alive: true } && hush.Released < hushFrom && Tick < hushFrom + Frames(T.Night.HushSeconds);
     // Minutes since the road began. The crowd keeps growing from one fight to the next.
@@ -20,8 +24,8 @@ public sealed partial class Run
     int CrowdLimit => T.Crowd.Limit + T.Crowd.LimitPerMinute * Minute;
     void Pressure()
     {
-        Drift();
-        if (Tick < nextPush && Tick < nextBearer) return;
+        bool pouring = coming + trained > 0 && Tick >= nextSquad;
+        if (Tick < nextPush && Tick < nextBearer && !pouring) return;
         Nav.Fill(P);
         if (Tick >= nextBearer)
         {
@@ -33,18 +37,56 @@ public sealed partial class Run
                 Spawn(Ranks[deck.NextDouble() < Stage.Teutonic ? "teutonic.marshal" : "livonian.marshal"], at, true);
             }
         }
+        if (pouring) Squad();
         if (Tick < nextPush) return;
-        nextPush = Tick + deck.Next(T.Crowd.PauseMin, T.Crowd.PauseMax + 1);
+        int pause = deck.Next(T.Crowd.PauseMin, T.Crowd.PauseMax + 1); nextPush = Tick + pause;
         int count = T.Crowd.Group + T.Crowd.GroupPerMinute * Minute - (Tick < 1200 ? 1 : 0);
+        if (Long)
+        {
+            // Between the waves the road is never quite empty.
+            var w = T.Long.Surge; drip += (float)(w.Size(Tick / 3600d) * w.Between * pause / (60 * w.Every)); count = (int)drip; drip -= count;
+        }
         float angle = deck.NextSingle() * MathF.Tau;
         for (int i = 0; i < count && Mobs.Count < CrowdLimit; i++)
         {
-            int rank = deck.NextDouble() < Stage.Teutonic ? 9 : 0;
-            if (i % 4 == 2 && deck.Next(2) == 0) rank += 1;
-            if (i % 4 == 3 && deck.Next(3) == 0) rank += 3;
             var at = Nav.Spawn(P, angle + i * 2.4f, 20 + deck.NextSingle() * 2);
-            Spawn(B.Enemies[rank], at);
+            Spawn(B.Enemies[Footman(i)], at);
         }
+    }
+    // Mostly footmen, with a spear or a shield among them.
+    int Footman(int i)
+    {
+        int rank = deck.NextDouble() < Stage.Teutonic ? 9 : 0;
+        if (i % 4 == 2 && deck.Next(2) == 0) rank += 1;
+        if (i % 4 == 3 && deck.Next(3) == 0) rank += 3;
+        return rank;
+    }
+    // A wave of the long fight. Whoever is left of the wave before stays away.
+    void Muster(int sec)
+    {
+        var w = T.Long.Surge; bool opens = sec > 0 && Stage.From == sec;
+        trained = Stage.Trained; squads = 0; nextSquad = Tick; front = deck.NextSingle() * MathF.Tau;
+        coming = Math.Max(0, Round(w.Size(sec / 60d) * (opens ? w.Opening : 1) * (1 - w.Between)) - 5 * trained);
+        squad = (coming + w.Pour - 1) / w.Pour;
+        if (opens) Cue("orders");
+    }
+    // One second of a wave. Footmen wait while the crowd is at its limit, trained soldiers do not.
+    void Squad()
+    {
+        nextSquad = Tick + 60; List<int> units = [];
+        if (trained > 0 && squads % 2 == 0)
+        {
+            trained--; int army = deck.NextDouble() < Stage.Teutonic ? 1 : 0;
+            units.AddRange(Tick < 2700 ? Recruits[deck.Next(3)] : Armies[army][deck.Next(3)].Select(i => army * 9 + i));
+        }
+        int more = Math.Clamp(CrowdLimit - Mobs.Count - units.Count, 0, Math.Min(squad, coming)); coming -= more;
+        for (int i = 0; i < more; i++) units.Add(Footman(i));
+        for (int i = 0; i < units.Count; i++)
+        {
+            float angle = front + (squads + i) % Stage.Sides * MathF.Tau / Stage.Sides + (deck.NextSingle() - .5f) * T.Long.Surge.Spread;
+            Spawn(B.Enemies[units[i]], Nav.Spawn(P, angle, 20 + deck.NextSingle() * 3));
+        }
+        squads++;
     }
     public Soldier Spawn(Fighter d, Vector2 p, bool bearer = false)
     {
@@ -63,45 +105,41 @@ public sealed partial class Run
     }
     // Spirits steam away at dawn, so none come in the last hour of the night.
     bool Haunted => Night && (Hour >= T.Encounters.NightStart || Hour < T.Encounters.NightEnd - 1);
-    // Spirits do not march. They come one after another over half a minute, each from another side.
+    // One spirit at a time, a small boss of the night. All kinds have their turn, and the wraith closes the second night.
     void Haunt()
     {
-        haunts = T.Night.Count(Minute); came = 0; hushed = false; nextSpirit = Tick; whence = deck.NextSingle() * MathF.Tau;
-        nextPush = Math.Max(nextPush, Tick + Frames(T.Night.QuietSeconds));
-        Notify("Night spirits   /   Approaching"); Cue("spirits-near");
-    }
-    // Only one wraith walks at a time, or its echoes could not be read.
-    void Drift()
-    {
-        if (came >= haunts || Tick < nextSpirit) return;
-        if (!Haunted) { haunts = 0; return; }
-        if (Mobs.Count >= CrowdLimit + T.Night.Group) { nextSpirit = Tick + 60; return; }
-        Nav.Fill(P);
-        int kind = came == 0 && !Mobs.Any(e => e.Role == "wraith") ? 18 : 19 + came % 3;
-        Spawn(B.Enemies[kind], Nav.Spawn(P, whence, 20 + deck.NextSingle() * 3));
-        came++; whence += 1.9f + deck.NextSingle();
-        nextSpirit = Tick + Round(Frames(T.Night.SpreadSeconds) / (double)haunts * (.6 + .8 * deck.NextDouble()));
+        hushed = false; nextPush = Math.Max(nextPush, Tick + Frames(T.Night.QuietSeconds));
+        int turn = ghosts++ % 5;
+        var e = Spawn(B.Enemies[turn == 4 ? 18 : kinds[turn % 3]], Nav.Spawn(P, deck.NextSingle() * MathF.Tau, 20));
+        Notify(e.D.Name + "   /   A spirit walks tonight"); Cue("spirits-near");
     }
     void Patrol(int sec)
     {
         if (!Night) dark = 0;
-        if (Long && T.Long.Wall.Second == sec) { Wallup(T.Long.Wall); return; }
+        var command = Long ? T.Long.Commands.FirstOrDefault(c => c.Second == sec) : null;
+        if (Long)
+        {
+            if (T.Long.Wall.Second == sec) { Wallup(T.Long.Wall); return; }
+            if (sec % T.Long.Surge.Every == 0) Muster(sec);
+            if (Haunted && T.Long.Spirits.Contains(sec)) Haunt();
+            if (command == null) return;
+        }
         bool commanded = Mobs.Any(e => e.Role is "master" or "marshal" && !e.Bearer), plague = Mobs.Any(e => e.D.Faction == "plague");
         int army = deck.NextDouble() < Stage.Teutonic ? 1 : 0;
         List<int> units = [];
-        if (Long && T.Long.Commands.FirstOrDefault(c => c.Second == sec) is { } command)
+        if (command != null)
         {
             int lead = Array.FindIndex(B.Enemies, e => e.Id == command.Enemy), side = B.Enemies[lead].Faction == "teutonic" ? 9 : 0;
             units = B.Enemies[lead].Faction == "plague" ? [lead] : [lead, side + 3, side + 1, side];
             Notify(B.Enemies[lead].Name + "   /   Approaching");
         }
-        else if (sec == 200 && !Long) units = [Room switch { 0 => 14, 1 => 16, 2 => 8, _ => 17 }, army * 9 + 3, army * 9 + 1, army * 9];
+        else if (sec == 200) units = [Room switch { 0 => 14, 1 => 16, 2 => 8, _ => 17 }, army * 9 + 3, army * 9 + 1, army * 9];
         else if (Room == 0 && sec < 45) units = sec switch { 0 => [0, 0, 0, 1, 2], 17 => [0, 0, 1, 0, 1], _ => [0, 0, 1, 2, 3] };
         else if (visit && !commanded && !plague && sec >= T.Encounters.PlagueEarliestSeconds)
         {
             units = [22 + deck.Next(2)]; visit = false;
         }
-        else if (Haunted && (Long || !commanded && !plague) && dark++ % T.Night.Every == 0)
+        else if (Haunted && !commanded && !plague && dark++ % T.Night.Every == 0)
         {
             Haunt(); return;
         }
@@ -114,7 +152,8 @@ public sealed partial class Run
         float baseAngle = deck.NextSingle() * MathF.Tau;
         for (int i = 0; i < units.Count; i++)
         {
-            float a = baseAngle + i * (units.Count > 6 ? 2.395f : 1.256f) + deck.NextSingle() * .3f;
+            // In the long fight a commander comes on the side of his wave.
+            float a = Long ? front + (i - 1.5f) * .2f : baseAngle + i * (units.Count > 6 ? 2.395f : 1.256f) + deck.NextSingle() * .3f;
             float radius = 20 + deck.NextSingle() * 2.9f;
             Vector2 v = Nav.Spawn(P, a, radius);
             for (int j = 0; j < 4 && Mobs.Any(e => Dist(e.P, v) < .9f); j++) v = Nav.Spawn(P, a + j * .4f, radius + j);

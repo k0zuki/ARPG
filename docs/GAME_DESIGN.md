@@ -220,7 +220,7 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 | PROPOSED | Banner | Radius 7. Soldiers of his own order inside it move 25% faster and take half the stagger | Keeps 5.5–7 tiles away while he has followers. Driven soldiers carry a small pennon. |
 | PROPOSED | Priest | Circle of 4.5 tiles, Teutonic 6. It opens in 1 s, then heals twice a second, 3 health each time, Teutonic 2. A broken prayer cannot begin again for 4 s | He kneels as soon as a wounded soldier of his Order is inside, and stays there. Any hit by a weapon breaks the prayer, also stagger and ice. Burning, poison and bleeding do not. Two circles on one soldier do not add up. Without wounded soldiers he uses rebuke. |
 | PROPOSED | Command | 10-tile command radius, 135 ticks of orders, 1.32× ordered movement | Banner, marshal or master can order allies on release. The master has a broad sweep and boss stun rules. |
-| PROPOSED | Night spirits | 20:00–05:00, the last wave before 04:00. The first patrol in the dark and every fourth after it brings spirits instead of soldiers: 4, and one more every second minute. They come one by one over about 30 s, each from another side (63), at most one wraith at a time | Heavy, not many (60): see [their numbers](#night-spirits-in-numbers--proposed). Soldiers’ reinforcements hold back for 9 s. Wraith echoes, vėlė hem, kaukas bound and žaltys lunge. These units leave at dawn in the test. |
+| PROPOSED | Night spirits | 20:00–05:00, none new after 04:00. One at a time. In the long fight two in the first night and three in the second (82), in the short fights in place of the first patrol in the dark and every tenth after it | Small bosses: see [their numbers](#night-spirits-in-numbers--proposed). Soldiers’ reinforcements hold back for 9 s. Wraith echoes, vėlė hem, kaukas bound and žaltys lunge. At dawn a spirit leaves, and its gift is lost |
 | PROPOSED | Plague visitors | 3% roll per fight. At most one visit, first eligible patrol from 45 s. | The Sheet Keeper lays a strip. The Grain Widow plants sequential patches. Sickness applies on contact. |
 
 ## 5 · Combat, skills and supports · PROPOSED
@@ -818,24 +818,38 @@ Room multipliers stack with unit base values. Bonus weapon power is measured aga
 
 ### The long fight · PROPOSED
 
-One unbroken fight of 900 s at the Split Oak (decision 41). The numbers are in `trial.long` of [balance.json](../MonoGame/Core/Oak/balance.json). The first 200 s use the arrivals above, without the commander. After that a patrol comes every 9 s, the last one at 884 s. Two nights fall, at 80–260 s and 560–740 s. In the dark every fourth patrol brings spirits instead of soldiers, spread over about 30 s and from all sides (63): 4 to 6 of them in the first night, 8 to 10 in the second. The numbers are in `trial.night`. The Linen dressing can be offered once, from 4:00.
+One unbroken fight of 900 s at the Split Oak (decision 41). The numbers are in `trial.long` of [balance.json](../MonoGame/Core/Oak/balance.json). Two nights fall, at 80–260 s and 560–740 s. The Linen dressing can be offered once, from 4:00.
 
-| Status | From | HP × | Enemy hit × | Teutonic draw |
-|---|---|---|---|---|
-| PROPOSED | 0:00 | 1 | 1 | 23% |
-| PROPOSED | 3:45 | 1.08 | 1.03 | 42% |
-| PROPOSED | 7:30 | 1.16 | 1.06 | 58% |
-| PROPOSED | 11:15 | 1.25 | 1.1 | 72% |
+**Waves (APPROVED, 80. The numbers are not).** A new wave comes every 30 s, 30 in all. It pours in for up to 14 s from one side and then ebbs. Between the waves a thin stream from all sides goes on, so the fight never stops. A wave and its stream begin with 45 soldiers and grow by 18% every minute. 30% of them are the stream. The first two waves have no knights and no priests.
+
+**Harder stages (APPROVED, 81. The times and numbers are not).** Each stage opens with its commander, with a wave half as large again, and with its name on the screen.
+
+| Status | From | Stage | HP × | Enemy hit × | Teutonic draw | Trained squads of five in a wave | Sides | Its first wave, and the stream until the next |
+|---|---|---|---|---|---|---|---|---|
+| PROPOSED | 0:00 | The scouts | 1 | 1 | 23% | 2 | 1 | 31 and 14 |
+| PROPOSED | 4:00 | The vanguard | 1.08 | 1.03 | 42% | 3 | 1 | 92 and 26 |
+| PROPOSED | 7:00 | The host | 1.16 | 1.07 | 55% | 4 | 2 | 151 and 43 |
+| PROPOSED | 10:00 | The great host | 1.25 | 1.11 | 68% | 5 | 2 | 247 and 71 |
+| PROPOSED | 13:00 | The last assault | 1.35 | 1.15 | 80% | 6 | 3 | 406 and 116 |
+
+Footmen wait while the crowd is at its limit (60, and 8 more every minute), and those who have not come by the next wave stay away. So late waves are only as large as the hero can make room for. By calculation about 6,000 soldiers are sent in all, about as many as in playtest 06: fewer until minute nine, more after minute eleven.
 
 | Status | Time | Who comes |
 |---|---|---|
+| PROPOSED | 1:45 | A spirit |
+| PROPOSED | 3:15 | A spirit |
 | PROPOSED | 4:00 | Marshal of the Livonian Order, with three soldiers |
 | PROPOSED | 5:30 | The Sheet Keeper, alone |
 | PROPOSED | 7:00 | Teutonic Marshal, with three soldiers |
-| PROPOSED | 7:59 | Four Teutonic shields in a row, with a crossbowman three tiles behind. They come from where the hero is heading (APPROVED, 73. The numbers are not) |
+| PROPOSED | 7:45 | Four Teutonic shields in a row, with a crossbowman three tiles behind. They come from where the hero is heading (APPROVED, 73. The numbers are not). It was 7:59, a second before a wave that would have hidden them |
 | PROPOSED | 9:00 | The Grain Widow, alone |
-| PROPOSED | 11:30 | Master of Livonia, with three soldiers |
+| PROPOSED | 9:45 | A spirit |
+| PROPOSED | 10:00 | Master of Livonia, with three soldiers. It was 11:30 |
+| PROPOSED | 10:45 | A spirit |
+| PROPOSED | 11:45 | The wraith |
 | PROPOSED | 13:00 | Grand Master, with three soldiers |
+
+The marshal with a weapon keeps his own times.
 
 ### The ferryman · PROPOSED
 
@@ -855,17 +869,19 @@ They are in `trial.hearth` and `trial.news`. Carried Embers: small fires of radi
 
 ### Night spirits in numbers · PROPOSED
 
-That they are heavy is APPROVED (60). The numbers are not. They are in `trial.night` of [balance.json](../MonoGame/Core/Oak/balance.json) and multiply the health and damage in the tables above, before the scaling of the fight.
+That they are rare and strong, like a small boss of the night, is APPROVED (82). The numbers are not. They are in `trial.night` of [balance.json](../MonoGame/Core/Oak/balance.json) and multiply the health and damage in the tables above, before the scaling of the fight. The times are in `trial.long.spirits`.
 
-| Status | Part | Rule | At 1:30 | At 10:00 |
+| Status | Part | Rule | At 1:45 | At 11:45 |
 |---|---|---|---|---|
-| PROPOSED | Health | × 2.3, and 0.4 more each minute | × 2.9 | × 6.3 |
-| PROPOSED | Damage | × 1.25, and 0.06 more each minute | × 1.35 | × 1.85 |
-| PROPOSED | Stagger | They feel half of it | | |
-| PROPOSED | Number in one haunting | 4, and one more every second minute | 4 | 9 |
-| PROPOSED | Time between two of them | 30 s shared among them, 40% more or less by chance | about 7 s | about 3 s |
+| PROPOSED | Health | × 3, and 1.4 more each minute | × 5.5, about 440 to 510 | × 19.5, the wraith about 2,700 |
+| PROPOSED | Damage | × 1.6, and 0.06 more each minute | × 1.7 | × 2.3 |
+| PROPOSED | Stagger | They feel 35% of it. A stun holds for 2 s, and then they cannot be staggered for 4 s | | |
+| PROPOSED | Who comes | Vėlė, kaukas and žaltys in an order that changes from run to run, then the first of them again. The wraith comes last | | |
+| PROPOSED | What it leaves | A choice of three gifts, as with a new level, and 8 amber. Nothing if it lives until dawn | | |
 
-A spirit fixes its aim at once, so its warning is drawn during the whole wind-up. The blow then fills exactly the ground it strikes. The edges of the screen darken while a spirit is within 16 tiles. The first spirit of a haunting that comes within 9 tiles silences the acorns until it has struck, for 8 s at most (APPROVED, 76. The numbers are not).
+They cannot be frozen, pinned, pushed or confused, like the masters.
+
+A spirit fixes its aim at once, so its warning is drawn during the whole wind-up. The blow then fills exactly the ground it strikes. The edges of the screen darken while a spirit is within 16 tiles. When it comes within 9 tiles it silences the acorns until it has struck, for 8 s at most (APPROVED, 76. The numbers are not).
 
 ### Sizes of acorns and amber · PROPOSED
 
@@ -880,7 +896,7 @@ That value can be seen is APPROVED (62). The steps are in `trial.heaps`. The rul
 
 ### The growing crowd · PROPOSED
 
-More enemies with every minute is APPROVED (36). The numbers are not. They are in `trial.crowd` of [balance.json](../MonoGame/Core/Oak/balance.json). **Minute** counts from the start of the run, on the road through all its fights, and starts at 0.
+More enemies with every minute is APPROVED (36). The numbers are not. They are in `trial.crowd` of [balance.json](../MonoGame/Core/Oak/balance.json). **Minute** counts from the start of the run, on the road through all its fights, and starts at 0. In the long fight only the limit applies, because [waves](#the-long-fight--proposed) have replaced the rest there.
 
 | Status | Part | Rule | Minute 0 | Minute 3 | Minute 7 | Minute 15 |
 |---|---|---|---|---|---|---|

@@ -2,6 +2,15 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-28 · Claude · Waves, harder stages and spirits as small bosses
+
+- **Waves (80):** in the 15-minute fight a wave comes every 30 seconds from one side, later from two and three, and then ebbs. Each minute brings 18% more. The short fights are unchanged.
+- **Five stages (81):** 0:00, 4:00, 7:00, 10:00 and 13:00, each with a commander, a larger first wave and its name on the screen. The Master of Livonia moved from 11:30 to 10:00, the wall of shields from 7:59 to 7:45.
+- **Spirits (82):** five in the long fight instead of about 65. At first about as tough as a marshal, late in the fight tougher than the masters, with boss rules against stun, ice and pushing. Whoever fells one chooses a gift. This holds in the short fights too.
+- **By calculation:** about 6,000 soldiers are sent in all, as before, but fewer until minute nine and more after minute eleven. The crowd on the map at once has the same limit as before.
+- **Watch:** the last two minutes may be too hard, levels come a little later because of fewer soldiers early on, and five free gifts make a build stronger.
+- **Not checked:** nothing was built or run. New checks for waves and spirits, and a picture of a stage opening, are written but have never run.
+
 ## 2026-12-28 · Claude · Quieter music in the fight
 
 - The director heard the music in playtest 06. Day and night pieces now play at 75% of that loudness, the title screen is unchanged (**decision 79**). Only three numbers in `Game/Assets/Music/music.json` changed.

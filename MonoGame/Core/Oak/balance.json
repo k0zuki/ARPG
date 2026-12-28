@@ -188,16 +188,14 @@
       "bowPatience": 1.5
     },
     "night": {
-      "every": 4,
-      "group": 4,
-      "groupPerMinute": 0.5,
-      "spreadSeconds": 30,
+      "every": 10,
       "quietSeconds": 9,
-      "hp": 2.3,
-      "hpPerMinute": 0.4,
-      "hit": 1.25,
+      "hp": 3,
+      "hpPerMinute": 1.4,
+      "hit": 1.6,
       "hitPerMinute": 0.06,
-      "stagger": 0.5,
+      "stagger": 0.35,
+      "amber": 8,
       "hushWithin": 9,
       "hushSeconds": 8
     },
@@ -210,33 +208,63 @@
     },
     "long": {
       "duration": 900,
-      "arrivalEvery": 9,
+      "surge": {
+        "every": 30,
+        "pour": 14,
+        "first": 45,
+        "growth": 1.18,
+        "between": 0.3,
+        "opening": 1.5,
+        "spread": 0.9
+      },
       "phases": [
         {
-          "name": "Split Oak",
+          "name": "The scouts",
+          "from": 0,
           "teutonic": 0.23,
           "hp": 1,
-          "hit": 1
+          "hit": 1,
+          "trained": 2,
+          "sides": 1
         },
         {
-          "name": "Split Oak",
+          "name": "The vanguard",
+          "from": 240,
           "teutonic": 0.42,
           "hp": 1.08,
-          "hit": 1.03
+          "hit": 1.03,
+          "trained": 3,
+          "sides": 1
         },
         {
-          "name": "Split Oak",
-          "teutonic": 0.58,
+          "name": "The host",
+          "from": 420,
+          "teutonic": 0.55,
           "hp": 1.16,
-          "hit": 1.06
+          "hit": 1.07,
+          "trained": 4,
+          "sides": 2
         },
         {
-          "name": "Split Oak",
-          "teutonic": 0.72,
+          "name": "The great host",
+          "from": 600,
+          "teutonic": 0.68,
           "hp": 1.25,
-          "hit": 1.1
+          "hit": 1.11,
+          "trained": 5,
+          "sides": 2
+        },
+        {
+          "name": "The last assault",
+          "from": 780,
+          "teutonic": 0.8,
+          "hp": 1.35,
+          "hit": 1.15,
+          "trained": 6,
+          "sides": 3
         }
       ],
+      "spirits": [105, 195, 585, 645, 705],
       "commands": [
         {
           "second": 240,
@@ -255,7 +283,7 @@
           "enemy": "plague.grain"
         },
         {
-          "second": 690,
+          "second": 600,
           "enemy": "livonian.master"
         },
         {
@@ -264,7 +292,7 @@
         }
       ],
       "wall": {
-        "second": 479,
+        "second": 465,
         "front": ["teutonic.shield", "teutonic.shield", "teutonic.shield", "teutonic.shield"],
         "behind": ["teutonic.bow"],
         "gap": 1.4,

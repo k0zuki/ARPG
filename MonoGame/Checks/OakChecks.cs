@@ -39,6 +39,7 @@ static class OakChecks
         Clashes();
         Fitting();
         Habits();
+        Surges();
         Prices();
         Rewards();
         Roads();
@@ -119,6 +120,25 @@ static class OakChecks
         r.Slots.Add(new("drum")); Check(r.Fits(0, "aidas"), "Wrong Choir with the drum");
         Console.WriteLine("PASS  one conversion, fire against rain, homing, marks and Wrong Choir");
     }
+    static void Surges()
+    {
+        var w = T.Long.Surge; var stages = T.Long.Phases;
+        Check(w.Growth > 1 && w.Pour < w.Every && stages[0].From == 0 && stages.All(p => p.From % w.Every == 0 && 2 * p.Trained <= w.Pour), "the plan of the waves");
+        Check(stages.Zip(stages.Skip(1), (a, b) => b.From > a.From && b.Hp > a.Hp && b.Hit > a.Hit && b.Trained > a.Trained).All(x => x), "every stage is harder than the one before");
+        var r = new Run(1, 5001, longFight: true); r.Slots[0].Due = 99999; int[] born = new int[w.Every]; List<float> from = [];
+        for (int i = 0; i < w.Every * 60 - 1; i++)
+        {
+            int had = r.Spawned; r.Safe = r.Tick + 100; r.Advance(default); born[r.Tick / 60] += r.Spawned - had;
+            if (r.Spawned > had && r.Tick < w.Pour * 60) from.AddRange(r.Mobs.TakeLast(r.Spawned - had).Select(e => Angle(e.P - r.P)));
+        }
+        int body = born.Take(w.Pour + 1).Sum(), ebb = born.Skip(w.Pour + 1).Sum();
+        Check(body > 3 * ebb && ebb > 0 && Math.Abs(body + ebb - w.First) < 6, $"a wave comes and ebbs  {body} and {ebb}");
+        float side = Angle(from.Aggregate(Vector2.Zero, (sum, a) => sum + Dir(a)));
+        Check(from.Count(a => MathF.Abs(MathF.IEEERemainder(a - side, MathF.Tau)) < 1) > from.Count * .6f, "the first wave comes from one side");
+        r.Mobs.Clear(); r.Tick = stages[1].From * 60 - 1; r.WaveIndex = Array.IndexOf(r.Arrivals, stages[1].From); r.Advance(default);
+        Check(r.Stage == stages[1] && r.Wave == stages[1].From / w.Every + 1 && r.Mobs.Any(e => e.Role == "marshal"), "a stage opens with its commander");
+        Console.WriteLine($"PASS  waves of the long fight: {body} soldiers, then {ebb}, and {stages.Length} stages");
+    }
     static void Habits()
     {
         Vector2 Open(Run r) => Enumerable.Range(0, 64).Select(i => Dir(i * MathF.Tau / 64)).First(v => Terrain.Sight(r.P, r.P + v * 10, .5f));
@@ -143,23 +163,17 @@ static class OakChecks
         var d = new Run(1) { WaveIndex = 26 }; var archer = d.Spawn(Ranks["teutonic.bow"], d.P + way * 4);
         Wait(d, 150); Check(Dist(archer.P, d.P) > 6.5f && d.Attacks > 0, "crossbowman takes a place at a distance and shoots");
         Check(archer.Post is { } post && Terrain.Sight(post, d.P, .3f), "crossbowman chooses open ground");
-        var n = new Run(1, 5001, longFight: true); n.WaveIndex = Array.IndexOf(n.Arrivals, 89); n.Tick = 89 * 60; n.Advance(default);
-        n.WaveIndex = n.Arrivals.Length;
-        List<Soldier> spirits = []; List<float> sides = [];
-        for (int i = 0; i < 35 * 60; i++)
+        var n = new Run(1, 5001, longFight: true); n.Slots[0].Due = 99999; List<Soldier> spirits = [];
+        foreach (int second in T.Long.Spirits)
         {
-            if (n.Mode == State.Draft) { n.Choose(0); continue; }
-            n.Safe = n.Tick + 100; n.Advance(default);
-            foreach (var e in n.Mobs.Where(e => e.D.Faction == "night" && e.Born == n.Tick)) { spirits.Add(e); sides.Add(Angle(e.P - n.P)); }
+            n.Mobs.Clear(); n.WaveIndex = Array.IndexOf(n.Arrivals, second); n.Tick = second * 60 - 1; n.Safe = n.Tick + 100; n.Advance(default);
+            spirits.AddRange(n.Mobs.Where(e => e.D.Faction == "night"));
         }
-        Check(spirits.Count == T.Night.Count(1) && spirits.Select(e => e.D.Id).Distinct().Count() == 4 && spirits.Count(e => e.Role == "wraith") == 1, "the night opens with spirits of every kind");
-        Check(spirits.Zip(spirits.Skip(1), (one, next) => next.Born - one.Born).All(gap => gap > 200), "spirits come one after another");
-        Check(sides.Zip(sides.Skip(1), (one, next) => MathF.Abs(MathF.IEEERemainder(next - one, MathF.Tau))).All(gap => gap > .8f), "spirits come from different sides");
-        Check(spirits.All(e => e.Max > 2 * e.D.Hp && e.Might > 1.2), "spirits are heavier than soldiers");
-        var later = new Run(1, 5001, longFight: true) { Tick = 600 * 60 }.Spawn(Ranks["night.wraith"], n.P);
-        Check(later.Max > spirits.First(e => e.Role == "wraith").Max, "spirits grow with the night");
+        Check(spirits.Count == T.Long.Spirits.Length && spirits.Select(e => e.D.Id).Distinct().Count() == 4 && spirits[^1].Role == "wraith", "spirits come one at a time, and every kind comes");
+        Check(spirits.All(e => e.Boss && e.Elite && e.Max > 4 * e.D.Hp && e.Might > 1.5) && spirits[3].Max > 2 * spirits[0].Max, "spirits are small bosses and grow with the night");
+        n.Damage(spirits[^1], 99999, "physical", null); n.Advance(default); Check(n.Mode == State.Draft && n.Options.Count == 3, "a spirit leaves a gift");
         Check(Enumerable.Range(1, 12).Select(amount => T.Heaps.Size("acorn", amount)).SequenceEqual([0, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3]) && T.Heaps.Size("amber", 5) == 2 && T.Heaps.Size("amber", 10) == 3, "bigger finds look bigger");
-        Console.WriteLine("PASS  shield front, standard, knight's charge, the healing circle, crossbowman's place and spirits from all sides");
+        Console.WriteLine("PASS  shield front, standard, knight's charge, the healing circle, crossbowman's place and spirits as small bosses");
     }
     static void Training()
     {

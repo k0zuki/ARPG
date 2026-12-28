@@ -6,12 +6,12 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
 {
     public readonly Fighter D = kind;
     public string Role => D.Role;
-    public bool Boss => Role == "master";
+    public bool Boss => Role == "master" || D.Faction == "night";
     // The marshal who carries a weapon.
     public bool Bearer;
     // The share of his own blow that he strikes with. Not 1 for that marshal and for spirits.
     public double Might = 1;
-    public bool Elite => Bearer || Role is "master" or "knight" or "marshal" or "banner" || D.Faction == "plague";
+    public bool Elite => Bearer || Role is "master" or "knight" or "marshal" or "banner" || D.Faction is "plague" or "night";
     public bool Alive => Hp > 0;
     public readonly int Id = id, Max = hp, Born = born;
     public Vector2 P = p, Home = p, Aim, Face = -Vector2.UnitX, Seek, OrderPoint;
@@ -118,7 +118,10 @@ public sealed partial class Run
     int nextBee, globalHits, DashEnd;
     public int Limit => Frames(Long ? T.Long.Duration : T.Duration);
     public int[] Arrivals => Long ? LongArrivals : T.Arrivals;
-    public Stage Stage => Long ? T.Long.Phases[Math.Min(Tick * T.Long.Phases.Length / Limit, T.Long.Phases.Length - 1)] : T.Phases[Room];
+    public Stage Stage => Long ? T.Long.Phases.Last(p => p.From * 60 <= Tick) : T.Phases[Room];
+    // The wave that is coming or ebbing now, counted from 1, and how many there are.
+    public int Wave => Math.Min(Tick / 60 / T.Long.Surge.Every + 1, AllWaves);
+    public static int AllWaves => T.Long.Duration / T.Long.Surge.Every;
     public double Hour => (T.StartHour + (Room * T.Duration + Tick / 60d) * 24 / R.DaySeconds) % 24;
     public bool Night => Hour >= T.Encounters.NightStart || Hour < T.Encounters.NightEnd;
     public double Sun => Night ? 0 : Math.Clamp(Math.Min((Hour - 5) / 3, (20 - Hour) / 3), 0, 1);
@@ -141,10 +144,10 @@ public sealed partial class Run
         Tick = WaveIndex = Dash = Safe = Slow = Sick = Nightmare = Hurt = Shield = ShieldUntil = LapKills = DashEnd = 0;
         firstWave = firstArc = firstCurse = bread = 0; lastHeal = -60; nextBee = 120; Wall = -60; CastTick = -100; Hp90 = Hp180 = 0;
         Shuffled = Dressing = Moving = false; priorAnswer = null; bank = null; Momentum = 0;
-        SiteIndex = new[] { 0, 2, 1, 4 }[Room]; P = Pos(SiteIndex); Nav.Fill(P); Scatter(); nextPush = 90; haunts = came = 0; nextBearer = T.Marshal.First * 60;
+        SiteIndex = new[] { 0, 2, 1, 4 }[Room]; P = Pos(SiteIndex); Nav.Fill(P); Scatter(); nextPush = 90; ghosts = coming = trained = 0; drip = 0; nextBearer = T.Marshal.First * 60;
         Bell = -1; FerryUntil = 0; hush = null; hushed = false;
         foreach (var s in Slots) { s.Due = 20; s.Previous = null; s.Count = 0; s.Cast = -100; }
-        deck = new(Seed + Room * 5189); visit = deck.NextDouble() < T.Encounters.PlagueChance && !Long;
+        deck = new(Seed + Room * 5189); visit = deck.NextDouble() < T.Encounters.PlagueChance && !Long; deck.Shuffle(kinds);
         if (God == "devil" && Room == 0 && !Showcase) rollExtra = 2;
     }
     public void Cross()
@@ -182,7 +185,7 @@ public sealed partial class Run
         {
             if (God == "death" && !RescueUsed)
             {
-                RescueUsed = true; Hp = 1; Quarry = Mobs.Where(e => e.Elite && e.Alive && Dist(e.P, P) < 16).MinBy(e => Dist(e.P, P));
+                RescueUsed = true; Hp = 1; Quarry = Mobs.Where(e => e.Elite && e.D.Faction != "night" && e.Alive && Dist(e.P, P) < 16).MinBy(e => Dist(e.P, P));
                 if (Quarry == null) Rescue(); else RescueUntil = Tick + RescueFrames;
             }
             else { Lose(source); return; }

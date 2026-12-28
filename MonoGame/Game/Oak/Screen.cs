@@ -41,7 +41,7 @@ public sealed partial class CrossingGame
         Label($"{(int)s.Hour:00}:{(int)(s.Hour % 1 * 60):00}    {sky}   /   " + (s.Rain ? "Rain" : "Clear"), 1118, 36, Ice, 1);
         string bonus = (s.Sun > 0 ? $"Fire +{s.Sky("fire"):0.#}%   " : "") + (s.Sun < 1 ? $"Spirit +{s.Sky("spirit"):0.#}%" : "");
         Text(bonus.Trim(), 1118, 60, 0, Paper, 1);
-        Text(s.Rain ? "Cold and lightning +10%" : $"{s.Kills} slain   ·   Patrol {s.WaveIndex} / {s.Arrivals.Length}", 1118, 82, 0, Sand, 1);
+        Text(s.Rain ? "Cold and lightning +10%" : $"{s.Kills} slain   ·   " + (s.Long ? $"Wave {s.Wave} / {Skuodas.Run.AllWaves}" : $"Patrol {s.WaveIndex} / {s.Arrivals.Length}"), 1118, 82, 0, Sand, 1);
         string status = s.Quarry != null ? "Giltinė    " + Clock(s.RescueUntil - s.Tick) : s.Sick > s.Tick ? "Sickness" : s.Nightmare > s.Tick ? "Nightmare" : s.Slow > s.Tick ? "Slowed" : s.Shield > 0 ? "Shield  +" + s.Shield :
             s.Is("rider") && s.Momentum >= (s.Mastery == 0 ? 4 : 6) ? "Thrust primed" : s.Is("priest") ? "Auka   " + s.Auka : s.Is("seer") ? "Omen   " + s.Primary % 5 + " / 5" : s.CanEat ? "E   Eat bread" : "";
         if (status != "") { Box(20, 101, 222, 31, Ink * .83f); Label(status, 34, 117, Gold); }
@@ -64,6 +64,12 @@ public sealed partial class CrossingGame
             Text(tip, 640, 606, 0, Paper, 1);
         }
         FerrySign(s);
+        // A harder stage of the long fight announces itself for four seconds.
+        if (s.Long && s.Mode == State.Fight && s.Stage.From > 0 && s.Tick - s.Stage.From * 60 is >= 0 and < 240 and var shown)
+        {
+            float a = Math.Clamp(Math.Min(shown / 20f, (240 - shown) / 40f), 0, 1);
+            Text(s.Stage.Name, 640, 136, 3, Gold * a, 1); Label("Stronger from now on", 640, 166, Paper * a, 1);
+        }
         if (!overview)
         {
             Box(972, 656, 288, 40, Ink * .84f); Text("Tab   Map    ·    V   Edges    ·    P   Build", 1116, 676, 0, Sand, 1);

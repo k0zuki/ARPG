@@ -20,6 +20,8 @@
 | **Night** | The acorns fall silent when a spirit comes close, and a footman looks over his shoulder | 76 |
 | **Music** | Your seven pieces: title, day, night and after the fight | 77 |
 
+**Changed since, for the next build. Nothing of it has been built or run:** quieter music in the fight (79), soldiers in waves that grow by 18% a minute (80), harder stages at 4:00, 7:00, 10:00 and 13:00 (81), and night spirits as five small bosses that leave a gift (82). [The timeline](../docs/GAME_DESIGN.md#the-long-fight--proposed).
+
 ## Question for you
 
 **Which letters?** [Four side by side](../art/screenshots/playtest-06/letters.png). **A, Grenze**, is in playtest 06: a book letter with a trace of the monks' script. **B, Alegreya**, is calmer and the easiest to read when small. **C, Texturina**, is lighter and more ornate. Claude recommends A.

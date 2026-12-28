@@ -7,15 +7,13 @@ This text is Claude's proposal. The runs are a test the director asked for. They
 
 ## The same small amount for both
 
-| | Hero | Seed | Why |
-|---|---|---|---|
-| **Run 1** | Vaidilutė | 7001 | The director's one recorded win. Is she too strong? |
-| **Run 2** | Vingaudas the Guardian | 7001 | The director lost him at 1:37. Are his first minutes fair? He also shows the new blows in eight directions |
+**One run with each of the ten heroes, all on seed 7001.** The director: *"you can do 1 run each per character"*. Same order for both, as on the hero screen: Vaidilutė, Herkus, Skirgaila, Krivis, Birutė, Vingaudas, Rimgaila, Austėja, Ragana, Butautas.
 
 - The 15-minute fight, with an empty tree, no patron and no mastery.
 - **One attempt each.** A run ends at death or at 15:00. No second try, also after an early death.
-- **At most 30 looks at the screen per run**, about one for every 30 seconds of play.
-- No other heroes, no series of automatic fights, no code review, no new art.
+- **At most 8 looks at the screen per run**, 80 in all. Good moments: the first wave, the first marshal, a harder stage, a night spirit, and just before death.
+- Gifts and weapons come as short text and are not counted as looks. From level 8 on you may give the helper a list of what you prefer, instead of choosing each gift yourself.
+- No other runs, no series of automatic fights, no code review, no new art.
 
 ## How an AI plays
 
@@ -35,9 +33,9 @@ Claude adds the helper and its exact commands here once playtest 07 is on `main`
 
 ## What to answer
 
-For each run one line: time survived, level, slain, weapons, and what killed you. Then, for both runs together, one or two sentences each:
+One table with a line for each hero: time survived, level, slain, weapons, what killed you, and in a few words how this hero felt different. Then, for all runs together, one or two sentences each:
 
-1. **The start.** Were the first three minutes fair?
+1. **The start.** Were the first three minutes fair? For which heroes not?
 2. **The waves.** Could you feel a wave come and go? Was a harder stage noticeable?
 3. **Danger.** Did you see what hit you before it did? Name the worst case.
 4. **Choices.** Which gift was easy to choose, which was hard, which card did you not understand?
@@ -52,7 +50,7 @@ End with **at most five findings**, the most important first. Mark each as *brok
 - **Claude:** `T-003-claude-findings.md`
 - **ChatGPT:** `T-003-chatgpt-findings.md`, with at most six pictures in `design/ideas/pictures/`, on one branch `chatgpt/YYYY-MM-DD-HHMM-playtest-07`
 
-Claude then compares both: what both found, what only one found, and where they disagree. The director gets **one page with at most five things to decide**. Nothing is changed in the game before that.
+Claude then compares both: what both found, what only one found, and where they disagree. One run per hero is little: a hero counts as too weak or too strong only if both of us saw it, and even then as a suspicion. The director gets **one page with at most five things to decide**. Nothing is changed in the game before that.
 
 ## Said beforehand
 

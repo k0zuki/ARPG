@@ -33,9 +33,7 @@
 4. **Night spirits:** A more health, B leave them. Claude: A. ChatGPT found them frightening at times.
 5. **Words:** A examples on *Darnumas* and *Tyla* and the last hits on the defeat screen, B leave it. Both: A.
 
-**The tree and the evolutions:** is the Sun Anvil in the middle of the tree right, with several options to buy and one lit in each run? Claude and ChatGPT: yes. [Round two](ideas/T-004-tree-for-evolutions.md). It belongs together with [C-010](ideas/C-010-what-emberlight-teaches.md).
-
-**The tree, round two:** 97 to 99 are agreed as directions. Open: six dashes, of which you carry one in a run, and a skill smithy for the body, so that the tree is about weapons and supports. Claude: yes to both. ChatGPT's questions are ready. [The notes](ideas/C-010-what-emberlight-teaches.md#round-two-the-directors-answers-path-of-exile-2-and-the-skill-smithy).
+**The lasting tree:** 97 to 99 are agreed as directions. Three questions are open: **(1)** six dashes, of which you carry one in a run, **(2)** a skill smithy for the body, so that the tree is about weapons and supports, **(3)** the Sun Anvil in the middle, only for evolutions, with several helps to buy and one lit in each run. Claude: yes to all three. ChatGPT: yes to the third, not asked yet about the others. [The notes](ideas/C-010-what-emberlight-teaches.md#round-two-the-directors-answers-path-of-exile-2-and-the-skill-smithy) and [the Sun Anvil](ideas/T-004-tree-for-evolutions.md).
 
 **Which letters?** [Four side by side](../art/screenshots/playtest-06/letters.png). **A, Grenze**, is in the game: a book letter with a trace of the monks' script. **B, Alegreya**, is calmer and the easiest to read when small. **C, Texturina**, is lighter and more ornate. Claude recommends A.
 

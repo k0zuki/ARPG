@@ -57,7 +57,7 @@ It is a turn-based role-playing game for phones, not a crowd fighter. It is also
 
 **4 · Deeds that open a step.** Each boss in Emberlight gives a talent point the first time it falls. Ours could do the same once for each commander and each kind of night spirit. It gives a reason to hunt them, beside amber. It also fits the signs in way B of T-004.
 
-**What this means for T-004.** Claude still recommends A, the smithy in the middle. Two things could be added: its last step becomes a choice, *a fifth place for a weapon* **or** *evolutions one weapon level sooner*, and the deeds of point 4 pay for part of it. Emberlight itself took its middle out, because what stood there had grown without being asked for. That is a warning to keep ours small.
+**What this means for T-004.** Round two below replaces what stood here: the middle becomes the Sun Anvil, for evolutions only, without a fifth place for a weapon. Emberlight itself took its middle out, because what stood there had grown without being asked for. That is a warning to keep ours small.
 
 ## Other finds
 
@@ -134,7 +134,7 @@ Counted on 28 December from the data behind its [official tree page](https://pat
 |---|---|---|
 | **The skill smithy,** a page of its own | **Who you are:** health, armour, protection, walking, dash recovery, pickup reach, lifesteal (51 of today's steps), and one step of experience | A short list with levels, paid with amber. No roads. Always on. Does not count towards the 40 |
 | **The tree** | **What your weapons do:** damage, speed and area as road steps (the other 39), the rule steps, keystones, dashes | Roads, choices, at most 40. Free to change |
-| **The Sun Anvil,** the ring in the middle of the tree | **Evolutions only.** ChatGPT's idea from T-004: buy several helps, light one for each run | Reached by the roads of the tree |
+| **The Sun Anvil,** the ring in the middle of the tree | **Evolutions only.** ChatGPT's idea from T-004: buy several helps, light one for each run. Three helps, in [T-004](T-004-tree-for-evolutions.md): draw a marshal's choice again, a level for both weapons of a pair, a fourth card once in a run. No experience here, it stands in the skill smithy only | Reached by the roads of the tree |
 
 - **For:** the tree becomes exciting, because no step in it is only "+3 health". A beginner has a simple place to grow. The amber always has a clear use.
 - **Against:** everybody buys the same things in the smithy, so it holds no real choice. It must stay short and must not make you strong enough to stand still. ChatGPT's objection is fair too. That is why the smithy takes nothing from the 40: the only thing the two share is amber, and both pages show it.

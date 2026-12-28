@@ -1,0 +1,55 @@
+{
+  "order": "A-003",
+  "part": "Aukuras · B · Ground fire",
+  "base": "b5cb8c9db3ec4b704f451a2ff08266ff310d4dd7",
+  "status": "APPROVED",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "layout": "Straight alpha RGBA. Use nearest neighbour. Files relative to this manifest. Rows top to bottom. Anchors in pixels from cell top left. Seconds apply to a whole row.",
+  "handoff": [
+    "Use this sheet for the standing Aukuras fire in place of Weapons/altar.png. Keep the original in reserve and leave Walking Coals unchanged.",
+    "Keep the existing radius scaling, phase and playback. The 96 px radius is the base at 100% area. Krivis starts at 112% before other bonuses.",
+    "Proposed for integration by Claude. When a locked enemy warning near the hero overlaps this fire, reduce the affected fire to 45% opacity for the lock, then restore it. Keep the warning at full strength. Apply this to each overlapping fire and retain the normal fade at the start and end.",
+    "The warning fade was previewed in a staged scene. It needs runtime support and is separate from the artwork. Check the warning edge in night rain, with Open Ground and with two fires."
+  ],
+  "items": [
+    {
+      "file": "altar.png",
+      "subject": "Aukuras",
+      "view": "Eight frames in one row. Low fire inside irregular heated fieldstones.",
+      "size": [
+        1792,
+        224
+      ],
+      "cell": [
+        224,
+        224
+      ],
+      "anchor": [
+        112,
+        112
+      ],
+      "frames": 8,
+      "seconds": 1,
+      "loop": true,
+      "rows": 1,
+      "rowNames": [
+        "altar"
+      ],
+      "radiusPx": 96,
+      "notes": "Low flames follow broken patches of fuel through the middle and out toward the stones. Check warning contrast when two fires overlap.",
+      "status": "APPROVED",
+      "prompt": null,
+      "method": "Original code-drawn pixel art with hand-placed fuel, stone facets, animated flames and drifting embers.",
+      "sha256": "3c70011bf91eb3e318f7e2755e363559a1d8821dc5b9aef0c1797df800d510dd",
+      "columns": 8,
+      "framesPerRow": 8,
+      "fps": 8,
+      "supersedes": "art/source/A-003/Weapons/altar.png"
+    }
+  ],
+  "approvalScope": "The director selected Ground fire for the next playtest. Final art approval follows in-game review."
+}

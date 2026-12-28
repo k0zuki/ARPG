@@ -1,5 +1,7 @@
 # T-004 · The lasting tree and the evolutions
-STATUS: OPEN. Both AIs have answered. **The newest proposal is [round two](#round-two--claude-answers-28-december-2026), and the split into three parts is in [C-010](C-010-what-emberlight-teaches.md).** Nothing here is decided or programmed
+STATUS: REPLACED by [T-005](T-005-one-plan-for-the-tree.md)
+
+> **Newer plan:** the tree, the skill smithy, the dash and the help for evolutions are now in [T-005](T-005-one-plan-for-the-tree.md). The director turned down a separate place for evolutions and a dash that is swapped before each run. This file stays as background.
 
 The director, on 28 December 2026: *"I think I prefer weapon + weapon, it's not supposed to be easy to get, but can/should get easier with more runs when you upgrade your skilltree to be more dangerous and get more xp faster. so we might possibly need to rework the skilltree or even make a secondary upgrade section of some sort."* And later: *"share the evo and skills things with gpt too so it can add to the brainstorming"*.
 

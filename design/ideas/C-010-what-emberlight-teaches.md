@@ -1,5 +1,7 @@
 # C-010 · What Emberlight teaches us
-STATUS: OPEN, round two. Directions 2, 3 and 4 are agreed (97 to 99). Nothing is programmed. **ChatGPT's questions are in [round two](#round-two-the-directors-answers-path-of-exile-2-and-the-skill-smithy)**
+STATUS: OPEN for the other finds. The tree parts moved to [T-005](T-005-one-plan-for-the-tree.md). Nothing is programmed
+
+> **Newer plan:** the tree, the skill smithy, the dash and the help for evolutions are now in [T-005](T-005-one-plan-for-the-tree.md). The director turned down a separate place for evolutions and a dash that is swapped before each run. The findings about Emberlight and Path of Exile 2 and the other finds below still count. ChatGPT answers in T-005.
 
 The director, on 28 December 2026: *"review how emberlight is doing, they have a pretty fleshed out skill tree system. also scan for anything else that could inspire a good feature or optimization for us"*.
 

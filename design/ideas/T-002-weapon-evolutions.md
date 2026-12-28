@@ -156,6 +156,38 @@ Show both futures on the bow’s pause page from the start. Each relevant reward
 
 **Smallest trial** · Give the player either bow in the same encounter. Repeat with one isolated heavy enemy and with a dense rank shielding a crossbowman. Can the player name both ingredients, explain which bow they would want next time and still dodge? The biggest programming cost is carrying supports across the change. The biggest art risk is reading the swarm’s second launch at night.
 
+### 6 · Four weapons and the supports they inherit
+
+**PROPOSED · Support keeping the ranks the player earned.** Try one evolution per run, free on the qualifying pick or later in the build pause. Two level V weapons become one weapon and free one weapon slot. A level V weapon and its fitted rank III support become one weapon and free one support socket.
+
+![Four evolution concepts and the support rules](../../art/concepts/T-002/Four-weapons.png)
+
+[Interactive mockup](../../art/concepts/T-002/Weapon-evolutions.html) · Download the HTML and open it locally. Try **Grave Bell → 7001 → Favour the drum**, then preview the next marshal offer. Compare **7002** and **Trial · Ten**. The first two use Herkus’s final equipment. The third is a hypothetical full build. The choices illustrate the proposal without simulating combat.
+
+| Weapon | Ingredients | What changes in a fight |
+|---|---|---|
+| **Grave Bell** | Hammer Blow V + Wake Drum V | Smash the front rank with the clapper. Step away as a second wave closes on the first. Their crossing stuns the soldiers following you. Aftershock on the clapper repeats only the physical blow. |
+| **Ford Pike** | Spear Thrust V + Boat Pole Sweep V | Thrust through a column. The paddle turns crosswise on the return and parts the rank to either side. Follow it through the gap. A soldier shoved forwards by Battering Ram cannot be shoved again by the returning blade. |
+| **The Aurochs** | Spear Thrust V + Battering Ram III | The horns catch the first ordinary soldier and drive him up to five extra tiles, knocking over up to three men. A wall ends the rush with a crushing hit. A heavy foe takes the impact in place. |
+| **The Last Sheaf** | Pitchfork V + Angry Swarm V | Plant a straw figure at the middle tine’s last hit. Bees fly from it to the soldiers the outer tines pushed aside, then seek nearby archers if the flanks are bare. The next thrust moves the same sheaf. One brood at a time. |
+
+**I would try Ford Pike first.** Vingaudas can open a road through a fight with his own weapon. Give him the same column at a bridge with The Aurochs and he has a reason to hold his ground instead. Can a player see which direction the bodies will move after one attack?
+
+#### What stays, moves or waits
+
+1. **Stay.** Carry up to five compatible supports at their current ranks, with their drawbacks. Each affects its part of the new attack. On The Last Sheaf, Serration belongs to the tines and Brood Comb to the bees. Charge Blood Price once per attack cycle. Extra hits never charge it again.
+2. **Choose if needed.** Preview the whole build. If everything fits, offer one confirmation. Otherwise let the player choose which links stay. Respect [support requirements and exclusions](../../docs/GAME_DESIGN.md#which-weapon-takes-which-support) across the result, including chains that depend on another weapon. Show why a combination fails. Allow postponement with the original build intact.
+3. **Move.** Offer to move spare supports to legal open sockets on other carried weapons for free. Show the changed attack and cost before accepting. A silent third cast on the song matters even when every rank survives.
+4. **Wait.** Any remaining supports rest in the freed weapon slot, inactive. Each marshal offer shows which ones the new weapon takes. Only a support that cannot fit gets a one-time exchange for a legal support at the same rank. Keep the single conversion allowance reserved even while its support waits (decision 42). If a legal transfer is impossible, leave the choice open. A late fusion risks leaving those ranks idle until the fight ends.
+5. **Built in.** When a support is itself the ingredient, its effect, price and exclusions become permanent. The Aurochs keeps Battering Ram III’s shove, collision damage and 20% direct hit penalty. The other four links stay fitted. The freed socket accepts another legal support. The built-in ram cannot be moved, traded away or offered again.
+
+#### Two builds from the same smith
+
+- **[Seed 7001](T-003-chatgpt-findings-7001.md).** Keep Open Ground III, Heavy Impact I, Aftershock II, Perkūnas’ Favour I and Fracture I on the bell. Disonansas I and Tyla I can join Raincaller and Darnumas on Sutartinė. All seven stay active. Favour the drum instead and Open Ground III can move to the song while Aftershock II waits for another impact weapon.
+- **[Seed 7002](T-003-chatgpt-findings.md).** Aftershock III and Open Ground III both stay on the clapper. Three sockets remain open. No sorting needed.
+
+Across my twenty final loadouts, 40 of 43 possible pairs of level V weapons held at most five supports between them. This counts every pair in each build, including pairs without a proposed recipe. It measures socket space alone. A full legality check still matters for a pair with just two links, such as Open Ground and Narrow Gate.
+
 ### Research behind the revision
 
 These are community-maintained references. The slot rules and thresholds above are my proposals for VELNIO NEŠTI.

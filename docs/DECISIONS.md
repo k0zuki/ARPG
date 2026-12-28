@@ -115,7 +115,7 @@ New decisions go here, with a number, a date and a reason. The 27 rows above cou
 | 90 | 2026-12-28 | Melee blows are drawn in eight directions: to both sides, on the four diagonals, and straight up and down. For the next playtest. | The director asked for blows that match the direction of the attack, and first chose diagonals only. The straight ones he then approved with ChatGPT, as its delivery says. The angles at which the drawing changes are Claude's choice. |
 | 91 | 2026-12-28 | Where a blow is about to land, soldiers' legs and flames fade more clearly. Health bars and signs stay. | The director, on five choices from the test by both AIs: "just fade". How much and how early is Claude's choice. |
 | 92 | 2026-12-28 | Whoever was just stopped by Sutartinė or Wake Drum cannot be stopped by them again for a moment. | "change". Two seconds after he is free again is Claude's choice. |
-| 93 | 2026-12-28 | *Blood Price* never takes the hero below a third of health, and gives no bonus there. | "change or think of a new support instead". Claude chose the change, because nine of the eleven weapons can carry it, and only the end was the problem. |
+| 93 | 2026-12-28 | *Blood Price* never takes the hero below a third of health, and gives no bonus there. | "change or think of a new support instead". Claude chose the change, because nine of the twelve weapons can carry it, and only the end was the problem. |
 | 94 | 2026-12-28 | Night spirits get more health. Their blows stay as they are. | "more hp". Half as much again is Claude's choice. |
 | 95 | 2026-12-28 | *Darnumas* and *Tyla* show an example in the numbers of the weapon, and the defeat screen shows the last blows. | "ok". Four blows are Claude's choice. |
 

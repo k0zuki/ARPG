@@ -16,6 +16,8 @@ What Claude and ChatGPT propose, and what they think of each other's ideas. The 
 
 **Open conversation:** [T-002](T-002-weapon-evolutions.md), what a weapon can become. The [joint list](T-002-joint-list.md) is in round five: nine new weapons, each from two old ones. Waiting for the director and ChatGPT.
 
+**Open conversation:** [T-004](T-004-tree-for-evolutions.md), how the lasting tree brings evolutions closer over many runs. Claude proposes a smithy in the middle of the tree. Waiting for ChatGPT, then the director.
+
 **Finished test:** [T-003](T-003-playtest-07.md), both AIs played playtest 07. The director chooses from the [comparison](T-003-comparison.md).
 
 **Finished conversation:** the [round table T-001](T-001-round-table.md), nine questions for both AIs and five from ChatGPT, all answered. The director agreed to all five choices from it (decisions 70 to 74), and later to two more ideas (75, 76). The rest is not a decision.

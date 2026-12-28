@@ -33,6 +33,8 @@
 4. **Night spirits:** A more health, B leave them. Claude: A. ChatGPT found them frightening at times.
 5. **Words:** A examples on *Darnumas* and *Tyla* and the last hits on the defeat screen, B leave it. Both: A.
 
+**The tree and the evolutions:** A a smithy in the middle of the tree, B a page of its own, C only new steps among the old ones. Claude: A. ChatGPT has not answered yet. [The proposal](ideas/T-004-tree-for-evolutions.md).
+
 **Which letters?** [Four side by side](../art/screenshots/playtest-06/letters.png). **A, Grenze**, is in the game: a book letter with a trace of the monks' script. **B, Alegreya**, is calmer and the easiest to read when small. **C, Texturina**, is lighter and more ornate. Claude recommends A.
 
 **New supports for the holy fire, Claude's proposals:**

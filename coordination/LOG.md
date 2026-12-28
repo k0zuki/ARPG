@@ -2,6 +2,15 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-28 · Claude · Supports gain levels during a run
+
+- **Three levels (89):** the card of a support you carry can come again. What it gives grows, its price does not. All 48 have their own [number that grows](../docs/GAME_DESIGN.md#the-levels-of-a-support--proposed).
+- **Where one sees it:** on the card, as larger diamonds under the weapon in the fight, and as a number on the pause screen. The page of supports shows what level 3 gives.
+- These numbers moved from code into `balance.json`. At level 1 every support does what it did before.
+- **On a branch of its own,** on top of the changes for playtest 07, so that 07 can be built with or without it.
+- **Watch:** a level competes with a new support and with an upgrade for the hero, so it costs a choice. Still, late builds become stronger.
+- **Not checked:** nothing was built or run. A new check (`Climbs`) and picture 56 are written but have never run.
+
 ## 2026-12-28 · Claude · Weapons gain levels during a run
 
 - **Five levels (88):** more damage at 2 and 4, faster at 3, and at 5 one step that belongs to the weapon, such as a longer reach. The [table](../docs/GAME_DESIGN.md#the-levels-of-a-weapon--proposed) has all twelve.

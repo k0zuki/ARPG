@@ -123,7 +123,7 @@ public sealed partial class CrossingGame
                 s.Mastery,
                 s.Nodes,
                 s.History,
-                slots = s.Slots.Select(x => new { x.Id, x.Level, x.Links })
+                slots = s.Slots.Select(x => new { x.Id, x.Level, x.Links, x.Raised })
             };
             Directory.CreateDirectory(Path.GetDirectoryName(profile)!);
             File.AppendAllText(Path.ChangeExtension(profile, "runs.ndjson"), JsonSerializer.Serialize(log) + Environment.NewLine);

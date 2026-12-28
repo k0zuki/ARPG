@@ -152,6 +152,18 @@ public sealed partial class CrossingGame
         s.Slots[1].Rise(); for (int i = 0; i < 3; i++) s.Slots[0].Rise();
         s.Drops.Add(new("weapon", s.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false);
     }
+    // A level-up that offers a level for a support, beside a new one.
+    void Growth()
+    {
+        pick = 7; span = 0; examples = false; seed = 5001; StartOak(true);
+        var s = oak!; s.Slots[0].Links.AddRange(["pierce", "volley", "haste"]); s.Slots[0].Raised["pierce"] = 2;
+        for (int i = 0; i < 40; i++)
+        {
+            s.Safe = s.Tick + 999; s.Mobs.Clear(); s.Xp = s.Need; StepOak(Vec.Zero, false);
+            if (s.Mode != State.Draft || s.Options.Any(o => o.Kind == "rise")) break;
+            s.Choose(2);
+        }
+    }
     // What came after the round table: 0 a broken bargain, 1 the ferryman's sign, 2 his landing, 3 his offer, 4 the row of shields and two moved omens.
     void Crossings(int which)
     {
@@ -279,6 +291,7 @@ public sealed partial class CrossingGame
             case 53: Herald(); break;
             case 54: Better(2); break;
             case 55: Better(4); break;
+            case 56: Growth(); break;
             case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }

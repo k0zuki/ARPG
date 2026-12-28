@@ -89,9 +89,10 @@ public sealed partial class CrossingGame
         if (a.Peak != null) Wrap($"Level {B.Weapons.Top}: {a.Peak.Text}", 57, 622, 499, 1, Gold, 24);
         Text(l.Name, 650, 455, 3, Paper); Label(l.Family, 1202, 455, Gold, 2);
         Wrap(l.Effect, 650, 498, 541, 1, Paper, 24); Wrap(l.Cost, 650, 580, 545, 1, Gold, 24);
+        if (l.Top > 1) Wrap($"Level {l.Top}: {l.Grows(1, l.Top)}", 650, 630, 545, 0, Sand, 17);
         var test = shelfTest ??= new Run(1); test.Slots.Clear(); test.Slots.Add(new(a.Id));
         bool suits = l.Suits(Forms[a.Id].Tags), alone = test.Fits(0, l.Id);
-        Text(alone ? "Fits this weapon" : suits ? "Fits, with help from another support or weapon" : "Not for this weapon", 650, 642, 1, alone ? Green : suits ? Gold : Warn);
+        Text(alone ? "Fits this weapon" : suits ? "Fits, with help from another support or weapon" : "Not for this weapon", 650, 655, 1, alone ? Green : suits ? Gold : Warn);
         Text("Left / right    Skill     ·     Up / down    Support     ·     Tab    Enemies", 55, 688, 0, Fog);
     }
 }

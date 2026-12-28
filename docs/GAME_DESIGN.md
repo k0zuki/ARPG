@@ -354,6 +354,67 @@ A real enemy death within four tiles of a ritual fire can award Auka once. A mas
 
 Four active slots, five support slots per active, one copy per support across the character. A support asks for a kind of weapon, and no support fits every weapon (APPROVED, 55). One of the listed kinds is enough. "Projectile and sharp" asks for both at once. *Sharp* means it pierces the body: the spear, the pitchfork, arrows and stings. *Gaze* is a look (today Evil Eye), *lot* a prophecy (Omens), *flame* a standing fire (Aukuras). Unprefixed requirements apply to the host skill. A plus prefix means any valid source in the build. Exclusive groups apply on a single skill, except the element group: a build converts damage only once (APPROVED, 42). A weapon never brings both water and fire. Homing and Orbit exclude each other. Brood Comb is not offered where the number of bees is fixed at one or two. Red Thread needs a bow, bees or Homing. Vaidilutė’s song counts as a curse from level 5. Conversion changes physical eligibility. The resolver adds granted facts until no more can be established. A proposed move must keep every existing link legal. A draft can offer at most two supports alongside run traits or treatment. The compatibility CSV records the older planner’s neutral test and cannot predict every live keystone or character case.
 
+#### The levels of a support · PROPOSED
+
+That supports gain levels in a run is APPROVED (89). How, how many and all numbers are Claude's choice. They are in [balance.json](../MonoGame/Core/Oak/balance.json), as `climb` of each support and `supportLevels`.
+
+- **How:** the card of a support you carry comes again in the choice after a level-up. Taking it raises that support by one. There are three levels. The number of levels is the length of `climb`.
+- **What a level means:** the gift grows and the price stays the same. Each support has one number that grows. Eleven supports only work or do not work, such as a conversion. Their weapon deals 10% more damage at level 2 and 20% at level 3. With Heavy Impact the price itself falls.
+- **How often:** of the two cards for supports, the first is always a new one while one fits. In half of the choices the second is a level. A support that has begun to grow comes back sooner than the others. When no new support fits, both can be levels.
+- A support that is moved to another weapon keeps its level. At the ferryman the new support takes over the level of the old one.
+- The effects in the lists below are those of level 1.
+
+| Family | Support | What grows | x at levels 1, 2, 3 |
+|---|---|---|---|
+| Flight | **Split Shot** | Each of the two shots deals x%. | 55, 70, 85 |
+| Flight | **Pierce** | Passes through x more bodies. | 3, 4, 6 |
+| Flight | **Chain** | Bounces x times. | 2, 3, 4 |
+| Flight | **Orbit** | Circles for x s. | 2, 2.75, 3.5 |
+| Flight | **Homing** | This weapon deals x% more damage. | 0, 10, 20 |
+| Flight | **Volley** | Each shot deals x%. | 60, 68, 76 |
+| Flight | **Barbed Return** | Hits for x% on the way back. | 50, 65, 80 |
+| Impact | **Aftershock** | The repeated blow has x% of the power. | 60, 70, 80 |
+| Impact | **Heavy Impact** | The interval is only x% longer. | 25, 17, 10 |
+| Impact | **Fracture** | This weapon deals x% more damage. | 0, 10, 20 |
+| Impact | **Shrapnel** | Fires x shards. | 3, 4, 5 |
+| Impact | **Echo** | The repeated shot has x% of the power. | 60, 75, 90 |
+| Impact | **Battering Ram** | Pushes x extra tiles. | 3, 4, 5 |
+| Impact | **Iron Tines** | This weapon deals x% more damage. | 0, 10, 20 |
+| Storm | **Raincaller** | This weapon deals x% more damage. | 0, 10, 20 |
+| Storm | **Perkūnas’ Favour** | This weapon deals x% more damage. | 0, 10, 20 |
+| Storm | **Conduction** | Jumps to x targets. | 3, 4, 5 |
+| Storm | **Overcharge** | This weapon deals x% more damage. | 0, 10, 20 |
+| Storm | **Discharge** | The burst deals x%. | 150, 190, 230 |
+| Storm | **Winter Debt** | This weapon deals x% more damage. | 0, 10, 20 |
+| Storm | **Perkūnija** | The strike deals x%. | 100, 130, 160 |
+| Chorus | **Aidas** | The returning front has x% of its first strength. | 100, 125, 150 |
+| Chorus | **Darnumas** | The bonus of a crossing is x% of its first size. | 100, 125, 150 |
+| Chorus | **Ilgesys** | Slows for x s. | 1, 1.5, 2 |
+| Chorus | **Disonansas** | This weapon deals x% more damage. | 0, 10, 20 |
+| Chorus | **Vėlių choras** | The shade has x% of its first strength. | 100, 125, 150 |
+| Chorus | **Tyla** | Adds x% of the banked cast. | 160, 200, 240 |
+| Chorus | **Buried Bell** | Releases x% of the stored power. | 140, 175, 210 |
+| Hearth | **Open Ground** | x% more radius or reach. | 45, 55, 65 |
+| Hearth | **Narrow Gate** | This weapon deals x% more damage. | 0, 10, 20 |
+| Hearth | **Brood Comb** | x additional bees, and as many more may live. | 2, 3, 4 |
+| Hearth | **Burning Wax** | The fire burst deals x%. | 60, 80, 100 |
+| Hearth | **Living Tithe** | The spirit burst deals x%. | 80, 110, 140 |
+| Hearth | **Inheritance** | The heir stings x% harder. | 50, 75, 100 |
+| Hearth | **Walking Coals** | The patch burns for x s. | 2, 3, 4 |
+| Hearth | **Guest Right** | The guest stops for x s. | 1.2, 1.6, 2 |
+| Hearth | **Carried Embers** | Up to x small fires. | 4, 6, 8 |
+| Hearth | **Warm Hands** | Blows do x% less damage. | 25, 30, 35 |
+| Hearth | **Fed Fire** | Deaths keep the fire burning up to x s longer. | 3, 4.5, 6 |
+| Debt | **Blood Price** | Gains x% hit damage when paid. | 40, 55, 70 |
+| Debt | **Serration** | Bleeding lasts x s. | 3, 4, 5 |
+| Debt | **Black Honey** | Applies x poison stacks per hit. | 2, 3, 4 |
+| Debt | **Last Word** | The spirit pulse deals x%. | 70, 90, 110 |
+| Debt | **Red Thread** | Marks the first x targets. | 2, 3, 4 |
+| Debt | **Staring Match** | This weapon deals x% more damage. | 0, 10, 20 |
+| Debt | **Bad News Travels** | This weapon deals x% more damage. | 0, 10, 20 |
+| Debt | **Flint** | A critical deals x%. | 150, 185, 220 |
+| Debt | **Hasty Hands** | The interval is x% shorter. | 30, 35, 40 |
+
 #### Which weapon takes which support
 
 The list belongs to each weapon, and every offer names the weapon it is for (APPROVED, 55). Which support is on which list is Claude's PROPOSED choice. *Later* means that the build must first bring what the support needs: a stun, broken armour, lightning, a curse, or a weapon that uses marks. The tree can open more: Wrong Choir gives the wave supports to impact weapons, The Wrong Rod the projectile supports to a swarm, Last Rites the impact supports to a swarm.
@@ -561,7 +622,7 @@ Arrows spend bees. Hot wax bursts, poison spreads, and every third genuine poiso
 | PROPOSED | Acorn XP | Per-enemy amount in unit table | Collected by proximity or the rake. Spend the current threshold and retain excess. |
 | PROPOSED | Next level | 7 × 1.35^(current level − 1) XP, rounded | Exponential growth is APPROVED (35), steeper than in playtest 04 too (57), the numbers are not. 7, 9, 13, 17, 23, 31, 42, 57, 77, 104, 141, 190 and so on. Level 20 to 21 costs 2096. In playtest 04 it was 8 and 1.25. Each level restores 2 HP. |
 | PROPOSED | Amber | 2 from an elite, otherwise 1 from every 25th soldier on average (`trial.amberOneIn`) | Heavy Purse adds 4 for an eligible marked elite. Collect to spend. What is left after the run is kept (APPROVED, 49). |
-| PROPOSED | Draft | One of three options | Links are fitted automatically to the named weapon. A card says which other supports it rules out (APPROVED, 58). Upgrades for the hero last through the road. |
+| PROPOSED | Draft | One of three options, also a level for a support that is carried ([levels](#the-levels-of-a-support--proposed)) | Links are fitted automatically to the named weapon. A card says which other supports it rules out (APPROVED, 58). Upgrades for the hero last through the road. |
 | PROPOSED | Redraw | First free per fight. Then 5 amber, and twice as much for each further one in the same choice: 5, 10, 20 | The draw is refused if the purse is too light. |
 | PROPOSED | Weapon | No amber price. Walk within 1.6 tiles. | Opens a choice of three random weapons the hero does not hold (three is APPROVED, 37). With two or three weapons in hand one of the three cards is a level for a carried weapon, with four all are ([levels](#the-levels-of-a-weapon--proposed)). One must be taken, without redraw. Leave the drop on the ground to refuse. When nothing is left to improve, a leftover drop gives 5 amber. |
 | PROPOSED | Marshal with a weapon | First at 20 s, then 55 s after he last came, but never while he is still alive (`trial.marshal`) | That he is a strong unit who returns stronger is APPROVED (59), the numbers are not. He drops one choice of weapons or levels until every weapon is at its highest (88). With four weapons he also leaves 5 amber and 1 more for each time he has come, as before. |
@@ -896,7 +957,7 @@ That he calls once in the long fight and swaps a support for amber is APPROVED (
 
 ### Supports for a standing fire and for curses, in numbers · PROPOSED
 
-They are in `trial.hearth` and `trial.news`. Carried Embers: small fires of radius 1.5 that deal 25 a second. Bad News Travels: 20 instead of 30, and it jumps at most 8 tiles. Staring Match works once for each curse: when the curse has run out, a new one works again.
+They are in `trial.hearth`, `trial.news` and, where a number grows with a level, in the support itself. Carried Embers: small fires of radius 1.5 that deal 25 a second. Bad News Travels: 20 instead of 30, and it jumps at most 8 tiles. Staring Match works once for each curse: when the curse has run out, a new one works again.
 
 ### Night spirits in numbers · PROPOSED
 

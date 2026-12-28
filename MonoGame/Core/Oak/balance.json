@@ -316,15 +316,11 @@
       "reach": 8
     },
     "hearth": {
-      "guestStop": 1.2,
       "guestCost": 1,
       "emberLife": 0.67,
       "emberSeconds": 3,
       "emberRadius": 1.5,
-      "embers": 4,
-      "warmPct": 25,
-      "fedSeconds": 0.5,
-      "fedMost": 3
+      "fedSeconds": 0.5
     },
     "arrivals": [
       0,
@@ -1712,6 +1708,10 @@
       "peak": {"text": "The rings reach 1.5 tiles farther.", "reach": 1.5}
     }
   ],
+  "supportLevels": {
+    "chance": 50,
+    "favour": 60
+  },
   "supports": [
     {
       "id": "split",
@@ -1725,7 +1725,8 @@
       "effect": "Split on the first hit into two 55% shots at fresh targets.",
       "cost": "20% less damage. The original shot ends there.",
       "group": "path",
-      "family": "Flight"
+      "family": "Flight",
+      "climb": {"at": [55, 70, 85], "text": "Each of the two shots deals {1}% instead of {0}%."}
     },
     {
       "id": "pierce",
@@ -1739,7 +1740,8 @@
       "effect": "Pass through three more bodies.",
       "cost": "15% less damage, and 15% less again per body crossed.",
       "group": "path",
-      "family": "Flight"
+      "family": "Flight",
+      "climb": {"at": [3, 4, 6], "text": "Passes through {1} more bodies instead of {0}."}
     },
     {
       "id": "chain",
@@ -1753,7 +1755,8 @@
       "effect": "Bounce twice to new foes within 5 tiles.",
       "cost": "20% less damage. Each jump retains 70% of the previous hit.",
       "group": "path",
-      "family": "Flight"
+      "family": "Flight",
+      "climb": {"at": [2, 3, 4], "text": "Bounces {1} times instead of {0}."}
     },
     {
       "id": "orbit",
@@ -1766,7 +1769,8 @@
       "effect": "Circle the caster at radius 3 for 2 s, hitting each target once.",
       "cost": "Lose straight flight.",
       "group": "path",
-      "family": "Flight"
+      "family": "Flight",
+      "climb": {"at": [2, 2.75, 3.5], "text": "Circles for {1} s instead of {0}."}
     },
     {
       "id": "homing",
@@ -1782,7 +1786,8 @@
       "effect": "Seek marked enemies first and bend toward them each tick.",
       "cost": "20% slower flight or pursuit.",
       "group": "",
-      "family": "Flight"
+      "family": "Flight",
+      "climb": {"at": [0, 10, 20], "text": "This weapon deals {1}% more damage.", "damage": true}
     },
     {
       "id": "volley",
@@ -1795,7 +1800,8 @@
       "effect": "Launch two extra shots at ±18°. One direct hit per target per volley.",
       "cost": "Each shot deals 60%.",
       "group": "",
-      "family": "Flight"
+      "family": "Flight",
+      "climb": {"at": [60, 68, 76], "text": "Each shot deals {1}% instead of {0}%."}
     },
     {
       "id": "return",
@@ -1808,7 +1814,8 @@
       "effect": "Retrace flight once after expiry. Return hits for 50% and pins for 1 s.",
       "cost": "Outward shots deal 15% less.",
       "group": "path",
-      "family": "Flight"
+      "family": "Flight",
+      "climb": {"at": [50, 65, 80], "text": "Hits for {1}% on the way back instead of {0}%."}
     },
     {
       "id": "after",
@@ -1823,7 +1830,8 @@
       "effect": "Repeat the footprint at its original location after 0.6 s for 60% damage and stagger.",
       "cost": "10% longer interval.",
       "group": "",
-      "family": "Impact"
+      "family": "Impact",
+      "climb": {"at": [60, 70, 80], "text": "The repeated blow has {1}% of the power instead of {0}%."}
     },
     {
       "id": "heavy",
@@ -1838,7 +1846,8 @@
       "effect": "Add 60 stagger to the initial blow. Reaching 100 stuns immediately.",
       "cost": "25% longer interval.",
       "group": "",
-      "family": "Impact"
+      "family": "Impact",
+      "climb": {"at": [25, 17, 10], "text": "The interval is only {1}% longer instead of {0}%."}
     },
     {
       "id": "fracture",
@@ -1856,7 +1865,8 @@
       "effect": "Against a stunned target, remove its remaining armour after damage. A positive-to-zero change counts once.",
       "cost": "10% less hit damage.",
       "group": "",
-      "family": "Impact"
+      "family": "Impact",
+      "climb": {"at": [0, 10, 20], "text": "This weapon deals {1}% more damage.", "damage": true}
     },
     {
       "id": "shards",
@@ -1874,7 +1884,8 @@
       "effect": "On breaking armour fire three physical shards at nearby foes, each at 35% power.",
       "cost": "Lose 15% direct damage.",
       "group": "",
-      "family": "Impact"
+      "family": "Impact",
+      "climb": {"at": [3, 4, 5], "text": "Fires {1} shards instead of {0}."}
     },
     {
       "id": "echo",
@@ -1890,7 +1901,8 @@
       "effect": "Repeat each secondary projectile once after 0.25 s at 60% of its power.",
       "cost": "Original fragments deal 15% less.",
       "group": "",
-      "family": "Impact"
+      "family": "Impact",
+      "climb": {"at": [60, 75, 90], "text": "The repeated shot has {1}% of the power instead of {0}%."}
     },
     {
       "id": "ram",
@@ -1907,7 +1919,8 @@
       "effect": "Push 3 extra tiles. Body and wall impacts add 60 stagger and 40 physical per mass once.",
       "cost": "20% less direct damage.",
       "group": "",
-      "family": "Impact"
+      "family": "Impact",
+      "climb": {"at": [3, 4, 5], "text": "Pushes {1} extra tiles instead of {0}."}
     },
     {
       "id": "skewer",
@@ -1926,7 +1939,8 @@
       "effect": "Lodge an extra impale on hit. The next other direct hit rips it free.",
       "cost": "10% less direct damage.",
       "group": "",
-      "family": "Impact"
+      "family": "Impact",
+      "climb": {"at": [0, 10, 20], "text": "This weapon deals {1}% more damage.", "damage": true}
     },
     {
       "id": "rain",
@@ -1943,7 +1957,8 @@
       "effect": "Rain falls on the target. Everyone in the footprint is wet before the hit. It leaves no puddle.",
       "cost": "15% less hit damage.",
       "group": "",
-      "family": "Storm"
+      "family": "Storm",
+      "climb": {"at": [0, 10, 20], "text": "This weapon deals {1}% more damage.", "damage": true}
     },
     {
       "id": "bolt",
@@ -1963,7 +1978,8 @@
       "effect": "Convert all base physical damage to lightning. Lightning hits shock.",
       "cost": "Lose physical-only effects.",
       "group": "element",
-      "family": "Storm"
+      "family": "Storm",
+      "climb": {"at": [0, 10, 20], "text": "This weapon deals {1}% more damage.", "damage": true}
     },
     {
       "id": "conduct",
@@ -1982,7 +1998,8 @@
       "effect": "On first wet hit per cast, jump to up to three other wet targets within 5 tiles of the last. Each arc hits for 45% and shocks.",
       "cost": "15% less hit damage.",
       "group": "",
-      "family": "Storm"
+      "family": "Storm",
+      "climb": {"at": [3, 4, 5], "text": "Jumps to {1} targets instead of {0}."}
     },
     {
       "id": "charge",
@@ -2001,7 +2018,8 @@
       "effect": "On shocking grant one charge per target per cast, up to three. Includes arcs.",
       "cost": "Shock expires 1 s sooner.",
       "group": "",
-      "family": "Storm"
+      "family": "Storm",
+      "climb": {"at": [0, 10, 20], "text": "This weapon deals {1}% more damage.", "damage": true}
     },
     {
       "id": "release",
@@ -2018,7 +2036,8 @@
       "effect": "At three charges consume them and burst for 150% lightning in radius 3. Cannot charge.",
       "cost": "10% longer interval.",
       "group": "",
-      "family": "Storm"
+      "family": "Storm",
+      "climb": {"at": [150, 190, 230], "text": "The burst deals {1}% instead of {0}%."}
     },
     {
       "id": "frost",
@@ -2037,7 +2056,8 @@
       "effect": "Convert base physical to cold. Freeze wet infantry for 1 s.",
       "cost": "Lose physical-only effects.",
       "group": "element",
-      "family": "Storm"
+      "family": "Storm",
+      "climb": {"at": [0, 10, 20], "text": "This weapon deals {1}% more damage.", "damage": true}
     },
     {
       "id": "thunder",
@@ -2053,7 +2073,8 @@
       "effect": "Every third primary front calls one 100% lightning strike on the first enemy hit. It shocks.",
       "cost": "Each front deals 15% less.",
       "group": "",
-      "family": "Storm"
+      "family": "Storm",
+      "climb": {"at": [100, 130, 160], "text": "The strike deals {1}% instead of {0}%."}
     },
     {
       "id": "aidas",
@@ -2067,7 +2088,8 @@
       "effect": "Return the first front at half power. May mark again. Return cannot cross.",
       "cost": "Outgoing call deals 20% less.",
       "group": "",
-      "family": "Chorus"
+      "family": "Chorus",
+      "climb": {"at": [100, 125, 150], "text": "The returning front has {1}% of its first strength instead of {0}%."}
     },
     {
       "id": "darna",
@@ -2083,7 +2105,8 @@
       "effect": "A crossing refunds both damage penalties as bonus damage and adds one full hit.",
       "cost": "Unpaired hits deal 20% less. The bonus fades in a crowd, like the front.",
       "group": "",
-      "family": "Chorus"
+      "family": "Chorus",
+      "climb": {"at": [100, 125, 150], "text": "The bonus of a crossing is {1}% of its first size instead of {0}%."}
     },
     {
       "id": "slow",
@@ -2098,7 +2121,8 @@
       "effect": "Slow those hit by 30% for 1 s.",
       "cost": "Lose 2 tiles of reach or 25% zone radius.",
       "group": "",
-      "family": "Chorus"
+      "family": "Chorus",
+      "climb": {"at": [1, 1.5, 2], "text": "Slows for {1} s instead of {0}."}
     },
     {
       "id": "confuse",
@@ -2113,7 +2137,8 @@
       "effect": "A crossing turns the next infantry attack against a neighbour within 2 s.",
       "cost": "Replaces the normal crossing stagger.",
       "group": "",
-      "family": "Chorus"
+      "family": "Chorus",
+      "climb": {"at": [0, 10, 20], "text": "This weapon deals {1}% more damage.", "damage": true}
     },
     {
       "id": "choir",
@@ -2126,7 +2151,8 @@
       "effect": "A stationary shade repeats the call from the previous origin at 45% power. One shade. No extra crossing.",
       "cost": "First cast leaves only the anchor.",
       "group": "",
-      "family": "Chorus"
+      "family": "Chorus",
+      "climb": {"at": [100, 125, 150], "text": "The shade has {1}% of its first strength instead of {0}%."}
     },
     {
       "id": "silence",
@@ -2141,7 +2167,8 @@
       "effect": "Bank every third primary cast. Add 160% of it to the next primary hit per target.",
       "cost": "The banked cast deals no damage and is lost at scene end.",
       "group": "",
-      "family": "Chorus"
+      "family": "Chorus",
+      "climb": {"at": [160, 200, 240], "text": "Adds {1}% of the banked cast instead of {0}%."}
     },
     {
       "id": "toll",
@@ -2157,7 +2184,8 @@
       "effect": "Hold one aftershock. The next crossing anywhere releases it under that enemy at 140% of stored power.",
       "cost": "Expires after 4 s. A new deposit replaces the old one.",
       "group": "",
-      "family": "Chorus"
+      "family": "Chorus",
+      "climb": {"at": [140, 175, 210], "text": "Releases {1}% of the stored power instead of {0}%."}
     },
     {
       "id": "widen",
@@ -2171,7 +2199,8 @@
       "effect": "Gain 45% radius or arc reach.",
       "cost": "25% less damage.",
       "group": "width",
-      "family": "Hearth"
+      "family": "Hearth",
+      "climb": {"at": [45, 55, 65], "text": "{1}% more radius or reach instead of {0}%."}
     },
     {
       "id": "focus",
@@ -2185,7 +2214,8 @@
       "effect": "Gain 50% hit damage.",
       "cost": "35% smaller radius or reach.",
       "group": "width",
-      "family": "Hearth"
+      "family": "Hearth",
+      "climb": {"at": [0, 10, 20], "text": "This weapon deals {1}% more damage.", "damage": true}
     },
     {
       "id": "hive",
@@ -2199,7 +2229,8 @@
       "effect": "Two additional bees per cast. Raise the skill cap by two.",
       "cost": "Each sting deals 20% less.",
       "group": "",
-      "family": "Hearth"
+      "family": "Hearth",
+      "climb": {"at": [2, 3, 4], "text": "{1} additional bees instead of {0}, and as many more may live."}
     },
     {
       "id": "wax",
@@ -2214,7 +2245,8 @@
       "effect": "Stings burn. Each bee leaves one 60% fire burst on expiry or sacrifice.",
       "cost": "Bees live 1 s less.",
       "group": "",
-      "family": "Hearth"
+      "family": "Hearth",
+      "climb": {"at": [60, 80, 100], "text": "The fire burst deals {1}% instead of {0}%."}
     },
     {
       "id": "tithe",
@@ -2229,7 +2261,8 @@
       "effect": "Every 2 s consume the oldest bee for an 80% spirit burst at its position.",
       "cost": "Costs one real bee. No amber or offering.",
       "group": "",
-      "family": "Hearth"
+      "family": "Hearth",
+      "climb": {"at": [80, 110, 140], "text": "The spirit burst deals {1}% instead of {0}%."}
     },
     {
       "id": "heir",
@@ -2244,7 +2277,8 @@
       "effect": "On cursed enemy death, redirect the nearest bee to its killer’s next target with +2 s life and 50% extra sting damage.",
       "cost": "Each bee can inherit once. Base life falls by 1 s.",
       "group": "",
-      "family": "Hearth"
+      "family": "Hearth",
+      "climb": {"at": [50, 75, 100], "text": "The heir stings {1}% harder instead of {0}%."}
     },
     {
       "id": "coals",
@@ -2261,7 +2295,8 @@
       "effect": "Ignite an enemy on the first hit and leave a radius 2 fire patch for 2 s, once per cast.",
       "cost": "Fire patches deal 25% per second. Direct hits lose 15%.",
       "group": "",
-      "family": "Hearth"
+      "family": "Hearth",
+      "climb": {"at": [2, 3, 4], "text": "The patch burns for {1} s instead of {0}."}
     },
     {
       "id": "guest",
@@ -2274,7 +2309,8 @@
       "effect": "The first footman, spearman or other ordinary soldier who steps into the fire from outside stops there for 1.2 s. Once per fire.",
       "cost": "The fire burns 1 s less.",
       "group": "",
-      "family": "Hearth"
+      "family": "Hearth",
+      "climb": {"at": [1.2, 1.6, 2], "text": "The guest stops for {1} s instead of {0}."}
     },
     {
       "id": "embers",
@@ -2287,7 +2323,8 @@
       "effect": "A burning enemy who dies outside the fire leaves a small one where he falls, for 3 s. Up to four per fire.",
       "cost": "The large fire burns a third less long.",
       "group": "",
-      "family": "Hearth"
+      "family": "Hearth",
+      "climb": {"at": [4, 6, 8], "text": "Up to {1} small fires instead of {0}."}
     },
     {
       "id": "warm",
@@ -2301,7 +2338,8 @@
       "effect": "While you stand in your own fire, every blow against you does 25% less damage.",
       "cost": "15% less hit damage.",
       "group": "",
-      "family": "Hearth"
+      "family": "Hearth",
+      "climb": {"at": [25, 30, 35], "text": "Blows do {1}% less damage instead of {0}%."}
     },
     {
       "id": "fed",
@@ -2315,7 +2353,8 @@
       "effect": "Every enemy who dies in the fire keeps it burning 0.5 s longer, up to 3 s.",
       "cost": "20% less hit damage.",
       "group": "",
-      "family": "Hearth"
+      "family": "Hearth",
+      "climb": {"at": [3, 4.5, 6], "text": "Deaths keep the fire burning up to {1} s longer instead of {0}."}
     },
     {
       "id": "blood",
@@ -2331,7 +2370,8 @@
       "effect": "Gain 40% hit damage when paid.",
       "cost": "Spend 3% maximum HP on cast. At or below cost skip both cost and bonus.",
       "group": "",
-      "family": "Debt"
+      "family": "Debt",
+      "climb": {"at": [40, 55, 70], "text": "Gains {1}% hit damage when paid instead of {0}%."}
     },
     {
       "id": "bleed",
@@ -2350,7 +2390,8 @@
       "effect": "Apply bleed. A moving victim takes twice its normal bleed damage.",
       "cost": "15% less hit damage.",
       "group": "",
-      "family": "Debt"
+      "family": "Debt",
+      "climb": {"at": [3, 4, 5], "text": "Bleeding lasts {1} s instead of {0}."}
     },
     {
       "id": "plague",
@@ -2367,7 +2408,8 @@
       "effect": "Apply two poison stacks per hit. At five stacks slow by 40%.",
       "cost": "20% less direct damage.",
       "group": "",
-      "family": "Debt"
+      "family": "Debt",
+      "climb": {"at": [2, 3, 4], "text": "Applies {1} poison stacks per hit instead of {0}."}
     },
     {
       "id": "wake",
@@ -2385,7 +2427,8 @@
       "effect": "On killing a cursed foe, deal a 70% spirit pulse around the corpse once per cast.",
       "cost": "10% less direct damage.",
       "group": "",
-      "family": "Debt"
+      "family": "Debt",
+      "climb": {"at": [70, 90, 110], "text": "The spirit pulse deals {1}% instead of {0}%."}
     },
     {
       "id": "mark",
@@ -2405,7 +2448,8 @@
       "effect": "Mark the first two targets per primary cast. The bow hits marked foes 50% harder, bees and Homing seek them.",
       "cost": "10% less hit damage.",
       "group": "",
-      "family": "Debt"
+      "family": "Debt",
+      "climb": {"at": [2, 3, 4], "text": "Marks the first {1} targets instead of {0}."}
     },
     {
       "id": "stare",
@@ -2418,7 +2462,8 @@
       "effect": "The first attack a cursed enemy aims at you stops following you at once. Step aside. Felt with bows and spears, hardly with footmen.",
       "cost": "The Eye curses only one enemy.",
       "group": "",
-      "family": "Debt"
+      "family": "Debt",
+      "climb": {"at": [0, 10, 20], "text": "This weapon deals {1}% more damage.", "damage": true}
     },
     {
       "id": "news",
@@ -2431,7 +2476,8 @@
       "effect": "If the enemy dies before his omen comes true, it moves on to the nearest one. It moves only once.",
       "cost": "The omen itself does a third less damage.",
       "group": "",
-      "family": "Debt"
+      "family": "Debt",
+      "climb": {"at": [0, 10, 20], "text": "This weapon deals {1}% more damage.", "damage": true}
     },
     {
       "id": "crit",
@@ -2447,7 +2493,8 @@
       "effect": "Every fourth primary cast that connects is a critical for 150% and fires two 30% physical shards from its first target.",
       "cost": "Other casts deal 10% less.",
       "group": "",
-      "family": "Debt"
+      "family": "Debt",
+      "climb": {"at": [150, 185, 220], "text": "A critical deals {1}% instead of {0}%."}
     },
     {
       "id": "haste",
@@ -2464,7 +2511,8 @@
       "effect": "Shorten the interval by 30%.",
       "cost": "25% less hit damage. Summon caps still apply.",
       "group": "",
-      "family": "Debt"
+      "family": "Debt",
+      "climb": {"at": [30, 35, 40], "text": "The interval is {1}% shorter instead of {0}%."}
     }
   ]
 }

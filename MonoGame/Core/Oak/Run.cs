@@ -88,6 +88,7 @@ public sealed class Cast(Slot slot, int id, Vector2 origin, double power)
     public double Power = power;
     public Vector2 Origin = origin;
     public bool Has(string key) => Slot.Has(key);
+    public double Of(string key) => Slot.Of(key);
     public bool First = true, Crit, Arc, Charge, DotTransfer, DeathPulse, MarkSpread, Broken, Primed, Short, Thunder, Stolen;
     public int Marked, Crosses, Embers;
     public Dictionary<int, (int voice, int tick)> Pairs = [];
@@ -178,7 +179,7 @@ public sealed partial class Run
     {
         if (Tick < Safe || Mode != State.Fight) return;
         var a = source.D.Attack;
-        int n = Packet(raw, type ?? a.Type, Hero, Armour, Stage.Hit * (1 - Ward / 100d) * source.Might * (source.Role == "levy" ? .76 : 1) * (N("17") && Mobs.Any(e => e.Alive && e.Stunned > Tick && Dist(e.P, P) <= 2) ? .90 : 1) * (Warm ? 1 - T.Hearth.WarmPct / 100d : 1));
+        int n = Packet(raw, type ?? a.Type, Hero, Armour, Stage.Hit * (1 - Ward / 100d) * source.Might * (source.Role == "levy" ? .76 : 1) * (N("17") && Mobs.Any(e => e.Alive && e.Stunned > Tick && Dist(e.P, P) <= 2) ? .90 : 1) * (1 - Shelter / 100));
         if (Shield > 0) { int spent = Math.Min(n, Shield); Shield -= spent; n -= spent; }
         Hp = Math.Max(0, Hp - n); Safe = Tick + Frames(R.HitGrace); Hits++; Hurt = Tick + 13;
         LastSource = source.D.Id;

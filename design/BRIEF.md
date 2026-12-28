@@ -34,6 +34,7 @@
 | **Music** | Quieter in the fight | 79 |
 | **Marshal's attack** | He runs at you for about half a second instead of jumping there | 87 |
 | **Weapon levels** | Weapons rise to level 5 in a run. A marshal brings a new weapon or a level, also when all four places are full ([table](../docs/GAME_DESIGN.md#the-levels-of-a-weapon--proposed)) | 88 |
+| **Support levels** | A support you carry can come again and rises to level 3. What it gives grows, its price does not ([table](../docs/GAME_DESIGN.md#the-levels-of-a-support--proposed)) | 89 |
 | **Trial** | The hero leans towards his blow, also up and down | |
 
 **Blows on the diagonal**, so that the hero strikes in six directions instead of two, need new drawings. The [order](../art/ORDER.md) is ready and begins with the smith.

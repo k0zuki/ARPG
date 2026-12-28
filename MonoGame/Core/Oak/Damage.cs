@@ -149,7 +149,7 @@ public sealed partial class Run
         if (c.DeathPulse) return;
         c.DeathPulse = true;
         if (N("59") && dest.Length > 0) Mark(dest[0]);
-        int raw = (c.Has("wake") ? 70 : 0) + (N("54") ? 50 : 0) + (Is("singer") && Level >= 6 ? Is("singer", 2) ? 90 : 45 : 0);
+        int raw = (c.Has("wake") ? (int)c.Of("wake") : 0) + (N("54") ? 50 : 0) + (Is("singer") && Level >= 6 ? Is("singer", 2) ? 90 : 45 : 0);
         if (raw > 0)
         {
             Show("last-word", e.P, 38);
@@ -164,14 +164,14 @@ public sealed partial class Run
         Show("charge-" + e.Charges, e.P, 22);
         if (e.Charges < 3 || !c.Has("release")) return;
         e.Charges = 0; Show("discharge", e.P, 32); Cue("lightning");
-        foreach (var t in Near(e.P, 3)) Damage(t, 150, "lightning", c);
+        foreach (var t in Near(e.P, 3)) Damage(t, c.Of("release"), "lightning", c);
     }
     void Conduct(Soldier e, Cast c)
     {
         if (c.Has("charge")) Charge(e, c);
         if (!c.Has("conduct") || c.Arc || e.Wet <= Tick && !N("34")) return;
         c.Arc = true; var prev = e; HashSet<int> seen = [e.Id]; int count = 0;
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < c.Of("conduct"); i++)
         {
             var n = Closest(prev.P, N("31") ? 7 : 5, t => !seen.Contains(t.Id) && (t.Wet > Tick || N("34")));
             if (n == null) break;
@@ -191,7 +191,7 @@ public sealed partial class Run
         foreach (var n in victims)
         {
             Show("shard", at, 15, end: n.P); Damage(n, power * (c.Has("echo") ? .85 : 1), "physical", c);
-            if (c.Has("echo")) Later(15, () => { Show("copy", at, 15, end: n.P); Damage(n, power * .6, "physical", c); });
+            if (c.Has("echo")) Later(15, () => { Show("copy", at, 15, end: n.P); Damage(n, power * c.Of("echo") / 100, "physical", c); });
         }
     }
     void Hit(Soldier e, Cast c, double mult = 1, bool primary = true, bool repeat = false, bool slam = false, double force = 1)
@@ -213,7 +213,7 @@ public sealed partial class Run
         double told = foretold && e.News > 0 ? T.News.Share : 1;
         if (foretold) e.Doom = 0;
         if (marked) { e.Mark = 0; if (Is("hunt", 1)) Pin(e, 120); else if (!Is("singer", 2)) mult *= 1.5; }
-        if (primary && has("mark") && c.Marked++ < 2) Mark(e);
+        if (primary && has("mark") && c.Marked++ < c.Of("mark")) Mark(e);
         if (k is "eye" or "omen")
         {
             if (k == "eye") Poison(e, c); else { Mark(e); e.Doom = Tick + 240; e.News = has("news") ? 1 : 0; }
@@ -221,15 +221,15 @@ public sealed partial class Run
         }
         if (Fact(k, "burn") || Tag(k, "minion") && has("wax")) Burn(e, c);
         if (sting && Fact(k, "poison")) Poison(e, c);
-        if (has("plague")) Poison(e, c, 2);
-        if (primary && (has("bleed") || marked && Is("hunt"))) { e.Bleed = Tick + 180; e.Wound = c; }
+        if (has("plague")) Poison(e, c, (int)c.Of("plague"));
+        if (primary && (has("bleed") || marked && Is("hunt"))) { e.Bleed = Tick + (has("bleed") ? Frames(c.Of("bleed")) : 180); e.Wound = c; }
         if (k == "fork" && first && e.Pin > Tick) mult *= Is("farmer", 1) ? 3 : 2;
         if (sting) mult *= (Is("keeper", 0) ? 6 : Is("keeper", 2) ? .5 : 1) * (N("48") ? .5 : 1);
         if (N("35") && impact && Tick < e.Ice) mult *= 1.15;
-        if (has("crit")) mult *= c.Crit ? 1.5 : .9;
+        if (has("crit")) mult *= c.Crit ? c.Of("crit") / 100 : .9;
         if (primary && Keen > 0 && luck.Next(100) < Keen) { mult *= 2; Show("critical", e.P); }
         if (k == "omen" && Is("seer", 0)) mult = 0;
-        if (first && has("coals")) { Burn(e, c); Areas.Add(new("coals", e.P, 2, Tick, 120, c)); Show("coals", e.P, 120); }
+        if (first && has("coals")) { Burn(e, c); Areas.Add(new("coals", e.P, 2, Tick, Frames(c.Of("coals")), c)); Show("coals", e.P, 120); }
         int guard = k is "spear" or "fork" or "hammer" or "sweep" or "bow" or "jar" && Guards(e, c.Origin) ? e.D.Attack.FrontReductionPct : 0;
         if (guard > 0) { Show("chip", e.P + e.Face * .5f, 18); Cue("iron-hit"); }
         var raw = (slam ? 60 : s.Raw) * c.Power * mult;
@@ -250,7 +250,7 @@ public sealed partial class Run
             Show(e.Impale > 1 ? "extra-tines" : "impale", e.P, 24);
         }
         if (primary && God == "thunderer" && ++globalHits % 50 == 0) { Show("lightning", e.P); Cue("lightning-strike"); foreach (var z in Near(e.P, 2)) Damage(z, 200, "lightning", c); }
-        if (primary && has("thunder") && c.Slot.Count % 3 == 0 && !c.Thunder) { c.Thunder = true; Damage(e, 100, "lightning", c); Show("lightning", e.P); Cue("lightning-strike"); }
+        if (primary && has("thunder") && c.Slot.Count % 3 == 0 && !c.Thunder) { c.Thunder = true; Damage(e, c.Of("thunder"), "lightning", c); Show("lightning", e.P); Cue("lightning-strike"); }
         if (first && Is("seer") && Primary % 5 == 0)
         {
             var next = Is("seer", 2) ? Near(P, 12).MaxBy(t => t.Hp) : Closest(e.P, 5, t => t != e);
@@ -261,7 +261,7 @@ public sealed partial class Run
         if (type == "lightning") Conduct(e, c);
         if (Tag(k, "minion") && N("39") && e.Shock > Tick && !c.Charge && Slots.Any(a => a.Has("charge"))) { Charge(e, c); c.Charge = true; }
         if (type == "cold" && e.Wet > Tick && e.CoolIce <= Tick) { e.Wet = 0; e.CoolIce = Tick + 180; if (e.Boss) Force(e, 25); else e.Ice = Tick + 60; Show("ice", e.P, 50); Cue("ice"); }
-        if (has("slow")) e.Slow = Tick + 60;
+        if (has("slow")) e.Slow = Tick + Frames(c.Of("slow"));
         Steam(e);
         if (raw > 0) Show("hit-" + (type switch { "fire" => "fire", "lightning" => "bolt", "cold" => "frost", "spirit" => k switch { "song" => "song", "drum" => "drum", "omen" => "bone", _ => "eye" }, _ => k switch { "swarm" => "honey", "bow" => "bow", "jar" => "water", _ => "iron" } }), e.P, 18);
         if (!e.Alive) return;
@@ -272,7 +272,7 @@ public sealed partial class Run
         if (primary && melee)
         {
             float shove = k != "fork" && s.Push > 0 || k == "fork" && !first ? s.Push : c.Primed && Is("rider", 1) ? 4 : 0;
-            if (has("ram")) shove += 3;
+            if (has("ram")) shove += (float)c.Of("ram");
             if (shove > 0) Push(e, Unit(e.P - c.Origin), shove, c);
             if (shove > 0) Reel(e, c, false);
         }
@@ -282,7 +282,7 @@ public sealed partial class Run
             if (Is("smith") && !c.Broken) { Shield = Is("smith", 1) ? 20 : 10; ShieldUntil = Tick + 120; }
             c.Broken = true;
             if (N("16")) { e.Bleed = Tick + 180; e.Wound = c; }
-            if (has("shards")) Fragments(e, c, Is("smith", 2) ? 4 : 3, 35);
+            if (has("shards")) Fragments(e, c, (int)c.Of("shards") + (Is("smith", 2) ? 1 : 0), 35);
         }
     }
 }

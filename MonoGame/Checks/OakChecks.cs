@@ -42,6 +42,7 @@ static class OakChecks
         Surges();
         Prices();
         Rungs();
+        Climbs();
         Rewards();
         Roads();
         Newcomers();
@@ -233,6 +234,39 @@ static class OakChecks
         Check(finds == all && run.Slots.Count == 4 && run.Slots.All(s => s.Full) && run.Wanting == 0 && run.Amber == 5, "every weapon reaches its peak, then a find gives amber");
         Console.WriteLine($"PASS  12 weapons climb to level {top}, {finds} finds fill a run");
     }
+    // Every support grows by one number, its price does not, and a level comes only for a support that is carried (decision 89).
+    static void Climbs()
+    {
+        foreach (var l in B.Supports)
+        {
+            Check(l.Top > 1 && l.Grows(1, 2) != l.Grows(2, l.Top) && !l.Grows(1, l.Top).Contains('{'), l.Id + " cannot grow");
+            for (int i = 2; i <= l.Top; i++) Check(l.Id == "heavy" ? l.At(i) < l.At(i - 1) : l.At(i) > l.At(i - 1), l.Id + " gains nothing");
+            // At its highest level it still works in a fight, on the first weapon that takes it.
+            var user = B.Skills.Select(a => { var t = new Run(1) { WaveIndex = 26 }; t.Slots.Clear(); t.Slots.Add(new(a.Id)); return t; }).FirstOrDefault(t => t.Fits(0, l.Id));
+            if (user == null) continue;
+            var s = user.Slots[0]; s.Links.Add(l.Id); double before = user.Power(s); s.Raised[l.Id] = l.Top;
+            Check(s.Grown(l.Id) && (l.Climb!.Damage ? user.Power(s) > before : user.Power(s) == before), l.Id + " price");
+            for (int i = 0; i < 3; i++) user.Spawn(Ranks["teutonic.master"], user.P + new Vector2(2, i - 1)); Play(user, 245, true, false); Check(s.Count > 0, l.Id + " at its highest level");
+        }
+        int offers = 0, rises = 0;
+        for (int seed = 1; seed <= 20; seed++)
+        {
+            var r = new Run(7, seed);
+            for (int k = 0; k < 24; k++)
+            {
+                r.Mobs.Clear(); r.Safe = r.Tick + 99; r.Xp = r.Need; r.Advance(default); if (r.Mode != State.Draft) break;
+                offers++; int at = r.Options.FindIndex(o => o.Kind == "rise");
+                Check(r.Options.Count == 3 && r.Options.Select(o => o.Kind + o.Id).Distinct().Count() == 3, "three different cards");
+                foreach (var o in r.Options.Where(o => o.Kind == "rise")) Check(r.Slots[o.Slot].Has(o.Id) && !r.Slots[o.Slot].Grown(o.Id), "a level for a support that is carried");
+                if (at < 0) { r.Choose(0); continue; }
+                var c = r.Options[at]; int was = r.Slots[c.Slot].Rank(c.Id); rises++; r.Choose(at); Check(r.Slots[c.Slot].Rank(c.Id) == was + 1 && r.Legal(), "the support rises");
+            }
+        }
+        Check(rises > offers / 5, $"only {rises} levels in {offers} choices");
+        var m = new Run(7); m.Slots.Add(new("spear")); m.Slots[0].Links = ["bleed"]; m.Slots[0].Raised["bleed"] = 2;
+        Check(m.MoveLink(0, 0, 1, true) && m.Slots[1].Rank("bleed") == 2 && m.Slots[0].Rank("bleed") == 1, "a moved support keeps its level");
+        Console.WriteLine($"PASS  {B.Supports.Length} supports grow, {rises} levels in {offers} choices");
+    }
     static void Prices()
     {
         var r = new Run(1); double Pay(string id) => r.Power(new("bow") { Links = [id] });
@@ -368,7 +402,7 @@ static class OakChecks
         var (c, home) = Lit("warm"); bool cold = c.Warm; c.P = home.P; Check(!cold && c.Warm, "warm only inside the fire");
         var (d, fed) = Lit("fed"); int until = fed.Until;
         for (int i = 0; i < 10; i++) d.Damage(d.Spawn(Ranks["teutonic.levy"], fed.P), 9999, "fire", null);
-        d.Advance(default); Check(fed.Until == until + Frames(T.Hearth.FedMost), "a fed fire burns longer, up to its limit");
+        d.Advance(default); Check(fed.Until == until + Frames(Links["fed"].At(1)), "a fed fire burns longer, up to its limit");
         var n = new Run(1) { WaveIndex = 26, Tick = 6000 }; var ghost = n.Spawn(Ranks["night.vele"], n.P + Vector2.UnitX * 6); n.Slots[0].Due = 99999; n.Advance(default);
         Check(n.Night && n.Hushed, "a spirit takes the sound of the acorns"); ghost.Released = n.Tick + 1; Check(!n.Hushed, "until it has struck");
         Console.WriteLine("PASS  four supports for a fire, and silent acorns");

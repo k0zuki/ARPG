@@ -29,9 +29,18 @@ public record Ladder(int MixFrom, Rung[] Rungs)
             : a;
     }
 }
+// The one number of a support that grows with its levels, the first is that of level 1. Text names the old one {0} and the new one {1}. Its price never grows.
+// With Damage the number is percent more damage for the weapon, for supports whose effect is there or not.
+public record Climb(double[] At, string Text, bool Damage = false);
+// Chance: how often, in percent, a level for a support takes the second place in a choice of gifts. Favour: how much sooner one that has begun to grow comes again.
+public record SupportGrowth(int Chance, int Favour);
 // Power multiplies the damage of the weapon that carries the support.
-public record Link(string Id, string Name, string Effect, string Cost, string Family, string Group, string[] Fit, string[] Needs, string[] Gives, double Power = 1)
+public record Link(string Id, string Name, string Effect, string Cost, string Family, string Group, string[] Fit, string[] Needs, string[] Gives, double Power = 1, Climb? Climb = null)
 {
+    public int Top => Climb?.At.Length ?? 1;
+    public double At(int level) => Climb!.At[Math.Clamp(level, 1, Top) - 1];
+    // What one level brings, compared with another.
+    public string Grows(int from, int to) => string.Format(System.Globalization.CultureInfo.InvariantCulture, Climb!.Text, At(from), At(to));
     // One entry of Fit is enough. "projectile+sharp" asks for both kinds at once. No support fits every weapon (decision 55).
     public bool Suits(ICollection<string> tags) => Fit.Any(entry => entry.Split('+').All(tags.Contains));
 }
@@ -61,9 +70,9 @@ public record LongFight(int Duration, Surge Surge, Stage[] Phases, int[] Spirits
 public record Ferry(int From, int Until, int Wait, int Price, float Within, float Reach, float X, float Y);
 // Bad News Travels: what is left of the omen's damage, and how far it moves.
 public record Tidings(double Share, float Reach);
-// Supports for a standing fire. Guest: how long the guest stops and how much sooner the fire ends. Ember: the share of its life the fire keeps, and the small fires,
-// so many for each large one. Warm: percent less damage. Fed: seconds for each death, and the most of them.
-public record Hearth(double GuestStop, double GuestCost, double EmberLife, double EmberSeconds, float EmberRadius, int Embers, int WarmPct, double FedSeconds, double FedMost);
+// Supports for a standing fire. The number that grows with a level is in each support. Guest: how much sooner the fire ends. Ember: the share of its life the fire keeps, and the small fires.
+// Fed: seconds for each death.
+public record Hearth(double GuestCost, double EmberLife, double EmberSeconds, float EmberRadius, double FedSeconds);
 // A spirit is a small boss of the night and comes alone. In the short fights it takes the place of every so many patrols in the dark. Soldiers' reinforcements hold back at first.
 // HushWithin and HushSeconds: how near the first of them makes the acorns fall silent, and for how long at most.
 // Hp and Hit are shares of their own values in the list of enemies and grow with each minute. Stagger is the share of it that they feel.
@@ -98,7 +107,7 @@ public record Champion(int First, int Every, double Hp, double HpPerMinute, doub
 public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices, int RedrawPrice, int AmberOneIn, Upgrade[] Training, Heaps Heaps, Rake Rake, Boxes Boxes, Champion Marshal, LongFight Long, Habits Habits, Dark Night, Fronts Waves, Ferry Ferry, Tidings News, Hearth Hearth);
 public record Constants(int ArmourK, int MinResistPct, int MaxResistPct, double HitGrace, int LevelHeal, int RestHealPct, int RemedyHP,
     int RemedyAtPct, int[] RemedyLevels, int FirstCost, double CostGrowth, int DayFirePct, int NightSpiritPct, int RainColdLightningPct, int DaySeconds);
-public record Book(Fighter[] Heroes, Fighter[] Enemies, Art[] Skills, Link[] Supports, Schedule Trial, Constants Rules, Ladder Weapons);
+public record Book(Fighter[] Heroes, Fighter[] Enemies, Art[] Skills, Link[] Supports, Schedule Trial, Constants Rules, Ladder Weapons, SupportGrowth SupportLevels);
 public record Region(int Width, int Height, string[] Tiles, float[][] Sprites, float[][] Boxes, float[][] Fires, float[][] Rims, JsonElement[][] Sites);
 public record Role(string Id, string Cue, string Answer);
 public record Guide(Role[] Roles);

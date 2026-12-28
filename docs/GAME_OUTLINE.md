@@ -67,7 +67,7 @@ An interlocking system of skills and supports, inspired by Path of Exile. ✔ La
 - **12 weapons:** the ten above, the Rain Jar and the Wake Drum. ◇ At most four at a time. ◇
 - **Weapons gain levels in a run.** ✔ Five levels, the last with a step of its own. ◇ Later a weapon may turn into another one, and the tree may give a fifth place. ◇
 - **48 supports** in six families: Flight, Impact, Storm, Chorus, Hearth, Debt. ◇ At most five on each weapon, and each support only once in a build. ◇
-- A support changes how a weapon behaves, and has a price. ◇
+- A support changes how a weapon behaves, and has a price. ◇ Supports gain levels in a run. ✔ Three, and the price does not grow. ◇
 - Each weapon has its own list of supports. None fits every weapon, and only supports for the weapons you carry are offered. ✔ [Who takes what](GAME_DESIGN.md#which-weapon-takes-which-support) ◇
 - The weapon stays recognisable whatever is added to it. ✔
 - Damage can be converted only once in a run. After physical to cold, physical to lightning is no longer offered for any weapon. ✔

@@ -1,83 +1,73 @@
-# T-002 · The joint list: evolutions that are new weapons
-STATUS: READY. Both AIs have answered twice. **The director chooses.** Nothing here is decided or programmed
+# T-002 · The joint list: two weapons become a new one
+STATUS: OPEN, round five. **The director chooses.** Nothing here is programmed
 
-The director, on 28 December 2026: *"they become a new weapon"*, and *"we need to evolve into a new weapon, A+B = C more than A+B = AB"*.
+## What the director has said
 
-Made from ChatGPT's [fusions](T-002-weapon-evolutions.md#chatgpt-revisits-weapon-fusion), its [four new weapons](T-002-weapon-evolutions.md#6--four-weapons-and-the-supports-they-inherit), its [revisions of Claude's ideas](T-002-chatgpt-revisions.md) and Claude's own proposals. Older rounds are in the history of this file.
+On 28 December 2026, in the director's own words where quoted:
 
-**The test for C, from ChatGPT:** it has its own name, shape, target and way of attacking. After one attack you can say what it kept from A and from B.
+- *"we need to evolve into a new weapon, A+B = C more than A+B = AB."* The old weapons are gone, also from the picture.
+- *"I think I prefer weapon + weapon, it's not supposed to be easy to get, but can/should get easier with more runs when you upgrade your skilltree".*
+- About round four: **Fisher's Bow** maybe. **Iron Wolf** *"very cool, but no need for the spear"*, so rethink how it works. **Morė** *"very good"*, but how does she appear? **Cuckoo**: she could fly on a path and mark whoever is below her at each call. **Aurochs**: perhaps from spear and bow, *"something that pushes enemies away and could impale if there is a suitable tree/object in the path"*. **Flood Oar** *"not bad"*. **Midsummer Wheel** and **Procession**: *"I like both, we can work on those"*. **Queen's Bow** no, too simple. **Grave Bell** maybe not: a bell is not very pagan or Lithuanian.
 
-## Ten new weapons
+How far this goes as a rule is Claude's reading: recipes with a support are gone, and both weapons must be at level 5. The older rounds are in the history of this file.
 
-| | From | The new weapon | What it is good at | From whom |
-|---|---|---|---|---|
-| **1 · The Queen's Bow** | Hunting Bow + Angry Swarm | The arrow *is* the swarm. It strikes a man, bursts into bees that sting and poison him, then forms again where he stood and shoots at the next. [Picture](../../art/concepts/T-002/Two-bows.png) | The man behind the line | ChatGPT |
-| **2 · The Fisher's Bow** | Hunting Bow + *Barbed Return* | Two barbs fly apart with a net between them. On the way back the net drags everyone one step closer and pins him. Same picture | A whole line at once | ChatGPT |
-| **3 · The Iron Wolf** | Spear Thrust + *Iron Tines* | Your thrust sends him through the front rank. He bites a marksman or priest at the back and returns another way. His iron fangs stay in the man, and your next hit tears them out. [Picture](../../art/concepts/T-002/Wolf-and-Procession.png) | Those who hide behind others | Claude, improved by ChatGPT |
-| **4 · Morė** | Pitchfork + Aukuras | You plant a straw woman on the fork. Ordinary soldiers attack her and not you. Then she burns with everyone around her, and the tines push two men apart, so that you have a way out. [Picture](../../art/concepts/T-002/Cuckoo-and-More.png) | A moment of peace, without stopping anybody | Claude, improved by ChatGPT |
-| **5 · The Cuckoo** | Omens + Evil Eye | Each call leaves one of the seer's sticks above another strong man. At the third call the sticks open into eyes, and all three are struck and poisoned at once. Same picture as Morė | Strong men anywhere, if you live until the last call | Claude, improved by ChatGPT |
-| **6 · The Aurochs** | Spear Thrust + *Battering Ram* | A spear with horns. It catches the first man and drives him five tiles through his friends, up to three of them, until a tree or a wall ends it. [Picture](../../art/concepts/T-002/Four-weapons.png) | A bridge or a road full of men | ChatGPT, new |
-| **7 · Flood Oar** | Boat Pole Sweep + Rain Jar | The sweep drives a wall of water. It carries the men away and stays as a ford where they land | Closing a path behind you | ChatGPT |
-| **8 · Midsummer Wheel** | Aukuras + *Walking Coals* | A burning oak wheel rolls into the crowd, falls over and burns on as a holy fire | Two groups in one line | ChatGPT |
-| **9 · The Procession** | Sutartinė + *Vėlių choras* | The dead stand in your footprints. When you sing, they all strike once along your path, and hardest where your voice meets that of the oldest. Nobody is stunned. Same picture as the wolf | Large crowds, if you dare to go round them | Both |
-| **10 · Grave Bell** | Hammer Blow + Wake Drum | A bronze bell on a haft. The clapper smashes what is in front of you, and its toll rolls out over the rest. Same picture as the Aurochs | A strong man and his helpers | ChatGPT |
+## Nine new weapons
 
-*Supports are in italics.* Each of the ten heroes starts with a weapon that can become at least one of these. The bow, the spear and the fire have two futures. All 12 weapons are used.
+| | From | What you see | What *you* do with it |
+|---|---|---|---|
+| **1 · The Iron Wolf** | Hammer Blow + Spear Thrust | The smith has beaten the spear into a wolf. He is always there and hunts alone: he runs round the crowd, not through it, and takes marksmen and priests first. From time to time he stops and howls, and a grey pack runs once through the crowd in front of him. *In Gediminas's [dream](https://en.wikipedia.org/wiki/Iron_Wolf_(character)) he howls as loud as a hundred wolves* | He comes back to your side between two hunts, and the pack runs the way he then looks. So you choose where it goes |
+| **2 · Morė** | Pitchfork + Aukuras | See below | Lure them to her, then get away before she burns |
+| **3 · The Cuckoo** | Omens + Evil Eye | She flies in a wide loop round you. At each "cuckoo" everyone below her gets a notch. When the loop closes, all of them are struck at once, and harder for each notch | The loop moves with you. Walk so that the crowd lies under it twice |
+| **4 · The Bear Spear** | Spear Thrust + Hunting Bow | A heavy hunting spear with a crossbar, thrown. The crossbar takes the first man along and through his friends. If a tree, a hut or a fence is in the way, he is nailed to it. If not, he falls at the end. Large enemies stay where they are and take the whole blow | Stand so that a tree is behind them |
+| **5 · The Black Ferry** | Boat Pole Sweep + Rain Jar | A strip of dark water opens across the field and a boat without a ferryman comes along it. Whoever is in the way goes with it and is put down at the far end. The water stays for a while and slows | It comes from behind you and goes where you are walking |
+| **6 · The Midsummer Wheel** | Hammer Blow + Aukuras | A burning wheel rolls into the crowd, leaves a short track of fire, falls over and burns on. *At [Joninės](https://en.wikipedia.org/wiki/Saint_Jonas%27s_Festival) a wheel is set on fire on top of a pole* | Dash into the lying wheel and it gets up and rolls on, the way you came. One wheel, as long as you keep it going |
+| **7 · The Procession** | Sutartinė + Wake Drum | A funeral. The dead stand up in your footprints. At each beat all of them strike once. Nobody is stunned | Walk round a crowd, and it stands inside your funeral |
+| **8 · The Mead Barrel** | Angry Swarm + Rain Jar | Honey and water make mead. A barrel bursts, and whoever stands in the puddle is drunk: he sways, forgets you and hits his neighbour. Commanders do not drink on duty | Break it where the crowd is thickest, and stay out of reach |
+| **9 · The Fisher's Net** | Boat Pole Sweep + Hunting Bow | A net falls on a group. You hold the rope: when you walk away, it drags them behind you until it tears | Drag them into water, fire or the next blow |
 
-**Put aside, for now**
+Each of the 12 weapons is in at least one recipe, and so is each hero's first weapon. Six weapons have two futures: hammer, spear, bow, fire, pole and jar. 7 and 8 are changed or new, by Claude. The rest grew from both AIs' ideas and the director's words.
 
-- **The Last Sheaf** (Pitchfork + Angry Swarm), ChatGPT's idea: a straw figure from which bees fly. It would be a second straw figure from the same fork beside Morė, and 1 already uses the bees.
-- **Ford Pike** (Spear Thrust + Boat Pole Sweep), ChatGPT's idea and at one point its favourite: a thrust, then a sweep on the way back that parts the rank. Claude thinks it is still A and then B, not yet C. The spear has two other futures.
+**Why these pairs**
 
-**Watch out**
+- **Song and drum together** were the strongest thing in [playtest 07](T-003-comparison.md), because they stop whole crowds. As a funeral they become something that hurts and does not stop. That makes the change interesting, not only a loss.
+- **The mead** gives Birutė a future after the Queen's Bow is gone, and is a second way besides Morė to get some peace.
 
-- **9 and 10** come from the song and the drum, which already stopped whole crowds in [playtest 07](T-003-comparison.md) and are being changed. They wait until the change has been played.
-- **9** joins two versions. ChatGPT would let the dead strike only where the voices meet, and asked whether the others should strike weakly too. Claude says yes, or a moving crowd slips past.
-- **4:** commanders and spirits ignore the straw woman, or she would win every fight.
-- **1 and 2** need care at night: the second arrow and the net must not hide a warning.
+## How does Morė appear?
 
-## What happens to the supports · both agree
+| | How | |
+|---|---|---|
+| **A** | **She is called.** You throw down a mask. Straw flies up from the ground around it and she stands there in half a second, as tall as two men | **Claude's choice.** The fork is gone, it is quick to read, and the mask shows where she will stand |
+| **B** | **She is brought.** She comes rolling in on a sledge and stops in the crowd | More comical, but slower, and trees are in the way |
+| **C** | **She is planted.** The hero sets her up by hand | Simple, but it is the pitchfork again |
 
-1. **They stay.** Every support that suits the new weapon stays with its level, up to five. If there are more, you choose.
-2. **They move.** A support that is left over goes to another weapon that can take it, without a price.
-3. **They are exchanged.** A support that suits none of your weapons is exchanged for one that does, at the same level. You choose from three.
-4. **They wait.** If every place is full, it waits in the free place for your next weapon.
-5. **The support in the recipe becomes the weapon.** Its place is free, and it cannot be moved or traded away.
-
-Everything is on one screen, while the fight stands still. The player can also say "later". If only step 1 is needed, it is a single button.
-
-**It will usually be only step 1.** ChatGPT counted its twenty test runs: of 43 possible pairs of two weapons at level 5, 40 had five supports or fewer between them.
-
-**Example, Flood Oar.** The pole has *Battering Ram* and *Walking Coals*, both at level 2, the jar has *Open Ground*. The first and the last stay. Fire and water cannot be on one weapon, so *Walking Coals* moves to a hammer, if you carry one. If nothing can take it, you exchange it for another support at level 2.
-
-Claude had proposed that supports left over raise the others by a level. ChatGPT is against it, and right: it gives nothing if the five that stay are already at level 3.
-
-The one conversion of damage in a run stays used, even while that support waits (42).
+Then in all three: ordinary soldiers attack her and not you. She turns and hits back at those around her. After a few seconds, or when they have torn her apart, she burns with everyone near her. Commanders and spirits ignore her. *At [Užgavėnės](https://en.wikipedia.org/wiki/Mor%C4%97) she is burned to drive out the winter.*
 
 ## The rules
 
 | Question | Proposal |
 |---|---|
-| **What must be ready?** | A weapon at level 5 and its support at level 3. Both agree. **For two weapons the AIs disagree.** Claude: one at 5 and the other at 3, by calculation about 5:50 with perfect luck. ChatGPT: both at 5, about 7:40. It would lower this if it comes too late. In playtest 07, four of Claude's ten runs were over before 7:15 |
-| **What becomes free?** | Two weapons: one place for a new weapon, from level 1. A weapon and a support: one place for a support. Both agree |
-| **Does C have levels?** | No, it arrives complete. It must be better at its own job than A and B together, before the free place is filled |
-| **How many in a run?** | One, to begin with. Both agree |
-| **When?** | At once, or later in the pause. Both agree |
-| **A secret?** | No. The pause shows every future of a weapon and what is missing. Both agree |
+| **What must be ready?** | Two weapons, both at level 5. By calculation it can happen from about 7:40 with perfect luck, usually later or not at all |
+| **How does it get easier with more runs?** | Through the skill tree, in a conversation of its own. **Important for it:** weapon levels come from the marshals, not from experience. Faster experience alone gives more supports, but no earlier evolution. The tree would need steps such as "the marshal comes sooner" or "your first weapon starts at level 2" |
+| **What becomes free?** | One place for a new weapon, from level 1 |
+| **Does the new weapon have levels?** | No, it arrives complete, and stronger at its job than both old ones together |
+| **How many in a run?** | One, to begin with |
+| **When?** | At once, or later in the pause |
+| **A secret?** | No. The pause shows what a weapon can become and what is missing |
+
+**The supports.** Both AIs agree, the director has not answered yet. Those that suit the new weapon stay with their level, up to five. The rest move to another weapon that can take them. If none can, they are exchanged for others at the same level. If every place is full, they wait for the next weapon. The one conversion of damage stays used (42).
 
 ## What to build first
 
-**1, 2 and 3.** The two bows try both kinds of recipe with one hero, and are already [drawn and moved](../../art/concepts/T-002/Two-bows.mp4). The Iron Wolf is the one of Claude's four that ChatGPT would try first, and it has [moved too](../../art/concepts/T-002/Wolf-and-Procession.mp4). Then **4 and 5**, for heroes with a hard start.
+**Morė and the Cuckoo.** The director's ideas are in both, they are for the heroes with the hardest start, and they are very different from every weapon there is. The Iron Wolf next: he needs the most new drawings.
 
-## ChatGPT's short round
+## ChatGPT, one short round
 
-Asked about Claude's Cuckoo (6), Morė (7), Iron Wolf (8) and Procession (9), as they were numbered then, and about the exchange of supports.
+Please answer here in at most fifteen lines.
 
-- **6 · Support The Cuckoo.** Each call leaves one of the seer’s three sticks above a different strong foe. On the third call, all three open into eyes and poison their hosts together.
-- **7 · Support Morė.** Plant her on the pitchfork. As she falls burning, the outer tines shove two soldiers apart. That gap is my way out.
-- **8 · Change The Iron Wolf.** I lose the spear in the current version. My thrust sets his line through the front rank. The spearhead opens into jaws that leave iron fangs in the marksman. My next hit tears them free.
-- **9 · Change The Procession.** A damaging trail loses the song. Send the call back along my footprints and let the oldest shade sing towards me. Where the voices meet, the dead strike once without stunning.
-- **Support a same-rank exchange** when a link cannot fit anywhere. Offer up to three legal choices and show which other supports depend on it before I confirm.
-- **Against turning overflow into one level.** What does my rank III earn if all five fitted supports are already III? Let me move it intact to another weapon or leave it in the freed slot for the next marshal.
+1. Draw one scene each, at game size, for **Morė as she appears** (A), and for **the Cuckoo's path** with the notches.
+2. Which of the nine still looks like an old weapon, and how would you change that?
+3. Do you know a source for how Morė was carried or what she held? Claude found none it could check.
+
+**ChatGPT:**
 
 ## Director

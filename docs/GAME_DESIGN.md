@@ -220,7 +220,7 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 | PROPOSED | Banner | Radius 7. Soldiers of his own order inside it move 25% faster and take half the stagger | Keeps 5.5–7 tiles away while he has followers. Driven soldiers carry a small pennon. |
 | PROPOSED | Priest | Circle of 4.5 tiles, Teutonic 6. It opens in 1 s, then heals twice a second, 3 health each time, Teutonic 2. A broken prayer cannot begin again for 4 s | He kneels as soon as a wounded soldier of his Order is inside, and stays there. Any hit by a weapon breaks the prayer, also stagger and ice. Burning, poison and bleeding do not. Two circles on one soldier do not add up. Without wounded soldiers he uses rebuke. |
 | PROPOSED | Command | 10-tile command radius, 135 ticks of orders, 1.32× ordered movement | Banner, marshal or master can order allies on release. The master has a broad sweep and boss stun rules. |
-| PROPOSED | Night spirits | 20:00–05:00, none new after 04:00. One at a time. In the long fight two in the first night and three in the second (82), in the short fights in place of the first patrol in the dark and every tenth after it | Small bosses: see [their numbers](#night-spirits-in-numbers--proposed). Soldiers’ reinforcements hold back for 9 s. Wraith echoes, vėlė hem, kaukas bound and žaltys lunge. At dawn a spirit leaves, and its gift is lost |
+| PROPOSED | Night spirits | 20:00–05:00, none new after 04:00. One at a time. In the long fight two in the first night and three in the second (85), in the short fights in place of the first patrol in the dark and every tenth after it | Small bosses: see [their numbers](#night-spirits-in-numbers--proposed). Soldiers’ reinforcements hold back for 9 s. Wraith echoes, vėlė hem, kaukas bound and žaltys lunge. At dawn a spirit leaves, and its gift is lost |
 | PROPOSED | Plague visitors | 3% roll per fight. At most one visit, first eligible patrol from 45 s. | The Sheet Keeper lays a strip. The Grain Widow plants sequential patches. Sickness applies on contact. |
 
 ## 5 · Combat, skills and supports · PROPOSED
@@ -820,9 +820,9 @@ Room multipliers stack with unit base values. Bonus weapon power is measured aga
 
 One unbroken fight of 900 s at the Split Oak (decision 41). The numbers are in `trial.long` of [balance.json](../MonoGame/Core/Oak/balance.json). Two nights fall, at 80–260 s and 560–740 s. The Linen dressing can be offered once, from 4:00.
 
-**Waves (APPROVED, 80. The numbers are not).** A new wave comes every 30 s, 30 in all. It pours in for up to 14 s from one side and then ebbs. Between the waves a thin stream from all sides goes on, so the fight never stops. A wave and its stream begin with 45 soldiers and grow by 18% every minute. 30% of them are the stream. The first two waves have no knights and no priests.
+**Waves (APPROVED, 83. The numbers are not).** A new wave comes every 30 s, 30 in all. It pours in for up to 14 s from one side and then ebbs. Between the waves a thin stream from all sides goes on, so the fight never stops. A wave and its stream begin with 45 soldiers and grow by 18% every minute. 30% of them are the stream. The first two waves have no knights and no priests.
 
-**Harder stages (APPROVED, 81. The times and numbers are not).** Each stage opens with its commander, with a wave half as large again, and with its name on the screen.
+**Harder stages (APPROVED, 84. The times and numbers are not).** Each stage opens with its commander, with a wave half as large again, and with its name on the screen.
 
 | Status | From | Stage | HP × | Enemy hit × | Teutonic draw | Trained squads of five in a wave | Sides | Its first wave, and the stream until the next |
 |---|---|---|---|---|---|---|---|---|
@@ -869,7 +869,7 @@ They are in `trial.hearth` and `trial.news`. Carried Embers: small fires of radi
 
 ### Night spirits in numbers · PROPOSED
 
-That they are rare and strong, like a small boss of the night, is APPROVED (82). The numbers are not. They are in `trial.night` of [balance.json](../MonoGame/Core/Oak/balance.json) and multiply the health and damage in the tables above, before the scaling of the fight. The times are in `trial.long.spirits`.
+That they are rare and strong, like a small boss of the night, is APPROVED (85). The numbers are not. They are in `trial.night` of [balance.json](../MonoGame/Core/Oak/balance.json) and multiply the health and damage in the tables above, before the scaling of the fight. The times are in `trial.long.spirits`.
 
 | Status | Part | Rule | At 1:45 | At 11:45 |
 |---|---|---|---|---|

@@ -20,7 +20,21 @@
 | **Night** | The acorns fall silent when a spirit comes close, and a footman looks over his shoulder | 76 |
 | **Music** | Your seven pieces: title, day, night and after the fight | 77 |
 
-**Changed since, for the next build. Nothing of it has been built or run:** quieter music in the fight (79), soldiers in waves that grow by 18% a minute (80), harder stages at 4:00, 7:00, 10:00 and 13:00 (81), and night spirits as five small bosses that leave a gift (82). [The timeline](../docs/GAME_DESIGN.md#the-long-fight--proposed).
+## Programmed for the next build, not built or tested
+
+| | What | Decision |
+|---|---|---|
+| **Night spirits** | A footman who looks back almost stops, for 4.5 seconds | 79 |
+| **Boxes** | Trees and huts cover them | 80 |
+| **Night and weather** | Almost everything takes on their colours. Boxes most, soldiers less, acorns, amber and the hero least. Warnings stay bright | 81 |
+| **Marshal** | No sword on his back | 82 |
+| **Waves** | In the 15-minute fight soldiers come in waves every 30 seconds, 18% more each minute ([timeline](../docs/GAME_DESIGN.md#the-long-fight--proposed)) | 83 |
+| **Harder stages** | At 4:00, 7:00, 10:00 and 13:00, each with a commander and its name on the screen | 84 |
+| **Spirits** | Five small bosses instead of about 65 spirits. Each leaves a choice of three gifts | 85 |
+| **Music** | Quieter in the fight | 79 |
+| **Trial** | The hero leans towards his blow, also up and down | |
+
+**Blows up and down** need new drawings. The [order](../art/ORDER.md) is ready and begins with the smith.
 
 ## Question for you
 
@@ -45,7 +59,7 @@
 | **Outline** | [Version 0.2](../docs/GAME_OUTLINE.md) | You: approve it chapter by chapter, when you like |
 | **ChatGPT** | Its instructions are ready. It has no scheduled task for this game yet | You: [set it up once](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) |
 | **Manager** | Reports every second Monday | Nobody |
-| **Art** | All of ChatGPT's art is in the game as drafts. Still plain shapes: the ferry pole, the omen stick and six icons. [No order is running](../art/ORDER.md) | You: say what may be ordered after you have played |
+| **Art** | All of ChatGPT's art is in the game as drafts. Still plain shapes: the ferry pole, the omen stick and six icons. [A-006](../art/ORDER.md), blows up and down, is written | You: give ChatGPT the order |
 | **Code** | Never reviewed by ChatGPT | An open window |
 
 **Biggest risk now:** the largest crowds. Late in a run there can be about twice as many enemies as before. Whether that stays readable and smooth can only be seen on your computer.

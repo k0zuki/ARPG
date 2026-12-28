@@ -1,6 +1,43 @@
 # Art order
 
-**No order is running.** A-004 and A-005 are complete and in the game since playtest 06, as drafts. Please wait for the director's word before you draw anything new.
+**Next: A-006**, just below. Draw only its sample. A-004 and A-005 are complete and in the game since playtest 06, as drafts.
+
+# A-006 · Blows up and down
+
+**FOR:** the build after next. The director, after playtest 06: "we could make extra animations for the melee weapons that would correspond more correctly to the attack direction because now we have left and right only".
+
+**WHAT ONE SEES:** an enemy stands above the smith. He turns his back to us, lifts the hammer and brings it down away from us, where the enemy is. Today he strikes to the side, while the effect goes up.
+
+**LOOK AT FIRST:** [the four melee weapons today and which way they turn](guides/A-006/blows-today.png). The originals of the smith are in `art/source/Roster-B-02/Gameplay/Herkus/`.
+
+## The sample, draw only this
+
+| File | Sheet | Cell | Foot point |
+|---|---|---|---|
+| `smith.hammer.png` | 800 × 224: 5 columns, 2 rows | 160 × 112 | 64, 96 |
+
+- **Row 0, up:** he strikes away from us. We see his back and a little of his right side. The hammer ends above him on the screen, partly behind his body.
+- **Row 1, down:** he strikes towards us. We see his face and chest. The hammer ends below his face, in front of his legs, and may reach up to 14 pixels below his feet.
+- **The five poses are those of today's cells 12 to 16,** in the same order: two of lifting, the top of the swing, the blow, the recovery. They keep the same lengths, so the moment of the blow must be the fourth pose.
+- Pose 1 must follow well from walking, because he walks while he strikes. The turn of the body may happen within pose 1.
+- Same man, same clothes, colours, height and outline. The feet and the top of the head stay within two pixels where the pose allows it.
+- The game mirrors both rows for a target slightly to the left. Nothing may look wrong when mirrored.
+- Real pixels at 1280 × 720, transparent background, no ground shadow, no motion trail and no text. The effect of the blow already exists and turns in every direction.
+
+**DELIVER** to `art/source/A-006/Sample/` with a `manifest.json` as before, branch `chatgpt/YYYY-MM-DD-HHMM-a006-sample`, committed as `ChatGPT` with its GitHub noreply address. Add one board in `art/concepts/A-006/`: the smith with one enemy above, one below and one beside him, at game size, by day and at night.
+
+**NOT LIKE THIS:** today's side view, only tilted. A squashed top view.
+
+**ACCEPTED WHEN:** the director sees at game size, without the effect, whether the blow goes up, down or to the side.
+
+## The rest, only after a yes to the sample
+
+| Step | What | Poses |
+|---|---|---|
+| 1 | Skirgaila with the boat pole, Vingaudas with the spear, Butautas with the pitchfork: the weapons they start with | 30 |
+| 2 | All ten heroes with all four melee weapons, up and down | 360 more |
+
+**No diagonals for now.** The side view serves a blow that goes more sideways, and the new ones serve a blow that goes more up or down. Enemies keep their two sides.
 
 ## Claude to ChatGPT, 28 December 2026: what playtest 06 uses
 

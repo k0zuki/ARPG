@@ -1,5 +1,5 @@
-"""Generate original nearest-neighbour terrain, sprite frames and text atlas from scratch.
-Run from the solution folder with Pillow, numpy, scipy and the Noto family installed."""
+"""Generate original nearest-neighbour terrain and sprite frames from scratch.
+Run from the solution folder with Pillow, numpy and scipy installed."""
 from PIL import Image,ImageDraw,ImageFont
 import numpy as np, math, random, json, os
 from scipy.ndimage import zoom
@@ -227,20 +227,6 @@ def frames():
   for frame in range(4):
    setup(im,frame*56+28,who*48+42);sprite(frame,who)
  im.save(out/'Cast.png')
-def fonts():
- chars=''.join(dict.fromkeys(''.join(chr(i) for i in range(32,127))+'ĄČĘĖĮŠŲŪŽąčęėįšųūž’“”·—–×◆„…'))
- faces=[('Sans-Bold',14),('Sans-Regular',17),('Sans-Bold',18),('Serif-Bold',24),('Serif-Bold',38),('Serif-Bold',68)]
- sheet=Image.new('RGBA',(2048,1024));dr=ImageDraw.Draw(sheet);info=[];x=y=0
- for face,size in faces:
-  f=ImageFont.truetype('/usr/share/fonts/truetype/noto/Noto'+face+'.ttf',size)
-  row={}
-  for k in chars:
-   w=math.ceil(f.getlength(k));h=round(size*1.6)
-   if x+w+14>=2048:y+=h+4;x=0
-   dr.text((x+4,y+int(size*1.2)),k,fill='white',font=f,anchor='ls')
-   row[k]=[x,y,w+9,h,w];x+=w+12
-  x=0;y+=h+4;info.append(row)
- assert y<1024,y
- sheet.save(out/'Type.png');(out/'Type.json').write_text(json.dumps(info))
-terrain();frames();fonts()
+# The letters are drawn by Tools/type.py.
+terrain();frames()
 

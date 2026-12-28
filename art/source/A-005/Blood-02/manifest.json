@@ -1,0 +1,97 @@
+{
+  "order": "A-005",
+  "part": "3 · Blood-02",
+  "status": "APPROVED",
+  "approvalScope": "Approved for the next playtest. Final art approval follows in-game review.",
+  "base": "7c9247cf77f77e27e3da7c535e5f3693223f62fb",
+  "screen": [1280, 720],
+  "tilePixels": 32,
+  "direction": "Keep the bleeding drops visible on a wet road at night. Give the brief iron spray slightly more contrast and keep ground stains darker than the warning branches.",
+  "layout": "Straight-alpha RGBA PNG. Native pixels, nearest neighbour. Asset files are relative to this manifest. The board path is relative to the repository. Indices start at zero and run left to right, then top to bottom. Anchors are measured from the top left of each cell. Timing follows the original sheets.",
+  "board": {
+    "file": "art/concepts/A-005/Blood-02.png",
+    "size": [1280, 720],
+    "sha256": "1de63eac0e720e508d6954ec7d0208d05a2f8f990a80bee2227b01c29133cc52",
+    "notes": "Staged at matching positions and times on Playtest 05 terrain. The walking sequence, iron hits and ground patches are at native size. The middle strip enlarges three steps to 3×."
+  },
+  "handoff": [
+    "Keep the earlier Sample and Rest sheets intact. Use these three sheets in place of their earlier versions for the next playtest. The cells, anchors and playback are unchanged.",
+    "Keep the existing iron flash. Skip blood for Rain Jar, bees, night spirits and plague visitors. Keep the three blood effects separate from the body sheets.",
+    "Keep stains below the action and warnings visible in front of bodies. Check the drops on night grass and near the red coat in motion with game lighting. The review uses staged sprites on captured ground."
+  ],
+  "items": [
+    {
+      "file": "body-bleeding.png",
+      "subject": "Bleeding",
+      "view": "Two staggered drops at the rear hip.",
+      "status": "APPROVED",
+      "size": [384, 96],
+      "cell": [64, 96],
+      "anchor": [32, 88],
+      "columns": 6,
+      "rows": 1,
+      "frames": 6,
+      "seconds": 0.6,
+      "fps": 10,
+      "loop": true,
+      "prompt": null,
+      "method": "Original code-drawn animation. Redrew the falling beads pixel by pixel with a fuller lower edge and a wet russet highlight that holds as the drops reach the boots.",
+      "notes": "Loop at the feet while the bleeding figure walks. Mirror the sheet with the figure. Keep the two staggered drops on the same six beats.",
+      "sha256": "869fd1f55f526660b4dda0deb0c794f5d278b758f54e6f36e8e717f8a0f38e33",
+      "alternativeTo": "art/source/A-005/Rest/body-bleeding.png",
+      "sourceCommit": "ad472f1a597b570a172600d433d0a1776e0a9835"
+    },
+    {
+      "file": "spray-blood.png",
+      "subject": "Iron hit",
+      "view": "Short spray away from the blow. One row per strength.",
+      "status": "APPROVED",
+      "size": [320, 128],
+      "cell": [64, 64],
+      "anchor": [8, 32],
+      "columns": 5,
+      "rows": 2,
+      "rowNames": [
+        "strong blow",
+        "killing blow"
+      ],
+      "frames": 5,
+      "framesPerRow": 5,
+      "seconds": 0.25,
+      "fps": 20,
+      "loop": false,
+      "prompt": null,
+      "method": "Recoloured the original pixel arcs by code. Gave selected leading drops a second pixel on frames three and four and a slightly firmer fade.",
+      "notes": "Play one row from the point of impact, with the right axis aimed away from the blow. Row 0 for strong hits and row 1 for killing blows.",
+      "sha256": "ab39bd9f9151a146504f80db617f3ac04d1803e69edc0c3cefa78523a2cba55c",
+      "alternativeTo": "art/source/A-005/Sample/spray-blood.png",
+      "sourceCommit": "c9f0c060bea9b8c802b9dda28c4d1b0bd622ebec"
+    },
+    {
+      "file": "stain.png",
+      "subject": "Blood and scorch",
+      "view": "Three irregular stills per material, flat on the ground.",
+      "status": "APPROVED",
+      "size": [192, 96],
+      "cell": [64, 32],
+      "anchor": [32, 16],
+      "columns": 3,
+      "rows": 3,
+      "rowNames": [
+        "small blood",
+        "larger blood",
+        "scorch"
+      ],
+      "frames": 3,
+      "framesPerRow": 3,
+      "loop": false,
+      "animated": false,
+      "prompt": null,
+      "method": "Recoloured the first two rows by code and raised their alpha by 5% relative to the original. Preserved the shape of each stain and every pixel in the scorch row.",
+      "notes": "Choose a single shape in the appropriate row. Small blood for iron kills, larger blood for a bleeding victim and scorch for fire or lightning. Let the game handle the fade.",
+      "sha256": "183e5fb85862fdca467a0019abf95b1f0f7eb0f466b70a497e241cf3f546e86c",
+      "alternativeTo": "art/source/A-005/Sample/stain.png",
+      "sourceCommit": "c9f0c060bea9b8c802b9dda28c4d1b0bd622ebec"
+    }
+  ]
+}

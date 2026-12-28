@@ -1,0 +1,172 @@
+{
+  "order": "A-005",
+  "part": "2 · Sample-02",
+  "status": "APPROVED",
+  "approvalScope": "Approved for the next playtest. Final art approval follows in-game review.",
+  "base": "7c9247cf77f77e27e3da7c535e5f3693223f62fb",
+  "screen": [1280, 720],
+  "tilePixels": 32,
+  "direction": "The director approved the angled landings on the right of the comparison. Preserve the original Sample. Check the three poses in game at the next playtest.",
+  "layout": "Straight-alpha RGBA PNG. Native pixels, nearest neighbour. Asset files are relative to this manifest. References and original assets are relative to the repository. Indices start at zero and run left to right, then top to bottom. Anchors are measured from the top left of each cell. Timing follows the original sheets.",
+  "source": {
+    "manifest": "art/source/A-005/Sample/manifest.json",
+    "commit": "c9f0c060bea9b8c802b9dda28c4d1b0bd622ebec"
+  },
+  "styleReference": {
+    "manifest": "art/source/A-005/Rest/manifest.json",
+    "commit": "ad472f1a597b570a172600d433d0a1776e0a9835"
+  },
+  "handoff": [
+    "Use these three sheets in place of the corresponding Sample bodies. Only impact and rest have new pixels. Leave all hit, recovery, stun and early fall cells at the original timing.",
+    "Use the same foot point for every pose. Mirror gear and body together. The game supplies shadows, tint and fade. The last four Herkus slots are clear.",
+    "Use Blood-02 for the blood effects and stains. Keep the other effects from Sample and Rest. No blood or scorch is baked into the figures. Retain the sample timings for the hammer slip and attached fire.",
+    "Check the hammer release, shield tilt and clearance at an active warning during integration. The comparison holds the last pose at full strength to show the silhouette."
+  ],
+  "items": [
+    {
+      "file": "livonian.levy.hurt.png",
+      "subject": "Livonian footman",
+      "view": "Hit, held recovery and fall. Three-quarter side view on impact and at rest.",
+      "status": "APPROVED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Orders-02/Gameplay/livonian.levy.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "buckle",
+            "fall",
+            "impact",
+            "rest"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4
+        }
+      ],
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Retained the earlier approved cells. Drew new joints, clothing and silhouettes for the landings and posed the original head and gear separately.",
+      "notes": "Far knee stays bent. The near elbow drops and the hatchet clears the hand, settling beside the boots.",
+      "sha256": "0d76bb00bf0345869793c32bf0e59672b261ed955d214039ff63fea65169ce57",
+      "id": "livonian.levy",
+      "alternativeTo": "art/source/A-005/Sample/livonian.levy.hurt.png",
+      "changedCells": [4, 5]
+    },
+    {
+      "file": "teutonic.shield.hurt.png",
+      "subject": "Teutonic shield bearer",
+      "view": "Hit, held recovery and fall. Three-quarter side view on impact and at rest.",
+      "status": "APPROVED",
+      "size": [960, 112],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Orders-02/Gameplay/teutonic.shield.png",
+      "rows": 1,
+      "frames": 6,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5],
+          "poses": [
+            "buckle",
+            "fall",
+            "impact",
+            "rest"
+          ],
+          "seconds": 0.45,
+          "intervalsMs": [100, 117, 100, 133],
+          "fadeCell": 5,
+          "fadeSeconds": 0.4
+        }
+      ],
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Retained the earlier approved cells. Drew new joints, clothing and silhouettes for the landings and posed the original head and gear separately.",
+      "notes": "Shoulder and helmet turn to the near side. The pointed shield tips down over the thighs and both boots stay visible.",
+      "sha256": "111cb10ed004a921736bdb6d9c893cdb0cea14b49afd92dc9dcab4680f357ebf",
+      "id": "teutonic.shield",
+      "alternativeTo": "art/source/A-005/Sample/teutonic.shield.hurt.png",
+      "changedCells": [4, 5]
+    },
+    {
+      "file": "smith.hurt.png",
+      "subject": "Herkus the Smith",
+      "view": "Hit, held recovery and fall. Three-quarter side view on impact and at rest.",
+      "status": "APPROVED",
+      "size": [960, 224],
+      "cell": [160, 112],
+      "anchor": [64, 96],
+      "facing": "right",
+      "columns": 6,
+      "reference": "art/source/Roster-B-02/Gameplay/Herkus/idle.png",
+      "rows": 2,
+      "frames": 8,
+      "loop": false,
+      "actions": [
+        {
+          "id": "hit",
+          "cells": [0, 1],
+          "seconds": 0.15,
+          "intervalsMs": [67, 83],
+          "stunCell": 1,
+          "stunHoldSeconds": 1
+        },
+        {
+          "id": "death",
+          "cells": [2, 3, 4, 5, 6, 7],
+          "poses": [
+            "sink",
+            "plant",
+            "brace",
+            "slip",
+            "land",
+            "rest"
+          ],
+          "seconds": 1.4,
+          "intervalsMs": [200, 220, 370, 210, 160, 240]
+        }
+      ],
+      "prompt": null,
+      "method": "Original code-drawn pixel animation. Retained the earlier approved cells. Drew new joints, clothing and silhouettes for the landings and posed the original head and gear separately.",
+      "notes": "Herkus loses his grip as before. His near elbow catches the fall and his cheek settles on the forearm. The hammer slides beyond his fingers.",
+      "sha256": "e713f5163b9c9f0a30493caf252c1f94dca66333e58eccc6e2bd526409a2be4f",
+      "id": "smith",
+      "alternativeTo": "art/source/A-005/Sample/smith.hurt.png",
+      "changedCells": [6, 7],
+      "emptyCells": [8, 9, 10, 11]
+    }
+  ],
+  "board": {
+    "file": "art/concepts/A-005/Sample-02.png",
+    "size": [1280, 720],
+    "sha256": "b84c9d77cb8cd8d9e0bbe91bf2ded372a9c845414d5135016db20c56cc936407",
+    "notes": "Original sample at left and selected angled poses at right. Top row at game size on the same Playtest 05 ground. Details below at 3×."
+  }
+}

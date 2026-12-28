@@ -6,7 +6,21 @@ Arsenal and balance data. The field guide shares a rank illustration between
 the two orders. Their combat sprites have separate liveries. Ambience and
 combat samples are synthesized by the project tools.
 
-The ferry illustration in Assets/Ferry.png was supplied in the VELNIO-NESTI-Production archive. Rights to that artwork remain with the rights holder. The character and terrain sprites and sound effects were built for this trial. The sounds are calculated by Tools/sound.py and Tools/sounds.py and contain no recordings. The trial uses a bitmap atlas of Noto Sans and Noto Serif. The font licence is alongside the atlas in Assets/Noto-LICENSE.txt.
+The ferry illustration in Assets/Ferry.png was supplied in the VELNIO-NESTI-Production archive. Rights to that artwork remain with the rights holder. The character and terrain sprites and sound effects were built for this trial. The sounds are calculated by Tools/sound.py and Tools/sounds.py and contain no recordings. The letters are a bitmap atlas drawn by Tools/type.py from the font Grenze. Copyright 2019, The Grenze Project Authors, https://github.com/Omnibus-Type/Grenze, SIL Open Font License 1.1. The licence is alongside the atlas in Assets/Font-Grenze-LICENSE.txt. Two alternatives, Alegreya with Alegreya Sans and Texturina, lie in Tools/Fonts with the same licence. They are not part of the finished builds.
+
+Music
+
+All seven pieces are licensed under Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+Changes made for the game: loudness adjusted, silence at the ends cut, converted to Ogg Vorbis. The game also fades them.
+
+"Memories of Stone" by Scott Buckley, www.scottbuckley.com.au
+https://www.scottbuckley.com.au/library/memories-of-stone/
+"Virtutes Instrumenti", "Moorland", "Heavy Heart" and "Night Vigil" by Kevin MacLeod
+https://incompetech.com
+"Drums in the Deepwood" by Elyvilon
+https://opengameart.org/content/dark-forest-tribal-troll-folk-shamanic-music-drums-in-the-deepwood
+"The Witch Trial" by Shane Ivers, https://www.silvermansound.com
+https://www.silvermansound.com/free-music/the-witch-trial
 
 Libraries supplied with the desktop builds
 

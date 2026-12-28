@@ -2,11 +2,38 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-28 · Claude · Playtest 06
+
+- The director: "with the new graphics I think we can push for playtest 06", and perhaps a more fitting font. **Built** for Windows and Linux in `playtest/`. It joins the feedback on playtest 05 (66 to 69), the ideas of the round table (70 to 76), the music (77), and all art of A-004 and A-005 (78).
+- **ChatGPT's A-005 reviewed and used completely.** The answer to ChatGPT is in [`art/ORDER.md`](../art/ORDER.md).
+- **New in the code:** `Core/Oak/Remains.cs` remembers who fell and of what, for the pictures only. `Game/Oak/Remains.cs` draws it. `Tools/type.py` draws the letters.
+- **The letters are Grenze, on trial.** Alegreya and Texturina are ready as alternatives ([side by side](../art/screenshots/playtest-06/letters.png)). Changing them takes one command and a build.
+- **Claude's choices:** the hero falls for 1.7 seconds before the result appears, and any key skips that. At most one effect on a soldier's body and two on an elite. At most 45 stains, gone after seven seconds. A footman looks back for almost two seconds.
+- **Corrected on the way:** the XP numbers no longer run into their bar, and an old message no longer shines through the cards.
+- **Checked here:** the rule checks passed, with the first runs of the checks for the ferryman, the holy fire and the rest. The input checks passed, with five new ones for the fall of the hero. 53 pictures were taken, and those of all new things and all menus looked at. The game started with music and reported no error.
+- **Not checked:** nobody has played it, nobody has heard the music in the game, it was not run on Windows, and no automated players were run for balance.
+
 ## 2026-12-28 · Claude · Hits, deaths and damage effects added to order A-005
 
 - The director asked for blood, burning and other effects for all kinds of damage, and wanted them in the last order and not in a new one. They are parts 2 and 3 of A-005, together with poses for being hit and dying. They begin with a sample. For a few minutes they stood in `art/ORDER.md` as A-006.
 - **Checked against the rules in the code:** six kinds of damage. Being hit does not interrupt an attack. A green puddle would look like the plague's, so poison leaves none.
 - Nothing is drawn, programmed or tested.
+
+## 2026-12-28 · Claude · Music
+
+- The director chose seven of 17 free recordings by ear. **Decision 77.** All are under Creative Commons Attribution 4.0, with their authors in [`THIRD-PARTY.txt`](../MonoGame/THIRD-PARTY.txt). The title screen names the piece that is playing.
+- **How it plays:** one piece at a time. At nightfall and at dawn the old one fades out and the new one fades in. The two day pieces take turns, and so do the two title pieces. M silences it with everything else.
+- **Claude's choices:** *Heavy Heart* after a victory and *Night Vigil* after a defeat. Half as loud in a pause, a little quieter at a choice of cards, and almost gone while a night spirit silences the acorns (76). The numbers are in `Game/Assets/Music/music.json`.
+- **Files:** `Game/Music.cs`, `Tools/music.py`, 25 MB in `Game/Assets/Music/`. The downloaded originals (about 70 MB) are not in the repository. The tool downloads them again from their authors.
+- **Not built, not run.** Claude cannot hear. Only length and loudness were measured. To be heard in play: whether the warnings still come through, and whether the pause between two pieces feels right.
+
+## 2026-12-28 · Claude · Five ideas and a stronger holy fire, programmed
+
+- The director agreed to all five choices from the round table and to two more ideas. **Decisions 70 to 76.** All are programmed on top of the three changes after playtest 05 (66 to 68).
+- **New files:** `Core/Oak/Ferry.cs`, `Game/Oak/Ferry.cs`, `Tools/pictures.py`. A run's record now also notes when the ferryman rang.
+- **Stand-ins:** plain shapes for the ferry pole with its rag and for the moving omen stick, a plain diamond for the icons of six supports. **The ferry bell** is a new sound from `Tools/sounds.py` that the director has not heard.
+- **Not built, not run, not tested.** Checks for all new rules are written and wait, and so are five pictures (42 to 46). Checked: the data files can be read, and every change was read through once more.
+- **Not in it:** the boxes, bread, dust and ford fire of A-004, the counters for interrupted blows, and the shield bearer who stops turning when the hero stands against him.
 
 ## 2026-12-28 · Claude · Order A-005, the footman who looks behind him
 
@@ -46,6 +73,14 @@ Newest first. What was done, how it was checked, what is still open.
 - **Not checked:** not built and not seen in the running game. They come with the next build.
 - **Order A-004 is written** in `art/ORDER.md`: boxes and bread first, then dust and the ford fire. The director agreed to both parts, and wants no extra footman faces for now.
 - **Corrected:** the list of missing art still named a soldier who carries a weapon. The marshals took that over (decision 59), and their drawings are finished.
+
+## 2026-12-27 · Claude · First feedback on playtest 05
+
+- The director played it. Performance is fine and the warnings stay as they are (69). The first minutes of each hero are still being tried.
+- **Orbit** is no longer offered for the Rain Jar (66). The bow keeps it, and so does a swarm with The Wrong Rod.
+- **Skirgaila's sweep** reaches 3 tiles instead of 4 (67), so it covers a little more than half the ground. The picture shrinks with it. Drawn for 4 tiles, it is shown at three quarters, so a fresh drawing would be sharper.
+- **Night spirits** have 15% more health, in every night (68). Their blows are unchanged.
+- **Not checked:** nothing was built or run. The yes for playtest 05 is used up.
 
 ## 2026-12-27 · Claude · Playtest 05
 

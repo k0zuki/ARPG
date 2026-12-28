@@ -30,10 +30,20 @@ public record Gates(int NightStart, int NightEnd, double PlagueChance, int Plagu
 public record Crowd(int Group, int GroupPerMinute, int PatrolPerMinute, int PauseMin, int PauseMax, int Limit, int LimitPerMinute);
 // The long fight: one place, no rests. Its phases share the time equally. Commands bring a named enemy at a fixed second.
 public record Command(int Second, string Enemy);
-public record LongFight(int Duration, int ArrivalEvery, Stage[] Phases, Command[] Commands);
+// One patrol of the long fight is a row of shields across the hero's path, with others behind it. Gap and Depth are in tiles.
+public record ShieldWall(int Second, string[] Front, string[] Behind, float Gap, float Depth);
+public record LongFight(int Duration, int ArrivalEvery, Stage[] Phases, Command[] Commands, ShieldWall Wall);
+// The ferryman calls once in the long fight, between two seconds, when the hero is within so many tiles and could pay him. He waits, in seconds. X and Y are his landing.
+public record Ferry(int From, int Until, int Wait, int Price, float Within, float Reach, float X, float Y);
+// Bad News Travels: what is left of the omen's damage, and how far it moves.
+public record Tidings(double Share, float Reach);
+// Supports for a standing fire. Guest: how long the guest stops and how much sooner the fire ends. Ember: the share of its life the fire keeps, and the small fires,
+// so many for each large one. Warm: percent less damage. Fed: seconds for each death, and the most of them.
+public record Hearth(double GuestStop, double GuestCost, double EmberLife, double EmberSeconds, float EmberRadius, int Embers, int WarmPct, double FedSeconds, double FedMost);
 // In the dark spirits come in place of every so many patrols, one by one over SpreadSeconds and from all sides. Soldiers' reinforcements hold back at first.
+// HushWithin and HushSeconds: how near the first of them makes the acorns fall silent, and for how long at most.
 // Spirits are few and heavy: Hp and Hit are shares of their own values in the list of enemies and grow with each minute. Stagger is the share of it that they feel.
-public record Dark(int Every, int Group, double GroupPerMinute, double SpreadSeconds, double QuietSeconds, double Hp, double HpPerMinute, double Hit, double HitPerMinute, double Stagger)
+public record Dark(int Every, int Group, double GroupPerMinute, double SpreadSeconds, double QuietSeconds, double Hp, double HpPerMinute, double Hit, double HitPerMinute, double Stagger, float HushWithin, double HushSeconds)
 {
     public int Count(int minute) => Group + (int)(GroupPerMinute * minute);
 }
@@ -63,7 +73,7 @@ public record Rake(double Seconds, float Edge, float From, float Gain, float Top
 public record Boxes(double Seconds, int Near, float Within);
 // The marshal who carries the weapons. He returns after Every seconds, never twice at once. Hp and Hit are shares of a marshal's own values and grow with each minute.
 public record Champion(int First, int Every, double Hp, double HpPerMinute, double Hit, double HitPerMinute, float Pace, int Amber, int AmberPerVisit);
-public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices, int RedrawPrice, int AmberOneIn, Upgrade[] Training, Heaps Heaps, Rake Rake, Boxes Boxes, Champion Marshal, LongFight Long, Habits Habits, Dark Night, Fronts Waves);
+public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices, int RedrawPrice, int AmberOneIn, Upgrade[] Training, Heaps Heaps, Rake Rake, Boxes Boxes, Champion Marshal, LongFight Long, Habits Habits, Dark Night, Fronts Waves, Ferry Ferry, Tidings News, Hearth Hearth);
 public record Constants(int ArmourK, int MinResistPct, int MaxResistPct, double HitGrace, int LevelHeal, int RestHealPct, int RemedyHP,
     int RemedyAtPct, int[] RemedyLevels, int FirstCost, double CostGrowth, int DayFirePct, int NightSpiritPct, int RainColdLightningPct, int DaySeconds);
 public record Book(Fighter[] Heroes, Fighter[] Enemies, Art[] Skills, Link[] Supports, Schedule Trial, Constants Rules);
@@ -89,7 +99,7 @@ public static class Data
     // The first 200 seconds follow the short fight. The last patrol leaves eight seconds to play.
     public static readonly int[] LongArrivals = [.. B.Trial.Arrivals.Where(s => s < 200)
         .Concat(Enumerable.Range(0, (B.Trial.Long.Duration - 208) / B.Trial.Long.ArrivalEvery + 1).Select(i => 200 + i * B.Trial.Long.ArrivalEvery))
-        .Concat(B.Trial.Long.Commands.Select(c => c.Second)).Distinct().Order()];
+        .Concat(B.Trial.Long.Commands.Select(c => c.Second)).Append(B.Trial.Long.Wall.Second).Distinct().Order()];
     public static Habits Ways => B.Trial.Habits;
     public static Constants R => B.Rules;
     public static Schedule T => B.Trial;

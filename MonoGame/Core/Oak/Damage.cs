@@ -22,7 +22,7 @@ public sealed partial class Run
             if (!e.Alive) continue;
             if (Terrain.Water(e.P)) Wet(e);
             if (e.Stagger > 0 && Tick > e.LastForce + 60) e.Stagger--;
-            if (e.Curse <= Tick) e.Stacks = 0;
+            if (e.Curse <= Tick) e.Stacks = e.Stare = 0;
             if (e.ChargeEnd <= Tick) e.Charges = 0;
             e.Poison.RemoveAll(x => x < Tick);
             Steam(e);
@@ -94,11 +94,12 @@ public sealed partial class Run
         if (direct) Siphon(Math.Min(e.Hp, hit));
         e.Hp -= hit; e.Flash = Tick + 5;
         if (type == "lightning") e.Shock = Tick + 180 + (N("30") ? 60 : 0) - (c?.Has("charge") == true ? 60 : 0);
+        if (type == "cold") e.Rime = Tick + 90;
         if (hit >= 20) Show("number", e.P, 28, text: hit.ToString());
         if (e.Alive) return;
         Kills++; LapKills++; Spoils(e);
         if (e == Quarry) { Quarry = null; Rescue(); }
-        Show("dust", e.P, 28); Cue("fall");
+        Bury(e, type, c); if (Human(e)) Show("dust", e.P, 28); Cue("fall");
         deaths.Enqueue(() => OnDeath(e, c, pulse));
     }
     void OnDeath(Soldier e, Cast? c, bool pulse)
@@ -116,6 +117,11 @@ public sealed partial class Run
                     case 200: Hp = Math.Max(1, Hp - Round(Hp * .2)); Show("wax", P, 45, size: 3); foreach (var w in Near(P, 9)) Damage(w, 500, "fire", c); break;
                 }
         }
+        if (e.News == 1 && e.Doom > Tick && Closest(e.P, T.News.Reach, n => n.Doom <= Tick) is { } next)
+        {
+            next.Doom = Tick + 240; next.News = 2; Show("news", e.P, 32, end: next.P);
+        }
+        Feed(e);
         if (N("44") && e.Poison.Count > 0 && ++poisoned % 3 == 0 && Slots.Find(s => Tag(s.Id, "minion")) is { } hive) Hatch(new(hive, ++castId, e.P, 1), e.P, 2, 180);
         if (c != null && Is("hunt", 2) && e.Mark > Tick && !c.MarkSpread) { c.MarkSpread = true; foreach (var n in Near(e.P, 6).Take(2)) Mark(n); }
         if (e.Curse <= Tick) return;
@@ -203,12 +209,14 @@ public sealed partial class Run
         if (has("rain") || Fact(k, "wet") || N("28") && primary) Wet(e);
         bool marked = k == "bow" && e.Mark > Tick;
         bool foretold = e.Doom > Tick && primary;
+        // An omen that can move on is a third weaker.
+        double told = foretold && e.News > 0 ? T.News.Share : 1;
         if (foretold) e.Doom = 0;
         if (marked) { e.Mark = 0; if (Is("hunt", 1)) Pin(e, 120); else if (!Is("singer", 2)) mult *= 1.5; }
         if (primary && has("mark") && c.Marked++ < 2) Mark(e);
         if (k is "eye" or "omen")
         {
-            if (k == "eye") Poison(e, c); else { Mark(e); e.Doom = Tick + 240; }
+            if (k == "eye") Poison(e, c); else { Mark(e); e.Doom = Tick + 240; e.News = has("news") ? 1 : 0; }
             if (Is("witch", 2)) mult *= Closest(e.P, 3, z => z != e) == null ? 1.5 : .85;
         }
         if (Fact(k, "burn") || Tag(k, "minion") && has("wax")) Burn(e, c);
@@ -227,11 +235,14 @@ public sealed partial class Run
         var raw = (slam ? 60 : s.Raw) * c.Power * mult;
         Damage(e, raw, type, c, guard, direct: primary && (k != "altar" || c.Victims.Add(e.Id)));
         if (Fact(k, "curse")) Curse(e);
+        if (has("stare") && e.Stare == 0) e.Stare = 1;
         if (primary && e.Impale > 0 && e.Stored != c.Serial)
         {
             int stored = e.Impale; e.Impale = 0; Damage(e, stored * (N("12") ? 40 : 30) * (Is("rider", 2) ? .5 : 1), "physical", c);
         }
-        if (foretold) { if (Is("seer", 1)) Later(120, () => Damage(e, 60, "spirit", c)); else Damage(e, 30, "spirit", c); }
+        // He died of the blow itself, so the omen never came true and may still move on.
+        if (foretold && !e.Alive) e.Doom = Tick + 240;
+        else if (foretold) { if (Is("seer", 1)) Later(120, () => Damage(e, 60 * told, "spirit", c)); else Damage(e, 30 * told, "spirit", c); }
         if (primary && (Fact(k, "impale") || has("skewer")))
         {
             e.Impale = Math.Min(3, e.Impale + (Fact(k, "impale") ? 1 : 0) + (has("skewer") ? 1 : 0)); e.Stored = c.Serial;
@@ -256,12 +267,14 @@ public sealed partial class Run
         if (!e.Alive) return;
         if (raw > 0) Disturb(e);
         int points = (slam ? 45 : s.Stagger) + (melee ? (Is("smith") ? 15 : 0) + (N("10") ? 10 : 0) : 0) + (has("heavy") && !repeat ? 60 : 0) + (impact && N("13") ? 30 : 0) + (N("19") && melee && e.Wet > Tick ? 50 : 0);
+        if (primary && (points >= Heavy || c.Crit || k == "bow" && raw >= e.Max * .3)) Reel(e, c, type == "physical");
         Force(e, Round(points * force * (repeat ? mult : 1) * (c.Primed && !Is("rider", 1) ? 2 : 1)));
         if (primary && melee)
         {
             float shove = k != "fork" && s.Push > 0 || k == "fork" && !first ? s.Push : c.Primed && Is("rider", 1) ? 4 : 0;
             if (has("ram")) shove += 3;
             if (shove > 0) Push(e, Unit(e.P - c.Origin), shove, c);
+            if (shove > 0) Reel(e, c, false);
         }
         if (has("fracture") && e.Armour > 0 && e.Stunned > Tick)
         {

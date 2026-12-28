@@ -62,6 +62,6 @@ The game diagnostics need a functioning graphics context. For a Linux machine wi
 - **Core/Arena.cs** advances one sixtieth of a second per step. Inputs, enemy windups, damage, pickups and run states live here.
 - **Core/Combat.cs** resolves attacks, condition checks and delayed effects. The burst cap is 48 generated effects per tracked cast and four generations. The hammer reserves the delayed strike before spending the rest on debris.
 - **Game/** draws a 640 × 360 world beneath a 1280 × 720 interface. Game/Diagnostics.cs exercises input and produces the preview.
-- **Tools/** contains optional generators for the terrain, sprites, font atlas and synthesized sounds. Python is unnecessary to compile or play. Regeneration uses Pillow, NumPy, SciPy and Noto fonts from the Linux font path in paint.py.
+- **Tools/** contains optional generators for the terrain, sprites, letters and synthesized sounds. Python is unnecessary to compile or play. Regeneration uses Pillow, NumPy and SciPy. `Tools/type.py` draws the letters from the fonts in Tools/Fonts.
 
 See TESTS.txt for actual results. The timing figures measure the simulation on this machine, excluding rendering. See THIRD-PARTY.txt and Notices for runtime and asset credits.

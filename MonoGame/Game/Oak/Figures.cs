@@ -13,7 +13,8 @@ public sealed partial class CrossingGame
     record Beat(int Lead, int After);
     // Before: the poses that lead up to the blow. After: the poses from the blow on, each for an equal share of the time.
     record Swing(int First, int[] Before, int[] After);
-    record Spot(int Bar, int Intent);
+    // Bar and Intent: heights over the feet. Crown, Mouth and Fallen: where the head is, standing and in each cell of the .hurt sheet.
+    record Spot(int Bar, int Intent, int[]? Crown = null, int[]? Mouth = null, int[][]? Fallen = null);
     record SignalCell(int[] Tile, int[] Anchor);
     record FigureBook(float Stride, int[] Idle, Beat Still, Beat Moving, Dictionary<string, Swing> Actions, Dictionary<string, Spot> Foes, Dictionary<string, SignalCell> Signals, Dictionary<string, Strip> Effects);
     FigureBook figures = null!;
@@ -86,6 +87,7 @@ public sealed partial class CrossingGame
     (string sheet, int cell) FoePose(Run s, Soldier e)
     {
         string id = e.D.Id; int left = e.Wind - s.Tick;
+        if (left <= 0 && s.Tick - e.Released >= 18 && e.Role != "knight" && Shaken(s, e) is { } shaken) return shaken;
         if (e.Role == "knight")
         {
             string charge = id + ".charge";
@@ -104,6 +106,7 @@ public sealed partial class CrossingGame
             int all = Telling(e), held = Skuodas.Run.Lock(e);
             return (id, Attack + (left <= held ? 2 : all - left < (all - held) * .45f ? 0 : 1));
         }
+        if (left <= 0 && e.Role == "knight" && Shaken(s, e) is { } reeling) return reeling;
         int age = s.Tick - e.Released;
         if (age < 18) return (id, Attack + (age < 8 ? 3 : 4));
         return (id, e.Moving ? Step(e.Walk) : e.Ice > s.Tick ? 0 : Rest(s.Tick + e.Id * 37));
@@ -158,9 +161,10 @@ public sealed partial class CrossingGame
             Line(hilt, point, Ink, 9); Line(hilt + along * 14, point, Sand, 5); Line(hilt, hilt + along * 14, Bronze, 5);
             Line(hilt + along * 14 - across * 10, hilt + along * 14 + across * 10, Gold, 5);
         }
-        var tint = e.Flash > s.Tick ? new Color(255, 152, 113) : e.Ice > s.Tick ? Ice : e.Stunned > s.Tick ? Sand : Color.White;
+        var tint = e.Flash > s.Tick ? new Color(255, 152, 113) : e.Ice > s.Tick ? Ice : Color.White;
         var (sheet, cell) = FoePose(s, e);
         Cell(sheet, cell, q, left, tint, Yield(s, e));
+        Suffering(s, e, q, left);
         if (e.Pin > s.Tick) { if (Drawn("pin")) Cycle("pin", q, s.Tick); else ArtFx("pin", q, .3f, z: 2); }
         if (e.Ice > s.Tick && Drawn("frozen")) Once("frozen", q, Math.Clamp(1 - (e.Ice - s.Tick) / 60f, 0, 1), alpha: .85f);
     }
@@ -170,6 +174,7 @@ public sealed partial class CrossingGame
         int side = e.Face.X < 0 ? -1 : 1, x = (int)q.X, bar = (int)q.Y + spot.Bar, intent = (int)q.Y + spot.Intent, w = e.Boss ? 80 : e.Elite ? 52 : 36;
         bool warns = e.Wind > s.Tick, hurt = e.Hp < e.Max;
         if (e.Burn > s.Tick) Glow(q, 32, Warn * .65f);
+        if (e.News == 2 && e.Doom > s.Tick) Twig(q + new Vec(-16, 3), .3f);
         if (hurt || e.Elite)
         {
             Box(x - w / 2 - 2, bar - 2, w + 4, 8, Ink); Box(x - w / 2, bar, Math.Max(2, w * e.Hp / e.Max), 4, e.Elite ? Gold : Red);
@@ -210,18 +215,21 @@ public sealed partial class CrossingGame
     // The enemies from far to near, with the trees and huts between them. What stands in front of an enemy covers part of him.
     void Among(Run s, Soldier[] visible)
     {
+        // The dead lie among the living, each at his own depth.
+        var all = visible.Select(e => (Y: e.P.Y, At: e.P, Draw: (Action)(() => Foe(s, e))))
+            .Concat(s.Dead.Where(d => s.Tick - d.Tick < 60 && Feet(d.P) is { X: > -120 and < 1400, Y: > -40 and < 860 }).Select(d => (Y: d.P.Y, At: d.P, Draw: (Action)(() => Body(s, d))))).OrderBy(v => v.Y).ToArray();
         int next = 0; List<Prop> front = [];
-        foreach (var p in nearby.Where(p => p.Box.Height >= 64 && visible.Any(e => Before(p, e.P * 32))).OrderBy(p => p.Foot))
+        foreach (var p in nearby.Where(p => p.Box.Height >= 64 && all.Any(v => Before(p, v.At * 32))).OrderBy(p => p.Foot))
         {
-            if (next < visible.Length && visible[next].P.Y * 32 < p.Foot)
+            if (next < all.Length && all[next].Y * 32 < p.Foot)
             {
                 Veil(s, front, .62f); front.Clear();
-                while (next < visible.Length && visible[next].P.Y * 32 < p.Foot) Foe(s, visible[next++]);
+                while (next < all.Length && all[next].Y * 32 < p.Foot) all[next++].Draw();
             }
             front.Add(p);
         }
         Veil(s, front, .62f);
-        while (next < visible.Length) Foe(s, visible[next++]);
+        while (next < all.Length) all[next++].Draw();
     }
     static Rectangle Body(Vec at) => new(Round(at.X) - 48, Round(at.Y) - 100, 96, 104);
     static bool Before(Prop p, Vec at) => at.Y < p.Foot && p.Box.Intersects(Body(at));
@@ -254,7 +262,8 @@ public sealed partial class CrossingGame
         if (age >= 0 && age < RescueTicks)
             Cell("patron.giltine", Attack + age * 5 / RescueTicks, q + new Vec(rescueLeft ? 76 : -76, -8), rescueLeft, Color.White * Math.Clamp((RescueTicks - age) / 16f, 0, 1));
         int pose = HeroPose(s, out bool left);
-        Cell(s.Hero.Id, pose, q, left, s.Safe > s.Tick && s.Tick % 8 < 3 ? Ice : Color.White);
+        var hurt = HeroShaken(s, pose);
+        Cell(hurt == null ? s.Hero.Id : s.Hero.Id + ".hurt", hurt ?? pose, q, left, s.Safe > s.Tick && s.Tick % 8 < 3 ? Ice : Color.White);
         // The hero is covered far less than the enemies. One must never lose sight of him.
         var body = Body(s.P * 32); body.Offset(-2 * (int)scroll.X, -2 * (int)scroll.Y);
         Veil(s, nearby.Where(p => p.Box.Height >= 64 && Before(p, s.P * 32)).ToList(), .3f, body);

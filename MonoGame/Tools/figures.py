@@ -99,10 +99,49 @@ polished = Path('Playtest-05-Polish')
 for s in json.loads((art / polished / 'manifest.json').read_text('utf-8'))['items']:
     save(read(polished / s['file']), s['target'], tuple(s['size']))
 
+
+def effect(folder, s):
+    name = Path(s['file']).stem
+    save(read(folder / s['file']), f'Effects/{name}.png')
+    effects[name] = dict(tile=s['cell'], anchor=s['anchor'], frames=s['frames'], ticks=round((s.get('seconds') or 1) * 60), loop=s['loop'])
+
+
+def items(folder):
+    return json.loads((art / folder / 'manifest.json').read_text('utf-8'))['items']
+
+
+# Boxes, bread and dust of order A-004. The fire at the ford is part of the map. Dust-02 replaces the first dust.
+for folder in (Path('A-004'), Path('A-004/Dust-02')):
+    for s in items(folder):
+        if s['file'] in ('barrel.png', 'pot.png', 'crate.png', 'bread.png'):
+            save(read(folder / s['file']), 'Finds/' + s['file'], (64, 64))
+        elif s['file'] != 'alder-ford-fire.png':
+            effect(folder, s)
+
+# Being hit, dying, wounds and the look over the shoulder, order A-005. A later delivery of the same file wins.
+wounds = {}
+for s in items('A-005'):
+    save(read(Path('A-005') / s['file']), 'Figures/' + s['file'], (960, 224))
+for part in 'Sample Rest Sample-02 Blood-02'.split():
+    folder = Path('A-005') / part
+    for s in items(folder):
+        if not s['file'].endswith('.hurt.png'):
+            effect(folder, s)
+            continue
+        save(read(folder / s['file']), 'Figures/' + s['file'], tuple(s['size']))
+        if 'placement' in s:
+            wounds[s['file'][:-9]] = s['placement']
+# The two soldiers of the first sample came without these points. Their brothers stand at the same height.
+wounds.setdefault('livonian.levy', wounds['teutonic.levy'])
+wounds.setdefault('teutonic.shield', wounds['livonian.shield'])
+
 # figures.json also holds the timing of the poses, which is ours. Only the parts below come from the art.
 book = json.loads((out / 'figures.json').read_text('utf-8'))
 places = json.loads((art / 'Enemy-Polish-01/Signals/placement.json').read_text('utf-8'))
 book['foes'] = {r['id']: {'bar': r['barFillY'], 'intent': r['intentCentreY']} for r in places['rows']}
+for key, p in wounds.items():
+    if key in book['foes']:
+        book['foes'][key] |= dict(crown=p['idleCrown'], mouth=p['idleMouth'], fallen=p['hurtMouth'])
 book['signals'] = {k: {'tile': s['tile'], 'anchor': s['anchor']} for k, (_, s) in sorted(signals.items())}
 book['effects'] = dict(sorted(effects.items()))
 

@@ -1,0 +1,173 @@
+{
+  "order": "A-005",
+  "part": "1 · A soldier looks over his shoulder",
+  "status": "PROPOSED",
+  "base": "7c9247cf77f77e27e3da7c535e5f3693223f62fb",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "direction": "One footman checks behind him without breaking stride. Only his head and the way he carries his weapon give him away.",
+  "layout": "Straight-alpha RGBA PNG. Native pixels, nearest neighbour. Asset files are relative to this manifest. The board path is relative to the repository. Indices start at zero and run left to right, then top to bottom. Anchors are measured from the top left of each cell. Timing is proposed for review.",
+  "board": {
+    "file": "art/concepts/A-005/Dread.png",
+    "size": [
+      1280,
+      720
+    ],
+    "sha256": "9bab7b967b934c12059df69ee545e2a62bf0ef765f6517a42d977ed4428a251d",
+    "notes": "Matching Playtest 05 night crops with a Vėlė from Night-01. Left shows Orders-02. Right shows the new pose at the same footfall. Each line below runs from cell 0 through cell 11."
+  },
+  "handoff": [
+    "For playtest 07. Use on one non-attacking footman with a spirit behind him. Mirror the whole cell around the foot point. Keep movement and attack selection in the game.",
+    "Use cells 0 and 1 to enter, 1 and 0 to return. Alternate 2 and 3 while standing. While moving, keep the current walk phase and cadence, using 4–11 in place of the matching Orders-02 cells.",
+    "Reviewed on a staged night crowd and in an animation preview. Check recognition, transition from a moving stride and the length of the glance in play."
+  ],
+  "items": [
+    {
+      "file": "livonian.levy.dread.png",
+      "subject": "Livonian footman",
+      "view": "Facing right, looking left. The hatchet comes in low against his ribs.",
+      "status": "PROPOSED",
+      "size": [
+        960,
+        224
+      ],
+      "cell": [
+        160,
+        112
+      ],
+      "anchor": [
+        64,
+        96
+      ],
+      "facing": "right",
+      "columns": 6,
+      "rows": 2,
+      "frames": 12,
+      "reference": "art/source/Orders-02/Gameplay/livonian.levy.png",
+      "actions": [
+        {
+          "id": "turn",
+          "cells": [
+            0,
+            1
+          ],
+          "seconds": 0.15,
+          "loop": false
+        },
+        {
+          "id": "watch",
+          "cells": [
+            2,
+            3
+          ],
+          "seconds": 0.8,
+          "loop": true
+        },
+        {
+          "id": "walk",
+          "cells": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "intervalsMs": [
+            105,
+            105,
+            95,
+            95,
+            105,
+            105,
+            95,
+            95
+          ],
+          "seconds": 0.8,
+          "loop": true
+        }
+      ],
+      "prompt": null,
+      "method": "Original code-drawn pixel animation on the Orders-02 footman. Keyed the face, coif, helmet, arm and grip by hand in the source palette. Kept the original legs.",
+      "notes": "The blade is foreshortened as the elbow comes in. The crown and the legs track the original gait. The turn is reversible.",
+      "sha256": "c50a95abe34960255a529a176ffbcdb03e9e3fc33d74ee91c5405bf016796774"
+    },
+    {
+      "file": "teutonic.levy.dread.png",
+      "subject": "Teutonic footman",
+      "view": "Facing right, looking left. The shortsword comes in low against his ribs.",
+      "status": "PROPOSED",
+      "size": [
+        960,
+        224
+      ],
+      "cell": [
+        160,
+        112
+      ],
+      "anchor": [
+        64,
+        96
+      ],
+      "facing": "right",
+      "columns": 6,
+      "rows": 2,
+      "frames": 12,
+      "reference": "art/source/Orders-02/Gameplay/teutonic.levy.png",
+      "actions": [
+        {
+          "id": "turn",
+          "cells": [
+            0,
+            1
+          ],
+          "seconds": 0.15,
+          "loop": false
+        },
+        {
+          "id": "watch",
+          "cells": [
+            2,
+            3
+          ],
+          "seconds": 0.8,
+          "loop": true
+        },
+        {
+          "id": "walk",
+          "cells": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "intervalsMs": [
+            105,
+            105,
+            95,
+            95,
+            105,
+            105,
+            95,
+            95
+          ],
+          "seconds": 0.8,
+          "loop": true
+        }
+      ],
+      "prompt": null,
+      "method": "Original code-drawn pixel animation on the Orders-02 footman. Keyed the face, coif, helmet, arm and grip by hand in the source palette. Kept the original legs.",
+      "notes": "The blade is foreshortened as the elbow comes in. The crown and the legs track the original gait. The turn is reversible.",
+      "sha256": "328fe4d3cd7f29c366e2c0c7554ddf025a2d672d4ec7e15cf5125ad031666ca0"
+    }
+  ]
+}

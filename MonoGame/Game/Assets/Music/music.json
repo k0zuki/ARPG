@@ -1,0 +1,26 @@
+{
+  "volume": 0.45,
+  "paused": 0.5,
+  "choosing": 0.7,
+  "hushed": 0.2,
+  "fadeOut": 2.5,
+  "fadeIn": 3,
+  "between": 3,
+  "afterFight": 2.5,
+  "scenes": {
+    "title": ["memories-of-stone", "virtutes-instrumenti"],
+    "day": ["drums-in-the-deepwood", "moorland"],
+    "night": ["the-witch-trial"],
+    "won": ["heavy-heart"],
+    "lost": ["night-vigil"]
+  },
+  "pieces": {
+    "memories-of-stone": {"name": "Memories of Stone", "by": "Scott Buckley"},
+    "virtutes-instrumenti": {"name": "Virtutes Instrumenti", "by": "Kevin MacLeod"},
+    "drums-in-the-deepwood": {"name": "Drums in the Deepwood", "by": "Elyvilon"},
+    "moorland": {"name": "Moorland", "by": "Kevin MacLeod", "volume": 1.4},
+    "the-witch-trial": {"name": "The Witch Trial", "by": "Shane Ivers"},
+    "heavy-heart": {"name": "Heavy Heart", "by": "Kevin MacLeod"},
+    "night-vigil": {"name": "Night Vigil", "by": "Kevin MacLeod"}
+  }
+}

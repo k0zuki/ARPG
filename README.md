@@ -4,7 +4,7 @@
 Made by a director, Claude (code) and ChatGPT (art)</p>
 
 <p align="center"><img src="art/showcase/split-oak-night.png" alt="A night fight at the Split Oak: Herkus the Smith fights among crusaders" width="100%"></p>
-<p align="center"><sub>Test picture from playtest 05. Art, balance and title are not final.</sub></p>
+<p align="center"><sub>Test picture from playtest 06. Art, balance and title are not final.</sub></p>
 
 <p align="center">
 <a href="design/BRIEF.md">Where we are</a> ·

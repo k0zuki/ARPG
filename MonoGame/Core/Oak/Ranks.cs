@@ -12,6 +12,9 @@ public sealed partial class Run
     // How many spirits this haunting brings, how many of them have come, when the next one comes and from which side.
     int haunts, came, nextSpirit;
     float whence;
+    // The first spirit of a haunting that comes close takes the sound of the acorns with it, until it has struck once.
+    Soldier? hush; bool hushed; int hushFrom;
+    public bool Hushed => hush is { Alive: true } && hush.Released < hushFrom && Tick < hushFrom + Frames(T.Night.HushSeconds);
     // Minutes since the road began. The crowd keeps growing from one fight to the next.
     public int Minute => Room * T.Duration / 60 + Tick / 3600;
     int CrowdLimit => T.Crowd.Limit + T.Crowd.LimitPerMinute * Minute;
@@ -63,7 +66,7 @@ public sealed partial class Run
     // Spirits do not march. They come one after another over half a minute, each from another side.
     void Haunt()
     {
-        haunts = T.Night.Count(Minute); came = 0; nextSpirit = Tick; whence = deck.NextSingle() * MathF.Tau;
+        haunts = T.Night.Count(Minute); came = 0; hushed = false; nextSpirit = Tick; whence = deck.NextSingle() * MathF.Tau;
         nextPush = Math.Max(nextPush, Tick + Frames(T.Night.QuietSeconds));
         Notify("Night spirits   /   Approaching"); Cue("spirits-near");
     }
@@ -82,6 +85,7 @@ public sealed partial class Run
     void Patrol(int sec)
     {
         if (!Night) dark = 0;
+        if (Long && T.Long.Wall.Second == sec) { Wallup(T.Long.Wall); return; }
         bool commanded = Mobs.Any(e => e.Role is "master" or "marshal" && !e.Bearer), plague = Mobs.Any(e => e.D.Faction == "plague");
         int army = deck.NextDouble() < Stage.Teutonic ? 1 : 0;
         List<int> units = [];
@@ -117,6 +121,19 @@ public sealed partial class Run
             // A marshal who leads a patrol is the one with the weapon, unless that one is here already.
             Spawn(B.Enemies[units[i]], v, B.Enemies[units[i]].Role == "marshal" && !Showcase && !Mobs.Any(e => e.Bearer && e.Alive));
         }
+    }
+    // A row of shields comes from where the hero is heading, with a crossbowman behind it. Running on in the same circle leads into it.
+    void Wallup(ShieldWall w)
+    {
+        var centre = Nav.Spawn(P, Angle(Face), 20); var away = Unit(centre - P);
+        void Place(string id, float side, float depth)
+        {
+            var at = Nav.Reachable(centre + Cross(away) * side + away * depth);
+            Spawn(Ranks[id], InView(at) ? centre : at).Face = -away;
+        }
+        for (int i = 0; i < w.Front.Length; i++) Place(w.Front[i], (i - (w.Front.Length - 1) / 2f) * w.Gap, 0);
+        for (int i = 0; i < w.Behind.Length; i++) Place(w.Behind[i], (i - (w.Behind.Length - 1) / 2f) * w.Gap, w.Depth);
+        Notify("A wall of shields   /   Across your path"); Cue("orders");
     }
     public static float Reach(string role) => role switch
     {
@@ -162,6 +179,7 @@ public sealed partial class Run
         {
             var e = Mobs[i]; if (!e.Alive) continue;
             bool spirit = e.D.Faction == "night";
+            if (spirit && !hushed && Dist(e.P, P) < T.Night.HushWithin) { hushed = true; hush = e; hushFrom = Tick; }
             if (spirit && !Night) { e.Hp = 0; Show("steam", e.P); Cue("steam"); continue; }
             if (e.Stunned > Tick || e.Ice > Tick) { e.Wind = e.Rush = 0; Disturb(e); continue; }
             if (e.Rush > Tick) { Rush(e); continue; }
@@ -173,7 +191,7 @@ public sealed partial class Run
             {
                 // Aim follows during the wind-up. The final bright warning is fixed in world space.
                 int left = e.Wind - Tick;
-                if (left > Lock(e) && Moving && !e.Charging && e.Role is not ("shield" or "wraith" or "vele" or "kaukas" or "zaltys" or "grain" or "sheet"))
+                if (left > Lock(e) && Moving && !e.Charging && Follows(e.Role))
                 {
                     float travel = e.Role == "bow" ? Dist(e.P, P) / 18 : 0;
                     var target = Terrain.Slide(P, Face * ((e.Role == "levy" ? 2.45f : 5.2f) * (left / 60f + travel)), .08f);
@@ -195,7 +213,7 @@ public sealed partial class Run
             if (e.Role == "levy" && d < range && e.Ready <= Tick && Mobs.Count(z => z.Wind > Tick && z.Role == "levy") >= Ways.Strikers + Minute / Ways.MinutesPerStriker) e.Ready = Tick + 22;
             if (e.Role == "knight" && Tick >= e.Ready && d >= Ways.ChargeFrom && d <= Ways.ChargeTo && Terrain.Sight(e.P, P, .3f))
             {
-                e.Charging = true; e.Struck = e.Second = e.Moving = false;
+                e.Charging = true; e.Struck = e.Second = e.Moving = e.Fixed = false;
                 e.Face = Unit(P - e.P); e.Aim = e.P + e.Face * Ways.ChargeTo;
                 e.Wind = Tick + Frames(Ways.ChargeTell); e.Ready = Tick + Frames(a.Period + Ways.ChargeTell); Cue("charge");
                 continue;
@@ -216,6 +234,9 @@ public sealed partial class Run
                 e.Aim = SpotAttack(e.Role) || e.Role == "sheet" ? lead : e.P + e.Face * range;
                 if (e.Role == "bow") e.Aim = e.P + e.Face * 15;
                 e.Moving = false; e.Wind = Tick + Frames(a.Tell); e.Ready = Tick + Frames(a.Period); e.Second = false;
+                // Staring Match: the first such attack during a curse stops following the hero at once.
+                e.Fixed = e.Stare == 1 && e.Curse > Tick && Follows(e.Role);
+                if (e.Fixed) { e.Stare = 2; Show("stare", e.P, 40); }
                 if (e.Role is "bow" or "master" or "marshal") Cue("bolt");
                 continue;
             }
@@ -299,7 +320,7 @@ public sealed partial class Run
     {
         var prior = e.P; float step = Ways.ChargePace / 60;
         e.P = Terrain.Slide(e.P, e.Face * step, .35f); e.Walk += step; e.Moving = true;
-        if (Tick % 3 == 0) Show("dust", prior, 15);
+        if (Tick % 3 == 0) Show("dust", prior, 27);
         if (!e.Struck && Dist(e.P, P) < 1.15f) { e.Struck = true; Attacks++; Impact(e, e.D.Attack.Raw); }
         if (Vector2.Dot(e.P - prior, e.Face) < step * .4f)
         {
@@ -372,10 +393,13 @@ public sealed partial class Run
         {
             Show("spirit-" + k, SpotAttack(k) ? e.Aim : e.P, k switch { "zaltys" => 27, "kaukas" => 30, _ => 36 }, Angle(e.Face), end: k == "zaltys" ? e.Aim : null); Cue("spirit-strike");
         }
-        else Show(k == "priest" ? "hit-eye" : "dust", SpotAttack(k) ? e.Aim : e.P + e.Face * 1.1f, 16);
+        else Show(k == "priest" ? "hit-eye" : "dust", SpotAttack(k) ? e.Aim : e.P + e.Face * 1.1f, k == "priest" ? 16 : 27);
         if (k == "kaukas" || k == "zaltys") e.P = Terrain.Slide(e.P, e.Aim - e.P, .35f);
-        if (a.SecondRaw > 0 && !e.Second) { e.Second = true; e.Face = Unit(P - e.P); e.Aim = e.P + e.Face * Reach(k); e.Wind = Tick + Frames(a.Delay); }
+        if (a.SecondRaw > 0 && !e.Second) { e.Second = true; e.Fixed = false; e.Face = Unit(P - e.P); e.Aim = e.P + e.Face * Reach(k); e.Wind = Tick + Frames(a.Delay); }
     }
-    public static int Lock(Soldier e) => e.Role switch { "bow" or "priest" => 23, "levy" or "shield" => 24, "spear" or "knight" => 23, _ => 27 };
+    // Whose aim follows a running hero during the wind-up.
+    static bool Follows(string role) => role is not ("shield" or "wraith" or "vele" or "kaukas" or "zaltys" or "grain" or "sheet");
+    // For how many ticks before the blow the aim stands still. A stare fixes it from the beginning.
+    public static int Lock(Soldier e) => e.Fixed ? int.MaxValue : e.Role switch { "bow" or "priest" => 23, "levy" or "shield" => 24, "spear" or "knight" => 23, _ => 27 };
 }
 

@@ -151,7 +151,7 @@ public sealed partial class Run
     }
     void Break(Cache c)
     {
-        Broken++; Show("splinters", c.P, 25); Cue("box-break");
+        Broken++; Show("splinters", c.P, 25, size: c.Kind); Cue("box-break");
         switch (c.Prize)
         {
             case "empty":
@@ -197,7 +197,7 @@ public sealed partial class Run
             Drops.RemoveAt(i);
             switch (d.Kind)
             {
-                case "acorn": int learned = More(d.Amount, Wisdom, ref wiser); Xp += learned; Collected += learned; Cue("acorn"); break;
+                case "acorn": int learned = More(d.Amount, Wisdom, ref wiser); Xp += learned; Collected += learned; if (!Hushed) Cue("acorn"); break;
                 case "bread": Cue("bread"); Heal(d.Amount); Notify("Rye bread"); break;
                 case "amber": Amber += More(d.Amount, Fortune, ref richer); Cue("amber"); break;
                 default:

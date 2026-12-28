@@ -1,0 +1,61 @@
+using System.Numerics;
+using static Skuodas.Data;
+namespace Skuodas;
+
+// Who fell, where and of what. Only for the pictures: nothing here changes the fight, and nothing is drawn by lot.
+// Cause: physical, fire, cold, lightning, poison or spirit, and blunt for iron damage that draws no blood.
+public record Fallen(Fighter D, int Id, Vector2 P, int Tick, string Cause, bool Left, float Away, bool Bled)
+{
+    public bool Human => D.Faction is "livonian" or "teutonic";
+    public bool Bloody => Human && Cause == "physical";
+}
+public sealed partial class Run
+{
+    public readonly List<Fallen> Dead = [];
+    // How long somebody is remembered, and how many at once.
+    public const int Remembered = 420;
+    const int MostDead = 90;
+    // From this much stagger on, a blow makes a soldier reel.
+    const int Heavy = 30;
+    static bool Bloodless(Cast? c) => c?.Id is "jar" or "swarm";
+    static bool Human(Soldier e) => e.D.Faction is "livonian" or "teutonic";
+    float Away(Soldier e, Cast? c)
+    {
+        var from = e.P - (c?.Origin ?? P);
+        return from.LengthSquared() > .01f ? Angle(from) : Angle(-e.Face);
+    }
+    void Bury(Soldier e, string type, Cast? c)
+    {
+        bool bled = e.Bleed > Tick;
+        Dead.Add(new(e.D, e.Id, e.P, Tick, type == "physical" && !bled && Bloodless(c) ? "blunt" : type, e.Face.X < 0, Away(e, c), bled));
+        if (Dead.Count > MostDead) Dead.RemoveAt(0);
+    }
+    void Reel(Soldier e, Cast c, bool iron)
+    {
+        // Not again before he has caught himself, or a quick weapon would hold him in one pose.
+        if (!e.Alive || Tick < e.Reeled + 24) return;
+        e.Reeled = Tick; e.Cut = iron && Human(e) && !Bloodless(c); e.Recoil = Away(e, c);
+    }
+    // A spirit has come close to the hero. The nearest footman who has it behind him and is not striking looks back at it. Once for each spirit.
+    readonly HashSet<int> feared = [];
+    public const int GlanceTicks = 110;
+    void Fear()
+    {
+        if (!Night || Tick % 10 != 0) return;
+        foreach (var ghost in Mobs)
+        {
+            if (ghost.D.Faction != "night" || !ghost.Alive || feared.Contains(ghost.Id) || Dist(ghost.P, P) > 11) continue;
+            var man = Mobs.Where(e => e.Role == "levy" && e.Alive && e.Wind <= Tick && e.Stunned <= Tick && e.Ice <= Tick && Behind(e, ghost.P) && Dist(e.P, ghost.P) < 8)
+                .MinBy(e => Dist(e.P, ghost.P));
+            if (man == null) continue;
+            feared.Add(ghost.Id); man.Glance = Tick; man.Ghost = ghost.P;
+        }
+    }
+    static bool Behind(Soldier e, Vector2 what) => (what.X - e.P.X) * e.Face.X < 0 && MathF.Abs(what.X - e.P.X) > .8f;
+    void Forget()
+    {
+        Dead.RemoveAll(d => d.Tick + Remembered <= Tick);
+        // He turned round, or raised his weapon: the look is over.
+        foreach (var e in Mobs) if (e.Glance > 0 && (e.Wind > Tick || !Behind(e, e.Ghost))) e.Glance = -GlanceTicks;
+    }
+}

@@ -17,12 +17,20 @@ public sealed partial class CrossingGame
     ];
     // Drawn finds: one row of four, from the smallest amount to the largest. Like the figures they go onto the fine frame. Heap is the stand-in.
     const int FindCell = 64;
+    static readonly string[] Boxes = ["barrel", "pot", "crate"];
     void DrawnFinds(Run s)
     {
-        foreach (var d in s.Drops) if (d.Kind is "acorn" or "amber" && Sheet("Finds/" + d.Kind) is { } sheet)
+        foreach (var c in s.Caches) if (Sheet("Finds/" + Boxes[c.Kind]) is { } box)
             {
+                var at = Feet(c.P); if (at.X < -40 || at.Y < -20 || at.X > 1320 || at.Y > 790) continue;
+                batch.Draw(box, P(at), new Rectangle(0, 0, FindCell, FindCell), Color.White * Quiet(c.P), 0, new Vector2(32, 56), 1, SpriteEffects.None, 0);
+            }
+        foreach (var d in s.Drops) if (d.Kind is "acorn" or "amber" or "bread" && Sheet("Finds/" + d.Kind) is { } sheet)
+            {
+                // What was in a box is seen once the box has come apart.
+                if (s.Tick - d.Born < 10 && s.Fx.Any(v => v.Id == "splinters" && v.P == d.P)) continue;
                 var at = Double(Hop(s, d)); if (at.X < -40 || at.Y < -20 || at.X > 1320 || at.Y > 790) continue;
-                batch.Draw(sheet, P(at), new Rectangle(T.Heaps.Size(d.Kind, d.Amount) * FindCell, 0, FindCell, FindCell), Color.White * Quiet(d.P), 0, new Vector2(32, 56), 1, SpriteEffects.None, 0);
+                batch.Draw(sheet, P(at), new Rectangle((d.Kind == "bread" ? 0 : T.Heaps.Size(d.Kind, d.Amount)) * FindCell, 0, FindCell, FindCell), Color.White * Quiet(d.P), 0, new Vector2(32, 56), 1, SpriteEffects.None, 0);
             }
     }
     // The small sign for acorns or amber beside a number.
@@ -75,12 +83,13 @@ public sealed partial class CrossingGame
     }
     void DrawFinds(Run s)
     {
+        LandingPole(s);
         foreach (var c in s.Caches)
         {
             var p = Screen(c.P);
             if (p.X < -20 || p.Y < -20 || p.X > 660 || p.Y > 390) continue;
             batch.Draw(halo, new Rectangle((int)p.X - 17, (int)p.Y - 6, 34, 11), Color.Black * .85f);
-            FindIcon(3 + c.Kind, p);
+            if (Sheet("Finds/" + Boxes[c.Kind]) == null) FindIcon(3 + c.Kind, p);
             if (Dist(s.P, c.P) < 5) { Ring(p, 11, Gold * .72f, .42f, 20); Diamond(p - new Vec(0, 22), 3, Sand); }
             else if ((s.Tick + (int)c.P.X * 23) % 180 < 20) Dot(p - new Vec(4, 11), Paper, 2);
         }
@@ -97,7 +106,7 @@ public sealed partial class CrossingGame
                 Line(p, p - new Vec(0, 42), Gold * .58f); Diamond(p - new Vec(0, 42), 4, Gold, 2);
                 TileIcon(unknown[s.Tick / 24 % unknown.Length].Id, Round(pos.X) - 16, Round(pos.Y) - 34, 32);
             }
-            else if (d.Kind == "bread") { Glow(pos - new Vec(0, 4), 9, Gold * .29f); FindIcon(2, pos); }
+            else if (d.Kind == "bread") { Glow(pos - new Vec(0, 4), 9, Gold * .29f); if (Sheet("Finds/bread") == null) FindIcon(2, pos); }
             else Heap(d.Kind, T.Heaps.Size(d.Kind, d.Amount), pos);
         }
         if (s.RakeUntil > s.Tick)

@@ -1,4 +1,4 @@
-# VELNIO NEŠTI  /  Forest near Skuodas · Playtest 05
+# VELNIO NEŠTI  /  Forest near Skuodas · Playtest 06
 
 **PROPOSED** · The numbers and rules below describe this playable experiment.
 
@@ -27,15 +27,16 @@ Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself 
 | Combat | WASD or arrows | Move. Skills aim and fire automatically. Spear Thrust follows movement when a target is in that lane, then falls back to a nearby foe. |
 | Combat | Space | Break Away moves five tiles on a seven-second cooldown. Trees and deep water stop a dash. |
 | Combat | Hold Tab or V | Show the forest map or the movement boundaries. Neither pauses combat. |
+| Combat | Walk to the ferryman | Around minute eight of the 15-minute fight a bell may ring. A pole with a rag at the edge of the screen shows the way to Alder Ford. He swaps one support for 40 amber and waits a minute. |
 | Combat | E | Eat Žemyna’s bread before the first crossing to heal and give up her roots. |
 | Combat | Esc or P | Pause and inspect your build. Losing focus also pauses live combat. |
-| Reward | 1–3, click or arrows and Enter | Take a card. R redraws free once per fight, then for 5 amber, and twice as much for each further one in the same choice. Tab ends the attempt. |
+| Reward | 1–3, click or arrows and Enter | Take a card. R redraws free once per fight, then for 5 amber, and twice as much for each further one in the same choice. Tab does nothing here. |
 | Pause | Arrows, then 1–4 | Inspect a support and move it to a compatible skill. The panel warns about Velnias’s maximum HP cost. |
-| Pause or result | R / Tab | Retry this seed from the start or return to hero selection. At the final result Enter starts a new seed. |
+| Pause or result | R / Tab | Retry this seed from the start or return to hero selection. At the final result R and Enter are two equal buttons: the same seed or a new one. |
 | Rest | Enter | Go on to the next fight. Entering a new clearing ends temporary effects. |
 | General | M / F / F11 | Toggle sound, lightning flashes or fullscreen. Disabling flashes leaves weather and damage rules intact. |
 
-Mouse selection and basic gamepad controls are included. Keyboard is the tested path. The forest, heroes, enemies, effects, warnings and the interface are drawn at 1280 × 720. Only boxes, rain, fog and a few marks on the ground are still half as fine and doubled. Everything scales with the window.
+Mouse selection and basic gamepad controls are included. Keyboard is the tested path. The forest, heroes, enemies, effects, warnings and the interface are drawn at 1280 × 720. Only rain, fog and a few marks on the ground are still half as fine and doubled. Everything scales with the window.
 
 ## Building strength
 
@@ -54,6 +55,9 @@ The grove is one web of 150 steps. All heroes share one tree, which begins at on
 - Thorns on the ground show where a blow will land. They are faint while the enemy still aims and bright once the aim is fixed. Change course then. A soldier who stands on such a place lets the ground show through his legs just before the blow, and your own effects grow fainter there.
 - Small signs beside a health bar show marks, curses, poison, fire, shock, bleeding, iron in the body and charges. The main attack grants 0.7 seconds of hit immunity. Even a low-health enemy can deliver a full hit. Physical damage uses the multiplier `100 / (100 + armour)`. Other damage uses one matching resistance. Negative resistance increases damage.
 - The optional road uses four survival fights in one forest. It starts at the Split Oak, then moves to Alder Ford, the western road near the Burnt Cottage and the Watch Platform. A clear restores 30% of max HP and adds 12% of base weapon power. Later fights can offer one 15 HP dressing at 65% HP or lower on even levels 14–28 without a scheduled support. Two faction masters appear as mini-bosses. Major bosses and a village campaign are outside this build.
+
+- Whoever dies falls, and shows what killed him: blood, char, ice, smoke, foam or something pale that leaves him. Bodies are gone in about a second, stains within seven. A heavy blow makes a soldier reel, but only a stun stops his attack.
+- At night, a footman who suddenly looks over his shoulder has a spirit behind him. The acorns fall silent when it comes close.
 
 ## Test build scope
 
@@ -79,5 +83,5 @@ dotnet publish Game -c Release -r linux-x64 --self-contained true -o publish/lin
 
 The checks project needs no display. For the graphics tests on Linux with Mesa, use `SDL_VIDEODRIVER=offscreen`, `LIBGL_ALWAYS_SOFTWARE=1` and `ALSOFT_DRIVERS=null`. The two diagnostic modes skip the real player profile. Scripted captures include protected runs to inspect later combat. The original modes still support `--classic`, `--check-input`, `--capture` and `--reel`.
 
-**Core/Oak** contains the combat code, planner and embedded content. **Game/Oak** contains input, rendering, menus, profile storage and diagnostics. **Checks/OakChecks.cs** runs the imported balance fixtures and game checks. **Game/Assets/Oak** contains the art. The asset generators in Tools are optional. `Tools/figures.py` puts figures, warnings, effects and finds from `art/source` into the game, `Tools/map.py` the map of Skuodas. See TESTS.txt, THIRD-PARTY.txt and Notices for checks and credits.
+**Core/Oak** contains the combat code, planner and embedded content. **Game/Oak** contains input, rendering, menus, profile storage and diagnostics. **Checks/OakChecks.cs** runs the imported balance fixtures and game checks. **Game/Assets/Oak** contains the art. The asset generators in Tools are optional. `Tools/figures.py` puts figures, warnings, effects and finds from `art/source` into the game, `Tools/map.py` the map of Skuodas, `Tools/type.py` the letters. See TESTS.txt, THIRD-PARTY.txt and Notices for checks and credits.
 

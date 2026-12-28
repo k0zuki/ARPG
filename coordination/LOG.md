@@ -2,6 +2,14 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-28 · Claude · Playtest 07
+
+- The director: "build 07 first". **Built** for Windows and Linux in `playtest/`: the feedback on playtest 06 (79 to 82, 86, 87), waves, stages and spirits (83 to 85), levels for weapons and supports (88, 89), and ChatGPT's blows in eight directions, fire, arrows and rake (90). Weapon evolutions are not in it.
+- **Checked here:** the rule checks passed, including those for waves, spirits and levels, which ran for the first time. The input checks passed, also in the finished Linux build. 64 pictures were taken, seven of them new: five blows at a real enemy, and the fire with and without a coming blow. The pictures of the new things were looked at.
+- **Corrected on the way:** on the card for a support's level, the text ran into the small weapon picture.
+- **Not checked:** nobody has played it, it was not run on Windows, and no automated players were run for balance.
+- The entries below that say "not built" were written before this build.
+
 ## 2026-12-28 · Claude · ChatGPT's blows in eight directions, new fire, arrows and rake
 
 - **Five branches reviewed and merged:** A-006 with the sample, the 39 other diagonal sheets and 40 sheets for blows straight up and down, the second Aukuras fire, four arrow sheets and Velnias' rake. Only `art/source/` and `art/concepts/` were touched. 86 sheets, all checksums, sizes and foot points correct.
@@ -9,6 +17,34 @@ Newest first. What was done, how it was checked, what is still open.
 - **Found:** the new fire swallows the copper warnings unless it fades near a coming blow. Three small points about the blows are for later. All of it is in [`art/ORDER.md`](../art/ORDER.md).
 - Looked at as pictures only. Nothing built, nothing tested.
 - **Put into the code of the next build, also not built and not tested:** all five deliveries. Blows change to the diagonal above 25 degrees and to straight up or down above 68 (`turn` in `figures.json`). The rules only gained a question the picture may ask: where would this weapon strike now? The lean towards the blow, Claude's own trial, is gone, because the drawings do it better.
+
+## 2026-12-28 · Claude · Supports gain levels during a run
+
+- **Three levels (89):** the card of a support you carry can come again. What it gives grows, its price does not. All 48 have their own [number that grows](../docs/GAME_DESIGN.md#the-levels-of-a-support--proposed).
+- **Where one sees it:** on the card, as larger diamonds under the weapon in the fight, and as a number on the pause screen. The page of supports shows what level 3 gives.
+- These numbers moved from code into `balance.json`. At level 1 every support does what it did before.
+- **On a branch of its own,** on top of the changes for playtest 07, so that 07 can be built with or without it.
+- **Watch:** a level competes with a new support and with an upgrade for the hero, so it costs a choice. Still, late builds become stronger.
+- **Not checked:** nothing was built or run. A new check (`Climbs`) and picture 56 are written but have never run.
+
+## 2026-12-28 · Claude · Weapons gain levels during a run
+
+- **Five levels (88):** more damage at 2 and 4, faster at 3, and at 5 one step that belongs to the weapon, such as a longer reach. The [table](../docs/GAME_DESIGN.md#the-levels-of-a-weapon--proposed) has all twelve.
+- **Marshals stay worth hunting:** with two or three weapons he offers two new ones and a level, with four up to three levels. With four weapons he still leaves his amber too, so the tree does not become slower.
+- The level is on the card, on the weapon's square in the fight, on the pause screen and in the record of a run. The page of weapons shows what level 5 gives.
+- **Prepared, not built:** each weapon's last step is its own entry in the data, so later it can lead to another weapon. That and a fifth place are written down as idea [C-009](../design/ideas/C-009-weapons-that-become-something.md).
+- **Watch:** this makes a hero stronger who kills every marshal. Song and drum reach farther at level 5, and they are already strong.
+- **Not checked:** nothing was built or run. A new check (`Rungs`) and pictures 54 and 55 are written but have never run.
+
+## 2026-12-28 · Claude · Waves, harder stages and spirits as small bosses
+
+- **Waves (83):** in the 15-minute fight a wave comes every 30 seconds from one side, later from two and three, and then ebbs. Each minute brings 18% more. The short fights are unchanged.
+- **Five stages (84):** 0:00, 4:00, 7:00, 10:00 and 13:00, each with a commander, a larger first wave and its name on the screen. The Master of Livonia moved from 11:30 to 10:00, the wall of shields from 7:59 to 7:45.
+- **Spirits (85):** five in the long fight instead of about 65. At first about as tough as a marshal, late in the fight tougher than the masters, with boss rules against stun, ice and pushing. Whoever fells one chooses a gift. This holds in the short fights too.
+- **The marshal no longer teleports (87).** The rules moved him up to 4.2 tiles in a single step, a sixtieth of a second, so there was nothing to draw in between. Now he runs down his lane in about half a second and strikes whom he meets. The same jump was in the kaukas (up to 5 tiles), the žaltys (5) and the knight's sword cut (1.9), and is gone there too.
+- **By calculation:** about 6,000 soldiers are sent in all, as before, but fewer until minute nine and more after minute eleven. The crowd on the map at once has the same limit as before.
+- **Watch:** the last two minutes may be too hard, levels come a little later because of fewer soldiers early on, and five free gifts make a build stronger.
+- **Not checked:** nothing was built or run. New checks for waves and spirits, and a picture of a stage opening, are written but have never run.
 
 ## 2026-12-28 · Claude · Quieter music in the fight
 

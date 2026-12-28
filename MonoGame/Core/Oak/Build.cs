@@ -3,16 +3,26 @@ namespace Skuodas;
 
 public sealed class Slot(string id)
 {
-    public readonly Art Skill = Arts[id];
+    // The numbers of the weapon at its present level. Levels last for the run (decision 88).
+    public Art Skill { get; private set; } = Arts[id];
+    public int Level { get; private set; } = 1;
+    public bool Full => Level >= B.Weapons.Top;
+    public void Rise() { Level++; Skill = B.Weapons.At(Arts[Id], Level); }
     public string Id => Skill.Id;
     public List<string> Links = [];
+    // Levels of the supports, for those above the first (decision 89).
+    public readonly Dictionary<string, int> Raised = [];
+    public int Rank(string id) => Raised.GetValueOrDefault(id, 1);
+    public bool Grown(string id) => Rank(id) >= Data.Links[id].Top;
+    // The number of a support at its present level.
+    public double Of(string id) => Data.Links[id].At(Rank(id));
     public int Due, Count, Connected;
     // Only for the pictures: when it was last used, and in which direction.
     public int Cast = -100;
     public System.Numerics.Vector2 Aim;
     public System.Numerics.Vector2? Previous;
     public bool Has(string id) => Links.Contains(id);
-    public float Interval => (float)(Skill.Period * (Has("heavy") ? 1.25 : 1) * (Has("after") ? 1.1 : 1) * (Has("release") ? 1.1 : 1) * (Has("haste") ? .7 : 1));
+    public float Interval => (float)(Skill.Period * (Has("heavy") ? 1 + Of("heavy") / 100 : 1) * (Has("after") ? 1.1 : 1) * (Has("release") ? 1.1 : 1) * (Has("haste") ? 1 - Of("haste") / 100 : 1));
 }
 public record Option(string Kind, string Id, int Slot, string Name, string Detail, string Cost, string Excludes = "", string Old = "");
 
@@ -122,11 +132,15 @@ public sealed partial class Run
         a.Links.RemoveAt(index); b.Links.Add(k);
         bool valid = Legal();
         if (!valid || !commit) { b.Links.RemoveAt(b.Links.Count - 1); a.Links.Insert(index, k); }
-        else if (debt) { MaxHp -= 5; Hp = Math.Min(MaxHp, Hp); }
+        else
+        {
+            if (a.Raised.Remove(k, out int level)) b.Raised[k] = level;
+            if (debt) { MaxHp -= 5; Hp = Math.Min(MaxHp, Hp); }
+        }
         return valid;
     }
     public int Need => Round(R.FirstCost * Math.Pow(R.CostGrowth, Level - 1));
-    public bool Arming => Mode == State.Draft && Options.Count > 0 && Options[0].Kind == "weapon";
+    public bool Arming => Mode == State.Draft && Options.Count > 0 && Options[0].Kind is "weapon" or "level";
     // The first redraw of a fight is free. After that each one within the same choice costs twice as much as the last.
     int redraws;
     public int RollCost => Shuffled ? T.RedrawPrice << redraws : 0;
@@ -162,19 +176,43 @@ public sealed partial class Run
         }
         if ((Room > 0 || Long && Minute >= 4) && !Dressing && R.RemedyLevels.Contains(Level) && Hp <= MaxHp * R.RemedyAtPct / 100 && !path.Any(x => x.More.ContainsKey(Level)))
             Options.Add(new("heal", "", 0, "Linen dressing", "Restore 15 health. Sickness reduces the heal.", "Once per fight. Uses this choice."));
-        foreach (var q in best.OrderBy(p => p.order).DistinctBy(p => p.card.Id).Take(2 - Options.Count).ToArray()) Options.Add(q.card with { Excludes = Excludes(q.card.Slot, q.card.Id) });
+        int room = 2 - Options.Count;
+        var fresh = best.OrderBy(p => p.order).DistinctBy(p => p.card.Id).Take(room).ToList();
+        // A support the hero carries may come again, one level higher. The first card stays a new one as long as one fits.
+        var growing = Slots.SelectMany((s, i) => s.Links.Where(k => !s.Grown(k)).Select(k => (slot: i, id: k, order: draft.Next(100) - (s.Rank(k) > 1 ? B.SupportLevels.Favour : 0)))).OrderBy(g => g.order).ToArray();
+        if (growing.Length > 0 && fresh.Count == 2 && fresh[1].order > -200 && draft.Next(100) < B.SupportLevels.Chance) fresh.RemoveAt(1);
+        foreach (var q in fresh) Options.Add(q.card with { Excludes = Excludes(q.card.Slot, q.card.Id) });
+        foreach (var (slot, id, _) in growing.Take(room - fresh.Count))
+        {
+            var l = Links[id]; int now = Slots[slot].Rank(id);
+            Options.Add(new("rise", id, slot, l.Name, l.Grows(now, now + 1), "Its price does not grow." + (now + 1 == l.Top ? " Its highest level." : "")));
+        }
         foreach (var t in T.Training.Where(t => t.Most == 0 || Stock(t.Id) < t.Most)
             .OrderBy(t => draft.Next()).Take(3 - Options.Count)) Options.Add(t.Card);
         if (Options.Count < 3) Options.Add(new("heal", "", 0, "Linen dressing", "Restore 15 health.", "Recovery"));
     }
-    // The marshal's weapon is chosen when it is picked up, so weapons already held are never offered.
+    // How many more finds are of use: a free place for a weapon, or a level that a weapon still lacks.
+    public int Wanting => Math.Max(0, 4 - Slots.Count) + Slots.Sum(s => B.Weapons.Top - s.Level);
+    // What a marshal leaves is chosen when it is picked up: a weapon the hero does not hold, or a level for one that he does.
     void Arm()
     {
         Mode = State.Draft; Options.Clear();
         var pool = B.Skills.Where(a => Slots.All(s => s.Id != a.Id)).ToArray();
         loot.Shuffle(pool);
-        foreach (var a in pool.Take(T.WeaponChoices))
+        var lower = Enumerable.Range(0, Slots.Count).Where(i => !Slots[i].Full).ToArray();
+        loot.Shuffle(lower);
+        int levels = Math.Min(lower.Length, Slots.Count >= 4 ? T.WeaponChoices : Slots.Count >= B.Weapons.MixFrom ? 1 : 0);
+        foreach (var a in pool.Take(Slots.Count >= 4 ? 0 : T.WeaponChoices - levels))
             Options.Add(new("weapon", a.Id, Slots.Count, a.Name, a.Effect, FormattableString.Invariant($"{a.Raw} {a.Type} damage every {a.Period} s")));
+        foreach (int i in lower.Take(levels)) Options.Add(Higher(i));
+    }
+    Option Higher(int i)
+    {
+        var s = Slots[i]; var now = s.Skill; var next = B.Weapons.At(Arts[s.Id], s.Level + 1); var rung = B.Weapons.Rungs[s.Level - 1];
+        string gain = rung.Peak && now.Peak != null ? now.Peak.Text : rung.Speed > 0 ? $"{rung.Speed}% faster." : $"{rung.Power}% more damage.";
+        string numbers = next.Raw != now.Raw ? $"{now.Raw} damage becomes {next.Raw}."
+            : next.Period != now.Period ? FormattableString.Invariant($"Every {now.Period:0.##} s becomes every {next.Period:0.##} s.") : "";
+        return new("level", s.Id, i, now.Name, gain, (numbers + (s.Level + 1 == B.Weapons.Top ? " Its highest level." : "")).Trim());
     }
     public void Choose(int i)
     {
@@ -186,12 +224,19 @@ public sealed partial class Run
             History.Add("Found  " + b.Name); Notify("Recovered   /   " + b.Name);
             Options.Clear(); Mode = State.Fight; return;
         }
+        if (b.Kind == "level")
+        {
+            var s = Slots[b.Slot]; s.Rise();
+            History.Add($"{b.Name}  level {s.Level}"); Notify($"{b.Name}   /   Level {s.Level}");
+            Options.Clear(); Mode = State.Fight; return;
+        }
         if (Trading) { Trade(b); return; }
         if (b.Kind == "trait") Train(b.Id);
         if (b.Kind == "link") Slots[b.Slot].Links.Add(b.Id);
+        if (b.Kind == "rise") Slots[b.Slot].Raised[b.Id] = Slots[b.Slot].Rank(b.Id) + 1;
         if (b.Kind == "heal") { Heal(R.RemedyHP); Dressing = true; }
 
-        History.Add($"L{Level}  {b.Name}"); Options.Clear(); Mode = State.Fight;
+        History.Add($"L{Level}  {b.Name}" + (b.Kind == "rise" ? $"  level {Slots[b.Slot].Rank(b.Id)}" : "")); Options.Clear(); Mode = State.Fight;
     }
     void LevelUp()
     {

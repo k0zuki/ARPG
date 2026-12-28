@@ -51,7 +51,7 @@ public sealed partial class Run
         {
             var links = Slots[t.Slot].Links; string old = links[t.Index];
             links.RemoveAt(t.Index); string excludes = Excludes(t.Slot, t.Link.Id); links.Insert(t.Index, old);
-            Options.Add(new("swap", t.Link.Id, t.Slot, t.Link.Name, t.Link.Effect, t.Link.Cost, excludes, old));
+            Options.Add(new("swap", t.Link.Id, t.Slot, t.Link.Name, t.Link.Effect + (Slots[t.Slot].Rank(old) > 1 ? $" It takes over level {Slots[t.Slot].Rank(old)}." : ""), t.Link.Cost, excludes, old));
         }
         Options.Add(new("keep", "", 0, "Keep what you have", "He nods, and pushes off without you.", "No toll."));
         return true;
@@ -61,6 +61,7 @@ public sealed partial class Run
         if (b.Kind == "swap")
         {
             var links = Slots[b.Slot].Links; links[links.IndexOf(b.Old)] = b.Id; Amber -= T.Ferry.Price;
+            if (Slots[b.Slot].Raised.Remove(b.Old, out int level)) Slots[b.Slot].Raised[b.Id] = Math.Min(level, Links[b.Id].Top);
             History.Add($"Ferry  {Links[b.Old].Name} for {b.Name}"); Notify($"{Links[b.Old].Name} for {b.Name}");
         }
         FerryUntil = Tick; Options.Clear(); Mode = State.Fight;

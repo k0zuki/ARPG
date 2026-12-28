@@ -24,7 +24,9 @@ Nothing from a later stage is built early. A good idea for later goes to the [id
 | 5 | Balance of all 12 weapons and 48 supports, in the 15-minute mode. Wave builds, Pierce, Chain and Split Shot are already weaker (47), by calculation only | Claude | 1 and 2, and a yes to testing |
 | 6 | Supports belong to certain weapons (55) | Claude | Programmed and checked. To be played |
 | 6b | The first feedback on playtest 04 (56 to 64) and the new sounds (65) | Claude | Built as playtest 05, together with the new effects, warnings and the new map, and checked. Played by the director |
-| 6c | The first feedback on playtest 05 (66 to 69), the ideas of the round table and the music (70 to 77), wounds and deaths (78) | Claude | Built as playtest 06 and checked. To be played |
+| 6c | The first feedback on playtest 05 (66 to 69), the ideas of the round table and the music (70 to 77), wounds and deaths (78) | Claude | Built as playtest 06 and played |
+| 6d | The first feedback on playtest 06: quieter music, waves, harder stages, spirits as small bosses, a marshal who runs instead of jumping, levels for weapons (79 to 88), blows in eight directions (90) | Claude | Built as playtest 07 and checked. To be played |
+| 6e | Levels for supports (89) | Claude | In playtest 07. To be played |
 | 7 | Set up ChatGPT's scheduled task for this game, [section 8](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) | Director | |
 | 8 | First code review, [guide](CODE_REVIEW.md) | ChatGPT | 7, and an open window |
 | 9 | Review the outline chapter by chapter, [GAME_OUTLINE.md](GAME_OUTLINE.md) | Director, with comments from ChatGPT | 7 |

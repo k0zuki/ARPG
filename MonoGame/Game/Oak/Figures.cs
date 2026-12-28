@@ -112,6 +112,7 @@ public sealed partial class CrossingGame
     (string sheet, int cell) FoePose(Run s, Soldier e)
     {
         string id = e.D.Id; int left = e.Wind - s.Tick;
+        if (e.Leap > s.Tick) return (id, Attack + 3);
         if (left <= 0 && s.Tick - e.Released >= 18 && e.Role != "knight" && Shaken(s, e) is { } shaken) return shaken;
         if (e.Role == "knight")
         {

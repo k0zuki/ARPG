@@ -4,12 +4,12 @@ namespace Skuodas;
 public sealed partial class Run
 {
     (Cast c, int until, double power)? bank;
-    float Width(Slot s) => Stats.Area * .01f * (s.Has("widen") ? 1.45f : s.Has("focus") ? .65f : 1);
+    float Width(Slot s) => Stats.Area * .01f * (s.Has("widen") ? 1 + (float)s.Of("widen") / 100 : s.Has("focus") ? .65f : 1);
     public double Interval(Slot s) => (s.Interval * (Is("hunt", 0) && s.Id == "bow" ? 1.2 : 1) + (N("18") && Tag(s.Id, "melee") ? .35 : 0)) * 100 / Stats.Speed;
     public double Power(Slot s)
     {
         double mult = 1 + (T.WeaponUpgradePct * Room + BonusPower) / 100d;
-        foreach (var k in s.Links) mult *= Links[k].Power;
+        foreach (var k in s.Links) mult *= Links[k].Power * (Links[k].Climb is { Damage: true } ? 1 + s.Of(k) / 100 : 1);
         if (Is("keeper") && !Tag(s.Id, "minion")) mult *= .85;
         if (Is("smith", 0) && Tag(s.Id, "melee")) mult *= .9;
         if (Choir && Tag(s.Id, "impact") && !Tag(s.Id, "wave")) mult *= .7;
@@ -61,13 +61,13 @@ public sealed partial class Run
         if (has("silence"))
         {
             if (s.Count % 3 == 0) { Show("store", P); return; }
-            if (s.Count > 1 && s.Count % 3 == 1) { c.Power *= 2.6; Show("banked-hit", P); }
+            if (s.Count > 1 && s.Count % 3 == 1) { c.Power *= 1 + s.Of("silence") / 100; Show("banked-hit", P); }
         }
         if (has("blood"))
         {
             int price = Round(MaxHp * (N("58") ? .06 : .03));
-            if (N("58") && Bees.Count > 0) { LoseBee(Bees[0], true); c.Power *= 1.4; }
-            else if (Hp > price) { Hp -= price; c.Power *= 1.4; Show("price", P); }
+            if (N("58") && Bees.Count > 0) { LoseBee(Bees[0], true); c.Power *= 1 + s.Of("blood") / 100; }
+            else if (Hp > price) { Hp -= price; c.Power *= 1 + s.Of("blood") / 100; Show("price", P); }
         }
         if (has("rain")) { Show("rain", focus, 42); foreach (var z in Near(focus, 2.75f * w)) Wet(z); }
         if (has("haste")) Show("speed", P, 16);
@@ -87,8 +87,8 @@ public sealed partial class Run
             {
                 priorAnswer = P; Front(c, P, 1, r, Is("singer", 0) && k == "song" ? 0 : mult);
             });
-            if (has("aidas")) Later(Frames(r / (wave ? s.Skill.Flight : 4)), () => Front(c, at, -1, r, mult * .625));
-            if (has("choir") && s.Previous is { } prior) { Front(c, prior, 2, r, mult * .45); Show("shade", prior, 80); }
+            if (has("aidas")) Later(Frames(r / (wave ? s.Skill.Flight : 4)), () => Front(c, at, -1, r, mult * .625 * s.Of("aidas") / 100));
+            if (has("choir") && s.Previous is { } prior) { Front(c, prior, 2, r, mult * .45 * s.Of("choir") / 100); Show("shade", prior, 80); }
             if (k == "drum") Repeat(c, q => Front(c, q, 2, r, After(s)));
             s.Previous = at;
         }
@@ -107,7 +107,7 @@ public sealed partial class Run
             var fire = Areas.Where(z => z.Kind == "altar").MinBy(z => Dist(z.P, P));
             var pos = Is("keeper", 1) && fire != null ? fire.P : P;
             int life = Frames(s.Skill.Lasts) - (has("wax") ? 60 : 0) - (has("heir") ? 60 : 0) + (Is("keeper", 1) ? fire == null ? -60 : 120 : 0);
-            Hatch(c, pos, s.Skill.Sends + extra + (has("hive") ? 2 : 0) - (N("44") ? 1 : 0), life); Cue("swarm");
+            Hatch(c, pos, s.Skill.Sends + extra + (has("hive") ? (int)s.Of("hive") : 0) - (N("44") ? 1 : 0), life); Cue("swarm");
         }
         if (k is "eye" or "omen")
         {
@@ -123,22 +123,22 @@ public sealed partial class Run
             {
                 float angle = Angle(dir) + (j == 0 ? 0 : j == 1 ? .314f : -.314f);
                 float speed = s.Skill.Flight / 60 * (has("homing") ? .8f : 1);
-                Shots.Add(new(P, Dir(angle) * speed, has("orbit") ? 120 : (int)MathF.Ceiling((k == "jar" ? Dist(P, focus) : range) / speed), c, null, (count == 3 ? .6f : 1) * (has("return") ? .85f : 1)));
+                Shots.Add(new(P, Dir(angle) * speed, has("orbit") ? Frames(s.Of("orbit")) : (int)MathF.Ceiling((k == "jar" ? Dist(P, focus) : range) / speed), c, null, (count == 3 ? (float)s.Of("volley") / 100 : 1) * (has("return") ? .85f : 1)));
             }
             Cue(k == "jar" ? "jar-throw" : k);
         }
     }
-    double After(Slot s) => N("14") && s.Has("after") || Is("smith", 0) ? .8 : .6;
+    double After(Slot s) => (s.Has("after") ? s.Of("after") : 60) / 100 + (N("14") && s.Has("after") || Is("smith", 0) ? .2 : 0);
     void Repeat(Cast c, Action<Vector2> callback)
     {
         if (!c.Has("after") && !N("14")) return;
-        if (c.Has("toll")) { bank = (c, Tick + 240, c.Slot.Skill.Raw * After(c.Slot) * 1.4 * c.Power); Show("store", c.Origin); return; }
+        if (c.Has("toll")) { bank = (c, Tick + 240, c.Slot.Skill.Raw * After(c.Slot) * c.Of("toll") / 100 * c.Power); Show("store", c.Origin); return; }
         Later(36, () => callback(c.Origin));
     }
     void Melee(Cast c, Vector2 at, Vector2 dir, float reach, double mult, bool after)
     {
         var k = c.Id; var edge = at + dir * reach; bool thrust = k is "spear" or "fork";
-        Show(k + (after ? "-after" : ""), at, 32, Angle(dir), reach / c.Slot.Skill.Reach);
+        Show(k + (after ? "-after" : ""), at, 32, Angle(dir), reach / Arts[k].Reach);
         if (N("14")) mult *= after ? 1 : .75;
         float width = Width(c.Slot) * (k == "fork" && Is("farmer", 1) ? .55f : c.Slot.Skill.Width / 2);
         int most = c.Slot.Skill.Targets;
@@ -166,7 +166,7 @@ public sealed partial class Run
         if (Is("singer", 1) && Closest(e.P, 4, z => z != e) is { } n) Mark(n);
         if (N("07") && c.Crosses == 1) Force(e, 50);
         if (N("09") && Closest(e.P, 5, z => z != e) is { } q) Force(q, 40);
-        if (c.Has("darna") || N("08")) Damage(e, c.Slot.Skill.Raw * ((c.Has("darna") ? 1.4 : 0) + (N("08") ? 1 : 0)) * share, "spirit", c);
+        if (c.Has("darna") || N("08")) Damage(e, c.Slot.Skill.Raw * ((c.Has("darna") ? 1.4 * c.Of("darna") / 100 : 0) + (N("08") ? 1 : 0)) * share, "spirit", c);
         if (God == "earth" && !OfferedBread && c.Crosses == 1 && bread++ < 3) foreach (var t in Near(e.P, 3)) Pin(t, 120);
         if (bank is { } v && v.until > Tick)
         {
@@ -239,10 +239,11 @@ public sealed partial class Run
         var guest = a.Inside == null ? null : inside.FirstOrDefault(e => !e.Elite && e.D.Faction != "night" && !a.Inside.Contains(e.Id));
         a.Inside = [.. inside.Select(e => e.Id)];
         if (guest == null) return;
-        a.Welcomed = true; guest.Wind = 0; guest.Stunned = Math.Max(guest.Stunned, Tick + Frames(T.Hearth.GuestStop)); Show("dust", guest.P, 30);
+        a.Welcomed = true; guest.Wind = 0; guest.Stunned = Math.Max(guest.Stunned, Tick + Frames(a.C!.Of("guest"))); Show("dust", guest.P, 30);
     }
     // Warm Hands: the hero stands in a fire that protects.
-    public bool Warm => Areas.Any(a => a.Kind == "altar" && a.C!.Has("warm") && a.Includes(P));
+    public bool Warm => Shelter > 0;
+    double Shelter => Areas.Where(a => a.Kind == "altar" && a.C!.Has("warm") && a.Includes(P)).Select(a => a.C!.Of("warm")).DefaultIfEmpty().Max();
     // What a death does for the fires. One who dies in a fed fire keeps it burning, one who carries embers out of it leaves a small fire where he falls.
     void Feed(Soldier e)
     {
@@ -250,12 +251,12 @@ public sealed partial class Run
         foreach (var a in Areas.Where(a => a.Kind == "altar" && a.Includes(e.P)))
         {
             within = true; if (!a.C!.Has("fed")) continue;
-            int more = Math.Min(Frames(h.FedSeconds), Frames(h.FedMost) - a.Fed); a.Until += more; a.Fed += more;
+            int more = Math.Min(Frames(h.FedSeconds), Frames(a.C.Of("fed")) - a.Fed); a.Until += more; a.Fed += more;
         }
-        if (within || e.Burn <= Tick || e.Wound is not { } w || !w.Has("embers") || w.Embers >= h.Embers) return;
+        if (within || e.Burn <= Tick || e.Wound is not { } w || !w.Has("embers") || w.Embers >= w.Of("embers")) return;
         w.Embers++; Areas.Add(new("coals", e.P, h.EmberRadius, Tick, Frames(h.EmberSeconds), w));
     }
-    int BeeCap(Slot s) => Is("keeper", 0) ? 1 : N("38") ? 2 : s.Skill.Most + (N("42") ? 1 : 0) + (s.Has("hive") ? 2 : 0);
+    int BeeCap(Slot s) => Is("keeper", 0) ? 1 : N("38") ? 2 : s.Skill.Most + (N("42") ? 1 : 0) + (s.Has("hive") ? (int)s.Of("hive") : 0);
     int Colony(Slot s) => Bees.Count(b => b.C.Slot == s);
     void Hatch(Cast c, Vector2 p, int n, int life)
     {
@@ -268,14 +269,14 @@ public sealed partial class Run
         if (sacrifice)
         {
             sacrified();
-            Show("tithe", at); foreach (var e in Near(at, 2.5f)) { Damage(e, 80, "spirit", c); if (N("43")) Pin(e, 60); }
+            Show("tithe", at); foreach (var e in Near(at, 2.5f)) { Damage(e, c.Has("tithe") ? c.Of("tithe") : 80, "spirit", c); if (N("43")) Pin(e, 60); }
         }
         void sacrified()
         {
             if (N("49") && ++sacrificed % 2 == 0 && Closest(at, 6) is { } victim) Curse(victim);
             if (N("47") && Areas.Where(a => a.Kind == "altar" && a.Extra < 120).MinBy(a => Dist(at, a.P)) is { } fire) { fire.Until += 30; fire.Extra += 30; }
         }
-        if (c.Has("wax")) { Show("wax", at); foreach (var e in Near(at, 2.2f)) Damage(e, 60, "fire", c); }
+        if (c.Has("wax")) { Show("wax", at); foreach (var e in Near(at, 2.2f)) Damage(e, c.Of("wax"), "fire", c); }
         if (N("48"))
         {
             void Slam(double ratio, bool repeat) { Show("lifting", at); foreach (var e in Near(at, 2)) Hit(e, c, ratio, false, repeat, true); }
@@ -304,19 +305,19 @@ public sealed partial class Run
                 for (int j = 0; j < (c.Has("volley") ? 3 : 1); j++)
                 {
                     float angle = heading + (j == 0 ? 0 : j == 1 ? .314f : -.314f);
-                    Shots.Add(new(b.P, Dir(angle) * .29f, c.Has("orbit") ? 120 : 24, c, null,
-                        (c.Has("volley") ? .6f : 1) * (c.Has("return") ? .85f : 1) * (b.Heir ? 1.5f : 1)));
+                    Shots.Add(new(b.P, Dir(angle) * .29f, c.Has("orbit") ? Frames(c.Of("orbit")) : 24, c, null,
+                        (c.Has("volley") ? (float)c.Of("volley") / 100 : 1) * (c.Has("return") ? .85f : 1) * (b.Heir ? 1 + (float)c.Of("heir") / 100 : 1)));
                 }
             }
-            else Hit(e, c, b.Heir ? 1.5 : 1);
+            else Hit(e, c, b.Heir ? 1 + c.Of("heir") / 100 : 1);
         }
     }
     void Fork(Cast c, Soldier e)
     {
         if (c.Has("split") || c.Has("chain"))
         {
-            bool chain = c.Has("chain"); var start = e; double mult = chain ? .7 : .55;
-            for (int j = 0; j < 2; j++)
+            bool chain = c.Has("chain"); var start = e; double mult = chain ? .7 : c.Of("split") / 100;
+            for (int j = 0; j < (chain ? c.Of("chain") : 2); j++)
             {
                 var n = Closest(start.P, 5, x => x != start && x != e && !c.Victims.Contains(x.Id)); if (n == null) break;
                 c.Victims.Add(n.Id); Show("dart", start.P, 12, end: n.P); Hit(n, c, mult, false);
@@ -358,7 +359,7 @@ public sealed partial class Run
                     if (c.Id == "jar")
                     {
                         if (q.Returning) q.Seen.Remove(e.Id);
-                        if (c.Has("pierce") && ++q.Hits < 4 || c.Has("orbit"))
+                        if (c.Has("pierce") && ++q.Hits <= c.Of("pierce") || c.Has("orbit"))
                         {
                             Shatter(q); if (c.Has("pierce")) q.Power *= .85f;
                         }
@@ -373,7 +374,7 @@ public sealed partial class Run
                         else
                         {
                             if (q.Returning) Pin(e, 60); else Fork(c, e);
-                            if (c.Has("pierce") && ++q.Hits < 4) q.Power *= .85f;
+                            if (c.Has("pierce") && ++q.Hits <= c.Of("pierce")) q.Power *= .85f;
                             else if (!c.Has("orbit") && !c.Has("return")) q.Life = 0;
                         }
                     }
@@ -383,7 +384,7 @@ public sealed partial class Run
             if (c != null && c.Has("return") && !q.Returning)
             {
                 if (c.Id == "jar") Shatter(q);
-                q.Returning = true; q.Seen.Clear(); q.Life = q.Age; q.V = (q.Start - q.P) / q.Age; q.Power = .5f; continue;
+                q.Returning = true; q.Seen.Clear(); q.Life = q.Age; q.V = (q.Start - q.P) / q.Age; q.Power = (float)c.Of("return") / 100; continue;
             }
             if (c?.Id == "jar") Shatter(q);
             Shots.RemoveAt(i);

@@ -7,6 +7,7 @@ Newest first. What was done, how it was checked, what is still open.
 - The director wants Claude and ChatGPT to play the game under similar soft rules and compare. The order is [T-003](../design/ideas/T-003-playtest-07.md): one run with each hero.
 - **New:** the game can be played from a text file with `--oak-play` (`Game/Oak/Play.cs`). It stands still while an AI decides, and a helper holds the keys in between. The rules, numbers and pictures of the game are unchanged. In both builds in `playtest/` only `VelnioNesti.dll` was replaced.
 - **Checked:** the same orders give the same run every time, also in the finished Linux build. **Not checked:** the Windows build with this change was not started.
+- **Corrected the same day:** the helper stood still between heaps of acorns. It now goes to one at a time. Both play on seed 7002 instead of 7001.
 
 ## 2026-12-28 · Claude · Playtest 07
 

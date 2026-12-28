@@ -2,7 +2,7 @@ using System.Numerics;
 using static Skuodas.Data;
 namespace Skuodas;
 
-// Who fell, where and of what. Only for the pictures: nothing here changes the fight, and nothing is drawn by lot.
+// Who fell, where and of what. Only for the pictures. Of all this only the look at a spirit changes the fight: it holds a man up. Nothing is drawn by lot.
 // Cause: physical, fire, cold, lightning, poison or spirit, and blunt for iron damage that draws no blood.
 public record Fallen(Fighter D, int Id, Vector2 P, int Tick, string Cause, bool Left, float Away, bool Bled)
 {
@@ -36,26 +36,30 @@ public sealed partial class Run
         if (!e.Alive || Tick < e.Reeled + 24) return;
         e.Reeled = Tick; e.Cut = iron && Human(e) && !Bloodless(c); e.Recoil = Away(e, c);
     }
-    // A spirit has come close to the hero. The nearest footman who has it behind him and is not striking looks back at it. Once for each spirit.
+    // A spirit has come close to the hero. The nearest footman who has it behind him and is not striking looks back at it and almost stops.
+    // Once for each spirit, and each time another man.
     readonly HashSet<int> feared = [];
-    public const int GlanceTicks = 110;
+    public static int LookTicks => Frames(T.Fear.Seconds);
+    public bool Looking(Soldier e) => e.Ghost != null && Tick < e.Glance + LookTicks;
     void Fear()
     {
         if (!Night || Tick % 10 != 0) return;
         foreach (var ghost in Mobs)
         {
-            if (ghost.D.Faction != "night" || !ghost.Alive || feared.Contains(ghost.Id) || Dist(ghost.P, P) > 11) continue;
-            var man = Mobs.Where(e => e.Role == "levy" && e.Alive && e.Wind <= Tick && e.Stunned <= Tick && e.Ice <= Tick && Behind(e, ghost.P) && Dist(e.P, ghost.P) < 8)
+            if (ghost.D.Faction != "night" || !ghost.Alive || feared.Contains(ghost.Id) || Dist(ghost.P, P) > T.Fear.Within) continue;
+            var man = Mobs.Where(e => e.Role == "levy" && e.Alive && !Looking(e) && e.Wind <= Tick && e.Stunned <= Tick && e.Ice <= Tick && Behind(e, ghost.P) && Dist(e.P, ghost.P) < T.Fear.Sees)
                 .MinBy(e => Dist(e.P, ghost.P));
             if (man == null) continue;
-            feared.Add(ghost.Id); man.Glance = Tick; man.Ghost = ghost.P;
+            feared.Add(ghost.Id); man.Glance = Tick; man.Ghost = ghost;
         }
     }
     static bool Behind(Soldier e, Vector2 what) => (what.X - e.P.X) * e.Face.X < 0 && MathF.Abs(what.X - e.P.X) > .8f;
+    // He keeps the spirit at his back and his eyes on it, also when it walks past him. Where it fell he goes on staring.
+    static Vector2 Past(Soldier e) => MathF.Abs(e.Ghost!.P.X - e.P.X) > .8f ? new(e.Ghost.P.X > e.P.X ? -1 : 1, 0) : e.Face;
     void Forget()
     {
         Dead.RemoveAll(d => d.Tick + Remembered <= Tick);
-        // He turned round, or raised his weapon: the look is over.
-        foreach (var e in Mobs) if (e.Glance > 0 && (e.Wind > Tick || !Behind(e, e.Ghost))) e.Glance = -GlanceTicks;
+        // Whoever raises his weapon has stopped looking.
+        foreach (var e in Mobs) if (e.Ghost != null && (e.Wind > Tick || !Looking(e))) e.Ghost = null;
     }
 }

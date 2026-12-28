@@ -113,6 +113,19 @@ public sealed partial class CrossingGame
             }
         }
     }
+    static readonly Color NightAir = new(8, 21, 43), DuskAir = new(170, 77, 32);
+    // How thickly the colours of the hour and of the rain lie over the ground.
+    static (float night, float dusk) Haze(double hour, float dark, bool rain)
+        => (.075f + dark * .48f + (rain ? .08f : 0), .105f * Math.Max(0, 1 - Math.Abs((float)hour - 18) / 2.75f));
+    // The same for things that stand on the ground but are drawn after it, such as boxes. Wood and clay are about this bright: 120, 90, 70.
+    // Every kind of thing takes on its own share of it, set in figures.json.
+    Color Dimmed(Run s, string kind)
+    {
+        var (night, dusk) = Haze(s.Hour, (float)(1 - s.Sun), s.Rain); float kept = (1 - night) * (1 - dusk);
+        float share = figures.Air[kind];
+        float Part(int n, int d, float own) => 1 - share * (1 - Math.Min(1, kept + (n * night * (1 - dusk) + d * dusk) / own));
+        return new Color(Part(NightAir.R, DuskAir.R, 120), Part(NightAir.G, DuskAir.G, 90), Part(NightAir.B, DuskAir.B, 70));
+    }
     // How near the spirits are, 0 to 1. The edges of the screen close in with them.
     float dread;
     void Woodlands(Run s)
@@ -138,9 +151,8 @@ public sealed partial class CrossingGame
             if (Math.Abs(watchEnd - tick - 120) > 6) for (int i = -1; i <= 1; i += 2)
                 { Glow(p + new Vec(i * 2, 0), 4, Gold * (a * .18f)); Dot(p + new Vec(i * 2, 0), Sand * (.74f * a)); }
         }
-        float dark = (float)(1 - s.Sun);
-        Box(0, 0, 640, 360, new Color(8, 21, 43) * (.075f + dark * .48f + (s.Rain ? .08f : 0)));
-        Box(0, 0, 640, 360, new Color(170, 77, 32) * (.105f * Math.Max(0, 1 - Math.Abs((float)s.Hour - 18) / 2.75f)));
+        float dark = (float)(1 - s.Sun); var (night, dusk) = Haze(s.Hour, dark, s.Rain);
+        Box(0, 0, 640, 360, NightAir * night); Box(0, 0, 640, 360, DuskAir * dusk);
         for (int i = 0; i < 10; i++)
         {
             int u = (int)(i * 137 - scroll.X * .95f + t * 6 + 3200 * 10) % 910 - 183, v = (int)(i * 131 - scroll.Y * .96f + 3000) % 420 - 36;

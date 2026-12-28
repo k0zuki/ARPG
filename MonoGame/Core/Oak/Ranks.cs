@@ -275,11 +275,11 @@ public sealed partial class Run
             if (e.Poison.Count >= 5) slow += .4f;
             if (N("26") && e.Wet > Tick) slow += .15f;
             if (N("36") && e.Shock > Tick) slow += .1f;
-            float speed = Pace(e) * (d > 13 ? 1.12f : 1) * (e.Role == "spear" && d is > 4 and < 7 ? 1.24f : 1) * (1 - Math.Min(.6f, slow)) * (e.Order > Tick ? 1.32f : 1) * (e.Standard > Tick ? Ways.BannerPace : 1);
+            float speed = Pace(e) * (d > 13 ? 1.12f : 1) * (e.Role == "spear" && d is > 4 and < 7 ? 1.24f : 1) * (1 - Math.Min(.6f, slow)) * (e.Order > Tick ? 1.32f : 1) * (e.Standard > Tick ? Ways.BannerPace : 1) * (Looking(e) ? T.Fear.Pace : 1);
             var prior = e.P; var motion = to + repel;
             e.P = Terrain.Slide(e.P, motion / Math.Max(1, motion.Length()) * speed / 30, .35f);
             e.Walk += Dist(prior, e.P); e.Moving = Dist(prior, e.P) > .01f;
-            e.Face = e.Role == "shield" ? Turn(e.Face, Unit(P - e.P), (float)Ways.ShieldTurn * MathF.PI / 5400) : Unit(P - e.P);
+            e.Face = e.Role == "shield" ? Turn(e.Face, Unit(P - e.P), (float)Ways.ShieldTurn * MathF.PI / 5400) : Looking(e) ? Past(e) : Unit(P - e.P);
         }
     }
     // He shoots from his place. Kept from it for too long, he shoots from where he is, but never into a tree.

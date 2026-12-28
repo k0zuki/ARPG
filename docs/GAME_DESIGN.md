@@ -867,6 +867,29 @@ That they are heavy is APPROVED (60). The numbers are not. They are in `trial.ni
 
 A spirit fixes its aim at once, so its warning is drawn during the whole wind-up. The blow then fills exactly the ground it strikes. The edges of the screen darken while a spirit is within 16 tiles. The first spirit of a haunting that comes within 9 tiles silences the acorns until it has struck, for 8 s at most (APPROVED, 76. The numbers are not).
 
+### The footman who looks back · PROPOSED
+
+That he slows down and looks for longer is APPROVED (79). The numbers are in `trial.fear`.
+
+| Status | Part | Value |
+|---|---|---|
+| PROPOSED | Who | The nearest footman who has the spirit behind him, within 8 tiles of it, and is not striking. One for each spirit |
+| PROPOSED | When | The spirit comes within 11 tiles of the hero |
+| PROPOSED | How long | 4.5 s, or until he strikes. In playtest 06 it was 1.8 s |
+| PROPOSED | Walking speed meanwhile | 10%. In playtest 06 it was 100% |
+
+### Night and weather on the things in the forest · PROPOSED
+
+That they darken with the hour and the weather is APPROVED (81). The shares are in `air` in `figures.json`. The ground takes 100%.
+
+| Status | Kind | Share |
+|---|---|---|
+| PROPOSED | Boxes, bread and their splinters | 90% |
+| PROPOSED | Soldiers and the plague, dust | 60% |
+| PROPOSED | Night spirits, acorns, amber | 35% |
+| PROPOSED | The hero | 30% |
+| PROPOSED | Warnings, weapons' effects, health bars, a dropped weapon | 0% |
+
 ### Sizes of acorns and amber · PROPOSED
 
 That value can be seen is APPROVED (62). The steps are in `trial.heaps`. The rules do not change, only the picture.

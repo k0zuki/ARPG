@@ -19,10 +19,10 @@ public sealed partial class CrossingGame
             new Vector2(a.Anchor[0], over ? h - a.Anchor[1] : a.Anchor[1]), new Vector2(scale.X, scale.Y), over ? SpriteEffects.FlipVertically : SpriteEffects.None, 0);
     }
     // Plays once: time runs from 0 to 1.
-    void Once(string key, Vec at, float time, float angle = 0, int row = 0, float z = 1, float alpha = 1)
+    void Once(string key, Vec at, float time, float angle = 0, int row = 0, float z = 1, float alpha = 1, Color? tint = null)
     {
         int n = figures.Effects[key].Frames;
-        Stamp(key, Math.Clamp((int)(time * n), 0, n - 1), row, at, angle, new(z, z), Color.White * alpha);
+        Stamp(key, Math.Clamp((int)(time * n), 0, n - 1), row, at, angle, new(z, z), (tint ?? Color.White) * alpha);
     }
     int Turn(string key, int tick) { var a = figures.Effects[key]; return tick % a.Ticks * a.Frames / a.Ticks; }
     void Cycle(string key, Vec at, int tick, float angle = 0, int row = 0, float z = 1, float alpha = 1) => Stamp(key, Turn(key, tick), row, at, angle, new(z, z), Color.White * alpha);
@@ -167,8 +167,8 @@ public sealed partial class CrossingGame
         {
             case "roar":
                 Ring(p, t * 822, Paper * (1 - t), 1, 96, width: 4); Ring(p, t * 715, Sand * ((1 - t) * .48f), 1, 96, width: 2); return;
-            case "dust" when Drawn("dust"): Once("dust", p, t, 0, (int)(v.P.X * 13) + v.Start & 1, alpha: Quiet(v.P)); return;
-            case "splinters" when Drawn(Boxes[(int)v.Size] + "-break"): Once(Boxes[(int)v.Size] + "-break", p, t); return;
+            case "dust" when Drawn("dust"): Once("dust", p, t, 0, (int)(v.P.X * 13) + v.Start & 1, alpha: Quiet(v.P), tint: Dimmed(s, "dust")); return;
+            case "splinters" when Drawn(Boxes[(int)v.Size] + "-break"): Once(Boxes[(int)v.Size] + "-break", p, t, tint: Dimmed(s, "box")); return;
             case "splinters":
                 for (int j = 0; j < 14; j++)
                 {

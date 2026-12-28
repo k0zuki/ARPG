@@ -201,6 +201,12 @@
       "hushWithin": 9,
       "hushSeconds": 8
     },
+    "fear": {
+      "within": 11,
+      "sees": 8,
+      "seconds": 4.5,
+      "pace": 0.1
+    },
     "waves": {
       "answer": 0.6,
       "support": 0.5,

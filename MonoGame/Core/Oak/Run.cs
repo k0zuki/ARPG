@@ -35,11 +35,13 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     // Only for the pictures: when his last blow landed.
     public int Released = -100;
     // Also only for the pictures. Reeled: when a heavy blow last shook him, Recoil: which way, Cut: whether it drew blood.
-    // Rime: until when frost is seen on him. Glance: since when he looks back at a spirit, Ghost: where that stood.
-    public int Reeled = -100, Rime, Glance = -1000;
+    // Rime: until when frost is seen on him.
+    public int Reeled = -100, Rime;
     public float Recoil;
     public bool Cut;
-    public Vector2 Ghost;
+    // Since when he looks back at a spirit, and at which. Meanwhile he hardly walks.
+    public int Glance = -1000;
+    public Soldier? Ghost;
     public float Walk;
     public Cast? Wound;
 }

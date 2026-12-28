@@ -18,19 +18,20 @@ public sealed partial class CrossingGame
     // Drawn finds: one row of four, from the smallest amount to the largest. Like the figures they go onto the fine frame. Heap is the stand-in.
     const int FindCell = 64;
     static readonly string[] Boxes = ["barrel", "pot", "crate"];
+    // Boxes stand among the figures: a tree or a hut in front covers them, and they are as dark as the ground around them.
+    void Chest(Run s, Cache c)
+    {
+        if (Sheet("Finds/" + Boxes[c.Kind]) is { } box)
+            batch.Draw(box, P(Feet(c.P)), new Rectangle(0, 0, FindCell, FindCell), Dimmed(s, "box") * Quiet(c.P), 0, new Vector2(32, 56), 1, SpriteEffects.None, 0);
+    }
     void DrawnFinds(Run s)
     {
-        foreach (var c in s.Caches) if (Sheet("Finds/" + Boxes[c.Kind]) is { } box)
-            {
-                var at = Feet(c.P); if (at.X < -40 || at.Y < -20 || at.X > 1320 || at.Y > 790) continue;
-                batch.Draw(box, P(at), new Rectangle(0, 0, FindCell, FindCell), Color.White * Quiet(c.P), 0, new Vector2(32, 56), 1, SpriteEffects.None, 0);
-            }
         foreach (var d in s.Drops) if (d.Kind is "acorn" or "amber" or "bread" && Sheet("Finds/" + d.Kind) is { } sheet)
             {
                 // What was in a box is seen once the box has come apart.
                 if (s.Tick - d.Born < 10 && s.Fx.Any(v => v.Id == "splinters" && v.P == d.P)) continue;
                 var at = Double(Hop(s, d)); if (at.X < -40 || at.Y < -20 || at.X > 1320 || at.Y > 790) continue;
-                batch.Draw(sheet, P(at), new Rectangle((d.Kind == "bread" ? 0 : T.Heaps.Size(d.Kind, d.Amount)) * FindCell, 0, FindCell, FindCell), Color.White * Quiet(d.P), 0, new Vector2(32, 56), 1, SpriteEffects.None, 0);
+                batch.Draw(sheet, P(at), new Rectangle((d.Kind == "bread" ? 0 : T.Heaps.Size(d.Kind, d.Amount)) * FindCell, 0, FindCell, FindCell), Dimmed(s, d.Kind == "bread" ? "box" : "find") * Quiet(d.P), 0, new Vector2(32, 56), 1, SpriteEffects.None, 0);
             }
     }
     // The small sign for acorns or amber beside a number.

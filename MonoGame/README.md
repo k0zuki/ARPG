@@ -40,7 +40,7 @@ Mouse selection and basic gamepad controls are included. Keyboard is the tested 
 
 ## Building strength
 
-Each hero starts with their own weapon. In normal runs, hunt the marshal with a great sword on his back and a large gold mark above him. He returns through the whole fight, and each time he is stronger. Walk close to the drop and choose one of three weapons you do not have. Leave it on the ground if you want none. New weapons only come from him. Four weapons fit. Each holds up to five links. A support may be fitted once across all weapons. Only supports that fit a weapon you carry are offered, each for one named weapon. The resolver applies conversion before checking requirements and rejects changes that would disable another link.
+Each hero starts with their own weapon. In normal runs, hunt the marshal under the large gold mark. He returns through the whole fight, and each time he is stronger. Walk close to the drop and choose one of three weapons you do not have. Leave it on the ground if you want none. New weapons only come from him. Four weapons fit. Each holds up to five links. A support may be fitted once across all weapons. Only supports that fit a weapon you carry are offered, each for one named weapon. The resolver applies conversion before checking requirements and rejects changes that would disable another link.
 
 Gather acorns to earn experience. Seven XP earn the first choice, and every following level costs 35% more. There are more enemies with every minute, through all four fights of the road. Each level restores 2 HP. Pick a compatible support or an upgrade for the hero, such as damage, experience, amber or healing over time. General lifesteal grants 0.5% per rank from primary damage after defences, ignoring overkill, ailments and repeat fire ticks. It accumulates fractions and caps recovery at 1.5 HP per second with one rank, two with more. P shows current rates and HP stolen.
 
@@ -57,7 +57,7 @@ The grove is one web of 150 steps. All heroes share one tree, which begins at on
 - The optional road uses four survival fights in one forest. It starts at the Split Oak, then moves to Alder Ford, the western road near the Burnt Cottage and the Watch Platform. A clear restores 30% of max HP and adds 12% of base weapon power. Later fights can offer one 15 HP dressing at 65% HP or lower on even levels 14–28 without a scheduled support. Two faction masters appear as mini-bosses. Major bosses and a village campaign are outside this build.
 
 - Whoever dies falls, and shows what killed him: blood, char, ice, smoke, foam or something pale that leaves him. Bodies are gone in about a second, stains within seven. A heavy blow makes a soldier reel, but only a stun stops his attack.
-- At night, a footman who suddenly looks over his shoulder has a spirit behind him. The acorns fall silent when it comes close.
+- At night, a footman who suddenly looks over his shoulder has a spirit behind him. He almost stops for as long as he looks. The acorns fall silent when it comes close.
 
 ## Test build scope
 

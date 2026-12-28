@@ -56,6 +56,7 @@ public sealed partial class CrossingGame
             {
                 "fire" => Color.Lerp(Color.White, new Color(82, 70, 66), burnt), "cold" => Color.Lerp(Color.White, Ice, burnt), _ => Color.White
             };
+            tint = age < 3 ? tint : new Color(tint.ToVector4() * Dimmed(s, d.D.Faction == "night" ? "spirit" : "enemy").ToVector4());
             Cell(sheet, 2 + Held(DeathBeats, age), q, d.Left, tint * (quiet * Math.Clamp((down + BodyFades - age) / (float)BodyFades, 0, 1)));
         }
         string over = d.D.Faction switch { "night" => "death-mist", "plague" => "death-husk", _ => d.Cause is "physical" or "blunt" ? "" : "death-" + d.Cause };
@@ -97,8 +98,8 @@ public sealed partial class CrossingGame
             if (age is >= 0 and < 9) return (hurt, age < 4 ? 0 : 1);
             if (e.Stunned > s.Tick) return (hurt, 1);
         }
-        int look = s.Tick - e.Glance, left = Skuodas.Run.GlanceTicks - look;
-        if (e.Role != "levy" || look < 0 || left <= 0 || e.Ice > s.Tick || Sheet("Figures/" + dread) == null) return null;
+        int look = s.Tick - e.Glance, left = Skuodas.Run.LookTicks - look;
+        if (e.Role != "levy" || !s.Looking(e) || e.Ice > s.Tick || Sheet("Figures/" + dread) == null) return null;
         return (dread, look < 9 ? look / 5 : left < 9 ? left / 5 : e.Moving ? Step(e.Walk) : 2 + look / 24 % 2);
     }
     // The hero reels from a blow only while the hands are free, so that no swing is cut off.

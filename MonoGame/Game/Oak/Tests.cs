@@ -177,7 +177,7 @@ public sealed partial class CrossingGame
                         case 3: e.Poison.Add(now + 60); break;
                         case 4: e.Bleed = now + 60; break;
                         case 5: e.Reeled = now - (i % 2 == 0 ? 2 : 6); e.Cut = true; e.Recoil = i < 4 ? MathF.PI : 0; break;
-                        case 6: if (i < 2) { e.Glance = now - 30; e.Ghost = e.P - e.Face * 4; } else e.Stunned = now + 60; break;
+                        case 6: if (i < 2) { e.Glance = now - 30; e.Ghost = new(B.Enemies.First(d => d.Faction == "night"), 0, e.P - e.Face * 4, 1, now); } else e.Stunned = now + 60; break;
                     }
                 }
         }

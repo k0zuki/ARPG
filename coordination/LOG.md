@@ -2,6 +2,13 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-29 · Claude · The tree looks like ChatGPT's drawings
+
+- The director found the tree's screen too simple beside the drawings of T-005. The wheels with emblems, curved roads, gates, diamond crossings, glow of the regions and framed panels are back, a little larger than before.
+- `MonoGame/Tools/grove.py` draws all of it from ChatGPT's own shapes and colours (`art/concepts/T-005/`). No new art was needed. The places of the steps moved, nothing else about them changed, and saves are not touched.
+- **Not compiled and not run.** The director wants everything new checked together, once ChatGPT's title art is in. The picture shown to the director was put together outside the game.
+- **Changed against the drawings:** no legend at the bottom and no picture of the enemy in the panel, for lack of room. Locked keystones show a lock, and their symbol appears in the panel.
+
 ## 2026-12-29 · Claude · The second page of the smithy
 
 - The director chose more facets (113, [C-011](../design/ideas/C-011-more-facets-for-the-smithy.md)). Programmed in the draft of the new tree: seven lines about the player's choices, and a button that gives all the amber back.

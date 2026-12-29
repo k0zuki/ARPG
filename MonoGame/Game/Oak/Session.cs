@@ -64,7 +64,6 @@ public sealed partial class CrossingGame
     int EndCentre(Run s) => Lamented(s) ? 935 : 640;
     Rectangle EndButton(Run s, int j) => new(EndCentre(s) - 296 + j * 302, 546, 290, 59);
     static readonly Rectangle MasteryCard = new(850, 446, 378, 94), PatronCard = new(850, 550, 378, 126);
-    int StepSize(Step n) => symbols.Contains(n.Id) ? n.Kind == "Keystone" ? 17 : 16 : n.Kind switch { "Small" or "Road" => 6, "Dash" => 8, "Named" => 9, "Crossing" => 10, _ => 13 };
     // The three things a road step can give, in the panel of the grove.
     static Rectangle RoadCard(int j) => new(874 + j * 111, 262, 105, 42);
     int Points => Grove.Earned(memory.Xp);
@@ -339,8 +338,8 @@ public sealed partial class CrossingGame
             { examples = false; pact = true; vow = memory.Patron; return; }
             if (grove)
             {
-                if (back || tab || Tap(Keys.T) || At(new(1050, 38, 190, 49))) { grove = false; return; }
-                if (Tap(Keys.Q) || Tap(Keys.E) || Btn(Buttons.LeftShoulder) || At(PageButton)) { smithy = true; return; }
+                if (back || tab || Tap(Keys.T) || At(LeaveGrove)) { grove = false; return; }
+                if (Tap(Keys.Q) || Tap(Keys.E) || Btn(Buttons.LeftShoulder) || At(ToSmithy)) { smithy = true; return; }
                 MoveStep(delta, vert);
                 bool moved = pointerX != hoverX || pointerY != hoverY; hoverX = pointerX; hoverY = pointerY;
                 if ((moved || click) && StepUnder() is { } under) { step = under.Id; ok |= click; }

@@ -6,7 +6,7 @@ import json, math, pathlib
 root = pathlib.Path(__file__).resolve().parents[2]
 D = json.loads((root / 'design/ideas/T-006/steps.json').read_text())
 # The middle of the map on the screen of 1280 x 720, and the size of one unit of ChatGPT's drawing.
-X, Y, SIZE = 430, 393, .55
+X, Y, SIZE = 424, 364, .6
 RING = ['River', 'Forge', 'Song', 'Graves', 'Hive', 'Storm']
 TINT = {'Song': [201, 168, 224], 'Forge': [232, 154, 104], 'River': [124, 195, 230], 'Storm': [227, 210, 122], 'Hive': [238, 176, 82], 'Graves': [152, 192, 140]}
 KIND = {'gate': 'Gate', 'road': 'Road', 'dash': 'Dash', 'small': 'Small', 'named': 'Named', 'keystone': 'Keystone', 'crossing': 'Crossing'}
@@ -73,9 +73,9 @@ for s in D['steps']:
     nodes.append(n)
 head = {'points': 40, 'keystones': 2, 'thirdFrom': 25, 'price': 65, 'pricePower': 1.68, 'priceStep': 50, 'road': 2, 'old': {'price': 50, 'growth': 12, 'power': 1.5}}
 line = lambda v: json.dumps(v, ensure_ascii=False)
-regions = []
-for k, r in enumerate(RING):
-    x, y = place(turn(540, 0, k)); regions.append({'name': r, 'x': x + (47 if k == 0 else -49 if k == 3 else 0), 'y': y + (-24 if k in (1, 2) else 26 if k in (4, 5) else 0), 'tint': TINT[r]})
+# Where the name of each region stands: its middle (0), its left (-1) or its right end (1), and what it is about, in short lines.
+PLACE = {'River': (799, 290, 0, 'Water|and shoving'), 'Forge': (616, 72, -1, 'Close and heavy'), 'Song': (232, 72, 1, 'Waves'), 'Graves': (49, 290, 0, 'Curses|and marks'), 'Hive': (232, 672, 1, 'Fire and helpers'), 'Storm': (616, 672, -1, 'Shots and speed')}
+regions = [{'name': r, 'x': PLACE[r][0], 'y': PLACE[r][1], 'side': PLACE[r][2], 'about': PLACE[r][3].split('|'), 'tint': TINT[r]} for r in RING]
 text = '{\n' + ''.join(f'  {line(k)}: {line(v)},\n' for k, v in head.items())
 text += '  "regions": [\n' + ',\n'.join('    ' + line(r) for r in regions) + '\n  ],\n'
 text += '  "kinds": {\n' + ',\n'.join(f'    {line(k)}: {line(v)}' for k, v in WORDS.items()) + '\n  },\n'

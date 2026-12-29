@@ -77,7 +77,7 @@ public sealed partial class CrossingGame
             else { Purse(1, new(r.Right - 96, r.Center.Y + 12)); Text(FormattableString.Invariant($"{price:N0}"), r.Right - 24, r.Center.Y + 6, 1, price <= memory.Amber ? Gold : Fog, 2); }
         }
         var line = lines[craft]; int have = Smithy.Level(memory.Smithy, line.Id), cost = Smithy.Price(memory.Smithy, line.Id), left = memory.Amber - cost, paid = Smithy.Paid(memory.Smithy);
-        Panel(new(850, 104, 378, 560));
+        Carved(new(850, 104, 378, 560));
         Label($"Level {have} of {line.Top}", 874, 138, Gold);
         Text(line.Name, 874, 173, 3, Paper); Symbol("smithy." + line.Id, 1172, 151, Gold, true);
         Rule(875, 195, 325);

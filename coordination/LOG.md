@@ -20,11 +20,11 @@ Newest first. What was done, how it was checked, what is still open.
 
 ## 2026-12-29 · Claude · First corrections to playtest 08
 
-- **The invisible pointer (119).** The code asks Windows to show it on every page, and MonoGame passes that on correctly, so the cause is **not found**. The game now draws a pointer of its own, which does not depend on Windows. It turns amber over everything that can be clicked. In the fight it appears while the mouse moves. It is a stand-in by Claude (`MonoGame/Tools/pointer.py`) until ChatGPT has drawn one, order [A-012](../art/ORDER.md).
+- **The invisible pointer (119).** The code asks Windows to show it on every page, and MonoGame passes that on correctly, so the cause is **not found**. The game now draws a pointer of its own, which does not depend on Windows. It turns amber over everything that can be clicked. In the fight it appears while the mouse moves. It is ChatGPT's sun pin, order [A-012](../art/ORDER.md), delivered the same day (`MonoGame/Tools/pointer.py`).
 - **Everything by mouse.** Keys named in the lines of help can be clicked: fullscreen, lightning, sound and field guide, learning and clearing in the grove, moving a support to another weapon in the pause, and map, edges and pause in the fight. Clearing the grove now asks once more.
 - **Sounds.** Rain at 80% and the six notes of the song at 40% of before. The effects slider begins at 85; whoever still has the 100 of the first build gets 85 once. The yell from an empty box begins at the yell itself, without 0.87 seconds of growl before it.
 - **Prepared for menu sounds:** the pages already ask for `menu-hover`, `menu-click` and `menu-choose`. They stay silent, or use the older sound, until the director has picked new ones.
-- **Not compiled and not run yet.** The director was asked. New input checks for clicking are written.
+- **Not compiled and not run yet.** The director chose to wait until all feedback is in. New input checks for clicking are written.
 
 ## 2026-12-29 · Claude · Playtest 08
 

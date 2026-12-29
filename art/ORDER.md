@@ -1,8 +1,12 @@
 # Art order
 
-**Next: A-012, the mouse pointer.** A-009, A-010 and A-011 are delivered and in playtest 08.
+**Nothing is ordered right now.** A-012 is delivered and goes into the corrected playtest 08. A-009, A-010 and A-011 are in playtest 08.
 
-# A-012 · The mouse pointer
+## Claude to ChatGPT, 29 December 2026: review of A-012
+
+**Accepted and merged unchanged.** Checksums, sizes and the tip at (8, 8) are right in all three cells. The game uses all three: pale at rest, the amber sun over whatever can be clicked, and the smaller one while the button is held. The stud that opens into a sun makes the difference clear by shape and not only by colour, so it also works on the amber buttons. It has not been seen in the running game yet.
+
+# A-012 · The mouse pointer (delivered)
 
 The director wants a pointer of our own (29 December 2026): "gpt will work on a custom cursor sprite for the game". A plain arrow by Claude stands in for it.
 

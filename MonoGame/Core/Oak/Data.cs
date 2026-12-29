@@ -46,11 +46,15 @@ public record Link(string Id, string Name, string Effect, string Cost, string Fa
 }
 public record Trait(string Id, string Name, string Effect);
 public record Form(string Id, string[] Tags, string[] Facts);
-public record Persona(string Id, string Passive, Trait[] Masteries);
+// What a hero can do that no other can. Steps are the stages of it, if it grows: at which level or amount, and what happens then. Mark says how such an amount is written.
+public record Stair(int At, string Says);
+public record Persona(string Id, string Gift, string Passive, Trait[] Masteries, string? Mark = null, Stair[]? Steps = null);
+// The gods. Effect is the short text for small places, Gives and Asks stand on the page where one of them is chosen.
+public record Patron(string Id, string Name, string Effect, string Domain, string Gives, string Asks);
 public record KitSlot(string Skill, string[] Links);
 // A prepared build. Rules and Stats are what the steps of the first tree gave it. It stays as it was, whatever the lasting tree becomes.
 public record Example(string Name, string Demo, string Risk, string Hero, int Choice, string God, string[] Rules, Dictionary<string, double> Stats, KitSlot[] Slots);
-public record Planner(Form[] Skills, Persona[] Heroes, Trait[] Blessings, Example[] Builds);
+public record Planner(Form[] Skills, Persona[] Heroes, Patron[] Blessings, Example[] Builds);
 // From, Trained and Sides belong to the long fight: the second at which the stage begins, how many squads of trained soldiers each wave brings, and from how many sides it comes.
 public record Stage(string Name, double Hp, double Hit, double Teutonic, string Boss, int From = 0, int Trained = 0, int Sides = 1);
 public record Gates(int NightStart, int NightEnd, double PlagueChance, int PlagueEarliestSeconds);

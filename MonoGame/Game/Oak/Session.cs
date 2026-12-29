@@ -59,6 +59,7 @@ public sealed partial class CrossingGame
     Fighter Displayed => examples ? B.Heroes.Single(h => h.Id == Demo.Hero) : Chosen;
     static Rectangle HeroCard(int j) => new(52 + j * 119, 498, 106, 100);
     // The hero page: what the hero takes along, how long the run is, and the ways out.
+    static readonly Rectangle GiftCard = new(52, 244, 700, 138);
     static readonly Rectangle PactCard = new(52, 388, 250, 96), MasteryPick = new(312, 388, 440, 96), StartButton = new(850, 626, 378, 62);
     static readonly Rectangle TitleButton = new(1048, 38, 192, 45), GroveButton = new(1048, 91, 192, 45), SmithyButton = new(1048, 144, 192, 45), TrialsButton = new(1048, 197, 192, 45);
     static readonly (string Name, string Length)[] Spans = [("Split Oak", "15 min"), ("Four fights", "16 min"), ("Short fight", "4 min")];
@@ -77,7 +78,9 @@ public sealed partial class CrossingGame
     static Rectangle RoadCard(int j) => new(874 + j * 111, 262, 105, 42);
     int Points => Grove.Earned(memory.Xp);
     Merits Merit => new(Points, memory.Deeds, memory.Survived);
-    static Rectangle VowCard(int j) => new(82, 142 + j * 93, 470, 82);
+    // The page of the patrons: five cards in a row at the bottom, and the pledge under the text about the one looked at.
+    static Rectangle VowCard(int j) => new(52 + j * 238, 572, 224, 90);
+    static readonly Rectangle PledgeButton = new(52, 492, 420, 58);
     void Save()
     {
         if (capture != null || args.Contains("--oak-check")) return;
@@ -325,10 +328,9 @@ public sealed partial class CrossingGame
             {
                 if (back || Tap(Keys.G) || At(new(1050, 38, 190, 49))) { pact = false; return; }
                 vow = Cycle(vow + vert + delta, Plan.Blessings.Length);
-                bool over = pointerX != hoverX || pointerY != hoverY; hoverX = pointerX; hoverY = pointerY;
-                if (over) for (int j = 0; j < Plan.Blessings.Length; j++) if (VowCard(j).Contains(pointerX, pointerY)) vow = j;
-                for (int j = 0; j < Plan.Blessings.Length; j++) if (digit == j || At(VowCard(j))) { vow = j; ok = true; }
-                if (ok) { memory.Patron = vow; Save(); pact = false; if (!muted) audio.Cue("menu-choose"); }
+                // A card only shows its patron. The button, Enter or a second click on the card makes the pledge.
+                for (int j = 0; j < Plan.Blessings.Length; j++) if (digit == j || At(VowCard(j))) { ok |= vow == j && vow != memory.Patron; vow = j; }
+                if (ok || At(PledgeButton)) { memory.Patron = vow; Save(); pact = false; if (!muted) audio.Cue("menu-choose"); }
                 return;
             }
             if (journal)

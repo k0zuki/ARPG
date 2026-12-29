@@ -44,7 +44,7 @@ public sealed partial class CrossingGame
         Text(bonus.Trim(), 1118, 60, 0, Paper, 1);
         Text(s.Rain ? "Cold and lightning +10%" : $"{s.Kills} slain   ·   " + (s.Long ? $"Wave {s.Wave} / {Skuodas.Run.AllWaves}" : $"Patrol {s.WaveIndex} / {s.Arrivals.Length}"), 1118, 82, 0, Sand, 1);
         string status = s.Quarry != null ? "Giltinė    " + Clock(s.RescueUntil - s.Tick) : s.Sick > s.Tick ? "Sickness" : s.Nightmare > s.Tick ? "Nightmare" : s.Slow > s.Tick ? "Slowed" : s.Shield > 0 ? "Shield  +" + s.Shield :
-            s.Is("rider") && s.Momentum >= (s.Mastery == 0 ? 4 : 6) ? "Thrust primed" : s.Is("priest") ? "Auka   " + s.Auka : s.Is("seer") ? "Omen   " + s.Primary % 5 + " / 5" : s.CanEat ? "E   Eat bread" : "";
+            s.Is("rider") && s.Momentum >= (s.Mastery == 0 ? 4 : 6) ? "Thrust primed" : s.Is("priest") ? "Auka   " + s.Auka + (People["priest"].Steps!.FirstOrDefault(x => x.At > s.Auka) is { } next ? " / " + next.At : "") : s.Is("seer") ? "Omen   " + s.Primary % 5 + " / 5" : s.CanEat ? "E   Eat bread" : "";
         if (status != "") { Box(20, 101, 222, 31, Ink * .83f); Label(status, 34, 117, Gold); }
         for (int i = 0; i < s.Slots.Count; i++)
         {

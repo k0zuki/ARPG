@@ -49,13 +49,22 @@ public sealed partial class CrossingGame
         {
             var a = Aptitude.Of(h.Id); var strong = h.Resist.MaxBy(x => x.Value);
             Label($"{h.Hp} health     /     {h.Armour} armour     /     {strong.Key} {strong.Value}%", 56, 162, Fog);
-            TileIcon(h.Starter, 53, 180, 64);
-            Text(skill.Name, 130, 202, 3, Paper);
-            Text($"{skill.Raw} {skill.Type}   ·   {skill.Period * 100 / a.Speed:0.##} s", 131, 229, 1, Gold);
-            Wrap(person.Passive, 56, 270, 560, 1, Paper, 24);
+            TileIcon(h.Starter, 53, 174, 64);
+            Text(skill.Name, 130, 196, 3, Paper);
+            Text($"{skill.Raw} {skill.Type}   ·   {skill.Period * 100 / a.Speed:0.##} s", 131, 223, 1, Gold);
             string[] stats = ["Walk", "Attack speed", "Area", "Pickup"];
             string[] values = [a.Walk + "%", a.Speed + "%", a.Area + "%", $"{a.Reach:0.0} tiles"];
-            for (int i = 0; i < 4; i++) { Text(values[i], 56 + i * 142, 350, 2, Paper); Text(stats[i], 56 + i * 142, 371, 0, Fog); }
+            for (int i = 0; i < 4; i++) { Text(values[i], 356 + i * 104, 200, 2, Paper); Text(stats[i], 356 + i * 104, 221, 0, Fog); }
+            // What only this hero can do. If it grows, its stages stand below in a row.
+            var g = GiftCard; Panel(g);
+            Label($"Only {h.Name.Split(' ').First(w => w is not ("Ferryman" or "Beekeeper" or "Seer" or "The" or "Huntress"))}   /   {person.Gift}", g.X + 18, g.Y + 22, Gold);
+            Wrap(person.Passive, g.X + 18, g.Y + 46, g.Width - 36, 1, Paper, 21);
+            if (person.Steps is { } steps)
+                for (int i = 0, wide = (g.Width - 36) / steps.Length; i < steps.Length; i++)
+                {
+                    Text(string.Format(person.Mark!, steps[i].At), g.X + 18 + i * wide, g.Y + 92, 0, Green);
+                    Wrap(steps[i].Says, g.X + 18 + i * wide, g.Y + 108, wide - 10, 0, Sand, 15);
+                }
             // What the hero takes along: a patron for everybody, and a mastery of his own.
             var god = Plan.Blessings[memory.Patron]; var face = new Rectangle(PactCard.X + 13, PactCard.Y + 16, 64, 64);
             Panel(PactCard); if (PactCard.Contains(pointerX, pointerY)) Border(PactCard, Sand);
@@ -105,26 +114,28 @@ public sealed partial class CrossingGame
         batch.End(); batch.Begin(samplerState: SamplerState.LinearClamp);
         batch.Draw(wide ?? Picture("grove"), new Rectangle(0, 0, 1280, 720), Color.White * (wide != null ? 1 : .4f));
         batch.End(); Begin();
-        for (int i = 0; i < 760; i += 4) Box(i, 0, 4, 720, Ink * (.62f * Math.Clamp((760 - i) / 260f, 0, 1)));
-        for (int i = 560; i < 720; i += 4) Box(0, i, 1280, 4, Ink * (.85f * Math.Clamp((i - 560) / 60f, 0, 1)));
-        Text("Choose a patron", 80, 59, 4, Paper);
-        Label("One bargain for the road", 82, 109, Gold);
+        for (int i = 0; i < 760; i += 4) Box(i, 0, 4, 720, Ink * (.8f * Math.Clamp((760 - i) / 300f, 0, 1)));
+        for (int i = 480; i < 720; i += 4) Box(0, i, 1280, 4, Ink * (.92f * Math.Clamp((i - 480) / 90f, 0, 1)));
+        Label("Choose a patron   /   " + god.Domain, 56, 42, Gold);
+        Text(god.Name, 53, 94, 5, Paper);
+        Rule(56, 136, 491);
         Button(new(1050, 38, 190, 49), "ESC   CANCEL");
-        string[] names = ["Unbound", "Thunder", "Debt", "Earth", "Death"];
-        for (int i = 0; i < 5; i++)
+        Label(vow == 0 ? "What it means" : "What you get", 56, 170, Gold);
+        int y = Wrap(god.Gives, 56, 204, 600, 3, Paper, 31);
+        Label("What it costs", 56, y + 6, Warn);
+        Wrap(god.Asks, 56, y + 36, 600, 2, Sand, 25);
+        Button(PledgeButton, vow == memory.Patron ? "ENTER    STAY WITH THIS" : vow == 0 ? "ENTER    GO WITHOUT A PATRON" : "ENTER    MAKE THE BARGAIN", true);
+        for (int i = 0; i < Plan.Blessings.Length; i++)
         {
             var a = Plan.Blessings[i]; var r = VowCard(i); bool on = vow == i;
-            Panel(r, on);
-            Diamond(new(r.X + 39, r.Center.Y), 18, on ? Gold : Bronze, 2);
-            Text((i + 1).ToString(), r.X + 39, r.Center.Y, 1, Paper, 1);
-            var face = new Rectangle(r.X + 67, r.Y + 9, 64, 64);
+            Panel(r, on); if (!on && r.Contains(pointerX, pointerY)) Border(r, Sand);
+            var face = new Rectangle(r.X + 13, r.Y + 13, 64, 64);
             if (i > 0 && Sheet("Patrons/" + a.Id + "-card") is { } card) batch.Draw(card, face, Color.White);
             else for (int j = 6; j <= 22; j += 8) Diamond(new(face.Center.X, face.Center.Y), j, Bronze, 2);
             Border(new(face.X - 1, face.Y - 1, 66, 66), on ? Gold : Bronze);
-            Text(a.Name, r.X + 154, r.Y + 29, 3, on ? Gold : Paper);
-            Label(names[i] + (i == memory.Patron ? "   /   Current" : ""), r.X + 154, r.Y + 59, Fog);
+            Text(a.Name, r.X + 92, r.Y + 34, 2, on ? Gold : Paper);
+            Text(i == memory.Patron ? $"{i + 1}   Chosen now" : (i + 1).ToString(), r.X + 92, r.Y + 60, 0, i == memory.Patron ? Green : Fog);
         }
-        Wrap(god.Effect, 82, 632, 760, 1, Paper, 23);
-        Text("Arrows or mouse to inspect    ·    Enter to pledge    ·    1 – 5 or click to choose", 1198, 700, 0, Fog, 2);
+        Text("Arrows, 1 – 5 or click to look    ·    Enter or a second click to choose", 56, 692, 0, Fog);
     }
 }

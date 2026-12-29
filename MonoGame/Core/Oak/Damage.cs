@@ -111,7 +111,10 @@ public sealed partial class Run
         if (Is("priest") && Areas.Any(a => a.Kind == "altar" && Dist(e.P, a.P) < 4))
         {
             int award = Is("priest", 1) ? (e.Elite ? 2 : ++offerCount % 2 == 0 ? 1 : 0) : 1;
-            for (int j = 0; j < award; j++) switch (++Auka)
+            for (int j = 0; j < award; j++)
+            {
+                if (People["priest"].Steps!.FirstOrDefault(x => x.At == Auka + 1) is { } answer) Notify($"Auka {answer.At}   /   {answer.Says}");
+                switch (++Auka)
                 {
                     case 10: Heal(10); break;
                     case 25: if (Closest(P, 25) is { } z) { Show("lightning", z.P); Cue("lightning-strike"); Damage(z, 200, "lightning", c); } break;
@@ -119,6 +122,7 @@ public sealed partial class Run
                     case 100: foreach (var fire in Areas.Where(a => a.Kind == "altar")) foreach (var w in Near(fire.P, fire.Radius)) Damage(w, 64, "fire", c); break;
                     case 200: Hp = Math.Max(1, Hp - Round(Hp * .2)); Show("wax", P, 45, size: 3); foreach (var w in Near(P, 9)) Damage(w, 500, "fire", c); break;
                 }
+            }
         }
         if (e.News == 1 && e.Doom > Tick && Closest(e.P, T.News.Reach, n => n.Doom <= Tick) is { } next)
         {

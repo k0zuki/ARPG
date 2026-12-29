@@ -1,7 +1,7 @@
 # T-002 · First order: the Mead Barrel, Morė and the Cuckoo
 STATUS: OPEN. On 29 December 2026 the director allowed **only the drawing for now**. ChatGPT has drawn all of it, [review in A-007](../../art/ORDER.md). **Nothing is programmed** until the director has played playtest 08 and says so
 
-The director chose these three on 29 December 2026 (107), the barrel first. The rules for joining are decided (103). **All numbers here are Claude's guesses** and will stand in the data file.
+The director chose these three on 29 December 2026 (107), the barrel first. The rules for joining are decided (103). **The numbers here are Claude's guesses**, except those with a decision, and will stand in the data file.
 
 ## What you will see
 
@@ -16,7 +16,7 @@ The pause also shows what each of your weapons could become and what is missing.
 | | The Mead Barrel | Morė | The Cuckoo |
 |---|---|---|---|
 | **From** | Angry Swarm + Rain Jar | Pitchfork + Aukuras | Omens + Evil Eye |
-| **How often** | Every 4 seconds, into the thickest crowd within 10 tiles | Every 12 seconds, one at a time, 5 tiles away in the thickest crowd | Always flying, one loop in 4 seconds, 5 tiles round you |
+| **How often** | Every 4 seconds, into the thickest crowd within 10 tiles | **Every 10 seconds (108)**, one at a time, 5 tiles away in the thickest crowd | Always flying, one loop in 4 seconds, 5 tiles round you |
 | **What it does** | Bursts, 3 tiles wide to each side. The mead stays 4 seconds. Whoever stands in it is drunk, and 2 seconds longer | Ordinary soldiers within 8 tiles go for her instead of you. For 3 seconds she only lures. Then she burns upright for 3 more and still lures: whoever is within 3 tiles, or comes there, catches fire. Then she falls. *Changed on 29 December: the director chose this with ChatGPT, see [Morė burns for three seconds](../../art/concepts/A-007/More-02/README.md)* | Eight calls in a loop. At each one everybody within 2 tiles below her gets a notch. When the loop closes, all with a notch are struck, harder for each |
 | **Who is immune** | Commanders and spirits are hurt by the burst but stay sober | Commanders and spirits ignore her, but her fire can hurt them | Nobody |
 | **Kinds, for the supports** | Thrown, area, ground | Flame, area | Curse, area |
@@ -67,5 +67,5 @@ The swaying of drunk soldiers, the notches and the marks of the call are made by
 ## What is still open
 
 - The numbers, until somebody has played.
-- Whether Morė makes the hero too safe. She stands for 6 of 12 seconds, nobody can tear her down early, and commanders keep coming.
+- Whether Morė makes the hero too safe. She stands for 6 of 10 seconds, nobody can tear her down early, and commanders keep coming.
 - Whether three evolutions among twelve weapons are met often enough in normal runs. Many runs will not see one until there are more.

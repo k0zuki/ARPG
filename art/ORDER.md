@@ -8,7 +8,7 @@
 
 | Delivered | What happens with it |
 |---|---|
-| `Sample/cask.png`, `Sample/mead.png` | Will be used. Waits for the director's word |
+| `Sample/cask.png`, `Sample/mead.png` | Will be used, the director agreed (108) |
 | `Rest`: bubbles, the Cuckoo, six icons | Will be used |
 | `More-02`: lure, standing fire, fall | Will be used, with your timing |
 | `Rest`: the four older sheets of Morė | Not used, `More-02` replaces them. They stay as they are |

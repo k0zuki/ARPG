@@ -48,7 +48,8 @@ public record Trait(string Id, string Name, string Effect);
 public record Form(string Id, string[] Tags, string[] Facts);
 public record Persona(string Id, string Passive, Trait[] Masteries);
 public record KitSlot(string Skill, string[] Links);
-public record Example(string Name, string Demo, string Risk, string Hero, int Choice, string God, string[] Nodes, KitSlot[] Slots);
+// A prepared build. Rules and Stats are what the steps of the first tree gave it. It stays as it was, whatever the lasting tree becomes.
+public record Example(string Name, string Demo, string Risk, string Hero, int Choice, string God, string[] Rules, Dictionary<string, double> Stats, KitSlot[] Slots);
 public record Planner(Form[] Skills, Persona[] Heroes, Trait[] Blessings, Example[] Builds);
 // From, Trained and Sides belong to the long fight: the second at which the stage begins, how many squads of trained soldiers each wave brings, and from how many sides it comes.
 public record Stage(string Name, double Hp, double Hit, double Teutonic, string Boss, int From = 0, int Trained = 0, int Sides = 1);

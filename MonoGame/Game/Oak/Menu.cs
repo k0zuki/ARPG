@@ -80,7 +80,7 @@ public sealed partial class CrossingGame
             if (on) Diamond(new(r.Center.X, r.Y), 5, Gold, 2);
         }
         if (examples) Wrap("Use left and right to change builds.", 1015, 527, 180, 1, Sand, 23);
-        Button(new(51, 623, 231, 53), "T    GROVE   " + (memory.Points > memory.Learned.Count ? $"{memory.Points - memory.Learned.Count} FREE" : FormattableString.Invariant($"{memory.Amber:N0} AMBER")));
+        Button(new(51, 623, 231, 53), "T    GROVE   " + (Points > memory.Learned.Count ? $"{Points - memory.Learned.Count} FREE" : $"{memory.Learned.Count} OF {Grove.Web.Points}"));
         Button(new(291, 623, 219, 53), examples ? "B    HEROES" : "B    BUILD TRIALS");
         Button(new(520, 623, 309, 53), span switch { 0 => "TAB    SPLIT OAK   ·   15 MIN", 1 => "TAB    FOUR FIGHTS   ·   16 MIN", _ => "TAB    SPLIT OAK   ·   4 MIN" });
         Button(new(850, 619, 378, 62), "ENTER     INTO THE FOREST", true);
@@ -122,63 +122,82 @@ public sealed partial class CrossingGame
     }
     void GroveScreen()
     {
-        var web = Grove.Web; var n = Grove.Steps[step]; var list = memory.Learned; int free = memory.Points - list.Count;
-        var road = Grove.Road(memory.Gate, list, step); int cost = Grove.Cost(memory.Points, list.Count + road.Count);
+        var web = Grove.Web; var n = Grove.Steps[step]; var list = memory.Learned; int points = Points, free = points - list.Count; var merit = Merit;
+        var road = Grove.Road(memory.Gate, list, step); string against = Grove.Against(memory.Gate, list, step, merit);
         batch.Draw(Picture("grove"), new Rectangle(0, 0, 1280, 720), Color.White * .24f);
         Text("The sacred grove", 42, 48, 4, Paper);
         Label("One tree for all heroes", 42, 82, Gold);
-        Label(FormattableString.Invariant($"{memory.Amber:N0} amber"), 850, 52, Gold);
-        Label(free > 0 ? $"{free} paid steps free" : $"{list.Count} of {web.Points} steps", 850, 78, Fog);
+        // The lasting experience on its way to the next point.
+        Label(free > 0 ? $"{free} free    /    {list.Count} learned" : $"{list.Count} of {web.Points} steps", 850, 46, free > 0 ? Green : Gold);
+        if (points < web.Points)
+        {
+            int have = memory.Xp - Grove.Total(points), need = Grove.Price(points + 1);
+            Box(850, 57, 184, 5, Bronze * .5f); Box(850, 57, (int)(184L * have / need), 5, Green);
+            Text(FormattableString.Invariant($"{have:N0} / {need:N0} to the next point"), 850, 80, 0, Fog);
+        }
+        else Text("Every point is earned", 850, 80, 0, Fog);
         Button(new(1050, 38, 190, 49), "ESC   RETURN");
+        Color Tint(string branch) { var c = web.Regions.First(r => branch.StartsWith(r.Name)).Tint; return new Color(c[0], c[1], c[2]); }
         bool Own(string k) => k == memory.Gate || list.Contains(k);
         bool Ahead(string k) => Own(k) || road.Contains(k);
         foreach (var a in web.Nodes) foreach (string k in a.Links)
             {
                 // Roads from the other gates are closed.
-                var b = Grove.Steps[k]; if (a.Kind == "Start" && a.Id != memory.Gate) continue;
+                var b = Grove.Steps[k]; if (a.Kind == "Gate" && a.Id != memory.Gate) continue;
                 bool own = Own(a.Id) && Own(k), ahead = !own && Ahead(a.Id) && Ahead(k);
                 Line(new(a.X, a.Y), new(b.X, b.Y), own ? Green : ahead ? Gold : Bronze * .62f, own || ahead ? 3 : 2);
             }
-        foreach (var region in web.Regions) Label(region.Name, region.X, region.Y, Fog, 1);
+        foreach (var region in web.Regions) Label(region.Name, region.X, region.Y, Tint(region.Name), 1);
         foreach (var a in web.Nodes)
         {
-            Vec at = new(a.X, a.Y); int r = StepSize(a); bool own = Own(a.Id), focus = a.Id == step;
-            if (a.Kind == "Start")
+            Vec at = new(a.X, a.Y); int r = StepSize(a); bool own = Own(a.Id), focus = a.Id == step, open = Grove.Open(a, merit), closed = a.Rival != null && list.Contains(a.Rival);
+            if (a.Kind == "Gate")
             {
                 Disc(at, r, Ink); if (own) Glow(at, 34, Gold * .3f);
                 Diamond(at, 6, own ? Gold : Bronze, 2);
                 Ring(at, r, focus ? Paper : own ? Gold : Bronze * .7f, 1, 24, width: own ? 3 : 1);
                 continue;
             }
-            var color = own ? Green : road.Contains(a.Id) ? Gold : a.Kind switch { "Keystone" => Warn, "Notable" => Sand, "Crossing" => Teal, _ => Fog * .8f };
-            Disc(at, r, own ? new Color(45, 76, 58) : Ink);
-            Ring(at, r, color, 1, a.Kind == "Small" ? 12 : 24, width: 2);
-            if (a.Kind == "Keystone") { Ring(at, r - 5, color * .8f, 1, 20); Diamond(at, 5, color, 2); }
-            else if (a.Needs == null && a.Kind != "Small") Diamond(at, 4, color, 2);
+            var color = own ? Green : road.Contains(a.Id) ? Gold : Tint(a.Branch) * (closed ? .35f : a.Kind is "Small" or "Road" ? .7f : 1);
+            Disc(at, r, own ? new Color(45, 76, 58) : open ? Ink : new Color(58, 28, 24));
+            if (a.Kind is "Dash" or "Crossing") Diamond(at, r + 2, color, 2);
+            else Ring(at, r, color, 1, a.Kind is "Small" or "Road" ? 12 : 24, width: 2);
+            if (a.Kind == "Road" && own) Diamond(at, 2, color, 2);
+            if (a.Kind == "Named") Diamond(at, 3, color, 2);
+            if (a.Kind == "Keystone" && open) { Ring(at, r - 4, color * .8f, 1, 20); Diamond(at, 4, color, 2); }
+            // A plain lock, until the drawn one comes.
+            if (!open) { Box(a.X - 4, a.Y - 1, 9, 7, Warn); Ring(new(a.X, a.Y - 2), 4, Warn, 1, 12, width: 1); }
             if (focus) Ring(at, r + 4, Paper, 1, 28, width: 2);
         }
         Panel(new(850, 100, 378, 336));
-        Label(n.Branch + "   /   " + n.Kind, 874, 131, Gold);
-        Text(n.Name, 874, 168, Width(n.Name, 3) > 325 ? 2 : 3, Paper);
-        Rule(875, 192, 325);
-        Wrap(n.Effect, 874, 222, 330, 1, Sand, 23);
-        if (n.Needs != null) Wrap("Only works with: " + Grove.Wants(n), 874, 341, 330, 0, Paper, 18);
-        string hint = n.Kind == "Start" ? n.Id == memory.Gate ? "Your road begins here" : list.Count == 0 ? "Enter to begin here" : "Clear the tree to begin here" :
+        string kind = n.Kind switch { "Road" => "Road step", "Dash" => "Dash step", "Small" => "Small step", "Named" => "Named step", _ => n.Kind };
+        Label(n.Branch + (n.Wheel == "" ? "" : "   /   " + n.Wheel) + "   /   " + kind, 874, 131, Gold);
+        Text(n.Name, 874, 164, Width(n.Name, 3) > 325 ? 2 : 3, Paper);
+        Rule(875, 184, 325);
+        int y = Wrap(n.Effect, 874, 212, 330, 1, Sand, 22);
+        if (n.Cost != "") y = Wrap("Price: " + n.Cost, 874, y, 330, 1, Warn, 22);
+        if (n.Kind == "Road")
+        {
+            string[] gives = ["Damage", "Speed", "Area"]; string chosen = memory.Roads.GetValueOrDefault(step, memory.Road);
+            for (int j = 0; j < gives.Length; j++) Button(RoadCard(j), $"{j + 1}   {gives[j].ToUpperInvariant()}", Grove.Choices[j] == chosen);
+            Text($"+{web.Road}%. You can change it at any time.", 874, 330, 0, Fog);
+        }
+        if (n.Needs != null) y = Wrap("Only works with: " + Grove.Wants(n), 874, y + 4, 330, 0, Paper, 17);
+        if (n.Rival != null) y = Wrap("One or the other: " + Grove.Steps[n.Rival].Name, 874, y + 2, 330, 0, Paper, 17);
+        if (!Grove.Open(n, merit)) Wrap("Opens for good: " + n.Deed!.Text, 874, y + 2, 330, 0, Warn, 17);
+        if (n.Soon) Text("Not in the game yet. It does nothing for now.", 874, 394, 0, Warn);
+        string hint = n.Kind == "Gate" ? step == memory.Gate ? "Your road begins here" : list.Count == 0 ? "Enter to begin here" : "Clear the tree to begin here" :
             list.Contains(step) ? Grove.Connected(memory.Gate, [.. list.Where(k => k != step)]) ? "Enter to give it back" : "Other steps hang on this one" :
-            n.Kind == "Keystone" && Grove.Keystones(list) >= web.Keystones ? $"{web.Keystones} keystones are the limit" :
-            list.Count + road.Count > web.Points ? $"{road.Count} steps away. {web.Points} are the limit" :
-            cost > memory.Amber ? (road.Count == 1 ? "" : $"{road.Count} steps away. ") + FormattableString.Invariant($"Costs {cost:N0} amber") :
-            cost == 0 ? road.Count == 1 ? "Enter to learn" : $"Enter to learn {road.Count} steps" :
-            (road.Count == 1 ? "Enter to learn for " : $"Learn {road.Count} steps for ") + FormattableString.Invariant($"{cost:N0} amber");
-        Text(hint, 874, 415, 1, Gold);
+            against != "" ? against : road.Count == 1 ? "Enter to learn" : $"Enter to learn {road.Count} steps";
+        Text(hint, 874, 418, 1, Gold);
         var spec = memory.Spec[pick] < 0 ? null : People[Chosen.Id].Masteries[memory.Spec[pick]];
         var god = Plan.Blessings[memory.Patron];
         Panel(MasteryCard); Panel(PatronCard);
         Label("H    " + (spec?.Name ?? "No mastery"), 868, 469, Gold);
         Text(Chosen.Name, 868, 487, 0, Fog);
         Label("G    Patron    /    " + god.Name, 868, 573, Gold);
-        Wrap(memory.Points > 0 ? spec?.Effect ?? "Cycle this hero’s three masteries. Each comes at a cost." : "Learn a first step in the grove to unlock masteries.", 868, 507, 345, 0, Paper, 18);
+        Wrap(points > 0 ? spec?.Effect ?? "Cycle this hero’s three masteries. Each comes at a cost." : "Earn a first point for the grove to unlock masteries.", 868, 507, 345, 0, Paper, 18);
         Wrap(god.Effect, 868, 598, 345, 0, Paper, 18);
-        Text("Arrows or mouse   Inspect    ·    Enter or click   Learn or give back    ·    X   Clear", 640, 705, 0, Fog, 1);
+        Text("Arrows or mouse   Inspect    ·    Enter or click   Learn or give back    ·    X   Clear", 640, 708, 0, Fog, 1);
     }
 }

@@ -37,6 +37,10 @@ public sealed partial class Run
     public readonly List<Drop> Drops = [];
     public readonly List<Cache> Caches = [];
     public int Xp, RakeUntil, Collected, Broken, Leached, Bearers;
+    // The bare worth of all acorns, for the lasting tree. Bonuses to experience do not count, or the rich would get richer (decision 105).
+    public int Gathered;
+    // Large enemies felled in this run whose fall opens a keystone.
+    public readonly HashSet<string> Felled = [];
     public string Notice = "";
     public int NoticeUntil;
     public Aptitude Stats { get; private set; }
@@ -57,10 +61,18 @@ public sealed partial class Run
         rest += amount * percent; int extra = rest / 100; rest %= 100; return amount + extra;
     }
     // What the learned steps add. Armour and Ward protect the hero, Haste shortens the dash, in ticks.
-    double Learned(string stat) => Nodes.Sum(k => Grove.Steps[k].Stats?.GetValueOrDefault(stat) ?? 0);
+    double Learned(string stat) => body.GetValueOrDefault(stat) + Nodes.Sum(k => Given(k, stat));
+    double Given(string node, string stat)
+    {
+        if (!Grove.Steps.TryGetValue(node, out var n)) return 0;
+        if (n.Kind == "Road") return roads.GetValueOrDefault(node, Grove.Choices[0]) == stat ? Grove.Web.Road : 0;
+        return n.Stats?.GetValueOrDefault(stat) ?? 0;
+    }
     public int Armour { get; private set; }
     public int Ward { get; private set; }
     int Haste;
+    // How much farther the hero shoves, in tiles.
+    float Thrust;
     public int DashWait => (Is("smith", 1) ? 540 : 420) - Haste;
     void Recalculate()
     {
@@ -71,7 +83,7 @@ public sealed partial class Run
             a.Reach + (float)Gained("reach") + (float)Learned("reach"));
         LifeSteps = Stock("life") + Round(Learned("leech"));
         Wisdom = Round(Gained("wisdom")); Fortune = Round(Gained("fortune")); Keen = Round(Gained("keen")); Mend = Round(Gained("mend"));
-        Armour = Hero.Armour + Round(Learned("armour")); Ward = Round(Learned("ward") + Gained("ward")); Haste = Frames(Learned("dash") + Gained("dash"));
+        Armour = Hero.Armour + Round(Learned("armour")); Ward = Round(Learned("ward") + Gained("ward")); Haste = Frames(Learned("dash") + Gained("dash")); Thrust = (float)Learned("push");
     }
     void Train(string id)
     {
@@ -201,7 +213,7 @@ public sealed partial class Run
             Drops.RemoveAt(i);
             switch (d.Kind)
             {
-                case "acorn": int learned = More(d.Amount, Wisdom, ref wiser); Xp += learned; Collected += learned; if (!Hushed) Cue("acorn"); break;
+                case "acorn": Gathered += d.Amount; int learned = More(d.Amount, Wisdom, ref wiser); Xp += learned; Collected += learned; if (!Hushed) Cue("acorn"); break;
                 case "bread": Cue("bread"); Heal(d.Amount); Notify("Rye bread"); break;
                 case "amber": Amber += More(d.Amount, Fortune, ref richer); Cue("amber"); break;
                 default:

@@ -30,11 +30,15 @@ public sealed partial class Run
 {
     public readonly Fighter Hero;
     public readonly List<Slot> Slots = [];
-    public readonly HashSet<string> Nodes;
+    // Nodes are the learned steps of the tree, Rules what they switch on in the code.
+    public readonly HashSet<string> Nodes, Rules;
+    // What each learned road step gives, one of Grove.Choices. Body: numbers for the hero from outside the tree.
+    readonly IReadOnlyDictionary<string, string> roads;
+    readonly IReadOnlyDictionary<string, double> body;
     public readonly string God;
     public readonly int Mastery, Seed;
     public readonly bool Route, Showcase, Long;
-    public bool N(string key) => Nodes.Contains(key);
+    public bool N(string key) => Rules.Contains(key);
     // The tree and the supports ask for a kind of weapon, never for one weapon, so a weapon added later fits in (decision 46).
     // Tags and facts of each weapon are in rules.json. wave sings or drums, minion sends out a swarm, hearth leaves a standing fire.
     static bool Tag(string weapon, string tag) => Forms[weapon].Tags.Contains(tag);
@@ -50,12 +54,16 @@ public sealed partial class Run
     public string Source = "";
     public List<string> History = [];
     readonly Random draft;
-    public Run(int hero, int seed = 1259, bool route = false, IEnumerable<string>? nodes = null, int mastery = -1, string god = "none", Example? example = null, bool longFight = false)
+    public Run(int hero, int seed = 1259, bool route = false, IEnumerable<string>? nodes = null, int mastery = -1, string god = "none", Example? example = null, bool longFight = false,
+        IReadOnlyDictionary<string, string>? roads = null, IReadOnlyDictionary<string, double>? body = null)
     {
         Seed = seed; Route = route; Long = longFight; Showcase = example != null;
         Hero = example == null ? B.Heroes[hero] : B.Heroes.Single(h => h.Id == example.Hero);
         Mastery = example?.Choice ?? mastery; God = example?.God ?? god;
-        Nodes = new(example?.Nodes ?? nodes ?? []);
+        // A prepared build brings its own rules and takes nothing from the tree.
+        Nodes = new(nodes ?? []); if (example != null) Nodes.Clear();
+        Rules = new((example?.Rules ?? Nodes.AsEnumerable()).Select(k => Grove.Rule(k)));
+        this.roads = roads ?? new Dictionary<string, string>(); this.body = example?.Stats ?? body ?? new Dictionary<string, double>();
         Recalculate(); MaxHp = Hp = Hero.Hp + Round(Learned("health")); BonusPower = Round(Learned("power"));
         if (example == null) Slots.Add(new(Hero.Starter)); else foreach (var s in example.Slots) Slots.Add(new(s.Skill) { Links = [.. s.Links] });
         if (!Legal()) throw new InvalidOperationException("Incompatible loadout");

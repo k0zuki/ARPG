@@ -23,7 +23,8 @@ public sealed partial class CrossingGame
             x+=a[4]+tracking;
         }
     }
-    void Wrap(string s,int x,int y,int max,int f,Color col,int step,int align=0)
+    // Returns the height of the line after the last one.
+    int Wrap(string s,int x,int y,int max,int f,Color col,int step,int align=0)
     {
         s=s.Replace("°"," degree").Replace("±","+/-");
         string line="";
@@ -34,6 +35,7 @@ public sealed partial class CrossingGame
             else line=trial;
         }
         Text(line,x,y,f,col,align);
+        return y+step;
     }
     void Border(Rectangle r,Color color,int w=1)
     {

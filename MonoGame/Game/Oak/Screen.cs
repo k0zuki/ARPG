@@ -190,7 +190,7 @@ public sealed partial class CrossingGame
         }
         Label($"Level {s.Level}    /    {s.Kills} slain    /    {s.Hits} hits taken    /    {s.ArmourBreaks} breaks", cx, Row(455, 487), Paper, 1);
         Text(string.Join(gap, $"{s.Collected} XP collected", $"{s.Amber} amber left", $"{s.Broken} caches broken", $"{s.Leached} HP stolen"), cx, Row(481, 507), 0, Fog, 1);
-        Text(s.Showcase ? "Build trial    ·    No amber for the grove" : rest ? "The road continues." : FormattableString.Invariant($"+{earned:N0} amber for the grove    ·    {memory.Amber:N0} in all"), cx, Row(507, 527), 1, Gold, 1);
+        Text(s.Showcase ? "Build trial    ·    Nothing is kept" : rest ? "The road continues." : FormattableString.Invariant($"+{earned:N0} amber") + gap + FormattableString.Invariant($"+{grown:N0} lasting experience") + (ripe == 0 ? "" : gap + (ripe == 1 ? "1 new point for the grove" : $"{ripe} new points for the grove")), cx, Row(507, 527), 1, Gold, 1);
         if (rest) Button(new(444, 546, 392, 59), "ENTER    CONTINUE", true);
         else { Button(EndButton(s, 0), "R    RETRY SEED", true); Button(EndButton(s, 1), "ENTER    NEW SEED", true); }
         Label(rest ? "Tab   Return to heroes" : "Tab    Heroes", cx, 650, Sand, 1);

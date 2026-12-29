@@ -44,7 +44,7 @@ public sealed partial class Run
     void Burn(Soldier e, Cast c) { e.Burn = Tick + (N("45") ? 240 : 180); e.Wound = c; }
     void Poison(Soldier e, Cast c, int n = 1)
     {
-        int life = Tag(c.Id, "minion") ? (N("41") ? 300 : 240) * (Is("keeper", 2) ? 2 : 1) : 240;
+        int life = (N("41") ? 300 : 240) * (Tag(c.Id, "minion") && Is("keeper", 2) ? 2 : 1);
         for (int j = 0; j < n; j++) { if (e.Poison.Count >= 5) e.Poison.RemoveAt(0); e.Poison.Add(Tick + life); }
         e.Wound = c;
     }
@@ -65,7 +65,7 @@ public sealed partial class Run
     void Push(Soldier e, Vector2 dir, float tiles, Cast c)
     {
         if (e.Boss) { Force(e, 25); return; }
-        tiles = (tiles + (N("22") ? 1 : 0) - (Is("boatman", 0) ? 1 : 0)) * (N("24") ? .5f : 1);
+        tiles = (tiles + Thrust - (Is("boatman", 0) ? 1 : 0)) * (N("24") ? .5f : 1);
         if (Is("boatman", 1)) Pool(e.P, 1.3f, 120);
         for (float t = 0; t < tiles; t += .2f)
         {
@@ -100,6 +100,7 @@ public sealed partial class Run
         if (hit >= 20) Show("number", e.P, 28, text: hit.ToString());
         if (e.Alive) return;
         Kills++; LapKills++; Spoils(e);
+        if (Grove.Locks.ContainsKey(e.D.Id)) Felled.Add(e.D.Id);
         if (e == Quarry) { Quarry = null; Rescue(); }
         Bury(e, type, c); if (Human(e)) Show("dust", e.P, 28); Cue("fall");
         deaths.Enqueue(() => OnDeath(e, c, pulse));

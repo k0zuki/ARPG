@@ -31,7 +31,7 @@ The director asked on 29 December 2026 for a real main menu and allowed pictures
 
 **DELIVER TO:** `art/source/A-009/`, with a `manifest.json` as before, on one `chatgpt/*` branch. Show it once in `preview.png`, 1280 × 720: all layers together with the lettering, and beside the menu one panel, one chosen panel and two buttons. If something has to wait, the title page (1 to 5) comes first.
 
-# A-010 · Seven more symbols for the skill smithy
+# A-011 · Seven more symbols for the skill smithy
 
 The smithy gets a second page about the player's choices (113, [C-011](../design/ideas/C-011-more-facets-for-the-smithy.md)). **Your 50 symbols are all in the game and easy to tell apart.** These seven belong beside them. Draw A-009 first, the test version waits for that one.
 
@@ -50,7 +50,7 @@ The smithy gets a second page about the player's choices (113, [C-011](../design
 - **1, 2 and 3 also stand on buttons under the cards**, side by side. They must not be mistaken for each other.
 - **Purse and Pickup reach** both show amber. Keep them apart: the purse is closed.
 
-**DELIVER TO:** `art/source/A-010/`, with a `manifest.json` whose `traitIds` are `smithy.redraw`, `smithy.burn`, `smithy.keep`, `smithy.word`, `smithy.order`, `smithy.purse`, `smithy.gift`, on one `chatgpt/*` branch.
+**DELIVER TO:** `art/source/A-011/`, with a `manifest.json` whose `traitIds` are `smithy.redraw`, `smithy.burn`, `smithy.keep`, `smithy.word`, `smithy.order`, `smithy.purse`, `smithy.gift`, on one `chatgpt/*` branch.
 
 # A-008 · Symbols for the new tree, the rest
 

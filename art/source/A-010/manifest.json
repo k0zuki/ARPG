@@ -1,0 +1,132 @@
+{
+  "order": "A-010",
+  "status": "PROPOSED",
+  "base": "8865a7b988d2dddad120616d0b4ea7256c598b84",
+  "orderCommit": "c9b681c013cec7722ba45c8fcbc6804f67fb604d",
+  "screen": [1280, 720],
+  "layout": "8-bit RGBA PNG with straight alpha. Coordinates in pixels from the top left. Item paths are relative to this manifest. The order and its guides are at orderCommit.",
+  "references": [
+    "art/ORDER.md",
+    "art/guides/A-010/today.png",
+    "art/guides/A-010/places.png",
+    "art/guides/A-010/forest.jpg",
+    "art/guides/A-010/shape-430x290.png",
+    "art/source/Skuodas-Oak-and-Ash-B",
+    "art/source/Skuodas-Roads-B",
+    "MonoGame/Game/Oak/Screen.cs",
+    "art/screenshots/playtest-05/crowd-night.png",
+    "MonoGame/Tools/Fonts/AlegreyaSans-Bold.ttf"
+  ],
+  "handoff": [
+    "Draw sheet at (803, 347), then map at (820, 390) at native size. The header belongs to the game. Keep the existing world to map conversion and draw the hero last.",
+    "The seven ink signs replace the old site diamonds. Keep the ferryman separate and place him at (68, 154) on the map when called."
+  ],
+  "items": [
+    {
+      "file": "map.png",
+      "subject": "Skuodas forest",
+      "view": "Tab map",
+      "size": [430, 290],
+      "status": "PROPOSED",
+      "opaque": true,
+      "shape": "art/guides/A-010/shape-430x290.png",
+      "shapeSha256": "27c6217bdb59d48e98cd94770df804e87e7fb0b5d79061578e19986386d93c24",
+      "sites": [
+        {
+          "name": "Split Oak",
+          "at": [216, 147]
+        },
+        {
+          "name": "Burnt Cottage",
+          "at": [100, 81]
+        },
+        {
+          "name": "Alder Ford",
+          "at": [59, 158]
+        },
+        {
+          "name": "Fallen Idol",
+          "at": [132, 227]
+        },
+        {
+          "name": "Watch Platform",
+          "at": [313, 68]
+        },
+        {
+          "name": "Abandoned Cart",
+          "at": [382, 149]
+        },
+        {
+          "name": "Burial Mound",
+          "at": [319, 225]
+        }
+      ],
+      "ferryLanding": [68, 154],
+      "method": "Original ink drawing in code. The six guide colours select the terrain at each pixel. Individual pen paths for the sites and roads, with hatching, grain and water strokes confined to their terrain.",
+      "prompt": null,
+      "notes": "Roads follow the painted routes around the barriers. The forked oak is the largest sign. Stones cross the shallow ford, planks cross the deep channel.",
+      "sha256": "e18934f771d8df2cbe71f0128ef21860d0d1c6af5a5166ea823333bd1545fba3"
+    },
+    {
+      "file": "sheet.png",
+      "subject": "Birch bark",
+      "view": "Surround and empty header",
+      "size": [464, 350],
+      "status": "PROPOSED",
+      "opaque": false,
+      "mapOrigin": [17, 43],
+      "header": {
+        "from": [17, 9],
+        "to": [447, 35]
+      },
+      "method": "Drawn in code with torn outer fibres, dark lenticels, an incised edge and a wash of ink behind the legend.",
+      "prompt": null,
+      "notes": "Keep the header clear for the game text. The map covers the inner field.",
+      "sha256": "bc015fb8298704ccedcf931fcb70b6b57431b53d69f1f68cfdd3988a30bc968a"
+    },
+    {
+      "file": "marks.png",
+      "subject": "Live map marks",
+      "view": "Six static symbols",
+      "size": [96, 16],
+      "status": "PROPOSED",
+      "opaque": false,
+      "cell": [16, 16],
+      "anchor": [8, 8],
+      "columns": 6,
+      "rows": 1,
+      "columnNames": ["Hero", "Soldier", "Box", "Marshal", "Weapon on the ground", "Ferryman"],
+      "colours": ["Pale", "Red", "Sand", "Gold", "Green", "Orange"],
+      "widths": [11, 5, 4, 11, 11, 11],
+      "frames": 6,
+      "framesPerRow": 6,
+      "loop": false,
+      "method": "Pixel art drawn by hand on six 16 px grids in code.",
+      "prompt": null,
+      "notes": "Pale lozenge, red dot, sand square, crown, blade and a punt with its pole. Use whole pixels. The small boxes have a light lip and dark lower edge.",
+      "sha256": "2f32337bbf9290a1a6697047a843b3d665a1df0c453689ccec8d214b92302f7b"
+    }
+  ],
+  "board": {
+    "file": "preview.png",
+    "subject": "Night at Split Oak",
+    "view": "Static composite at game size",
+    "size": [1280, 720],
+    "status": "PROPOSED",
+    "opaque": true,
+    "sheetOrigin": [803, 347],
+    "mapOrigin": [820, 390],
+    "counts": {
+      "hero": 1,
+      "soldier": 80,
+      "box": 20,
+      "marshal": 1,
+      "weapon": 1,
+      "ferryman": 1
+    },
+    "method": "Composed the exported PNGs over the Playtest 05 night capture with the legend in Alegreya Sans Bold.",
+    "prompt": null,
+    "notes": "Illustrative positions on walkable ground. Check the 4 px boxes and moving clusters in the game.",
+    "sha256": "1ffb920453d101aefc561b7762c66fbe8837671a5b22d312685d5eb099b16ce2"
+  }
+}

@@ -1,0 +1,1123 @@
+{
+  "order": "T-002",
+  "part": "Seven weapon evolutions at gameplay scale, second pass",
+  "status": "PROPOSED",
+  "base": "f428822aa6bba1b6fd5d519e96863b9d9103118e",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "method": "Original pixel drawings made with code at native resolution. Figures, status marks, terrain, loot, impact effects and the Blackthorn warning in the previews use existing project art.",
+  "layout": "Straight-alpha RGBA PNG. Nearest-neighbour at native size. File names relative to this manifest. Read cells left to right, then top to bottom. Anchor in pixels from the top left of each cell. Media, preview, comparison, handover and reference paths are relative to the repository root.",
+  "references": [
+    "design/ideas/T-002-joint-list.md",
+    "art/source/A-007/Rest/Icons",
+    "art/screenshots/playtest-05/fallen-idol-day.png",
+    "art/screenshots/playtest-05/burial-mound-night-rain.png",
+    "MonoGame/Game/Assets/Oak"
+  ],
+  "review": "Staged examples only. Timing, movement and distances in the preview are illustrative. No runtime import or gameplay test.",
+  "revision": [
+    "Only the middle Palisade is supplied. The visible row measures 65 × 114 px and the six points rise about 21°.",
+    "Black Ferry makes a single fast pass along a line fixed at launch. The hero can turn away. The prow shoves soldiers to either side and leaves water briefly.",
+    "The Midsummer Wheel has independent fire layers and a tipping strip. Its pivot remains at ground contact.",
+    "The wider sash and five shapes of emerging growth appear in the preview. Aitvaras and the net are unchanged."
+  ],
+  "compositing": [
+    "Mirror directional art around the stated anchor. Keep the hero above ground effects.",
+    "Lower the contrast of player effects near a dangerous warning. The combined still uses the existing 45% treatment on nearby roots.",
+    "Use the existing dust, status signs, acorns and body effects. The actors, shadows and glows in the comparison are separate.",
+    "The net and sash use a point near the raised palm. Place the net back layer before the catch and the lip after it. Keep the taut sash behind faces."
+  ],
+  "weapons": [
+    {
+      "name": "Palisade",
+      "recipe": "Spear Thrust + Hunting Bow",
+      "exampleHero": "VINGAUDAS",
+      "previewStartSeconds": 0,
+      "example": "Six shorter stakes rise at a gentler angle. The leading tips reach the body and leave the face clear.",
+      "comparisonStartSeconds": 0
+    },
+    {
+      "name": "Black Ferry",
+      "recipe": "Boat Pole Sweep + Rain Jar",
+      "exampleHero": "SKIRGAILA",
+      "previewStartSeconds": 4,
+      "example": "The boat cuts through the pack on a fixed line, knocking soldiers aside as Skirgaila turns away.",
+      "comparisonStartSeconds": 4
+    },
+    {
+      "name": "Midsummer Wheel",
+      "recipe": "Hammer Blow + Aukuras",
+      "exampleHero": "HERKUS",
+      "previewStartSeconds": 8,
+      "example": "A larger oak wheel rolls on an iron tyre. The straw bindings burn even after the wheel falls.",
+      "comparisonStartSeconds": 8
+    },
+    {
+      "name": "Fisher’s Net",
+      "recipe": "Boat Pole Sweep + Hunting Bow",
+      "exampleHero": "AUSTĖJA",
+      "previewStartSeconds": 12,
+      "example": "The net falls over two soldiers. Its weights drag at their boots as the hunter walks away.",
+      "comparisonStartSeconds": null
+    },
+    {
+      "name": "Aitvaras",
+      "recipe": "Angry Swarm + Aukuras",
+      "exampleHero": "BIRUTĖ",
+      "previewStartSeconds": 16,
+      "example": "Aitvaras leaves the embers of the last dash and returns with acorns.",
+      "comparisonStartSeconds": null
+    },
+    {
+      "name": "Laumė’s Sash",
+      "recipe": "Sutartinė + Evil Eye",
+      "exampleHero": "VAIDILUTĖ",
+      "previewStartSeconds": 20,
+      "example": "Two extra pixels give the cloth a heavier edge. The diamond pattern stays the same.",
+      "comparisonStartSeconds": 12
+    },
+    {
+      "name": "Žemyna’s Plough",
+      "recipe": "Pitchfork + Omens",
+      "exampleHero": "BUTAUTAS",
+      "previewStartSeconds": 24,
+      "example": "Earth breaks open behind each footfall. The shoots unfurl, catch at boots and sink back into the soil.",
+      "comparisonStartSeconds": 16
+    }
+  ],
+  "items": [
+    {
+      "file": "palisade/stakes.png",
+      "subject": "Palisade",
+      "size": [
+        104,
+        128
+      ],
+      "cell": [
+        104,
+        128
+      ],
+      "anchor": [
+        36,
+        73
+      ],
+      "frames": 1,
+      "columns": 1,
+      "rows": 1,
+      "notes": "Six birch points on lashed stays. The points rise about 21 degrees, between the first two studies. The pivot stays in the old push lane.",
+      "view": "stakes",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "17ba6e04cc866e0d5a1184f670abc9827f9e849d68d76d81dc0f288ee23662cc"
+    },
+    {
+      "file": "palisade/pin.png",
+      "subject": "Palisade",
+      "size": [
+        80,
+        48
+      ],
+      "cell": [
+        80,
+        48
+      ],
+      "anchor": [
+        9,
+        34
+      ],
+      "frames": 1,
+      "columns": 1,
+      "rows": 1,
+      "notes": "One detached stake at the timber hit. Anchor behind the target at waist height.",
+      "view": "pin",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "ff2c5d115964729fc5991a04aeb30d70779e82124b6b378c2100d9ace351da01"
+    },
+    {
+      "file": "palisade/palisade-32.png",
+      "subject": "Palisade",
+      "size": [
+        32,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "columns": 1,
+      "rows": 1,
+      "notes": "Inventory icon. Centred at native size.",
+      "view": "Inventory icon",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "82d6102ce79dca708397a3f1a3602723a4e7d6a5c3e35fc4bde326134ffe7a3e"
+    },
+    {
+      "file": "palisade/palisade-64.png",
+      "subject": "Palisade",
+      "size": [
+        64,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "columns": 1,
+      "rows": 1,
+      "notes": "Inventory icon. Centred at native size.",
+      "view": "Inventory icon",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "568af7d55a62d88436270b3a41915003e99480dbd787d37d442ae1a90e72ac1d"
+    },
+    {
+      "file": "ferry/bow-spray.png",
+      "subject": "Black Ferry",
+      "size": [
+        640,
+        160
+      ],
+      "cell": [
+        128,
+        80
+      ],
+      "anchor": [
+        90,
+        46
+      ],
+      "frames": 10,
+      "columns": 5,
+      "rows": 2,
+      "fps": 20,
+      "notes": "At impact, put the spray at the prow, 60 px ahead of the hull pivot in the preview.",
+      "view": "bow-spray",
+      "loop": true,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "886508a9f550795e9cb91ddb63a384fbf401b60471b4cb5f0b13381bb1dfebbd"
+    },
+    {
+      "file": "ferry/swell.png",
+      "subject": "Black Ferry",
+      "size": [
+        480,
+        160
+      ],
+      "cell": [
+        96,
+        80
+      ],
+      "anchor": [
+        72,
+        40
+      ],
+      "frames": 10,
+      "columns": 5,
+      "rows": 2,
+      "fps": 20,
+      "notes": "Put the swell ahead of the prow. Its anchor is 86 px ahead of the hull pivot in the preview.",
+      "view": "swell",
+      "loop": true,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "1dc195a0501ac88da54a5d3e474ce4590e18940e58a25c0fb43cc86606eebc02"
+    },
+    {
+      "file": "ferry/punt.png",
+      "subject": "Black Ferry",
+      "size": [
+        144,
+        64
+      ],
+      "cell": [
+        144,
+        64
+      ],
+      "anchor": [
+        72,
+        40
+      ],
+      "frames": 1,
+      "columns": 1,
+      "rows": 1,
+      "notes": "Empty black oak hull. Rope at the right prow.",
+      "view": "punt",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "e25a605263a3b75e9c0f84ab08968afb1b3c07778c6ffa0f6f4733055e79a69c"
+    },
+    {
+      "file": "ferry/channel.png",
+      "subject": "Black Ferry",
+      "size": [
+        512,
+        144
+      ],
+      "cell": [
+        128,
+        72
+      ],
+      "anchor": [
+        64,
+        36
+      ],
+      "frames": 8,
+      "columns": 4,
+      "rows": 2,
+      "fps": 12,
+      "notes": "Repeat under the boat along the fixed course. Taper the leading edge and fade each section behind the stern.",
+      "view": "channel",
+      "loop": true,
+      "repeatX": true,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "220123a553606157bd1c1d20a76a117970e97709a1011cb64b1c73af1618ceba"
+    },
+    {
+      "file": "ferry/wake.png",
+      "subject": "Black Ferry",
+      "size": [
+        704,
+        192
+      ],
+      "cell": [
+        176,
+        96
+      ],
+      "anchor": [
+        88,
+        48
+      ],
+      "frames": 8,
+      "columns": 4,
+      "rows": 2,
+      "fps": 12,
+      "notes": "Spray over the water at the hull. Face right.",
+      "view": "wake",
+      "loop": true,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "34342f841de2b4cf6addfead686add4bb9ed842523f3cd01ee0557fb80208214"
+    },
+    {
+      "file": "ferry/ferry-32.png",
+      "subject": "Black Ferry",
+      "size": [
+        32,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "columns": 1,
+      "rows": 1,
+      "notes": "Inventory icon. Centred at native size.",
+      "view": "Inventory icon",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "b28a8710114fc9ca1216230ff9a9cf04b4a03ca5582adf537ef75541b5cc0db9"
+    },
+    {
+      "file": "ferry/ferry-64.png",
+      "subject": "Black Ferry",
+      "size": [
+        64,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "columns": 1,
+      "rows": 1,
+      "notes": "Inventory icon. Centred at native size.",
+      "view": "Inventory icon",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "89598ae5145178fc0b68ac041a53fc2fefcbe3b5878110efd364e8cd268288b4"
+    },
+    {
+      "file": "wheel/rolling.png",
+      "subject": "Midsummer Wheel",
+      "size": [
+        448,
+        336
+      ],
+      "cell": [
+        112,
+        112
+      ],
+      "anchor": [
+        56,
+        98
+      ],
+      "frames": 12,
+      "columns": 4,
+      "rows": 3,
+      "notes": "Oak, straw lashings and hot iron. Twelve frames turn one eighth of a revolution. Advance by distance at 96 frames per turn of a 29 px radius wheel.",
+      "view": "rolling",
+      "loop": true,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "68b2b5625c11bc7d6e762bdbad05a1059b01e0fc04c7336d2db48d003f52a8d5"
+    },
+    {
+      "file": "wheel/tip.png",
+      "subject": "Midsummer Wheel",
+      "size": [
+        560,
+        112
+      ],
+      "cell": [
+        112,
+        112
+      ],
+      "anchor": [
+        56,
+        98
+      ],
+      "frames": 5,
+      "columns": 5,
+      "rows": 1,
+      "fps": 25,
+      "notes": "Tip onto the side. Reverse to stand up after a dash.",
+      "view": "tip",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "2b1305eb26a33fba452eae2fcb614e4e9d822617675204b2929d9dd23db44dc4"
+    },
+    {
+      "file": "wheel/fallen.png",
+      "subject": "Midsummer Wheel",
+      "size": [
+        112,
+        112
+      ],
+      "cell": [
+        112,
+        112
+      ],
+      "anchor": [
+        56,
+        98
+      ],
+      "frames": 1,
+      "columns": 1,
+      "rows": 1,
+      "notes": "Resting wheel. Continue to animate the live flame layers.",
+      "view": "fallen",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "58dd814f6673e65c2eaa21b58a14b5c291b0a40d939315a6bec7297b2a688ccc"
+    },
+    {
+      "file": "wheel/rolling-fire.png",
+      "subject": "Midsummer Wheel",
+      "size": [
+        448,
+        336
+      ],
+      "cell": [
+        112,
+        112
+      ],
+      "anchor": [
+        56,
+        98
+      ],
+      "frames": 12,
+      "columns": 4,
+      "rows": 3,
+      "fps": 20,
+      "notes": "Place behind the rim. Independent of wheel rotation. Use one clock for both fire layers.",
+      "view": "rolling-fire",
+      "loop": true,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "d4a701cbf0ab69910c4fca62c7ba862de60585d8ef23726f685f8aa4974dc24d"
+    },
+    {
+      "file": "wheel/rolling-licks.png",
+      "subject": "Midsummer Wheel",
+      "size": [
+        448,
+        336
+      ],
+      "cell": [
+        112,
+        112
+      ],
+      "anchor": [
+        56,
+        98
+      ],
+      "frames": 12,
+      "columns": 4,
+      "rows": 3,
+      "fps": 20,
+      "notes": "Place over the rim. Independent of wheel rotation. Use one clock for both fire layers.",
+      "view": "rolling-licks",
+      "loop": true,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "3858674f1d30cf6291da5167c38904273012c127f08463f676cdb5a97fbdbcac"
+    },
+    {
+      "file": "wheel/fallen-fire.png",
+      "subject": "Midsummer Wheel",
+      "size": [
+        448,
+        336
+      ],
+      "cell": [
+        112,
+        112
+      ],
+      "anchor": [
+        56,
+        98
+      ],
+      "frames": 12,
+      "columns": 4,
+      "rows": 3,
+      "fps": 20,
+      "notes": "Place behind the rim. Independent of wheel rotation. Use one clock for both fire layers.",
+      "view": "fallen-fire",
+      "loop": true,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "315ac5a981dce63c352bfbf960a2a0107947ae019a68f5f8a79b9c3f842c1c75"
+    },
+    {
+      "file": "wheel/fallen-licks.png",
+      "subject": "Midsummer Wheel",
+      "size": [
+        448,
+        336
+      ],
+      "cell": [
+        112,
+        112
+      ],
+      "anchor": [
+        56,
+        98
+      ],
+      "frames": 12,
+      "columns": 4,
+      "rows": 3,
+      "fps": 20,
+      "notes": "Place over the rim. Independent of wheel rotation. Use one clock for both fire layers.",
+      "view": "fallen-licks",
+      "loop": true,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "fd7a8db47f225ad86e44eae33fac54e79875ec9643aa036e662a99f0d0b7fed5"
+    },
+    {
+      "file": "wheel/embers.png",
+      "subject": "Midsummer Wheel",
+      "size": [
+        160,
+        80
+      ],
+      "cell": [
+        40,
+        40
+      ],
+      "anchor": [
+        20,
+        28
+      ],
+      "frames": 8,
+      "columns": 4,
+      "rows": 2,
+      "fps": 12,
+      "notes": "Short track behind the wheel. Also use these coals at the last dash location for Aitvaras.",
+      "view": "embers",
+      "loop": true,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "3733ecc6b882bd48f59a7523534ad791e6b13fe884e4d1081d09bb98af0d031f"
+    },
+    {
+      "file": "wheel/wheel-32.png",
+      "subject": "Midsummer Wheel",
+      "size": [
+        32,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "columns": 1,
+      "rows": 1,
+      "notes": "Inventory icon. Centred at native size.",
+      "view": "Inventory icon",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "5fa72e3030badfe5a493b8ed706699f8d09d51c7e823346d039eca8756863a87"
+    },
+    {
+      "file": "wheel/wheel-64.png",
+      "subject": "Midsummer Wheel",
+      "size": [
+        64,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "columns": 1,
+      "rows": 1,
+      "notes": "Inventory icon. Centred at native size.",
+      "view": "Inventory icon",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "12d712103fbe8c760e3dc3e4a3896dd0dba355e7e6e8cb1e40ed3750a287d083"
+    },
+    {
+      "file": "net/net-back.png",
+      "subject": "Fisher’s Net",
+      "size": [
+        480,
+        128
+      ],
+      "cell": [
+        160,
+        128
+      ],
+      "anchor": [
+        80,
+        76
+      ],
+      "frames": 3,
+      "columns": 3,
+      "rows": 1,
+      "notes": "Far hem behind the catch. Open, drawn tight, airborne. Tow from the left hem.",
+      "view": "net-back",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "641692e5dc6c36a0807e1bf1d817f1e06909360154991e124f05d74968ee6285"
+    },
+    {
+      "file": "net/net-lip.png",
+      "subject": "Fisher’s Net",
+      "size": [
+        480,
+        128
+      ],
+      "cell": [
+        160,
+        128
+      ],
+      "anchor": [
+        80,
+        76
+      ],
+      "frames": 3,
+      "columns": 3,
+      "rows": 1,
+      "notes": "Near hem and thin mesh over shins. Open, drawn tight, airborne. Tow from the left hem.",
+      "view": "net-lip",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "23c39b0bb02d4ebc1c2841bbf306e06d373c1e6d40ea458db8ce43f35604a640"
+    },
+    {
+      "file": "net/towline.png",
+      "subject": "Fisher’s Net",
+      "size": [
+        32,
+        8
+      ],
+      "cell": [
+        32,
+        8
+      ],
+      "anchor": [
+        0,
+        4
+      ],
+      "frames": 1,
+      "columns": 1,
+      "rows": 1,
+      "notes": "Repeat along the line from the hero to the net.",
+      "view": "towline",
+      "loop": false,
+      "repeatX": true,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "cbeacb3ae3788a093812565435bb05ecc547ec973086aea6aa8367ec2832a7ce"
+    },
+    {
+      "file": "net/net-32.png",
+      "subject": "Fisher’s Net",
+      "size": [
+        32,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "columns": 1,
+      "rows": 1,
+      "notes": "Inventory icon. Centred at native size.",
+      "view": "Inventory icon",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "46e505918b991098c10ae8aff8b22e117cd18fbeb8dc9102423fb26ed4c686eb"
+    },
+    {
+      "file": "net/net-64.png",
+      "subject": "Fisher’s Net",
+      "size": [
+        64,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "columns": 1,
+      "rows": 1,
+      "notes": "Inventory icon. Centred at native size.",
+      "view": "Inventory icon",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "0eb4a0ae702e00fd3477fa3a4be5d6edcd313e40598c7ebb39a7d8dc9752f846"
+    },
+    {
+      "file": "aitvaras/hook.png",
+      "subject": "Aitvaras",
+      "size": [
+        576,
+        144
+      ],
+      "cell": [
+        144,
+        72
+      ],
+      "anchor": [
+        124,
+        28
+      ],
+      "frames": 8,
+      "columns": 4,
+      "rows": 2,
+      "fps": 16,
+      "notes": "Rightward flame head and streaming tail. Mirror for the return. Trail real acorns behind it separately. Use wheel/embers.png at the dash point.",
+      "view": "hook",
+      "loop": true,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "d9dbe93573bc948fcf49187730786548c3454a216c49dd21b43637191eb26d1b"
+    },
+    {
+      "file": "aitvaras/aitvaras-32.png",
+      "subject": "Aitvaras",
+      "size": [
+        32,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "columns": 1,
+      "rows": 1,
+      "notes": "Inventory icon. Centred at native size.",
+      "view": "Inventory icon",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "69ee96b70712cedc769f46d522ad7bf44d350bb8880e621a43b55acacc13742b"
+    },
+    {
+      "file": "aitvaras/aitvaras-64.png",
+      "subject": "Aitvaras",
+      "size": [
+        64,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "columns": 1,
+      "rows": 1,
+      "notes": "Inventory icon. Centred at native size.",
+      "view": "Inventory icon",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "aa45e19ff2fd3fff86735dde0337740fd18c62ba2b85e8e678b996b9940e84ee"
+    },
+    {
+      "file": "sash/weave.png",
+      "subject": "Laumė’s Sash",
+      "size": [
+        48,
+        14
+      ],
+      "cell": [
+        48,
+        14
+      ],
+      "anchor": [
+        0,
+        7
+      ],
+      "frames": 1,
+      "columns": 1,
+      "rows": 1,
+      "notes": "Eleven visible pixels across. The twelve-pixel lozenge repeats unchanged with a woven selvedge on either side.",
+      "view": "weave",
+      "loop": false,
+      "repeatX": true,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "ad3a1dad47487d88c58295830837774cf77ab07690ee5ac3df877e8383a7d08b"
+    },
+    {
+      "file": "sash/knot.png",
+      "subject": "Laumė’s Sash",
+      "size": [
+        36,
+        36
+      ],
+      "cell": [
+        36,
+        36
+      ],
+      "anchor": [
+        15,
+        12
+      ],
+      "frames": 1,
+      "columns": 1,
+      "rows": 1,
+      "notes": "One small tie on the leading target.",
+      "view": "knot",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "a940b3c4c4773e0a55d73565f1a83149668758b47e2851e38c61af43169da19c"
+    },
+    {
+      "file": "sash/sash-32.png",
+      "subject": "Laumė’s Sash",
+      "size": [
+        32,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "columns": 1,
+      "rows": 1,
+      "notes": "Inventory icon. Centred at native size.",
+      "view": "Inventory icon",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "c8def02dd277702c2da3b1f4ae296bbbcc0b35cc00ca8324f9263345a06d7fac"
+    },
+    {
+      "file": "sash/sash-64.png",
+      "subject": "Laumė’s Sash",
+      "size": [
+        64,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "columns": 1,
+      "rows": 1,
+      "notes": "Inventory icon. Centred at native size.",
+      "view": "Inventory icon",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "65c11572d4d9e881c86e018bd31ddc7851b657103249a6d404e8f69f03e625bd"
+    },
+    {
+      "file": "plough/sprout.png",
+      "subject": "Žemyna’s Plough",
+      "size": [
+        1152,
+        360
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "anchor": [
+        36,
+        56
+      ],
+      "frames": 80,
+      "columns": 16,
+      "rows": 5,
+      "fps": 18,
+      "notes": "Five shapes, one per row. The split in the soil stays at the anchor. Play cells 0 to 7, hold 8 while active, then play 9 to 15 and clear.",
+      "view": "sprout",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "4bbf7648dd306c852aed59e70d82e61af070c7f21298b04a8db8e092e6754766",
+      "framesPerRow": 16,
+      "holdColumn": 8
+    },
+    {
+      "file": "plough/ankle.png",
+      "subject": "Žemyna’s Plough",
+      "size": [
+        1152,
+        72
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "anchor": [
+        36,
+        56
+      ],
+      "frames": 16,
+      "columns": 16,
+      "rows": 1,
+      "fps": 18,
+      "notes": "Two curling stems at boot level. Use the same emergence and release as the shoot, over the target.",
+      "view": "ankle",
+      "loop": false,
+      "transparentFrames": [
+        0,
+        15
+      ],
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "6ab1e2ec6724fc2465a75f833cdaed1c2adb75dfdb6590cd8198e3e3cdfc9cd3",
+      "holdColumn": 8
+    },
+    {
+      "file": "plough/plough-32.png",
+      "subject": "Žemyna’s Plough",
+      "size": [
+        32,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "frames": 1,
+      "columns": 1,
+      "rows": 1,
+      "notes": "Inventory icon. Centred at native size.",
+      "view": "Inventory icon",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "4cb26d9c996775dd231f9d46b958b1dd54dfe8fa2bea22e45e4bf0b23043b0ae"
+    },
+    {
+      "file": "plough/plough-64.png",
+      "subject": "Žemyna’s Plough",
+      "size": [
+        64,
+        64
+      ],
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "columns": 1,
+      "rows": 1,
+      "notes": "Inventory icon. Centred at native size.",
+      "view": "Inventory icon",
+      "loop": false,
+      "status": "PROPOSED",
+      "prompt": null,
+      "sha256": "19bf5cdc0cd16c7bfa7b1fc5702d61560af9a6f84b1588b2dc1e73c25cf08997"
+    }
+  ],
+  "direction": "The director selected these seven visual treatments, including the middle Palisade. Final art approval awaits review in the game.",
+  "handover": "art/concepts/T-002/Seven/README.md",
+  "preview": "art/concepts/T-002/Seven/Seven.mp4",
+  "comparison": "art/concepts/T-002/Seven/Five-revisions.mp4",
+  "media": [
+    {
+      "file": "art/concepts/T-002/Seven/01-Timber-and-rope.png",
+      "sha256": "b563bc786af70d9f6759535426f6d9809ac3a41513f6d2c357590bd24d46817d",
+      "prompt": null,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "art/concepts/T-002/Seven/02-Flame-thread-and-root.png",
+      "sha256": "ed2ad440f454d3b1208fd4637f19c783b15fc631a36d592ce194e2d0067aacab",
+      "prompt": null,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "art/concepts/T-002/Seven/Fallen-Idol.png",
+      "sha256": "2ffb6ff657a7e4b4fa0bff108715520db3210b7f525f3812754953faf9743cbc",
+      "prompt": null,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "art/concepts/T-002/Seven/Five-revisions.mp4",
+      "sha256": "d2c2e5e74e743d5b1ed0335e3681da043f9840235099f45e0cfc736fa07ecbb4",
+      "prompt": null,
+      "size": [
+        1280,
+        720
+      ],
+      "seconds": 20,
+      "frames": 600
+    },
+    {
+      "file": "art/concepts/T-002/Seven/Five-revisions.png",
+      "sha256": "f1d2cd913665e275488f9211fdbc40503162a3f67c551a73e0a03947b9f13857",
+      "prompt": null,
+      "size": [
+        1280,
+        1488
+      ]
+    },
+    {
+      "file": "art/concepts/T-002/Seven/Other-light.png",
+      "sha256": "330a6dca500936ecf326d7a0c4ffa3aa553064a2b1c5d2151073d185725d00cc",
+      "prompt": null,
+      "size": [
+        1280,
+        1488
+      ]
+    },
+    {
+      "file": "art/concepts/T-002/Seven/Palisade.png",
+      "sha256": "9cb81710d70c4f4983d70b0a9654ec276f4e829bf6ab9e517e69e33dffce215d",
+      "prompt": null,
+      "size": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "art/concepts/T-002/Seven/Seven.mp4",
+      "sha256": "685b1c87df82372549e793280640c425b4f53e12e5e2a348529b646f64e913fd",
+      "prompt": null,
+      "size": [
+        1280,
+        720
+      ],
+      "seconds": 28,
+      "frames": 840
+    }
+  ]
+}

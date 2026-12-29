@@ -85,7 +85,7 @@ public sealed partial class Run
         }
         if (wave || impact && Choir && s.Count % 2 == 0)
         {
-            float r = (wave ? range : Far(s, 7.5f * w, true)) + (N("00") && firstWave++ == 0 ? 2 : 0) - (has("slow") ? 2 : 0);
+            float r = (wave ? range : Far(s, Arts["song"].Reach * w, true)) + (N("00") && firstWave++ == 0 ? 2 : 0) - (has("slow") ? 2 : 0);
             double mult = wave ? 1 : .5;
             var at = N("08") ? priorAnswer ?? origin : origin;
             Front(c, at, 0, r, mult * (Is("singer", 0) && k == "song" ? 1.6 : 1));

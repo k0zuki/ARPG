@@ -100,16 +100,20 @@ public record Fronts(double Answer, double Support, int FullTargets, double Loss
 }
 // Blood Price, in percent of the full health. Price is one payment. It takes nothing that would leave the hero with less than Floor.
 public record Debt(double Price, double Floor);
-// How the ranks behave. LungePace: how fast a marshal, a knight or a snake throws himself forward with a blow. BoundSeconds: how long a kaukas is in the air. ShieldTurn is degrees per second, paces are tiles per second, except BannerPace, which multiplies.
+// How the ranks behave. LungePace: how fast a marshal, a knight or a snake throws himself forward with a blow. BoundSeconds: how long a kaukas is in the air. PrayerLeader: the share of a prayer that reaches a marshal or a master. ShieldTurn is degrees per second, paces are tiles per second, except BannerPace, which multiplies.
 public record Habits(int Strikers, int MinutesPerStriker, double ShieldTurn, float BannerRadius, float BannerPace, double BannerStagger, float ChargeFrom, float ChargeTo,
-    double ChargeTell, float ChargePace, double SpentSeconds, int SpentPct, double WallStun, double PrayerStart, double PrayerBroken,
+    double ChargeTell, float ChargePace, double SpentSeconds, int SpentPct, double WallStun, double PrayerStart, double PrayerBroken, double PrayerLeader,
     float BowNear, float BowStand, double BowScout, double BowPatience, float LungePace, double BoundSeconds);
 // Acorns the rake calls start slowly and gain speed, in tiles per second. Those farther away than Edge first hurry there, out of sight.
 public record Rake(double Seconds, float Edge, float From, float Gain, float Top);
 // Every so many seconds a new box appears out of sight, if fewer than Near stand within that distance of the hero. Zero seconds switches it off.
-public record Boxes(double Seconds, int Near, float Within);
-// The marshal who carries the weapons. He returns after Every seconds, never twice at once. Hp and Hit are shares of a marshal's own values and grow with each minute.
-public record Champion(int First, int Every, double Hp, double HpPerMinute, double Hit, double HitPerMinute, float Pace, int Amber, int AmberPerVisit);
+// Prizes: how often each content lies in the bag from which every box is filled.
+public record Boxes(double Seconds, int Near, float Within, Dictionary<string, int> Prizes)
+{
+    public string[] Bag { get; } = [.. Prizes.SelectMany(p => Enumerable.Repeat(p.Key, p.Value))];
+}
+// The marshal who carries the weapons. He returns after Every seconds, never twice at once. Hp and Hit are shares of a marshal's own values on his first visit. Each further visit multiplies them by their growth.
+public record Champion(int First, int Every, double Hp, double HpGrowth, double Hit, double HitGrowth, float Pace, int Amber, int AmberPerVisit);
 public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices, int RedrawPrice, int AmberOneIn, Upgrade[] Training, Heaps Heaps, Rake Rake, Boxes Boxes, Champion Marshal, LongFight Long, Habits Habits, Dark Night, Fright Fear, Fronts Waves, Debt Blood, Ferry Ferry, Tidings News, Hearth Hearth);
 public record Constants(int ArmourK, int MinResistPct, int MaxResistPct, double HitGrace, int LevelHeal, int RestHealPct, int RemedyHP,
     int RemedyAtPct, int[] RemedyLevels, int FirstCost, double CostGrowth, int DayFirePct, int NightSpiritPct, int RainColdLightningPct, int DaySeconds);

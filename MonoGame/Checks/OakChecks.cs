@@ -177,7 +177,7 @@ static class OakChecks
         var priest = c.Spawn(Ranks["livonian.priest"], c.P + way * 9);
         Soldier[] hurt = [c.Spawn(Ranks["livonian.shield"], c.P + way * 8), c.Spawn(Ranks["livonian.levy"], c.P + way * 7), c.Spawn(Ranks["teutonic.levy"], c.P + way * 6)];
         foreach (var e in hurt) { e.Hp = 40; e.Pin = 1000; }
-        Wait(c, 125); Check(hurt[0].Hp > 40 && hurt[1].Hp > 40 && hurt[2].Hp == 40, "a prayer heals everyone of its Order");
+        Wait(c, 125); Check(hurt[0].Hp > 40 && hurt[1].Hp > 40 && hurt[2].Hp == 40, "a prayer heals everyone of its Order"); Check(hurt.Take(2).All(e => e.Hp - 40 >= Round(e.Max * .1)), "a prayer gives a share of the full health");
         priest.Stunned = c.Tick + 10; Wait(c, 2); Check(priest.Pray == 0 && priest.Broken > c.Tick, "a stagger breaks the prayer");
         var d = new Run(1) { WaveIndex = 26 }; var archer = d.Spawn(Ranks["teutonic.bow"], d.P + way * 4);
         Wait(d, 150); Check(Dist(archer.P, d.P) > 6.5f && d.Attacks > 0, "crossbowman takes a place at a distance and shoots");
@@ -650,8 +650,9 @@ static class OakChecks
         }
         Check(ticks is > 75 and < 200, $"a raked acorn takes {ticks} ticks");
         var lord = new Run(2) { WaveIndex = 26 }; var first = lord.Spawn(Ranks["livonian.marshal"], lord.P + Vector2.UnitX * 18, true);
-        lord.Tick = 36000; var later = lord.Spawn(Ranks["livonian.marshal"], lord.P + Vector2.UnitX * 18, true);
-        Check(later.Max > 3 * first.Max && later.Might > first.Might, "the marshal returns stronger");
+        lord.Bearers = 9; var later = lord.Spawn(Ranks["livonian.marshal"], lord.P + Vector2.UnitX * 18, true);
+        Check(later.Max > 4 * first.Max && later.Might > 1.5 * first.Might, "the marshal returns stronger");
+        Check(T.Boxes.Bag.Count(p => p == "rake") / (double)T.Boxes.Bag.Length is >= .1 and <= .15 && T.Boxes.Bag.Length >= 10, "the rake is a rare find");
         var bare = new Run(2) { WaveIndex = 26 }; bare.Caches.Clear();
         for (int i = 0; i < 1800 && bare.Mode != State.Lost; i++)
         {
@@ -685,7 +686,7 @@ static class OakChecks
         Check(h.Legal(), "order-independent support resolution");
         var target = h.Spawn(Ranks["livonian.shield"], h.P + new Vector2(2, 0)); target.Face = Vector2.UnitX; target.Pin = 21;
         Play(h, 20, false, false);
-        Check(target.Hp == 71 && target.Armour == 0 && target.Stunned > 0 && h.Shield == 10, $"post-hit armour break  {target.Hp} HP, {target.Armour} armour, stunned until {target.Stunned}, shield {h.Shield}");
+        Check(target.Hp == target.Max - 71 && target.Armour == 0 && target.Stunned > 0 && h.Shield == 10, $"post-hit armour break  {target.Hp} HP, {target.Armour} armour, stunned until {target.Stunned}, shield {h.Shield}");
         h.Slots[0].Links = ["fracture"];
         Check(!h.Legal(), "missing stagger source");
         var lance = new Run(5); lance.Slots[0].Links = ["bleed"]; Check(lance.Legal(), "a spear draws blood");

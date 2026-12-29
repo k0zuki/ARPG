@@ -78,6 +78,8 @@ public sealed partial class CrossingGame
             Glow(p, (int)(reach * open), Green * .1f); Ring(p, reach * open, Green * .8f, 1, 64, width: 2);
             if (open >= 1) Ring(p, reach * ((s.Tick - e.Pray) % 30 / 30f), Green * .35f, 1, 48);
         }
+        // Whoever is being healed stands in the same green.
+        if (e.Blessed > s.Tick) Glow(p, 20, Green * .35f);
         if (e.Spent > s.Tick) Glow(p, 22, Gold * .3f);
         if (e.D.Faction == "night")
         {

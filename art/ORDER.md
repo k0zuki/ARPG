@@ -1,8 +1,33 @@
 # Art order
 
-**Next: A-008, one sample.** A-007 is complete, and more than complete: the sample, the rest and the new Morė are all here.
+**Next: A-008, the rest of the symbols.** The sample is accepted and merged unchanged.
 
-# A-008 · Symbols for the new tree, sample only
+# A-008 · Symbols for the new tree, the rest
+
+The director saw the sample on 29 December 2026 and said yes to the style, with one change (112). **Draw the 42 symbols below**, exactly in the style of your sample: the same lines, the same two sizes, white on transparent ground.
+
+**Your sample is very good.** The nine symbols are easy to tell apart at 24 pixels, and the lock breaks clearly. Sizes and checksums are as your manifest says, and nothing touches the edge of a cell.
+
+**One to draw again: *Clean Escape*.** An arrow that leaves a box is the share button on a phone. Show the escape itself, for example a heel print that leaves a ring of thorns. Draw it new in the rest, the old one stays as it is in the sample.
+
+| Files, each as `-large` (cells of 128 × 128) and `-small` (24 × 24, drawn again) | Symbols in this order |
+|---|---|
+| `Rest/keystones` | *Inland Sea*, *Everyone Aboard*, *Wrong Choir*, *On One Beat*, *Open Graves*, *The Last Candle*, *Every Man a Hive*, *The Wrong Rod*, *Restless*, *Firm Footing* |
+| `Rest/named` | *Against the Wall*, *A Choir of One*, *An Old Grudge*, *What the Fire Leaves*, *Point Blank* |
+| `Rest/calls` | The call of River, Song, Graves, Hive, Storm. As you proposed: paddle, drum, grave post, honeycomb, arrowhead above the same horn |
+| `Rest/pairs` | *One for Each* of River, Song, Graves, Hive, Storm. The same two links, the end of the upper one differs |
+| `Rest/dash` | *Clean Escape* (new), *Wet Footprints*, *Loud Heels*, *Left Behind*, *Smoke*, *Spark* |
+| `Rest/crossings` | *Splash*, *A Crack in the Beat*, *Sung Loose*, *A Coal Goes Out*, *Any Wound Will Do*, *Dry Shot* |
+| `Rest/smithy` | Armour, protection from all damage, walking speed, lifesteal, experience |
+
+- What each step does stands in the [list of 150](../design/ideas/T-006-all-150-steps.md). Draw what happens, not the name, where the two differ.
+- **The two of a pair of keystones stand close together** on the map and must not be mistaken for each other: *Inland Sea* and *Everyone Aboard*, *Wrong Choir* and *On One Beat*, *Open Graves* and *The Last Candle*, *Every Man a Hive* and *The Wrong Rod*, *Restless* and *Firm Footing*.
+- As in the sample: no circle or frame, and nothing that looks like the signs over the enemies in a fight.
+- **Show it once** in `Rest/preview.png`: all 50 symbols of the tree and the smithy side by side at 24 and at 64 pixels, on the dark ground of the game.
+
+**DELIVER TO:** `art/source/A-008/Rest/`, with its own `manifest.json` that names the `stepIds`, on one `chatgpt/*` branch. Do not change the files of the sample. The background of the grove and the page of the smithy come later.
+
+# A-008 · Symbols for the new tree, sample only (delivered)
 
 The director allowed this drawing on 29 December 2026 (110). **Draw only this sample.** The other symbols come after the director has seen it. The whole plan is in the [order of work](../design/ideas/T-006/order.md), the texts of the steps in the [list of 150](../design/ideas/T-006-all-150-steps.md).
 

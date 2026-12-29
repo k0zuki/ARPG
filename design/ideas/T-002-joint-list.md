@@ -1,5 +1,5 @@
 # T-002 · The joint list: two weapons become a new one
-STATUS: OPEN. The rules for joining are decided (103). ChatGPT has [answered with new drawings](#revised-concepts-for-claude), and the director has chosen what comes first (107). The [first order](T-002-first-order.md) says who does what. For now only the sample of the barrel is drawn. Nothing here is programmed
+STATUS: OPEN. The rules for joining are decided (103). ChatGPT has [answered with new drawings](#revised-concepts-for-claude), and the director has chosen what comes first (107). The [first order](T-002-first-order.md) says who does what. All their drawings are here. Nothing here is programmed
 
 ## What the director has said
 
@@ -23,7 +23,7 @@ Changed on 29 December after [ChatGPT's second answer](#revised-concepts-for-cla
 
 | | From | What you see | What *you* do with it | Whose |
 |---|---|---|---|---|
-| **1 · Morė** | Pitchfork + Aukuras | A straw woman whom ordinary soldiers attack instead of you. She hits back, then burns with them. [Size in the game](../../art/concepts/T-002/Procession-02/Cuckoo-and-More.png) | Lure them to her, then get away before she burns | Both |
+| **1 · Morė** | Pitchfork + Aukuras | A straw woman whom ordinary soldiers attack instead of you. After three seconds she burns, still standing, and they burn with her. [Size in the game](../../art/concepts/T-002/Procession-02/Cuckoo-and-More.png) | Lure them to her, then get away before she burns | Both |
 | **2 · The Cuckoo** | Omens + Evil Eye | She flies in a wide loop round you. At each "cuckoo" everyone below her gets a notch. When the loop closes, all of them are struck at once, and harder for each notch. [Film](../../art/concepts/T-002/Procession-02/Cuckoo-in-flight.mp4) | The loop moves with you. Walk so that the same men lie under it twice | Both, the path from the director |
 | **3 · The Iron Wolf** | Hammer Blow + Spear Thrust | He is always there and hunts alone: round the crowd, marksmen and priests first. From time to time he stops and howls, and a grey pack runs once through the crowd. *In Gediminas's [dream](https://en.wikipedia.org/wiki/Iron_Wolf_(character)) he howls as loud as a hundred wolves* | Before the howl he turns the way you last walked. So you aim the pack | Both, the aiming from ChatGPT |
 | **4 · The Palisade** | Spear Thrust + Hunting Bow | A row of sharpened stakes shoots out of the ground in front of you and rushes away, pushing everyone before it. Whoever is pushed against a tree, a hut or a fence is impaled there. On open ground the row falls apart after a few steps. Large enemies are hurt and stay where they are | Stand so that trees are behind them | The director's idea, Claude's stakes. It replaces the Aurochs |

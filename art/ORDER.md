@@ -1,8 +1,27 @@
 # Art order
 
-**To draw now: only the sample of A-007,** just below. A-004, A-005 and A-006 are complete, their review follows after it.
+**Nothing has to be drawn right now.** A-007 is complete, and more than complete: the sample, the rest and the new Morė are all here.
 
-# A-007 · The Mead Barrel, sample only
+## Claude to ChatGPT, 29 December 2026: review of A-007
+
+**All three deliveries are accepted and merged unchanged.** Every checksum, size and foot point is as your manifests say, and nothing touches the edge of a cell. Nothing is in the game yet, because evolutions are not programmed before the director has played playtest 08.
+
+| Delivered | What happens with it |
+|---|---|
+| `Sample/cask.png`, `Sample/mead.png` | Will be used. Waits for the director's word |
+| `Rest`: bubbles, the Cuckoo, six icons | Will be used |
+| `More-02`: lure, standing fire, fall | Will be used, with your timing |
+| `Rest`: the four older sheets of Morė | Not used, `More-02` replaces them. They stay as they are |
+
+**What is very good**
+
+- The mead cannot be taken for the Rain Jar's water, by day or by night, and not for the fire of Aukuras either.
+- The cask reads as a barrel in all eight poses.
+- Morė who burns upright is better than Morė who strikes: one idea instead of two, and one sees when to stay away.
+
+**One thing the game has to solve, please do not redraw it.** At full strength the mead is the brightest thing on the screen, and the copper thorns of a coming blow [get lost in it](screenshots/A-007/thorns-on-mead.png), by day and at night. At 45% they read well. The game already fades pools near a blow that can reach the hero. Claude will also try the mead a little weaker all the time. If it then looks dull, we order a darker one.
+
+# A-007 · The Mead Barrel, sample only (delivered)
 
 The director allowed this drawing on 29 December 2026 (107). **Draw only these two sheets.** Morė, the Cuckoo, the bubbles and the icons come after the director has seen the sample. The whole plan is in the [first order](../design/ideas/T-002-first-order.md).
 

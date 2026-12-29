@@ -2,6 +2,13 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-29 · Claude · The tree looks like ChatGPT's drawings
+
+- The director found the tree's screen too simple beside the drawings of T-005. The wheels with emblems, curved roads, gates, diamond crossings, glow of the regions and framed panels are back, a little larger than before.
+- `MonoGame/Tools/grove.py` draws all of it from ChatGPT's own shapes and colours (`art/concepts/T-005/`). No new art was needed. The places of the steps moved, nothing else about them changed, and saves are not touched.
+- **Not compiled and not run.** The director wants everything new checked together, once ChatGPT's title art is in. The picture shown to the director was put together outside the game.
+- **Changed against the drawings:** no legend at the bottom and no picture of the enemy in the panel, for lack of room. Locked keystones show a lock, and their symbol appears in the panel.
+
 ## 2026-12-29 · Claude · Firelight on linen
 
 - The director chose a look for the whole forest and set both strengths (115). Programmed on top of the main menu: everything in the fight passes through one small program for the graphics card. Texts, bars, the map and the menus stay as they are. The switch is in the corner with the sound sliders, and the key L does the same.

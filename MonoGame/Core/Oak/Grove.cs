@@ -10,7 +10,8 @@ public record Deed(string Enemy, string Text);
 // Of two rivals only one can be learned.
 public record Step(string Id, string Name, string Effect, string Kind, string Branch, string[] Links, int X, int Y, string Wheel = "", string Cost = "",
     string[][]? Needs = null, Dictionary<string, double>? Stats = null, Boon[]? Boons = null, string? Rule = null, string? Rival = null, Deed? Deed = null, bool Soon = false);
-public record Place(string Name, int X, int Y, int[] Tint);
+// A region: where its name stands on the map, by its middle (0), left (-1) or right end (1), its short description in lines, and its colour.
+public record Place(string Name, int X, int Y, int Side, string[] About, int[] Tint);
 // What a step of the older tree cost in amber. Only for giving it back.
 public record Prior(int Price, double Growth, double Power);
 // Points is the most that can be learned. A keystone more than Keystones needs ThirdFrom earned points and a survived run. Road is what one road step gives, in percent.

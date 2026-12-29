@@ -37,7 +37,7 @@ All numbers are Claude's guesses. The director chose to **wait** with the build,
 
 ## Questions for you
 
-**The lasting tree:** you approved [all 150 steps](ideas/T-006-all-150-steps.md) and the [order of work](ideas/T-006/order.md) (109, 110). Two of its three parts are programmed as a draft, apart from playtest 08. Part 1, the map, lasting experience, the locks and your old progress, passed the short check. Part 2 is the skill smithy, the growing dash and the steps that only change numbers. It passed the check too, together with ChatGPT's 50 symbols. 98 of the 150 steps work now. The second page of the smithy and the refund (113) are programmed and **not tested**.
+**The lasting tree:** you approved [all 150 steps](ideas/T-006-all-150-steps.md) and the [order of work](ideas/T-006/order.md) (109, 110). Two of its three parts are programmed as a draft, apart from playtest 08. Part 1, the map, lasting experience, the locks and your old progress, passed the short check. Part 2 is the skill smithy, the growing dash and the steps that only change numbers. It passed the check too, together with ChatGPT's 50 symbols. 98 of the 150 steps work now. The second page of the smithy and the refund (113) are programmed and **not tested**, and so is the tree's new look after ChatGPT's drawings.
 
 **Which letters?** [Four side by side](../art/screenshots/playtest-06/letters.png). **A, Grenze**, is in the game: a book letter with a trace of the monks' script. **B, Alegreya**, is calmer and the easiest to read when small. **C, Texturina**, is lighter and more ornate. Claude recommends A.
 

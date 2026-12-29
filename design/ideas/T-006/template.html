@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sacred grove planner</title>
+<meta name="claude:search" content="A clickable planner for a game's skill tree with 150 steps in six regions. Pick a step on the round dark map to read its effect and buy the road to it, up to 40 points, or load one of five example builds. Also known as a talent tree or passive tree planner.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Grenze:wght@500;600&display=swap">
+<style>
+:root{--bg:#0d1514;--deep:#121d1b;--ink:#f3e6c6;--soft:#b9c2b2;--line:#6d5638;--gold:#ecc17c;--on:#8cecca;--red:#e88a6c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:17px/1.5 'Alegreya Sans',Candara,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Grenze,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:34px}h2{font-size:30px}h3{font-size:22px;margin:22px 0 6px}
+p{margin:8px 0}button{font:500 16px/1.2 'Alegreya Sans',Candara,sans-serif;min-height:44px;padding:8px 14px;color:var(--ink);background:#22312c;border:1px solid var(--line);border-radius:4px;cursor:pointer}
+button:hover{background:#2f443c}button:disabled{opacity:.45;cursor:default}button.go{background:var(--gold);color:#1a1409;border-color:var(--gold);font-weight:700}
+button[aria-pressed=true]{border-color:var(--on);color:var(--on)}
+:focus-visible{outline:2px solid var(--on);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 370px;min-height:100vh}
+#left{padding:16px}#bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#bar h1{margin-right:auto}
+#zoom{display:flex;gap:6px;overflow-x:auto;padding:10px 2px}#zoom button{flex:none}
+svg{display:block;width:100%;max-height:calc(100vh - 140px);touch-action:manipulation}
+aside{background:var(--deep);border-left:1px solid var(--line);padding:20px}
+#points{font:600 26px Grenze,Georgia,serif;color:var(--on)}
+#info{min-height:270px;padding:14px 0;border-block:1px solid var(--line);margin:12px 0}
+.soft{color:var(--soft)}.red{color:var(--red)}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#builds{display:grid;gap:8px}#builds button{text-align:left}
+#list{padding:32px 16px 60px;max-width:1240px;margin:auto}#cols{columns:340px 3;column-gap:36px}
+#cols section{break-inside:avoid-column}#cols p{break-inside:avoid;margin:5px 0;line-height:1.35}#cols b{color:var(--gold);cursor:pointer}
+input{font:16px 'Alegreya Sans',Candara,sans-serif;min-height:44px;width:min(100%,360px);padding:8px 12px;background:#1a2623;color:var(--ink);border:1px solid var(--line);border-radius:4px;margin:12px 0}
+.n{cursor:pointer}.n:hover .f{stroke:#fff}text{font-family:Grenze,Georgia,serif;pointer-events:none}
+@media(max-width:860px){main{display:block}aside{border:0;border-top:1px solid var(--line)}svg{max-height:none}#info{min-height:0}}
+</style></head><body>
+<main><div id="left"><div id="bar"><h1>Sacred grove</h1><button id="undo">Undo</button><button id="reset">Start over</button></div><div id="zoom"></div><svg id="map" role="group" aria-label="Map of the tree"></svg></div>
+<aside><div id="points" aria-live="polite"></div><div class="soft" id="sum"></div><div id="info" aria-live="polite"></div><h2>Example builds</h2><p class="soft" id="about">The first four routes are ChatGPT’s.</p><div id="builds"></div></aside></main>
+<div id="list"><h2>Every step</h2><p class="soft">Road steps are left out: each gives 2% more damage, attack speed or area, as you choose. All numbers are first guesses.</p><input id="find" type="search" placeholder="Find a word, such as shove" aria-label="Find a step"><div id="cols"></div></div>
+<script>
+{
+const D=/*DATA*/null,$=i=>document.getElementById(i),S={},L={}
+const hue={Song:'#c9a8e0',Forge:'#e89a68',River:'#7cc3e6',Storm:'#e3d27a',Hive:'#eeb052',Graves:'#98c08c'}
+const ring=['River','Forge','Song','Graves','Hive','Storm'],size={gate:21,road:9,dash:13,small:8,named:14,keystone:19,crossing:18}
+const word={gate:'Gate',road:'Road step',dash:'Dash step',small:'Small step',named:'Named step',keystone:'Keystone',crossing:'Crossing'}
+D.steps.forEach(s=>{S[s.id]=s;L[s.id]=[]});D.links.forEach(([a,b])=>{L[a].push(b);L[b].push(a)})
+const rot=(x,y,k)=>{const a=-k*Math.PI/3,c=Math.cos(a),s=Math.sin(a);return[x*c-y*s,x*s+y*c]}
+ring.forEach((r,k)=>{
+ const p=r.toLowerCase()+'.',at=(i,x,y)=>{S[p+i].p=rot(x,y,k)}
+ at('gate',540,0);at('road1',474,0);at('road2',408,0);at('road3',349,0);at('road4',266,97);at('dash',266,-97);at('fork',154,0);at('inner',83,0);at('open',166,-58);at('shut',166,58)
+ D.regions[r].wheels.forEach((w,n)=>{const c=[[468,114],[468,-114],[271,0]][n],R=n==2?53:66,face=[-90,90,0][n];w=w.toLowerCase()
+  ;[['1',36],['2',108],['',180],['3',-108],['4',-36]].forEach(([j,d])=>{const a=(face+d)*Math.PI/180;at(w+j,c[0]+R*Math.cos(a),c[1]+R*Math.sin(a))})})})
+D.steps.filter(s=>s.kind=='crossing').forEach(s=>{const a=-(ring.indexOf(s.region)+.5)*Math.PI/3;s.p=[370*Math.cos(a),370*Math.sin(a)]})
+let gate,own,past=[],pick='forge.open',view='Whole tree'
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+const rich=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b class="red">$1</b>')
+const rival=i=>i.endsWith('.open')?i.replace('.open','.shut'):i.endsWith('.shut')?i.replace('.shut','.open'):null
+const keys=()=>own.filter(i=>S[i].kind=='keystone').length
+function road(to){ // the shortest road from what is learned
+ const from={},q=[gate,...own],seen=new Set(q)
+ for(const a of q)for(const b of L[a])if(!seen.has(b)&&S[b].kind!='gate'&&(b==to||S[b].kind!='keystone')){seen.add(b);from[b]=a;q.push(b)}
+ const r=[];for(let a=to;from[a];a=from[a])r.unshift(a);return r}
+function loose(i){const left=new Set(own.filter(x=>x!=i)),q=[gate];for(const a of q)for(const b of L[a])if(left.delete(b))q.push(b);return left.size}
+function keep(){past.push([gate,[...own]]);if(past.length>60)past.shift()}
+function save(){try{localStorage.setItem('grove-1',JSON.stringify([gate,own]))}catch{}}
+const total=o=>{let t=0;for(let n=1;n<=o;n++)t+=Math.round(65*n**1.68/50)*50;return t}
+function draw(){
+ const has=new Set([gate,...own]),s=S[pick],way=pick==gate||has.has(pick)||s.kind=='gate'?[]:road(pick),plan=new Set(way)
+ let o=''
+ D.links.forEach(([a,b])=>{const A=S[a].p,B=S[b].p,lit=has.has(a)&&has.has(b),dot=(plan.has(a)||has.has(a))&&(plan.has(b)||has.has(b))&&!lit
+  o+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${lit?'#8cecca':dot?'#fff':'#6d5638'}" stroke-width="${lit?5:3}" ${dot?'stroke-dasharray="6 6"':''}/>`})
+ D.steps.forEach(n=>{const[x,y]=n.p,r=size[n.kind],on=has.has(n.id),shut=n.id.endsWith('.shut'),c=hue[n.region]
+  const fill=on?'#8cecca':shut?'#4a211b':n.kind=='gate'?'#2c2416':'#15211f',edge=n.id==pick?'#fff':plan.has(n.id)?'#fff':n.kind=='crossing'?'#ecc17c':c,w=n.id==pick?5:n.kind=='small'||n.kind=='road'?2.5:3.5
+  const sh=n.kind=='crossing'||n.kind=='dash'?`<rect class="f" x="${x-r*.8}" y="${y-r*.8}" width="${r*1.6}" height="${r*1.6}" transform="rotate(45 ${x} ${y})" fill="${fill}" stroke="${edge}" stroke-width="${w}"/>`:`<circle class="f" cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${edge}" stroke-width="${w}"/>`
+  const ic=n.kind=='keystone'?(shut&&!on?`<path d="M${x-6} ${y-1}h12v9h-12zM${x-4} ${y-1}v-4a4 4 0 0 1 8 0v4" fill="none" stroke="#e88a6c" stroke-width="2"/>`:`<path d="M${x} ${y-10}l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="${on?'#15211f':c}"/>`):n.kind=='named'?`<circle cx="${x}" cy="${y}" r="5" fill="${on?'#15211f':c}"/>`:n.kind=='gate'?`<path d="M${x-9} ${y+8}v-9l9-8 9 8v9z" fill="${on?'#15211f':c}"/>`:''
+  o+=`<g class="n" data-i="${n.id}" tabindex="${n.kind=='road'?-1:0}" role="button" aria-label="${esc(n.name)}">${`<circle cx="${x}" cy="${y}" r="${Math.max(r,17)}" fill="transparent"/>`}${sh}${ic}</g>`})
+ ring.forEach((r,k)=>{const p=r.toLowerCase()
+  D.regions[r].wheels.forEach((w,n)=>{const[x,y]=rot(...[[468,114],[468,-114],[271,0]][n],k);o+=`<text x="${x}" y="${y+6}" text-anchor="middle" font-size="18" fill="${hue[r]}">${w}</text>`})
+  const[x,y]=rot(565,0,k),side=k==0?'start':k==3?'end':'middle';o+=`<text x="${x+(k==0?5:k==3?-5:0)}" y="${y+(k==1||k==2?-14:k==4||k==5?32:9)}" text-anchor="${side}" font-size="32" fill="${hue[r]}">${r}</text>`})
+ const m=$('map'),k=ring.indexOf(view);if(k<0)m.setAttribute('viewBox','-680 -590 1360 1180');else{const[x,y]=rot(330,0,k);m.setAttribute('viewBox',`${x-275} ${y-240} 550 480`)}
+ const f=document.activeElement?.dataset?.i;m.innerHTML=o;if(f)m.querySelector(`[data-i="${f}"]`)?.focus()
+ $('points').textContent=own.length+' of 40 points'
+ const roads=own.filter(i=>S[i].kind=='road').length,x=total(own.length)
+ $('sum').textContent=own.length?`${x.toLocaleString('en-US')} lasting experience, ${x<4200?'about '+Math.max(1,Math.round(x/700))+(Math.round(x/700)>1?' runs of five minutes':' run of five minutes'):'about '+Math.round(x/6000)+(Math.round(x/6000)>1?' full runs':' full run')}. ${2*roads}% from road steps.`:'Pick a step to see what it does.'
+ const other=rival(pick),bad=way.length&&own.length+way.length>40?'That needs more than 40 points.':other&&has.has(other)&&!has.has(pick)?`Closed while you have ${S[other].name}.`:s.kind=='keystone'&&!has.has(pick)&&keys()>2?'Three keystones are the most.':s.kind=='keystone'&&!has.has(pick)&&keys()==2&&own.length+way.length<26?'A third keystone needs 25 points first.':''
+ let h=`<h2>${esc(s.name)}</h2><p class="soft">${word[s.kind]} · ${s.region}${s.other?' and '+s.other:''}${s.wheel?' · '+s.wheel+' wheel':''}</p><p>${rich(s.effect)}</p>`
+ if(s.kind!='gate')h+=`<p class="soft">Works with ${s.need?esc(D.needs[s.need]):'any weapon'}.</p>`
+ if(s.deed)h+=`<p class="red">Opens for good when you ${esc(s.deed[0].toLowerCase()+s.deed.slice(1))}.</p>`
+ if(bad)h+=`<p class="red">${esc(bad)}</p>`
+ h+='<div class="row">'
+ if(s.kind=='gate')h+=pick==gate?'':`<button id="act" class="go" ${own.length?'disabled':''}>${own.length?'Start over to change gate':'Begin here'}</button>`
+ else if(has.has(pick))h+=`<button id="act" ${loose(pick)?'disabled':''}>${loose(pick)?'Other steps hang on this':'Give it back'}</button>`
+ else h+=`<button id="act" class="go" ${bad?'disabled':''}>${way.length>1?'Learn the road, '+way.length+' points':'Learn, 1 point'}</button>`
+ $('info').innerHTML=h+'</div>'
+ $('act')?.addEventListener('click',()=>{keep();if(s.kind=='gate')gate=pick;else if(has.has(pick))own=own.filter(i=>i!=pick);else own.push(...way);save();draw()})
+ $('undo').disabled=!past.length
+ $('zoom').innerHTML=['Whole tree',...ring].map(z=>`<button aria-pressed="${z==view}">${z}</button>`).join('')
+}
+$('zoom').onclick=e=>{const b=e.target.closest('button');if(b){view=b.textContent;const x=$('zoom').scrollLeft;draw();$('zoom').scrollLeft=x}}
+$('map').onclick=e=>{const g=e.target.closest('.n');if(g){pick=g.dataset.i;draw()}}
+$('map').onkeydown=e=>{const g=e.target.closest('.n');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();pick=g.dataset.i;draw()}}
+$('undo').onclick=()=>{const p=past.pop();if(p){[gate,own]=p;save();draw()}}
+$('reset').onclick=()=>{keep();own=[];pick=gate;save();draw()}
+$('builds').innerHTML=D.builds.map((b,i)=>`<button data-b="${i}"><b>${esc(b.name)}</b>, ${b.path.length-1} points<br><span class="soft">${esc(b.weapons)}</span></button>`).join('')
+$('builds').onclick=e=>{const t=e.target.closest('button');if(!t)return;const b=D.builds[t.dataset.b];keep();gate=b.path[0];own=b.path.slice(1);pick=own.at(-1);view='Whole tree';$('about').textContent=b.text;save();draw()}
+function list(){const q=$('find').value.trim().toLowerCase()
+ $('cols').innerHTML=['Song','Forge','River','Storm','Hive','Graves'].map(r=>{const a=D.steps.filter(s=>s.region==r&&!['road','gate'].includes(s.kind)&&(s.name+' '+s.effect+' '+(s.wheel||'')).toLowerCase().includes(q));return a.length?`<section><h3 style="color:${hue[r]}">${r}</h3>${a.map(s=>`<p><b data-i="${s.id}" role="button" tabindex="0">${esc(s.name)}</b> ${rich(s.effect)}</p>`).join('')}</section>`:''}).join('')||'<p>No step has that word.</p>'}
+$('find').oninput=list
+$('cols').onclick=e=>{const b=e.target.closest('[data-i]');if(b){pick=b.dataset.i;view=S[pick].region;draw();$('left').scrollIntoView()}}
+$('cols').onkeydown=e=>{if(e.key=='Enter')e.target.click()}
+gate=D.builds[0].path[0];own=D.builds[0].path.slice(1);pick=own.at(-1)
+try{const m=JSON.parse(localStorage.getItem('grove-1'));if(m&&S[m[0]]&&m[1].every(i=>S[i])){[gate,own]=m;pick=own.at(-1)||gate}}catch{}
+list();draw()
+}
+</script></body></html>

@@ -743,7 +743,7 @@ A second page beside the grove, opened with E. It trains the body of all heroes 
 
 The five levels of a line cost 100, 250, 600, 1,500 and 4,000 amber. That is 6,450 for one line and 51,600 for everything, or about 85 runs like the director's first full one, by calculation only. The extra experience counts in the run, not for the points of the tree.
 
-**The second page, your choices** (113), gives more say in what is offered. It strengthens no blow. It is programmed but **not tested**.
+**The second page, your choices** (113), gives more say in what is offered. It strengthens no blow. It is in playtest 08. Its rules and buttons are checked, nobody has played it yet.
 
 | Status | Line | Level 1 | 2 | 3 | Prices |
 |---|---|---|---|---|---|

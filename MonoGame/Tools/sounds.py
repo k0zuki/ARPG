@@ -8,7 +8,8 @@ all the time get three takes, so that they do not repeat like a machine. In soun
 the playing volume that puts a sound at its intended loudness, and "gap" is the shortest time in
 seconds before the same sound may start again.
 
-The older tones (voices, shout, weather) come from Tools/sound.py and are not touched.
+Weather, campfire, singing and the curse are recordings, prepared by Tools/recordings.py. The older tones
+from Tools/sound.py stay for the original 90-second game and are not touched.
 """
 import json
 import wave
@@ -449,6 +450,19 @@ def ferry_bell():
     return room(mix((0, 1, bell(2.4, 392, .45)), (0, .15, click(.02, 1500, 5000)), (.85, .7, bell(2.2, 392, .4))), .45, 2.0)
 
 
+def bolt():
+    """A shot or a heavy blow is coming: a bowstring drawn tight, creaking wood that climbs."""
+    creaks = np.cumsum(np.linspace(.024, .012, 13))
+    return mix(*[(at, .5 + .5 * i / 13, wood(.05, 520 + 34 * i, .008)) for i, at in enumerate(creaks)],
+               (0, .16, air(.3, [900, 2200], .5) * swell(.3, .22)))
+
+
+def crack():
+    """A prayer is broken off: a cord tears and its beads scatter."""
+    return mix((0, 1, click(.03, 1200, 6500, .004)), (0, .45, thump(.12, 300, 150, .025)),
+               (.03, .7, scatter(.42, 12, lambda: wood(.04, rng.uniform(1500, 2700), .006), 1.3)))
+
+
 SOUNDS = {
     # id: (make, loudness, takes, gap)
     "hammer": (hammer, 0, 3, .05), "sweep": (sweep, -2, 3, .05), "spear": (spear, -2, 3, .05),
@@ -467,11 +481,14 @@ SOUNDS = {
     "marshal": (marshal, 3, 1, 2), "orders": (orders, -2, 1, .6), "charge": (charge, 0, 1, .4),
     "spirits-near": (spirits_near, 2, 1, 3), "spirit-strike": (spirit_strike, 4, 2, .12),
     "crossbow": (crossbow, -4, 2, .06), "ferry-bell": (ferry_bell, 1, 1, 2),
+    "bolt": (bolt, -11, 3, .06), "crack": (crack, -5, 2, .06),
     "begin": (begin, 2, 1, 1), "victory": (victory, 2, 1, 1), "defeat": (defeat, 2, 1, 1),
 }
 # Take 1 of these is exactly the version that the director picked on 27 December 2026.
 PICKED = {"spear": "A", "bow": "B", "crossing": "A", "armour-break": "C", "wall-crash": "A", "fall": "C", "box-break": "B",
           "hurt": "C", "dash": "A", "heal": "B", "orders": "C", "charge": "C", "spirit-strike": "A"}
+# The same for the two that were picked on 29 December: where their random numbers begin.
+STARTS = {"bolt": 0, "crack": 8186}
 HAMMER = .50  # playing volume of the hammer. Every other volume follows from its loudness
 
 LOW_HEALTH = .25  # the heartbeat starts below this share of full health
@@ -508,6 +525,8 @@ def build():
         made[name] = []
         for take in range(takes):
             rng = np.random.default_rng(zlib.crc32(f"{name}-{PICKED.get(name, 0) if take == 0 else take}".encode()))
+            if take == 0 and name in STARTS:
+                rng = np.random.Generator(np.random.PCG64(zlib.crc32(name.encode())).advance(STARTS[name]))
             x = finish(make())
             made[name].append(x)
             with wave.open(str(OUT / f"{name}-{take + 1}.wav"), "wb") as f:

@@ -1,0 +1,13 @@
+{
+  "wind": {"takes": 1, "volume": 0.258, "gap": 0},
+  "rain": {"takes": 1, "volume": 1.263, "gap": 0},
+  "embers": {"takes": 1, "volume": 2.791, "gap": 0},
+  "thunder": {"takes": 2, "volume": 0.258, "gap": 1},
+  "roar": {"takes": 1, "volume": 0.151, "gap": 0.1},
+  "v0": {"takes": 1, "volume": 0.409, "gap": 0.05},
+  "v1": {"takes": 1, "volume": 0.416, "gap": 0.05},
+  "v2": {"takes": 1, "volume": 0.352, "gap": 0.05},
+  "v3": {"takes": 1, "volume": 0.417, "gap": 0.05},
+  "v4": {"takes": 1, "volume": 0.28, "gap": 0.05},
+  "v5": {"takes": 1, "volume": 0.36, "gap": 0.05}
+}

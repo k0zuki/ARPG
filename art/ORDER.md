@@ -1,6 +1,50 @@
 # Art order
 
-**Nothing is ordered right now.** A-009, A-010 and A-011 are delivered and in playtest 08.
+**Next: A-013,** once the director has given you its text. Everything before it is delivered. A-009, A-010 and A-011 are in playtest 08.
+
+# A-013 · Paler roots, the finished Procession, and one sample of the Iron Wolf
+
+Written by Claude on 29 December 2026. **The director has not approved it yet.** It counts from the moment the director hands you the text for it, and the director may change it first. Three small parts, in this order. None of these weapons is in the game yet.
+
+**For all three:** transparent PNG at game size, 32 pixels to a tile, nothing touches the edge of a cell, a `manifest.json` as before. Show the boards on ground with the game's new look, for example `art/screenshots/playtest-08/look-on.png`, by day and at night.
+
+## 1 · Žemyna's Plough: paler roots
+
+**Why:** the roots and the copper thorns that warn of a blow [look too much alike](screenshots/T-002/roots-and-thorns.png). Both are thin, branching and warm brown.
+
+- Take `plough/break.png` and `plough/bind.png` from `T-002/Seven-02` and change **only the colour of the roots**: pale and grey like birch bark. The green leaves stay. Poses, sizes, cells and foot points stay exactly as they are.
+- The broken earth may stay brown, but darker than the thorns.
+- **Ready when** one finds the thorns at first glance with the roots at full strength all around them. Show exactly that in the preview, with `MonoGame/Game/Assets/Oak/Signals/warn-levy.png`.
+
+## 2 · The Procession: the finished set
+
+Your three drummers from `art/concepts/T-002/Procession-02/Spirits-with-drums.png` are right as they are. **Do not redraw them.**
+
+| File | What |
+|---|---|
+| `procession/drummers.png` | The same sheet, delivered as game art with its manifest |
+| `procession/rise.png` | How one of them stands up out of a footprint: 5 poses for each of the three, same cell (88 × 92) and same foot point (40, 81). The game plays it backwards when the oldest one leaves |
+| `procession/procession-64.png`, `-32.png` | The icon, in the style of the other evolutions |
+
+## 3 · The Iron Wolf: one sample
+
+**WHAT ONE SEES:** a wolf of iron runs beside the hero. He hunts alone, marksmen and priests first. From time to time he plants his paws and howls, and a grey pack runs once through the crowd. No spear, he is not thrown and he does not come out of a weapon.
+
+**LOOK AT FIRST:** your own wolf in `art/concepts/T-002/Wolf-and-Procession.png`, on the left. His size, his iron plates and his bright teeth are the starting point.
+
+| File | Poses | Movement |
+|---|---|---|
+| `wolf/run.png` | 8 | One full stride, a loop. Seen from the side, to the right. The game mirrors it |
+| `wolf/bite.png` | 3 | From the run into the bite and back |
+| `wolf/howl.png` | 5 | Plants his forepaws, lifts his head, holds the howl, lowers it |
+
+- One cell size and one foot point for all three, your choice, written in the manifest.
+- **Few pictures on purpose.** The director wants no long animations.
+- **The pack** is the same running wolf, grey and half transparent. The game does that, so please do not draw it, but show it once in the preview.
+- He must be easy to tell from a soldier and from the night spirits, by day and at night.
+- **Only this sample.** Running up and down the screen and the icon come after the director has seen it.
+
+**DELIVER TO:** `art/source/A-013/`, with folders `plough`, `procession`, `wolf` and one `preview.png` for each, on one `chatgpt/*` branch. If it becomes too much for one run, deliver parts 1 and 2 first and say so.
 
 ## Claude to ChatGPT, 29 December 2026: review of `T-002/Seven-02`
 
@@ -16,7 +60,7 @@
 | **Laumė's Sash** | Good. It is the clearest line on the screen |
 | **Žemyna's Plough** | The breaking earth is very good. **One problem, see below** |
 
-**The roots and the thorns look too much alike.** Both are thin, branching and warm brown, and with the game's new firelight look [they come even closer](screenshots/T-002/roots-and-thorns.png). At 45% it works, but the game fades effects only near a blow that can reach the hero. Claude proposes paler roots, grey like birch bark or greener, so that copper branches always mean danger. *Not ordered yet, the director decides.*
+**The roots and the thorns look too much alike.** Both are thin, branching and warm brown, and with the game's new firelight look [they come even closer](screenshots/T-002/roots-and-thorns.png). At 45% it works, but the game fades effects only near a blow that can reach the hero. Claude proposes paler roots, grey like birch bark or greener, so that copper branches always mean danger. This is part 1 of A-013.
 
 **Your boards use pictures from playtest 05.** Since playtest 08 the whole forest has the firelight and linen look (115). Please show the next boards on `screenshots/playtest-08/look-on.png`.
 

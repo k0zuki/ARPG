@@ -1,6 +1,6 @@
 # Art order
 
-**Next: A-009, the title page.** A-008 is complete and on `main`.
+**Next: A-009, the title page.** After it a small one: A-010, the forest map. A-008 is complete.
 
 # A-009 · The title page and the menu
 
@@ -30,6 +30,41 @@ The director asked on 29 December 2026 for a real main menu and allowed pictures
 - **Not like this:** a poster with a logo, golden fantasy frames, a heroic knight. The knight is miserable, and the duck is at home.
 
 **DELIVER TO:** `art/source/A-009/`, with a `manifest.json` as before, on one `chatgpt/*` branch. Show it once in `preview.png`, 1280 × 720: all layers together with the lettering, and beside the menu one panel, one chosen panel and two buttons. If something has to wait, the title page (1 to 5) comes first.
+
+# A-010 · The forest map
+
+**A small order of its own. A-009, the title page, comes first and does not wait for this one.** The director asked on 29 December 2026 for a nicer map: "current one is fine, but could look nicer by now". What the map shows and how it works stays the same.
+
+**FOR:** the map that opens in the lower right corner while the player holds Tab. The fight goes on behind it, so it is read in half a second.
+
+**LOOK AT FIRST:** [the map today](guides/A-010/today.png), [the places with their names](guides/A-010/places.png), three times as large, and [the whole forest as you painted it](guides/A-010/forest.jpg).
+
+**WHAT ONE SEES:** a piece of birch bark, on which somebody who knows the forest has scratched and inked the river, the woods, the roads and seven places.
+
+| File | Size | What |
+|---|---|---|
+| `map.png` | 430 × 290, opaque | The map itself, exactly in the shape of [this picture](guides/A-010/shape-430x290.png). The game puts the marks on it, so nothing may be moved, not even for a better picture |
+| `sheet.png` | 464 × 350, transparent outside | The bark around it. The map lies on it from point 17, 43. Above it, from 17, 9 to 447, 35, a calm strip for one line of small text by the game |
+| `marks.png` | 6 cells of 16 × 16 in one row, transparent | The hero, a soldier, a box, the marshal, a weapon on the ground, the ferryman. The middle of the cell is the place |
+
+**The places in `map.png`,** in points from its upper left corner:
+
+| Place | At | Draw |
+|---|---|---|
+| Split Oak | 216, 147 | The split tree, the largest sign on the map |
+| Burnt Cottage | 100, 81 | A roof with a hole |
+| Alder Ford | 59, 158 | Stones across the river. The ferryman lands here, at 68, 154 |
+| Fallen Idol | 132, 227 | The idol, lying down |
+| Watch Platform | 313, 68 | The tower |
+| Abandoned Cart | 382, 149 | The cart |
+| Burial Mound | 319, 225 | The mound with its stones |
+
+- **Where one can walk must be clear at a glance:** open ground light, woods dark with a clear edge, deep water dark blue. The ford and the bridge differ from the deep water. The roads are fine lines and may follow the painted forest.
+- **The marks are stronger than the map.** In a late fight more than a hundred soldiers stand on it. So the map is quiet and middling dark, with little contrast inside the open ground.
+- **The size of the marks:** a soldier 5 points and a box 4, because there are many. The hero 11 and the brightest of all. The marshal, a weapon and the ferryman 11, and nobody may mistake one for another by its shape alone. The colours of today stay: hero pale, soldiers red, boxes sand, marshal gold, weapon green, ferryman orange.
+- **No text, no compass, no monsters at the edge.** It is not a treasure map.
+
+**DELIVER TO:** `art/source/A-010/`, with a `manifest.json` as before, on one `chatgpt/*` branch. Show it once in `preview.png`, 1280 × 720: the map in the lower right corner over a night fight, with eighty soldiers, twenty boxes and one of each other mark.
 
 # A-008 · Symbols for the new tree, the rest
 

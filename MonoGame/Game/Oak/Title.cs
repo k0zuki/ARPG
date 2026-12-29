@@ -16,6 +16,8 @@ public sealed partial class CrossingGame
         public int Effects { get; set; } = 100;
         public bool Flashes { get; set; } = true;
         public bool Fullscreen { get; set; }
+        // The look that lies over the whole picture: firelight and woven linen.
+        public bool Look { get; set; } = true;
     }
     static readonly string settingsFile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "VelnioNesti", "settings.json");
     Settings settings = new();
@@ -48,8 +50,10 @@ public sealed partial class CrossingGame
     static float Loudness(int slider) => slider * slider / 10000f;
     void ApplyVolume() { audio.Gain = Loudness(settings.Effects); if (music != null) music.Gain = Loudness(settings.Music); }
 
-    // The corner with the two sliders. The title page and the pause show it at the same place.
-    static readonly Rectangle SoundCorner = new(990, 606, 250, 84);
+    void SwitchLook() { settings.Look = !settings.Look; KeepSettings(); }
+
+    // The corner with the two sliders, and the switch of the look below them. The title page and the pause show it at the same place.
+    static readonly Rectangle SoundCorner = new(990, 574, 250, 116), LookRow = new(1000, 656, 230, 28);
     const int RailLeft = 1072, RailLength = 118;
     static int RailY(int j) => SoundCorner.Y + 26 + j * 32;
     static Rectangle Rail(int j) => new(RailLeft - 12, RailY(j) - 14, RailLength + 24, 28);
@@ -69,6 +73,7 @@ public sealed partial class CrossingGame
     bool SoundInput(bool held, bool click)
     {
         if (click) for (int j = 0; j < 2; j++) if (Rail(j).Contains(pointerX, pointerY)) { grip = j; if (muted && audio.Enabled) muted = false; }
+        if (click && LookRow.Contains(pointerX, pointerY)) SwitchLook();
         if (grip < 0) return click && SoundCorner.Contains(pointerX, pointerY);
         if (held) SetVolume(grip, (int)MathF.Round((pointerX - RailLeft) * 20f / RailLength) * 5);
         else { LetGo(grip); grip = -1; }
@@ -87,6 +92,10 @@ public sealed partial class CrossingGame
             else { Diamond(new(at, y), 5, muted ? Fog : Gold, 5); Diamond(new(at, y), 9, hot ? Paper : muted ? Fog : Gold, 1); }
             Text(muted ? "off" : Volume(j).ToString(), r.Right - 13, y, 0, Fog, 2);
         }
+        bool over = focus == 2 || LookRow.Contains(pointerX, pointerY); int row = LookRow.Center.Y;
+        Text("Firelight look", r.X + 16, row, 0, over ? Paper : Sand); Text("L", RailLeft + 44, row, 0, Fog, 1);
+        Diamond(new(r.Right - 52, row), 7, over ? Paper : settings.Look ? Gold : Bronze, 1); if (settings.Look) Diamond(new(r.Right - 52, row), 4, Gold, 4);
+        Text(settings.Look ? "on" : "off", r.Right - 13, row, 0, settings.Look ? Gold : Fog, 2);
     }
 
     // The title page comes before the heroes. Whatever is opened from it leads back to it.
@@ -102,6 +111,7 @@ public sealed partial class CrossingGame
         3 => FormattableString.Invariant($"{memory.Amber:N0} amber to spend"),
         4 => "Every enemy, weapon and support",
         5 => "The ferry waits",
+        8 => "Firelight and woven linen over the whole game",
         _ => "Left and right change the loudness"
     };
     void Enter(int j)
@@ -119,9 +129,10 @@ public sealed partial class CrossingGame
     }
     void TitleInput(int vert, int delta, bool ok, bool back, bool click, Func<Keys, bool> tap)
     {
-        // The two sliders follow the list, so that keys and a gamepad reach them too.
-        int places = Entries.Length + 2; entry = Cycle(entry + vert, places);
-        if (entry >= Entries.Length) Nudge(entry - Entries.Length, delta);
+        // The two sliders and the switch follow the list, so that keys and a gamepad reach them too.
+        int places = Entries.Length + 3; entry = Cycle(entry + vert, places);
+        if (entry == places - 1) { if (delta != 0 || ok) SwitchLook(); }
+        else if (entry >= Entries.Length) Nudge(entry - Entries.Length, delta);
         bool moved = pointerX != hoverX || pointerY != hoverY; hoverX = pointerX; hoverY = pointerY;
         for (int j = 0; j < Entries.Length; j++) if (EntryRow(j).Contains(pointerX, pointerY))
             {

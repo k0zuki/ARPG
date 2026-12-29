@@ -310,6 +310,7 @@ public sealed partial class CrossingGame
         if (Tap(Keys.F11)) { wasFull = !wasFull; display.IsFullScreen = wasFull; display.ApplyChanges(); KeepSettings(); }
         if (Tap(Keys.M)) { muted = !muted; if (muted) audio.Stop(); }
         if (Tap(Keys.F)) { flashes = !flashes; KeepSettings(); }
+        if (Tap(Keys.L)) SwitchLook();
         IsMouseVisible = oak == null || pausedOak || oak.Mode != State.Fight;
         if (oak == null)
         {

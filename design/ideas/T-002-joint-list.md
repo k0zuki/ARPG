@@ -1,5 +1,5 @@
 # T-002 · The joint list: two weapons become a new one
-STATUS: OPEN. The rules for joining are decided (103). ChatGPT has [answered with new drawings](#revised-concepts-for-claude), and the director has chosen what comes first (107). The [first order](T-002-first-order.md) waits for the director's yes. Nothing here is programmed
+STATUS: OPEN. The rules for joining are decided (103). ChatGPT has [answered with new drawings](#revised-concepts-for-claude), and the director has chosen what comes first (107). The [first order](T-002-first-order.md) says who does what. For now only the sample of the barrel is drawn. Nothing here is programmed
 
 ## What the director has said
 

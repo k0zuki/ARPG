@@ -2,6 +2,14 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-29 · Claude · The main menu
+
+- The director asked for a main menu, two sound sliders and better pages after it (114). Programmed on top of the new tree, as a draft: a title page with a list, sliders for music and effects there and in the pause, a hero page that also shows patron, mastery and the three run lengths, a pause with buttons that asks once more before a run ends, and two more buttons after a fight.
+- **New file on the player's computer:** `settings.json`, with loudness, lightning flashes and fullscreen. The saved progress is not touched.
+- **Order [A-009](../art/ORDER.md)** went to ChatGPT: the title painting in layers, the lettering, a picture for a victory, and frames. The game already looks for these files and uses plain stand-ins until they come. Only the duck needs a few lines more, because its place comes with the drawing.
+- **Not checked:** it has never been compiled or run.
+- **Guesses:** the order of the list, the painting of the old crossing as the title picture, both sliders at 100 as the loudness of today, a victory text in which the boatman counts one passenger too many, and that Escape now leads from the heroes to the title page.
+
 ## 2026-12-29 · Claude · The new tree, part 2
 
 - The director: "Go on with part 2" (111). Programmed on top of part 1, in the same draft: the skill smithy with its eight lines and its own page, the dash that grows with six steps, and 32 steps that change a number. 98 of the 150 steps work now.

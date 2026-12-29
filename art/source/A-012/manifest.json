@@ -1,0 +1,49 @@
+{
+  "order": "A-012",
+  "status": "PROPOSED",
+  "base": "f428822aa6bba1b6fd5d519e96863b9d9103118e",
+  "orderCommit": "02e160f72ce92e4451eab69a6d599cc57429628d",
+  "screen": [1280, 720],
+  "layout": "8-bit RGBA PNG with straight alpha. Item paths are relative to the manifest. The order and pointer drawing code are at orderCommit. Captures are from Playtest 08 on the base commit.",
+  "references": ["art/ORDER.md", "MonoGame/Game/Oak/Pointer.cs", "art/screenshots/playtest-08/heroes.png", "art/screenshots/playtest-08/map.png", "MonoGame/Tools/Fonts"],
+  "handoff": [
+    "Use the square cells from left to right. Measure the hotspot from the top left of each cell. The artwork already includes the press motion, so keep the same origin and scale in all states.",
+    "Display a full cell at 40 px for 1280 × 720, 60 px for 1920 × 1080 and 80 px for 2560 × 1440."
+  ],
+  "items": [
+    {
+      "file": "Pointer/arrow.png",
+      "subject": "Saulė · The sun pin",
+      "view": "Carved bone point with a sun clasp",
+      "status": "PROPOSED",
+      "size": [384, 128],
+      "cell": [128, 128],
+      "columns": 3,
+      "rows": 1,
+      "anchor": [8, 8],
+      "hotspot": [8, 8],
+      "columnNames": ["At rest", "Clickable", "Button held"],
+      "frames": 3,
+      "framesPerRow": 3,
+      "loop": false,
+      "opaque": false,
+      "method": "Original paths drawn in code at eight times size. Averaged coverage within each pixel and stored unassociated colour and alpha.",
+      "prompt": null,
+      "notes": "The pale point has a closed dark edge. On hover the stud opens into an eight-point sun and the point turns amber. Holding the button contracts the active shape to 86% around the unchanged tip. No glow or shadow.",
+      "sha256": "75e67f26bd046ff81e57a09a1969aa046165606445a2d5a681cfb816f7cb6c63"
+    }
+  ],
+  "board": {
+    "file": "preview.png",
+    "subject": "Saulė at game size",
+    "view": "Identical placements for all three states on the hero page, amber button, birch bark map and night fight",
+    "size": [1280, 720],
+    "status": "PROPOSED",
+    "opaque": true,
+    "displayCell": [40, 40],
+    "method": "Static comparison composed in code using the exported pointer sheet over native Playtest 08 crops. Labels use Grenze and Alegreya Sans.",
+    "prompt": null,
+    "notes": "Review all four rows at 1×. The columns illustrate the three states at a common position regardless of what is clickable. Input and timing still need an in-game check.",
+    "sha256": "a85c55e109ccc2e0f1dcd9d1bcffcd7fa838e225b1c484c0660a5eaa74d82965"
+  }
+}

@@ -1,5 +1,5 @@
 # T-006 · Order of work for the new tree
-STATUS: OPEN. The director approved the 150 steps (109) and this order (110) on 29 December 2026. **Part 1 is programmed and checked, part 2 is programmed and not tested.** ChatGPT's sample is accepted, the other symbols are [ordered](../../../art/ORDER.md)
+STATUS: OPEN. The director approved the 150 steps (109) and this order (110) on 29 December 2026. **Parts 1 and 2 are programmed and checked, not played.** ChatGPT's 50 symbols are in the draft
 
 ## The parts
 

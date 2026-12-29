@@ -47,7 +47,7 @@ static class OakChecks
         Roads();
         Conditions();
         Dashes();
-        Training();
+        Lessons();
         Newcomers();
         Bargains();
         Fires();
@@ -377,7 +377,7 @@ static class OakChecks
         Console.WriteLine("PASS  six steps of the dash");
     }
     // The skill smithy: prices, and every line reaches the hero, but not the build trials.
-    static void Training()
+    static void Lessons()
     {
         var book = Smithy.Book; int top = Smithy.Top; var none = new Dictionary<string, int>(); var all = book.Lines.ToDictionary(l => l.Id, _ => top);
         Check(book.Lines.Length == 8 && book.Prices.Zip(book.Prices.Skip(1), (a, b) => b >= 2 * a).All(x => x), "each level costs at least twice as much as the last");

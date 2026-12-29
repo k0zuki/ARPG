@@ -120,6 +120,16 @@ public sealed partial class CrossingGame
     {
         for (int y = -r; y <= r; y++) { int w = (int)MathF.Sqrt(r * r - y * y); Box((int)p.X - w, (int)p.Y + y, 2 * w + 1, 1, color); }
     }
+    // The symbols of the grove and the smithy lie side by side in two sheets, 24 pixels for the map and the rows, 64 for the panel. Written by Tools/symbols.py.
+    record SymbolBook(string[] Ids);
+    string[] symbols = [];
+    // False if there is no such picture. Then the plain shapes stand in for it.
+    bool Symbol(string id, int x, int y, Color tint, bool large = false)
+    {
+        int at = Array.IndexOf(symbols, id), size = large ? 64 : 24;
+        if (at < 0 || Sheet(large ? "Symbols/large" : "Symbols/small") is not { } sheet) return false;
+        batch.Draw(sheet, new Rectangle(x - size / 2, y - size / 2, size, size), new Rectangle(at * size, 0, size, size), tint); return true;
+    }
     void SmithyScreen()
     {
         var lines = Smithy.Book.Lines; int top = Smithy.Top; string amber = FormattableString.Invariant($"{memory.Amber:N0} amber");
@@ -134,10 +144,11 @@ public sealed partial class CrossingGame
             Panel(r, on);
             if (!on && r.Contains(pointerX, pointerY)) Border(r, Sand);
             Text((i + 1).ToString(), r.X + 20, r.Center.Y + 5, 0, on ? Gold : Fog);
-            Text(l.Name, r.X + 46, r.Center.Y + 6, 2, Paper);
+            Symbol("smithy." + l.Id, r.X + 50, r.Center.Y, on ? Gold : Sand);
+            Text(l.Name, r.X + 72, r.Center.Y + 6, 2, Paper);
             for (int j = 0; j < top; j++)
             {
-                Vec at = new(r.X + 218 + j * 27, r.Center.Y); bool own = j < level;
+                Vec at = new(r.X + 230 + j * 27, r.Center.Y); bool own = j < level;
                 Diamond(at, 9, own ? Green : j == level && on ? Gold : Bronze, 2); if (own) Diamond(at, 4, Green, 4);
             }
             Text(level == 0 ? "No training yet" : l.Says(level), r.X + 366, r.Center.Y + 5, 0, level == 0 ? Fog : Green);
@@ -147,7 +158,7 @@ public sealed partial class CrossingGame
         var line = lines[craft]; int have = Smithy.Level(memory.Smithy, line.Id), cost = Smithy.Price(memory.Smithy, line.Id), left = memory.Amber - cost;
         Panel(new(850, 112, 378, 552));
         Label($"Level {have} of {top}", 874, 146, Gold);
-        Text(line.Name, 874, 181, 3, Paper);
+        Text(line.Name, 874, 181, 3, Paper); Symbol("smithy." + line.Id, 1172, 159, Gold, true);
         Rule(875, 203, 325);
         Label("Now", 874, 240, Fog);
         Wrap(have == 0 ? "No training yet" : line.Says(have), 874, 265, 330, 1, Sand, 22);
@@ -203,20 +214,25 @@ public sealed partial class CrossingGame
                 continue;
             }
             var color = own ? Green : road.Contains(a.Id) ? Gold : Tint(a.Branch) * (closed ? .35f : a.Kind is "Small" or "Road" ? .7f : 1);
-            Disc(at, r, own ? new Color(45, 76, 58) : open ? Ink : new Color(58, 28, 24));
-            if (a.Kind is "Dash" or "Crossing") Diamond(at, r + 2, color, 2);
+            // A learned symbol is dark on green, all others have the colour of their region.
+            bool drawn = symbols.Contains(a.Id);
+            Disc(at, r, own ? drawn ? Green : new Color(45, 76, 58) : open ? Ink : new Color(58, 28, 24));
+            if (drawn) { Ring(at, r, color, 1, 28, width: a.Kind == "Keystone" ? 3 : 1); Symbol(a.Id, a.X, a.Y, own ? Ink : color); }
+            else if (a.Kind is "Dash" or "Crossing") Diamond(at, r + 2, color, 2);
             else Ring(at, r, color, 1, a.Kind is "Small" or "Road" ? 12 : 24, width: 2);
             if (a.Kind == "Road" && own) Diamond(at, 2, color, 2);
-            if (a.Kind == "Named") Diamond(at, 3, color, 2);
-            if (a.Kind == "Keystone" && open) { Ring(at, r - 4, color * .8f, 1, 20); Diamond(at, 4, color, 2); }
-            // A plain lock, until the drawn one comes.
-            if (!open) { Box(a.X - 4, a.Y - 1, 9, 7, Warn); Ring(new(a.X, a.Y - 2), 4, Warn, 1, 12, width: 1); }
+            if (!drawn && a.Kind == "Named") Diamond(at, 3, color, 2);
+            if (!drawn && a.Kind == "Keystone" && open) { Ring(at, r - 4, color * .8f, 1, 20); Diamond(at, 4, color, 2); }
+            if (!open && drawn && Sheet("Symbols/lock") is { } bolt) { Disc(at + new Vec(13, 11), 9, Ink); batch.Draw(bolt, new Rectangle(a.X + 1, a.Y - 1, 24, 24), Warn); }
+            else if (!open) { Box(a.X - 4, a.Y - 1, 9, 7, Warn); Ring(new(a.X, a.Y - 2), 4, Warn, 1, 12, width: 1); }
             if (focus) Ring(at, r + 4, Paper, 1, 28, width: 2);
         }
         Panel(new(850, 100, 378, 336));
         string kind = n.Kind switch { "Road" => "Road step", "Dash" => "Dash step", "Small" => "Small step", "Named" => "Named step", _ => n.Kind };
-        Label(n.Branch + (n.Wheel == "" ? "" : "   /   " + n.Wheel) + "   /   " + kind, 874, 131, Gold);
-        Text(n.Name, 874, 164, Width(n.Name, 3) > 325 ? 2 : 3, Paper);
+        // A step with a symbol shows it large, and its words move aside.
+        bool pictured = Symbol(n.Id, 901, 146, Own(n.Id) ? Green : Gold, true); int left = pictured ? 946 : 874, wide = pictured ? 268 : 325;
+        Label(n.Branch + (n.Wheel == "" ? "" : "   /   " + n.Wheel) + (pictured && n.Kind == "Named" ? "" : "   /   " + kind), left, 131, Gold);
+        Text(n.Name, left, 164, Width(n.Name, 3) <= wide ? 3 : Width(n.Name, 2) <= wide ? 2 : 1, Paper);
         Rule(875, 184, 325);
         int y = Wrap(n.Effect, 874, 212, 330, 1, Sand, 22);
         if (n.Cost != "") y = Wrap("Price: " + n.Cost, 874, y, 330, 1, Warn, 22);

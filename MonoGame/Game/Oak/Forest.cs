@@ -60,7 +60,7 @@ public sealed partial class CrossingGame
         portraitFiles = Directory.GetFiles(Asset("Oak"), "??-*.png").OrderBy(f => f).Select(f => Path.GetFileNameWithoutExtension(f)).ToArray();
         foreach (var k in new[] { "seals", "alder", "timber", "undergrowth", "effects-0" }) Picture(k);
         // Read now, so that no enemy makes the fight stutter when he first appears.
-        foreach (var folder in new[] { "Figures", "Signals", "Icons", "Patrons", "Finds", "Effects", "Map", "Moments", "Title", "Frames", "Symbols" }) if (Directory.Exists(Asset("Oak/" + folder)))
+        foreach (var folder in new[] { "Figures", "Signals", "Icons", "Patrons", "Finds", "Effects", "Map", "Moments", "Title", "Frames", "Symbols", "Chart" }) if (Directory.Exists(Asset("Oak/" + folder)))
             foreach (var f in Directory.GetFiles(Asset("Oak/" + folder), "*.png")) Picture(folder + "/" + Path.GetFileNameWithoutExtension(f));
         mapTexture = new(GraphicsDevice, Map.Width, Map.Height);
         mapTexture.SetData(Map.Tiles.SelectMany(row => row.Select(c => c switch

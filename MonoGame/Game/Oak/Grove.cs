@@ -125,10 +125,10 @@ public sealed partial class CrossingGame
         var god = Plan.Blessings[memory.Patron];
         Carved(MasteryCard); Carved(PatronCard);
         Label("H    " + (spec?.Name ?? "No mastery"), 868, 469, Gold);
-        Text(Chosen.Name, 868, 487, 0, Fog);
-        Label("G    Patron    /    " + god.Name, 868, 573, Gold);
-        Wrap(points > 0 ? spec?.Effect ?? "Cycle this hero’s three masteries. Each comes at a cost." : "Earn a first point for the grove to unlock masteries.", 868, 507, 345, 0, Paper, 18);
-        Wrap(god.Effect, 868, 594, 345, 0, Paper, 17);
+        Text(Chosen.Name, 868, 486, 0, Fog);
+        Label("G    Patron    /    " + god.Name, 868, 580, Gold);
+        Wrap(points > 0 ? spec?.Effect ?? "Cycle this hero’s three masteries. Each comes at a cost." : "Earn a first point for the grove to unlock masteries.", 868, 506, 345, 0, Paper, 17);
+        Wrap(god.Effect, 868, 601, 345, 0, Paper, 17);
         Text("Arrows   Inspect    ·    Enter   Learn or give back    ·    X   Clear", 1228, 700, 0, Fog, 2);
     }
     // The same web in plain lines, if the pictures of the grove are missing.

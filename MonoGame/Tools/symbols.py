@@ -1,24 +1,24 @@
-"""Bring ChatGPT's symbols for the grove and the skill smithy into the game folder (order A-008).
+"""Bring ChatGPT's symbols for the grove and the skill smithy into the game folder (orders A-008 and A-011).
 Run from the MonoGame folder with Pillow installed: python Tools/symbols.py
 The originals are never changed. Every file it writes can be made again."""
 from PIL import Image
 from pathlib import Path
 import json
 
-source, out = Path('../art/source/A-008'), Path('Game/Assets/Oak/Symbols')
+source, choices, out = Path('../art/source/A-008'), Path('../art/source/A-011'), Path('Game/Assets/Oak/Symbols')
 out.mkdir(parents=True, exist_ok=True)
 # The lines of the smithy, by the names of their pictures. The manifest of the sample gives them no names, so they stand here in its order.
 trades = {'smithy.armour': 'armour', 'smithy.protection': 'ward', 'smithy.walking-speed': 'walk', 'smithy.lifesteal': 'sap', 'smithy.experience': 'wisdom'}
 sample = {'Sample/smithy-large.png': ['health', 'dash', 'reach']}
 
 large, small = {}, {}
-for folder in ('.', 'Rest'):   # The rest comes last, because it redraws Clean Escape.
-    for item in json.loads((source / folder / 'manifest.json').read_text())['items']:
+for folder in (source, source / 'Rest', choices):   # The rest comes after the sample, because it redraws Clean Escape.
+    for item in json.loads((folder / 'manifest.json').read_text())['items']:
         file = item['file']
         if not file.endswith('-large.png'): continue
-        ids = item.get('stepIds') or ['smithy.' + trades[k] for k in item.get('traitIds', [])] or ['smithy.' + k for k in sample[file]]
+        ids = item.get('stepIds') or ['smithy.' + trades.get(k, k.removeprefix('smithy.')) for k in item.get('traitIds', [])] or ['smithy.' + k for k in sample[file]]
         for size, cells in ((128, large), (24, small)):
-            strip = Image.open(source / folder / (file if size == 128 else file.replace('-large', '-small'))).convert('RGBA')
+            strip = Image.open(folder / (file if size == 128 else file.replace('-large', '-small'))).convert('RGBA')
             assert strip.size == (size * len(ids), size), file
             for i, key in enumerate(ids): cells[key] = strip.crop((i * size, 0, (i + 1) * size, size))
 

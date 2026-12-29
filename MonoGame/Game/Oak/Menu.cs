@@ -56,16 +56,16 @@ public sealed partial class CrossingGame
             string[] values = [a.Walk + "%", a.Speed + "%", a.Area + "%", $"{a.Reach:0.0} tiles"];
             for (int i = 0; i < 4; i++) { Text(values[i], 56 + i * 142, 350, 2, Paper); Text(stats[i], 56 + i * 142, 371, 0, Fog); }
             // What the hero takes along: a patron for everybody, and a mastery of his own.
-            var god = Plan.Blessings[memory.Patron]; var face = new Rectangle(PactCard.X + 13, PactCard.Y + 13, 64, 64);
+            var god = Plan.Blessings[memory.Patron]; var face = new Rectangle(PactCard.X + 13, PactCard.Y + 16, 64, 64);
             Panel(PactCard); if (PactCard.Contains(pointerX, pointerY)) Border(PactCard, Sand);
             if (memory.Patron > 0 && Sheet("Patrons/" + god.Id + "-card") is { } card) batch.Draw(card, face, Color.White);
             else for (int j = 6; j <= 22; j += 8) Diamond(new(face.Center.X, face.Center.Y), j, Bronze, 2);
-            Label("G   Patron", PactCard.X + 94, PactCard.Y + 32, Gold); Text(god.Name, PactCard.X + 94, PactCard.Y + 59, 2, Paper);
+            Label("G   Patron", PactCard.X + 94, PactCard.Y + 35, Gold); Text(god.Name, PactCard.X + 94, PactCard.Y + 62, 2, Paper);
             int own = memory.Spec[pick]; var mastery = own < 0 ? null : person.Masteries[own];
             Panel(MasteryPick); if (Points > 0 && MasteryPick.Contains(pointerX, pointerY)) Border(MasteryPick, Sand);
             Label("H   Mastery" + (own < 0 ? "" : $"   /   {own + 1} of {person.Masteries.Length}"), MasteryPick.X + 16, MasteryPick.Y + 18, Gold);
-            Text(mastery?.Name ?? "No mastery", MasteryPick.X + 16, MasteryPick.Y + 42, 2, Points > 0 ? Paper : Fog);
-            Wrap(mastery?.Effect ?? (Points > 0 ? $"Press H to look through the {person.Masteries.Length}. Each comes at a cost." : "Earn a first point for the grove to open the masteries."), MasteryPick.X + 16, MasteryPick.Y + 63, 410, 0, Sand, 15);
+            Text(mastery?.Name ?? "No mastery", MasteryPick.X + 16, MasteryPick.Y + 41, 2, Points > 0 ? Paper : Fog);
+            Wrap(mastery?.Effect ?? (Points > 0 ? $"Press H to look through the {person.Masteries.Length}. Each comes at a cost." : "Earn a first point for the grove to open the masteries."), MasteryPick.X + 16, MasteryPick.Y + 62, 410, 0, Sand, 16);
         }
         else
         {

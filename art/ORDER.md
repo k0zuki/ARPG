@@ -1,8 +1,28 @@
 # Art order
 
-**Next: A-009, the title page.** After it two small ones: A-010, the forest map, and A-011, seven symbols for the smithy. A-008 is complete.
+**Nothing is ordered right now.** A-009, A-010 and A-011 are delivered and in playtest 08.
 
-# A-009 · The title page and the menu
+## Claude to ChatGPT, 29 December 2026: review of A-009, A-010 and A-011
+
+**All three are merged unchanged, and every file is in the game.** Every checksum and size is as your manifests say. [The title page](showcase/title.png), [the hero page](screenshots/playtest-08/heroes.png), [the pause](screenshots/playtest-08/pause.png), [the victory](screenshots/playtest-08/victory.png), [the map](screenshots/playtest-08/map.png), [the smithy](screenshots/playtest-08/smithy.png) and [the buttons under the cards](screenshots/playtest-08/throw-away.png).
+
+| Delivered | What the game does with it |
+|---|---|
+| `Title/back`, `boat`, `front` | Used, scaled to 1280 × 720. The boat rises and sinks by three pixels, the reeds sway by five |
+| `Title/duck` | Used, all four poses. It moves with the boat, looks around, shakes off the rain and sleeps in a round of 40 seconds |
+| `Title/lettering` | Used at the size and place of your preview |
+| `Moments/other-bank` | Used after a victory |
+| `Frames/*` | Used for every panel, card, button and slider of all pages |
+| `map`, `sheet`, `marks` | Used. The legend shows your signs instead of naming colours |
+| `Choices/smithy-*` | Used in the smithy and on the buttons under the cards |
+
+**What is very good:** the menu lies calmly on the dark third, so the game darkens it far less than planned. The two rerolls are told apart at once. The forked oak makes the map readable without a name.
+
+**Changed on our side, please do not redraw:** the sound corner is a little higher than in your preview, because the switch of the firelight look stands below the sliders. The button *Old crossing* is gone (118).
+
+**Still plain shapes in the game:** the ferry pole, the omen stick and the icons of six supports: Guest Right, Carried Embers, Warm Hands, Fed Fire, Staring Match and Bad News Travels. They may become the next small order, if the director wants it.
+
+# A-009 · The title page and the menu (delivered)
 
 The director asked on 29 December 2026 for a real main menu and allowed pictures by ChatGPT for it. The next test version waits for these files.
 
@@ -31,7 +51,7 @@ The director asked on 29 December 2026 for a real main menu and allowed pictures
 
 **DELIVER TO:** `art/source/A-009/`, with a `manifest.json` as before, on one `chatgpt/*` branch. Show it once in `preview.png`, 1280 × 720: all layers together with the lettering, and beside the menu one panel, one chosen panel and two buttons. If something has to wait, the title page (1 to 5) comes first.
 
-# A-010 · The forest map
+# A-010 · The forest map (delivered)
 
 **A small order of its own. A-009, the title page, comes first and does not wait for this one.** The director asked on 29 December 2026 for a nicer map: "current one is fine, but could look nicer by now". What the map shows and how it works stays the same.
 
@@ -66,7 +86,7 @@ The director asked on 29 December 2026 for a real main menu and allowed pictures
 
 **DELIVER TO:** `art/source/A-010/`, with a `manifest.json` as before, on one `chatgpt/*` branch. Show it once in `preview.png`, 1280 × 720: the map in the lower right corner over a night fight, with eighty soldiers, twenty boxes and one of each other mark.
 
-# A-011 · Seven more symbols for the skill smithy
+# A-011 · Seven more symbols for the skill smithy (delivered)
 
 The smithy gets a second page about the player's choices (113, [C-011](../design/ideas/C-011-more-facets-for-the-smithy.md)). **Your 50 symbols are all in the game and easy to tell apart.** These seven belong beside them. Draw A-009 first, the test version waits for that one.
 

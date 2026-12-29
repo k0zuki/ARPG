@@ -3,10 +3,10 @@ Private prototype, for evaluation with the project team.
 
 The Skuodas mode uses the project's Cast II portraits, forest, faction studies,
 Arsenal and balance data. The field guide shares a rank illustration between
-the two orders. Their combat sprites have separate liveries. Ambience and
-combat samples are synthesized by the project tools.
+the two orders. Their combat sprites have separate liveries. Combat samples
+are synthesized by the project tools.
 
-The ferry illustration in Assets/Ferry.png was supplied in the VELNIO-NESTI-Production archive. Rights to that artwork remain with the rights holder. The character and terrain sprites and sound effects were built for this trial. The sounds are calculated by Tools/sound.py and Tools/sounds.py and contain no recordings. The letters are a bitmap atlas drawn by Tools/type.py from the font Grenze. Copyright 2019, The Grenze Project Authors, https://github.com/Omnibus-Type/Grenze, SIL Open Font License 1.1. The licence is alongside the atlas in Assets/Font-Grenze-LICENSE.txt. Two alternatives, Alegreya with Alegreya Sans and Texturina, lie in Tools/Fonts with the same licence. They are not part of the finished builds.
+The ferry illustration in Assets/Ferry.png was supplied in the VELNIO-NESTI-Production archive. Rights to that artwork remain with the rights holder. The character and terrain sprites and sound effects were built for this trial. The sounds are calculated by Tools/sound.py and Tools/sounds.py and contain no recordings, except those in Assets/Recordings, which are listed below. The letters are a bitmap atlas drawn by Tools/type.py from the font Grenze. Copyright 2019, The Grenze Project Authors, https://github.com/Omnibus-Type/Grenze, SIL Open Font License 1.1. The licence is alongside the atlas in Assets/Font-Grenze-LICENSE.txt. Two alternatives, Alegreya with Alegreya Sans and Texturina, lie in Tools/Fonts with the same licence. They are not part of the finished builds.
 
 Music
 
@@ -21,6 +21,22 @@ https://incompetech.com
 https://opengameart.org/content/dark-forest-tribal-troll-folk-shamanic-music-drums-in-the-deepwood
 "The Witch Trial" by Shane Ivers, https://www.silvermansound.com
 https://www.silvermansound.com/free-music/the-witch-trial
+
+Recorded sounds
+
+Changes made for the game: cut, made into loops, filtered, loudness adjusted. The singing was also cut into single notes, moved to the pitches of the game, held longer, laid over each other and given an echo. The curse was lowered and given an echo.
+
+Licensed under Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+Singing: "VocalSet: A Singing Voice Dataset" by Julia Wilkins, Prem Seetharaman, Alison Wahl and Bryan Pardo, Northwestern University
+https://doi.org/10.5281/zenodo.1442513
+Thunder: "Thunder / Lightning Ambience, Field Recording" by Gregor Quendel
+https://opengameart.org/content/thunder-lightning-ambience-field-recording
+
+In the public domain or under CC0, named here with thanks
+Wind: "Sasino, forest road - trees quivering in the wind" by Maciej Janasik, https://archive.org/details/aporee_18579_21581
+Rain: "Pačkėnai, Lithuania, rain in the forest" by alas23, https://archive.org/details/aporee_47589_54069
+Campfire: "Fireplace Sound Loop" by PagDev, https://opengameart.org/content/fireplace-sound-loop
+Curse: "Rage Mode" by Till Behrend, https://opengameart.org/content/rage-mode
 
 Libraries supplied with the desktop builds
 

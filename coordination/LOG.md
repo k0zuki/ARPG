@@ -2,6 +2,14 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-29 · Claude · Playtest 08
+
+- The director: "gpt did the art, let's build new playtest with everything new" (118). **Built** for Windows and Linux in `playtest/`: the corrections after playtest 07 (91 to 95 and six from the code review), parts 1 and 2 of the tree with its new look, both pages of the skill smithy, the main menu, the firelight look, the new sounds, and ChatGPT's title page, frames, map and symbols. The button *Old crossing* is gone.
+- **Checked here:** it compiles. All 68 rule checks and all input checks pass, the menu, the smithy's second page and the choice buttons among them for the first time. 86 pictures were taken, and those of the new pages were looked at. The finished Linux build was started the way a player starts it: title page, music and look come up without a warning, and all new sounds load.
+- **Corrected on the way:** two mistakes that kept it from compiling or gave a warning, a slider knob that covered its number, texts too close to the lower edge of two cards, and a title page that was darker than ChatGPT's painting needs.
+- **Not checked:** nobody has played it. It was not run on Windows. No automated players were run for balance. Speed with the firelight look, which only a real graphics card shows. Nobody has heard the sounds inside a fight.
+- The entries below that say "not compiled" or "not built" were written before this build.
+
 ## 2026-12-29 · Claude · The last early sounds are replaced
 
 - The director picked a new version of all eight by ear (117). Wind, rain, campfire, thunder, the six notes of the song and the curse from an empty box are now recordings. The warning before a shot and the broken prayer are new sounds made in code.

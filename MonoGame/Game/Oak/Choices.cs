@@ -11,7 +11,7 @@ public sealed partial class CrossingGame
     int hand;
     (char Key, string Caption, bool Hot)[] Tools(Run s)
     {
-        if (s.Arming) return s.CanWord ? [('R', $"R    WORD WITH HIM    /    {s.Words}", false)] : [];
+        if (s.Arming) return s.CanWord ? [('R', $"      R    WORD WITH HIM   /   {s.Words}", false)] : [];
         List<(char, string, bool)> list = [('R', s.RollCost > 0 ? $"R    {s.RollCost} AMBER    /    {s.Amber} HELD" : s.Shuffled ? $"R    REDRAW   /   {s.Redraws} FREE" : "R    REDRAW   /   FREE", false)];
         if (s.Burns > 0) list.Add(('X', hand == 1 ? "CLICK A CARD" : $"X    THROW AWAY   /   {s.Burns}", hand == 1));
         if (s.Keeps > 0 || s.Aside != null) list.Add(('C', hand == 2 ? "CLICK A CARD" : s.Aside != null ? "C    ONE IS SET ASIDE" : $"C    SET ASIDE   /   {s.Keeps}", hand == 2));
@@ -21,7 +21,11 @@ public sealed partial class CrossingGame
     void ChoiceTools(Run s)
     {
         var tools = Tools(s);
-        for (int j = 0; j < tools.Length; j++) Button(ToolButton(j, tools.Length), tools[j].Caption, tools[j].Hot);
+        for (int j = 0; j < tools.Length; j++)
+        {
+            var b = ToolButton(j, tools.Length); Button(b, tools[j].Caption, tools[j].Hot);
+            Symbol(tools[j].Key == 'X' ? "smithy.burn" : tools[j].Key == 'C' ? "smithy.keep" : s.Arming ? "smithy.word" : "smithy.redraw", b.X + 24, b.Center.Y, tools[j].Hot ? Ink : Gold);
+        }
         for (int j = 0; j < s.Options.Count; j++)
         {
             var o = s.Options[j]; var r = ChoiceCard(j);

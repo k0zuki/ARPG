@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Skuodas;
+using static Skuodas.Data;
 using Vec = System.Numerics.Vector2;
 namespace Velnio;
 
@@ -54,7 +55,7 @@ public sealed partial class CrossingGame
 
     // The corner with the two sliders, and the switch of the look below them. The title page and the pause show it at the same place.
     static readonly Rectangle SoundCorner = new(990, 574, 250, 116), LookRow = new(1000, 656, 230, 28);
-    const int RailLeft = 1072, RailLength = 118;
+    const int RailLeft = 1072, RailLength = 106;
     static int RailY(int j) => SoundCorner.Y + 26 + j * 32;
     static Rectangle Rail(int j) => new(RailLeft - 12, RailY(j) - 14, RailLength + 24, 28);
     // The slider the mouse holds now, or -1.
@@ -81,7 +82,7 @@ public sealed partial class CrossingGame
     }
     void SoundPanel(int focus = -1)
     {
-        var r = SoundCorner; Box(r.X, r.Y, r.Width, r.Height, Ink * .82f); Border(r, Bronze);
+        var r = SoundCorner; if (!Framed("panel", r, 24)) { Box(r.X, r.Y, r.Width, r.Height, Ink * .82f); Border(r, Bronze); }
         for (int j = 0; j < 2; j++)
         {
             int y = RailY(j), at = RailLeft + RailLength * Volume(j) / 100; bool hot = grip == j || focus == j || grip < 0 && Rail(j).Contains(pointerX, pointerY);
@@ -140,10 +141,15 @@ public sealed partial class CrossingGame
                 if (click) { Enter(j); return; }
             }
         for (int j = 0; j < Shortcuts.Length; j++) if (Shortcuts[j] != "" && tap(Enum.Parse<Keys>(Shortcuts[j]))) { Enter(j); return; }
-        if (tap(Keys.C)) { classic = true; return; }
         // Escape only points at the way out. A second press takes it.
         if (back) { if (entry == Entries.Length - 1) Exit(); else entry = Entries.Length - 1; return; }
         if ((ok || tap(Keys.Space)) && entry < Entries.Length) Enter(entry);
+    }
+    // What the duck on the helmet does: 0 looks ahead, 1 looks aside, 2 shakes off the rain, 3 sleeps. One round takes 40 seconds.
+    static int DuckPose(int tick)
+    {
+        int t = tick % 2400;
+        return t is >= 300 and < 420 or >= 1000 and < 1090 or >= 2200 and < 2290 ? 1 : t is >= 640 and < 700 or >= 1900 and < 1950 ? t / 8 % 2 * 2 : t is >= 1240 and < 1900 ? 3 : 0;
     }
     void TitlePage()
     {
@@ -157,7 +163,9 @@ public sealed partial class CrossingGame
                 batch.Draw(art, new Vector2(640 - art.Width * z / 2 + x, 360 - art.Height * z / 2 + y), null, Color.White, 0, Vector2.Zero, z, SpriteEffects.None, 0);
             }
             Layer(back, 0, 0);
-            if (Sheet("Title/boat") is { } boat) Layer(boat, 0, 3 * Sin(clock * .022f));
+            float swell = 3 * Sin(clock * .022f);
+            if (Sheet("Title/boat") is { } boat) Layer(boat, 0, swell);
+            if (Sheet("Title/duck") is { } duck) batch.Draw(duck, new Vector2(780, 116 + swell), new Rectangle(80 * DuckPose(clock), 0, 80, 68), Color.White);
             if (Sheet("Title/front") is { } front) Layer(front, 5 * Sin(clock * .013f), 0, 1.02f);
         }
         else
@@ -168,19 +176,14 @@ public sealed partial class CrossingGame
             batch.Draw(ferry, new Rectangle(0, 0, free, 720), new Rectangle(0, 0, cut, ferry.Height), Color.White, 0, Vector2.Zero, SpriteEffects.FlipHorizontally, 0);
         }
         batch.End(); Begin();
-        for (int i = 0; i < 760; i += 4) Box(i, 0, 4, 720, Ink * (.96f * Math.Clamp((760 - i) / 420f, 0, 1)));
-        for (int i = 560; i < 720; i += 4) Box(0, i, 1280, 4, Ink * (.75f * (i - 560) / 160f));
+        // ChatGPT's painting leaves room for the list. The old one needs more shade under it.
+        bool roomy = Sheet("Title/back") != null; int shade = roomy ? 480 : 760; float deep = roomy ? .7f : .96f;
+        for (int i = 0; i < shade; i += 4) Box(i, 0, 4, 720, Ink * (deep * Math.Clamp((shade - i) / (shade * .55f), 0, 1)));
+        for (int i = 560; i < 720; i += 4) Box(0, i, 1280, 4, Ink * ((roomy ? .5f : .75f) * (i - 560) / 160f));
         for (int j = 0; j < 110; j++) { Vec p = new((j * 471 + 100000 - clock % 60000) % 1280, (j * 153 + clock * (5 + j % 3)) % 740 - 12); Line(p, p + new Vec(-4, 12), Sand * .13f); }
 
         Label("Žemaitija   /   1259", 74, 64, Gold);
-        if (Sheet("Title/lettering") is { } name)
-        {
-            // Never larger than it was drawn, and always in the space above the line.
-            float z = Math.Min(1, Math.Min(380f / name.Width, 160f / name.Height));
-            batch.End(); batch.Begin(samplerState: SamplerState.LinearClamp);
-            batch.Draw(name, new Vector2(66, 162 - name.Height * z / 2), null, Color.White, 0, Vector2.Zero, z, SpriteEffects.None, 0);
-            batch.End(); Begin();
-        }
+        if (Sheet("Title/lettering") is { } name) batch.Draw(name, new Vector2(64, 92), Color.White);
         else { Text("VELNIO", 68, 128, 5, Paper, 0, 4); Text("NEŠTI", 68, 204, 5, Paper, 0, 4); }
         Rule(74, 250, 330);
         for (int j = 0; j < Entries.Length; j++)
@@ -188,15 +191,19 @@ public sealed partial class CrossingGame
             var r = EntryRow(j); bool on = j == entry;
             if (on)
             {
-                for (int i = 0; i < r.Width; i += 4) Box(r.X + i, r.Y, 4, r.Height, Gold * (.2f * (1 - i / (float)r.Width)));
-                Box(r.X, r.Y, 3, r.Height, Gold); Diamond(new(78, r.Center.Y), 5, Gold, 2);
+                if (!Framed("panel-chosen", new(r.X - 7, r.Y - 5, r.Width + 15, r.Height + 10), 24))
+                {
+                    for (int i = 0; i < r.Width; i += 4) Box(r.X + i, r.Y, 4, r.Height, Gold * (.2f * (1 - i / (float)r.Width)));
+                    Box(r.X, r.Y, 3, r.Height, Gold);
+                }
+                Diamond(new(78, r.Center.Y), 5, Gold, 2);
             }
             Text(Entries[j], on ? 96 : 74, r.Center.Y, 3, on ? Gold : Paper);
             Text(Shortcuts[j], 388, r.Center.Y, 0, Fog, 2);
         }
         if (warning != "") Wrap(warning, 74, 594, 480, 1, Warn, 23); else Text(EntryNote(entry), 74, 594, 1, Sand);
         SoundPanel(entry - Entries.Length);
-        Text($"F11   Fullscreen     ·     F   Lightning flash {(flashes ? "on" : "off")}     ·     M   Sound {(muted ? "off" : "on")}     ·     C   Old crossing", 74, 690, 0, Fog);
+        Text($"F11   Fullscreen     ·     F   Lightning flash {(flashes ? "on" : "off")}     ·     M   Sound {(muted ? "off" : "on")}", 74, 690, 0, Fog);
         // The licence of the music asks for this credit. All pieces are listed in THIRD-PARTY.txt.
         if (music?.Playing is { } piece) Text($"Music    {piece.Name}    ·    {piece.By}    ·    CC BY 4.0", 1240, 40, 0, Fog, 2);
     }

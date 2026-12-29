@@ -81,16 +81,26 @@ public sealed partial class CrossingGame
     void MapPanel(Run s)
     {
         var r = new Rectangle(820, 390, 430, 290);
-        Box(813, 383, 444, 304, Ink * .93f); batch.Draw(mapTexture, r, Color.White * .92f); Border(r, Bronze);
+        // ChatGPT's map: a sheet of birch bark around it, the seven places inked in, and one sign for each kind of mark. The plain map stands in for it.
+        var marks = Sheet("Chart/marks"); bool drawn = false;
+        if (marks != null && Sheet("Chart/sheet") is { } sheet && Sheet("Chart/map") is { } chart)
+        {
+            drawn = true; batch.Draw(sheet, new Vector2(803, 347), Color.White); batch.Draw(chart, r, Color.White);
+        }
+        else { Box(813, 383, 444, 304, Ink * .93f); batch.Draw(mapTexture, r, Color.White * .92f); Border(r, Bronze); }
         Vec Marker(Vec p) => new(r.Left + 2.15f * (p.X + .5f), r.Top + 2.15f * (p.Y + .5f));
-        for (int j = 0; j < Map.Sites.Length; j++) Diamond(Marker(Pos(j)), 5, Gold);
-        foreach (var e in s.Mobs) Dot(Marker(e.P), Red, 4);
-        foreach (var c in s.Caches) Dot(Marker(c.P), Sand, 3);
-        foreach (var e in s.Mobs) if (e.Bearer) Diamond(Marker(e.P), 6, Gold, 2);
-        foreach (var d in s.Drops) if (d.Weapon) Diamond(Marker(d.P), 5, Green, 2);
-        if (s.Calling) Diamond(Marker(Skuodas.Run.Landing), 8, Ochre, 3);
-        Diamond(Marker(s.P), 8, Paper, 3);
-        Box(813, 347, 444, 36, Ink * .9f); Text("Sand dots   Caches     /     Gold   Marshal     /     Green   Weapons", 1035, 365, 0, Sand, 1);
+        // The cells of the marks: hero, soldier, box, marshal, weapon, ferryman.
+        void Sign(int cell, Vec at) => batch.Draw(marks, new Rectangle((int)MathF.Round(at.X) - 8, (int)MathF.Round(at.Y) - 8, 16, 16), new Rectangle(cell * 16, 0, 16, 16), Color.White);
+        if (!drawn) for (int j = 0; j < Map.Sites.Length; j++) Diamond(Marker(Pos(j)), 5, Gold);
+        foreach (var c in s.Caches) if (drawn) Sign(2, Marker(c.P)); else Dot(Marker(c.P), Sand, 3);
+        foreach (var e in s.Mobs) if (drawn) Sign(1, Marker(e.P)); else Dot(Marker(e.P), Red, 4);
+        foreach (var e in s.Mobs) if (e.Bearer) { if (drawn) Sign(3, Marker(e.P)); else Diamond(Marker(e.P), 6, Gold, 2); }
+        foreach (var d in s.Drops) if (d.Weapon) { if (drawn) Sign(4, Marker(d.P)); else Diamond(Marker(d.P), 5, Green, 2); }
+        if (s.Calling) { if (drawn) Sign(5, new(r.Left + 68, r.Top + 154)); else Diamond(Marker(Skuodas.Run.Landing), 8, Ochre, 3); }
+        if (drawn) Sign(0, Marker(s.P)); else Diamond(Marker(s.P), 8, Paper, 3);
+        if (!drawn) { Box(813, 347, 444, 36, Ink * .9f); Text("Sand dots   Caches     /     Gold   Marshal     /     Green   Weapons", 1035, 365, 0, Sand, 1); return; }
+        (int Cell, string Name)[] legend = [(3, "Marshal"), (4, "Weapon"), (2, "Box"), (5, "Ferryman")];
+        for (int j = 0, x = 838; j < legend.Length; x += 38 + Width(legend[j].Name, 0) + 24, j++) { Sign(legend[j].Cell, new(x, 369)); Text(legend[j].Name, x + 14, 369, 0, Sand); }
     }
     static string Rank(Run s, string id)
     {
@@ -161,7 +171,7 @@ public sealed partial class CrossingGame
         else Wrap(Describe(s.Slots[0].Skill) + (s.Slots[0].Full ? " " + s.Slots[0].Skill.Peak?.Text : ""), 64, 510, 900, 2, Sand, 26);
         Button(ResumeButton, "ESC    RESUME", !parting);
         Button(RetryButton, "R    RETRY SEED");
-        Button(LeaveButton, parting ? "ENTER    YES, END IT" : "TAB    END THE RUN", parting);
+        Button(LeaveButton, parting ? "ENTER    END IT" : "TAB    END THE RUN", parting);
         if (parting) Text(s.Showcase ? "This run ends here. Esc takes it back." : "This run ends here. Its amber and experience come home. Esc takes it back.", 64, 705, 0, Warn);
         SoundPanel();
     }

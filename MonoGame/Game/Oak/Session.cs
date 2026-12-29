@@ -59,7 +59,7 @@ public sealed partial class CrossingGame
     Fighter Displayed => examples ? B.Heroes.Single(h => h.Id == Demo.Hero) : Chosen;
     static Rectangle HeroCard(int j) => new(52 + j * 119, 498, 106, 100);
     // The hero page: what the hero takes along, how long the run is, and the ways out.
-    static readonly Rectangle PactCard = new(52, 394, 250, 90), MasteryPick = new(312, 394, 440, 90), StartButton = new(850, 626, 378, 62);
+    static readonly Rectangle PactCard = new(52, 388, 250, 96), MasteryPick = new(312, 388, 440, 96), StartButton = new(850, 626, 378, 62);
     static readonly Rectangle TitleButton = new(1048, 38, 192, 45), GroveButton = new(1048, 91, 192, 45), SmithyButton = new(1048, 144, 192, 45), TrialsButton = new(1048, 197, 192, 45);
     static readonly (string Name, string Length)[] Spans = [("Split Oak", "15 min"), ("Four fights", "16 min"), ("Short fight", "4 min")];
     static Rectangle SpanCard(int j) => new(52 + j * 184, 638, 176, 48);
@@ -72,7 +72,7 @@ public sealed partial class CrossingGame
     Texture2D? Ending(Run s) => s.Mode == State.Lost ? Sheet("Moments/same-bank") : s.Mode == State.Won ? Sheet("Moments/other-bank") : null;
     int EndCentre(Run s) => Ending(s) != null ? 935 : 640;
     Rectangle EndButton(Run s, int j) => new(EndCentre(s) - 296 + j % 2 * 302, j < 2 ? 546 : 616, 290, j < 2 ? 59 : 42);
-    static readonly Rectangle MasteryCard = new(850, 446, 378, 94), PatronCard = new(850, 550, 378, 126);
+    static readonly Rectangle MasteryCard = new(850, 446, 378, 102), PatronCard = new(850, 558, 378, 118);
     // The three things a road step can give, in the panel of the grove.
     static Rectangle RoadCard(int j) => new(874 + j * 111, 262, 105, 42);
     int Points => Grove.Earned(memory.Xp);

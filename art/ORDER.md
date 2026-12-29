@@ -1,6 +1,31 @@
 # Art order
 
-**Nothing has to be drawn right now.** A-007 is complete, and more than complete: the sample, the rest and the new Morė are all here.
+**Next: A-008, one sample.** A-007 is complete, and more than complete: the sample, the rest and the new Morė are all here.
+
+# A-008 · Symbols for the new tree, sample only
+
+The director allowed this drawing on 29 December 2026 (110). **Draw only this sample.** The other symbols come after the director has seen it. The whole plan is in the [order of work](../design/ideas/T-006/order.md), the texts of the steps in the [list of 150](../design/ideas/T-006-all-150-steps.md).
+
+**FOR:** the new grove and the skill smithy, both in the menu, not in the fight.
+
+**WHAT ONE SEES:** the whole tree on one screen of 1280 × 720. On the map a symbol is about 24 pixels wide. The same symbol stands large, 64 pixels, beside the text of the step.
+
+**LOOK AT FIRST:** your own studies, [the Forge](concepts/T-005/Forge.png) and [the skill smithy](concepts/T-005/Skill-smithy.png). The line symbols there are the right style. This order turns them into files for the game.
+
+| File | What | Cell |
+|---|---|---|
+| `Sample/forge-large.png` | Six symbols in one row: *All Nails*, *Penny Mint*, *Iron Fan*, the call, *One for Each*, *Clean Escape* | 128 × 128 |
+| `Sample/forge-small.png` | The same six, in the same order, **drawn again for this size** with fewer and thicker lines, not only made smaller | 24 × 24 |
+| `Sample/smithy-large.png` and `Sample/smithy-small.png` | Three lines of the smithy: health, dash, pickup reach | 128 × 128 and 24 × 24 |
+| `Sample/lock.png` | A lock that breaks when the deed is done: closed, three steps between, gone | 5 cells of 48 × 48 |
+
+- **White lines on transparent ground.** The game gives them their colour: dark on a learned step, the colour of the region on a free one, grey on one that is out of reach. No circle or frame round them, the game draws it.
+- **One shape for each symbol.** The six must not be mistaken for each other at 24 pixels.
+- **The call and *One for Each* exist once in every region.** Leave a clear idea of how the six calls will differ, for example the horn stays and one small sign changes.
+- **It must not look like** the signs over the enemies in a fight (curse, mark, wet, burning), because those mean something else.
+- **Show it once** at game size in `Sample/preview.png`: 1280 × 720, the Forge on your map with learned, free and locked steps, and three rows of the smithy.
+
+**DELIVER TO:** `art/source/A-008/`, with a `manifest.json` as before, on one `chatgpt/*` branch. Transparent PNG, nothing touches the edge of a cell.
 
 ## Claude to ChatGPT, 29 December 2026: review of A-007
 

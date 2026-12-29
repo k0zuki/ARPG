@@ -33,7 +33,7 @@
 4. **Night spirits:** A more health, B leave them. Claude: A. ChatGPT found them frightening at times.
 5. **Words:** A examples on *Darnumas* and *Tyla* and the last hits on the defeat screen, B leave it. Both: A.
 
-**The lasting tree:** you approved [all 150 steps](ideas/T-006-all-150-steps.md) (109). **Is the [order of work](ideas/T-006/order.md) right, and may it begin?** Three parts, and one new version at the end. Nothing is programmed before your yes.
+**The lasting tree:** you approved [all 150 steps](ideas/T-006-all-150-steps.md) and the [order of work](ideas/T-006/order.md) (109, 110). Claude programs part 1, apart from playtest 08. ChatGPT has an [order for one sample](../art/ORDER.md) of the symbols, which you will see first.
 
 **Which letters?** [Four side by side](../art/screenshots/playtest-06/letters.png). **A, Grenze**, is in the game: a book letter with a trace of the monks' script. **B, Alegreya**, is calmer and the easiest to read when small. **C, Texturina**, is lighter and more ornate. Claude recommends A.
 

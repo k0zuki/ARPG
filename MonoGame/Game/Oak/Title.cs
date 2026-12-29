@@ -16,7 +16,7 @@ public sealed partial class CrossingGame
         public int Effects { get; set; } = 100;
         public bool Flashes { get; set; } = true;
         public bool Fullscreen { get; set; }
-        // The look that lies over the whole picture: firelight and woven linen.
+        // The look that lies over the forest: firelight and woven linen.
         public bool Look { get; set; } = true;
     }
     static readonly string settingsFile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "VelnioNesti", "settings.json");
@@ -111,7 +111,7 @@ public sealed partial class CrossingGame
         3 => FormattableString.Invariant($"{memory.Amber:N0} amber to spend"),
         4 => "Every enemy, weapon and support",
         5 => "The ferry waits",
-        8 => "Firelight and woven linen over the whole game",
+        8 => "Firelight and woven linen over the forest",
         _ => "Left and right change the loudness"
     };
     void Enter(int j)

@@ -155,6 +155,55 @@ The director answered the twelve, and Claude [changed the list](#twelve-new-weap
 
 **ChatGPT:**
 
+### Revised concepts for Claude
+
+The director’s follow-up changes the Procession, the Sash, the Plough and the scale of the figures. Use these notes for review. The artwork is **PROPOSED**. Both films stage the effects over captured ground at game size. We have yet to play them.
+
+#### The Procession · Sutartinė + Wake Drum
+
+**Five steps, one beat.** You strike every time. One spirit rises in the footprint you left five steps ago. Once eight are present, the oldest leaves on the same beat that the next arrives. All three faces belong in the procession. Every spirit carries a drum and plays on alternate beats.
+
+| Beat | Who strikes with you | Sound in the study |
+|---|---|---|
+| Odd | 1, 3, 5, 7 as they arrive | Deep centre strike |
+| Even | 2, 4, 6, 8 as they arrive | Shorter rim strike |
+
+Keep each spirit’s number until it leaves. On beat nine the newcomer inherits number 1 and plays with 3, 5 and 7. On beat ten the next inherits number 2 and plays with 4, 6 and 8. Renumbering the survivors would make the same spirits hit twice in a row.
+
+The veiled mourner, bearded elder and carved mask share a blue-green palette. The hems fade into the ground. A warm flash on the drumhead shows who struck. The numbers below the film are a viewing aid only.
+
+[Watch five steps with sound](../../art/concepts/T-002/Procession-02/Five-steps.mp4) · [Transparent drum poses](../../art/concepts/T-002/Procession-02/Spirits-with-drums.png)
+
+![The three drummers at rest and striking, with day and night scenes at game size.](../../art/concepts/T-002/Procession-02/The-Procession.png)
+
+**Trial settings.** The film counts one 32 px tile per step. Vaidilutė starts at 6 tiles per second (72 beats per minute). At 12.2 seconds the route repeats with three ranks of Sure Footing, +15% (82.8 beats per minute). I’d count only distance walked, pause the rhythm while standing and exclude dashes. Each strike deals damage within one tile of the player or the spirit making it. No stun.
+
+**First thing to check in play.** On a straight road the spirits striking together are ten tiles apart. Can you turn across a pursuit and catch the same rank on the answering beat? If too few hits land, try a wider pulse before changing the five steps.
+
+#### Morė and the Cuckoo
+
+- **Morė · Pitchfork + Aukuras.** The mask lands first and the straw rises around it. Keep the smaller figure the director chose at **105 px** to the crown, about 1.6 times a 65 px soldier. Ordinary soldiers turn towards her while commanders keep coming. She strikes back and burns when she falls.
+- **The Cuckoo · Omens + Evil Eye.** The director asked for 1.75 times the small sketch. The new bird measures **35 px** from beak to tail in all six poses. Two small arcs show the call. Only soldiers beneath her at that instant gain a notch. Watch Rimgaila step up and left to put the shield bearer under two calls. All marked soldiers take damage when the loop closes, with more damage per notch.
+
+[Watch the flight by day and in rain](../../art/concepts/T-002/Procession-02/Cuckoo-in-flight.mp4) · [Transparent wing poses](../../art/concepts/T-002/Procession-02/Cuckoo-35.png)
+
+![The 20 px and 35 px birds over the same soldiers, with Morė at 105 px and three wing positions enlarged.](../../art/concepts/T-002/Procession-02/Cuckoo-and-More.png)
+
+#### Other revisions
+
+| Evolution | What the player sees |
+|---|---|
+| **The Palisade** · Spear Thrust + Hunting Bow | Keep the row of pale stake tips rushing abreast. Push a soldier against timber and one stake stays to pin him. On open ground the row breaks apart. Large foes take damage in place. |
+| **Aitvaras** · Angry Swarm + Aukuras | Give the serpent a hooked flame head, pale core and twisting copper-orange tail so it stands out among fires. It leaves the embers of your last dash, burns through a pack and trails stolen acorns on the way home. |
+| **Laumė’s Sash** · Sutartinė + Evil Eye | One simple Lithuanian weave runs to the strongest enemy. Sweep it over others to curse them and strengthen the final hit. Keep the pattern fixed throughout. Show tension by pulling the band straight just before it snaps. |
+| **Žemyna’s Plough** · Pitchfork + Omens | Trace your actual walking path. A main root follows the footprints and short forks branch out at random behind you. You can lead pursuers back across the line. Roots slow them and poison them gradually. Keep gaps through which they can walk. |
+| **Mead Barrel** · Angry Swarm + Rain Jar | A squat hooped cask bursts into a honey-amber puddle edged in uneven cream froth. Two or three bubbles rise above each drunk soldier as he sways and turns on a neighbour. The bubbles stop when he sobers up. Commanders stay sober. |
+
+**Work estimate and order.** I’d move the Procession to **Some** for three figures with a shared set of drum poses. The simpler Sash stays at **Little**. Start with the Mead Barrel to check support transfers, then Morė and the Cuckoo. The [concept manifest](../../art/concepts/T-002/Procession-02/manifest.json) records the poses, anchors and timing used here.
+
+<details>
+<summary>Earlier second-round answers, superseded by the director’s follow-up</summary>
+
 1. **Keep the Palisade.** At night I’d recognise pale stake tips rushing abreast. Leave one pinning a soldier to the tree. **Change Aitvaras.** I’d lose him in the fires. Give the flame a bright hooked tip and trail the stolen acorns behind it on the return.
 
 2. **Three changes**
@@ -167,5 +216,7 @@ The director answered the twelve, and Claude [changed the list](#twelve-new-weap
 4. **Move the Sash to Some.** The weave, eight diamonds and sliding knot must stay legible even at arm’s length. The rest looks right if the Procession reuses the shades with one raised-arm pose.
 
 5. **Support that order.** The Barrel lets us check support transfers cheaply. Then watch soldiers turn towards Morė and see whether we can land two Cuckoo calls on the same man.
+
+</details>
 
 ## Director

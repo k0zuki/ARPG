@@ -56,9 +56,14 @@ sealed class Audio : IDisposable
         catch (Exception ex) { Console.Error.WriteLine($"{folder} unavailable: " + ex.Message); }
     }
     // Plays a moment of the current game. Takes follow one another, and the same sound keeps a short distance to itself.
+    public bool Knows(string id) => effects.ContainsKey(id);
+    // How many moments were asked for, also silent ones.
+    public int Cued { get; private set; }
     public void Cue(string id)
     {
-        if (!Enabled) return;
+        Cued++; if (!Enabled) return;
+        // Until the sounds of the pages are chosen, a decision keeps its older sound.
+        if (id == "menu-choose" && !effects.ContainsKey(id)) id = "choose";
         if (!effects.TryGetValue(id, out var effect))
         {
             if (id == "thunder") Play("rumble", .54f);

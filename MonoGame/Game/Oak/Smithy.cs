@@ -23,7 +23,7 @@ public sealed partial class CrossingGame
         string id = Bench[craft].Id; int price = Smithy.Price(memory.Smithy, id);
         if (price == 0 || price > memory.Amber) return;
         memory.Amber -= price; memory.Smithy[id] = Smithy.Level(memory.Smithy, id) + 1; Save();
-        if (!muted) audio.Cue("choose");
+        if (!muted) audio.Cue("menu-choose");
     }
     // Everything that was paid comes back. The first press only asks, because buying it all again takes a while.
     void TakeBack()

@@ -72,10 +72,11 @@ public sealed partial class CrossingGame
     int Volume(int j) => j == 0 ? settings.Music : settings.Effects;
     void Nudge(int j, int steps) { if (steps == 0) return; SetVolume(j, Volume(j) + steps * 5); LetGo(j); }
     // A sound shows how loud the effects are now. The music is heard anyway.
-    void LetGo(int j) { KeepSettings(); if (j == 1 && !muted) audio.Cue("choose"); }
+    void LetGo(int j) { KeepSettings(); if (!muted) audio.Cue(j == 1 && !audio.Knows("menu-click") ? "choose" : "menu-click"); }
     // True while the mouse is busy with a slider, so that the page under it does nothing.
     bool SoundInput(bool held, bool click)
     {
+        foreach (var r in new[] { Rail(0), Rail(1), LookRow }) if (r.Contains(pointerX, pointerY)) { under = r; if (click) gesture = 2; }
         reaching |= grip >= 0 || Rail(0).Contains(pointerX, pointerY) || Rail(1).Contains(pointerX, pointerY) || LookRow.Contains(pointerX, pointerY);
         if (click) for (int j = 0; j < 2; j++) if (Rail(j).Contains(pointerX, pointerY)) { grip = j; if (muted && audio.Enabled) muted = false; }
         if (click && LookRow.Contains(pointerX, pointerY)) SwitchLook();
@@ -135,13 +136,14 @@ public sealed partial class CrossingGame
     void TitleInput(int vert, int delta, bool ok, bool back, bool click, Func<Keys, bool> tap)
     {
         // The two sliders and the switch follow the list, so that keys and a gamepad reach them too.
+        if (delta != 0 && vert == 0 && entry < Entries.Length) gesture = 0;
         int places = Entries.Length + 3; entry = Cycle(entry + vert, places);
         if (entry == places - 1) { if (delta != 0 || ok) SwitchLook(); }
         else if (entry >= Entries.Length) Nudge(entry - Entries.Length, delta);
         bool moved = pointerX != hoverX || pointerY != hoverY; hoverX = pointerX; hoverY = pointerY;
         for (int j = 0; j < Entries.Length; j++) if (EntryRow(j).Contains(pointerX, pointerY))
             {
-                reaching = true; if (moved || click) entry = j;
+                reaching = true; under = EntryRow(j); if (click) gesture = 2; if (moved || click) entry = j;
                 if (click) { Enter(j); return; }
             }
         for (int j = 0; j < Shortcuts.Length; j++) if (Shortcuts[j] != "" && tap(Enum.Parse<Keys>(Shortcuts[j]))) { Enter(j); return; }

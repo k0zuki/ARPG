@@ -8,17 +8,31 @@ namespace Velnio;
 public sealed partial class CrossingGame
 {
     // Where the mouse is in the window, when it last moved, and whether something that can be clicked lies under it.
-    Point mouseAt; int stirred = -1000; bool reaching;
+    Point mouseAt; int stirred = -1000; bool reaching, holding;
     // In the fight the pointer shows only while the mouse moves, and for two and a half seconds after.
     bool PointerShown => oak == null || pausedOak || oak.Mode != State.Fight || clock - stirred < 150;
     // The computer's own pointer stayed invisible on the director's Windows. A drawn one shows wherever the game shows. Without the picture the computer's pointer returns.
     void DrawPointer()
     {
         if (classic || !PointerShown || Sheet("Pointer/arrow") is not { } art) return;
-        float z = Math.Max(.5f, .62f * Canvas().Width / 1280f);
+        // The pictures lie side by side in square cells: plain, over something to click, and, if it is drawn, while the button is held.
+        int cell = art.Height, pose = holding && art.Width >= 3 * cell ? 2 : reaching ? 1 : 0;
+        float z = 40f / cell * Math.Max(.8f, Canvas().Width / 1280f);
         batch.Begin(samplerState: SamplerState.LinearClamp);
-        batch.Draw(art, new Vector2(mouseAt.X, mouseAt.Y), new Rectangle(reaching ? 64 : 0, 0, 64, 64), Color.White, 0, new Vector2(4, 4), z, SpriteEffects.None, 0);
+        batch.Draw(art, new Vector2(mouseAt.X, mouseAt.Y), new Rectangle(pose * cell, 0, cell, cell), Color.White, 0, new Vector2(cell / 16f), z, SpriteEffects.None, 0);
         batch.End();
+    }
+    // What lies under the pointer, and what the last step did on a page: 1 moved the choice, 2 pressed or went back.
+    Rectangle under; int gesture;
+    void OakInput(KeyboardState k, MouseState m, GamePadState pad, bool active)
+    {
+        // In the fight itself the pages are silent.
+        bool page = oak == null || pausedOak || oak.Mode != State.Fight; var before = under; int said = audio.Cued;
+        gesture = 0; under = Rectangle.Empty; HandleOak(k, m, pad, active);
+        if (!active || muted || capture != null || !page || audio.Cued != said) return;
+        // A step that already had its own sound, such as taking a card, gets no second one.
+        if (gesture >= 2) audio.Cue("menu-click");
+        else if (gesture == 1 || under != before && under != Rectangle.Empty && stirred == clock - 1) audio.Cue("menu-hover");
     }
     // The places on the screen that stand for a key. Filled anew with every picture.
     readonly List<(Rectangle At, Keys Key)> spots = [];

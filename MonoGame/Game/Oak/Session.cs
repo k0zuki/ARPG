@@ -243,6 +243,7 @@ public sealed partial class CrossingGame
         {
             var road = Grove.Road(memory.Gate, list, step);
             if (road.Count == 0 || Grove.Against(memory.Gate, list, step, Merit) != "") return;
+            if (!muted) audio.Cue("menu-choose");
             list.UnionWith(road);
             foreach (string k in road) if (Grove.Steps[k].Kind == "Road") memory.Roads[k] = memory.Road;
         }
@@ -292,25 +293,26 @@ public sealed partial class CrossingGame
         music?.Tick(s.Mode switch { State.Won => "won", State.Lost => "lost", _ => s.Night ? "night" : "day" }, off, pausedOak, s.Mode == State.Draft, s.Mode == State.Fight && s.Hushed);
     }
     static int Cycle(int x, int n) => (x % n + n) % n;
-    void OakInput(KeyboardState k, MouseState m, GamePadState pad, bool active)
+    void HandleOak(KeyboardState k, MouseState m, GamePadState pad, bool active)
     {
         var prior = oldKeys; var prevPad = oldPad;
         bool click = m.LeftButton == ButtonState.Pressed && oldMouse.LeftButton == ButtonState.Released;
         var canvas = Canvas(); pointerX = 1280 * (m.X - canvas.Left) / canvas.Width; pointerY = 720 * (m.Y - canvas.Top) / canvas.Height;
         if (m.Position != oldMouse.Position) stirred = clock;
-        mouseAt = m.Position; reaching = false;
+        mouseAt = m.Position; reaching = false; holding = m.LeftButton == ButtonState.Pressed;
         // A click on a key named in a line of help counts as that key.
         Keys struck = Keys.None;
-        foreach (var spot in spots) if (spot.At.Contains(pointerX, pointerY)) { reaching = true; if (click) struck = spot.Key; }
-        if (struck != Keys.None) click = false;
+        foreach (var spot in spots) if (spot.At.Contains(pointerX, pointerY)) { reaching = true; under = spot.At; if (click) struck = spot.Key; }
+        bool pressed = click; if (struck != Keys.None) click = false;
         bool Tap(Keys key) => key == struck || k.IsKeyDown(key) && prior.IsKeyUp(key);
         bool Btn(Buttons b) => pad.IsButtonDown(b) && !prevPad.IsButtonDown(b);
         bool ok = Tap(Keys.Enter) || Btn(Buttons.A), back = Tap(Keys.Escape) || Btn(Buttons.B), tab = Tap(Keys.Tab) || Btn(Buttons.Y);
         int delta = (Tap(Keys.Right) || Tap(Keys.D) || Btn(Buttons.DPadRight) ? 1 : 0) - (Tap(Keys.Left) || Tap(Keys.A) || Btn(Buttons.DPadLeft) ? 1 : 0);
         int vert = (Tap(Keys.Down) || Tap(Keys.S) || Btn(Buttons.DPadDown) ? 1 : 0) - (Tap(Keys.Up) || Tap(Keys.W) || Btn(Buttons.DPadUp) ? 1 : 0);
         int digit = -1; for (int j = 0; j < 10; j++) if (Tap((Keys)((int)Keys.D0 + (j + 1) % 10))) digit = j;
-        bool At(Rectangle r) { bool over = r.Contains(pointerX, pointerY); reaching |= over; return click && over; }
+        bool At(Rectangle r) { bool over = r.Contains(pointerX, pointerY); if (over) { reaching = true; under = r; } if (click && over) gesture = 2; return click && over; }
         oldKeys = k; oldPad = pad; oldMouse = m; clock++;
+        gesture = back || ok || tab || digit >= 0 || pressed && struck != Keys.None ? 2 : delta != 0 || vert != 0 ? 1 : 0;
         if (!active) { if (oak?.Mode == State.Fight) pausedOak = true; audio.Stop(); return; }
         if (Tap(Keys.F11)) { wasFull = !wasFull; display.IsFullScreen = wasFull; display.ApplyChanges(); KeepSettings(); }
         if (Tap(Keys.M)) { muted = !muted; if (muted) audio.Stop(); }
@@ -326,7 +328,7 @@ public sealed partial class CrossingGame
                 bool over = pointerX != hoverX || pointerY != hoverY; hoverX = pointerX; hoverY = pointerY;
                 if (over) for (int j = 0; j < Plan.Blessings.Length; j++) if (VowCard(j).Contains(pointerX, pointerY)) vow = j;
                 for (int j = 0; j < Plan.Blessings.Length; j++) if (digit == j || At(VowCard(j))) { vow = j; ok = true; }
-                if (ok) { memory.Patron = vow; Save(); pact = false; }
+                if (ok) { memory.Patron = vow; Save(); pact = false; if (!muted) audio.Cue("menu-choose"); }
                 return;
             }
             if (journal)
@@ -363,7 +365,7 @@ public sealed partial class CrossingGame
                 if (Tap(Keys.Q) || Tap(Keys.E) || Btn(Buttons.LeftShoulder) || At(ToSmithy)) { smithy = true; return; }
                 MoveStep(delta, vert);
                 bool moved = pointerX != hoverX || pointerY != hoverY; hoverX = pointerX; hoverY = pointerY;
-                if (StepUnder() is { } under) { reaching = true; if (moved || click) { step = under.Id; ok |= click; } }
+                if (StepUnder() is { } under) { reaching = true; this.under = new(under.X, under.Y, 1, 1); if (click) gesture = 2; if (moved || click) { step = under.Id; ok |= click; } }
                 if (ok) ToggleStep();
                 for (int j = 0; j < Grove.Choices.Length; j++) if (digit == j || At(RoadCard(j))) ChooseRoad(j);
                 if (Btn(Buttons.RightShoulder)) ChooseRoad((Array.IndexOf(Grove.Choices, memory.Roads.GetValueOrDefault(step, memory.Road)) + 1) % Grove.Choices.Length);
@@ -399,7 +401,7 @@ public sealed partial class CrossingGame
             int count = s.Options.Count; roll = Cycle(roll + delta, count);
             for (int j = 0; j < count; j++) if (digit == j || At(ChoiceCard(j))) { roll = j; ok = !Handed(s, j); }
             if (ChoiceInput(s, Tap, Btn, At, back)) { }
-            else if (ok && !Handed(s, roll)) { s.Choose(roll); roll = 0; if (!muted) audio.Cue("choose"); }
+            else if (ok && !Handed(s, roll)) { s.Choose(roll); roll = 0; if (!muted) audio.Cue("menu-choose"); }
             return;
         }
         if (s.Mode != State.Fight)

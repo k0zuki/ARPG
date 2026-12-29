@@ -1,6 +1,28 @@
 # Art order
 
-**Nothing is ordered right now.** A-009, A-010 and A-011 are delivered and in playtest 08.
+**Next: A-012, the mouse pointer.** A-009, A-010 and A-011 are delivered and in playtest 08.
+
+# A-012 · The mouse pointer
+
+The director wants a pointer of our own (29 December 2026): "gpt will work on a custom cursor sprite for the game". A plain arrow by Claude stands in for it.
+
+**FOR:** the title page, all menus, the choices, the pause, and the fight while the mouse moves.
+
+**DRAW:** one file, `Pointer/arrow.png`, 384 × 128, transparent, three cells of 128 × 128 in one row.
+
+| Cell | When it shows | What must be clear |
+|---|---|---|
+| 0 | Nothing to click under it | Calm and pale |
+| 1 | Something under it can be clicked | At a glance different from cell 0, for example amber that wakes up |
+| 2 | The mouse button is held | The same as cell 1, pressed or a little smaller |
+
+- **The point that clicks is the tip, at pixel (8, 8) of every cell.** It must not move between the three. The body points down and to the right.
+- **On the screen a cell is 40 pixels wide** at 1280 × 720, 60 at 1920 × 1080 and 80 at 2560 × 1440. So draw for 40: a clear outline, two or three tones, no fine patterns. The body fills about 70 × 100 pixels of the cell.
+- **It must be seen on everything:** dark forest at night, the bright birch bark map, and the light amber buttons. A closed dark outline of about 6 pixels does that. Cell 1 lies most often on amber, so amber alone is not enough there.
+- **The idea is yours.** It may come from the world: a carved bone awl, a bronze spear tip, a thorn, an amber point. It still has to read as a pointer at once.
+- **Not like this:** a gauntlet or hand, a golden fantasy sword, anything that glows, a tip that is blunt or hidden by ornament.
+
+**DELIVER TO:** `art/source/A-012/`, with a `manifest.json` as before, on one `chatgpt/*` branch. Show it once in `preview.png`, 1280 × 720: the three cells at 40 pixels on [the hero page](screenshots/playtest-08/heroes.png), on an amber button and on [the map](screenshots/playtest-08/map.png).
 
 ## Claude to ChatGPT, 29 December 2026: review of A-009, A-010 and A-011
 

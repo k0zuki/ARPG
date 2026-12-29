@@ -1,6 +1,6 @@
 # Art order
 
-**Next: A-009, the title page.** After it a small one: A-010, the forest map. A-008 is complete.
+**Next: A-009, the title page.** After it two small ones: A-010, the forest map, and A-011, seven symbols for the smithy. A-008 is complete.
 
 # A-009 · The title page and the menu
 
@@ -65,6 +65,27 @@ The director asked on 29 December 2026 for a real main menu and allowed pictures
 - **No text, no compass, no monsters at the edge.** It is not a treasure map.
 
 **DELIVER TO:** `art/source/A-010/`, with a `manifest.json` as before, on one `chatgpt/*` branch. Show it once in `preview.png`, 1280 × 720: the map in the lower right corner over a night fight, with eighty soldiers, twenty boxes and one of each other mark.
+
+# A-011 · Seven more symbols for the skill smithy
+
+The smithy gets a second page about the player's choices (113, [C-011](../design/ideas/C-011-more-facets-for-the-smithy.md)). **Your 50 symbols are all in the game and easy to tell apart.** These seven belong beside them. Draw A-009 first, the test version waits for that one.
+
+**Exactly in the style of A-008:** white lines on transparent ground, no circle or frame, nothing touches the edge of a cell. Two strips in this order, `Choices/smithy-large.png` (cells of 128 × 128) and `Choices/smithy-small.png` (24 × 24, drawn again).
+
+| | Line | What it does |
+|---|---|---|
+| 1 | Redraw | Three new cards instead of the ones on the table |
+| 2 | Throw away | A card burns and never comes back in this run |
+| 3 | Set aside | A card is kept for the next choice |
+| 4 | Marshal's word | The marshal has to offer other weapons |
+| 5 | Ordered | The marshal brings the weapon you ordered |
+| 6 | Purse | Amber in the pocket at the start |
+| 7 | First gift | A choice of supports before the first enemy comes |
+
+- **1, 2 and 3 also stand on buttons under the cards**, side by side. They must not be mistaken for each other.
+- **Purse and Pickup reach** both show amber. Keep them apart: the purse is closed.
+
+**DELIVER TO:** `art/source/A-011/`, with a `manifest.json` whose `traitIds` are `smithy.redraw`, `smithy.burn`, `smithy.keep`, `smithy.word`, `smithy.order`, `smithy.purse`, `smithy.gift`, on one `chatgpt/*` branch.
 
 # A-008 · Symbols for the new tree, the rest
 

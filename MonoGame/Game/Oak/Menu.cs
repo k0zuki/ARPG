@@ -139,51 +139,6 @@ public sealed partial class CrossingGame
         if (at < 0 || Sheet(large ? "Symbols/large" : "Symbols/small") is not { } sheet) return false;
         batch.Draw(sheet, new Rectangle(x - size / 2, y - size / 2, size, size), new Rectangle(at * size, 0, size, size), tint); return true;
     }
-    void SmithyScreen()
-    {
-        var lines = Smithy.Book.Lines; int top = Smithy.Top; string amber = FormattableString.Invariant($"{memory.Amber:N0} amber");
-        batch.Draw(Picture("grove"), new Rectangle(0, 0, 1280, 720), Color.White * .24f);
-        Text("The skill smithy", 42, 48, 4, Paper);
-        Label("Training for all heroes", 42, 82, Gold);
-        Button(PageButton, "Q    SACRED GROVE"); Button(new(1050, 38, 190, 49), "ESC   RETURN");
-        Purse(1, new(800, 77)); Text(amber, 828, 69, 2, Gold);
-        for (int i = 0; i < lines.Length; i++)
-        {
-            var l = lines[i]; var r = CraftRow(i); int level = Smithy.Level(memory.Smithy, l.Id), price = Smithy.Price(memory.Smithy, l.Id); bool on = i == craft;
-            Panel(r, on);
-            if (!on && r.Contains(pointerX, pointerY)) Border(r, Sand);
-            Text((i + 1).ToString(), r.X + 20, r.Center.Y + 5, 0, on ? Gold : Fog);
-            Symbol("smithy." + l.Id, r.X + 50, r.Center.Y, on ? Gold : Sand);
-            Text(l.Name, r.X + 72, r.Center.Y + 6, 2, Paper);
-            for (int j = 0; j < top; j++)
-            {
-                Vec at = new(r.X + 230 + j * 27, r.Center.Y); bool own = j < level;
-                Diamond(at, 9, own ? Green : j == level && on ? Gold : Bronze, 2); if (own) Diamond(at, 4, Green, 4);
-            }
-            Text(level == 0 ? "No training yet" : l.Says(level), r.X + 366, r.Center.Y + 5, 0, level == 0 ? Fog : Green);
-            if (price == 0) Text("Complete", r.Right - 24, r.Center.Y + 5, 0, Fog, 2);
-            else { Purse(1, new(r.Right - 96, r.Center.Y + 12)); Text(FormattableString.Invariant($"{price:N0}"), r.Right - 24, r.Center.Y + 6, 1, price <= memory.Amber ? Gold : Fog, 2); }
-        }
-        var line = lines[craft]; int have = Smithy.Level(memory.Smithy, line.Id), cost = Smithy.Price(memory.Smithy, line.Id), left = memory.Amber - cost;
-        Panel(new(850, 112, 378, 552));
-        Label($"Level {have} of {top}", 874, 146, Gold);
-        Text(line.Name, 874, 181, 3, Paper); Symbol("smithy." + line.Id, 1172, 159, Gold, true);
-        Rule(875, 203, 325);
-        Label("Now", 874, 240, Fog);
-        Wrap(have == 0 ? "No training yet" : line.Says(have), 874, 265, 330, 1, Sand, 22);
-        if (cost > 0)
-        {
-            Label("With the next level", 874, 322, Fog);
-            Wrap(line.Says(have + 1), 874, 347, 330, 1, Green, 22);
-            Label("Price", 874, 404, Fog);
-            Text(FormattableString.Invariant($"{cost:N0} amber"), 874, 429, 1, Gold);
-            Text(left >= 0 ? FormattableString.Invariant($"You keep {left:N0}.") : FormattableString.Invariant($"You need {-left:N0} more."), 874, 454, 0, left >= 0 ? Fog : Warn);
-        }
-        else Text("This line is complete.", 874, 322, 1, Green);
-        Wrap("Training is for good and cannot be given back. It does not count in the build trials.", 874, 505, 330, 0, Fog, 18);
-        if (cost > 0) Button(BuyButton, left >= 0 ? "ENTER    TRAIN" : "NOT ENOUGH AMBER", left >= 0);
-        Text("Arrows, 1 – 8 or click   Choose    ·    Enter   Train    ·    Amber left after a run comes home", 640, 708, 0, Fog, 1);
-    }
     void GroveScreen()
     {
         var web = Grove.Web; var n = Grove.Steps[step]; var list = memory.Learned; int points = Points, free = points - list.Count; var merit = Merit;

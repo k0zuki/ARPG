@@ -45,7 +45,12 @@ public sealed partial class CrossingGame
         Press(); Press(Keys.Down); Press(Keys.Enter); Test(memory.Smithy[trade] == 1 && memory.Amber == prices[1] - 1, "Training costs amber");
         Press(); Press(Keys.Enter); Test(memory.Smithy[trade] == 1 && memory.Amber == prices[1] - 1, "Too little amber buys nothing");
         memory.Amber = prices.Sum(); for (int i = 0; i < 9; i++) { Press(); Press(Keys.Enter); }
-        Test(memory.Smithy[trade] == Smithy.Top && memory.Amber == prices[0] && memory.Smithy.Count == 1, "A complete line takes no more amber");
+        Test(memory.Smithy[trade] == prices.Length && memory.Amber == prices[0] && memory.Smithy.Count == 1, "A complete line takes no more amber");
+        int whole = memory.Amber + Smithy.Paid(memory.Smithy);
+        Press(); Press(Keys.X); Test(memory.Smithy.Count == 1, "Taking the amber back asks first"); Press(); Press(Keys.X); Test(memory.Smithy.Count == 0 && memory.Amber == whole, "All the amber comes back");
+        memory.Smithy = new() { [trade] = 5, ["redraw"] = 1, ["burn"] = 2, ["keep"] = 1, ["purse"] = 1 };
+        Press(); Press(Keys.Right); for (int i = 0; Bench[craft].Id != "order" && i < 20; i++) { Press(); Press(Keys.Down); }
+        string before = memory.Ordered; Press(); Press(Keys.C); Test(bench == 1 && memory.Ordered != before, "Another weapon is ordered");
         Press(); Press(Keys.Q); Test(!smithy && grove, "Back to the grove"); memory.Amber = 0; Press();
         Press(Keys.H); Press(Keys.G); Press(Keys.D2); Test(memory.Spec[0] == 0 && memory.Patron == 1, "Mastery and patron");
         Press(Keys.Escape); Press(Keys.Tab, Keys.D2); Press(Keys.Enter);
@@ -57,9 +62,11 @@ public sealed partial class CrossingGame
         Test(pausedOak, "Focus loss");
         Press(Keys.Escape); oak.Xp = oak.Need; Press(); Test(oak.Mode == State.Draft, "First level draft");
         Press(Keys.Tab); Test(oak?.Mode == State.Draft, "Tab does not end the run on the gift screen"); Press();
+        string first = oak!.Options[0].Id; Press(Keys.X); Test(oak.Burns == 1 && oak.Options.Count == 3 && oak.Options.All(o => o.Id != first), "A card is thrown away");
+        Press(); Press(Keys.C); Test(oak.Keeps == 0 && oak.Aside == oak.Options[0], "A card is set aside"); Press(); Press(Keys.C); Test(oak.Keeps == 1 && oak.Aside == null, "And put back"); Press();
         Press(Keys.D1); Test(oak!.Mode == State.Fight && oak.Slots[0].Links.Count == 1, "Support equips");
         Press(Keys.P); Press(Keys.R); Test(oak.Tick == 0 && oak.Level == 1, "Restart");
-        oak.Amber = 7; oak.Gathered = 9; int had = memory.Xp; Press(Keys.P); Press(Keys.Tab); Test(oak != null && parting, "Ending a run asks once more"); Press(Keys.Escape); Test(oak != null && pausedOak && !parting, "Escape takes it back"); Press(Keys.Tab); Press(); Press(Keys.Tab); Test(oak == null && memory.Amber == 7 && memory.Xp == had + 9, "Amber and experience come home from an abandoned run"); Press(Keys.B); Press(Keys.Enter); Test(oak.Showcase && oak.Slots.Count == 2, "Build trials");
+        oak.Amber = oak.Purse + 7; oak.Gathered = 9; int had = memory.Xp; Press(Keys.P); Press(Keys.Tab); Test(oak != null && parting, "Ending a run asks once more"); Press(Keys.Escape); Test(oak != null && pausedOak && !parting, "Escape takes it back"); Press(Keys.Tab); Press(); Press(Keys.Tab); Test(oak == null && memory.Amber == 7 && memory.Xp == had + 9, "Amber and experience come home from an abandoned run"); Press(Keys.B); Press(Keys.Enter); Test(oak.Showcase && oak.Slots.Count == 2, "Build trials");
         // A lost run: the hero falls first, any key brings the result at once, and trying again needs neither.
         void Lose() { oak = new Run(0, 5001, god: "death", longFight: true) { Tick = 9000 }; recorded = false; oak.Quarry = oak.Spawn(Ranks["livonian.knight"], oak.P + new Vec(9, 0)); oak.RescueUntil = 9001; Press(); }
         Lose(); var lost = oak; Test(oak.Mode == State.Lost && Falling(oak), "The hero falls before the result");
@@ -345,6 +352,11 @@ public sealed partial class CrossingGame
             case 67: Sim(1, 6000); pausedOak = parting = true; break;
             case 68: Sim(0, 600); oak!.Mode = State.Won; Finish(); break;
             case 69: oak = null; title = true; entry = 7; settings.Music = 60; break;
+            // The second page of the smithy, a choice with all its buttons, a card that was set aside, and the marshal's weapons.
+            case 80: oak = null; examples = false; grove = smithy = true; bench = 1; craft = 4; memory = new() { Amber = 2400, Smithy = new() { ["redraw"] = 1, ["burn"] = 2, ["keep"] = 1, ["word"] = 1, ["order"] = 2 } }; break;
+            case 81: grove = smithy = false; Sim(1, 600); oak!.Xp = oak.Need; StepOak(Vec.Zero, false); oak.Keep(1); hand = 1; break;
+            case 82: hand = 0; oak!.Choose(0); oak.Xp = oak.Need; StepOak(Vec.Zero, false); break;
+            case 83: oak!.Choose(0); oak.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
             case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }

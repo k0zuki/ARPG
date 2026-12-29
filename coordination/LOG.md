@@ -2,6 +2,14 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-29 · Claude · The second page of the smithy
+
+- The director chose more facets (113, [C-011](../design/ideas/C-011-more-facets-for-the-smithy.md)). Programmed in the draft of the new tree: seven lines about the player's choices, and a button that gives all the amber back.
+- **Compiled once, not tested.** That single build came before the director's yes for this page, which was a mistake. New rule checks, input checks and four pictures are written but have not run.
+- **Changed in the saves:** `oak-v3.json` also keeps the ordered weapon.
+- **Stand-ins:** the seven new lines show a plain diamond until ChatGPT has drawn their symbols (A-011).
+- **Guesses:** all numbers and prices; amber left from the purse does not come home, so that nobody earns by starting and leaving; a card set aside stays when the other cards are redrawn.
+
 ## 2026-12-29 · Claude · The main menu
 
 - The director asked for a main menu, two sound sliders and better pages after it (114). Programmed on top of the new tree, as a draft: a title page with a list, sliders for music and effects there and in the pause, a hero page that also shows patron, mastery and the three run lengths, a pause with buttons that asks once more before a run ends, and two more buttons after a fight.

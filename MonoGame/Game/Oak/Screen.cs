@@ -119,7 +119,7 @@ public sealed partial class CrossingGame
             Wrap(o.Cost, x, r.Y + (o.Kind == "weapon" ? 278 : 254), 318, 0, Gold, 19);
         }
         if (s.Trading) Text($"His toll is {T.Ferry.Price} amber.   You have {s.Amber}.", 640, 602, 2, Gold, 1);
-        else if (!s.Arming) Button(new(493, 578, 294, 49), s.RollCost == 0 ? "R    REDRAW   /   FREE" : $"R    {s.RollCost} AMBER    /    {s.Amber} HELD");
+        else ChoiceTools(s);
         Label("1 – 3    Choose    /    Arrows and Enter", 640, 666, Sand, 1);
     }
     // The rarer values, shown once the hero has them.

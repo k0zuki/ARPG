@@ -281,6 +281,7 @@ public sealed partial class Run
         if (Mode != State.Fight) return;
         if (Tick >= Limit) { Mode = Route && Room < 3 ? State.Rest : State.Won; if (Mode == State.Won) Cue("victory"); return; }
         if (finds > 0) { finds--; Arm(); return; }
+        if (gift) { gift = false; Present(); return; }
         if (rollExtra > 0) { rollExtra--; Deal(); return; }
         if (Board()) return;
         LevelUp();

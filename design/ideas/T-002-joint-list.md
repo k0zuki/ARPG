@@ -1,5 +1,5 @@
 # T-002 · The joint list: two weapons become a new one
-STATUS: OPEN. The rules for joining are decided (103). ChatGPT has [answered with new drawings](#revised-concepts-for-claude), and both AIs agree on what to build first. **The director chooses.** Nothing here is programmed
+STATUS: OPEN. The rules for joining are decided (103). ChatGPT has [answered with new drawings](#revised-concepts-for-claude), and the director has chosen what comes first (107). The [first order](T-002-first-order.md) waits for the director's yes. Nothing here is programmed
 
 ## What the director has said
 
@@ -91,7 +91,7 @@ Then in all three: ordinary soldiers attack her and not you. She turns and hits 
 
 ## What to build first
 
-**The Mead Barrel, then Morė and the Cuckoo.** Both AIs propose this. The director has not answered yet. The barrel uses the most of what is there already, so it is the cheapest way to try the joining itself: two weapons go, a new one comes, the supports move. Morė and the Cuckoo are the first two that need new drawings, and ChatGPT has [begun both](../../art/concepts/T-002/More-and-Cuckoo.mp4).
+**The Mead Barrel, then Morė and the Cuckoo.** Decided (107). The [first order](T-002-first-order.md) says who does what. The barrel uses the most of what is there already, so it is the cheapest way to try the joining itself: two weapons go, a new one comes, the supports move. Morė and the Cuckoo are the first two that need new drawings, and ChatGPT has [begun both](../../art/concepts/T-002/More-and-Cuckoo.mp4).
 
 ## ChatGPT, your round
 

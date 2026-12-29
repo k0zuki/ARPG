@@ -20,7 +20,24 @@ WORDS = {'#wave': 'a singing or drumming weapon', '#melee': 'a close weapon', '#
          'mark': 'something that marks', 'puddle': 'something that leaves puddles', 'push': 'something that shoves', 'shock': 'something that shocks', 'burn': 'something that burns', 'wet': 'something that wets', 'poison': 'something that poisons',
          'stun': 'something that staggers', 'hearth': 'a fire on the ground', 'curse': 'something that curses', '>2.5': 'a slow weapon', '<1.5': 'a fast weapon'}
 # Steps that only change a number. The rest is done by a rule in the code, under the number the step had in the old tree.
-STATS = {'river.current1': {'push': .5}}
+STATS = {'river.current1': {'push': .5}, 'graves.shut': {'dash': 1, 'frail': 50}}
+# Steps that change a number under a condition. What each word means stands in Core/Oak/Steps.cs. Limits are seconds, tiles or percent, whatever the condition counts.
+def boon(gives, amount, when='', limit=0, range=0, count=0): return {k: v for k, v in dict(gives=gives, amount=amount, when=when, limit=limit, range=range, count=count).items() if v or k in ('gives', 'amount')}
+BOONS = {
+    'river.ford2': [boon('power', 6, 'wet')], 'river.current3': [boon('power', 15, 'strode', limit=6)], 'river.rain1': [boon('tiles', 1, 'water')],
+    'forge.horn1': [boon('power', 6, 'crowded', range=3, count=3)], 'forge.horn2': [boon('power', 8, 'unhurt')], 'forge.horn3': [boon('speed', 6, 'still', limit=1)], 'forge.horn4': [boon('area', 6, 'healthy', limit=80)],
+    'forge.breaker1': [boon('stagger', 25, 'shield')], 'forge.breaker2': [boon('seam', 10)], 'forge.breaker4': [boon('reach', 4, 'melee')],
+    'song.voice1': [boon('reach', 4, 'wave')], 'song.voice2': [boon('audience', 15, count=3)], 'song.voice4': [boon('reach', 15, 'unwatched', range=2)],
+    'song.rhythm1': [boon('stagger', 15, 'rested', limit=3)], 'song.rhythm2': [boon('power', 20, 'nth', count=4)], 'song.rhythm3': [boon('power', 6, 'slow', limit=2.5)], 'song.rhythm4': [boon('area', 20, 'starved', limit=2)],
+    'song.choir3': [boon('sooner', .2, count=5)],
+    'graves.eye3': [boon('power', 8, 'hurt', limit=50)], 'graves.eye': [boon('grudge', 2, range=3)], 'graves.shut': [boon('power', 25)],
+    'hive.hearth2': [boon('power', 6, 'zone')], 'hive.hearth3': [boon('power', 8, 'dying', limit=33.333)], 'hive-storm': [boon('power', 10, 'wounded')],
+    'storm.arrow1': [boon('stagger', 25, 'flown', limit=6)], 'storm.arrow2': [boon('power', 8, 'alone', range=2)], 'storm.arrow3': [boon('power', 10, 'poised')], 'storm.arrow': [boon('power', 30, 'close', range=2)],
+    'storm.feather2': [boon('speed', 10, 'dashed', limit=2)], 'storm.feather3': [boon('flight', 15)], 'storm.lightning3': [boon('power', 6, 'fast', limit=1.5)],
+    'storm.open': [boon('speed', 15, 'walking'), boon('reach', -20, 'walking')],
+    'forge.dash': [boon('brisk', 20, limit=1)], 'song.dash': [boon('heels', 20, range=1.5)], 'graves.dash': [boon('lure', .6, range=4)], 'hive.dash': [boon('smoke', .5, range=4)], 'storm.dash': [boon('spark', .25)]}
+# Steps that do what a step of the old tree did, under a new name.
+RULES = {'river.dash': '27'}
 DEED = {'song': 'night.vele', 'forge': 'teutonic.master', 'river': 'night.zaltys', 'storm': 'livonian.marshal', 'hive': 'night.kaukas', 'graves': 'night.wraith'}
 
 def turn(x, y, k):
@@ -47,8 +64,9 @@ for s in D['steps']:
     if cost: n['cost'] = cost[0].upper() + cost[1:]
     if i in NEEDS or s['need'] in NEED: n['needs'] = NEEDS.get(i) or NEED[s['need']]
     if i in STATS: n['stats'] = STATS[i]
-    elif s.get('old'): n['rule'] = s['old']
-    elif kind not in ('Gate', 'Road'): n['soon'] = True
+    if i in BOONS: n['boons'] = BOONS[i]
+    if i in RULES or s.get('old') and i not in STATS: n['rule'] = RULES.get(i) or s['old']
+    if not n.keys() & {'stats', 'boons', 'rule'} and kind not in ('Gate', 'Road'): n['soon'] = True
     if kind == 'Keystone': n['rival'] = i.replace('.open', '.shut') if i.endswith('.open') else i.replace('.shut', '.open')
     if s.get('deed'): n['deed'] = {'enemy': DEED[i.split('.')[0]], 'text': s['deed']}
     n['links'] = [b for a, b in D['links'] if a == i]; n['x'], n['y'] = x, y

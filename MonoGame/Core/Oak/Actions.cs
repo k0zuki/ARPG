@@ -4,7 +4,7 @@ namespace Skuodas;
 public sealed partial class Run
 {
     (Cast c, int until, double power)? bank;
-    float Width(Slot s) => Stats.Area * .01f * (s.Has("widen") ? 1 + (float)s.Of("widen") / 100 : s.Has("focus") ? .65f : 1);
+    float Width(Slot s) => (Stats.Area + (float)(Wider + s.Swell)) * .01f * (s.Has("widen") ? 1 + (float)s.Of("widen") / 100 : s.Has("focus") ? .65f : 1);
     public double Interval(Slot s) => (s.Interval * (Is("hunt", 0) && s.Id == "bow" ? 1.2 : 1) + (N("18") && Tag(s.Id, "melee") ? .35 : 0)) * 100 / Stats.Speed;
     // What a support does to the damage of its weapon, always.
     static double Weight(string id, int rank) => Links[id].Power * (Links[id].Climb is { Damage: true } ? 1 + Links[id].At(rank) / 100 : 1);
@@ -23,7 +23,7 @@ public sealed partial class Run
         // Ilgesys costs reach. Waves pay for it where they start, fires and jars with their radius.
         float cost = Tag(s.Id, "hex") && s.Has("slow") ? 2 : 0;
         float range = s.Skill.Reach + (s.Id == "fork" && Is("farmer", 0) ? 4 - Slots.Count : 0);
-        return wave || s.Id is "hammer" or "sweep" ? range * Width(s) : range - cost;
+        return Far(s, wave || s.Id is "hammer" or "sweep" ? range * Width(s) : range - cost, wave);
     }
     // Only for the pictures: will this weapon strike within so many ticks if nothing changes? The hero then raises it in time.
     public bool Poised(Slot s, int ticks) => s.Due > Tick && s.Due - Tick <= ticks && !(Tag(s.Id, "minion") && Colony(s) >= BeeCap(s))
@@ -51,14 +51,17 @@ public sealed partial class Run
         bool has(string link) => s.Has(link);
         bool melee = Tag(k, "melee"), impact = Tag(k, "impact"), wave = Tag(k, "wave"), minion = Tag(k, "minion");
         if (minion && Colony(s) >= BeeCap(s)) { s.Due = Tick + 10; return; }
+        s.Swell = Starved(s);
         var nearest = Target(s);
-        if (nearest == null) { s.Due = Tick + 4; return; }
+        if (nearest == null) { s.Due = Tick + 4; if (s.Hungry == 0) s.Hungry = Tick; return; }
+        // With more area it may just have found somebody, so the reach is measured again.
+        s.Hungry = 0; w = Width(s); range = Range(s);
         Primary++; s.Count++; CastTick = Tick; Weapon = k;
         s.Due = Tick + Frames(Interval(s));
         var origin = P; var focus = nearest.P; var dir = Toward(s, nearest);
         CastDir = s.Aim = dir; s.Cast = Tick;
         if (Math.Abs(dir.X) > .1) Left = dir.X < 0;
-        var c = new Cast(s, ++castId, P, Power(s));
+        var c = new Cast(s, ++castId, P, Power(s)); Ready(c);
         if (Is("rider") && k == "spear" && Momentum >= (Is("rider", 0) ? 4 : 6)) { c.Primed = true; Momentum = 0; }
         if (has("silence"))
         {
@@ -82,7 +85,7 @@ public sealed partial class Run
         }
         if (wave || impact && Choir && s.Count % 2 == 0)
         {
-            float r = (wave ? range : 7.5f * w) + (N("00") && firstWave++ == 0 ? 2 : 0) - (has("slow") ? 2 : 0);
+            float r = (wave ? range : Far(s, 7.5f * w, true)) + (N("00") && firstWave++ == 0 ? 2 : 0) - (has("slow") ? 2 : 0);
             double mult = wave ? 1 : .5;
             var at = N("08") ? priorAnswer ?? origin : origin;
             Front(c, at, 0, r, mult * (Is("singer", 0) && k == "song" ? 1.6 : 1));
@@ -125,7 +128,7 @@ public sealed partial class Run
             for (int j = 0; j < count; j++)
             {
                 float angle = Angle(dir) + (j == 0 ? 0 : j == 1 ? .314f : -.314f);
-                float speed = s.Skill.Flight / 60 * (has("homing") ? .8f : 1);
+                float speed = s.Skill.Flight / 60 * (1 + (float)Best("flight") / 100) * (has("homing") ? .8f : 1);
                 Shots.Add(new(P, Dir(angle) * speed, has("orbit") ? Frames(s.Of("orbit")) : (int)MathF.Ceiling((k == "jar" ? Dist(P, focus) : range) / speed), c, null, (count == 3 ? (float)s.Of("volley") / 100 : 1) * (has("return") ? .85f : 1)));
             }
             Cue(k == "jar" ? "jar-throw" : k);
@@ -155,6 +158,7 @@ public sealed partial class Run
     }
     void Front(Cast c, Vector2 p, int voice, float size, double power)
     {
+        power *= Audience(p, size);
         Waves.Add(new(p, c, voice, size, (Tag(c.Id, "wave") ? c.Slot.Skill.Flight : 4) * (voice < 0 && N("05") ? 1.2f : 1), power));
         if (c.Id == "drum") Cue("drum"); else Cue("v" + ((Primary + (voice == 1 ? 2 : 0)) % 6));
         Show(c.Id == "drum" ? "beat" : voice == 0 ? "call" : voice < 0 ? "return" : "answer", p, 56);
@@ -342,7 +346,7 @@ public sealed partial class Run
             {
                 Hit(e, c, q.Power, !q.Returning); if (q.Returning) Pin(e, 60);
             }
-        if (targets.Length > 0 && !q.Returning) Fork(c, targets[0]);
+        if (targets.Length > 0 && !q.Returning) { Fledge(q, targets[0]); Fork(c, targets[0]); }
     }
     void Projectiles()
     {
@@ -377,7 +381,7 @@ public sealed partial class Run
                     else if (q.Returning || Tag(c.Id, "minion") || c.Victims.Add(e.Id))
                     {
                         bool stopped = !Tag(c.Id, "minion") && !q.Returning && Guards(e, before);
-                        Hit(e, c, q.Power, !q.Returning);
+                        Hit(e, c, q.Power, !q.Returning); Fledge(q, e);
                         if (stopped) { q.Life = 0; }
                         else
                         {

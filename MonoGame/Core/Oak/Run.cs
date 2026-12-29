@@ -48,6 +48,8 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     // Since when he looks back at a spirit, and at which. Meanwhile he hardly walks.
     public int Glance = -1000;
     public Soldier? Ghost;
+    // Until when he runs to the place the hero has just left, and where that is.
+    public int Lured; public Vector2 Lure;
     public float Walk;
     public Cast? Wound;
 }
@@ -73,7 +75,7 @@ public sealed class Shot(Vector2 p, Vector2 v, int life, Cast? cast, Soldier? en
     public Cast? C = cast;
     public Soldier? Owner = enemy;
     public HashSet<int> Seen = [];
-    public bool Returning, Skipped;
+    public bool Returning, Skipped, Fledged;
 }
 public sealed class Insect(Vector2 p, int life, Cast c)
 {
@@ -97,6 +99,10 @@ public sealed class Cast(Slot slot, int id, Vector2 origin, double power)
     public double Of(string key) => Slot.Of(key);
     public bool First = true, Crit, Arc, Charge, DotTransfer, DeathPulse, MarkSpread, Broken, Primed, Short, Thunder, Stolen;
     public int Marked, Crosses, Embers;
+    // For the steps of the tree: more damage for this use, in percent. Whether the hero had walked before it. Whom it has met.
+    public double Boost;
+    public bool Rested;
+    public HashSet<int>? Met;
     public Dictionary<int, (int voice, int tick)> Pairs = [];
     public HashSet<int> Victims = [];
 }
@@ -152,12 +158,12 @@ public sealed partial class Run
     {
         Mode = State.Fight;
         Mobs.Clear(); Areas.Clear(); Bees.Clear(); Shots.Clear(); Waves.Clear(); Fx.Clear(); events.Clear(); deaths.Clear(); Sounds.Clear(); Dead.Clear(); feared.Clear();
-        Tick = WaveIndex = Dash = Safe = Slow = Sick = Nightmare = Hurt = Shield = ShieldUntil = LapKills = DashEnd = 0;
+        Tick = WaveIndex = Dash = Safe = Slow = Sick = Nightmare = Hurt = Shield = ShieldUntil = LapKills = DashEnd = Brisk = 0; stretch = 0;
         firstWave = firstArc = firstCurse = bread = 0; lastHeal = -60; nextBee = 120; Wall = -60; CastTick = -100; Hp90 = Hp180 = 0;
         Shuffled = Dressing = Moving = false; priorAnswer = null; bank = null; Momentum = 0;
         SiteIndex = new[] { 0, 2, 1, 4 }[Room]; P = Pos(SiteIndex); Nav.Fill(P); Scatter(); nextPush = 90; ghosts = coming = trained = 0; drip = 0; nextBearer = T.Marshal.First * 60;
         Bell = -1; FerryUntil = 0; hush = null; hushed = false;
-        foreach (var s in Slots) { s.Due = 20; s.Previous = null; s.Count = 0; s.Cast = -100; }
+        foreach (var s in Slots) { s.Due = 20; s.Previous = null; s.Count = s.Hungry = 0; s.Lead = s.Swell = 0; s.Cast = -100; }
         deck = new(Seed + Room * 5189); visit = deck.NextDouble() < T.Encounters.PlagueChance && !Long; deck.Shuffle(kinds);
         if (God == "devil" && Room == 0 && !Showcase) rollExtra = 2;
     }
@@ -232,15 +238,15 @@ public sealed partial class Run
         if (Moving) { Face = Unit(move); if (Math.Abs(Face.X) > .01f) Left = Face.X < 0; still = 0; } else if (++still >= 60) Momentum = 0;
         if (dodge && Tick >= Dash)
         {
-            DashDir = Face; Dash = Tick + DashWait; DashEnd = Tick + 12; Safe = Math.Max(Safe, Tick + 17);
+            DashDir = Face; Dash = Tick + DashWait; DashEnd = Tick + 12; Safe = Math.Max(Safe, Tick + 17); TakeOff();
             if (N("27")) Pool(P, 1.8f, 120); Show("dust", P, 27); Cue("dash");
         }
         bool wet = Terrain.Water(P) || Areas.Any(z => z.Kind == "wet" && z.Includes(P));
-        float rate = Stats.Walk * .001f * (Terrain.Water(P) && !N("20") ? .84f : 1) * (!wet && Is("boatman") && !Is("boatman", 2) ? .9f : 1) * (!wet && N("28") ? .88f : 1) * (Tick < Slow ? 1 - SlowPct * .01f : 1);
+        float rate = Stats.Walk * .001f * (Terrain.Water(P) && !N("20") ? .84f : 1) * (!wet && Is("boatman") && !Is("boatman", 2) ? .9f : 1) * (!wet && N("28") ? .88f : 1) * (Tick < Slow ? 1 - SlowPct * .01f : 1) * (Tick < Brisk ? 1 + (float)Best("brisk") / 100 : 1);
         Vector2 delta = Tick < DashEnd ? DashDir * ((Is("boatman", 2) ? 3 : 5) / 12f) : Moving ? Face * rate : Vector2.Zero;
         var prev = P; P = Terrain.Slide(P, delta);
         if (Dist(P, prev + delta) > .028f) { Contact = P + Unit(delta) * .5f; Wall = Tick; }
-        Walk += Dist(prev, P); Momentum += Dist(prev, P);
+        Walk += Dist(prev, P); Momentum += Dist(prev, P); Stride(Dist(prev, P));
         if (Tick < DashEnd && Tick % 3 == 0) Show("dust", prev, 27);
         if (Tick % 30 == 1) SiteIndex = Enumerable.Range(0, Map.Sites.Length).MinBy(i => Dist(Pos(i), P));
     }
@@ -262,6 +268,7 @@ public sealed partial class Run
         }
         if (Tick % 3 == 1) Status();
         Forget(); Fear();
+        Hasten();
         foreach (var s in Slots) if (s.Due <= Tick) Use(s);
         ActiveEffects();
         while (deaths.Count > 0) deaths.Dequeue()();

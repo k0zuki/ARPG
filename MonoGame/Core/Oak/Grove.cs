@@ -6,10 +6,10 @@ public record Deed(string Enemy, string Text);
 // One step of the web. Links name its neighbours, each road is written once. Cost is the price of a keystone, in words.
 // Needs says what it takes to do anything. Every group must be met, by any one of its entries: a kind of weapon by tag (#melee),
 // a fact that weapons and supports bring (curse), one support (=aidas), another step (@river.dash) or a slow or fast weapon by its seconds (>2.5, <1.5).
-// Stats are numbers for the hero. Rule names the part of the code that does the rest. Soon: approved, but it does nothing yet.
+// Stats are numbers for the hero. Boons are numbers that count under a condition, see Steps.cs. Rule names the part of the code that does the rest. Soon: approved, but it does nothing yet.
 // Of two rivals only one can be learned.
 public record Step(string Id, string Name, string Effect, string Kind, string Branch, string[] Links, int X, int Y, string Wheel = "", string Cost = "",
-    string[][]? Needs = null, Dictionary<string, double>? Stats = null, string? Rule = null, string? Rival = null, Deed? Deed = null, bool Soon = false);
+    string[][]? Needs = null, Dictionary<string, double>? Stats = null, Boon[]? Boons = null, string? Rule = null, string? Rival = null, Deed? Deed = null, bool Soon = false);
 public record Place(string Name, int X, int Y, int[] Tint);
 // What a step of the older tree cost in amber. Only for giving it back.
 public record Prior(int Price, double Growth, double Power);

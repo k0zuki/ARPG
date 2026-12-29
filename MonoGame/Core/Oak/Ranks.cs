@@ -291,6 +291,7 @@ public sealed partial class Run
             }
             Vector2 to = Unit(e.Seek - e.P);
             if (home) to = Dist(e.P, e.Home) < 1 ? Vector2.Zero : Unit(e.Home - e.P);
+            else if (e.Lured > Tick && Terrain.Sight(e.P, e.Lure, .37f)) to = Dist(e.P, e.Lure) < .5f ? Vector2.Zero : Unit(e.Lure - e.P);
             else if (e.Order > Tick && Dist(e.P, e.OrderPoint) > 1 && Terrain.Sight(e.P, e.OrderPoint, .37f)) to = Unit(e.OrderPoint - e.P);
             else if (e.Role == "spear" && d < range && Terrain.Sight(e.P, P)) to = d < 3 ? Unit(e.P - P) * .7f : d < 3.9f ? Vector2.Zero : to;
             else if (e.Role == "banner" && d < 7 && Terrain.Sight(e.P, P) && Mobs.Any(z => z.Standard > Tick && z.D.Faction == e.D.Faction && Dist(z.P, e.P) < Ways.BannerRadius)) to = d < 5.5f ? Unit(e.P - P) : Vector2.Zero;
@@ -403,6 +404,9 @@ public sealed partial class Run
         if (e.Pray == 0) return;
         e.Pray = 0; e.Broken = Tick + Frames(Ways.PrayerBroken); Show("shatter", e.P); Cue("crack");
     }
+    // Whether his blow, aimed as it is now, reaches this place.
+    static bool Covers(Soldier e, Vector2 p) => LineAttack(e.Role) ? Segment(p, e.P, e.Aim) <= Lane(e.Role) : SpotAttack(e.Role) ? Dist(p, e.Aim) <= 1.32f :
+        Dist(p, e.P) <= Reach(e.Role) && Vector2.Dot(Unit(p - e.P), e.Face) >= MathF.Cos(Arc(e.Role)) && (e.Role != "vele" || Dist(p, e.P) > .75f);
     void Release(Soldier e)
     {
         if (e.Charging) { e.Charging = false; e.Rush = Tick + Round(Ways.ChargeTo / Ways.ChargePace * 60); return; }
@@ -443,9 +447,7 @@ public sealed partial class Run
             if (k == "zaltys") { Show("spirit-zaltys", e.P, 27, Angle(e.Face), end: e.Aim); Cue("spirit-strike"); }
             return;
         }
-        bool strike = LineAttack(k) ? Segment(P, e.P, e.Aim) <= Lane(k) : SpotAttack(k) ? Dist(P, e.Aim) <= 1.32f :
-            Dist(P, e.P) <= Reach(k) && Vector2.Dot(Unit(P - e.P), e.Face) >= MathF.Cos(Arc(k)) && (k != "vele" || Dist(P, e.P) > .75f);
-        if (strike && Terrain.Sight(e.P, P))
+        if (Covers(e, P) && Terrain.Sight(e.P, P))
         {
             bool open = Tick >= Safe;
             Impact(e, e.Second ? a.SecondRaw : a.Raw);

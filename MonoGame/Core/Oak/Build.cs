@@ -17,6 +17,11 @@ public sealed class Slot(string id)
     // The number of a support at its present level.
     public double Of(string id) => Data.Links[id].At(Rank(id));
     public int Due, Count, Connected;
+    // For the steps of the tree. Lead: the part of a tick gained by attack speed that comes and goes. Hungry: since when it finds nobody. Swell: more area for this attack, in percent.
+    // Paced: how far the hero had walked when it last struck.
+    public double Lead, Swell;
+    public int Hungry;
+    public float Paced;
     // Only for the pictures: when it was last used, and in which direction.
     public int Cast = -100;
     public System.Numerics.Vector2 Aim;
@@ -62,9 +67,10 @@ public sealed partial class Run
         Mastery = example?.Choice ?? mastery; God = example?.God ?? god;
         // A prepared build brings its own rules and takes nothing from the tree.
         Nodes = new(nodes ?? []); if (example != null) Nodes.Clear();
+        boons = Nodes.Where(Grove.Steps.ContainsKey).SelectMany(k => Grove.Steps[k].Boons ?? []).ToLookup(b => b.Gives);
         Rules = new((example?.Rules ?? Nodes.AsEnumerable()).Select(k => Grove.Rule(k)));
         this.roads = roads ?? new Dictionary<string, string>(); this.body = example?.Stats ?? body ?? new Dictionary<string, double>();
-        Recalculate(); MaxHp = Hp = Hero.Hp + Round(Learned("health")); BonusPower = Round(Learned("power"));
+        Recalculate(); MaxHp = Hp = Frail(Hero.Hp + Round(Learned("health"))); BonusPower = Round(Learned("power"));
         if (example == null) Slots.Add(new(Hero.Starter)); else foreach (var s in example.Slots) Slots.Add(new(s.Skill) { Links = [.. s.Links] });
         if (!Legal()) throw new InvalidOperationException("Incompatible loadout");
         draft = new(seed ^ 12921); StartRoom();

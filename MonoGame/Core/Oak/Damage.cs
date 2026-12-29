@@ -37,7 +37,7 @@ public sealed partial class Run
     {
         if (!e.EverCursed && (N("51") || Is("witch", 1))) Mark(e);
         e.EverCursed = true; e.Stacks = Math.Min(N("54") ? 2 : 3, (e.Curse > Tick ? e.Stacks : 0) + 1);
-        e.Curse = Tick + (360 + (N("50") ? 60 : 0)) / (Is("witch", 1) ? 2 : 1);
+        e.Curse = Tick + (360 + (N("50") ? 60 : 0)) / (Is("witch", 1) ? 2 : 1) * (Lasting(e) ? (int)Best("grudge") : 1);
     }
     void Wet(Soldier e) => e.Wet = Tick + (N("25") ? 240 : 180);
     void Steam(Soldier e) { if (e.Wet > Tick && e.Burn > Tick) { e.Wet = e.Burn = 0; Show("steam", e.P); Cue("steam"); } }
@@ -88,11 +88,11 @@ public sealed partial class Run
             e.P = next;
         }
     }
-    public void Damage(Soldier e, double raw, string type, Cast? c, int guard = 0, bool pulse = false, bool direct = false)
+    public void Damage(Soldier e, double raw, string type, Cast? c, int guard = 0, bool pulse = false, bool direct = false, int seam = 0)
     {
         if (!e.Alive || raw <= 0) return;
         double power = (e.Spent > Tick ? 1 + Ways.SpentPct / 100d : 1) * (N("37") && type == "lightning" && e.Wet > Tick ? 1.1 : 1);
-        int hit = Packet(raw, type, e.D, e.Armour, power, Sky(type), guard, e.Shock > Tick, e.Curse > Tick ? e.Stacks : 0);
+        int hit = Packet(raw, type, e.D, e.Armour - seam, power, Sky(type), guard, e.Shock > Tick, e.Curse > Tick ? e.Stacks : 0);
         if (direct) Siphon(Math.Min(e.Hp, hit));
         e.Hp -= hit; e.Flash = Tick + 5;
         if (type == "lightning") e.Shock = Tick + 180 + (N("30") ? 60 : 0) - (c?.Has("charge") == true ? 60 : 0);
@@ -204,6 +204,9 @@ public sealed partial class Run
         bool melee = Tag(k, "melee"), impact = Tag(k, "impact") || slam, sting = Tag(k, "minion") && !slam;
         string type = slam ? "physical" : has("bolt") ? "lightning" : has("frost") ? "cold" : s.Type;
         bool first = c.First && primary;
+        // What the tree adds is judged before the blow changes anything about him.
+        double learned = 1 + (c.Boost + Against(e, c)) / 100; bool open = primary && melee && Guards(e, c.Origin);
+        if (!repeat) Count(e, c);
         if (first)
         {
             c.First = false; c.Slot.Connected++; c.Crit = has("crit") && c.Slot.Connected % 4 == 0;
@@ -235,8 +238,8 @@ public sealed partial class Run
         if (first && has("coals")) { Burn(e, c); Areas.Add(new("coals", e.P, 2, Tick, Frames(c.Of("coals")), c)); Show("coals", e.P, 120); }
         int guard = k is "spear" or "fork" or "hammer" or "sweep" or "bow" or "jar" && Guards(e, c.Origin) ? e.D.Attack.FrontReductionPct : 0;
         if (guard > 0) { Show("chip", e.P + e.Face * .5f, 18); Cue("iron-hit"); }
-        var raw = (slam ? 60 : s.Raw) * c.Power * mult;
-        Damage(e, raw, type, c, guard, direct: primary && (k != "altar" || c.Victims.Add(e.Id)));
+        var raw = (slam ? 60 : s.Raw) * c.Power * mult * learned;
+        Damage(e, raw, type, c, guard, direct: primary && (k != "altar" || c.Victims.Add(e.Id)), seam: e.Stunned > Tick ? (int)Best("seam") : 0);
         if (Fact(k, "curse")) Curse(e);
         if (has("stare") && e.Stare == 0) e.Stare = 1;
         if (primary && e.Impale > 0 && e.Stored != c.Serial)
@@ -269,7 +272,7 @@ public sealed partial class Run
         if (raw > 0) Show("hit-" + (type switch { "fire" => "fire", "lightning" => "bolt", "cold" => "frost", "spirit" => k switch { "song" => "song", "drum" => "drum", "omen" => "bone", _ => "eye" }, _ => k switch { "swarm" => "honey", "bow" => "bow", "jar" => "water", _ => "iron" } }), e.P, 18);
         if (!e.Alive) return;
         if (raw > 0) Disturb(e);
-        int points = (slam ? 45 : s.Stagger) + (melee ? (Is("smith") ? 15 : 0) + (N("10") ? 10 : 0) : 0) + (has("heavy") && !repeat ? 60 : 0) + (impact && N("13") ? 30 : 0) + (N("19") && melee && e.Wet > Tick ? 50 : 0);
+        int points = (slam ? 45 : s.Stagger) + (melee ? (Is("smith") ? 15 : 0) + (N("10") ? 10 : 0) : 0) + (has("heavy") && !repeat ? 60 : 0) + (impact && N("13") ? 30 : 0) + (N("19") && melee && e.Wet > Tick ? 50 : 0) + (open ? (int)Best("stagger", "shield") : 0) + (first && c.Rested ? (int)Best("stagger", "rested") : 0);
         if (primary && (points >= Heavy || c.Crit || k == "bow" && raw >= e.Max * .3)) Reel(e, c, type == "physical");
         Force(e, Round(points * force * (repeat ? mult : 1) * (c.Primed && !Is("rider", 1) ? 2 : 1)), ring);
         if (primary && melee)

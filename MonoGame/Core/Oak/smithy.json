@@ -1,0 +1,13 @@
+{
+  "prices": [100, 250, 600, 1500, 4000],
+  "lines": [
+    {"id": "health", "name": "Health", "text": "+{0} maximum health", "step": 6},
+    {"id": "armour", "name": "Armour", "text": "+{0} armour", "step": 2},
+    {"id": "ward", "name": "Protection", "text": "Every blow does {0}% less damage", "step": 1},
+    {"id": "walk", "name": "Walking speed", "text": "+{0}% walking speed", "step": 1},
+    {"id": "dash", "name": "Dash recovery", "text": "The dash is ready {0} s sooner", "step": 0.1},
+    {"id": "reach", "name": "Pickup reach", "text": "+{0} tiles of pickup reach", "step": 0.3},
+    {"id": "sap", "name": "Lifesteal", "text": "+{0}% lifesteal", "step": 0.1},
+    {"id": "wisdom", "name": "Experience", "text": "+{0}% experience in a run", "step": 2}
+  ]
+}

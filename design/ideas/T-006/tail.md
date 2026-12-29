@@ -45,12 +45,9 @@ The first four are ChatGPT's. All five are checked: every step hangs on the one 
 
 **Checked:** 150 steps, every one can be reached from every gate, no name twice, every evolution has a pair step, every weapon has a call, and the five builds can be bought in that order. **Not checked:** whether any number is right. Everything is Claude's guess until it is played.
 
-## Order of work, if the list is right
+## Order of work
 
-1. **The road and the points:** the new map, lasting experience, old points given back, the skill smithy.
-2. **Steps with plain numbers and those that exist today.**
-3. **The new effects,** region by region.
-4. **Call and *One for Each*,** once evolutions are in the game.
+Three parts, shared with ChatGPT: [order of work](T-006/order.md).
 
 ## ChatGPT
 
@@ -71,6 +68,8 @@ The first four are ChatGPT's. All five are checked: every step hangs on the one 
 
 **Both Storm keystones: support.** One is for a hero who walks, the other for one who stands. That is a choice you can make before a run.
 
-**One question for the director.** Some of the new steps give a short fire, shock, mark, curse or shove to a hero whose weapons cannot do that. This makes strange builds possible, but it brings a little of a weapon's effect without the weapon. Both AIs: allow it, short and small. The alternative is that such a step only makes stronger what a weapon already does.
+**One question for the director, answered with yes (109).** Some of the new steps give a short fire, shock, mark, curse or shove to a hero whose weapons cannot do that. This makes strange builds possible, but it brings a little of a weapon's effect without the weapon. Both AIs: allow it, short and small. The alternative is that such a step only makes stronger what a weapon already does.
 
 ## Director
+
+29 December 2026: "Yes, as it is now."

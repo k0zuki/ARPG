@@ -128,7 +128,8 @@ public sealed partial class CrossingGame
     void PauseOak(Run s)
     {
         Box(0, 0, 1280, 720, Ink * .95f);
-        Text(s.Hero.Name, 61, 58, 4, Paper); Label("Paused   /   " + s.Stage.Name + "    ·    " + Clock(s.Tick), 1216, 58, Gold, 2);
+        Text(s.Hero.Name, 61, 58, 4, Paper); Label("Paused   /   " + s.Stage.Name + "    ·    " + Clock(s.Tick), 1216, 46, Gold, 2);
+        Label($"Seed {s.Seed}   ·   {s.Kills} slain   ·   {s.Hits} hits taken", 1216, 72, Fog, 2);
         Text($"{s.Hp} / {s.MaxHp} HP     ·     {s.Armour} armour     ·     " + string.Join("     ", s.Hero.Resist.Select(k => k.Key + " " + k.Value + "%")), 64, 116, 1, Sand);
         Text($"Walk {s.Stats.Walk}%    ·    Attack {s.Stats.Speed}%    ·    Area {s.Stats.Area}%    ·    Pickup {s.Stats.Reach:0.0} tiles    ·    Lifesteal {s.Lifesteal:0.#}%   ({s.Leached} HP)" + Extras(s) + $"    ·    {s.Amber} amber", 64, 139, 0, Green);
         var links = AllLinks();
@@ -141,7 +142,8 @@ public sealed partial class CrossingGame
             for (int i = 0; i < a.Links.Count; i++)
             {
                 string id = a.Links[i]; int y = 255 + i * 39;
-                if (links[swap].id == id) Box(x + 5, y - 17, 268, 34, new Color(72, 64, 43));
+                var row = LinkRow(j, i);
+                if (links[swap].id == id) Box(row.X, row.Y, row.Width, row.Height, new Color(72, 64, 43)); else if (row.Contains(pointerX, pointerY)) Border(row, Bronze);
                 TileIcon(id, x + 15, y - 13, 27); Text(Links[id].Name, x + 53, y, 1, Paper);
                 if (a.Rank(id) > 1) Text(a.Rank(id).ToString(), x + 262, y, 1, a.Grown(id) ? Gold : Sand, 1);
             }
@@ -151,33 +153,36 @@ public sealed partial class CrossingGame
             var v = links[swap]; var item = Links[v.id];
             Text(item.Name, 64, 488, 3, Paper);
             int rank = s.Slots[v.slot].Rank(v.id);
-            Wrap(item.Effect + " " + item.Cost + (rank > 1 ? $" At level {rank}: {item.Grows(1, rank)}" : ""), 64, 528, 1085, 1, Sand, 23);
+            Wrap(item.Effect + " " + item.Cost + (rank > 1 ? $" At level {rank}: {item.Grows(1, rank)}" : ""), 64, 522, 890, 1, Sand, 23);
             var targets = Enumerable.Range(0, s.Slots.Count).Where(i => s.MoveLink(v.slot, v.index, i, false)).Select(i => (i + 1).ToString()).ToArray();
-            Text("Arrows   Inspect    ·    " + (targets.Length == 0 ? "No other compatible slot" : "Move with " + string.Join(" / ", targets)) +
-                (s.God == "devil" && v.slot == 0 && v.index is 1 or 2 ? "   ·   Moving costs 5 maximum HP" : ""), 64, 590, 0, Gold);
+            Text("Arrows or click   Inspect    ·    " + (targets.Length == 0 ? "No other compatible slot" : "Move with " + string.Join(" / ", targets)) +
+                (s.God == "devil" && v.slot == 0 && v.index is 1 or 2 ? "   ·   Moving costs 5 maximum HP" : ""), 64, 603, 0, Gold);
         }
         else Wrap(Describe(s.Slots[0].Skill) + (s.Slots[0].Full ? " " + s.Slots[0].Skill.Peak?.Text : ""), 64, 510, 900, 2, Sand, 26);
-        Label($"Seed {s.Seed}   ·   {s.Kills} slain   ·   {s.Hits} hits taken", 64, 650, Fog);
-        Text("Esc   Resume    ·    R   Retry seed    ·    Tab   Heroes", 1216, 650, 1, Paper, 2);
+        Button(ResumeButton, "ESC    RESUME", !parting);
+        Button(RetryButton, "R    RETRY SEED");
+        Button(LeaveButton, parting ? "ENTER    YES, END IT" : "TAB    END THE RUN", parting);
+        if (parting) Text(s.Showcase ? "This run ends here. Esc takes it back." : "This run ends here. Its amber and experience come home. Esc takes it back.", 64, 705, 0, Warn);
+        SoundPanel();
     }
     void Debrief(Run s)
     {
         Box(0, 0, 1280, 720, Ink * .85f);
-        bool rest = s.Mode == State.Rest, lost = s.Mode == State.Lost, picture = Lamented(s);
+        bool rest = s.Mode == State.Rest, lost = s.Mode == State.Lost; var scene = Ending(s); bool picture = scene != null;
         int cx = EndCentre(s); string gap = picture ? "   ·   " : "     ·     ";
         // A defeat also shows the last blows. Everything else moves together for them.
         bool blows = lost && s.Blows.Count > 0; int Row(int plain, int tight) => blows ? tight : plain;
         if (picture)
         {
             var r = new Rectangle(64, 172, 540, 360);
-            batch.Draw(Sheet("Moments/same-bank")!, r, Color.White); Border(r, Bronze);
-            Text("“Same bank?”", r.Center.X, 566, 2, Sand, 1);
+            batch.Draw(scene!, r, Color.White); Border(r, Bronze);
+            Text(lost ? "“Same bank?”" : "“And who is that one?”", r.Center.X, 566, 2, Sand, 1);
         }
         Label(Upper(s.Stage.Name) + "   /   " + Clock(s.Tick) + "   /   SEED " + s.Seed, cx, 113, Gold, 1);
         Text(lost ? "The river takes its due" : rest ? "A moment by the fire" : "The ferryman calls", cx, Row(187, 163), 4, Paper, 1);
         Rule(cx - 280, Row(248, 209), 560);
         Text(lost ? s.Result : rest ? "Next   /   " + T.Phases[s.Room + 1].Name : s.Hero.Name + " survived the crossing", cx, Row(295, 245), 3, lost ? Warn : Green, 1);
-        Wrap(lost ? s.Source : rest ? "Carry your build forward. Recover 30% of max HP and gain 12% of base weapon power." : "The boatman counts his passengers twice. For once, the numbers agree.", cx, Row(351, 286), picture ? 570 : 664, 2, Sand, Row(28, 25), 1);
+        Wrap(lost ? s.Source : rest ? "Carry your build forward. Recover 30% of max HP and gain 12% of base weapon power." : "The boatman counts his passengers twice. There is one more than he took on.", cx, Row(351, 286), picture ? 570 : 664, 2, Sand, Row(28, 25), 1);
         if (blows)
         {
             Label("The last blows", cx, 375, Gold, 1);
@@ -193,6 +198,7 @@ public sealed partial class CrossingGame
         Text(s.Showcase ? "Build trial    ·    Nothing is kept" : rest ? "The road continues." : FormattableString.Invariant($"+{earned:N0} amber") + gap + FormattableString.Invariant($"+{grown:N0} lasting experience") + (ripe == 0 ? "" : gap + (ripe == 1 ? "1 new point for the grove" : $"{ripe} new points for the grove")), cx, Row(507, 527), 1, Gold, 1);
         if (rest) Button(new(444, 546, 392, 59), "ENTER    CONTINUE", true);
         else { Button(EndButton(s, 0), "R    RETRY SEED", true); Button(EndButton(s, 1), "ENTER    NEW SEED", true); }
-        Label(rest ? "Tab   Return to heroes" : "Tab    Heroes", cx, 650, Sand, 1);
+        if (rest) Label("Tab   Return to heroes", cx, 650, Sand, 1);
+        else { Button(EndButton(s, 2), "TAB    HEROES"); Button(EndButton(s, 3), "ESC    MAIN MENU"); }
     }
 }

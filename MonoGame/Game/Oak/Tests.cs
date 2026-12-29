@@ -14,6 +14,17 @@ public sealed partial class CrossingGame
             if (!ok) throw new InvalidOperationException(name);
             Console.WriteLine("PASS  " + name);
         }
+        // The title page: the list, both sliders, and every page opened from it leads back to it.
+        Test(title, "The game opens with the title page");
+        Press(Keys.J); Test(journal, "The guide opens from the title page"); Press(); Press(Keys.Escape); Test(title && !journal, "Back to the title page"); Press();
+        Press(Keys.E); Test(smithy && grove, "The smithy opens from the title page"); Press(); Press(Keys.Escape); Test(title && !grove && !smithy, "The smithy leads back"); Press();
+        int loud = settings.Effects; entry = 0; for (int i = 0; i < 7; i++) { Press(Keys.Down); Press(); }
+        Press(Keys.Left); Test(settings.Effects == loud - 5 && settings.Music == 100 && audio.Gain < 1, "Keys change the effects slider"); Press();
+        void Mouse(int x, int y, bool held) { var c = Canvas(); OakInput(default, new MouseState(c.X + x * c.Width / 1280, c.Y + y * c.Height / 720, 0, held ? ButtonState.Pressed : ButtonState.Released, default, default, default, default), default, true); }
+        Mouse(RailLeft + RailLength, RailY(0), true); Mouse(RailLeft + RailLength / 2, 300, true); Test(settings.Music == 50 && title, "The mouse holds a slider");
+        Mouse(RailLeft, 300, false); Mouse(RailLeft, 300, false); Test(settings.Music == 50 && grip < 0, "Letting go keeps the value");
+        entry = 0; Press(Keys.Escape); Test(entry == Entries.Length - 1, "Escape points at the way out first"); Press();
+        entry = 0; Press(Keys.Enter); Test(!title && oak == null, "Into the hero page"); Press(); Press(Keys.Escape); Test(title, "And back"); Press(); Press(Keys.Enter); Press();
         Press(Keys.T); memory.Xp = Grove.Total(3); Press(Keys.Down); Test(Grove.Steps[step].Kind != "Gate", "Grove navigation");
         string gate = memory.Gate, one = Grove.Next[gate][0], other = Grove.Gates.First(k => k != gate);
         string two = Grove.Next[one].First(k => Grove.Steps[k].Kind == "Road"), far = Grove.Web.Nodes.First(n => n.Kind == "Keystone" && n.Deed == null).Id;
@@ -48,7 +59,7 @@ public sealed partial class CrossingGame
         Press(Keys.Tab); Test(oak?.Mode == State.Draft, "Tab does not end the run on the gift screen"); Press();
         Press(Keys.D1); Test(oak!.Mode == State.Fight && oak.Slots[0].Links.Count == 1, "Support equips");
         Press(Keys.P); Press(Keys.R); Test(oak.Tick == 0 && oak.Level == 1, "Restart");
-        oak.Amber = 7; oak.Gathered = 9; int had = memory.Xp; Press(Keys.P); Press(Keys.Tab); Test(memory.Amber == 7 && memory.Xp == had + 9, "Amber and experience come home from an abandoned run"); Press(Keys.B); Press(Keys.Enter); Test(oak.Showcase && oak.Slots.Count == 2, "Build trials");
+        oak.Amber = 7; oak.Gathered = 9; int had = memory.Xp; Press(Keys.P); Press(Keys.Tab); Test(oak != null && parting, "Ending a run asks once more"); Press(Keys.Escape); Test(oak != null && pausedOak && !parting, "Escape takes it back"); Press(Keys.Tab); Press(); Press(Keys.Tab); Test(oak == null && memory.Amber == 7 && memory.Xp == had + 9, "Amber and experience come home from an abandoned run"); Press(Keys.B); Press(Keys.Enter); Test(oak.Showcase && oak.Slots.Count == 2, "Build trials");
         // A lost run: the hero falls first, any key brings the result at once, and trying again needs neither.
         void Lose() { oak = new Run(0, 5001, god: "death", longFight: true) { Tick = 9000 }; recorded = false; oak.Quarry = oak.Spawn(Ranks["livonian.knight"], oak.P + new Vec(9, 0)); oak.RescueUntil = 9001; Press(); }
         Lose(); var lost = oak; Test(oak.Mode == State.Lost && Falling(oak), "The hero falls before the result");
@@ -276,7 +287,7 @@ public sealed partial class CrossingGame
         switch (renderCount)
         {
             case 0: break;
-            case 1: Sim(0, 476, false); break;
+            case 1: title = false; Sim(0, 476, false); break;
             case 2: Sim(1, 600); oak!.Xp = oak.Need; StepOak(Vec.Zero, false); break;
             case 3: Sim(3, 2996); break;
             case 4: Sim(4, 6810); break;
@@ -329,6 +340,11 @@ public sealed partial class CrossingGame
             // The smithy with some training, and with a line that is complete.
             case 64: oak = null; examples = false; grove = smithy = true; craft = 5; memory = new() { Amber = 1830, Smithy = new() { ["health"] = 3, ["dash"] = 1, ["reach"] = 2, ["sap"] = 5 } }; break;
             case 65: craft = 6; memory.Amber = 90; break;
+            // The hero page with a patron and a mastery, the pause that asks once more, a victory, and the title page with a slider chosen.
+            case 66: grove = smithy = false; pick = 0; memory.Xp = Grove.Total(9); memory.Patron = 1; memory.Spec[0] = 0; break;
+            case 67: Sim(1, 6000); pausedOak = parting = true; break;
+            case 68: Sim(0, 600); oak!.Mode = State.Won; Finish(); break;
+            case 69: oak = null; title = true; entry = 7; settings.Music = 60; break;
             case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }

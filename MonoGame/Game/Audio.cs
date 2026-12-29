@@ -15,6 +15,8 @@ sealed class Audio : IDisposable
     static readonly JsonSerializerOptions Loose = new() { PropertyNameCaseInsensitive = true };
     // The heartbeat starts below this share of full health.
     public float LowHealth => effects.TryGetValue("heartbeat", out var beat) ? beat.Below : 0;
+    // The slider of the player, 0 to 1. It lies over the volumes of the table.
+    public float Gain = 1;
     public Action<string, float>? Record;
     public bool Enabled { get; private set; } = true;
     public Audio(Func<string, string> path)
@@ -71,14 +73,14 @@ sealed class Audio : IDisposable
     public void Play(string id, float volume = .35f, float pitch = 0)
     {
         if (Record != null) { Record(id, volume); return; }
-        if (!Enabled) return;
+        if (!Enabled || Gain <= 0) return;
         for (int i = playing.Count - 1; i >= 0; i--)
         {
             var p = playing[i]; if (p.State != SoundState.Stopped) continue;
             p.Dispose(); playing.RemoveAt(i);
         }
         if (playing.Count >= 32) return;
-        var a = sounds[id].CreateInstance(); a.Volume = volume; a.Pitch = pitch; a.Play(); playing.Add(a);
+        var a = sounds[id].CreateInstance(); a.Volume = volume * Gain; a.Pitch = pitch; a.Play(); playing.Add(a);
     }
     public void Tick(Arena s)
     {
@@ -121,7 +123,7 @@ sealed class Audio : IDisposable
                 loop.IsLooped = true; loop.Volume = 0;
             }
             if (loop.State != SoundState.Playing) loop.Play();
-            loop.Volume += (gain - loop.Volume) * .12f;
+            loop.Volume += (gain * Gain - loop.Volume) * .12f;
         }
         Set("wind", wind); Set("rain", rain); Set("embers", fire);
     }

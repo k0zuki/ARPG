@@ -17,13 +17,17 @@ Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself 
 
 | Where | Input | Action |
 |---|---|---|
-| Heroes | Left / right, 1–9 or 0, mouse | Pick among ten heroes. Enter or Space starts. |
-| Heroes | Tab | Switch between the 15-minute fight at the Split Oak, the 16-minute road and the 4-minute fight. |
+| Title page | Up / down and Enter, mouse | Choose from the list. B, T, E and J open the build trials, the grove, the smithy and the field guide directly. Escape points at *Quit*, a second Escape leaves the game. |
+| Title page and pause | Mouse | Drag the two sliders for music and effects in the lower right corner. On the title page the keys reach them too, below the list: left and right change them. |
+| Heroes | Left / right, 1–9 or 0, mouse | Pick among ten heroes. Enter or Space starts. Escape returns to the title page. |
+| Heroes | G, H | Choose the patron, and look through the three masteries of this hero after the first earned point. |
+| Heroes | Tab, mouse | Switch between the 15-minute fight at the Split Oak, the 16-minute road and the 4-minute fight. |
 | Heroes | B | Try eight prebuilt combinations. Left / right selects one. Enter starts. These runs bring nothing home. |
+| Heroes | E | Open the skill smithy. |
 | Heroes | T | Open the sacred grove. Point with the mouse or arrows. Click or Enter learns the whole road to a step, or gives a learned step back. In an empty tree, choose one of six gates to begin at. 1–3 choose what a road step gives. X clears the tree. H changes mastery after the first earned point. G opens the patron screen. Browse with arrows and press Enter to select. |
 | Heroes | J | Study the four factions. Up / down changes faction. Left / right changes rank. Tab opens the arsenal. |
 | Arsenal | Left / right, up / down | Compare skills and supports. The hint says whether a support fits the skill, fits with help from another support or weapon, or does not fit. Talents are not counted. |
-| Heroes | C | Play the original 90-second prototype. Press Tab from its loadout menu to return. See CLASSIC.md. |
+| Title page | C | Play the original 90-second prototype. Press Tab from its loadout menu to return. See CLASSIC.md. |
 | Combat | WASD or arrows | Move. Skills aim and fire automatically. Spear Thrust follows movement when a target is in that lane, then falls back to a nearby foe. |
 | Combat | Space | Break Away moves five tiles on a seven-second cooldown. Trees and deep water stop a dash. |
 | Combat | Hold Tab or V | Show the forest map or the movement boundaries. Neither pauses combat. |
@@ -32,7 +36,9 @@ Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself 
 | Combat | Esc or P | Pause and inspect your build. Losing focus also pauses live combat. |
 | Reward | 1–3, click or arrows and Enter | Take a card. R redraws free once per fight, then for 5 amber, and twice as much for each further one in the same choice. Tab does nothing here. |
 | Pause | Arrows, then 1–4 | Inspect a support and move it to a compatible skill. The panel warns about Velnias’s maximum HP cost. |
-| Pause or result | R / Tab | Retry this seed from the start or return to hero selection. At the final result R and Enter are two equal buttons: the same seed or a new one. |
+| Pause | Tab twice, or Tab and Enter | End the run and return to the heroes. Escape after the first press takes it back. |
+| Pause or result | R | Retry this seed from the start. |
+| Result | Tab / Escape | Return to the heroes or to the title page. At the final result R and Enter are two equal buttons: the same seed or a new one. |
 | Rest | Enter | Go on to the next fight. Entering a new clearing ends temporary effects. |
 | General | M / F / F11 | Toggle sound, lightning flashes or fullscreen. Disabling flashes leaves weather and damage rules intact. |
 
@@ -48,7 +54,7 @@ Move or dash through a barrel, pot or crate. Bread heals, amber pays for redraws
 
 The grove is one web of 150 steps. All heroes share one tree, which begins at one of six gates. Every acorn you pick up counts towards its points, also in a lost run or when you leave through Tab. The first point costs 50 experience, the tenth about 3,000 and the fortieth about 32,000. A step given back frees its point. The tree takes at most 40 steps and two keystones. Of each pair of keystones you can learn one. Six are locked until you fell a certain large enemy for the first time. A third keystone needs 25 points and a survived run. Many steps say *Not in the game yet* and do nothing for now. E opens the skill smithy beside the grove. There the amber left after your runs trains the body of all heroes in eight lines of five levels: health, armour, protection, walking speed, dash recovery, pickup reach, lifesteal and experience. Training cannot be given back. Patrons are available immediately through G. The first point unlocks mastery. Each hero can use one of three masteries or keep the unmodified passive.
 
-Experience, amber, steps and settings live in the local application data folder under **VelnioNesti/oak-v3.json**. The save of an older build, **oak-v2.json** or **oak-v1.json**, is read once: every step that was paid for becomes a free point, and its amber comes back for the skill smithy. The old files are never changed, so the older builds keep working. Completed attempts also append a local summary to **oak-v3.runs.ndjson**. No network service is required. There is no mid-run save.
+Experience, amber, steps, masteries and the patron live in the local application data folder under **VelnioNesti/oak-v3.json**. The loudness of music and effects, lightning flashes and fullscreen are kept apart in **settings.json** beside it. The save of an older build, **oak-v2.json** or **oak-v1.json**, is read once: every step that was paid for becomes a free point, and its amber comes back for the skill smithy. The old files are never changed, so the older builds keep working. Completed attempts also append a local summary to **oak-v3.runs.ndjson**. No network service is required. There is no mid-run save.
 
 ## What to watch for
 

@@ -44,6 +44,7 @@ public sealed partial class CrossingGame
     }
     void Panel(Rectangle r,bool hot=false)
     {
+        if(Framed(hot?"panel-chosen":"panel",r,24))return;
         Box(r.X,r.Y,r.Width,r.Height,hot?new Color(33,46,43)*.99f:Ink*.955f);
         Border(r,hot?Gold:Bronze,hot?2:1);
         if(hot)

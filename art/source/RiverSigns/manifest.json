@@ -1,0 +1,349 @@
+{
+  "order": "RiverSigns",
+  "assignment": "Direct request from the director for the ferry pole, omen stick and six missing support icons.",
+  "status": "PROPOSED",
+  "review": "Selected for handover. The previews are staged and in-game approval is pending.",
+  "base": "b4551f78eca59a96318cd7b5530264bc2c52cdfe",
+  "artPreviewBase": "f428822aa6bba1b6fd5d519e96863b9d9103118e",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "method": "Original pixel art drawn with code. Cloth poses vary the drape and woven trim. Comparisons use existing project captures, figures, frames and lettering.",
+  "layout": "Straight-alpha RGBA PNG, point sampling. Cells, anchors and offsets use screen pixels at 1280 × 720. Measure anchors from each cell’s top left. Row indices start at zero. Item paths are relative to this manifest. Other paths start at the repository root.",
+  "supportDisplayPixels": {
+    "gift": 53,
+    "guide": 37,
+    "pause": 27
+  },
+  "handover": "art/concepts/RiverSigns/README.md",
+  "references": [
+    "art/screenshots/playtest-05/fallen-idol-day.png",
+    "art/screenshots/playtest-06/ferryman-landing.png",
+    "art/screenshots/playtest-06/shield-wall.png",
+    "art/screenshots/playtest-06/crowd-night.png",
+    "art/screenshots/playtest-08/look-on.png",
+    "MonoGame/Game/Assets/Oak",
+    "MonoGame/Game/Oak/Ferry.cs",
+    "MonoGame/Core/Oak/balance.json"
+  ],
+  "items": [
+    {
+      "file": "Signs/pole.png",
+      "subject": "Ferry pole",
+      "view": "Upright shaft with iron shoe",
+      "size": [
+        32,
+        112
+      ],
+      "cell": [
+        32,
+        112
+      ],
+      "anchor": [
+        16,
+        104
+      ],
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "loop": false,
+      "edgePivot": [
+        16,
+        7
+      ],
+      "landingTie": [
+        16,
+        14
+      ],
+      "prompt": null,
+      "notes": "At the landing, anchor at the foot and attach the cloth at (16,14). Preserve the ring and lower the shaft over the existing 60 ticks. At the screen edge, pivot at (16,7) and attach the cloth there. Keep the 62 px inset and the timer.",
+      "sha256": "88525f9e4e8921643c0a6133acae8632cd9ca0a6e3904a3ab49a0786d5ee8df4"
+    },
+    {
+      "file": "Signs/binding.png",
+      "subject": "Ferry pole",
+      "view": "Ochre and teal cloth with bronze clasp",
+      "size": [
+        64,
+        816
+      ],
+      "cell": [
+        64,
+        48
+      ],
+      "anchor": [
+        32,
+        4
+      ],
+      "columns": 1,
+      "rows": 17,
+      "frames": 17,
+      "loop": false,
+      "swayPixels": [
+        -16,
+        -13,
+        -11,
+        -9,
+        -7,
+        -5,
+        -3,
+        -1,
+        0,
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        16
+      ],
+      "restRow": 8,
+      "playback": "Select by displacement. No timed loop.",
+      "prompt": null,
+      "notes": "Match this anchor to the tie point. Draw over the pole and keep the cloth upright. Select the nearest signed sway in screen pixels, with negative values to the left. At the landing use the existing sway doubled to screen pixels. For the edge sign use the bell tug for 50 ticks, then hold row 8.",
+      "sha256": "a7a1ccf9e85af2be81609559e7a07edbfcf694c9a1bcd903b88aff6ecc5402cc"
+    },
+    {
+      "file": "Signs/lot.png",
+      "subject": "Omen stick",
+      "view": "Horizontal notched birch lot with a red wool tie",
+      "size": [
+        32,
+        24
+      ],
+      "cell": [
+        32,
+        24
+      ],
+      "anchor": [
+        16,
+        12
+      ],
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "loop": false,
+      "supportId": "news",
+      "prompt": null,
+      "notes": "Replace Twig for both uses. Spin by 11 radians over the existing 32-tick arc. Place the mark at the recipient’s feet plus (-16,3) px, angled 0.3 radians.",
+      "sha256": "e004a35104d920c9384883c8c78e365355a2c1471030ecd684b1bcc4006c1079"
+    },
+    {
+      "file": "Supports/guest.png",
+      "subject": "Guest Right",
+      "view": "Boot stopped at the threshold of the fire",
+      "size": [
+        24,
+        24
+      ],
+      "cell": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "loop": false,
+      "supportId": "guest",
+      "family": "Hearth",
+      "prompt": null,
+      "notes": "Use the full cell in the support atlas.",
+      "sha256": "9471a2319ded1140bf03e2ff379ca40afa7c1945d5a4ceb8ae8b40ff204da2a9"
+    },
+    {
+      "file": "Supports/embers.png",
+      "subject": "Carried Embers",
+      "view": "A drifting flame shedding embers",
+      "size": [
+        24,
+        24
+      ],
+      "cell": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "loop": false,
+      "supportId": "embers",
+      "family": "Hearth",
+      "prompt": null,
+      "notes": "Use the full cell in the support atlas.",
+      "sha256": "5787d2d2ff6774d4960f80fa2b0a02e547878774b937887076a77e97ad0d123c"
+    },
+    {
+      "file": "Supports/warm.png",
+      "subject": "Warm Hands",
+      "view": "Palms sheltering a flame",
+      "size": [
+        24,
+        24
+      ],
+      "cell": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "loop": false,
+      "supportId": "warm",
+      "family": "Hearth",
+      "prompt": null,
+      "notes": "Use the full cell in the support atlas.",
+      "sha256": "4583167438342d966bbae6f2d2c72e495e341c8046e7da2f8dd72a43dcc8646d"
+    },
+    {
+      "file": "Supports/fed.png",
+      "subject": "Fed Fire",
+      "view": "Logs feeding a high flame",
+      "size": [
+        24,
+        24
+      ],
+      "cell": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "loop": false,
+      "supportId": "fed",
+      "family": "Hearth",
+      "prompt": null,
+      "notes": "Use the full cell in the support atlas.",
+      "sha256": "051e9a2c95c36ae8455ba7a7c4500361a0f6b20f9fc7eefba261134810ec28ef"
+    },
+    {
+      "file": "Supports/stare.png",
+      "subject": "Staring Match",
+      "view": "A fixed eye",
+      "size": [
+        24,
+        24
+      ],
+      "cell": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "loop": false,
+      "supportId": "stare",
+      "family": "Debt",
+      "prompt": null,
+      "notes": "Use the full cell in the support atlas.",
+      "sha256": "dea01281deaeba98ffedabbcac62a97b97ccad2e755d64bb46cf9d1088d5726b"
+    },
+    {
+      "file": "Supports/news.png",
+      "subject": "Bad News Travels",
+      "view": "The bound stick beneath a single arc",
+      "size": [
+        24,
+        24
+      ],
+      "cell": [
+        24,
+        24
+      ],
+      "anchor": [
+        12,
+        12
+      ],
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "loop": false,
+      "supportId": "news",
+      "family": "Debt",
+      "prompt": null,
+      "notes": "Use the full cell in the support atlas. Check the silhouette at 27 px on pause.",
+      "sha256": "ae76f8d17f25b6e638bdc478e27c836a6a5256cb7404df469a8eb968e9b2be77"
+    }
+  ],
+  "media": [
+    {
+      "file": "art/concepts/RiverSigns/Signs-1x.png",
+      "view": "Alder Ford, the screen edge and the transferred omen",
+      "prompt": null,
+      "sha256": "c849f68e6b1e414347abf93986f9bf706f19f6b23e2c01903bfcd10c9b9c7050",
+      "size": [
+        1034,
+        720
+      ]
+    },
+    {
+      "file": "art/concepts/RiverSigns/Supports-1x.png",
+      "view": "Gift, guide and pause sizes with the two seal families below",
+      "prompt": null,
+      "sha256": "73f42158c10160c607b6056883e9003e2fa600c85a8c266ee03fbbfe96bde0f7",
+      "size": [
+        1034,
+        698
+      ]
+    },
+    {
+      "file": "art/concepts/RiverSigns/Night-1x.png",
+      "view": "Signs over the Playtest 08 night capture at Split Oak",
+      "prompt": null,
+      "sha256": "844003d9f1d988e5fac609436052d7377e7040cb263745f4c5af670482855e26",
+      "size": [
+        940,
+        332
+      ]
+    },
+    {
+      "file": "art/concepts/RiverSigns/Call-and-omen.gif",
+      "view": "Bell tug and omen transfer",
+      "prompt": null,
+      "sha256": "5e45631f3d0c8c13f9b272ab4431f8de8aa8fc5f6acfe795e27018f0befbb489",
+      "size": [
+        876,
+        480
+      ],
+      "frames": 78,
+      "durationSeconds": 2.6,
+      "sourceFps": 30
+    },
+    {
+      "file": "art/concepts/RiverSigns/Call-and-omen.mp4",
+      "view": "Bell tug and omen transfer",
+      "prompt": null,
+      "sha256": "a3d43612da4a52d2e04c1f63055cb11af16b4107c5b0d060123a7cf7ca5f1ac5",
+      "size": [
+        876,
+        480
+      ],
+      "frames": 78,
+      "durationSeconds": 2.6,
+      "sourceFps": 30
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "order": "A-007",
+  "part": "Morė 02 · Three seconds aflame",
+  "status": "PROPOSED",
+  "base": "b628c0853526d892366315ffa30f16cd32ec55b5",
+  "direction": "The director selected delayed ignition, three seconds of upright fire, continued taunting and ignition of late arrivals. In-game review is pending.",
+  "supersedes": {
+    "commit": "6125973eeabe10beb7eb954fba18aa19d47c355e",
+    "files": [
+      "art/source/A-007/Rest/more-rise.png",
+      "art/source/A-007/Rest/more-idle.png",
+      "art/source/A-007/Rest/more-strike.png",
+      "art/source/A-007/Rest/more-burn.png"
+    ],
+    "notes": "Use these three sheets for the entire effigy. Omit the swing and its damage. Keep the existing weapon icons and all other A-007 assets."
+  },
+  "screen": [1280, 720],
+  "tilePixels": 32,
+  "layout": "Straight-alpha RGBA PNG at native resolution. Each anchor is relative to the cell’s top left. Number frames from zero across each row, then continue on the next row. Play each sequence once. Each holdTicks entry gives the duration of the corresponding frame at 60 ticks per second. Sheet files are relative to this manifest. Other paths are repository relative.",
+  "handoff": "art/concepts/A-007/More-02/README.md",
+  "timing": {
+    "ticksPerSecond": 60,
+    "origin": "Spawn, including the rise. All intervals include their start and exclude their end.",
+    "taunt": {
+      "startTick": 0,
+      "endTick": 360,
+      "radiusTiles": 8,
+      "notes": "Keep drawing ordinary soldiers for the whole lure and upright burn. Commanders and spirits ignore the lure as in the first order."
+    },
+    "fire": {
+      "startTick": 180,
+      "endTick": 360,
+      "radiusTiles": 3,
+      "radiusPx": 96,
+      "notes": "Ignite enemies already in range at 3 s. Check the radius throughout the burn so each late arrival catches fire on entry. The taunt exemption alone confers no protection against fire."
+    },
+    "collapse": {
+      "startTick": 360,
+      "notes": "Release the taunt and stop igniting new targets at 6 s. Existing burns continue on the soldiers. The falling body and ashes are visual only."
+    }
+  },
+  "references": [
+    "design/ideas/T-002-first-order.md",
+    "art/source/A-005/Sample/body-fire.png",
+    "art/screenshots/playtest-05/fallen-idol-day.png",
+    "art/screenshots/playtest-05/burial-mound-night-rain.png",
+    "MonoGame/Game/Assets/Oak/Figures"
+  ],
+  "items": [
+    {
+      "file": "more-lure.png",
+      "subject": "Morė · Pitchfork + Aukuras",
+      "view": "The mask lands and draws the soldiers in. The hem begins to smoulder.",
+      "status": "PROPOSED",
+      "size": [1120, 288],
+      "cell": [160, 144],
+      "anchor": [80, 128],
+      "columns": 7,
+      "rows": 2,
+      "rowNames": ["Rise and idle", "Embers"],
+      "frames": 14,
+      "framesPerRow": 7,
+      "loop": false,
+      "timing": {
+        "startTick": 0,
+        "sequence": [0, 1, 2, 3, 4, 5, 6, 5, 6, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+        "holdTicks": [6, 6, 6, 6, 6, 18, 18, 18, 18, 18, 18, 6, 6, 6, 6, 6, 6, 6],
+        "ticks": 180
+      },
+      "method": "Reused the five rise and two idle poses from A-007 Rest. Drew seven ember poses in code from the approved motion study.",
+      "prompt": null,
+      "notes": "Keep the wheel planted. Hold the two idle poses in alternation for three cycles. The embers cue the coming fire and cause no damage.",
+      "sha256": "7be0bfba4275e4a07683a06ae449713d998df55ef000e125931baddf17537241"
+    },
+    {
+      "file": "more-standing-fire.png",
+      "subject": "Morė · Pitchfork + Aukuras",
+      "view": "Upright burn. The hem and sleeves catch, the mask darkens and the crosspiece buckles.",
+      "status": "PROPOSED",
+      "size": [1440, 720],
+      "cell": [160, 144],
+      "anchor": [80, 128],
+      "columns": 9,
+      "rows": 5,
+      "rowNames": ["Hem", "Sleeves", "Binding", "Mask", "Buckling"],
+      "frames": 45,
+      "framesPerRow": 9,
+      "loop": false,
+      "timing": {
+        "startTick": 180,
+        "sequence": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44],
+        "holdTicks": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+        "ticks": 180
+      },
+      "method": "Exported the 45 original code-drawn poses from the approved day and night animation. Separate front and rear flames follow the straw bundles as the frame chars and sags.",
+      "prompt": null,
+      "notes": "All five rows form one continuous three-second animation at 15 fps. Keep the taunt and fire radius active across row boundaries. The game supplies shadows, ground light and the fire on soldiers.",
+      "sha256": "be2fd24d0f010ad323422dc4420a9de7f9635722a1ffc375571f455afe4e60a3"
+    },
+    {
+      "file": "more-fall.png",
+      "subject": "Morė · Pitchfork + Aukuras",
+      "view": "The frame folds, the mask falls to the right and the embers fade.",
+      "status": "PROPOSED",
+      "size": [480, 144],
+      "cell": [160, 144],
+      "anchor": [80, 128],
+      "columns": 3,
+      "rows": 1,
+      "rowNames": ["Fall and ashes"],
+      "frames": 3,
+      "framesPerRow": 3,
+      "loop": false,
+      "timing": {
+        "startTick": 360,
+        "sequence": [0, 1, 2],
+        "holdTicks": [10, 10, 110],
+        "ticks": 130,
+        "fadeOutTicks": 30
+      },
+      "method": "Extracted the three collapse poses from columns 2–4 of the original A-007 Rest burn sheet without resampling.",
+      "prompt": null,
+      "notes": "At 6 s begin with the buckling pose. Hold the ashes for 80 ticks at full opacity, then fade them over the final 30 ticks. This visual tail adds no active time.",
+      "sha256": "57842efaf1e318bb3cb224b9ef59753227adcb0316244e70391b682917cfa312"
+    }
+  ],
+  "previews": [
+    {
+      "file": "art/concepts/A-007/More-02/More-Long-Burn.mp4",
+      "view": "Original motion study · day and rain at 1×",
+      "status": "PROPOSED",
+      "size": [1248, 544],
+      "frames": 261,
+      "fps": 30,
+      "seconds": 8.7,
+      "audio": false,
+      "method": "Staged over Playtest 05 ground with the existing cast, burning clothes and original Morė artwork.",
+      "prompt": null,
+      "notes": "All four melee soldiers are nearby at ignition. The study also shows light, smoke and travelling sparks. The sheets contain the effigy alone.",
+      "sha256": "a488867906d76f8910181e46083a530b1dec57c5d4903f2cbb56f1d43a5170e8"
+    },
+    {
+      "file": "art/concepts/A-007/More-02/Late-arrival.gif",
+      "view": "Shield bearer enters late · rain at 1×",
+      "status": "PROPOSED",
+      "size": [588, 344],
+      "frames": 174,
+      "fps": 20,
+      "seconds": 8.7,
+      "audio": false,
+      "method": "Staged using the exported sheets. Delayed the shield bearer’s approach and sampled the distance between foot points to show entry into the fire.",
+      "prompt": null,
+      "notes": "Three soldiers ignite at 3 s. The shield bearer reaches the radius at 4.5 s. The crossbowman stays outside. Both previews are staged art studies.",
+      "sha256": "947e4925864752ba34ca70bb6387c229dd806a1b0e8fb362993ee066bd6229e5"
+    }
+  ]
+}

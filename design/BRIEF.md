@@ -22,7 +22,7 @@
 
 All numbers are Claude's guesses.
 
-**Coming in the corrected version of 08:** Sutartinė is weaker, its level 5 is about what its level 1 is now (120). Every hero who found it also got Vaidilutė's own gift by mistake, which is corrected. All enemies are tougher, a little at the start and much more at the end (122). The marshal grows with every visit (123). Velnias' rake is a rare find (124), and the priests' healing can be felt (125). Not built yet.
+**Coming in the corrected version of 08:** Sutartinė is weaker, its level 5 is about what its level 1 is now (120). Every hero who found it also got Vaidilutė's own gift by mistake, which is corrected. All enemies are tougher, a little at the start and much more at the end (122). The marshal grows with every visit (123). Velnias' rake is a rare find (124), and the priests' healing can be felt (125). Not built yet. Stopped soldiers no longer jerk, and trees and huts partly cover acorns, amber and weapon effects (127).
 
 ## Questions for you
 

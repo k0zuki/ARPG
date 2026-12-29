@@ -89,7 +89,7 @@ public sealed partial class CrossingGame
         for (int i = 0; i < B.Enemies.Length; i++)
         {
             var e = s.Spawn(B.Enemies[i], s.P + new Vec(i % 9 * 4 - 16, i / 9 * 5 - 5.6f)); e.Hp = e.Max * 2 / 3;
-            e.Face = i % 9 < 5 ? Vec.UnitX : -Vec.UnitX; e.Moving = true; e.Walk = i * .4f;
+            e.Face = i % 9 < 5 ? Vec.UnitX : -Vec.UnitX; e.Moving = e.Treads = true; e.Walk = i * .4f;
             if (warn) { e.Aim = e.P + e.Face * Skuodas.Run.Reach(e.Role); e.Wind = s.Tick + 12; }
         }
         s.Spawn(B.Enemies[0], s.P + new Vec(3, 7), true);
@@ -146,7 +146,7 @@ public sealed partial class CrossingGame
         Parade(false); var s = oak!; int i = 0;
         foreach (var e in s.Mobs)
         {
-            int until = s.Tick + 40; e.Moving = false;
+            int until = s.Tick + 40; e.Moving = e.Treads = false;
             switch (i++ % 9)
             {
                 case 0: e.Mark = e.Curse = e.Burn = until; break;

@@ -72,11 +72,11 @@ public sealed partial class CrossingGame
             '5' => new Color(54, 48, 36),
             _ => new Color(99, 93, 68)
         })).ToArray());
-        field = new(GraphicsDevice, 1280, 720);
+        field = new(GraphicsDevice, 1280, 720); puddles = new(GraphicsDevice, 1280, 720); litter = new(GraphicsDevice, 1280, 720); flying = new(GraphicsDevice, 1280, 720);
         land = Load<Land>("Map/map"); Settle();
         oakLoaded = true; ReadSettings(); Recall(); LoadLook();
     }
-    void UnloadOak() { foreach (var texture in oakArt.Values) texture.Dispose(); mapTexture?.Dispose(); field?.Dispose(); UnloadLook(); }
+    void UnloadOak() { foreach (var texture in oakArt.Values) texture.Dispose(); mapTexture?.Dispose(); field?.Dispose(); puddles?.Dispose(); litter?.Dispose(); flying?.Dispose(); UnloadLook(); }
     Vec Screen(Vec p) => p * 16 - scroll;
     static float Sin(float v) => MathF.Sin(v);
     static float Cos(float v) => MathF.Cos(v);
@@ -132,7 +132,6 @@ public sealed partial class CrossingGame
     float dread;
     void Woodlands(Run s)
     {
-        scroll = new Vec(MathF.Round(camera.X), MathF.Round(camera.Y));
         Grounds(s);
         int tick = s.Tick / 5 * 5; float t = tick / 60f;
         batch.End(); BeginDoubled();

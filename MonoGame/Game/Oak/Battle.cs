@@ -93,7 +93,7 @@ public sealed partial class CrossingGame
     Soldier[] Visible(Run s) => s.Mobs.Where(e => Math.Abs(Screen(e.P).X - 320) < 400 && Math.Abs(Screen(e.P).Y - 180) < 240).OrderBy(e => e.P.Y).ToArray();
     void GroundBattle(Run s)
     {
-        Threats(s, Visible(s)); Woodlands(s); Stains(s); Pools(s);
+        Woodlands(s); batch.Draw(puddles, Vector2.Zero, Color.White); Nightmares(s);
         batch.End(); BeginDoubled();
         DrawFinds(s);
         foreach (var e in Visible(s)) Footing(s, e, Screen(e.P));
@@ -104,7 +104,7 @@ public sealed partial class CrossingGame
         spots.Clear();
         if (oak != null)
         {
-            GraphicsDevice.SetRenderTarget(field); GraphicsDevice.Clear(Ink); Begin(); GroundBattle(oak); batch.End();
+            Layers(oak); GraphicsDevice.SetRenderTarget(field); GraphicsDevice.Clear(Ink); Begin(); GroundBattle(oak); batch.End();
             PaintForest(oak); Begin(); DisplayRun(oak); batch.End();
             return;
         }

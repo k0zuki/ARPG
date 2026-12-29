@@ -95,12 +95,13 @@ public sealed partial class CrossingGame
         string hurt = e.D.Id + ".hurt", dread = e.D.Id + ".dread"; int age = s.Tick - e.Reeled;
         if (e.Rush <= s.Tick && e.Pray <= 0 && Sheet("Figures/" + hurt) != null)
         {
+            // Held by a stun he stays doubled over. Only the blow that stopped him throws him back first, later ones do not.
+            if (e.Stunned > s.Tick) return (hurt, age is >= 0 and < 4 && e.Reeled <= e.Halted ? 0 : 1);
             if (age is >= 0 and < 9) return (hurt, age < 4 ? 0 : 1);
-            if (e.Stunned > s.Tick) return (hurt, 1);
         }
         int look = s.Tick - e.Glance, left = Skuodas.Run.LookTicks - look;
         if (e.Role != "levy" || !s.Looking(e) || e.Ice > s.Tick || Sheet("Figures/" + dread) == null) return null;
-        return (dread, look < 9 ? look / 5 : left < 9 ? left / 5 : e.Moving ? Step(e.Walk) : 2 + look / 24 % 2);
+        return (dread, look < 9 ? look / 5 : left < 9 ? left / 5 : e.Treads ? Step(e.Walk) : 2 + look / 24 % 2);
     }
     // The hero reels from a blow only while the hands are free, so that no swing is cut off.
     int? HeroShaken(Run s, int pose)

@@ -2,6 +2,15 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-29 · Claude · A new page for the patrons, and what only each hero can do
+
+- **Patrons (126):** the text about the patron is now the largest thing on the page: the name, what you get and what it costs, each under its own heading. The painting fills the screen. The five patrons stand in a row of cards at the bottom. A click, an arrow or a number only shows a patron. The button, Enter or a second click makes the bargain. The texts are written new and say the exact numbers, compared with the code.
+- **Heroes (126):** every hero has a panel with what no other hero can do. Krivis's shows the five amounts of Auka and what happens at each, Vaidilutė's the level at which each voice comes. Weapon, walk, speed, area and pickup moved up into one row to make room.
+- **In the fight:** Krivis sees the next amount beside his Auka, for example 12 / 25, and a line tells him what has just happened when he reaches one.
+- **Found:** after 200 Auka nothing more happens for the rest of a run. That is unchanged.
+- The numbers for tougher enemies, the marshal, the rake and the priests (122 to 125) are merged into the same branch.
+- **Not compiled and not run.** The two pages were composed outside the game with its own letters and frames, to see that every text fits.
+
 ## 2026-12-29 · Claude · Tougher enemies, a stronger marshal, a rarer rake and healing that counts
 
 - **Enemies (122):** the health of every enemy is multiplied by 1.15, 1.4, 1.7, 2.05 and 2.45 in the five stages of the long fight, instead of 1, 1.08, 1.16, 1.25 and 1.35. The four road fights get 1.15, 1.3, 1.5 and 1.7. Spirits grow a little slower by themselves, so that the last ones can still be beaten before dawn.

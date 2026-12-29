@@ -128,14 +128,14 @@ public sealed partial class CrossingGame
         Text("The sacred grove", 42, 48, 4, Paper);
         Label("One tree for all heroes", 42, 82, Gold);
         // The lasting experience on its way to the next point.
-        Label(free > 0 ? $"{free} free    /    {list.Count} learned" : $"{list.Count} of {web.Points} steps", 850, 46, free > 0 ? Green : Gold);
+        Label(free > 0 ? $"{free} free    /    {list.Count} learned" : $"{list.Count} of {web.Points} steps", 790, 46, free > 0 ? Green : Gold);
         if (points < web.Points)
         {
             int have = memory.Xp - Grove.Total(points), need = Grove.Price(points + 1);
-            Box(850, 57, 184, 5, Bronze * .5f); Box(850, 57, (int)(184L * have / need), 5, Green);
-            Text(FormattableString.Invariant($"{have:N0} / {need:N0} to the next point"), 850, 80, 0, Fog);
+            Box(790, 57, 236, 5, Bronze * .5f); Box(790, 57, (int)(236L * have / need), 5, Green);
+            Text(FormattableString.Invariant($"{have:N0} / {need:N0} to the next point"), 790, 80, 0, Fog);
         }
-        else Text("Every point is earned", 850, 80, 0, Fog);
+        else Text("Every point is earned", 790, 80, 0, Fog);
         Button(new(1050, 38, 190, 49), "ESC   RETURN");
         Color Tint(string branch) { var c = web.Regions.First(r => branch.StartsWith(r.Name)).Tint; return new Color(c[0], c[1], c[2]); }
         bool Own(string k) => k == memory.Gate || list.Contains(k);
@@ -179,7 +179,7 @@ public sealed partial class CrossingGame
         if (n.Kind == "Road")
         {
             string[] gives = ["Damage", "Speed", "Area"]; string chosen = memory.Roads.GetValueOrDefault(step, memory.Road);
-            for (int j = 0; j < gives.Length; j++) Button(RoadCard(j), $"{j + 1}   {gives[j].ToUpperInvariant()}", Grove.Choices[j] == chosen);
+            for (int j = 0; j < gives.Length; j++) { var card = RoadCard(j); bool on = Grove.Choices[j] == chosen; Panel(card, on); Text($"{j + 1}   {Upper(gives[j])}", card.Center.X, card.Center.Y + 3, 0, on ? Gold : Sand, 1); }
             Text($"+{web.Road}%. You can change it at any time.", 874, 330, 0, Fog);
         }
         if (n.Needs != null) y = Wrap("Only works with: " + Grove.Wants(n), 874, y + 4, 330, 0, Paper, 17);

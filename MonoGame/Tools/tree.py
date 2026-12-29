@@ -57,7 +57,7 @@ head = {'points': 40, 'keystones': 2, 'thirdFrom': 25, 'price': 65, 'pricePower'
 line = lambda v: json.dumps(v, ensure_ascii=False)
 regions = []
 for k, r in enumerate(RING):
-    x, y = place(turn(540, 0, k)); regions.append({'name': r, 'x': x + (24 if k == 0 else -24 if k == 3 else 0), 'y': y + (-24 if k in (1, 2) else 26 if k in (4, 5) else 0), 'tint': TINT[r]})
+    x, y = place(turn(540, 0, k)); regions.append({'name': r, 'x': x + (47 if k == 0 else -49 if k == 3 else 0), 'y': y + (-24 if k in (1, 2) else 26 if k in (4, 5) else 0), 'tint': TINT[r]})
 text = '{\n' + ''.join(f'  {line(k)}: {line(v)},\n' for k, v in head.items())
 text += '  "regions": [\n' + ',\n'.join('    ' + line(r) for r in regions) + '\n  ],\n'
 text += '  "kinds": {\n' + ',\n'.join(f'    {line(k)}: {line(v)}' for k, v in WORDS.items()) + '\n  },\n'

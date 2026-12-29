@@ -2,6 +2,15 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-29 · Claude · The new tree, part 1
+
+- The director: "Yes, start with part 1" (110). Programmed as a draft on top of the changes for playtest 08: the new map with its 150 steps, lasting experience from every run, keystones in pairs, six locks that break when a large enemy falls, and the old saved progress carried over.
+- **Not compiled, not built, not tested.** The rule checks and input checks are rewritten for the new tree but have not run. The code was only read through. The layout of the screen was checked on a sketch drawn from the same data and letters, not in the game.
+- **60 of the 150 steps already work.** The others can be learned and say *Not in the game yet* until parts 2 and 3.
+- **Changed for good in the saves:** a new file `oak-v3.json`. Paid steps become free points and their amber comes back. The old files stay as they are.
+- **Stand-ins until ChatGPT's symbols come (A-008):** circles, diamonds and a small lock on the screen of the tree.
+- **Guesses:** the prices; a survived run is the 15-minute fight or all four fights; a lock also breaks when its enemy falls early, for example the Livonian marshal at 4:00; steps from the oldest save also bring amber back, because the newer file cannot tell them apart.
+
 ## 2026-12-28 · Claude · The tree, round two
 
 - The director agreed to keystones in pairs, small steps with a condition and steps locked behind progress (97 to 99), and asked about a separate skill smithy. Claude's answers and six questions for ChatGPT are in [C-010](../design/ideas/C-010-what-emberlight-teaches.md).

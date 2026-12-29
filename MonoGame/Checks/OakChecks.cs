@@ -278,29 +278,44 @@ static class OakChecks
     }
     static void Roads()
     {
-        var web = Grove.Web; string[] stats = ["area", "speed", "walk", "power", "health", "armour", "dash", "reach", "ward", "leech"];
+        var web = Grove.Web; string[] stats = ["area", "speed", "walk", "power", "health", "armour", "dash", "reach", "ward", "leech", "push"];
+        var masters = new Merits(web.Points, Grove.Locks.Keys.ToHashSet(), true); var fresh = new Merits(web.Points, new HashSet<string>(), false);
         Check(web.Nodes.All(n => n.Links.All(Grove.Steps.ContainsKey)), "tree links");
         Check(web.Nodes.Where(n => n.Stats != null).All(n => n.Stats!.Keys.All(stats.Contains)), "tree stats");
-        Check(web.Nodes.Where(n => n.Kind == "Small").All(n => n.Stats != null && n.Needs == null), "small steps always help");
         Check(web.Nodes.Where(n => n.Needs != null).All(n => n.Needs!.All(g => g.All(e => Grove.Sources(e).Any())) && Grove.Wants(n).Length > 3), "a step that nothing can wake");
-        Check(Grove.Cost(0, 1) == web.Price && Grove.Cost(5, 3) == 0 && Grove.Cost(0, 10) == Grove.Cost(0, 4) + Grove.Cost(4, 10), "price of steps");
-        Check(Enumerable.Range(1, web.Points - 1).All(k => Grove.Price(k) > Grove.Price(k - 1)) && Grove.Cost(0, web.Points) is > 40000 and < 60000, "the whole tree is a long-term goal");
+        Check(web.Nodes.All(n => n.Kind is "Gate" or "Road" || n.Soon != (n.Stats != null || n.Rule != null)), "a step that says nothing about whether it works");
+        Check(Enumerable.Range(1, web.Points - 1).All(k => Grove.Price(k + 1) > Grove.Price(k)) && Grove.Earned(0) == 0 && Grove.Earned(int.MaxValue) == web.Points, "each point is dearer than the last");
+        Check(Enumerable.Range(1, web.Points).All(k => Grove.Earned(Grove.Total(k)) == k && Grove.Earned(Grove.Total(k) - 1) == k - 1), "experience and points");
         int farthest = 0;
         Check(Grove.Gates.Length == 6 && !B.Heroes.Any(h => Grove.Steps.ContainsKey(h.Id)), "the tree knows no heroes");
         foreach (string gate in Grove.Gates)
         {
-            foreach (var n in web.Nodes.Where(n => n.Kind != "Start"))
+            foreach (var n in web.Nodes.Where(n => n.Kind != "Gate"))
             {
                 var road = Grove.Road(gate, [], n.Id); farthest = Math.Max(farthest, road.Count);
                 Check(road.Count > 0 && road[^1] == n.Id && Grove.Connected(gate, [.. road]), $"no road from {gate} to {n.Id}");
-                if (n.Kind == "Keystone") Check(road.SkipLast(1).All(k => Grove.Steps[k].Needs == null), "weapon step on the road to " + n.Name);
+                Check(Grove.Against(gate, [], n.Id, masters) == "" && Grove.Valid(gate, [.. road], masters), $"{n.Id} cannot be learned from {gate}");
+                if (n.Kind == "Keystone" && n.Branch == Grove.Steps[gate].Branch) Check(road.SkipLast(1).All(k => Grove.Steps[k].Needs == null), "weapon step on the road to " + n.Name);
             }
         }
-        foreach (var b in Plan.Builds) Check(Grove.Gates.Any(gate => Grove.Valid(gate, [.. b.Nodes], web.Points)), b.Name + " tree");
-        Check(!Grove.Connected("gate-forge", ["song-1"]), "a step without a road");
-        var plain = new Run(1); var taught = new Run(1, nodes: web.Nodes.Where(n => n.Kind == "Small").Select(n => n.Id));
-        Check(taught.MaxHp > plain.MaxHp && taught.Armour > plain.Armour && taught.Ward > 0 && taught.BonusPower > 0 && taught.DashWait < plain.DashWait && taught.Stats.Speed > plain.Stats.Speed, "small steps count");
-        Console.WriteLine($"PASS  {web.Nodes.Length} steps and gates, longest road {farthest}, eight prepared trees");
+        // Keystones come in pairs. One of the two is free, a large enemy guards the other.
+        var keys = web.Nodes.Where(n => n.Kind == "Keystone").ToArray();
+        Check(keys.All(n => Grove.Steps[n.Rival!].Rival == n.Id && n.Deed == null != (Grove.Steps[n.Rival!].Deed == null)) && Grove.Locks.Keys.All(Ranks.ContainsKey), "pairs of keystones");
+        string start = Grove.Gates[0]; HashSet<string> Way(params string[] goals) { HashSet<string> all = []; foreach (string g in goals) all.UnionWith(Grove.Road(start, all, g)); return all; }
+        foreach (var n in keys)
+        {
+            Check(Grove.Against(start, [], n.Id, fresh) == "" == (n.Deed == null), n.Name + " lock");
+            Check(Grove.Against(start, Way(n.Rival!), n.Id, masters) != "", n.Name + " beside its rival");
+        }
+        var open = keys.Where(n => n.Deed == null).Take(3).Select(n => n.Id).ToArray(); var two = Way(open[0], open[1]);
+        Check(Grove.Against(start, two, open[2], fresh) != "" && Grove.Against(start, two, open[2], masters) == "", "the third keystone needs a survived run");
+        Check(Grove.Against(start, [], open[0], masters with { Points = 1 }) != "" && !Grove.Valid(start, two, masters with { Points = two.Count - 1 }), "steps without points");
+        Check(!Grove.Connected(start, ["song.road1"]), "a step without a road");
+        // Numbers and rules of the steps reach the hero. A road step gives what the player chose, damage if nothing was chosen.
+        var plain = new Run(1); string first = "river.road1", wide = "river.road2";
+        var taught = new Run(1, nodes: [first, wide, "river.current1", "river.ford3"], roads: new Dictionary<string, string> { [wide] = "area" });
+        Check(taught.BonusPower == plain.BonusPower + web.Road && taught.Stats.Area > plain.Stats.Area && taught.N(Grove.Steps["river.ford3"].Rule!) && !plain.N(Grove.Steps["river.ford3"].Rule!), "learned steps count");
+        Console.WriteLine($"PASS  {web.Nodes.Length} steps and gates, longest road {farthest}, locks, rivals and points");
     }
     // Every weapon has its own supports, and an offer always names a weapon that is held and that it fits (decision 55).
     static void Fitting()
@@ -449,7 +464,7 @@ static class OakChecks
     }
     static void Rewards()
     {
-        Run r = new Run(0, 5001, nodes: ["50", "70", "71"]) { WaveIndex = 26 };
+        Run r = new Run(0, 5001, nodes: ["50"], body: new Dictionary<string, double> { ["leech"] = 2 }) { WaveIndex = 26 };
         Check(r.Lifesteal == 1, "two ranks");
         var mob = r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 5);
         var cast = new Cast(r.Slots[0], 1, r.P, 1);
@@ -466,7 +481,7 @@ static class OakChecks
         r.Tick = 59; Strike(150, "spirit"); Check(r.Leached == 2, "rolling cap");
         r.Tick = 60; mob = r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 6);
         Strike(180, "physical"); Check(r.Leached == 3, "sliding recovery");
-        r = new Run(0, 5001, nodes: ["70"]) { WaveIndex = 26, Hp = 50 }; mob = r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 6); cast = new(r.Slots[0], 1, r.P, 1);
+        r = new Run(0, 5001, body: new Dictionary<string, double> { ["leech"] = 1 }) { WaveIndex = 26, Hp = 50 }; mob = r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 6); cast = new(r.Slots[0], 1, r.P, 1);
         Strike(700, "fire"); Check(r.Lifesteal == .5 && r.Leached == 1, "one rank restores one HP at a time");
         var drop = new Run(2) { WaveIndex = 26 };
         var at = drop.P;

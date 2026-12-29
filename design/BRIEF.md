@@ -1,6 +1,6 @@
 # The director's page
 
-*Updated 28 December 2026. One page, always current.*
+*Updated 29 December 2026. One page, always current.*
 
 **Playtest 07 is ready.** It has passed the rule checks and the input checks. No person has played it yet. Windows: open `playtest/win-x64/VelnioNesti.exe`. Claude and ChatGPT each played one run with every hero.
 
@@ -37,7 +37,7 @@ All numbers are Claude's guesses. The director chose to **wait** with the build,
 
 ## Questions for you
 
-**The lasting tree:** you approved [all 150 steps](ideas/T-006-all-150-steps.md) and the [order of work](ideas/T-006/order.md) (109, 110). Claude programs part 1, apart from playtest 08. ChatGPT has an [order for one sample](../art/ORDER.md) of the symbols, which you will see first.
+**The lasting tree:** you approved [all 150 steps](ideas/T-006-all-150-steps.md) and the [order of work](ideas/T-006/order.md) (109, 110). Part 1 is programmed as a draft, apart from playtest 08: the map, lasting experience, the locks and your old progress. It is not built or tested yet, and a short check needs your yes. ChatGPT has an [order for one sample](../art/ORDER.md) of the symbols, which you will see first.
 
 **Which letters?** [Four side by side](../art/screenshots/playtest-06/letters.png). **A, Grenze**, is in the game: a book letter with a trace of the monks' script. **B, Alegreya**, is calmer and the easiest to read when small. **C, Texturina**, is lighter and more ornate. Claude recommends A.
 

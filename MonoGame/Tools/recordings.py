@@ -6,7 +6,7 @@ It uses the echo and the loudness measure of Tools/sounds.py.
 
 Writes Game/Assets/Recordings/<id>-<take>.wav and recordings.json there, in the form of Sounds/sounds.json.
 For wind, rain and embers, "volume" multiplies the loudness that the game asks for, so it may be above 1.
-Every sound plays as loud as the older one it replaces. The director picked them all by ear on
+Every sound plays as loud as the older one it replaces, unless SOFTER says otherwise. The director picked them all by ear on
 29 December 2026 (decision 117). The authors and licences are in THIRD-PARTY.txt and must stay there.
 """
 import json
@@ -230,9 +230,14 @@ def thunder(folder, start, seconds, high, fall):
 
 def curse(folder):
     man = load(folder / "rage.wav")[int(.55 * RATE):int(3.4 * RATE)]
-    man = fades(lower(man, -4)[int(.7 * RATE):int(2.6 * RATE)], .08, .7)
+    # The yell itself begins at 1.57. The quiet growl before it sounded like a delay to the director.
+    man = fades(lower(man, -4)[int(1.57 * RATE):int(2.6 * RATE)], .012, .7)
     S.rng = np.random.default_rng(1)
     return S.room(keep(man, 60, 9000), .3, 1.6, 3000)
+
+
+# What the director found too loud while playing (29 December 2026, decision 119). Everything else is as loud as the sound it replaced.
+SOFTER = {"rain": .8, **{f"v{i}": .4 for i in range(6)}}
 
 
 def recordings(folder):
@@ -281,7 +286,7 @@ def build(folder):
         gains = [10 ** ((goal - ear(x, loops)) / 20) for x in takes]
         for i, (x, gain) in enumerate(zip(takes, gains)):
             save(OUT / f"{name}-{i + 1}.wav", x * gain / max(gains), rate)
-        volume = max(gains) * (1 if loops else asked)
+        volume = max(gains) * (1 if loops else asked) * SOFTER.get(name, 1)
         table[name] = {"takes": len(takes), "volume": round(volume, 3), "gap": gap}
     lines = ",\n".join(f"  {json.dumps(k)}: {json.dumps(v)}" for k, v in table.items())
     (OUT / "recordings.json").write_text("{\n" + lines + "\n}\n", encoding="utf-8")

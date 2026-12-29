@@ -47,7 +47,7 @@ public sealed partial class CrossingGame
     readonly string profile = SaveFile(3);
     Memory memory = new();
     bool pact; int vow;
-    bool classic, oakLoaded, grove, examples, overview, pausedOak, inspect, flashes = true, recorded, parting;
+    bool classic, oakLoaded, grove, examples, overview, pausedOak, inspect, flashes = true, recorded, parting, clearing;
     int span; // 0 the long fight, 1 the road, 2 the short fight
     int pick, example, roll, swap, seed, pointerX, pointerY, hoverX, hoverY;
     // What this run has already brought home: amber, lasting experience and new points.
@@ -148,7 +148,7 @@ public sealed partial class CrossingGame
     {
         if (!repeat) seed = Random.Shared.Next(1, 9999999);
         oak = new(pick, seed, span == 1, memory.Learned, memory.Spec[pick], Plan.Blessings[memory.Patron].Id, examples ? Demo : null, span == 0, memory.Roads, Smithy.Body(memory.Smithy), memory.Ordered);
-        hand = roll = swap = earned = grown = ripe = 0; recorded = pausedOak = overview = inspect = parting = title = false;
+        hand = roll = swap = earned = grown = ripe = 0; recorded = pausedOak = overview = inspect = chart = edges = parting = title = false;
         audio.Stop(); if (!muted) audio.Cue("begin");
         Jump();
     }
@@ -295,22 +295,28 @@ public sealed partial class CrossingGame
     void OakInput(KeyboardState k, MouseState m, GamePadState pad, bool active)
     {
         var prior = oldKeys; var prevPad = oldPad;
-        bool Tap(Keys key) => k.IsKeyDown(key) && prior.IsKeyUp(key);
+        bool click = m.LeftButton == ButtonState.Pressed && oldMouse.LeftButton == ButtonState.Released;
+        var canvas = Canvas(); pointerX = 1280 * (m.X - canvas.Left) / canvas.Width; pointerY = 720 * (m.Y - canvas.Top) / canvas.Height;
+        if (m.Position != oldMouse.Position) stirred = clock;
+        mouseAt = m.Position; reaching = false;
+        // A click on a key named in a line of help counts as that key.
+        Keys struck = Keys.None;
+        foreach (var spot in spots) if (spot.At.Contains(pointerX, pointerY)) { reaching = true; if (click) struck = spot.Key; }
+        if (struck != Keys.None) click = false;
+        bool Tap(Keys key) => key == struck || k.IsKeyDown(key) && prior.IsKeyUp(key);
         bool Btn(Buttons b) => pad.IsButtonDown(b) && !prevPad.IsButtonDown(b);
         bool ok = Tap(Keys.Enter) || Btn(Buttons.A), back = Tap(Keys.Escape) || Btn(Buttons.B), tab = Tap(Keys.Tab) || Btn(Buttons.Y);
         int delta = (Tap(Keys.Right) || Tap(Keys.D) || Btn(Buttons.DPadRight) ? 1 : 0) - (Tap(Keys.Left) || Tap(Keys.A) || Btn(Buttons.DPadLeft) ? 1 : 0);
         int vert = (Tap(Keys.Down) || Tap(Keys.S) || Btn(Buttons.DPadDown) ? 1 : 0) - (Tap(Keys.Up) || Tap(Keys.W) || Btn(Buttons.DPadUp) ? 1 : 0);
         int digit = -1; for (int j = 0; j < 10; j++) if (Tap((Keys)((int)Keys.D0 + (j + 1) % 10))) digit = j;
-        bool click = m.LeftButton == ButtonState.Pressed && oldMouse.LeftButton == ButtonState.Released;
-        var canvas = Canvas(); pointerX = 1280 * (m.X - canvas.Left) / canvas.Width; pointerY = 720 * (m.Y - canvas.Top) / canvas.Height;
-        bool At(Rectangle r) => click && r.Contains(pointerX, pointerY);
+        bool At(Rectangle r) { bool over = r.Contains(pointerX, pointerY); reaching |= over; return click && over; }
         oldKeys = k; oldPad = pad; oldMouse = m; clock++;
         if (!active) { if (oak?.Mode == State.Fight) pausedOak = true; audio.Stop(); return; }
         if (Tap(Keys.F11)) { wasFull = !wasFull; display.IsFullScreen = wasFull; display.ApplyChanges(); KeepSettings(); }
         if (Tap(Keys.M)) { muted = !muted; if (muted) audio.Stop(); }
         if (Tap(Keys.F)) { flashes = !flashes; KeepSettings(); }
         if (Tap(Keys.L)) SwitchLook();
-        IsMouseVisible = oak == null || pausedOak || oak.Mode != State.Fight;
+        IsMouseVisible = Sheet("Pointer/arrow") == null && PointerShown;
         if (oak == null)
         {
             if (pact)
@@ -353,15 +359,21 @@ public sealed partial class CrossingGame
             { examples = false; pact = true; vow = memory.Patron; return; }
             if (grove)
             {
-                if (back || tab || Tap(Keys.T) || At(LeaveGrove)) { grove = false; return; }
+                if (back || tab || Tap(Keys.T) || At(LeaveGrove)) { grove = clearing = false; return; }
                 if (Tap(Keys.Q) || Tap(Keys.E) || Btn(Buttons.LeftShoulder) || At(ToSmithy)) { smithy = true; return; }
                 MoveStep(delta, vert);
                 bool moved = pointerX != hoverX || pointerY != hoverY; hoverX = pointerX; hoverY = pointerY;
-                if ((moved || click) && StepUnder() is { } under) { step = under.Id; ok |= click; }
+                if (StepUnder() is { } under) { reaching = true; if (moved || click) { step = under.Id; ok |= click; } }
                 if (ok) ToggleStep();
                 for (int j = 0; j < Grove.Choices.Length; j++) if (digit == j || At(RoadCard(j))) ChooseRoad(j);
                 if (Btn(Buttons.RightShoulder)) ChooseRoad((Array.IndexOf(Grove.Choices, memory.Roads.GetValueOrDefault(step, memory.Road)) + 1) % Grove.Choices.Length);
-                if (Tap(Keys.X)) { memory.Learned.Clear(); memory.Roads.Clear(); Save(); }
+                // Clearing the whole tree asks once more. Anything else in between takes it back.
+                if (Tap(Keys.X))
+                {
+                    if (!clearing && memory.Learned.Count > 0) clearing = true;
+                    else { memory.Learned.Clear(); memory.Roads.Clear(); clearing = false; Save(); }
+                }
+                else if (ok || click || delta != 0 || vert != 0) clearing = false;
                 if (Points > 0)
                 {
                     if (Tap(Keys.H) || At(MasteryCard)) { memory.Spec[pick] = (memory.Spec[pick] + 2) % 4 - 1; Save(); }
@@ -420,8 +432,11 @@ public sealed partial class CrossingGame
         }
         if (back || Tap(Keys.P) || Btn(Buttons.Start)) { pausedOak = true; parting = false; audio.Stop(); swap = 0; return; }
         if (Tap(Keys.E)) s.Eat();
-        overview = k.IsKeyDown(Keys.Tab) || pad.IsButtonDown(Buttons.Y);
-        inspect = k.IsKeyDown(Keys.V);
+        // Held keys show the map and the edges. A click switches them on, and the next one off.
+        if (struck == Keys.Tab) chart = !chart; else if (Tap(Keys.Tab)) chart = false;
+        if (struck == Keys.V) edges = !edges; else if (Tap(Keys.V)) edges = false;
+        overview = chart || k.IsKeyDown(Keys.Tab) || pad.IsButtonDown(Buttons.Y);
+        inspect = edges || k.IsKeyDown(Keys.V);
         bool Held(Keys a, Keys b) => k.IsKeyDown(a) || k.IsKeyDown(b);
         Vec move = new((Held(Keys.D, Keys.Right) ? 1 : 0) - (Held(Keys.A, Keys.Left) ? 1 : 0), (Held(Keys.S, Keys.Down) ? 1 : 0) - (Held(Keys.W, Keys.Up) ? 1 : 0));
         if (pad.ThumbSticks.Left.LengthSquared() > .08f) move = new(pad.ThumbSticks.Left.X, -pad.ThumbSticks.Left.Y);

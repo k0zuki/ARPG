@@ -24,7 +24,7 @@ Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself 
 | Heroes | Tab, mouse | Switch between the 15-minute fight at the Split Oak, the 16-minute road and the 4-minute fight. |
 | Heroes | B | Try eight prebuilt combinations. Left / right selects one. Enter starts. These runs bring nothing home. |
 | Heroes | E | Open the skill smithy. |
-| Heroes | T | Open the sacred grove. Point with the mouse or arrows. Click or Enter learns the whole road to a step, or gives a learned step back. In an empty tree, choose one of six gates to begin at. 1–3 choose what a road step gives. X clears the tree. H changes mastery after the first earned point. G opens the patron screen. Browse with arrows and press Enter to select. |
+| Heroes | T | Open the sacred grove. Point with the mouse or arrows. Click or Enter learns the whole road to a step, or gives a learned step back. In an empty tree, choose one of six gates to begin at. 1–3 choose what a road step gives. X twice clears the tree. H changes mastery after the first earned point. G opens the patron screen. Browse with arrows and press Enter to select. |
 | Heroes | J | Study the four factions. Up / down changes faction. Left / right changes rank. Tab opens the arsenal. |
 | Arsenal | Left / right, up / down | Compare skills and supports. The hint says whether a support fits the skill, fits with help from another support or weapon, or does not fit. Talents are not counted. |
 | Combat | WASD or arrows | Move. Skills aim and fire automatically. Spear Thrust follows movement when a target is in that lane, then falls back to a nearby foe. |
@@ -41,7 +41,7 @@ Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself 
 | Rest | Enter | Go on to the next fight. Entering a new clearing ends temporary effects. |
 | General | M / F / L / F11 | Toggle sound, lightning flashes, the firelight look or fullscreen. The look also has a switch below the sliders. Disabling flashes leaves weather and damage rules intact. |
 
-Mouse selection and basic gamepad controls are included. Keyboard is the tested path. The forest, heroes, enemies, effects, warnings and the interface are drawn at 1280 × 720. Only rain, fog and a few marks on the ground are still half as fine and doubled. Everything scales with the window.
+Everything outside the fight can be done with the mouse, and the pointer turns amber over whatever can be clicked. Keys named in a line of help can be clicked too, also map, edges and pause in the fight. Basic gamepad controls are included. Keyboard is the tested path. The forest, heroes, enemies, effects, warnings and the interface are drawn at 1280 × 720. Only rain, fog and a few marks on the ground are still half as fine and doubled. Everything scales with the window.
 
 ## Building strength
 

@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
 using Skuodas;
 using static Skuodas.Data;
 using Vec = System.Numerics.Vector2;
@@ -129,7 +130,7 @@ public sealed partial class CrossingGame
         Label("G    Patron    /    " + god.Name, 868, 580, Gold);
         Wrap(points > 0 ? spec?.Effect ?? "Cycle this hero’s three masteries. Each comes at a cost." : "Earn a first point for the grove to unlock masteries.", 868, 506, 345, 0, Paper, 17);
         Wrap(god.Effect, 868, 601, 345, 0, Paper, 17);
-        Text("Arrows   Inspect    ·    Enter   Learn or give back    ·    X   Clear", 1228, 700, 0, Fog, 2);
+        Hints(1228, 700, 2, ("Arrows or mouse   Inspect", Keys.None), ("Enter   Learn or give back", Keys.Enter), (clearing ? "X   Again to clear" : "X   Clear", Keys.X));
     }
     // The same web in plain lines, if the pictures of the grove are missing.
     void PlainWeb(HashSet<string> list, List<string> road, Merits merit, Func<string, Color> Tint)

@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Graphics;
 using Skuodas;
 using static Skuodas.Data;
@@ -94,7 +95,8 @@ public sealed partial class CrossingGame
             Text(Spans[j].Name, r.X + 16, r.Center.Y, 1, on ? Gold : Paper); Text(Spans[j].Length, r.Right - 14, r.Center.Y, 0, Fog, 2);
         }
         Button(StartButton, "ENTER     INTO THE FOREST", true);
-        Text(warning != "" ? warning : "Move with WASD or arrows    ·    Space to dash    ·    P to pause    ·    J   Field guide    ·    M   Sound    ·    F11   Fullscreen", 54, 705, 0, warning != "" ? Warn : Fog);
+        if (warning != "") Text(warning, 54, 705, 0, Warn);
+        else Hints(54, 705, 0, ("Move with WASD or arrows", Keys.None), ("Space to dash", Keys.None), ("P to pause", Keys.None), ("J   Field guide", Keys.J), ("M   Sound " + (muted ? "off" : "on"), Keys.M), ("F11   Fullscreen", Keys.F11));
     }
     void PatronScreen()
     {

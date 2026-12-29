@@ -2,6 +2,13 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-29 · Claude · First corrections to playtest 08
+
+- **The invisible pointer (119).** The code asks Windows to show it on every page, and MonoGame passes that on correctly, so the cause is **not found**. The game now draws a pointer of its own, which does not depend on Windows. It turns amber over everything that can be clicked. In the fight it appears while the mouse moves. It is a stand-in by Claude (`MonoGame/Tools/pointer.py`).
+- **Everything by mouse.** Keys named in the lines of help can be clicked: fullscreen, lightning, sound and field guide, learning and clearing in the grove, moving a support to another weapon in the pause, and map, edges and pause in the fight. Clearing the grove now asks once more.
+- **Sounds.** Rain at 80% and the six notes of the song at 40% of before. The effects slider begins at 85; whoever still has the 100 of the first build gets 85 once. The yell from an empty box begins at the yell itself, without 0.87 seconds of growl before it.
+- **Not compiled and not run yet.** The director was asked. New input checks for clicking are written.
+
 ## 2026-12-29 · Claude · Playtest 08
 
 - The director: "gpt did the art, let's build new playtest with everything new" (118). **Built** for Windows and Linux in `playtest/`: the corrections after playtest 07 (91 to 95 and six from the code review), parts 1 and 2 of the tree with its new look, both pages of the skill smithy, the main menu, the firelight look, the new sounds, and ChatGPT's title page, frames, map and symbols. The button *Old crossing* is gone.

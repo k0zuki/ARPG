@@ -99,6 +99,7 @@ public sealed partial class CrossingGame
     }
     void PaintOak()
     {
+        spots.Clear();
         if (oak != null)
         {
             GraphicsDevice.SetRenderTarget(field); GraphicsDevice.Clear(Ink); Begin(); GroundBattle(oak); batch.End();

@@ -14,7 +14,9 @@ public sealed partial class CrossingGame
     {
         // 0 to 100. 100 is the loudness every sound and piece was made for.
         public int Music { get; set; } = 100;
-        public int Effects { get; set; } = 100;
+        public int Effects { get; set; } = 85;
+        // 0 in the files of the first build with this page, where the effects began at 100.
+        public int Edition { get; set; }
         public bool Flashes { get; set; } = true;
         public bool Fullscreen { get; set; }
         // The look that lies over the forest: firelight and woven linen.
@@ -30,6 +32,7 @@ public sealed partial class CrossingGame
             try
             {
                 settings = JsonSerializer.Deserialize<Settings>(File.ReadAllText(settingsFile)) ?? new();
+                if (settings.Edition == 0 && settings.Effects == 100) settings.Effects = 85;
                 settings.Music = Math.Clamp(settings.Music, 0, 100); settings.Effects = Math.Clamp(settings.Effects, 0, 100);
             }
             catch (Exception) { settings = new(); }
@@ -38,7 +41,7 @@ public sealed partial class CrossingGame
     }
     void KeepSettings()
     {
-        settings.Flashes = flashes; settings.Fullscreen = wasFull;
+        settings.Flashes = flashes; settings.Fullscreen = wasFull; settings.Edition = 1;
         if (Private) return;
         try
         {
@@ -73,6 +76,7 @@ public sealed partial class CrossingGame
     // True while the mouse is busy with a slider, so that the page under it does nothing.
     bool SoundInput(bool held, bool click)
     {
+        reaching |= grip >= 0 || Rail(0).Contains(pointerX, pointerY) || Rail(1).Contains(pointerX, pointerY) || LookRow.Contains(pointerX, pointerY);
         if (click) for (int j = 0; j < 2; j++) if (Rail(j).Contains(pointerX, pointerY)) { grip = j; if (muted && audio.Enabled) muted = false; }
         if (click && LookRow.Contains(pointerX, pointerY)) SwitchLook();
         if (grip < 0) return click && SoundCorner.Contains(pointerX, pointerY);
@@ -137,7 +141,7 @@ public sealed partial class CrossingGame
         bool moved = pointerX != hoverX || pointerY != hoverY; hoverX = pointerX; hoverY = pointerY;
         for (int j = 0; j < Entries.Length; j++) if (EntryRow(j).Contains(pointerX, pointerY))
             {
-                if (moved || click) entry = j;
+                reaching = true; if (moved || click) entry = j;
                 if (click) { Enter(j); return; }
             }
         for (int j = 0; j < Shortcuts.Length; j++) if (Shortcuts[j] != "" && tap(Enum.Parse<Keys>(Shortcuts[j]))) { Enter(j); return; }
@@ -203,7 +207,7 @@ public sealed partial class CrossingGame
         }
         if (warning != "") Wrap(warning, 74, 594, 480, 1, Warn, 23); else Text(EntryNote(entry), 74, 594, 1, Sand);
         SoundPanel(entry - Entries.Length);
-        Text($"F11   Fullscreen     ·     F   Lightning flash {(flashes ? "on" : "off")}     ·     M   Sound {(muted ? "off" : "on")}", 74, 690, 0, Fog);
+        Hints(74, 690, 0, ("F11   Fullscreen", Keys.F11), ("F   Lightning flash " + (flashes ? "on" : "off"), Keys.F), ("M   Sound " + (muted ? "off" : "on"), Keys.M));
         // The licence of the music asks for this credit. All pieces are listed in THIRD-PARTY.txt.
         if (music?.Playing is { } piece) Text($"Music    {piece.Name}    ·    {piece.By}    ·    CC BY 4.0", 1240, 40, 0, Fog, 2);
     }

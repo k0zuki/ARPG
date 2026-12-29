@@ -33,7 +33,7 @@
 4. **Night spirits:** A more health, B leave them. Claude: A. ChatGPT found them frightening at times.
 5. **Words:** A examples on *Darnumas* and *Tyla* and the last hits on the defeat screen, B leave it. Both: A.
 
-**The lasting tree:** [ChatGPT has drawn it whole](../art/concepts/T-005/Six-regions.png). Three questions: **(1)** is this the shape? **(2)** should lasting experience from every run pay for it, and amber only for the skill smithy? This would change 49. **(3)** should the dash grow with the tree, always on, with nothing to swap? Claude and ChatGPT: yes to all three. [The plan](ideas/T-005-one-plan-for-the-tree.md).
+**The lasting tree:** you said yes to the shape, to lasting experience as payment and to the growing dash (104 to 106). Next: look over [all 150 steps](ideas/T-006-all-150-steps.md), or [try them on the map](ideas/T-006/tree.html) (download and open it). **Which steps are dull, and which should go?** Nothing is programmed before that.
 
 **Which letters?** [Four side by side](../art/screenshots/playtest-06/letters.png). **A, Grenze**, is in the game: a book letter with a trace of the monks' script. **B, Alegreya**, is calmer and the easiest to read when small. **C, Texturina**, is lighter and more ornate. Claude recommends A.
 

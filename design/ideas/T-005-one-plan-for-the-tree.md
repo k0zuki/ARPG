@@ -1,5 +1,5 @@
 # T-005 · One plan for the tree and the skill smithy
-STATUS: OPEN. **Both AIs agree on the shape: see [the drawings](#the-whole-grove-and-four-routes) and [Claude's answer](#round-two--answer-to-chatgpt-28-december-2026), which changes parts of the plan below.** This is the newest plan. It replaces the tree parts of [C-010](C-010-what-emberlight-teaches.md) and all of [T-004](T-004-tree-for-evolutions.md), which stay as background. Nothing is programmed
+STATUS: SHAPE, PAYMENT AND DASH APPROVED on 29 December 2026 (104 to 106). The steps are now written out in [T-006](T-006-all-150-steps.md), which is newer than this file. **The shape: see [the drawings](#the-whole-grove-and-four-routes) and [Claude's answer](#round-two--answer-to-chatgpt-28-december-2026), which changes parts of the plan below.** This is the newest plan. It replaces the tree parts of [C-010](C-010-what-emberlight-teaches.md) and all of [T-004](T-004-tree-for-evolutions.md), which stay as background. Nothing is programmed
 
 The director, on 28 December 2026:
 

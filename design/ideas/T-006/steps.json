@@ -1,0 +1,2395 @@
+{
+ "steps": [
+  {
+   "id": "river.gate",
+   "region": "River",
+   "kind": "gate",
+   "name": "Gate of the River",
+   "effect": "Begin here. It costs nothing.",
+   "need": null
+  },
+  {
+   "id": "river.road1",
+   "region": "River",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "river.road2",
+   "region": "River",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "river.road3",
+   "region": "River",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "river.road4",
+   "region": "River",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "river.fork",
+   "region": "River",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "river.inner",
+   "region": "River",
+   "kind": "road",
+   "name": "Inner road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "river.dash",
+   "region": "River",
+   "kind": "dash",
+   "name": "Wet Footprints",
+   "effect": "Your dash leaves a puddle for 2 s where it began.",
+   "need": null
+  },
+  {
+   "id": "river.open",
+   "region": "River",
+   "kind": "keystone",
+   "name": "Inland Sea",
+   "effect": "Every blow of your weapons wets its target first. **Price:** you walk 12% slower on dry ground.",
+   "need": null,
+   "old": "28"
+  },
+  {
+   "id": "river.shut",
+   "region": "River",
+   "kind": "keystone",
+   "name": "Everyone Aboard",
+   "effect": "Whoever is shoved takes a second man along, and both strike as if they weighed three. **Price:** you shove half as far.",
+   "need": "push",
+   "old": "24",
+   "deed": "Fell a Žaltys, the snake of the night"
+  },
+  {
+   "id": "river.current1",
+   "region": "River",
+   "kind": "small",
+   "wheel": "Current",
+   "name": "Keel",
+   "effect": "You shove 0.5 tiles farther.",
+   "need": "push",
+   "old": "22"
+  },
+  {
+   "id": "river.current2",
+   "region": "River",
+   "kind": "small",
+   "wheel": "Current",
+   "name": "Low Bridge",
+   "effect": "Whoever is shoved into something takes 25 more stagger.",
+   "need": "push",
+   "old": "23"
+  },
+  {
+   "id": "river.current3",
+   "region": "River",
+   "kind": "small",
+   "wheel": "Current",
+   "name": "Long Walk",
+   "effect": "After six tiles without a stop, your next strike does 15% more damage.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "river.current4",
+   "region": "River",
+   "kind": "small",
+   "wheel": "Current",
+   "name": "Undertow",
+   "effect": "3% more damage.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "river.current",
+   "region": "River",
+   "kind": "named",
+   "wheel": "Current",
+   "name": "Against the Wall",
+   "effect": "Whoever you shove against a wall or another man is marked for 2 s. A marked enemy takes 50% more from a bow, and bees look for him.",
+   "need": "push"
+  },
+  {
+   "id": "river.rain1",
+   "region": "River",
+   "kind": "small",
+   "wheel": "Rain",
+   "name": "Wide Bank",
+   "effect": "3% more area.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "river.rain2",
+   "region": "River",
+   "kind": "small",
+   "wheel": "Rain",
+   "name": "Ford",
+   "effect": "Wet enemies walk 15% slower.",
+   "need": null,
+   "old": "26"
+  },
+  {
+   "id": "river.rain3",
+   "region": "River",
+   "kind": "small",
+   "wheel": "Rain",
+   "name": "Silt",
+   "effect": "Enemies stay wet 1 s longer.",
+   "need": null,
+   "old": "25"
+  },
+  {
+   "id": "river.rain4",
+   "region": "River",
+   "kind": "small",
+   "wheel": "Rain",
+   "name": "Weight of Water",
+   "effect": "3% more damage.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "river.rain",
+   "region": "River",
+   "kind": "named",
+   "wheel": "Rain",
+   "name": "The Call of the River",
+   "effect": "Once in a run, before you open a marshal’s choice, call for a weapon that wets or shoves. One of the new weapons is then one that you do not have. Not used up if there is none, or no free place. One call in a run, whichever calls you know.",
+   "need": null
+  },
+  {
+   "id": "river.ford1",
+   "region": "River",
+   "kind": "small",
+   "wheel": "Ford",
+   "name": "Quick Water",
+   "effect": "3% more attack speed.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "river.ford2",
+   "region": "River",
+   "kind": "small",
+   "wheel": "Ford",
+   "name": "Soaked",
+   "effect": "6% more damage against someone wet.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "river.ford3",
+   "region": "River",
+   "kind": "small",
+   "wheel": "Ford",
+   "name": "Reed Shoes",
+   "effect": "Shallow water does not slow you.",
+   "need": null,
+   "old": "20"
+  },
+  {
+   "id": "river.ford4",
+   "region": "River",
+   "kind": "small",
+   "wheel": "Ford",
+   "name": "Canal",
+   "effect": "Puddles last 1 s longer.",
+   "need": "puddle",
+   "old": "21"
+  },
+  {
+   "id": "river.ford",
+   "region": "River",
+   "kind": "named",
+   "wheel": "Ford",
+   "name": "One for Each: shove and sign",
+   "effect": "Gain two levels while you carry a weapon that shoves and one that curses. Then, once, a weapon level from a marshal counts for both. Shares its one use in a run with the other steps of this name.",
+   "need": "pair"
+  },
+  {
+   "id": "forge.gate",
+   "region": "Forge",
+   "kind": "gate",
+   "name": "Gate of the Forge",
+   "effect": "Begin here. It costs nothing.",
+   "need": null
+  },
+  {
+   "id": "forge.road1",
+   "region": "Forge",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "forge.road2",
+   "region": "Forge",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "forge.road3",
+   "region": "Forge",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "forge.road4",
+   "region": "Forge",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "forge.fork",
+   "region": "Forge",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "forge.inner",
+   "region": "Forge",
+   "kind": "road",
+   "name": "Inner road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "forge.dash",
+   "region": "Forge",
+   "kind": "dash",
+   "name": "Clean Escape",
+   "effect": "Start inside a warning and end outside it, and you walk 20% faster for 1 s.",
+   "need": null
+  },
+  {
+   "id": "forge.open",
+   "region": "Forge",
+   "kind": "keystone",
+   "name": "All Nails",
+   "effect": "Every heavy blow has an aftershock of 60%. **Price:** the first blow does 25% less.",
+   "need": "impact",
+   "old": "14"
+  },
+  {
+   "id": "forge.shut",
+   "region": "Forge",
+   "kind": "keystone",
+   "name": "Penny Mint",
+   "effect": "The first hit of every close attack throws two shards of 30%. **Price:** close weapons wind up 0.35 s longer.",
+   "need": "melee",
+   "old": "18",
+   "deed": "Fell the Teutonic Grand Master"
+  },
+  {
+   "id": "forge.breaker1",
+   "region": "Forge",
+   "kind": "small",
+   "wheel": "Breaker",
+   "name": "Tempered",
+   "effect": "Close weapons do 4% more damage.",
+   "need": "melee",
+   "old": null
+  },
+  {
+   "id": "forge.breaker2",
+   "region": "Forge",
+   "kind": "small",
+   "wheel": "Breaker",
+   "name": "Weak Seam",
+   "effect": "Your hits on a stunned enemy ignore 10 of his armour.",
+   "need": "stun",
+   "old": null
+  },
+  {
+   "id": "forge.breaker3",
+   "region": "Forge",
+   "kind": "small",
+   "wheel": "Breaker",
+   "name": "Deep Dent",
+   "effect": "Stuns last 0.2 s longer on ordinary soldiers.",
+   "need": "stun",
+   "old": "11"
+  },
+  {
+   "id": "forge.breaker4",
+   "region": "Forge",
+   "kind": "small",
+   "wheel": "Breaker",
+   "name": "Long Handle",
+   "effect": "Close weapons reach 4% farther.",
+   "need": "melee",
+   "old": null
+  },
+  {
+   "id": "forge.breaker",
+   "region": "Forge",
+   "kind": "named",
+   "wheel": "Breaker",
+   "name": "Iron Fan",
+   "effect": "A heavy blow on someone without armour throws three shards of 30% at those behind him.",
+   "need": "impact"
+  },
+  {
+   "id": "forge.horn1",
+   "region": "Forge",
+   "kind": "small",
+   "wheel": "Horn",
+   "name": "Crowded",
+   "effect": "6% more damage while three or more enemies stand within 3 tiles.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "forge.horn2",
+   "region": "Forge",
+   "kind": "small",
+   "wheel": "Horn",
+   "name": "First Blood",
+   "effect": "8% more damage against someone unhurt.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "forge.horn3",
+   "region": "Forge",
+   "kind": "small",
+   "wheel": "Horn",
+   "name": "Set Feet",
+   "effect": "6% more attack speed after you have stood still for 1 s.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "forge.horn4",
+   "region": "Forge",
+   "kind": "small",
+   "wheel": "Horn",
+   "name": "Long Reach",
+   "effect": "6% more area above 80% health.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "forge.horn",
+   "region": "Forge",
+   "kind": "named",
+   "wheel": "Horn",
+   "name": "The Call of the Forge",
+   "effect": "Once in a run, before you open a marshal’s choice, call for a close weapon. One of the new weapons is then one that you do not have. Not used up if there is none, or no free place. One call in a run, whichever calls you know.",
+   "need": null
+  },
+  {
+   "id": "forge.anvil1",
+   "region": "Forge",
+   "kind": "small",
+   "wheel": "Anvil",
+   "name": "Driving Blow",
+   "effect": "You shove 0.5 tiles farther.",
+   "need": "push",
+   "old": "22"
+  },
+  {
+   "id": "forge.anvil2",
+   "region": "Forge",
+   "kind": "small",
+   "wheel": "Anvil",
+   "name": "Loose Plates",
+   "effect": "Three hits by helpers on the same enemy loosen 10 of his armour.",
+   "need": "minion",
+   "old": null
+  },
+  {
+   "id": "forge.anvil3",
+   "region": "Forge",
+   "kind": "small",
+   "wheel": "Anvil",
+   "name": "Hard Landing",
+   "effect": "Whoever is shoved out of a zone takes 40 damage, once for each use of the weapon.",
+   "need": "push+zone",
+   "old": null
+  },
+  {
+   "id": "forge.anvil4",
+   "region": "Forge",
+   "kind": "small",
+   "wheel": "Anvil",
+   "name": "Scald",
+   "effect": "When water and fire cancel out on someone, the steam shoves him 1 tile.",
+   "need": "burn+wet",
+   "old": null
+  },
+  {
+   "id": "forge.anvil",
+   "region": "Forge",
+   "kind": "named",
+   "wheel": "Anvil",
+   "name": "One for Each: weight and ground",
+   "effect": "Gain two levels while you carry a heavy weapon and a different one that makes a zone. Then, once, a weapon level from a marshal counts for both. Shares its one use in a run with the other steps of this name.",
+   "need": "pair"
+  },
+  {
+   "id": "song.gate",
+   "region": "Song",
+   "kind": "gate",
+   "name": "Gate of the Song",
+   "effect": "Begin here. It costs nothing.",
+   "need": null
+  },
+  {
+   "id": "song.road1",
+   "region": "Song",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "song.road2",
+   "region": "Song",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "song.road3",
+   "region": "Song",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "song.road4",
+   "region": "Song",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "song.fork",
+   "region": "Song",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "song.inner",
+   "region": "Song",
+   "kind": "road",
+   "name": "Inner road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "song.dash",
+   "region": "Song",
+   "kind": "dash",
+   "name": "Loud Heels",
+   "effect": "Whoever you dash past, within 1.5 tiles, takes 20 stagger.",
+   "need": null
+  },
+  {
+   "id": "song.open",
+   "region": "Song",
+   "kind": "keystone",
+   "name": "Wrong Choir",
+   "effect": "Every second blow of a heavy weapon sends an answering pair of waves at half power, and heavy weapons take supports for waves. **Price:** they do 30% less damage.",
+   "need": "wave+impact",
+   "old": "04"
+  },
+  {
+   "id": "song.shut",
+   "region": "Song",
+   "kind": "keystone",
+   "name": "On One Beat",
+   "effect": "All your weapons strike together, on one beat. Its length is the average of their intervals. Each does 20% more damage. **Price:** between two beats nothing strikes.",
+   "need": null,
+   "old": null,
+   "deed": "Fell a Vėlė, the shade of the night"
+  },
+  {
+   "id": "song.voice1",
+   "region": "Song",
+   "kind": "small",
+   "wheel": "Voice",
+   "name": "Full Lungs",
+   "effect": "Waves reach 4% farther.",
+   "need": "wave",
+   "old": null
+  },
+  {
+   "id": "song.voice2",
+   "region": "Song",
+   "kind": "small",
+   "wheel": "Voice",
+   "name": "Small Audience",
+   "effect": "A wave that hits three enemies or fewer does 15% more damage.",
+   "need": "wave",
+   "old": null
+  },
+  {
+   "id": "song.voice3",
+   "region": "Song",
+   "kind": "small",
+   "wheel": "Voice",
+   "name": "Hold Still",
+   "effect": "Stuns from crossing waves last 0.2 s longer.",
+   "need": "wave",
+   "old": "03"
+  },
+  {
+   "id": "song.voice4",
+   "region": "Song",
+   "kind": "small",
+   "wheel": "Voice",
+   "name": "Open Air",
+   "effect": "3% more area.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "song.voice",
+   "region": "Song",
+   "kind": "named",
+   "wheel": "Voice",
+   "name": "A Choir of One",
+   "effect": "A wave that hits exactly one enemy leaves its answer with him. The answer starts from where he stands.",
+   "need": "wave"
+  },
+  {
+   "id": "song.rhythm1",
+   "region": "Song",
+   "kind": "small",
+   "wheel": "Rhythm",
+   "name": "Quick Step",
+   "effect": "3% more attack speed.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "song.rhythm2",
+   "region": "Song",
+   "kind": "small",
+   "wheel": "Rhythm",
+   "name": "Every Fourth",
+   "effect": "Every fourth strike of each weapon does 20% more damage.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "song.rhythm3",
+   "region": "Song",
+   "kind": "small",
+   "wheel": "Rhythm",
+   "name": "Heavy Feet",
+   "effect": "Weapons that strike every 2.5 s or slower do 6% more damage.",
+   "need": "slow",
+   "old": null
+  },
+  {
+   "id": "song.rhythm4",
+   "region": "Song",
+   "kind": "small",
+   "wheel": "Rhythm",
+   "name": "Open Mouth",
+   "effect": "3% more area.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "song.rhythm",
+   "region": "Song",
+   "kind": "named",
+   "wheel": "Rhythm",
+   "name": "The Call of the Song",
+   "effect": "Once in a run, before you open a marshal’s choice, call for a weapon that sings or drums. One of the new weapons is then one that you do not have. Not used up if there is none, or no free place. One call in a run, whichever calls you know.",
+   "need": null
+  },
+  {
+   "id": "song.choir1",
+   "region": "Song",
+   "kind": "small",
+   "wheel": "Choir",
+   "name": "Second Row",
+   "effect": "3% more area.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "song.choir2",
+   "region": "Song",
+   "kind": "small",
+   "wheel": "Choir",
+   "name": "Crowded Yard",
+   "effect": "6% more damage while three or more enemies stand within 3 tiles.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "song.choir3",
+   "region": "Song",
+   "kind": "small",
+   "wheel": "Choir",
+   "name": "Refrain",
+   "effect": "When one strike hits five or more enemies, that weapon strikes again 0.2 s sooner.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "song.choir4",
+   "region": "Song",
+   "kind": "small",
+   "wheel": "Choir",
+   "name": "Low Voice",
+   "effect": "3% more damage.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "song.choir",
+   "region": "Song",
+   "kind": "named",
+   "wheel": "Choir",
+   "name": "One for Each: wave and weight",
+   "effect": "Gain two levels while you carry a wave and a different heavy weapon. Then, once, a weapon level from a marshal counts for both. Shares its one use in a run with the other steps of this name.",
+   "need": "pair"
+  },
+  {
+   "id": "graves.gate",
+   "region": "Graves",
+   "kind": "gate",
+   "name": "Gate of the Graves",
+   "effect": "Begin here. It costs nothing.",
+   "need": null
+  },
+  {
+   "id": "graves.road1",
+   "region": "Graves",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "graves.road2",
+   "region": "Graves",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "graves.road3",
+   "region": "Graves",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "graves.road4",
+   "region": "Graves",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "graves.fork",
+   "region": "Graves",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "graves.inner",
+   "region": "Graves",
+   "kind": "road",
+   "name": "Inner road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "graves.dash",
+   "region": "Graves",
+   "kind": "dash",
+   "name": "Left Behind",
+   "effect": "Ordinary soldiers within 4 tiles go for the place you left, for 0.6 s.",
+   "need": null
+  },
+  {
+   "id": "graves.open",
+   "region": "Graves",
+   "kind": "keystone",
+   "name": "Open Graves",
+   "effect": "Whoever dies cursed sends out a pulse of half the damage, once for each use of the weapon. **Price:** curses stack only twice.",
+   "need": "curse",
+   "old": "54"
+  },
+  {
+   "id": "graves.shut",
+   "region": "Graves",
+   "kind": "keystone",
+   "name": "The Last Candle",
+   "effect": "You do 25% more damage and your dash is ready 1 s sooner. **Price:** half your maximum health.",
+   "need": null,
+   "old": null,
+   "deed": "Fell the Wraith"
+  },
+  {
+   "id": "graves.eye1",
+   "region": "Graves",
+   "kind": "small",
+   "wheel": "Eye",
+   "name": "Hard Look",
+   "effect": "Weapons that curse do 5% more damage.",
+   "need": "curse",
+   "old": null
+  },
+  {
+   "id": "graves.eye2",
+   "region": "Graves",
+   "kind": "small",
+   "wheel": "Eye",
+   "name": "The Tallest Head",
+   "effect": "6% more damage against the enemy with the most health within 6 tiles.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "graves.eye3",
+   "region": "Graves",
+   "kind": "small",
+   "wheel": "Eye",
+   "name": "Nothing to Lose",
+   "effect": "8% more damage while you are below half your health.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "graves.eye4",
+   "region": "Graves",
+   "kind": "small",
+   "wheel": "Eye",
+   "name": "Restless Hands",
+   "effect": "3% more attack speed.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "graves.eye",
+   "region": "Graves",
+   "kind": "named",
+   "wheel": "Eye",
+   "name": "An Old Grudge",
+   "effect": "A curse lasts twice as long on someone with nobody within 3 tiles.",
+   "need": "curse"
+  },
+  {
+   "id": "graves.moon1",
+   "region": "Graves",
+   "kind": "small",
+   "wheel": "Moon",
+   "name": "Pale Light",
+   "effect": "3% more damage.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "graves.moon2",
+   "region": "Graves",
+   "kind": "small",
+   "wheel": "Moon",
+   "name": "Clean Linen",
+   "effect": "Curses last 1 s longer.",
+   "need": "curse",
+   "old": "50"
+  },
+  {
+   "id": "graves.moon3",
+   "region": "Graves",
+   "kind": "small",
+   "wheel": "Moon",
+   "name": "Flax Thread",
+   "effect": "Marks last 1 s longer.",
+   "need": "mark",
+   "old": "06"
+  },
+  {
+   "id": "graves.moon4",
+   "region": "Graves",
+   "kind": "small",
+   "wheel": "Moon",
+   "name": "Long Shadow",
+   "effect": "3% more area.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "graves.moon",
+   "region": "Graves",
+   "kind": "named",
+   "wheel": "Moon",
+   "name": "The Call of the Graves",
+   "effect": "Once in a run, before you open a marshal’s choice, call for a weapon that curses. One of the new weapons is then one that you do not have. Not used up if there is none, or no free place. One call in a run, whichever calls you know.",
+   "need": null
+  },
+  {
+   "id": "graves.candle1",
+   "region": "Graves",
+   "kind": "small",
+   "wheel": "Candle",
+   "name": "Steady Flame",
+   "effect": "3% more damage.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "graves.candle2",
+   "region": "Graves",
+   "kind": "small",
+   "wheel": "Candle",
+   "name": "Short Wake",
+   "effect": "A kill within 2 tiles makes your dash ready 0.2 s sooner, once for each strike.",
+   "need": null,
+   "old": "56"
+  },
+  {
+   "id": "graves.candle3",
+   "region": "Graves",
+   "kind": "small",
+   "wheel": "Candle",
+   "name": "Wide Funeral",
+   "effect": "Pulses from the dead reach 1 tile farther.",
+   "need": "curse",
+   "old": "55"
+  },
+  {
+   "id": "graves.candle4",
+   "region": "Graves",
+   "kind": "small",
+   "wheel": "Candle",
+   "name": "Quick Hands",
+   "effect": "3% more attack speed.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "graves.candle",
+   "region": "Graves",
+   "kind": "named",
+   "wheel": "Candle",
+   "name": "One for Each: curse and spirit",
+   "effect": "Gain two levels while you carry a weapon that curses and a different one that does spirit damage, such as a song. Then, once, a weapon level from a marshal counts for both. Shares its one use in a run with the other steps of this name.",
+   "need": "pair"
+  },
+  {
+   "id": "hive.gate",
+   "region": "Hive",
+   "kind": "gate",
+   "name": "Gate of the Hive",
+   "effect": "Begin here. It costs nothing.",
+   "need": null
+  },
+  {
+   "id": "hive.road1",
+   "region": "Hive",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "hive.road2",
+   "region": "Hive",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "hive.road3",
+   "region": "Hive",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "hive.road4",
+   "region": "Hive",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "hive.fork",
+   "region": "Hive",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "hive.inner",
+   "region": "Hive",
+   "kind": "road",
+   "name": "Inner road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "hive.dash",
+   "region": "Hive",
+   "kind": "dash",
+   "name": "Smoke",
+   "effect": "Crossbowmen within 4 tiles of where you left wait 0.5 s longer before the next shot.",
+   "need": null
+  },
+  {
+   "id": "hive.open",
+   "region": "Hive",
+   "kind": "keystone",
+   "name": "Every Man a Hive",
+   "effect": "Every third enemy who dies poisoned sends out two bees for 3 s. **Price:** each use of the swarm sends one bee fewer.",
+   "need": "minion",
+   "old": "44"
+  },
+  {
+   "id": "hive.shut",
+   "region": "Hive",
+   "kind": "keystone",
+   "name": "The Wrong Rod",
+   "effect": "The stings of your helpers count as shots too, and take supports for shots. **Price:** only two helpers can live for each weapon.",
+   "need": "minion",
+   "old": "38",
+   "deed": "Fell a Kaukas, the spirit of the house"
+  },
+  {
+   "id": "hive.embers1",
+   "region": "Hive",
+   "kind": "small",
+   "wheel": "Embers",
+   "name": "Broad Hearth",
+   "effect": "3% more area.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "hive.embers2",
+   "region": "Hive",
+   "kind": "small",
+   "wheel": "Embers",
+   "name": "Full Belly",
+   "effect": "6% more area above 80% health.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "hive.embers3",
+   "region": "Hive",
+   "kind": "small",
+   "wheel": "Embers",
+   "name": "Smoker",
+   "effect": "Burning lasts 1 s longer.",
+   "need": "burn",
+   "old": "45"
+  },
+  {
+   "id": "hive.embers4",
+   "region": "Hive",
+   "kind": "small",
+   "wheel": "Embers",
+   "name": "Good Wood",
+   "effect": "3% more damage.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "hive.embers",
+   "region": "Hive",
+   "kind": "named",
+   "wheel": "Embers",
+   "name": "What the Fire Leaves",
+   "effect": "Whoever dies burning leaves embers for 1.5 s, 1 tile wide. They set fire to one enemy who steps on them.",
+   "need": "burn"
+  },
+  {
+   "id": "hive.bees1",
+   "region": "Hive",
+   "kind": "small",
+   "wheel": "Bees",
+   "name": "Royal Jelly",
+   "effect": "Helpers do 5% more damage.",
+   "need": "minion",
+   "old": null
+  },
+  {
+   "id": "hive.bees2",
+   "region": "Hive",
+   "kind": "small",
+   "wheel": "Bees",
+   "name": "A Little Smoke",
+   "effect": "Helpers fly 15% faster.",
+   "need": "minion",
+   "old": "40"
+  },
+  {
+   "id": "hive.bees3",
+   "region": "Hive",
+   "kind": "small",
+   "wheel": "Bees",
+   "name": "Pollen",
+   "effect": "Poison lasts 1 s longer.",
+   "need": "poison",
+   "old": "41"
+  },
+  {
+   "id": "hive.bees4",
+   "region": "Hive",
+   "kind": "small",
+   "wheel": "Bees",
+   "name": "Hum",
+   "effect": "3% more attack speed.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "hive.bees",
+   "region": "Hive",
+   "kind": "named",
+   "wheel": "Bees",
+   "name": "The Call of the Hive",
+   "effect": "Once in a run, before you open a marshal’s choice, call for a weapon with fire or helpers. One of the new weapons is then one that you do not have. Not used up if there is none, or no free place. One call in a run, whichever calls you know.",
+   "need": null
+  },
+  {
+   "id": "hive.hearth1",
+   "region": "Hive",
+   "kind": "small",
+   "wheel": "Hearth",
+   "name": "Banked Fire",
+   "effect": "Zones do 5% more damage.",
+   "need": "zone",
+   "old": null
+  },
+  {
+   "id": "hive.hearth2",
+   "region": "Hive",
+   "kind": "small",
+   "wheel": "Hearth",
+   "name": "Warm Spot",
+   "effect": "6% more damage while you stand in a zone or a puddle of your own.",
+   "need": "zone",
+   "old": null
+  },
+  {
+   "id": "hive.hearth3",
+   "region": "Hive",
+   "kind": "small",
+   "wheel": "Hearth",
+   "name": "Last Drop",
+   "effect": "8% more damage against someone below a third of his health.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "hive.hearth4",
+   "region": "Hive",
+   "kind": "small",
+   "wheel": "Hearth",
+   "name": "Dry Straw",
+   "effect": "3% more damage.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "hive.hearth",
+   "region": "Hive",
+   "kind": "named",
+   "wheel": "Hearth",
+   "name": "One for Each: helpers and ground",
+   "effect": "Gain two levels while you carry helpers and a weapon that makes a zone. Then, once, a weapon level from a marshal counts for both. Shares its one use in a run with the other steps of this name.",
+   "need": "pair"
+  },
+  {
+   "id": "storm.gate",
+   "region": "Storm",
+   "kind": "gate",
+   "name": "Gate of the Storm",
+   "effect": "Begin here. It costs nothing.",
+   "need": null
+  },
+  {
+   "id": "storm.road1",
+   "region": "Storm",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "storm.road2",
+   "region": "Storm",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "storm.road3",
+   "region": "Storm",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "storm.road4",
+   "region": "Storm",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "storm.fork",
+   "region": "Storm",
+   "kind": "road",
+   "name": "Road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "storm.inner",
+   "region": "Storm",
+   "kind": "road",
+   "name": "Inner road",
+   "effect": "Choose one: 2% more damage, 2% more attack speed or 2% more area.",
+   "need": null
+  },
+  {
+   "id": "storm.dash",
+   "region": "Storm",
+   "kind": "dash",
+   "name": "Spark",
+   "effect": "When you land, every weapon strikes 0.25 s sooner.",
+   "need": null
+  },
+  {
+   "id": "storm.open",
+   "region": "Storm",
+   "kind": "keystone",
+   "name": "Restless",
+   "effect": "While you walk, you attack 15% faster. **Price:** while you stand still, 25% slower.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "storm.shut",
+   "region": "Storm",
+   "kind": "keystone",
+   "name": "Bad Weather",
+   "effect": "Lightning treats dry enemies as wet for Conduction. **Price:** once in each use of the weapon, an arc from a dry enemy jumps back at you for 2 health. It never kills you.",
+   "need": "shock",
+   "old": "34",
+   "deed": "Fell the Marshal of the Livonian Order"
+  },
+  {
+   "id": "storm.arrow1",
+   "region": "Storm",
+   "kind": "small",
+   "wheel": "Arrow",
+   "name": "Fletching",
+   "effect": "Shots and throws do 4% more damage.",
+   "need": "projectile",
+   "old": null
+  },
+  {
+   "id": "storm.arrow2",
+   "region": "Storm",
+   "kind": "small",
+   "wheel": "Arrow",
+   "name": "Straggler",
+   "effect": "8% more damage against someone with nobody within 2 tiles.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "storm.arrow3",
+   "region": "Storm",
+   "kind": "small",
+   "wheel": "Arrow",
+   "name": "Flinch",
+   "effect": "10% more damage against someone who is preparing a blow.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "storm.arrow4",
+   "region": "Storm",
+   "kind": "small",
+   "wheel": "Arrow",
+   "name": "Light Hands",
+   "effect": "3% more attack speed.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "storm.arrow",
+   "region": "Storm",
+   "kind": "named",
+   "wheel": "Arrow",
+   "name": "Point Blank",
+   "effect": "Shots and throws do 30% more damage within 2 tiles of you.",
+   "need": "projectile"
+  },
+  {
+   "id": "storm.feather1",
+   "region": "Storm",
+   "kind": "small",
+   "wheel": "Feather",
+   "name": "Tailwind",
+   "effect": "3% more attack speed.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "storm.feather2",
+   "region": "Storm",
+   "kind": "small",
+   "wheel": "Feather",
+   "name": "Fresh Start",
+   "effect": "10% more attack speed for 2 s after a dash.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "storm.feather3",
+   "region": "Storm",
+   "kind": "small",
+   "wheel": "Feather",
+   "name": "Straight Flight",
+   "effect": "Shots and throws fly 15% faster.",
+   "need": "projectile",
+   "old": null
+  },
+  {
+   "id": "storm.feather4",
+   "region": "Storm",
+   "kind": "small",
+   "wheel": "Feather",
+   "name": "Sharp Beak",
+   "effect": "3% more damage.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "storm.feather",
+   "region": "Storm",
+   "kind": "named",
+   "wheel": "Feather",
+   "name": "The Call of the Storm",
+   "effect": "Once in a run, before you open a marshal’s choice, call for a weapon that shoots or throws. One of the new weapons is then one that you do not have. Not used up if there is none, or no free place. One call in a run, whichever calls you know.",
+   "need": null
+  },
+  {
+   "id": "storm.lightning1",
+   "region": "Storm",
+   "kind": "small",
+   "wheel": "Lightning",
+   "name": "Static",
+   "effect": "3% more attack speed.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "storm.lightning2",
+   "region": "Storm",
+   "kind": "small",
+   "wheel": "Lightning",
+   "name": "Tin Ring",
+   "effect": "Shocks last 1 s longer.",
+   "need": "shock",
+   "old": "30"
+  },
+  {
+   "id": "storm.lightning3",
+   "region": "Storm",
+   "kind": "small",
+   "wheel": "Lightning",
+   "name": "Many Small Cuts",
+   "effect": "Weapons that strike every 1.5 s or faster do 6% more damage.",
+   "need": "fast",
+   "old": null
+  },
+  {
+   "id": "storm.lightning4",
+   "region": "Storm",
+   "kind": "small",
+   "wheel": "Lightning",
+   "name": "Wide Sky",
+   "effect": "3% more area.",
+   "need": null,
+   "old": null
+  },
+  {
+   "id": "storm.lightning",
+   "region": "Storm",
+   "kind": "named",
+   "wheel": "Lightning",
+   "name": "One for Each: close and sharp",
+   "effect": "Gain two levels while you carry a close weapon and a different sharp one, such as a spear, a bow or bees. Then, once, a weapon level from a marshal counts for both. Shares its one use in a run with the other steps of this name.",
+   "need": "pair"
+  },
+  {
+   "id": "river-forge",
+   "region": "River",
+   "other": "Forge",
+   "kind": "crossing",
+   "name": "Splash",
+   "effect": "When you shove a wet man into something, he splashes: everyone within 1.5 tiles becomes wet and takes 40 damage.",
+   "need": "push"
+  },
+  {
+   "id": "forge-song",
+   "region": "Forge",
+   "other": "Song",
+   "kind": "crossing",
+   "name": "A Crack in the Beat",
+   "effect": "The first hit by another weapon on someone who has just been stunned does 50% more damage, once for each stun.",
+   "need": "stun"
+  },
+  {
+   "id": "song-graves",
+   "region": "Song",
+   "other": "Graves",
+   "kind": "crossing",
+   "name": "Sung Loose",
+   "effect": "A wave uses up one layer of a curse and does 40% more damage to that enemy, once for each use of the wave.",
+   "need": "wave+curse"
+  },
+  {
+   "id": "graves-hive",
+   "region": "Graves",
+   "other": "Hive",
+   "kind": "crossing",
+   "name": "A Coal Goes Out",
+   "effect": "The first enemy in each use of a weapon who dies burning and not cursed sends out a pulse of 35% damage, 2 tiles wide.",
+   "need": "burn"
+  },
+  {
+   "id": "hive-storm",
+   "region": "Hive",
+   "other": "Storm",
+   "kind": "crossing",
+   "name": "Any Wound Will Do",
+   "effect": "10% more damage against whoever bleeds, burns or is poisoned. One wound counts as much as three.",
+   "need": "wound"
+  },
+  {
+   "id": "storm-river",
+   "region": "Storm",
+   "other": "River",
+   "kind": "crossing",
+   "name": "Dry Shot",
+   "effect": "A shot or throw that hits someone wet and not marked hits as if he were marked, 50% harder, and dries him. Once every 4 s for each enemy.",
+   "need": "projectile+wet"
+  }
+ ],
+ "links": [
+  [
+   "forge-song",
+   "forge.road2"
+  ],
+  [
+   "forge-song",
+   "song.road2"
+  ],
+  [
+   "forge.anvil",
+   "forge.anvil2"
+  ],
+  [
+   "forge.anvil",
+   "forge.anvil3"
+  ],
+  [
+   "forge.anvil1",
+   "forge.anvil2"
+  ],
+  [
+   "forge.anvil1",
+   "forge.road3"
+  ],
+  [
+   "forge.anvil3",
+   "forge.anvil4"
+  ],
+  [
+   "forge.anvil4",
+   "forge.road3"
+  ],
+  [
+   "forge.breaker",
+   "forge.breaker2"
+  ],
+  [
+   "forge.breaker",
+   "forge.breaker3"
+  ],
+  [
+   "forge.breaker1",
+   "forge.breaker2"
+  ],
+  [
+   "forge.breaker1",
+   "forge.road1"
+  ],
+  [
+   "forge.breaker3",
+   "forge.breaker4"
+  ],
+  [
+   "forge.breaker4",
+   "forge.road1"
+  ],
+  [
+   "forge.dash",
+   "forge.fork"
+  ],
+  [
+   "forge.dash",
+   "forge.road3"
+  ],
+  [
+   "forge.fork",
+   "forge.inner"
+  ],
+  [
+   "forge.fork",
+   "forge.open"
+  ],
+  [
+   "forge.fork",
+   "forge.road4"
+  ],
+  [
+   "forge.fork",
+   "forge.shut"
+  ],
+  [
+   "forge.gate",
+   "forge.road1"
+  ],
+  [
+   "forge.horn",
+   "forge.horn2"
+  ],
+  [
+   "forge.horn",
+   "forge.horn3"
+  ],
+  [
+   "forge.horn1",
+   "forge.horn2"
+  ],
+  [
+   "forge.horn1",
+   "forge.road1"
+  ],
+  [
+   "forge.horn3",
+   "forge.horn4"
+  ],
+  [
+   "forge.horn4",
+   "forge.road1"
+  ],
+  [
+   "forge.inner",
+   "river.inner"
+  ],
+  [
+   "forge.inner",
+   "song.inner"
+  ],
+  [
+   "forge.road1",
+   "forge.road2"
+  ],
+  [
+   "forge.road2",
+   "forge.road3"
+  ],
+  [
+   "forge.road2",
+   "river-forge"
+  ],
+  [
+   "forge.road3",
+   "forge.road4"
+  ],
+  [
+   "graves-hive",
+   "graves.road2"
+  ],
+  [
+   "graves-hive",
+   "hive.road2"
+  ],
+  [
+   "graves.candle",
+   "graves.candle2"
+  ],
+  [
+   "graves.candle",
+   "graves.candle3"
+  ],
+  [
+   "graves.candle1",
+   "graves.candle2"
+  ],
+  [
+   "graves.candle1",
+   "graves.road3"
+  ],
+  [
+   "graves.candle3",
+   "graves.candle4"
+  ],
+  [
+   "graves.candle4",
+   "graves.road3"
+  ],
+  [
+   "graves.dash",
+   "graves.fork"
+  ],
+  [
+   "graves.dash",
+   "graves.road3"
+  ],
+  [
+   "graves.eye",
+   "graves.eye2"
+  ],
+  [
+   "graves.eye",
+   "graves.eye3"
+  ],
+  [
+   "graves.eye1",
+   "graves.eye2"
+  ],
+  [
+   "graves.eye1",
+   "graves.road1"
+  ],
+  [
+   "graves.eye3",
+   "graves.eye4"
+  ],
+  [
+   "graves.eye4",
+   "graves.road1"
+  ],
+  [
+   "graves.fork",
+   "graves.inner"
+  ],
+  [
+   "graves.fork",
+   "graves.open"
+  ],
+  [
+   "graves.fork",
+   "graves.road4"
+  ],
+  [
+   "graves.fork",
+   "graves.shut"
+  ],
+  [
+   "graves.gate",
+   "graves.road1"
+  ],
+  [
+   "graves.inner",
+   "hive.inner"
+  ],
+  [
+   "graves.inner",
+   "song.inner"
+  ],
+  [
+   "graves.moon",
+   "graves.moon2"
+  ],
+  [
+   "graves.moon",
+   "graves.moon3"
+  ],
+  [
+   "graves.moon1",
+   "graves.moon2"
+  ],
+  [
+   "graves.moon1",
+   "graves.road1"
+  ],
+  [
+   "graves.moon3",
+   "graves.moon4"
+  ],
+  [
+   "graves.moon4",
+   "graves.road1"
+  ],
+  [
+   "graves.road1",
+   "graves.road2"
+  ],
+  [
+   "graves.road2",
+   "graves.road3"
+  ],
+  [
+   "graves.road2",
+   "song-graves"
+  ],
+  [
+   "graves.road3",
+   "graves.road4"
+  ],
+  [
+   "hive-storm",
+   "hive.road2"
+  ],
+  [
+   "hive-storm",
+   "storm.road2"
+  ],
+  [
+   "hive.bees",
+   "hive.bees2"
+  ],
+  [
+   "hive.bees",
+   "hive.bees3"
+  ],
+  [
+   "hive.bees1",
+   "hive.bees2"
+  ],
+  [
+   "hive.bees1",
+   "hive.road1"
+  ],
+  [
+   "hive.bees3",
+   "hive.bees4"
+  ],
+  [
+   "hive.bees4",
+   "hive.road1"
+  ],
+  [
+   "hive.dash",
+   "hive.fork"
+  ],
+  [
+   "hive.dash",
+   "hive.road3"
+  ],
+  [
+   "hive.embers",
+   "hive.embers2"
+  ],
+  [
+   "hive.embers",
+   "hive.embers3"
+  ],
+  [
+   "hive.embers1",
+   "hive.embers2"
+  ],
+  [
+   "hive.embers1",
+   "hive.road1"
+  ],
+  [
+   "hive.embers3",
+   "hive.embers4"
+  ],
+  [
+   "hive.embers4",
+   "hive.road1"
+  ],
+  [
+   "hive.fork",
+   "hive.inner"
+  ],
+  [
+   "hive.fork",
+   "hive.open"
+  ],
+  [
+   "hive.fork",
+   "hive.road4"
+  ],
+  [
+   "hive.fork",
+   "hive.shut"
+  ],
+  [
+   "hive.gate",
+   "hive.road1"
+  ],
+  [
+   "hive.hearth",
+   "hive.hearth2"
+  ],
+  [
+   "hive.hearth",
+   "hive.hearth3"
+  ],
+  [
+   "hive.hearth1",
+   "hive.hearth2"
+  ],
+  [
+   "hive.hearth1",
+   "hive.road3"
+  ],
+  [
+   "hive.hearth3",
+   "hive.hearth4"
+  ],
+  [
+   "hive.hearth4",
+   "hive.road3"
+  ],
+  [
+   "hive.inner",
+   "storm.inner"
+  ],
+  [
+   "hive.road1",
+   "hive.road2"
+  ],
+  [
+   "hive.road2",
+   "hive.road3"
+  ],
+  [
+   "hive.road3",
+   "hive.road4"
+  ],
+  [
+   "river-forge",
+   "river.road2"
+  ],
+  [
+   "river.current",
+   "river.current2"
+  ],
+  [
+   "river.current",
+   "river.current3"
+  ],
+  [
+   "river.current1",
+   "river.current2"
+  ],
+  [
+   "river.current1",
+   "river.road1"
+  ],
+  [
+   "river.current3",
+   "river.current4"
+  ],
+  [
+   "river.current4",
+   "river.road1"
+  ],
+  [
+   "river.dash",
+   "river.fork"
+  ],
+  [
+   "river.dash",
+   "river.road3"
+  ],
+  [
+   "river.ford",
+   "river.ford2"
+  ],
+  [
+   "river.ford",
+   "river.ford3"
+  ],
+  [
+   "river.ford1",
+   "river.ford2"
+  ],
+  [
+   "river.ford1",
+   "river.road3"
+  ],
+  [
+   "river.ford3",
+   "river.ford4"
+  ],
+  [
+   "river.ford4",
+   "river.road3"
+  ],
+  [
+   "river.fork",
+   "river.inner"
+  ],
+  [
+   "river.fork",
+   "river.open"
+  ],
+  [
+   "river.fork",
+   "river.road4"
+  ],
+  [
+   "river.fork",
+   "river.shut"
+  ],
+  [
+   "river.gate",
+   "river.road1"
+  ],
+  [
+   "river.inner",
+   "storm.inner"
+  ],
+  [
+   "river.rain",
+   "river.rain2"
+  ],
+  [
+   "river.rain",
+   "river.rain3"
+  ],
+  [
+   "river.rain1",
+   "river.rain2"
+  ],
+  [
+   "river.rain1",
+   "river.road1"
+  ],
+  [
+   "river.rain3",
+   "river.rain4"
+  ],
+  [
+   "river.rain4",
+   "river.road1"
+  ],
+  [
+   "river.road1",
+   "river.road2"
+  ],
+  [
+   "river.road2",
+   "river.road3"
+  ],
+  [
+   "river.road2",
+   "storm-river"
+  ],
+  [
+   "river.road3",
+   "river.road4"
+  ],
+  [
+   "song-graves",
+   "song.road2"
+  ],
+  [
+   "song.choir",
+   "song.choir2"
+  ],
+  [
+   "song.choir",
+   "song.choir3"
+  ],
+  [
+   "song.choir1",
+   "song.choir2"
+  ],
+  [
+   "song.choir1",
+   "song.road3"
+  ],
+  [
+   "song.choir3",
+   "song.choir4"
+  ],
+  [
+   "song.choir4",
+   "song.road3"
+  ],
+  [
+   "song.dash",
+   "song.fork"
+  ],
+  [
+   "song.dash",
+   "song.road3"
+  ],
+  [
+   "song.fork",
+   "song.inner"
+  ],
+  [
+   "song.fork",
+   "song.open"
+  ],
+  [
+   "song.fork",
+   "song.road4"
+  ],
+  [
+   "song.fork",
+   "song.shut"
+  ],
+  [
+   "song.gate",
+   "song.road1"
+  ],
+  [
+   "song.rhythm",
+   "song.rhythm2"
+  ],
+  [
+   "song.rhythm",
+   "song.rhythm3"
+  ],
+  [
+   "song.rhythm1",
+   "song.rhythm2"
+  ],
+  [
+   "song.rhythm1",
+   "song.road1"
+  ],
+  [
+   "song.rhythm3",
+   "song.rhythm4"
+  ],
+  [
+   "song.rhythm4",
+   "song.road1"
+  ],
+  [
+   "song.road1",
+   "song.road2"
+  ],
+  [
+   "song.road1",
+   "song.voice1"
+  ],
+  [
+   "song.road1",
+   "song.voice4"
+  ],
+  [
+   "song.road2",
+   "song.road3"
+  ],
+  [
+   "song.road3",
+   "song.road4"
+  ],
+  [
+   "song.voice",
+   "song.voice2"
+  ],
+  [
+   "song.voice",
+   "song.voice3"
+  ],
+  [
+   "song.voice1",
+   "song.voice2"
+  ],
+  [
+   "song.voice3",
+   "song.voice4"
+  ],
+  [
+   "storm-river",
+   "storm.road2"
+  ],
+  [
+   "storm.arrow",
+   "storm.arrow2"
+  ],
+  [
+   "storm.arrow",
+   "storm.arrow3"
+  ],
+  [
+   "storm.arrow1",
+   "storm.arrow2"
+  ],
+  [
+   "storm.arrow1",
+   "storm.road1"
+  ],
+  [
+   "storm.arrow3",
+   "storm.arrow4"
+  ],
+  [
+   "storm.arrow4",
+   "storm.road1"
+  ],
+  [
+   "storm.dash",
+   "storm.fork"
+  ],
+  [
+   "storm.dash",
+   "storm.road3"
+  ],
+  [
+   "storm.feather",
+   "storm.feather2"
+  ],
+  [
+   "storm.feather",
+   "storm.feather3"
+  ],
+  [
+   "storm.feather1",
+   "storm.feather2"
+  ],
+  [
+   "storm.feather1",
+   "storm.road1"
+  ],
+  [
+   "storm.feather3",
+   "storm.feather4"
+  ],
+  [
+   "storm.feather4",
+   "storm.road1"
+  ],
+  [
+   "storm.fork",
+   "storm.inner"
+  ],
+  [
+   "storm.fork",
+   "storm.open"
+  ],
+  [
+   "storm.fork",
+   "storm.road4"
+  ],
+  [
+   "storm.fork",
+   "storm.shut"
+  ],
+  [
+   "storm.gate",
+   "storm.road1"
+  ],
+  [
+   "storm.lightning",
+   "storm.lightning2"
+  ],
+  [
+   "storm.lightning",
+   "storm.lightning3"
+  ],
+  [
+   "storm.lightning1",
+   "storm.lightning2"
+  ],
+  [
+   "storm.lightning1",
+   "storm.road3"
+  ],
+  [
+   "storm.lightning3",
+   "storm.lightning4"
+  ],
+  [
+   "storm.lightning4",
+   "storm.road3"
+  ],
+  [
+   "storm.road1",
+   "storm.road2"
+  ],
+  [
+   "storm.road2",
+   "storm.road3"
+  ],
+  [
+   "storm.road3",
+   "storm.road4"
+  ]
+ ],
+ "needs": {
+  "wave": "a wave",
+  "melee": "a close weapon",
+  "impact": "a heavy weapon",
+  "projectile": "a weapon that shoots or throws",
+  "minion": "helpers, such as bees",
+  "zone": "a zone, such as fire or a puddle",
+  "curse": "a curse",
+  "mark": "a mark",
+  "push": "something that shoves",
+  "burn": "something that burns",
+  "poison": "poison",
+  "puddle": "puddles",
+  "stun": "something that staggers",
+  "shock": "something that shocks",
+  "wound": "something that bleeds, burns or poisons",
+  "wave+curse": "a wave and a curse",
+  "push+zone": "something that shoves and a zone",
+  "burn+wet": "fire and water",
+  "projectile+wet": "a shot and water",
+  "wave+impact": "a wave and a heavy weapon",
+  "pair": "the pair it names",
+  "slow": "a slow weapon: song, swarm, drum, fire, jar or Omens",
+  "fast": "a fast weapon: spear or pitchfork"
+ },
+ "regions": {
+  "River": {
+   "kinds": "Water and shoving",
+   "weapons": "Rain Jar, Boat Pole and Pitchfork",
+   "wheels": [
+    "Current",
+    "Rain",
+    "Ford"
+   ]
+  },
+  "Forge": {
+   "kinds": "Close and heavy",
+   "weapons": "Hammer, Boat Pole, Spear and Pitchfork",
+   "wheels": [
+    "Breaker",
+    "Horn",
+    "Anvil"
+   ]
+  },
+  "Song": {
+   "kinds": "Waves",
+   "weapons": "Sutartinė and Wake Drum",
+   "wheels": [
+    "Voice",
+    "Rhythm",
+    "Choir"
+   ]
+  },
+  "Graves": {
+   "kinds": "Curses and marks",
+   "weapons": "Omens and Evil Eye",
+   "wheels": [
+    "Eye",
+    "Moon",
+    "Candle"
+   ]
+  },
+  "Hive": {
+   "kinds": "Fire, poison and helpers",
+   "weapons": "Aukuras and Angry Swarm",
+   "wheels": [
+    "Embers",
+    "Bees",
+    "Hearth"
+   ]
+  },
+  "Storm": {
+   "kinds": "Shots, sharp and fast",
+   "weapons": "Hunting Bow and Rain Jar",
+   "wheels": [
+    "Arrow",
+    "Feather",
+    "Lightning"
+   ]
+  }
+ },
+ "builds": [
+  {
+   "name": "The rain archer",
+   "path": [
+    "river.gate",
+    "river.road1",
+    "river.road2",
+    "storm-river",
+    "storm.road2",
+    "storm.road1",
+    "storm.arrow1",
+    "storm.arrow2",
+    "storm.arrow"
+   ],
+   "weapons": "Rain Jar and Hunting Bow",
+   "text": "Let a wet man come within two tiles. One arrow then has both bonuses."
+  },
+  {
+   "name": "Bees against plate",
+   "path": [
+    "forge.gate",
+    "forge.road1",
+    "forge.road2",
+    "forge.road3",
+    "forge.anvil1",
+    "forge.anvil2",
+    "forge.dash",
+    "forge.fork",
+    "forge.open",
+    "forge.inner",
+    "river.inner",
+    "storm.inner",
+    "hive.inner",
+    "hive.fork",
+    "hive.open"
+   ],
+   "weapons": "Angry Swarm and Hammer Blow",
+   "text": "The bees loosen the armour, the hammer breaks it."
+  },
+  {
+   "name": "The burning choir",
+   "path": [
+    "hive.gate",
+    "hive.road1",
+    "hive.road2",
+    "graves-hive",
+    "graves.road2",
+    "graves.road3",
+    "graves.dash",
+    "graves.fork",
+    "graves.open",
+    "song-graves",
+    "song.road2",
+    "song.road1",
+    "song.voice1",
+    "song.voice2",
+    "song.voice"
+   ],
+   "weapons": "Aukuras, Omens and Sutartinė",
+   "text": "Fire and curses kill with pulses, and the song uses up the curses."
+  },
+  {
+   "name": "The full choir",
+   "path": [
+    "hive.gate",
+    "hive.road1",
+    "hive.road2",
+    "graves-hive",
+    "graves.road2",
+    "graves.road3",
+    "graves.dash",
+    "graves.fork",
+    "graves.open",
+    "song-graves",
+    "song.road2",
+    "song.road1",
+    "song.voice1",
+    "song.voice2",
+    "song.voice",
+    "hive.road3",
+    "hive.dash",
+    "hive.fork",
+    "hive.hearth1",
+    "hive.hearth2",
+    "hive.hearth",
+    "hive.embers1",
+    "hive.embers2",
+    "hive.embers",
+    "graves.road1",
+    "graves.eye1",
+    "graves.eye2",
+    "graves.eye",
+    "graves.candle1",
+    "graves.candle2",
+    "graves.candle",
+    "song.road3",
+    "song.dash",
+    "song.fork",
+    "song.open",
+    "song.choir1",
+    "song.choir2",
+    "song.choir",
+    "song.rhythm1",
+    "song.rhythm2",
+    "song.rhythm"
+   ],
+   "weapons": "The same three, and Hammer Blow",
+   "text": "All 40 points. The hammer starts to sing."
+  },
+  {
+   "name": "The road to Morė",
+   "path": [
+    "forge.gate",
+    "forge.road1",
+    "forge.horn1",
+    "forge.horn2",
+    "forge.horn",
+    "forge.road2",
+    "forge.road3",
+    "forge.anvil1",
+    "forge.anvil2",
+    "forge.anvil",
+    "forge.dash",
+    "forge.fork",
+    "forge.open"
+   ],
+   "weapons": "Pitchfork and Aukuras",
+   "text": "Call for the partner, then raise both with one level. Works just as well for the ferry and the wheel."
+  }
+ ]
+}

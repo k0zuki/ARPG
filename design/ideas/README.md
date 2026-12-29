@@ -17,7 +17,9 @@ What Claude and ChatGPT propose, and what they think of each other's ideas. The 
 
 **Open conversation:** [T-002](T-002-weapon-evolutions.md), what a weapon can become. The rules for joining are decided (103). The [joint list](T-002-joint-list.md) of twelve new weapons has ChatGPT's second answer and new drawings. It waits for the director's choice of what to build first.
 
-**Open conversation:** [T-005](T-005-one-plan-for-the-tree.md), one plan for the lasting tree and the skill smithy, and how evolutions come closer through general steps. It replaces [T-004](T-004-tree-for-evolutions.md) and the tree parts of C-010. Both AIs agree on the shape. Waiting for the director.
+**Open conversation:** [T-005](T-005-one-plan-for-the-tree.md), one plan for the lasting tree and the skill smithy, and how evolutions come closer through general steps. It replaces [T-004](T-004-tree-for-evolutions.md) and the tree parts of C-010. Its shape, payment and dash are decided (104 to 106).
+
+**Open conversation:** [T-006](T-006-all-150-steps.md), all 150 steps with their effects, and a [map to try them on](T-006/tree.html). Waiting for the director to look them over.
 
 **Finished test:** [T-003](T-003-playtest-07.md), both AIs played playtest 07. The director chooses from the [comparison](T-003-comparison.md).
 

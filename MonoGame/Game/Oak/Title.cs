@@ -159,7 +159,7 @@ public sealed partial class CrossingGame
     }
     void TitlePage()
     {
-        batch.End(); batch.Begin(samplerState: SamplerState.LinearClamp);
+        batch.End(); BeginArt();
         if (Sheet("Title/back") is { } back)
         {
             // The painting lies in layers. The boat rises and sinks, and the reeds in front sway against the rest.

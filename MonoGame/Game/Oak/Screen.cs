@@ -189,7 +189,7 @@ public sealed partial class CrossingGame
         if (picture)
         {
             var r = new Rectangle(64, 172, 540, 360);
-            batch.Draw(scene!, r, Color.White); Border(r, Bronze);
+            Art(scene!, r, Color.White); Border(r, Bronze);
             Text(lost ? "“Same bank?”" : "“And who is that one?”", r.Center.X, 566, 2, Sand, 1);
         }
         Label(Upper(s.Stage.Name) + "   /   " + Clock(s.Tick) + "   /   SEED " + s.Seed, cx, 113, Gold, 1);

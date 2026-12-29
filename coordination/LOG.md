@@ -2,6 +2,16 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-29 · Claude · The last early sounds are replaced
+
+- The director picked a new version of all eight by ear (117). Wind, rain, campfire, thunder, the six notes of the song and the curse from an empty box are now recordings. The warning before a shot and the broken prayer are new sounds made in code.
+- `MonoGame/Tools/recordings.py` makes the recorded ones out of the originals, which it downloads. The files and their volumes are in `MonoGame/Game/Assets/Recordings/`. Authors and licences are in `MonoGame/THIRD-PARTY.txt`.
+- The effects slider of the main menu also covers the new sounds. If a recording is missing, the older sound plays.
+- **Checked:** the files in the game are the ones the director heard, at the same loudness. The code was read for mistakes in grammar.
+- **Not checked:** the game has not been compiled or run with them. How they sound in a real, crowded fight is open.
+- **Size:** the game grows by about 15 MB.
+- **Guess:** the warning gets three slightly different versions and the broken prayer two, so that they do not repeat like a machine. The first of each is exactly the one that was picked.
+
 ## 2026-12-29 · Claude · The tree looks like ChatGPT's drawings
 
 - The director found the tree's screen too simple beside the drawings of T-005. The wheels with emblems, curved roads, gates, diamond crossings, glow of the regions and framed panels are back, a little larger than before.

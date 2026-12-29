@@ -103,6 +103,8 @@ public sealed class Cast(Slot slot, int id, Vector2 origin, double power)
     public double Boost;
     public bool Rested;
     public HashSet<int>? Met;
+    // Whom the voices of Vaidilutė have cursed in this use.
+    public HashSet<int>? Cursed;
     public Dictionary<int, (int voice, int tick)> Pairs = [];
     public HashSet<int> Victims = [];
 }

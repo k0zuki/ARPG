@@ -2,6 +2,15 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-29 · Claude · Sutartinė is weaker
+
+- The director found it still too strong in playtest 08, a mix of damage, reach and stopping, and as strong at level 1 as it should be at level 4 or 5 (120).
+- **Why it was so strong:** it reaches everybody around without aiming, so it grows with the crowd. Every ring cursed again, so the burst of 50 came about every 4.5 seconds. And a **mistake, there since the first version:** the voices of Vaidilutė from her third level on worked for every hero who found the song.
+- **Changed:** 48 damage instead of 60, 6.5 tiles instead of 7.5, one tile more at level 5 instead of 1.5. The voices are hers alone. One use curses the same soldier once, so the burst needs three uses. Level 5 now has the damage and reach that level 1 had.
+- **By calculation, with 15 soldiers inside 7.5 tiles:** Vaidilutė about 245 damage a second at level 1 instead of 356, and 342 at level 5 instead of 499. Other heroes with the song lose about half. For comparison at level 1: hammer 162, sweep 229. The tree and the smithy add little to the song.
+- **Not compiled and not run.** A new rule check for the voices is written, the example on the card *Tyla* and the 24 neutral hits of the song in the checks follow the new damage.
+- **Watch:** the Wake Drum keeps its numbers and now reaches farther than the song. For any other hero it is the stronger of the two.
+
 ## 2026-12-29 · Claude · Playtest 08
 
 - The director: "gpt did the art, let's build new playtest with everything new" (118). **Built** for Windows and Linux in `playtest/`: the corrections after playtest 07 (91 to 95 and six from the code review), parts 1 and 2 of the tree with its new look, both pages of the skill smithy, the main menu, the firelight look, the new sounds, and ChatGPT's title page, frames, map and symbols. The button *Old crossing* is gone.

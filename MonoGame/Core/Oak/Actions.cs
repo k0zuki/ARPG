@@ -196,12 +196,16 @@ public sealed partial class Run
                 if (MathF.Abs(Dist(e.P, w.P) - w.R) > .47f || !w.Seen.Add(e.Id)) continue;
                 // Fronts lose energy through a crowd, and so do their bonuses. The stun of a crossing does not.
                 double share = T.Waves.Share(w.Seen.Count);
-                if (c.Id == "song")
+                // The voices are the gift of Vaidilutė, not of the song. One use curses the same soldier once, however many fronts reach him (decision 120).
+                if (c.Id == "song" && Is("singer"))
                 {
                     if (Level >= 3) Mark(e);
                     if (Level >= 4 && e.Wind > 0 && e.Steady <= Tick && w.Voice == 0 && w.Seen.Count == 1) { e.Wind = 0; e.Steady = Tick + Frames(T.Waves.Steady); }
-                    if (Level >= 5) Curse(e);
-                    if (Level >= 7 && e.Stacks >= 3) { Damage(e, 50 * share, "spirit", c); e.Stacks = e.Curse = 0; Show("discord", e.P); }
+                    if (Level >= 5 && (c.Cursed ??= []).Add(e.Id))
+                    {
+                        Curse(e);
+                        if (Level >= 7 && e.Stacks >= 3) { Damage(e, 50 * share, "spirit", c); e.Stacks = e.Curse = 0; Show("discord", e.P); }
+                    }
                 }
                 double scale = w.Voice switch { 0 => 1, 1 => T.Waves.Answer, _ => T.Waves.Support };
                 Hit(e, c, w.Power * scale * share, w.Voice is 0 or 1, force: share, ring: true);

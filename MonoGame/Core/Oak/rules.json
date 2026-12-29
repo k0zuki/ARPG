@@ -12,9 +12,9 @@
         "spirit",
         "crossing"
       ],
-      "power": 60,
+      "power": 48,
       "seconds": 3,
-      "effect": "A ring expands at 4 tiles/s to 7.5 tiles. From your second level, answer from your new position after 1 s. Each front hits each foe once. A crossing staggers.",
+      "effect": "A ring expands at 4 tiles/s to 6.5 tiles. From your second level, answer from your new position after 1 s. Each front hits each foe once. A crossing staggers.",
       "stagger": 0
     },
     {

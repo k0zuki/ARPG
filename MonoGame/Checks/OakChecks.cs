@@ -53,6 +53,7 @@ static class OakChecks
         Bargains();
         Fires();
         Limits();
+        Voices();
         var gate = new Run(0);
         var sheet = gate.Spawn(Ranks["plague.sheet"], gate.P + Vector2.UnitX);
         gate.Tick = 1; gate.Impact(sheet, 10); int hp = gate.Hp; gate.Impact(sheet, 10); Check(gate.Hp == hp && gate.Sick > 0, "grace");
@@ -568,7 +569,7 @@ static class OakChecks
         {
             var card = new Option("link", id, 0, "", "", ""); Check(v.InNumbers(card).StartsWith("Example"), id + " has an example");
         }
-        Check(v.InNumbers(new("link", "silence", 0, "", "", "")).Contains("60, 0 and 156") && v.InNumbers(new("link", "aidas", 0, "", "", "")) == "", "the example shows this weapon");
+        Check(v.InNumbers(new("link", "silence", 0, "", "", "")).Contains("48, 0 and 125") && v.InNumbers(new("link", "aidas", 0, "", "", "")) == "", "the example shows this weapon");
         var h = new Run(1) { WaveIndex = 26 }; h.Slots[0].Due = 99999; var foot = h.Spawn(Ranks["teutonic.levy"], h.P + Vector2.UnitX * 9);
         for (int i = 0; i < 6; i++) { h.Safe = 0; h.Hp = h.MaxHp; h.Impact(foot, 10); }
         Check(h.Blows.Count == 4 && h.Blows[^1].Left == h.Hp && h.Blows[^1].Damage == h.MaxHp - h.Hp, "the last four blows are kept");
@@ -576,6 +577,25 @@ static class OakChecks
         for (int i = 0; i < 2; i++) { late.Safe = 0; late.Hp = 3; late.Impact(killer, 500); }
         Check(late.Mode == State.Lost && late.Blows.Count == 2 && late.Blows[0].Saved && late.Blows[0].Left > 0 && !late.Blows[1].Saved && late.Blows.All(b => b.Damage == 3), "a rescue is not shown as a death");
         Console.WriteLine("PASS  no second stop at once, Blood Price has a floor, examples and last blows");
+    }
+    // The voices belong to Vaidilutė alone, and one use of the song curses the same soldier once (decision 120).
+    static void Voices()
+    {
+        (int mark, int stacks) Sung(int hero, int uses)
+        {
+            var r = new Run(hero) { WaveIndex = 26, Level = 7 }; r.Caches.Clear(); r.Slots.Clear(); r.Slots.Add(new("song") { Due = 99999 });
+            var foe = r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 3);
+            for (int i = 0; i < uses; i++)
+            {
+                var c = new Cast(r.Slots[0], 90000 + i, r.P, .01); foreach (int voice in new[] { 0, 1, 2 }) r.Waves.Add(new(r.P, c, voice, 6, 4, .01));
+                for (int k = 0; k < 90; k++) { foe.P = r.P + Vector2.UnitX * 3; foe.Ready = r.Tick + 99; r.Safe = r.Tick + 9; r.Advance(default); }
+            }
+            return (foe.Mark, foe.Stacks);
+        }
+        Check(Sung(1, 1) == (0, 0), "the voices of Vaidilutė for another hero");
+        Check(Sung(0, 1) is { mark: > 0, stacks: 1 } && Sung(0, 2).stacks == 2 && Sung(0, 3).stacks == 0, "three fronts, one curse, and the third use bursts it");
+        var a = Arts["song"]; var top = B.Weapons.At(a, B.Weapons.Top); Check(top.Raw > a.Raw && top.Reach > a.Reach, "the song still grows");
+        Console.WriteLine("PASS  the voices belong to Vaidilutė, and one use curses once");
     }
     static void Rewards()
     {

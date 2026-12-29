@@ -227,7 +227,7 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 
 **Hit order.** Select a target, snapshot the cast origin and modifiers, resolve conversion and delivery, apply the packet to the enemy’s current defences, then process follow-up damage, control, status, death rewards and queued death effects. Each front tracks its victims. Cast-local flags constrain repeats, secondary discharge and death pulses. The [action scheduler](../MonoGame/Core/Oak/Actions.cs), [damage resolver](../MonoGame/Core/Oak/Damage.cs) and [loadout resolver](../MonoGame/Core/Oak/Build.cs) are preserved in full.
 
-**Damage.** Physical defence multiplies by 100 / (100 + nonnegative armour). Other types multiply by 1 minus their resistance as a fraction, clamped to −25% through 60%. Multiply raw damage by power, weather, defence, remaining frontal guard, shock and curse modifiers. Round once to the nearest point, with halves up and a minimum of one for positive raw damage. Nonpositive raw damage deals zero. Incoming damage applies stage scaling, defensive traits and shields. A damaging contact opens a 0.7 s grace interval. The original [528 packet fixtures](../MonoGame/Core/Oak/fixtures.json) isolate neutral hits.
+**Damage.** Physical defence multiplies by 100 / (100 + nonnegative armour). Other types multiply by 1 minus their resistance as a fraction, clamped to −25% through 60%. Multiply raw damage by power, weather, defence, remaining frontal guard, shock and curse modifiers. Round once to the nearest point, with halves up and a minimum of one for positive raw damage. Nonpositive raw damage deals zero. Incoming damage applies stage scaling, defensive traits and shields. A damaging contact opens a 0.7 s grace interval. The [528 packet fixtures](../MonoGame/Core/Oak/fixtures.json) isolate neutral hits. The 24 of Sutartinė follow its new damage (120), the others are the original ones.
 
 **Targeting.** Melee favours a nearby visible enemy. A spear can follow the direction of movement. Bow and swarm prefer a mark. Eye and Omens favour high HP. Jar, fire and sweep seek clusters. The shared navigation field and local separation guide pursuit. A bright warning is committed to its direction. Stepping across it is often safer than retreating along it.
 
@@ -261,7 +261,7 @@ Taken from [balance.json](../MonoGame/Core/Oak/balance.json), where the damage, 
 | **Hunting Bow** | projectile, line, sharp | 90 | physical | 1.9 | 47 | 15 | 1 | 0 | 50% more damage to marked enemies |
 | **Rain Jar** | projectile, area, zone | 35 | physical | 3.2 | 11 | 10 | All within 3 | 0 | Wets. Puddle for 4 s |
 | **Angry Swarm** | minion, sharp | 20 | physical | 3 | 80 | 12 | 1 per bee | 0 | Poison. 3 bees for 4 s, one sting a second each, at most 6 alive |
-| **Sutartinė** | wave, area | 60 | spirit | 3 | 32 | 7.5 | All the ring reaches | 0 | Answer after 1 s with 60% damage, from the hero's level 2. Crossing rings stun |
+| **Sutartinė** | wave, area | 48 | spirit | 3 | 26 | 6.5 | All the ring reaches | 0 | Answer after 1 s with 60% damage, from the hero's level 2. Crossing rings stun |
 | **Wake Drum** | wave, area, impact | 45 | spirit | 3 | 24 | 7.5 | All the rings reach | 36 | Answer after 1 s with 60% damage, from the hero's level 1. Crossing rings stun |
 | **Omens** | hex, area, lot | 58 | spirit | 2.7 | 21 | 10 | 3, the others within 3.8 | 0 | Marks and curses. The next hit within 4 s deals 30 more |
 | **Evil Eye** | hex, gaze | 76 | spirit | 1.8 | 42 | 9 | 2, the other within 4 | 0 | Curses and poisons |
@@ -292,7 +292,7 @@ That weapons gain levels in a run, and that marshals bring them, is APPROVED (88
 | **Hunting Bow** | 90, 101, 112 | 1.9, 1.73 | 25 more damage and 30 stagger |
 | **Rain Jar** | 35, 39, 43 | 3.2, 2.91 | Puddle of 3.6 tiles instead of 3, for 6 s instead of 4 |
 | **Angry Swarm** | 20, 22, 25 | 3, 2.73 | Bees live 5.5 s instead of 4 |
-| **Sutartinė** | 60, 67, 74 | 3, 2.73 | The ring reaches 9 tiles instead of 7.5 |
+| **Sutartinė** | 48, 54, 60 | 3, 2.73 | The ring reaches 7.5 tiles instead of 6.5 |
 | **Wake Drum** | 45, 50, 56 | 3, 2.73 | The rings reach 9 tiles instead of 7.5 |
 | **Omens** | 58, 65, 72 | 2.7, 2.45 | Sees 12 tiles instead of 10, marks 5 instead of 3 |
 | **Evil Eye** | 76, 85, 94 | 1.8, 1.64 | Sees 11 tiles instead of 9, strikes 3 instead of 2 |
@@ -316,7 +316,7 @@ A hero starts with their own weapon. Each further one takes a slot and needs a w
 | PROPOSED | Hunting Bow | bow | physical | Shoot the closest marked foe within 15 tiles, otherwise the nearest. Consume a mark for 50% more damage. Stops at the first body. |
 | PROPOSED | Rain Jar | jar | physical, wet | Throw at a group within 10 tiles. Shatter on impact, leaving a radius 3 puddle for 4 s. The splash wets before damage. |
 | PROPOSED | Angry Swarm | swarm | physical, poison | Send three bees after the nearest marked foe, otherwise the nearest. Each stings once per second for 4 s and poisons. Six living bees per skill. |
-| PROPOSED | Sutartinė | song | spirit, crossing | Travel at 4 tiles/s to 7.5 tiles before area modifiers. From the hero's level 2 the answer starts at the new position after 1 s. Crossing two voices staggers. |
+| PROPOSED | Sutartinė | song | spirit, crossing | Travel at 4 tiles/s to 6.5 tiles before area modifiers. From the hero's level 2 the answer starts at the new position after 1 s. Crossing two voices staggers. |
 | PROPOSED | Wake Drum | drum | spirit, crossing, stun | Two fronts a second apart can cross at the hero's level 1. Each adds 36 stagger before other effects. |
 | PROPOSED | Omens | omen | spirit, curse, mark | Mark and curse the strongest foe within 10 tiles and two neighbours. Their next direct hit taken within 4 s deals 30 extra spirit damage once. |
 | PROPOSED | Evil Eye | eye | spirit, curse, poison | Curse and poison the highest-health enemy within 9 tiles and the one nearest to it. If it dies cursed, pass one curse to two nearby foes once. |
@@ -326,7 +326,9 @@ A hero starts with their own weapon. Each further one takes a slot and needs a w
 
 A front can hit a given foe once. Two different primary voices arriving within 18 ticks score a crossing, or 21 ticks with Near Harmony. The crossing interrupts a normal enemy for half a second before talent and link changes. A boss takes stagger instead. The player’s motion determines the two centres. No rhythm input is required.
 
-The call uses full wave power, the answer 60% and returning or supporting fronts 50% of their own specified multiplier. Each front loses twelve percentage points per target after its first three, down to 20% from the tenth target on. That share also applies to the stagger of the drum, to the 50 damage of the seventh voice and to the bonus damage of a crossing (Darnumas and the crossing step of the tree). The stun of a crossing stays whole, but whoever was just stopped by song or drum, by a crossing or by their stagger, cannot be stopped by them again until two seconds after he is free (`steady`). He still takes the damage. That is APPROVED (92), the two seconds are not. Bosses and spirits keep their own rule of 4 s. Weaker waves are APPROVED (47), these numbers are not. They are in `trial.waves` of [balance.json](../MonoGame/Core/Oak/balance.json). The following song labels originate in the early scene design. The trial effects describe the current implementation.
+The call uses full wave power, the answer 60% and returning or supporting fronts 50% of their own specified multiplier. Each front loses twelve percentage points per target after its first three, down to 20% from the tenth target on. That share also applies to the stagger of the drum, to the 50 damage of the seventh voice and to the bonus damage of a crossing (Darnumas and the crossing step of the tree). The stun of a crossing stays whole, but whoever was just stopped by song or drum, by a crossing or by their stagger, cannot be stopped by them again until two seconds after he is free (`steady`). He still takes the damage. That is APPROVED (92), the two seconds are not. Bosses and spirits keep their own rule of 4 s. Weaker waves are APPROVED (47), these numbers are not. They are in `trial.waves` of [balance.json](../MonoGame/Core/Oak/balance.json).
+
+Voices 3 to 7 belong to Vaidilutė alone. Any other hero who finds Sutartinė gets the call, the answer and the crossing. One use of the song curses the same soldier once, however many fronts reach him, so three uses are needed for the burst of the seventh voice. At its highest level the song is now what it was at its first until playtest 08 (120). The following song labels originate in the early scene design. The trial effects describe the current implementation.
 
 | Status | Level | Voice | Trial behaviour |
 |---|---|---|---|

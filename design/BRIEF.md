@@ -22,6 +22,8 @@
 
 All numbers are Claude's guesses.
 
+**Coming in the corrected version of 08:** Sutartinė is weaker, its level 5 is about what its level 1 is now (120). Every hero who found it also got Vaidilutė's own gift by mistake, which is corrected. Not built yet.
+
 ## Questions for you
 
 **Look at in playtest 08:** do the soldiers and the warnings stay clear under the firelight look, and does the game run smoothly with it? Does the first point of the tree come soon enough (after 50 experience), and is amber worth saving? Do the smithy and the tree together make you too strong?

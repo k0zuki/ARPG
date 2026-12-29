@@ -1,6 +1,35 @@
 # Art order
 
-**Next: A-008, the rest of the symbols.** The sample is accepted and merged unchanged.
+**Next: A-009, the title page.** A-008 is complete and on `main`.
+
+# A-009 · The title page and the menu
+
+The director asked on 29 December 2026 for a real main menu and allowed pictures by ChatGPT for it. The next test version waits for these files.
+
+**FOR:** the page the game opens with, and the frames of all pages after it.
+
+**LOOK AT FIRST:** [the title page as Claude sketched it](guides/A-009/title-sketch.png), with your own painting `MonoGame/Game/Assets/Ferry.png` moved to the right. Also [the hero page](guides/A-009/hero-page-sketch.png) and [the pause](guides/A-009/pause-sketch.png). The places of the text stay as in the sketches.
+
+**The scene stays yours, unchanged in idea:** the cross ferryman, the drenched knight with the duck on his helmet, the burning hillfort, the queue on the landing stage. Paint it in the style of the hero pictures (`Oak/01-Vaidilute.png`), so that it no longer looks older than the rest.
+
+| | File | Size | What |
+|---|---|---|---|
+| 1 | `Title/back.png` | 1672 × 941, opaque | Sky, hillfort, forest, water, the landing stage with the queue. **No boat.** The water where the boat floats is painted through |
+| 2 | `Title/boat.png` | 1672 × 941, transparent | The boat with the two men, **without the duck**. Same canvas, so that it lies on the back without moving it |
+| 3 | `Title/front.png` | 1672 × 941, transparent | A few dark reeds and branches at the lower edge and at the far left. Nothing over the faces |
+| 4 | `Title/duck.png` | 4 cells of 96 × 80 in one row | The duck at the size it has in the painting: looks ahead, looks to the side, shakes the rain off, sleeps. Say in the manifest where its feet stand on the canvas |
+| 5 | `Title/lettering.png` | At most 760 × 400, transparent | **VELNIO NEŠTI** in two lines, lettered by hand, as if cut into wet oak. Exactly these letters, with the hook over the Š. Easy to read, light on dark |
+| 6 | `Moments/other-bank.png` | 540 × 360, opaque | The picture of a **victory**, the partner of *Same bank?* (`Oak/Moments/same-bank.png`): the same ferryman has brought the hero across and counts his passengers again, because there is one too many. The hero is seen from behind in a hooded cloak, so that he can be any of the ten |
+| 7 | `Frames/panel.png`, `Frames/panel-chosen.png` | 96 × 96, transparent outside | A frame of dark oak with thin bronze. The four corners of 24 × 24 stay as drawn, the game repeats the edges between them. The middle is almost plain and dark |
+| 8 | `Frames/button.png`, `Frames/button-chosen.png` | 96 × 48, transparent outside | The same for buttons, corners of 16 × 16. The chosen one is light amber, because dark letters stand on it |
+| 9 | `Frames/knob.png` | 24 × 24 | The knob of the sound sliders: a drop of amber |
+
+- **The left third of the title page belongs to the menu.** Keep it calm and dark there. The heads of the two men stand between 0.38 and 0.85 of the width, and nothing important lies in the lower right corner (the last fifth of the width, the last sixth of the height), where the sliders are.
+- **The game moves it:** the boat rises and sinks by a few pixels, the reeds sway a little against the back, rain falls over everything. So paint **no rain** and no text.
+- **The frames are quiet.** Small letters of 14 pixels stand close to them. No wood grain behind text, no nails or skulls, nothing brighter than the text.
+- **Not like this:** a poster with a logo, golden fantasy frames, a heroic knight. The knight is miserable, and the duck is at home.
+
+**DELIVER TO:** `art/source/A-009/`, with a `manifest.json` as before, on one `chatgpt/*` branch. Show it once in `preview.png`, 1280 × 720: all layers together with the lettering, and beside the menu one panel, one chosen panel and two buttons. If something has to wait, the title page (1 to 5) comes first.
 
 # A-008 · Symbols for the new tree, the rest
 

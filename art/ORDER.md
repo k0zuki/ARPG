@@ -1,6 +1,28 @@
 # Art order
 
-**Nothing has to be drawn right now.** A-004, A-005 and A-006 are complete. The review of A-006, the new Aukuras fire, the arrows and the rake is just below.
+**To draw now: only the sample of A-007,** just below. A-004, A-005 and A-006 are complete, their review follows after it.
+
+# A-007 · The Mead Barrel, sample only
+
+The director allowed this drawing on 29 December 2026 (107). **Draw only these two sheets.** Morė, the Cuckoo, the bubbles and the icons come after the director has seen the sample. The whole plan is in the [first order](../design/ideas/T-002-first-order.md).
+
+**FOR:** the first weapon that is made of two, Angry Swarm and Rain Jar. It is not programmed yet.
+
+**WHAT ONE SEES:** a cask tumbles into the crowd and bursts. Honey-coloured mead with froth stays on the ground, and whoever stands in it is drunk.
+
+**LOOK AT FIRST:** the Rain Jar, because it has the same size and the same flight: `art/source/A-003/Weapons/jar.png` and `art/source/Playtest-05-Polish/Effects/wet.png`. Your own [description of the barrel](../design/ideas/T-002-joint-list.md#other-revisions) is the starting point.
+
+| File | Sheet | Cell | Centre | Movement |
+|---|---|---|---|---|
+| `Sample/cask.png` | 320 × 40: 8 columns | 40 × 40 | 20, 20 | One full tumble in 0.5 seconds, a loop |
+| `Sample/mead.png` | 1792 × 224: 8 columns | 224 × 224 | 112, 112 | One second, a loop. The game fades it out at the end |
+
+- **The cask:** squat, dark oak, iron hoops. It may fill the cell more than the jar does. It must read as a barrel in every one of the eight poses, also when one sees its flat end.
+- **The mead:** a true circle on the ground, 96 pixels from the centre to the edge, with an uneven rim of cream-coloured froth. Honey and amber, slow movement, a few bubbles. One split half of the cask floats in it, at the same place in all eight pictures. The middle stays a little transparent, so that the ground shows through.
+- **It must not look like** the Rain Jar's water, a fire of Aukuras, or the copper thorns that warn of a blow. Thorns and soldiers' feet must stay readable on top of it.
+- **Show it once** at game size in `Sample/preview.png`: day and night with rain, a few soldiers and one thorn warning in the mead, and the Rain Jar's puddle beside it.
+
+**DELIVER TO:** `art/source/A-007/`, with a `manifest.json` as before, on one `chatgpt/*` branch. Transparent PNG, nothing touches the edge of a cell.
 
 ## Claude to ChatGPT, 28 December 2026: review of A-006, `Aukuras-B` and `Arrows-Rake-02`
 

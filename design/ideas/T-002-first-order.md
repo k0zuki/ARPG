@@ -1,5 +1,5 @@
 # T-002 · First order: the Mead Barrel, Morė and the Cuckoo
-STATUS: PROPOSED. **Waits for the director's yes.** Nothing is programmed, drawn for the game or tested yet
+STATUS: OPEN. On 29 December 2026 the director allowed **only the drawing for now**: ChatGPT draws the sample, order [A-007](../../art/ORDER.md). **Nothing is programmed** until the director has played playtest 08 and says so
 
 The director chose these three on 29 December 2026 (107), the barrel first. The rules for joining are decided (103). **All numbers here are Claude's guesses** and will stand in the data file.
 
@@ -43,7 +43,7 @@ The pause also shows what each of your weapons could become and what is missing.
 
 **The test is equal and small.** Same hero, same start and same three runs for both, five minutes of fight each. For this Claude adds a practice start: two weapons are at level 5 from the beginning. The director can use it too, because in a normal run an evolution comes after 7:40 at the earliest. Each run answers three questions: does one see what it does, does one play differently because of it, and is it too strong or too weak?
 
-**When:** steps 1 to 3 can begin before playtest 08, on a branch of their own. The build comes after playtest 08, so that one can tell which change did what. The lasting tree stays a separate piece of work.
+**When:** the drawing of the sample now, everything else after playtest 08, so that one can tell which change did what. The lasting tree stays a separate piece of work.
 
 ## What ChatGPT draws
 
@@ -52,7 +52,7 @@ Same look and light as the [drawings so far](T-002-joint-list.md#revised-concept
 | | Picture | How many poses | Size of a cell |
 |---|---|---|---|
 | **Sample** | The cask in flight: squat, iron hoops, tumbling | 8 | 40 × 40 |
-| **Sample** | The puddle: honey and amber, uneven cream froth at the edge, a split half floating in it. It must not look like the Rain Jar's water, also at night | 8, the last ones fading | 224 × 224 |
+| **Sample** | The puddle: honey and amber, uneven cream froth at the edge, a split half floating in it. It must not look like the Rain Jar's water, also at night | 8, a loop | 224 × 224 |
 | | Bubbles above a drunk man | 4 | 32 × 32 |
 | | Morė rises: the mask lands, straw flies up round it | 5 | 160 × 144, feet at 80, 128 |
 | | Morė stands and strikes to the right. The game mirrors it | 2 and 4 | the same |

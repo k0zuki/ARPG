@@ -91,11 +91,11 @@ public sealed partial class Run
     public Soldier Spawn(Fighter d, Vector2 p, bool bearer = false)
     {
         var m = T.Marshal; double minutes = Room * T.Duration / 60d + Tick / 3600d;
-        Soldier e = new(d, ++Spawned, p, Round(d.Hp * Stage.Hp * (bearer ? m.Hp + m.HpPerMinute * minutes : d.Faction == "night" ? T.Night.Hp + T.Night.HpPerMinute * minutes : 1)), Tick) { Bearer = bearer };
+        Soldier e = new(d, ++Spawned, p, Round(d.Hp * Stage.Hp * (bearer ? m.Hp * Math.Pow(m.HpGrowth, Bearers) : d.Faction == "night" ? T.Night.Hp + T.Night.HpPerMinute * minutes : 1)), Tick) { Bearer = bearer };
         if (d.Faction == "night") e.Might = T.Night.Hit + T.Night.HitPerMinute * minutes;
         if (bearer)
         {
-            e.Might = m.Hit + m.HitPerMinute * minutes; nextBearer = Tick + m.Every * 60; Cue("marshal");
+            e.Might = m.Hit * Math.Pow(m.HitGrowth, Bearers); nextBearer = Tick + m.Every * 60; Cue("marshal");
             Notify(++Bearers == 1 ? "The marshal   /   He carries a choice of weapons" : "The marshal returns   /   Stronger than before");
         }
         e.Seek = P; Mobs.Add(e); Show("dust", p, 28);
@@ -387,7 +387,7 @@ public sealed partial class Run
         e.P = Terrain.Slide(e.P, e.Thrown * step, .35f); e.Walk += Dist(prior, e.P); e.Moving = true;
         if (Tick % 4 == 0) Show("dust", prior, 27);
     }
-    // A priest kneels and prays while wounded men of his Order stand in his circle. Twice a second it heals all of them.
+    // A priest kneels and prays while wounded men of his Order stand in his circle. Twice a second it gives all of them a share of their full health, in percent.
     // Circles do not add up. A weapon that hits him, a stagger or ice breaks the prayer.
     void Tend(Soldier e)
     {
@@ -397,7 +397,7 @@ public sealed partial class Run
         if (wounded.Length == 0) { e.Pray = 0; return; }
         if (e.Pray == 0) { e.Pray = Tick; e.Moving = false; }
         if (Tick - e.Pray < Frames(Ways.PrayerStart)) return;
-        foreach (var z in wounded) if (z.Blessed <= Tick) { z.Hp = Math.Min(z.Max, z.Hp + a.Heal); z.Blessed = Tick + 29; }
+        foreach (var z in wounded) if (z.Blessed <= Tick) { z.Hp = Math.Min(z.Max, z.Hp + Math.Max(1, Round(z.Max * a.Heal / 100d * (z.Role is "marshal" or "master" ? Ways.PrayerLeader : 1)))); z.Blessed = Tick + 29; }
     }
     void Disturb(Soldier e)
     {

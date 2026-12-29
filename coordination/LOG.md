@@ -2,6 +2,17 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-29 · Claude · Tougher enemies, a stronger marshal, a rarer rake and healing that counts
+
+- **Enemies (122):** the health of every enemy is multiplied by 1.15, 1.4, 1.7, 2.05 and 2.45 in the five stages of the long fight, instead of 1, 1.08, 1.16, 1.25 and 1.35. The four road fights get 1.15, 1.3, 1.5 and 1.7. Spirits grow a little slower by themselves, so that the last ones can still be beaten before dawn.
+- **Weapons:** only the Wake Drum changes, 6.5 tiles instead of 7.5 like the song, because it would otherwise be the strongest of all. The calls of Wrong Choir follow.
+- **Marshal (123):** he now grows with every visit and not with the minutes. If nobody lets him wait, he has about 670 health at 4:00 instead of 520, 4,070 at 10:25 instead of 1,410, and 8,400 at 13:10 instead of 1,850.
+- **Rake (124):** 2 of 16 entries in the bag of every box, 12.5%. The bag is now in `balance.json`. Acorns fill most of the gap.
+- **Priests (125):** they heal a share of the full health, 20% a second for the Livonians and 12% for the Teutons. Any hit by a weapon still breaks the prayer for 4 seconds, so rings that reach a priest stop him all the time.
+- **Checks:** four rule checks follow the new numbers, one of them now also covers the rake.
+- **Not compiled and not run.** Everything is by calculation.
+- **Watch:** the first three minutes for Krivis, Ragana and Vingaudas. A late marshal who takes too long. More living soldiers at once, so also speed. Fewer kills early also mean slower levels.
+
 ## 2026-12-29 · Claude · Menu sounds of pebbles and bones
 
 - The director picked three menu sounds by ear (121): pebbles for hover and click, a handful of small bones for a choice. They are cut from free recordings by `MonoGame/Tools/recordings.py`. The hover has three takes and the click two, so that they do not repeat like a machine.

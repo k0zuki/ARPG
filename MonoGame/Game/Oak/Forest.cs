@@ -115,15 +115,15 @@ public sealed partial class CrossingGame
             }
         }
     }
-    static readonly Color NightAir = new(8, 21, 43), DuskAir = new(170, 77, 32);
+    static readonly Color NightAir = new(6, 16, 34), DuskAir = new(170, 77, 32);
     // How thickly the colours of the hour and of the rain lie over the ground.
-    static (float night, float dusk) Haze(double hour, float dark, bool rain)
-        => (.075f + dark * .48f + (rain ? .08f : 0), .105f * Math.Max(0, 1 - Math.Abs((float)hour - 18) / 2.75f));
+    (float night, float dusk) Haze(double hour, float dark)
+        => ((sky.DayHaze + dark * (sky.NightHaze - sky.DayHaze) + clouds * sky.RainHaze) / 100, .105f * Math.Max(0, 1 - Math.Abs((float)hour - 18) / 2.75f));
     // The same for things that stand on the ground but are drawn after it, such as boxes. Wood and clay are about this bright: 120, 90, 70.
     // Every kind of thing takes on its own share of it, set in figures.json.
     Color Dimmed(Run s, string kind)
     {
-        var (night, dusk) = Haze(s.Hour, (float)(1 - s.Sun), s.Rain); float kept = (1 - night) * (1 - dusk);
+        var (night, dusk) = Haze(s.Hour, (float)(1 - s.Sun)); float kept = (1 - night) * (1 - dusk);
         float share = figures.Air[kind];
         float Part(int n, int d, float own) => 1 - share * (1 - Math.Min(1, kept + (n * night * (1 - dusk) + d * dusk) / own));
         return new Color(Part(NightAir.R, DuskAir.R, 120), Part(NightAir.G, DuskAir.G, 90), Part(NightAir.B, DuskAir.B, 70));
@@ -132,7 +132,7 @@ public sealed partial class CrossingGame
     float dread;
     void Woodlands(Run s)
     {
-        scroll = new Vec(MathF.Round(camera.X), MathF.Round(camera.Y));
+        scroll = new Vec(MathF.Round(camera.X), MathF.Round(camera.Y)); FollowSky(s);
         Grounds(s);
         int tick = s.Tick / 5 * 5; float t = tick / 60f;
         batch.End(); BeginDoubled();
@@ -153,7 +153,7 @@ public sealed partial class CrossingGame
             if (Math.Abs(watchEnd - tick - 120) > 6) for (int i = -1; i <= 1; i += 2)
                 { Glow(p + new Vec(i * 2, 0), 4, Gold * (a * .18f)); Dot(p + new Vec(i * 2, 0), Sand * (.74f * a)); }
         }
-        float dark = (float)(1 - s.Sun); var (night, dusk) = Haze(s.Hour, dark, s.Rain);
+        float dark = (float)(1 - s.Sun); var (night, dusk) = Haze(s.Hour, dark);
         Box(0, 0, 640, 360, NightAir * night); Box(0, 0, 640, 360, DuskAir * dusk);
         for (int i = 0; i < 10; i++)
         {
@@ -207,7 +207,8 @@ public sealed partial class CrossingGame
                 int f = s.Tick % 6720 - 2880; if (f >= 0 && f < 20) Box(0, 0, 640, 360, Ice * (.24f * (1 - f / 20f)));
             }
         }
-        batch.Draw(vignette, Vector2.Zero, Color.White);
+        batch.End(); Rays(s); BeginDoubled();
+        batch.Draw(vignette, Vector2.Zero, Color.White * (1 - sky.ClearEdges / 100 * Bright(s)));
         if (!pausedOak && s.Mode == State.Fight) dread += ((s.Mobs.Any(e => e.Alive && e.D.Faction == "night" && Dist(e.P, s.P) < 16) ? 1 : 0) - dread) * .03f;
         if (dread > .02f) batch.Draw(vignette, Vector2.Zero, Color.White * (dread * .85f));
         if (s.Hurt > s.Tick) Box(0, 0, 640, 360, Red * ((s.Hurt - s.Tick) * .013f * (s.Mode == State.Lost ? Math.Clamp(1 - (clock - fell) / 30f, 0, 1) : 1)));

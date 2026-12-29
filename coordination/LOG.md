@@ -2,6 +2,16 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-29 · Claude · Linen on the menus, clearer day and night, rays of light
+
+- Three wishes of the director after playtest 08 (122).
+- **Menus.** The title painting, hero portraits, patron paintings and cards, the grove behind the tree and the smithy, and the picture after a fight lie on linen at the same 28% as the forest. Letters, frames, symbols and the map do not. New pictures get it with `BeginArt()` or `Art()` in `MonoGame/Game/Oak/Look.cs`.
+- **Day and night.** By day the ground is up to 32% brighter and warmer, and the dark edges of the screen are half as strong. Warnings, fire and amber keep their colour. By night the dark over the ground is 70% instead of 55%. Rain takes away most of the extra brightness, slowly and not at once.
+- **Rays.** Nine soft beams stay at their place in the forest while the camera moves. They turn redder towards evening and are gone at night and in rain.
+- All numbers are in `MonoGame/Game/Assets/Oak/Look/sky.json`. The rules of the fight are untouched.
+- **Checked:** both small programs for the graphics card compile in a browser and their packed files read back correctly. Previews were made from screenshots of playtest 08.
+- **Not compiled and not run in the game.** Open: are soldiers and spirits still easy to see in the darker night, do the rays disturb, and speed.
+
 ## 2026-12-29 · Claude · Menu sounds of pebbles and bones
 
 - The director picked three menu sounds by ear (121): pebbles for hover and click, a handful of small bones for a choice. They are cut from free recordings by `MonoGame/Tools/recordings.py`. The hover has three takes and the click two, so that they do not repeat like a machine.

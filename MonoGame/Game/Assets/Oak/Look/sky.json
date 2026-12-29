@@ -1,0 +1,9 @@
+{
+  "DayHaze": 2,
+  "NightHaze": 70,
+  "RainHaze": 6,
+  "Daylight": [32, 26, 12],
+  "DaylightInRain": 25,
+  "ClearEdges": 50,
+  "Rays": 18
+}

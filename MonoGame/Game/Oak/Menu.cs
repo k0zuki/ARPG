@@ -29,7 +29,7 @@ public sealed partial class CrossingGame
         if (journal) { Journal(); return; }
         var h = Displayed; var person = People[h.Id]; var skill = Arts[h.Starter];
         var art = Picture(portraitFiles[Array.IndexOf(B.Heroes, h)]);
-        batch.End(); batch.Begin(samplerState: SamplerState.LinearClamp);
+        batch.End(); BeginArt();
         batch.Draw(art, new Rectangle(0, 0, 1280, 720), Color.White);
         batch.End(); Begin();
         for (int i = 0; i < 960; i += 4) Box(i, 0, 4, 720, Ink * (.95f * Math.Clamp((930 - i) / 445f, 0, 1)));
@@ -59,7 +59,7 @@ public sealed partial class CrossingGame
             // What the hero takes along: a patron for everybody, and a mastery of his own.
             var god = Plan.Blessings[memory.Patron]; var face = new Rectangle(PactCard.X + 13, PactCard.Y + 16, 64, 64);
             Panel(PactCard); if (PactCard.Contains(pointerX, pointerY)) Border(PactCard, Sand);
-            if (memory.Patron > 0 && Sheet("Patrons/" + god.Id + "-card") is { } card) batch.Draw(card, face, Color.White);
+            if (memory.Patron > 0 && Sheet("Patrons/" + god.Id + "-card") is { } card) Art(card, face, Color.White);
             else for (int j = 6; j <= 22; j += 8) Diamond(new(face.Center.X, face.Center.Y), j, Bronze, 2);
             Label("G   Patron", PactCard.X + 94, PactCard.Y + 35, Gold); Text(god.Name, PactCard.X + 94, PactCard.Y + 62, 2, Paper);
             int own = memory.Spec[pick]; var mastery = own < 0 ? null : person.Masteries[own];
@@ -102,7 +102,7 @@ public sealed partial class CrossingGame
     {
         // The painting of the patron being looked at fills the screen. Each keeps its left half dark for the text.
         var god = Plan.Blessings[vow]; var wide = vow > 0 ? Sheet("Patrons/" + god.Id) : null;
-        batch.End(); batch.Begin(samplerState: SamplerState.LinearClamp);
+        batch.End(); BeginArt();
         batch.Draw(wide ?? Picture("grove"), new Rectangle(0, 0, 1280, 720), Color.White * (wide != null ? 1 : .4f));
         batch.End(); Begin();
         for (int i = 0; i < 760; i += 4) Box(i, 0, 4, 720, Ink * (.62f * Math.Clamp((760 - i) / 260f, 0, 1)));
@@ -118,7 +118,7 @@ public sealed partial class CrossingGame
             Diamond(new(r.X + 39, r.Center.Y), 18, on ? Gold : Bronze, 2);
             Text((i + 1).ToString(), r.X + 39, r.Center.Y, 1, Paper, 1);
             var face = new Rectangle(r.X + 67, r.Y + 9, 64, 64);
-            if (i > 0 && Sheet("Patrons/" + a.Id + "-card") is { } card) batch.Draw(card, face, Color.White);
+            if (i > 0 && Sheet("Patrons/" + a.Id + "-card") is { } card) Art(card, face, Color.White);
             else for (int j = 6; j <= 22; j += 8) Diamond(new(face.Center.X, face.Center.Y), j, Bronze, 2);
             Border(new(face.X - 1, face.Y - 1, 66, 66), on ? Gold : Bronze);
             Text(a.Name, r.X + 154, r.Y + 29, 3, on ? Gold : Paper);

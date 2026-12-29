@@ -48,7 +48,7 @@ public sealed partial class CrossingGame
     {
         var web = Grove.Web; var n = Grove.Steps[step]; var list = memory.Learned; int points = Points, free = points - list.Count; var merit = Merit;
         var road = Grove.Road(memory.Gate, list, step); string against = Grove.Against(memory.Gate, list, step, merit);
-        batch.Draw(Picture("grove"), new Rectangle(0, 0, 1280, 720), Color.White * .24f);
+        Art(Picture("grove"), new Rectangle(0, 0, 1280, 720), Color.White * .24f);
         Text("The sacred grove", 36, 34, 3, Paper);
         // The lasting experience on its way to the next point.
         Label(free > 0 ? $"{free} free    /    {list.Count} learned" : $"{list.Count} of {web.Points} steps", 850, 72, free > 0 ? Green : Gold);

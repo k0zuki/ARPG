@@ -113,14 +113,18 @@ public sealed partial class CrossingGame
     {
         string id = e.D.Id; int left = e.Wind - s.Tick;
         if (e.Leap > s.Tick) return (id, Attack + 3);
-        if (left <= 0 && s.Tick - e.Released >= 18 && e.Role != "knight" && Shaken(s, e) is { } shaken) return shaken;
+        bool stunned = e.Stunned > s.Tick, frozen = e.Ice > s.Tick && !stunned;
+        // A stun is seen at once, also in the middle of his own blow.
+        if (left <= 0 && !frozen && (stunned || s.Tick - e.Released >= 18) && e.Role != "knight" && Shaken(s, e) is { } shaken) return shaken;
         if (e.Role == "knight")
         {
             string charge = id + ".charge";
             if (e.Rush > s.Tick) return (charge, 1 + s.Tick / 5 % 2);
-            if (e.Spent > s.Tick || e.Stunned > s.Tick) return (charge, 3 + s.Tick / 15 % 2);
+            if (e.Spent > s.Tick || e.Stunned > s.Tick) return (charge, frozen ? 3 : 3 + s.Tick / 15 % 2);
             if (e.Charging && left > 0) return (charge, 0);
         }
+        // Ice holds one pose until it breaks.
+        if (frozen) return (id, e.Treads ? Step(e.Walk) : 0);
         if (e.Role == "priest")
         {
             if (e.Pray > 0) return (id + ".prayer", (s.Tick - e.Pray) / 15 % 4);
@@ -135,7 +139,7 @@ public sealed partial class CrossingGame
         if (left <= 0 && e.Role == "knight" && Shaken(s, e) is { } reeling) return reeling;
         int age = s.Tick - e.Released;
         if (age < 18) return (id, Attack + (age < 8 ? 3 : 4));
-        return (id, e.Moving ? Step(e.Walk) : e.Ice > s.Tick ? 0 : Rest(s.Tick + e.Id * 37));
+        return (id, e.Treads ? Step(e.Walk) : Rest(s.Tick + e.Id * 37));
     }
     static int Telling(Soldier e) => Frames(e.Charging ? Ways.ChargeTell : e.Second ? e.D.Attack.Delay : e.D.Attack.Tell);
     // The drawn warning of this attack, if there is one. Without it Battle.cs draws plain lines.
@@ -179,7 +183,7 @@ public sealed partial class CrossingGame
     static Color Cloth(Soldier e) => e.D.Faction == "livonian" ? new Color(190, 54, 30) : new Color(218, 215, 193);
     void Foe(Run s, Soldier e)
     {
-        var q = Feet(e.P); bool left = e.Face.X < 0;
+        var q = Feet(e.P); bool left = e.Left;
         var tint = e.Flash > s.Tick ? new Color(255, 152, 113) : e.Ice > s.Tick ? Ice : Dimmed(s, e.D.Faction == "night" ? "spirit" : "enemy");
         var (sheet, cell) = FoePose(s, e);
         float yield = Yield(s, e);
@@ -191,7 +195,7 @@ public sealed partial class CrossingGame
     void Marks(Run s, Soldier e)
     {
         var q = Feet(e.P); var spot = figures.Foes.GetValueOrDefault(e.D.Id) ?? new(-90, -103);
-        int side = e.Face.X < 0 ? -1 : 1, x = (int)q.X, bar = (int)q.Y + spot.Bar, intent = (int)q.Y + spot.Intent, w = e.Boss ? 80 : e.Elite ? 52 : 36;
+        int side = e.Left ? -1 : 1, x = (int)q.X, bar = (int)q.Y + spot.Bar, intent = (int)q.Y + spot.Intent, w = e.Boss ? 80 : e.Elite ? 52 : 36;
         bool warns = e.Wind > s.Tick, hurt = e.Hp < e.Max;
         if (e.Burn > s.Tick) Glow(q, 32, Warn * (.65f * (1 - .85f * Yield(s, e))));
         if (e.News == 2 && e.Doom > s.Tick) Twig(q + new Vec(-16, 3), .3f);
@@ -228,7 +232,7 @@ public sealed partial class CrossingGame
         var visible = Visible(s);
         Hazards(s);
         foreach (var e in visible) WarningSignal(s, e);
-        DrawnFinds(s);
+        batch.Draw(litter, Vector2.Zero, Color.White);
         Among(s, visible);
         foreach (var e in visible) Marks(s, e);
     }

@@ -101,11 +101,10 @@ public sealed partial class CrossingGame
                 Moving("burnt-cottage-glint", GlintCell, (beat + (int)g[2]) % 48, new Vec(g[0], g[1]) - corner, new(2, 3), g[4], 0, (int)g[3] + 2);
                 if (s.Rain) Drop(g[0], g[1], (int)g[2], .79f);
             }
-        nearby.Clear();
-        foreach (var p in forest) if (p.Box.Intersects(view))
+        foreach (var p in nearby) if (p.Id >= 0)
             {
-                nearby.Add(p); var b = p.Box; int w = b.Width;
-                if (p.Id >= 0) batch.Draw(halo, new Rectangle(b.X - view.X - w / 3, b.Y - view.Y + b.Height * 8 / 10, w * 2, w / 3), new Color(4, 12, 15) * .64f);
+                var b = p.Box; int w = b.Width;
+                batch.Draw(halo, new Rectangle(b.X - view.X - w / 3, b.Y - view.Y + b.Height * 8 / 10, w * 2, w / 3), new Color(4, 12, 15) * .64f);
             }
         foreach (var c in land.Contacts)
         {

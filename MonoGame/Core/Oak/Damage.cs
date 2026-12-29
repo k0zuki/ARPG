@@ -277,7 +277,7 @@ public sealed partial class Run
         if (!e.Alive) return;
         if (raw > 0) Disturb(e);
         int points = (slam ? 45 : s.Stagger) + (melee ? (Is("smith") ? 15 : 0) + (N("10") ? 10 : 0) : 0) + (has("heavy") && !repeat ? 60 : 0) + (impact && N("13") ? 30 : 0) + (N("19") && melee && e.Wet > Tick ? 50 : 0) + (open ? (int)Best("stagger", "shield") : 0) + (first && c.Rested ? (int)Best("stagger", "rested") : 0);
-        if (primary && (points >= Heavy || c.Crit || k == "bow" && raw >= e.Max * .3)) Reel(e, c, type == "physical");
+        if (primary && k != "altar" && (points >= Heavy || c.Crit || k == "bow" && raw >= e.Max * .3)) Reel(e, c, type == "physical");
         Force(e, Round(points * force * (repeat ? mult : 1) * (c.Primed && !Is("rider", 1) ? 2 : 1)), ring);
         if (primary && melee)
         {

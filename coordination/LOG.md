@@ -2,6 +2,14 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-29 · Claude · Stopped soldiers hold still, and trees cover finds and weapon effects
+
+- **Why they jerked, found by reading the code:** in the Aukuras every critical burn threw a stopped soldier back again, up to 2.5 times a second. The same happened to anybody stunned who was hit again. Besides, soldiers held by the fork or by ice stopped in the middle of a stride, frozen ones went on finishing their blow, and in a tight crowd the picture changed between walking and standing at every small push. Whoever stood right above or below the hero kept turning from left to right.
+- **Changed:** only the blow that stops a soldier throws him back, then he stays doubled over until he is free. Fire no longer throws anybody back. Ice holds one pose, a pinned soldier stands. In a crowd a soldier is seen walking only when he really gets along, and he keeps his side until he clearly turns. A stunned knight still breathes on his knees, that is drawn so on purpose.
+- **Only the pictures changed,** not how long anybody is stopped, not the damage and not the paths.
+- **Trees and huts (128)** now cover acorns, amber, bread and weapon effects in part. Fires, puddles, rings of song and drum and blood lie under them on the ground. Warnings, enemy arrows, blows of spirits, a dropped weapon and the hero's ring stay in front. New file `MonoGame/Game/Oak/Layers.cs`.
+- **Not compiled and not run.** Three more sheets of the size of the screen are drawn for every picture, so the speed is worth a look on the director's computer.
+
 ## 2026-12-29 · Claude · A new page for the patrons, and what only each hero can do
 
 - **Patrons (126):** the text about the patron is now the largest thing on the page: the name, what you get and what it costs, each under its own heading. The painting fills the screen. The five patrons stand in a row of cards at the bottom. A click, an arrow or a number only shows a patron. The button, Enter or a second click makes the bargain. The texts are written new and say the exact numbers, compared with the code.

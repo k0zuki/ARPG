@@ -12,9 +12,11 @@ public sealed partial class CrossingGame
 {
     sealed class Memory
     {
-        // Amber waits for the skill smithy. Xp is the lasting experience of all runs, and it alone says how many points the tree has (decision 105).
+        // Amber pays for the skill smithy. Xp is the lasting experience of all runs, and it alone says how many points the tree has (decision 105).
         public int Amber { get; set; }
         public int Xp { get; set; }
+        // The levels bought in the skill smithy, by the names of its lines. Lines without a level are missing.
+        public Dictionary<string, int> Smithy { get; set; } = [];
         // One tree for all heroes: the gate it begins at, and its learned steps.
         public string Gate { get; set; } = Grove.Gates[0];
         public HashSet<string> Learned { get; set; } = [];
@@ -43,6 +45,8 @@ public sealed partial class CrossingGame
     readonly string profile = SaveFile(3);
     Memory memory = new();
     bool pact; int vow;
+    // The page of the skill smithy, reached from the grove, and the line looked at.
+    bool smithy; int craft;
     bool classic, oakLoaded, grove, examples, overview, pausedOak, inspect, flashes = true, recorded;
     int span; // 0 the long fight, 1 the road, 2 the short fight
     int pick, example, roll, swap, seed, pointerX, pointerY, hoverX, hoverY;
@@ -96,7 +100,7 @@ public sealed partial class CrossingGame
             if (File.Exists(profile))
             {
                 var m = JsonSerializer.Deserialize<Memory>(Patiently(profile))!;
-                if (m.Learned == null || m.Roads == null || m.Deeds == null || m.Spec == null || m.Spec.Any(k => k < -1 || k > 2) || m.Patron is < 0 or > 4 || m.Xp < 0 || m.Amber < 0) throw new InvalidDataException();
+                if (m.Learned == null || m.Roads == null || m.Deeds == null || m.Smithy == null || m.Spec == null || m.Spec.Any(k => k < -1 || k > 2) || m.Patron is < 0 or > 4 || m.Xp < 0 || m.Amber < 0) throw new InvalidDataException();
                 m.Spec = Trained(m.Spec);
                 if (!Grove.Choices.Contains(m.Road)) m.Road = Grove.Choices[0];
                 if (!Grove.Gates.Contains(m.Gate)) m.Gate = Grove.Gates[0];
@@ -134,7 +138,7 @@ public sealed partial class CrossingGame
     void StartOak(bool repeat = false)
     {
         if (!repeat) seed = Random.Shared.Next(1, 9999999);
-        oak = new(pick, seed, span == 1, memory.Learned, memory.Spec[pick], Plan.Blessings[memory.Patron].Id, examples ? Demo : null, span == 0, memory.Roads);
+        oak = new(pick, seed, span == 1, memory.Learned, memory.Spec[pick], Plan.Blessings[memory.Patron].Id, examples ? Demo : null, span == 0, memory.Roads, Smithy.Body(memory.Smithy));
         roll = swap = earned = grown = ripe = 0; recorded = pausedOak = overview = inspect = false;
         audio.Stop(); if (!muted) audio.Cue("begin");
         Jump();
@@ -181,6 +185,7 @@ public sealed partial class CrossingGame
                 s.God,
                 s.Mastery,
                 s.Nodes,
+                memory.Smithy,
                 s.History,
                 slots = s.Slots.Select(x => new { x.Id, x.Level, x.Links, x.Raised })
             };
@@ -203,6 +208,16 @@ public sealed partial class CrossingGame
         if (s.Showcase) return;
         foreach (string foe in s.Felled)
             if (memory.Deeds.Add(foe)) { s.Notify("A lock in the grove breaks   /   " + Grove.Locks[foe].Name); Save(); }
+    }
+    static readonly Rectangle PageButton = new(546, 38, 214, 49), BuyButton = new(874, 569, 330, 53);
+    static Rectangle CraftRow(int j) => new(42, 112 + j * 70, 786, 62);
+    // The next level of the line looked at, if there is enough amber. Nothing is given back.
+    void Buy()
+    {
+        string id = Smithy.Book.Lines[craft].Id; int price = Smithy.Price(memory.Smithy, id);
+        if (price == 0 || price > memory.Amber) return;
+        memory.Amber -= price; memory.Smithy[id] = Smithy.Level(memory.Smithy, id) + 1; Save();
+        if (!muted) audio.Cue("choose");
     }
     // What a road step gives. It can be changed at any time, for nothing. Roads learned later begin with the last choice.
     void ChooseRoad(int j)
@@ -328,11 +343,22 @@ public sealed partial class CrossingGame
                 }
                 return;
             }
+            if (smithy)
+            {
+                if (Tap(Keys.Q) || Tap(Keys.E) || Btn(Buttons.LeftShoulder) || At(PageButton)) { smithy = false; return; }
+                if (back || tab || At(new(1050, 38, 190, 49))) { smithy = grove = false; return; }
+                craft = Cycle(craft + vert, Smithy.Book.Lines.Length);
+                // A click only looks. The amber is gone for good, so buying needs Enter or the button.
+                for (int j = 0; j < Smithy.Book.Lines.Length; j++) if (digit == j || At(CraftRow(j))) craft = j;
+                if (ok || At(BuyButton)) Buy();
+                return;
+            }
             if (Tap(Keys.G) || Btn(Buttons.X) || At(grove ? PatronCard : new(1048, 129, 195, 53)))
             { examples = false; pact = true; vow = memory.Patron; return; }
             if (grove)
             {
                 if (back || tab || Tap(Keys.T) || At(new(1050, 38, 190, 49))) { grove = false; return; }
+                if (Tap(Keys.Q) || Tap(Keys.E) || Btn(Buttons.LeftShoulder) || At(PageButton)) { smithy = true; return; }
                 MoveStep(delta, vert);
                 bool moved = pointerX != hoverX || pointerY != hoverY; hoverX = pointerX; hoverY = pointerY;
                 if ((moved || click) && StepUnder() is { } under) { step = under.Id; ok |= click; }

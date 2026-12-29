@@ -28,9 +28,18 @@ public sealed partial class CrossingGame
         step = locked; Press(); Press(Keys.Enter); Test(memory.Learned.Count == 0, "A locked keystone is refused");
         memory.Deeds.Add(Grove.Steps[locked].Deed!.Enemy); Press(); Press(Keys.Enter); Test(memory.Learned.Contains(locked), "A felled enemy opens its keystone");
         Press(); Press(Keys.X);
+        // The smithy: a click only looks, Enter buys, and too little amber buys nothing.
+        int[] prices = Smithy.Book.Prices; string trade = Smithy.Book.Lines[1].Id; memory.Amber = prices[0] + prices[1] - 1;
+        Press(Keys.E); Test(smithy && grove, "The smithy opens from the grove");
+        Press(); Press(Keys.Down); Press(Keys.Enter); Test(memory.Smithy[trade] == 1 && memory.Amber == prices[1] - 1, "Training costs amber");
+        Press(); Press(Keys.Enter); Test(memory.Smithy[trade] == 1 && memory.Amber == prices[1] - 1, "Too little amber buys nothing");
+        memory.Amber = prices.Sum(); for (int i = 0; i < 9; i++) { Press(); Press(Keys.Enter); }
+        Test(memory.Smithy[trade] == Smithy.Top && memory.Amber == prices[0] && memory.Smithy.Count == 1, "A complete line takes no more amber");
+        Press(); Press(Keys.Q); Test(!smithy && grove, "Back to the grove"); memory.Amber = 0; Press();
         Press(Keys.H); Press(Keys.G); Press(Keys.D2); Test(memory.Spec[0] == 0 && memory.Patron == 1, "Mastery and patron");
         Press(Keys.Escape); Press(Keys.Tab, Keys.D2); Press(Keys.Enter);
         Test(oak!.Route && oak.Hero.Id == "smith", "Road and hero selection");
+        Test(oak.Armour == oak.Hero.Armour + Smithy.Body(memory.Smithy)[trade], "Training reaches the hero");
         Press(Keys.Space, Keys.D); var at = oak.P; Press(Keys.P); Press(Keys.A);
         Test(at == oak.P && pausedOak && oak.Dash > 0, "Dash and pause");
         Press(Keys.Escape); Press(); OakInput(default, default, default, false);
@@ -317,6 +326,9 @@ public sealed partial class CrossingGame
             case 56: Growth(); break;
             case 57 or 58 or 59 or 60 or 61: Strike(renderCount - 57); break;
             case 62 or 63: Hearthside(renderCount - 62); break;
+            // The smithy with some training, and with a line that is complete.
+            case 64: oak = null; examples = false; grove = smithy = true; craft = 5; memory = new() { Amber = 1830, Smithy = new() { ["health"] = 3, ["dash"] = 1, ["reach"] = 2, ["sap"] = 5 } }; break;
+            case 65: craft = 6; memory.Amber = 90; break;
             case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }

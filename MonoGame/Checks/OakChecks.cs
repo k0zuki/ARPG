@@ -45,6 +45,9 @@ static class OakChecks
         Climbs();
         Rewards();
         Roads();
+        Conditions();
+        Dashes();
+        Training();
         Newcomers();
         Bargains();
         Fires();
@@ -278,12 +281,12 @@ static class OakChecks
     }
     static void Roads()
     {
-        var web = Grove.Web; string[] stats = ["area", "speed", "walk", "power", "health", "armour", "dash", "reach", "ward", "leech", "push"];
+        var web = Grove.Web; string[] stats = ["area", "speed", "walk", "power", "health", "armour", "dash", "reach", "ward", "leech", "push", "frail"];
         var masters = new Merits(web.Points, Grove.Locks.Keys.ToHashSet(), true); var fresh = new Merits(web.Points, new HashSet<string>(), false);
         Check(web.Nodes.All(n => n.Links.All(Grove.Steps.ContainsKey)), "tree links");
         Check(web.Nodes.Where(n => n.Stats != null).All(n => n.Stats!.Keys.All(stats.Contains)), "tree stats");
         Check(web.Nodes.Where(n => n.Needs != null).All(n => n.Needs!.All(g => g.All(e => Grove.Sources(e).Any())) && Grove.Wants(n).Length > 3), "a step that nothing can wake");
-        Check(web.Nodes.All(n => n.Kind is "Gate" or "Road" || n.Soon != (n.Stats != null || n.Rule != null)), "a step that says nothing about whether it works");
+        Check(web.Nodes.All(n => n.Kind is "Gate" or "Road" || n.Soon != (n.Stats != null || n.Boons != null || n.Rule != null)), "a step that says nothing about whether it works");
         Check(Enumerable.Range(1, web.Points - 1).All(k => Grove.Price(k + 1) > Grove.Price(k)) && Grove.Earned(0) == 0 && Grove.Earned(int.MaxValue) == web.Points, "each point is dearer than the last");
         Check(Enumerable.Range(1, web.Points).All(k => Grove.Earned(Grove.Total(k)) == k && Grove.Earned(Grove.Total(k) - 1) == k - 1), "experience and points");
         int farthest = 0;
@@ -316,6 +319,79 @@ static class OakChecks
         var taught = new Run(1, nodes: [first, wide, "river.current1", "river.ford3"], roads: new Dictionary<string, string> { [wide] = "area" });
         Check(taught.BonusPower == plain.BonusPower + web.Road && taught.Stats.Area > plain.Stats.Area && taught.N(Grove.Steps["river.ford3"].Rule!) && !plain.N(Grove.Steps["river.ford3"].Rule!), "learned steps count");
         Console.WriteLine($"PASS  {web.Nodes.Length} steps and gates, longest road {farthest}, locks, rivals and points");
+    }
+    static Vector2 Clear(Run r) => Enumerable.Range(0, 64).Select(i => Dir(i * MathF.Tau / 64)).First(v => Terrain.Sight(r.P, r.P + v * 7, .5f));
+    // The steps that change a number under a condition: every word is known, and samples of them reach the blow.
+    static void Conditions()
+    {
+        string[] gives = ["power", "speed", "area", "reach", "tiles", "flight", "stagger", "seam", "audience", "sooner", "grudge", "brisk", "heels", "lure", "smoke", "spark"];
+        string[] when = ["", "still", "walking", "dashed", "crowded", "unwatched", "hurt", "healthy", "zone", "water", "starved", "wave", "melee", "nth", "strode", "rested", "shield", "flown",
+            "wet", "unhurt", "dying", "alone", "poised", "wounded", "close", "slow", "fast"];
+        var boons = Grove.Web.Nodes.SelectMany(n => n.Boons ?? []).ToArray();
+        Check(boons.Length > 30 && boons.All(b => gives.Contains(b.Gives) && when.Contains(b.When) && b.Amount != 0), "a condition that the game does not know");
+
+        // One thrust at one strong enemy.
+        int Thrust(string[] steps, int health = 100)
+        {
+            var r = new Run(1, nodes: steps) { WaveIndex = 26 }; r.Caches.Clear(); r.Slots.Clear(); r.Slots.Add(new("spear") { Due = 0 });
+            var foe = r.Spawn(Ranks["teutonic.master"], r.P + Clear(r) * 2); foe.Ready = 99999; foe.Hp = foe.Max * health / 100; int had = foe.Hp;
+            r.Advance(default); Check(foe.Hp < had, "the spear struck"); return had - foe.Hp;
+        }
+        bool Like(int hit, double wanted) => Math.Abs(hit - wanted) <= 1;
+        int plain = Thrust([]);
+        Check(Like(Thrust(["forge.horn2"]), plain * 1.08) && Thrust(["forge.horn2"], 90) == Thrust([], 90), "First Blood only against the unhurt");
+        Check(Like(Thrust(["forge.horn2", "storm.arrow2"]), plain * 1.16), "two conditions add up");
+        Check(Like(Thrust(["hive.hearth3"], 30), Thrust([], 30) * 1.08) && Thrust(["hive.hearth3"]) == plain, "Last Drop below a third");
+        Check(Like(Thrust(["storm.lightning3"]), plain * 1.06) && Thrust(["song.rhythm3"]) == plain, "slow and fast weapons");
+
+        // One minute on the same spot, with an enemy who never dies.
+        int Strikes(params string[] steps)
+        {
+            var r = new Run(1, nodes: steps) { WaveIndex = 26 }; r.Caches.Clear(); r.Slots.Clear(); r.Slots.Add(new("spear") { Due = 0 });
+            var foe = r.Spawn(Ranks["teutonic.master"], r.P + Clear(r) * 2); var at = foe.P;
+            for (int i = 0; i < 3600; i++) { foe.P = at; foe.Hp = foe.Max; foe.Ready = r.Tick + 99; r.Safe = r.Tick + 9; r.Advance(default); }
+            return r.Slots[0].Count;
+        }
+        int calm = Strikes(), set = Strikes("forge.horn3"); Check(set > calm && set <= calm * 1.06 + 1, $"Set Feet: {set} strikes instead of {calm}");
+        var whole = new Run(1); var candle = new Run(1, nodes: ["graves.shut"]);
+        Check(candle.MaxHp == Round(whole.MaxHp * .5) && candle.Hp == candle.MaxHp && candle.DashWait == whole.DashWait - 60 && Like(Thrust(["graves.shut"]), plain * 1.25), "The Last Candle");
+        Console.WriteLine($"PASS  {boons.Length} numbers under a condition, they add up and reach the blow");
+    }
+    // One dash with all six steps learned.
+    static void Dashes()
+    {
+        var r = new Run(1, nodes: Grove.Web.Nodes.Where(n => n.Kind == "Dash").Select(n => n.Id)) { WaveIndex = 26 }; r.Caches.Clear(); r.Slots[0].Due = 1000;
+        var start = r.P; var way = Clear(r); var side = Run.Cross(way);
+        Soldier Put(string id, Vector2 at) { var e = r.Spawn(Ranks[id], at); e.Ready = 0; return e; }
+        var levy = Put("teutonic.levy", start - way * 3); var bow = Put("teutonic.bow", start - way * 2 + side * 2); var near = Put("livonian.levy", start + way * 2.5f + side);
+        var spear = Put("teutonic.spear", start - way * 2); spear.Aim = start; spear.Face = way; spear.Wind = 60;
+        foreach (var e in new[] { levy, near, spear }) e.Ready = 999;
+        r.Advance(way, true);
+        Check(levy.Lured == 1 + 36 && levy.Lure == start && bow.Ready == 1 + 30, "Left Behind and Smoke");
+        Check(r.Areas.Any(a => a.Kind == "wet" && a.Includes(start)), "Wet Footprints");
+        for (int i = 0; i < 14; i++) r.Advance(way);
+        Check(near.Stagger is >= 20 and < 40 && levy.Stagger == 0, "Loud Heels shake each one once");
+        Check(r.Slots[0].Due == 1000 - 15, "Spark"); Check(r.Brisk > r.Tick, "Clean Escape");
+        var dull = new Run(1) { WaveIndex = 26 }; dull.Slots[0].Due = 1000; for (int i = 0; i < 15; i++) dull.Advance(way, i == 0);
+        Check(dull.Slots[0].Due == 1000 && dull.Brisk == 0 && dull.Areas.Count == 0, "an unlearned dash is a plain dash");
+        Console.WriteLine("PASS  six steps of the dash");
+    }
+    // The skill smithy: prices, and every line reaches the hero, but not the build trials.
+    static void Training()
+    {
+        var book = Smithy.Book; int top = Smithy.Top; var none = new Dictionary<string, int>(); var all = book.Lines.ToDictionary(l => l.Id, _ => top);
+        Check(book.Lines.Length == 8 && book.Prices.Zip(book.Prices.Skip(1), (a, b) => b >= 2 * a).All(x => x), "each level costs at least twice as much as the last");
+        Check(Smithy.Price(none, "health") == book.Prices[0] && Smithy.Price(all, "health") == 0 && Smithy.Body(none).Values.All(v => v == 0), "prices of the smithy");
+        Check(book.Lines.All(l => l.Step > 0 && l.Text.Contains("{0}") && !l.Says(3).Contains('{')), "texts of the smithy");
+        var a = new Run(1); var b = new Run(1, body: Smithy.Body(all)); double Full(string id) => book.Lines.Single(l => l.Id == id).Sum(top);
+        Check(b.MaxHp == a.MaxHp + Full("health") && b.Hp == b.MaxHp && b.Armour == a.Armour + Full("armour") && b.Ward == a.Ward + Full("ward") && b.Stats.Walk == a.Stats.Walk + Full("walk")
+            && b.DashWait == a.DashWait - Frames(Full("dash")) && Math.Abs(b.Stats.Reach - a.Stats.Reach - Full("reach")) < .001 && Math.Abs(b.Lifesteal - Full("sap")) < .001 && b.Wisdom == a.Wisdom + Full("wisdom"), "training reaches the hero");
+        Check(new Run(1, example: Plan.Builds[0], body: Smithy.Body(all)).MaxHp == new Run(1, example: Plan.Builds[0]).MaxHp, "a build trial takes no training");
+        // A tenth of a percent: one health for a thousand damage.
+        var r = new Run(0, body: new Dictionary<string, double> { ["sap"] = .1 }) { WaveIndex = 26, Hp = 50 }; var foe = r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 6); var cast = new Cast(r.Slots[0], 1, r.P, 1);
+        int dealt = 0, last = 0; while (r.Leached == 0 && dealt < 5000) { foe.Hp = foe.Max; r.Damage(foe, 100, "spirit", cast, direct: true); last = foe.Max - foe.Hp; dealt += last; }
+        Check(r.Leached == 1 && dealt >= 1000 && dealt - last < 1000, $"one level of lifesteal healed after {dealt} damage");
+        Console.WriteLine($"PASS  {book.Lines.Length} lines of the smithy, {book.Lines.Length * book.Prices.Sum()} amber for all of them");
     }
     // Every weapon has its own supports, and an offer always names a weapon that is held and that it fits (decision 55).
     static void Fitting()

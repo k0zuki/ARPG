@@ -104,7 +104,7 @@ public sealed partial class CrossingGame
             GraphicsDevice.SetRenderTarget(field); GraphicsDevice.Clear(Ink); Begin(); GroundBattle(oak); batch.End();
         }
         GraphicsDevice.SetRenderTarget(frame); GraphicsDevice.Clear(Ink); Begin();
-        if (oak == null) { if (pact) PatronScreen(); else if (grove) GroveScreen(); else HeroMenu(); }
+        if (oak == null) { if (pact) PatronScreen(); else if (smithy) SmithyScreen(); else if (grove) GroveScreen(); else HeroMenu(); }
         else
         {
             batch.Draw(field, Vector2.Zero, Color.White);

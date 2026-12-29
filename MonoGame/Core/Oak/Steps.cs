@@ -109,7 +109,7 @@ public sealed partial class Run
         if (still >= 15) stretch = 0;
         if (Tick >= DashEnd) { afoot += way; stretch += way; }
         else foreach (var b in boons["heels"]) foreach (var e in Near(P, b.Range).ToArray()) if (passed.Add(e.Id)) { Force(e, (int)b.Amount); Show("dust", e.P); }
-        if (Tick == DashEnd) Land();
+        if (DashEnd > 0 && Tick == DashEnd) Land();
     }
     // Whether a warning on the ground covers this place.
     bool Warned(Vector2 p) => Mobs.Any(e => e.Alive && e.Wind > Tick && (e.Charging ? Segment(p, e.P, e.Aim) <= 1.15f : e.Role switch

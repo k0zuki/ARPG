@@ -629,7 +629,7 @@ Arrows spend bees. Hot wax bursts, poison spreads, and every third genuine poiso
 | PROPOSED | Rest | 30% maximum HP | End an intermediate road fight and continue. |
 | PROPOSED | Linen dressing | One reward choice for 15 HP | Conditional after the first room, once per fight, at up to 65% HP, eligible even levels 14–28. |
 | PROPOSED | Profile | All amber left at the end of a run | Also after a lost or abandoned run. Closing the game during a run loses it. Build trials bring none. |
-| PROPOSED | Grove | Lasting experience, not amber: 65 × (number of the point)^1.68, rounded to 50. That is 50, 200, 400, 650 and so on. One tree for all heroes | Paying with lasting experience is APPROVED (105), the prices are not. Up to 40 steps and two keystones, with a third after a survived run. Amber left after a run waits for the skill smithy. |
+| PROPOSED | Grove | Lasting experience, not amber: 65 × (number of the point)^1.68, rounded to 50. That is 50, 200, 400, 650 and so on. One tree for all heroes | Paying with lasting experience is APPROVED (105), the prices are not. Up to 40 steps and two keystones, with a third after a survived run. Amber left after a run pays for the skill smithy. |
 | PROPOSED | Mastery | Requires one point earned for the grove | Choose one of three per hero or none. No separate spend in the test. |
 | PROPOSED | Death | Run progression lost | A chosen rescue can intervene. Earned grove progress and profile choices persist locally. |
 
@@ -671,9 +671,9 @@ Extra experience and amber below one whole point are kept for the next find. A d
 
 ### Lifesteal · PROPOSED
 
-Every rank grants 0.5% of actual primary damage taken by the victim, irrespective of type. Mitigation and remaining HP matter. With one rank, 200 qualifying damage returns one HP. The lasting tree gives no such ranks now, but some prepared builds bring them. Direct primary hits, including stings, share the same pool. An altar grants credit only on its first primary hit per target per cast. Damage-over-time ticks, secondary effects, repeated altar damage and overkill grant no credit. Sickness reduces credit by 30%.
+Every rank grants 0.5% of actual primary damage taken by the victim, irrespective of type. Mitigation and remaining HP matter. With one rank, 200 qualifying damage returns one HP. Each level of the skill smithy adds 0.1%, so five are worth one rank. The lasting tree gives none, but some prepared builds bring ranks. Direct primary hits, including stings, share the same pool. An altar grants credit only on its first primary hit per target per cast. Damage-over-time ticks, secondary effects, repeated altar damage and overkill grant no credit. Sickness reduces credit by 30%.
 
-Fractions accumulate until a whole HP is available. The limit across the entire character is one HP every 40 simulation ticks with one rank, and two in any rolling 60 with more. In a crowd a single rank would otherwise come close to the whole limit. Hitting full HP, reaching the cap or starting the next room clears excess credit. Hits at full health or at the cap cannot bank a future heal. The pause screen displays the rate and total recovery. The type split remains **UNDECIDED**.
+Fractions accumulate until a whole HP is available. The limit across the entire character is one HP every 40 simulation ticks up to 0.5%, and two in any rolling 60 above it. In a crowd a single rank would otherwise come close to the whole limit. Hitting full HP, reaching the cap or starting the next room clears excess credit. Hits at full health or at the cap cannot bank a future heal. The pause screen displays the rate and total recovery. The type split remains **UNDECIDED**.
 
 ### Patron choice · PROPOSED
 
@@ -689,7 +689,7 @@ The current menu offers one bargain or no patron. The text below describes the t
 
 ### The connected grove · APPROVED, numbers PROPOSED
 
-One web of 150 steps on one screen, in the shape that ChatGPT drew (104). All heroes share one tree, and nothing in it depends on a hero (45) or on one weapon (46). **Every step and its number stands in [T-006](../design/ideas/T-006-all-150-steps.md)** (approved, 109), and there is [a map to try](../design/ideas/T-006/tree.html). The game reads `tree.json`, which `Tools/tree.py` writes from the same list. This section describes part 1 of the [order of work](../design/ideas/T-006/order.md): programmed and checked, not played yet.
+One web of 150 steps on one screen, in the shape that ChatGPT drew (104). All heroes share one tree, and nothing in it depends on a hero (45) or on one weapon (46). **Every step and its number stands in [T-006](../design/ideas/T-006-all-150-steps.md)** (approved, 109), and there is [a map to try](../design/ideas/T-006/tree.html). The game reads `tree.json`, which `Tools/tree.py` writes from the same list. This section describes parts 1 and 2 of the [order of work](../design/ideas/T-006/order.md). Part 1 is programmed and checked, part 2 is programmed and **not tested**. Nobody has played either.
 
 - **Regions:** River, Forge, Song, Graves, Hive and Storm, each with a gate on the rim. The player begins at one gate. Another can be chosen while no step is learned.
 - **Learning:** a step can be learned when it touches a learned step or the gate. Choosing a distant step learns the shortest road to it. A step can be given back when nothing else hangs on it, and its point is free again.
@@ -706,7 +706,9 @@ One web of 150 steps on one screen, in the shape that ChatGPT drew (104). All he
 | PROPOSED | Storm | Restless | Firm Footing | The Marshal of the Livonian Order |
 
 - **At most 40 steps and two keystones.** A third needs 25 earned points and a survived run: the 15-minute fight or all four fights of the road.
-- **60 of the 150 steps already work** with rules the game has. The others can be learned, but say *Not in the game yet*. They come with parts 2 and 3.
+- **98 of the 150 steps work.** The others can be learned, but say *Not in the game yet*. They come with part 3.
+- **Steps with a condition**, such as *First Blood*, add up when several apply to the same blow, and then strengthen it once. They count for direct hits of weapons, not for burning, poison or fragments. Their numbers are the `boons` in `tree.json`.
+- **The dash grows with six steps**, one in each region, and everything learned is always on (106).
 
 **Lasting experience pays for the tree (105).** Every acorn picked up in any run counts, also in a lost or abandoned one, but not in build trials. Bonuses to experience in a run do not count here. The next point costs 65 × (its number)^1.68, rounded to 50: `price`, `pricePower` and `priceStep` in `tree.json`. Points are never lost.
 
@@ -722,7 +724,24 @@ One web of 150 steps on one screen, in the shape that ChatGPT drew (104). All he
 
 By calculation only. Weaker first runs bring less, and later ones with a stronger hero bring more.
 
-**The change from the older tree:** each step paid for becomes a free point, up to 40. The amber paid for it comes back and waits for the skill smithy (105), which is part 2. Until then lasting amber has no use. Mastery and patron stay. The older save files are never changed.
+**The change from the older tree:** each step paid for becomes a free point, up to 40. The amber paid for it comes back for the skill smithy (105). Mastery and patron stay. The older save files are never changed.
+
+### The skill smithy · payment APPROVED, numbers PROPOSED
+
+A second page beside the grove, opened with E. It trains the body of all heroes with the amber that is left after a run (105). Training is for good and is not given back. It does not count in build trials. The numbers are in `smithy.json`.
+
+| Status | Line | Each level | All five |
+|---|---|---|---|
+| PROPOSED | Health | +6 | +30 |
+| PROPOSED | Armour | +2 | +10 |
+| PROPOSED | Protection from every blow | 1% | 5% |
+| PROPOSED | Walking speed | +1% | +5% |
+| PROPOSED | Dash recovery | 0.1 s sooner | 0.5 s sooner |
+| PROPOSED | Pickup reach | +0.3 tiles | +1.5 tiles |
+| PROPOSED | Lifesteal | +0.1% | +0.5% |
+| PROPOSED | Experience in a run | +2% | +10% |
+
+The five levels of a line cost 100, 250, 600, 1,500 and 4,000 amber. That is 6,450 for one line and 51,600 for everything, or about 85 runs like the director's first full one, by calculation only. The extra experience counts in the run, not for the points of the tree.
 
 **The first full run of the director** (playtest 04, Vaidilutė, seed 6473373): 15:00, level 25, 6,009 slain, 90 hits taken, 6,870 XP, 608 amber, 54 boxes, 771 HP by lifesteal. In playtest 05 the marshal and the new boxes bring more amber, so soldiers drop it less often: every 25th instead of every 15th. By calculation that keeps a run like this one near 600.
 

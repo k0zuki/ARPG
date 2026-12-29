@@ -57,7 +57,7 @@ public sealed partial class CrossingGame
         Box(cx, 654, 170, 44, Ink * .88f);
         Text(s.Dash > s.Tick ? $"Dash    {(s.Dash - s.Tick) / 60f:0.0} s" : "Space    Break Away", cx + 85, 670, 0, s.Dash > s.Tick ? Sand : Paper, 1);
         Meter(cx + 10, 684, 150, 8, 1 - (s.Dash - s.Tick) / (float)s.DashWait, Teal);
-        string tip = s.NoticeUntil > s.Tick ? s.Notice : s.Tick < 340 ? "Walk through pots and barrels to break them" : s.Tick < 660 ? "Acorns give XP. Amber buys redraws. What is left pays for the grove." : s.Tick is > 1200 and < 1560 && !s.Showcase ? "Slay the marshal under the large gold mark for a choice of three weapons." : "";
+        string tip = s.NoticeUntil > s.Tick ? s.Notice : s.Tick < 340 ? "Walk through pots and barrels to break them" : s.Tick < 660 ? "Acorns give XP. Amber buys redraws. What is left pays for the skill smithy." : s.Tick is > 1200 and < 1560 && !s.Showcase ? "Slay the marshal under the large gold mark for a choice of three weapons." : "";
         if (tip != "" && s.Mode == State.Fight)
         {
             int w = Width(tip, 0) + 44;

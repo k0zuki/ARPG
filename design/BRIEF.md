@@ -37,7 +37,7 @@ All numbers are Claude's guesses. The director chose to **wait** with the build,
 
 ## Questions for you
 
-**The lasting tree:** you approved [all 150 steps](ideas/T-006-all-150-steps.md) and the [order of work](ideas/T-006/order.md) (109, 110). Part 1 is programmed as a draft, apart from playtest 08: the map, lasting experience, the locks and your old progress. It passed the short check. It waits until playtest 08 is built, so that the two stay apart. ChatGPT has an [order for one sample](../art/ORDER.md) of the symbols, which you will see first.
+**The lasting tree:** you approved [all 150 steps](ideas/T-006-all-150-steps.md) and the [order of work](ideas/T-006/order.md) (109, 110). Two of its three parts are programmed as a draft, apart from playtest 08. Part 1, the map, lasting experience, the locks and your old progress, passed the short check. Part 2, the skill smithy, the growing dash and the steps that only change numbers, is **not tested**. 98 of the 150 steps work now. ChatGPT may draw [the other 42 symbols](../art/ORDER.md) in the style you accepted (112).
 
 **Which letters?** [Four side by side](../art/screenshots/playtest-06/letters.png). **A, Grenze**, is in the game: a book letter with a trace of the monks' script. **B, Alegreya**, is calmer and the easiest to read when small. **C, Texturina**, is lighter and more ornate. Claude recommends A.
 
@@ -57,7 +57,7 @@ All numbers are Claude's guesses. The director chose to **wait** with the build,
 
 | Area | Where we are | Waiting for |
 |---|---|---|
-| **Game** | Playtest 07 is the newest build. The changes for 08 passed the rule checks, together with the new tree. No version is made yet | You: play 07, and say when to build 08 |
+| **Game** | Playtest 07 is the newest build. The changes for 08 passed the rule checks, together with part 1 of the new tree. Part 2 of the tree is not tested. No version is made yet | You: play 07, and say when to build 08 |
 | **Plan** | [Four stages and an ordered list](../docs/PLAN.md). The campaign comes last | Nobody |
 | **Outline** | [Version 0.2](../docs/GAME_OUTLINE.md) | You: approve it chapter by chapter, when you like |
 | **ChatGPT** | Its instructions are ready. It has no scheduled task for this game yet | You: [set it up once](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) |

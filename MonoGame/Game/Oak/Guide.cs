@@ -68,7 +68,7 @@ public sealed partial class CrossingGame
     }
     static string Describe(Art skill) => skill.Id switch
     {
-        "song" => FormattableString.Invariant($"A 7.5 tile front. From your second level, answer after 1 s at {T.Waves.Answer * 100:0}% power. Each front weakens past {T.Waves.FullTargets} victims. Crossing voices stagger."),
+        "song" => FormattableString.Invariant($"A {skill.Reach} tile front. From your second level, answer after 1 s at {T.Waves.Answer * 100:0}% power. Each front weakens past {T.Waves.FullTargets} victims. Crossing voices stagger."),
         "drum" => FormattableString.Invariant($"Two fronts 1 s apart. Each adds {skill.Stagger} stagger. The answer deals {T.Waves.Answer * 100:0}% damage. A crowd weakens both the damage and the stagger past {T.Waves.FullTargets} victims."),
         _ => skill.Effect
     };

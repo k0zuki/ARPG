@@ -1541,16 +1541,16 @@
     {
       "id": "song",
       "name": "Sutartinė",
-      "raw": 60,
+      "raw": 48,
       "period": 3,
       "type": "spirit",
       "stagger": 0,
       "originalRaw": 60,
       "originalPeriod": 3,
-      "effect": "A ring expands at 4 tiles/s to 7.5 tiles. From your second level, answer from your new position after 1 s. Each front hits each foe once. A crossing staggers.",
-      "reach": 7.5,
+      "effect": "A ring expands at 4 tiles/s to 6.5 tiles. From your second level, answer from your new position after 1 s. Each front hits each foe once. A crossing staggers.",
+      "reach": 6.5,
       "flight": 4,
-      "peak": {"text": "The ring reaches 1.5 tiles farther.", "reach": 1.5}
+      "peak": {"text": "The ring reaches 1 tile farther.", "reach": 1}
     },
     {
       "id": "hammer",

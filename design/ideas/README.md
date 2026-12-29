@@ -21,7 +21,7 @@ What Claude and ChatGPT propose, and what they think of each other's ideas. The 
 
 **Open conversation:** [T-006](T-006-all-150-steps.md), all 150 steps with their effects, and a [map to try them on](T-006/tree.html). Approved (109). The [order of work](T-006/order.md) is approved too (110), part 1 has begun.
 
-**Finished test:** [T-003](T-003-playtest-07.md), both AIs played playtest 07. The director chooses from the [comparison](T-003-comparison.md).
+**Finished test:** [T-003](T-003-playtest-07.md), both AIs played playtest 07. The director has decided all five questions of the [comparison](T-003-comparison.md).
 
 **Finished conversation:** the [round table T-001](T-001-round-table.md), nine questions for both AIs and five from ChatGPT, all answered. The director agreed to all five choices from it (decisions 70 to 74), and later to two more ideas (75, 76). The rest is not a decision.
 

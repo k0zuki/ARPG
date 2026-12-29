@@ -183,7 +183,7 @@
     {"id": "graves-10", "name": "Damage", "kind": "Small", "branch": "Graves", "effect": "+2% damage for every weapon.", "stats": {"power": 2}, "links": ["54"], "x": 283, "y": 408},
     {"id": "54", "name": "Open Graves", "kind": "Keystone", "branch": "Graves", "effect": "Cursed deaths send a 50% spirit pulse once per cast. Curses can stack only twice. The pulse cannot spawn another pulse.", "needs": [["curse"]], "links": [], "x": 269, "y": 433},
     {"id": "graves-11", "name": "Armour", "kind": "Small", "branch": "Graves", "effect": "+2 armour.", "stats": {"armour": 2}, "links": ["58"], "x": 283, "y": 360},
-    {"id": "58", "name": "The Parish Collects", "kind": "Keystone", "branch": "Graves", "effect": "Pay for Blood Price with your oldest living minion if available. If none is alive, pay double HP. Both cases grant the usual bonus.", "needs": [["=blood"]], "links": [], "x": 269, "y": 335},
+    {"id": "58", "name": "The Parish Collects", "kind": "Keystone", "branch": "Graves", "effect": "Pay for Blood Price with your oldest living minion if available. If none is alive, pay double HP. Both cases grant the usual bonus, but never below a third of health.", "needs": [["=blood"]], "links": [], "x": 269, "y": 335},
     {"id": "gate-graves", "name": "Gate of the Graves", "kind": "Start", "branch": "Graves", "effect": "Begin here for protection, lifesteal and curses.", "links": ["graves-2", "graves-3"], "x": 32, "y": 384}
   ]
 }

@@ -2,6 +2,8 @@ using System.Numerics;
 using static Skuodas.Data;
 namespace Skuodas;
 public enum State { Fight, Draft, Rest, Won, Lost }
+// One blow the hero took: when, from whom, with what, how much health it cost and how much was left.
+public record Blow(int Tick, string Who, string What, int Damage, int Left, bool Saved = false);
 public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
 {
     public readonly Fighter D = kind;
@@ -19,6 +21,8 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     public int Pin, Ice, CoolIce, Slow, Confuse, Order, Wet, Shock, Burn, Bleed, Mark, Curse, Stacks, Doom, Impale, Stored, Charges, ChargeEnd, LastCharge;
     // Bad News Travels: 0 an ordinary omen, 1 one that will move on when he dies, 2 one that has moved already.
     public int News;
+    // Until when song and drum cannot stop him again.
+    public int Steady;
     // Staring Match: 0 not stared at, 1 his next attack that follows the hero will be fixed, 2 that has happened during this curse.
     public int Stare;
     // His aim does not follow the hero during this blow.
@@ -115,6 +119,8 @@ public sealed partial class Run
     public int Room, Tick, Hp, Level = 1, Amber, Kills, Hits, Peak, Spawned, WaveIndex, Dash, Safe, Wall = -60, Hurt, ArmourBreaks, Shield, ShieldUntil, Slow, SlowPct, Sick, Nightmare, Auka, FirstChoice, CastTick = -100, Primary, Chains, BestChain;
     public int Hp90, Hp180, Attacks, RescueUntil, HealTotal, LapKills, Spirits, Visitors;
     public string Weapon = "", LastSource = "";
+    // The last blows the hero took, the newest at the end. For the defeat screen.
+    public readonly List<Blow> Blows = [];
     public Soldier? Quarry;
     public const int RescueFrames = 1800;
     public float Walk, Momentum;
@@ -158,7 +164,9 @@ public sealed partial class Run
     public void Cross()
     {
         if (Mode != State.Rest) return;
-        Sick = 0; Heal(Round(MaxHp * R.RestHealPct / 100d)); Room++; StartRoom();
+        Sick = 0; Heal(Round(MaxHp * R.RestHealPct / 100d)); Room++;
+        // The one who was marked stays behind, and so does the bargain. Nobody could be found and killed in the next fight.
+        Quarry = null; StartRoom();
     }
     // Giltinė's rescue heals in full, also during Sickness.
     void Rescue() => Heal(Round(.4 * MaxHp), true);
@@ -183,8 +191,10 @@ public sealed partial class Run
         var a = source.D.Attack;
         int n = Packet(raw, type ?? a.Type, Hero, Armour, Stage.Hit * (1 - Ward / 100d) * source.Might * (source.Role == "levy" ? .76 : 1) * (N("17") && Mobs.Any(e => e.Alive && e.Stunned > Tick && Dist(e.P, P) <= 2) ? .90 : 1) * (1 - Shelter / 100));
         if (Shield > 0) { int spent = Math.Min(n, Shield); Shield -= spent; n -= spent; }
-        Hp = Math.Max(0, Hp - n); Safe = Tick + Frames(R.HitGrace); Hits++; Hurt = Tick + 13;
+        int had = Hp; Hp = Math.Max(0, Hp - n); Safe = Tick + Frames(R.HitGrace); Hits++; Hurt = Tick + 13;
         LastSource = source.D.Id;
+        // A blow takes no more than was there. What is left is counted after a rescue by Giltinė.
+        void Note(bool saved = false) { Blows.Add(new(Tick, source.D.Name, a.Name, Math.Min(n, had), Hp, saved)); if (Blows.Count > 4) Blows.RemoveAt(0); }
         Show("hurt", P, 30, text: "-" + n); Cue("hurt");
         if (Hp <= 0)
         {
@@ -192,9 +202,11 @@ public sealed partial class Run
             {
                 RescueUsed = true; Hp = 1; Quarry = Mobs.Where(e => e.Elite && e.D.Faction != "night" && e.Alive && Dist(e.P, P) < 16).MinBy(e => Dist(e.P, P));
                 if (Quarry == null) Rescue(); else RescueUntil = Tick + RescueFrames;
+                Note(true);
             }
-            else { Lose(source); return; }
+            else { Note(); Lose(source); return; }
         }
+        else Note();
         if (!status) return;
         if (a.SlowPct > 0 && (Slow == 0 || Tick >= Slow + 120 || Tick < Slow && a.SlowPct > SlowPct))
         {

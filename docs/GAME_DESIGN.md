@@ -326,7 +326,7 @@ A hero starts with their own weapon. Each further one takes a slot and needs a w
 
 A front can hit a given foe once. Two different primary voices arriving within 18 ticks score a crossing, or 21 ticks with Near Harmony. The crossing interrupts a normal enemy for half a second before talent and link changes. A boss takes stagger instead. The player’s motion determines the two centres. No rhythm input is required.
 
-The call uses full wave power, the answer 60% and returning or supporting fronts 50% of their own specified multiplier. Each front loses twelve percentage points per target after its first three, down to 20% from the tenth target on. That share also applies to the stagger of the drum, to the 50 damage of the seventh voice and to the bonus damage of a crossing (Darnumas and the crossing step of the tree). The stun of a crossing stays whole. Weaker waves are APPROVED (47), these numbers are not. They are in `trial.waves` of [balance.json](../MonoGame/Core/Oak/balance.json). The following song labels originate in the early scene design. The trial effects describe the current implementation.
+The call uses full wave power, the answer 60% and returning or supporting fronts 50% of their own specified multiplier. Each front loses twelve percentage points per target after its first three, down to 20% from the tenth target on. That share also applies to the stagger of the drum, to the 50 damage of the seventh voice and to the bonus damage of a crossing (Darnumas and the crossing step of the tree). The stun of a crossing stays whole, but whoever was just stopped by song or drum, by a crossing or by their stagger, cannot be stopped by them again until two seconds after he is free (`steady`). He still takes the damage. That is APPROVED (92), the two seconds are not. Bosses and spirits keep their own rule of 4 s. Weaker waves are APPROVED (47), these numbers are not. They are in `trial.waves` of [balance.json](../MonoGame/Core/Oak/balance.json). The following song labels originate in the early scene design. The trial effects describe the current implementation.
 
 | Status | Level | Voice | Trial behaviour |
 |---|---|---|---|
@@ -502,7 +502,7 @@ The list belongs to each weapon, and every offer names the weapon it is for (APP
 
 | Status | Support | ID | Fits | Requires | Grants | Exclusive group | Effect | Cost or tradeoff |
 |---|---|---|---|---|---|---|---|---|
-| PROPOSED | Blood Price | blood | melee, projectile, hex, zone | — | — | — | Gain 40% hit damage when paid. | Spend 3% maximum HP on cast. At or below cost skip both cost and bonus. |
+| PROPOSED | Blood Price | blood | melee, projectile, hex, zone | — | — | — | Gain 40% hit damage when paid. | Spend 3% maximum HP on cast. It never takes you below a third of your health, and gives no bonus there. |
 | PROPOSED | Serration | bleed | melee and sharp, projectile and sharp | physical | bleed | — | Apply bleed. A moving victim takes twice its normal bleed damage. | 15% less hit damage. |
 | PROPOSED | Black Honey | plague | hex, minion | — | poison | — | Apply two poison stacks per hit. At five stacks slow by 40%. | 20% less direct damage. |
 | PROPOSED | Last Word | wake | wave, hex, zone | +curse | — | — | On killing a cursed foe, deal a 70% spirit pulse around the corpse once per cast. | 10% less direct damage. |
@@ -834,7 +834,7 @@ Masteries belong to a hero and patrons to a run. Both are chosen outside the tre
 | PROPOSED | 55 | Undertow | Notable | Corpse pulses gain 1 tile of reach. | Something that curses, such as Omens or Evil Eye, and Last Word or Open Graves |
 | PROPOSED | 56 | Short Wake | Notable | A kill within 2 tiles reduces Break Away cooldown by 0.2 s, once per cast. | — |
 | PROPOSED | 57 | Heavy Purse | Notable | Killing a marked elite grants 4 extra amber once per enemy. | Something that marks, such as Omens or Red Thread |
-| PROPOSED | 58 | The Parish Collects | Keystone | Pay for Blood Price with your oldest living minion if available. If none is alive, pay double HP. Both cases grant the usual bonus. | Blood Price |
+| PROPOSED | 58 | The Parish Collects | Keystone | Pay for Blood Price with your oldest living minion if available. If none is alive, pay double HP. Both cases grant the usual bonus, but never below a third of health. | Blood Price |
 | PROPOSED | 59 | The Late Verse | Crossing | The first cursed death each phrase marks the nearest enemy. | Something that curses, such as Omens or Evil Eye |
 | PROPOSED | 70 | Blood tithe | Notable | 0.5% lifesteal on direct hits of every type. Limit 1.5 HP per second, from the second rank 2. | — |
 | PROPOSED | 71 | Red roots | Notable | +0.5% lifesteal. Overkill, lingering damage and triggered effects give no life. | — |
@@ -965,7 +965,7 @@ That they are rare and strong, like a small boss of the night, is APPROVED (85).
 
 | Status | Part | Rule | At 1:45 | At 11:45 |
 |---|---|---|---|---|
-| PROPOSED | Health | × 3, and 1.4 more each minute | × 5.5, about 440 to 510 | × 19.5, the wraith about 2,700 |
+| PROPOSED | Health | × 4.5, and 2.1 more each minute. More health is APPROVED (94) | × 8.2, about 660 to 770 | × 29, the wraith about 4,050 |
 | PROPOSED | Damage | × 1.6, and 0.06 more each minute | × 1.7 | × 2.3 |
 | PROPOSED | Stagger | They feel 35% of it. A stun holds for 2 s, and then they cannot be staggered for 4 s | | |
 | PROPOSED | Who comes | Vėlė, kaukas and žaltys in an order that changes from run to run, then the first of them again. The wraith comes last | | |

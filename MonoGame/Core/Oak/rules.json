@@ -759,7 +759,7 @@
       "needs": [],
       "gives": [],
       "effect": "Gain 40% hit damage when paid.",
-      "cost": "Spend 3% maximum HP on cast. At or below cost skip both cost and bonus.",
+      "cost": "Spend 3% maximum HP on cast. It never takes you below a third of your health, and gives no bonus there.",
       "group": "",
       "family": "Debt"
     },

@@ -12,6 +12,19 @@ Newest first. What was done, how it was checked, what is still open.
 - The director asked for a look at another game, its skill tree above all. Result: [C-010](../design/ideas/C-010-what-emberlight-teaches.md), four proposals for our tree and six smaller finds.
 - **Checked:** its repository was read, and our own tree was counted from `tree.json`. **Not checked:** the other game was not played. Nothing in ours was changed or tested.
 
+## 2026-12-28 · Claude · Six corrections after the first code review
+
+- ChatGPT's [first code review](../reviews/code/2026-12-28.md) found eight points. Claude confirmed all eight in the code. Six are corrected here. The speed of crowds is answered in the review and needs no change. The ferryman may go on swapping a conversion of damage, because the director wants to keep it (decision 96).
+- **What changes:** a save that cannot be read is kept and never replaced. In Four Fights Giltinė's bargain ends when the hero crosses the river. The limits of the song and of *Blood Price* have no gaps. The examples on the cards and the last blows are right.
+- **Not built, not compiled, not tested.** One new rule check is written but has not run.
+- **Guesses:** that Giltinė's bargain ends at the river instead of travelling along.
+
+## 2026-12-28 · Claude · Five changes after the test by both AIs
+
+- The director answered all five questions of [T-003](../design/ideas/T-003-comparison.md) (decisions 91 to 95): fading over warnings, no second stop at once by Sutartinė and Wake Drum, a floor for *Blood Price*, tougher night spirits, clearer cards and defeat screen.
+- **Not built, not compiled, not tested.** New rule checks are written but have not run. A build needs the director's yes.
+- **To look at in the first pictures:** whether the last blows fit on the defeat screen, whether the example fits on the cards, and whether a holy fire fades too much near a blow.
+
 ## 2026-12-28 · Claude · Both AIs have played playtest 07
 
 - Ten runs each on seed 7002, one for each hero. Claude survived 5, ChatGPT 9. ChatGPT's branch `0659-playtest-07` is merged unchanged. It touches only `design/ideas/`.

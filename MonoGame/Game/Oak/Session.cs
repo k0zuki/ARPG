@@ -50,9 +50,21 @@ public sealed partial class CrossingGame
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(profile)!);
+            // A save that could not be read is put aside first and never replaced. It may hold everything the player has earned.
+            if (unread && File.Exists(profile)) File.Move(profile, Path.ChangeExtension(profile, $"unread-{DateTime.UtcNow:yyyyMMdd-HHmmss}.json"));
+            unread = false;
             string tmp = profile + ".new"; File.WriteAllText(tmp, JsonSerializer.Serialize(memory)); File.Move(tmp, profile, true);
         }
         catch (Exception) { warning = "Local save unavailable. Progress lasts until exit."; }
+    }
+    // True while the save on the disk is one that this start could not read.
+    bool unread;
+    // Another program may hold the file for a moment, so a failed read is tried again for half a second.
+    static string Patiently(string file)
+    {
+        for (int left = 5; ; left--)
+            try { return File.ReadAllText(file); }
+            catch (IOException) when (left > 0) { System.Threading.Thread.Sleep(100); }
     }
     void Recall()
     {
@@ -61,7 +73,7 @@ public sealed partial class CrossingGame
         {
             bool old = !File.Exists(profile); string file = old ? SaveFile(1) : profile;
             if (!File.Exists(file)) return;
-            var m = JsonSerializer.Deserialize<Memory>(File.ReadAllText(file))!;
+            var m = JsonSerializer.Deserialize<Memory>(Patiently(file))!;
             if (m.Learned == null || m.Spec == null || m.Spec.Any(k => k < -1 || k > 2) || m.Patron is < 0 or > 4 || m.Points < 0 || m.Amber < 0) throw new InvalidDataException();
             m.Points = Math.Min(m.Points, Grove.Web.Points);
             // Heroes added since the last save begin without a mastery.
@@ -73,7 +85,7 @@ public sealed partial class CrossingGame
             memory = m;
             if (old && m.Points > 0 || lost) warning = "The grove has changed. Your steps stay paid for and are free to place again.";
         }
-        catch (Exception) { warning = "Could not read the grove save. Started with an empty grove."; }
+        catch (Exception) { unread = true; warning = "Could not read the grove save. The old file is kept. Started with an empty grove."; }
     }
     void StartOak(bool repeat = false)
     {

@@ -48,6 +48,7 @@ static class OakChecks
         Newcomers();
         Bargains();
         Fires();
+        Limits();
         var gate = new Run(0);
         var sheet = gate.Spawn(Ranks["plague.sheet"], gate.P + Vector2.UnitX);
         gate.Tick = 1; gate.Impact(sheet, 10); int hp = gate.Hp; gate.Impact(sheet, 10); Check(gate.Hp == hp && gate.Sick > 0, "grace");
@@ -406,6 +407,45 @@ static class OakChecks
         var n = new Run(1) { WaveIndex = 26, Tick = 6000 }; var ghost = n.Spawn(Ranks["night.vele"], n.P + Vector2.UnitX * 6); n.Slots[0].Due = 99999; n.Advance(default);
         Check(n.Night && n.Hushed, "a spirit takes the sound of the acorns"); ghost.Released = n.Tick + 1; Check(!n.Hushed, "until it has struck");
         Console.WriteLine("PASS  four supports for a fire, and silent acorns");
+    }
+    // What song, drum and Blood Price may no longer do, the example on two cards and the last blows (decisions 91 to 95).
+    static void Limits()
+    {
+        Vector2 Open(Run r) => Enumerable.Range(0, 64).Select(i => Dir(i * MathF.Tau / 64)).First(v => Terrain.Sight(r.P, r.P + v * 10, .5f));
+        var r = new Run(0) { WaveIndex = 26 }; var slot = r.Slots[0]; slot.Due = 99999;
+        var foe = r.Spawn(Ranks["teutonic.levy"], r.P + Vector2.UnitX * 4);
+        int stops = 0; List<int> ends = [];
+        // Call and answer meet on him once a second, far more often than a real weapon could.
+        for (int i = 0; i < 600; i++)
+        {
+            foe.P = r.P + Vector2.UnitX * 4; foe.Hp = foe.Max; foe.Ready = r.Tick + 99; r.Hp = r.MaxHp;
+            if (i % 60 == 0) { var c = new Cast(slot, 90000 + i, r.P, .01); foreach (int voice in new[] { 0, 1 }) r.Waves.Add(new(r.P, c, voice, 6, 4, .01)); }
+            int before = foe.Stunned; r.Advance(default);
+            if (before <= r.Tick && foe.Stunned > r.Tick) { stops++; ends.Add(r.Tick); }
+        }
+        Check(stops is > 1 and < 6 && ends.Zip(ends.Skip(1), (a, b) => b - a).All(gap => gap >= Frames(T.Waves.Steady)), $"a crossing stops the same soldier {stops} times in ten seconds");
+
+        (Run run, int paid) Pay(int hp)
+        {
+            var b = new Run(1) { WaveIndex = 26 }; b.Slots[0].Links = ["blood"]; b.Slots[0].Due = 0; b.Hp = hp;
+            var target = b.Spawn(Ranks["teutonic.levy"], b.P + Open(b) * 1.5f); target.Ready = 99999; b.Advance(default);
+            Check(b.Slots[0].Count == 1, "the weapon was used"); return (b, hp - b.Hp);
+        }
+        int full = new Run(1).MaxHp, floor = (int)Math.Ceiling(full * T.Blood.Floor / 100);
+        Check(Pay(full).paid == Round(full * T.Blood.Price / 100) && Pay(floor).paid == 0 && Pay(floor + 1).paid == 0, "Blood Price stops at a third of the health");
+
+        var v = new Run(0); foreach (string id in new[] { "darna", "silence" })
+        {
+            var card = new Option("link", id, 0, "", "", ""); Check(v.InNumbers(card).StartsWith("Example"), id + " has an example");
+        }
+        Check(v.InNumbers(new("link", "silence", 0, "", "", "")).Contains("60, 0 and 156") && v.InNumbers(new("link", "aidas", 0, "", "", "")) == "", "the example shows this weapon");
+        var h = new Run(1) { WaveIndex = 26 }; h.Slots[0].Due = 99999; var foot = h.Spawn(Ranks["teutonic.levy"], h.P + Vector2.UnitX * 9);
+        for (int i = 0; i < 6; i++) { h.Safe = 0; h.Hp = h.MaxHp; h.Impact(foot, 10); }
+        Check(h.Blows.Count == 4 && h.Blows[^1].Left == h.Hp && h.Blows[^1].Damage == h.MaxHp - h.Hp, "the last four blows are kept");
+        var late = new Run(1, god: "death") { WaveIndex = 26 }; var killer = late.Spawn(Ranks["teutonic.levy"], late.P + Vector2.UnitX * 9);
+        for (int i = 0; i < 2; i++) { late.Safe = 0; late.Hp = 3; late.Impact(killer, 500); }
+        Check(late.Mode == State.Lost && late.Blows.Count == 2 && late.Blows[0].Saved && late.Blows[0].Left > 0 && !late.Blows[1].Saved && late.Blows.All(b => b.Damage == 3), "a rescue is not shown as a death");
+        Console.WriteLine("PASS  no second stop at once, Blood Price has a floor, examples and last blows");
     }
     static void Rewards()
     {

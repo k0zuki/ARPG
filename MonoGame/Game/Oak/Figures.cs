@@ -51,7 +51,7 @@ public sealed partial class CrossingGame
             new Vector2(left ? CellWidth - FootX : FootX, FootY - top), 1, left ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
         if (yield <= 0) { Part(0, CellHeight, 1); return; }
         Part(0, 64, 1);
-        for (int y = 64; y < CellHeight; y += 8) Part(y, 8, 1 - .73f * yield * Math.Min(1, (y - 56) / 32f));
+        for (int y = 64; y < CellHeight; y += 8) Part(y, 8, 1 - .85f * yield * Math.Min(1, (y - 56) / 20f));
     }
     void Signal(string key, int cell, Vec at, float angle = 0, float alpha = 1)
     {
@@ -182,8 +182,9 @@ public sealed partial class CrossingGame
         var q = Feet(e.P); bool left = e.Face.X < 0;
         var tint = e.Flash > s.Tick ? new Color(255, 152, 113) : e.Ice > s.Tick ? Ice : Dimmed(s, e.D.Faction == "night" ? "spirit" : "enemy");
         var (sheet, cell) = FoePose(s, e);
-        Cell(sheet, cell, q, left, tint, Yield(s, e));
-        Suffering(s, e, q, left);
+        float yield = Yield(s, e);
+        Cell(sheet, cell, q, left, tint, yield);
+        Suffering(s, e, q, left, yield);
         if (e.Pin > s.Tick) { if (Drawn("pin")) Cycle("pin", q, s.Tick); else ArtFx("pin", q, .3f, z: 2); }
         if (e.Ice > s.Tick && Drawn("frozen")) Once("frozen", q, Math.Clamp(1 - (e.Ice - s.Tick) / 60f, 0, 1), alpha: .85f);
     }
@@ -192,7 +193,7 @@ public sealed partial class CrossingGame
         var q = Feet(e.P); var spot = figures.Foes.GetValueOrDefault(e.D.Id) ?? new(-90, -103);
         int side = e.Face.X < 0 ? -1 : 1, x = (int)q.X, bar = (int)q.Y + spot.Bar, intent = (int)q.Y + spot.Intent, w = e.Boss ? 80 : e.Elite ? 52 : 36;
         bool warns = e.Wind > s.Tick, hurt = e.Hp < e.Max;
-        if (e.Burn > s.Tick) Glow(q, 32, Warn * .65f);
+        if (e.Burn > s.Tick) Glow(q, 32, Warn * (.65f * (1 - .85f * Yield(s, e))));
         if (e.News == 2 && e.Doom > s.Tick) Twig(q + new Vec(-16, 3), .3f);
         if (hurt || e.Elite)
         {

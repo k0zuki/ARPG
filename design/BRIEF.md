@@ -23,7 +23,7 @@
 | **Weapon levels** | Weapons rise to level 5 in a run. A marshal brings [a new weapon or a level](../art/screenshots/playtest-07/weapon-level.png), also when all four places are full ([table](../docs/GAME_DESIGN.md#the-levels-of-a-weapon--proposed)) | 88 |
 | **Support levels** | A support you carry can come again and rises to level 3. What it gives grows, its price does not ([table](../docs/GAME_DESIGN.md#the-levels-of-a-support--proposed)) | 89 |
 
-## Programmed for the next build, not built or tested
+## Programmed for the next build, checked, not played
 
 | | What | Decision |
 |---|---|---|
@@ -37,7 +37,7 @@ All numbers are Claude's guesses. The director chose to **wait** with the build,
 
 ## Questions for you
 
-**The lasting tree:** you approved [all 150 steps](ideas/T-006-all-150-steps.md) and the [order of work](ideas/T-006/order.md) (109, 110). Part 1 is programmed as a draft, apart from playtest 08: the map, lasting experience, the locks and your old progress. It is not built or tested yet, and a short check needs your yes. ChatGPT has an [order for one sample](../art/ORDER.md) of the symbols, which you will see first.
+**The lasting tree:** you approved [all 150 steps](ideas/T-006-all-150-steps.md) and the [order of work](ideas/T-006/order.md) (109, 110). Part 1 is programmed as a draft, apart from playtest 08: the map, lasting experience, the locks and your old progress. It passed the short check. It waits until playtest 08 is built, so that the two stay apart. ChatGPT has an [order for one sample](../art/ORDER.md) of the symbols, which you will see first.
 
 **Which letters?** [Four side by side](../art/screenshots/playtest-06/letters.png). **A, Grenze**, is in the game: a book letter with a trace of the monks' script. **B, Alegreya**, is calmer and the easiest to read when small. **C, Texturina**, is lighter and more ornate. Claude recommends A.
 
@@ -57,12 +57,12 @@ All numbers are Claude's guesses. The director chose to **wait** with the build,
 
 | Area | Where we are | Waiting for |
 |---|---|---|
-| **Game** | Playtest 07 is the newest build. Five changes are ready for 08 | You: play 07, and say when to build 08 |
+| **Game** | Playtest 07 is the newest build. The changes for 08 passed the rule checks, together with the new tree. No version is made yet | You: play 07, and say when to build 08 |
 | **Plan** | [Four stages and an ordered list](../docs/PLAN.md). The campaign comes last | Nobody |
 | **Outline** | [Version 0.2](../docs/GAME_OUTLINE.md) | You: approve it chapter by chapter, when you like |
 | **ChatGPT** | Its instructions are ready. It has no scheduled task for this game yet | You: [set it up once](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) |
 | **Manager** | Reports every second Monday | Nobody |
 | **Art** | All of ChatGPT's art is in the game as drafts. Still plain shapes: the ferry pole, the omen stick and six icons. A-006, blows in eight directions, is [delivered](../art/ORDER.md) and in playtest 07 | You: judge it in the game |
-| **Code** | [First review by ChatGPT](../reviews/code/2026-12-28.md): mostly sound, eight findings. Six are corrected for playtest 08, not built or tested | The same yes as playtest 08 |
+| **Code** | [First review by ChatGPT](../reviews/code/2026-12-28.md): mostly sound, eight findings. Six are corrected for playtest 08 and passed the rule checks | The same yes as playtest 08 |
 
 **Biggest risk now:** the largest crowds. Late in a run there can be about twice as many enemies as before. Whether that stays readable and smooth can only be seen on your computer.

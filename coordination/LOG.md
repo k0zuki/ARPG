@@ -2,6 +2,15 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-29 · Claude · Firelight on linen
+
+- The director chose a look for the whole forest and set both strengths (115). Programmed on top of the main menu: everything in the fight passes through one small program for the graphics card. Texts, bars, the map and the menus stay as they are. The switch is in the corner with the sound sliders, and the key L does the same.
+- **To change it:** `MonoGame/Game/Assets/Oak/Look/look.json` holds the two strengths and the height of the light above the hero's feet.
+- **Checked:** the program gives exactly the same picture as the page on which the director chose, on three screenshots. The file for MonoGame was read back by the rules in MonoGame's source.
+- **Not checked:** the game has not been compiled or run with it. Movement and speed are open.
+- **Watch:** thin blue thorns of the spirits stand out about 13% less on screenshots; yellow and red ones slightly more, orange ones the same. In windows of odd sizes, such as 1366 × 768, faint lines may show in the weave.
+- If a computer cannot draw the look, the game runs without it and says so on the title page.
+
 ## 2026-12-29 · Claude · The second page of the smithy
 
 - The director chose more facets (113, [C-011](../design/ideas/C-011-more-facets-for-the-smithy.md)). Programmed in the draft of the new tree: seven lines about the player's choices, and a button that gives all the amber back.

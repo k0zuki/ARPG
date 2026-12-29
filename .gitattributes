@@ -12,3 +12,4 @@ MonoGame/Notices/** -text
 *.blend binary
 *.ogg binary
 *.wav binary
+*.mgfx binary

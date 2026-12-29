@@ -358,6 +358,9 @@ public sealed partial class CrossingGame
             case 81: grove = smithy = false; Sim(1, 600); oak!.Xp = oak.Need; StepOak(Vec.Zero, false); oak.Keep(1); hand = 1; break;
             case 82: hand = 0; oak!.Choose(0); oak.Xp = oak.Need; StepOak(Vec.Zero, false); break;
             case 83: oak!.Choose(0); oak.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
+            // The same moment with the firelight look and without it.
+            case 84: Sim(8, 6000); break;
+            case 85: settings.Look = false; break;
             case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }

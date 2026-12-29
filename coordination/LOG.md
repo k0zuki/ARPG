@@ -2,6 +2,77 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-29 · Claude · Playtest 08
+
+- The director: "gpt did the art, let's build new playtest with everything new" (118). **Built** for Windows and Linux in `playtest/`: the corrections after playtest 07 (91 to 95 and six from the code review), parts 1 and 2 of the tree with its new look, both pages of the skill smithy, the main menu, the firelight look, the new sounds, and ChatGPT's title page, frames, map and symbols. The button *Old crossing* is gone.
+- **Checked here:** it compiles. All 68 rule checks and all input checks pass, the menu, the smithy's second page and the choice buttons among them for the first time. 86 pictures were taken, and those of the new pages were looked at. The finished Linux build was started the way a player starts it: title page, music and look come up without a warning, and all new sounds load.
+- **Corrected on the way:** two mistakes that kept it from compiling or gave a warning, a slider knob that covered its number, texts too close to the lower edge of two cards, and a title page that was darker than ChatGPT's painting needs.
+- **Not checked:** nobody has played it. It was not run on Windows. No automated players were run for balance. Speed with the firelight look, which only a real graphics card shows. Nobody has heard the sounds inside a fight.
+- The entries below that say "not compiled" or "not built" were written before this build.
+
+## 2026-12-29 · Claude · The last early sounds are replaced
+
+- The director picked a new version of all eight by ear (117). Wind, rain, campfire, thunder, the six notes of the song and the curse from an empty box are now recordings. The warning before a shot and the broken prayer are new sounds made in code.
+- `MonoGame/Tools/recordings.py` makes the recorded ones out of the originals, which it downloads. The files and their volumes are in `MonoGame/Game/Assets/Recordings/`. Authors and licences are in `MonoGame/THIRD-PARTY.txt`.
+- The effects slider of the main menu also covers the new sounds. If a recording is missing, the older sound plays.
+- **Checked:** the files in the game are the ones the director heard, at the same loudness. The code was read for mistakes in grammar.
+- **Not checked:** the game has not been compiled or run with them. How they sound in a real, crowded fight is open.
+- **Size:** the game grows by about 15 MB.
+- **Guess:** the warning gets three slightly different versions and the broken prayer two, so that they do not repeat like a machine. The first of each is exactly the one that was picked.
+
+## 2026-12-29 · Claude · The tree looks like ChatGPT's drawings
+
+- The director found the tree's screen too simple beside the drawings of T-005. The wheels with emblems, curved roads, gates, diamond crossings, glow of the regions and framed panels are back, a little larger than before.
+- `MonoGame/Tools/grove.py` draws all of it from ChatGPT's own shapes and colours (`art/concepts/T-005/`). No new art was needed. The places of the steps moved, nothing else about them changed, and saves are not touched.
+- **Not compiled and not run.** The director wants everything new checked together, once ChatGPT's title art is in. The picture shown to the director was put together outside the game.
+- **Changed against the drawings:** no legend at the bottom and no picture of the enemy in the panel, for lack of room. Locked keystones show a lock, and their symbol appears in the panel.
+
+## 2026-12-29 · Claude · Firelight on linen
+
+- The director chose a look for the whole forest and set both strengths (115). Programmed on top of the main menu: everything in the fight passes through one small program for the graphics card. Texts, bars, the map and the menus stay as they are. The switch is in the corner with the sound sliders, and the key L does the same.
+- **To change it:** `MonoGame/Game/Assets/Oak/Look/look.json` holds the two strengths and the height of the light above the hero's feet.
+- **Checked:** the program gives exactly the same picture as the page on which the director chose, on three screenshots. The file for MonoGame was read back by the rules in MonoGame's source.
+- **Not checked:** the game has not been compiled or run with it. Movement and speed are open.
+- **Watch:** thin blue thorns of the spirits stand out about 13% less on screenshots; yellow and red ones slightly more, orange ones the same. In windows of odd sizes, such as 1366 × 768, faint lines may show in the weave.
+- If a computer cannot draw the look, the game runs without it and says so on the title page.
+
+## 2026-12-29 · Claude · The second page of the smithy
+
+- The director chose more facets (113, [C-011](../design/ideas/C-011-more-facets-for-the-smithy.md)). Programmed in the draft of the new tree: seven lines about the player's choices, and a button that gives all the amber back.
+- **Compiled once, not tested.** That single build came before the director's yes for this page, which was a mistake. New rule checks, input checks and four pictures are written but have not run.
+- **Changed in the saves:** `oak-v3.json` also keeps the ordered weapon.
+- **Stand-ins:** the seven new lines show a plain diamond until ChatGPT has drawn their symbols (A-011).
+- **Guesses:** all numbers and prices; amber left from the purse does not come home, so that nobody earns by starting and leaving; a card set aside stays when the other cards are redrawn.
+
+## 2026-12-29 · Claude · The main menu
+
+- The director asked for a main menu, two sound sliders and better pages after it (114). Programmed on top of the new tree, as a draft: a title page with a list, sliders for music and effects there and in the pause, a hero page that also shows patron, mastery and the three run lengths, a pause with buttons that asks once more before a run ends, and two more buttons after a fight.
+- **New file on the player's computer:** `settings.json`, with loudness, lightning flashes and fullscreen. The saved progress is not touched.
+- **Order [A-009](../art/ORDER.md)** went to ChatGPT: the title painting in layers, the lettering, a picture for a victory, and frames. The game already looks for these files and uses plain stand-ins until they come. Only the duck needs a few lines more, because its place comes with the drawing.
+- **Not checked:** it has never been compiled or run.
+- **Guesses:** the order of the list, the painting of the old crossing as the title picture, both sliders at 100 as the loudness of today, a victory text in which the boatman counts one passenger too many, and that Escape now leads from the heroes to the title page.
+
+## 2026-12-29 · Claude · The new tree, part 2
+
+- The director: "Go on with part 2" (111). Programmed on top of part 1, in the same draft: the skill smithy with its eight lines and its own page, the dash that grows with six steps, and 32 steps that change a number. 98 of the 150 steps work now.
+- **ChatGPT's 42 other symbols** (A-008) are merged unchanged and in the game, all of them used: 24 pixels on the map and in the rows of the smithy, 64 in the panels. Only the closed lock is used so far, not its breaking.
+- **Checked after the symbols were in, as the director wished:** it compiles, all rule checks and all input checks pass, and 66 pictures were taken. The tree and the smithy were looked at. In the real game, training was bought on a made-up save and was still there after a second start. One name in the smithy stood too close to its diamonds and was moved.
+- **Not checked:** nobody has played it, it was not run on Windows, and no automated players were run for balance.
+- **Changed in the saves:** `oak-v3.json` also keeps the levels of the smithy. A save without them still loads.
+- **Still a stand-in:** the old background of the grove, on both pages.
+- **Guesses:** steps with a condition add up before they strengthen a blow, and do not count for burning and poison; a wave counts its audience when it starts; *Long Walk* gives its bonus to the next weapon only; *The Last Candle* also halves health gained in the run; soldiers misled by *Left Behind* still strike whoever is in reach; the smithy gives nothing back and does not count in build trials.
+
+## 2026-12-29 · Claude · The new tree, part 1
+
+- The director: "Yes, start with part 1" (110). Programmed as a draft on top of the changes for playtest 08: the new map with its 150 steps, lasting experience from every run, keystones in pairs, six locks that break when a large enemy falls, and the old saved progress carried over.
+- **Checked with the director's yes (29 December):** it compiles, all rule checks and all input checks pass, and 64 pictures were taken. That includes the changes for playtest 08 underneath, which ran for the first time. The real game was started on made-up saves: version 2, version 1, both, none, a broken old one and a broken new one. Points, amber, mastery and patron came over exactly as calculated, a second start did not add them again, and no old file changed. A lost run brought its experience home.
+- **Corrected on the way:** the longest text of a patron ran over the edge of its box.
+- **Not checked:** nobody has played it, it was not run on Windows, and no automated players were run for balance. The prices are untested.
+- **60 of the 150 steps already work.** The others can be learned and say *Not in the game yet* until parts 2 and 3.
+- **Changed for good in the saves:** a new file `oak-v3.json`. Paid steps become free points and their amber comes back. The old files stay as they are.
+- **Stand-ins until ChatGPT's symbols come (A-008):** circles, diamonds and a small lock on the screen of the tree.
+- **Guesses:** the prices; a survived run is the 15-minute fight or all four fights; a lock also breaks when its enemy falls early, for example the Livonian marshal at 4:00; steps from the oldest save also bring amber back, because the newer file cannot tell them apart.
+
 ## 2026-12-28 · Claude · The tree, round two
 
 - The director agreed to keystones in pairs, small steps with a condition and steps locked behind progress (97 to 99), and asked about a separate skill smithy. Claude's answers and six questions for ChatGPT are in [C-010](../design/ideas/C-010-what-emberlight-teaches.md).
@@ -11,6 +82,19 @@ Newest first. What was done, how it was checked, what is still open.
 
 - The director asked for a look at another game, its skill tree above all. Result: [C-010](../design/ideas/C-010-what-emberlight-teaches.md), four proposals for our tree and six smaller finds.
 - **Checked:** its repository was read, and our own tree was counted from `tree.json`. **Not checked:** the other game was not played. Nothing in ours was changed or tested.
+
+## 2026-12-28 · Claude · Six corrections after the first code review
+
+- ChatGPT's [first code review](../reviews/code/2026-12-28.md) found eight points. Claude confirmed all eight in the code. Six are corrected here. The speed of crowds is answered in the review and needs no change. The ferryman may go on swapping a conversion of damage, because the director wants to keep it (decision 96).
+- **What changes:** a save that cannot be read is kept and never replaced. In Four Fights Giltinė's bargain ends when the hero crosses the river. The limits of the song and of *Blood Price* have no gaps. The examples on the cards and the last blows are right.
+- **Not built, not compiled, not tested.** One new rule check is written but has not run.
+- **Guesses:** that Giltinė's bargain ends at the river instead of travelling along.
+
+## 2026-12-28 · Claude · Five changes after the test by both AIs
+
+- The director answered all five questions of [T-003](../design/ideas/T-003-comparison.md) (decisions 91 to 95): fading over warnings, no second stop at once by Sutartinė and Wake Drum, a floor for *Blood Price*, tougher night spirits, clearer cards and defeat screen.
+- **Not built, not compiled, not tested.** New rule checks are written but have not run. A build needs the director's yes.
+- **To look at in the first pictures:** whether the last blows fit on the defeat screen, whether the example fits on the cards, and whether a holy fire fades too much near a blow.
 
 ## 2026-12-28 · Claude · Both AIs have played playtest 07
 

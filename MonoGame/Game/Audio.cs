@@ -8,13 +8,16 @@ sealed class Audio : IDisposable
     readonly Dictionary<string, SoundEffect> sounds = new();
     readonly List<SoundEffectInstance> playing = new();
     readonly Dictionary<string, SoundEffectInstance> bed = new();
-    // How a new sound is played. The table and the files are made by Tools/sounds.py.
+    // How a new sound is played. The tables and the files are made by Tools/sounds.py and Tools/recordings.py.
+    // For wind, rain and embers, the volume multiplies what Forest asks for.
     record Effect(int Takes, float Volume, float Gap, float Below = 0);
     readonly Dictionary<string, Effect> effects = new();
     readonly Dictionary<string, (int Take, long At)> heard = new();
     static readonly JsonSerializerOptions Loose = new() { PropertyNameCaseInsensitive = true };
     // The heartbeat starts below this share of full health.
     public float LowHealth => effects.TryGetValue("heartbeat", out var beat) ? beat.Below : 0;
+    // The slider of the player, 0 to 1. It lies over the volumes of the table.
+    public float Gain = 1;
     public Action<string, float>? Record;
     public bool Enabled { get; private set; } = true;
     public Audio(Func<string, string> path)
@@ -28,20 +31,21 @@ sealed class Audio : IDisposable
             }
         }
         catch (Exception ex) { Enabled = false; Console.Error.WriteLine("Audio unavailable: " + ex.Message); }
-        if (Enabled) Load(path);
+        if (!Enabled) return;
+        Load(path, "Sounds", "sounds.json"); Load(path, "Recordings", "recordings.json");
     }
-    // A missing or broken new sound leaves that moment silent. Everything else still plays.
-    void Load(Func<string, string> path)
+    // A missing or broken new sound leaves that moment to the older sound, or silent. Everything else still plays.
+    void Load(Func<string, string> path, string folder, string table)
     {
         try
         {
-            foreach (var (id, effect) in JsonSerializer.Deserialize<Dictionary<string, Effect>>(File.ReadAllText(path(Path.Combine("Sounds", "sounds.json"))), Loose)!)
+            foreach (var (id, effect) in JsonSerializer.Deserialize<Dictionary<string, Effect>>(File.ReadAllText(path(Path.Combine(folder, table))), Loose)!)
             {
                 try
                 {
                     for (int take = 1; take <= effect.Takes; take++)
                     {
-                        using var f = File.OpenRead(path(Path.Combine("Sounds", $"{id}-{take}.wav")));
+                        using var f = File.OpenRead(path(Path.Combine(folder, $"{id}-{take}.wav")));
                         sounds[$"{id}-{take}"] = SoundEffect.FromStream(f);
                     }
                     effects[id] = effect;
@@ -49,7 +53,7 @@ sealed class Audio : IDisposable
                 catch (Exception ex) { Console.Error.WriteLine("Sound missing: " + id + "   /   " + ex.Message); }
             }
         }
-        catch (Exception ex) { Console.Error.WriteLine("New sounds unavailable: " + ex.Message); }
+        catch (Exception ex) { Console.Error.WriteLine($"{folder} unavailable: " + ex.Message); }
     }
     // Plays a moment of the current game. Takes follow one another, and the same sound keeps a short distance to itself.
     public void Cue(string id)
@@ -71,14 +75,14 @@ sealed class Audio : IDisposable
     public void Play(string id, float volume = .35f, float pitch = 0)
     {
         if (Record != null) { Record(id, volume); return; }
-        if (!Enabled) return;
+        if (!Enabled || Gain <= 0) return;
         for (int i = playing.Count - 1; i >= 0; i--)
         {
             var p = playing[i]; if (p.State != SoundState.Stopped) continue;
             p.Dispose(); playing.RemoveAt(i);
         }
         if (playing.Count >= 32) return;
-        var a = sounds[id].CreateInstance(); a.Volume = volume; a.Pitch = pitch; a.Play(); playing.Add(a);
+        var a = sounds[id].CreateInstance(); a.Volume = volume * Gain; a.Pitch = pitch; a.Play(); playing.Add(a);
     }
     public void Tick(Arena s)
     {
@@ -115,13 +119,15 @@ sealed class Audio : IDisposable
         if (!Enabled) return;
         void Set(string name, float gain)
         {
+            var recording = effects.GetValueOrDefault(name);
+            if (recording != null) gain *= recording.Volume;
             if (!bed.TryGetValue(name, out var loop))
             {
-                bed[name] = loop = sounds[name].CreateInstance();
+                bed[name] = loop = sounds[recording != null ? name + "-1" : name].CreateInstance();
                 loop.IsLooped = true; loop.Volume = 0;
             }
             if (loop.State != SoundState.Playing) loop.Play();
-            loop.Volume += (gain - loop.Volume) * .12f;
+            loop.Volume += (Math.Min(1, gain * Gain) - loop.Volume) * .12f;
         }
         Set("wind", wind); Set("rain", rain); Set("embers", fire);
     }

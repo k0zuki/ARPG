@@ -1,12 +1,12 @@
 # T-006 · Order of work for the new tree
-STATUS: OPEN. The director approved the 150 steps (109) and this order (110) on 29 December 2026. **Part 1 is being programmed**, ChatGPT's sample is [ordered](../../../art/ORDER.md)
+STATUS: OPEN. The director approved the 150 steps (109) and this order (110) on 29 December 2026. **Parts 1 and 2 are programmed and checked, not played.** ChatGPT's 50 symbols are in the draft
 
 ## The parts
 
 | Part | What you get | Steps that work |
 |---|---|---|
 | **1 · The new tree** | The new map in the game. Lasting experience from every run pays for it. Keystones in pairs, and the locks that open when you fell a large enemy. Your old progress is carried over | 60: all 36 road steps and the 24 that exist today |
-| **2 · Smithy and dash** | The skill smithy with its eight lines, paid with amber. The dash that grows. The steps that only change a number, such as *First Blood* | 93: plus 6 for the dash and 27 with plain numbers |
+| **2 · Smithy and dash** | The skill smithy with its eight lines, paid with amber. The dash that grows. The steps that only change a number, such as *First Blood* | 98: plus 6 for the dash and 32 with plain numbers |
 | **3 · The new effects** | Everything that does something new in the fight, such as *Good Wood* or *Firm Footing*, the calls for a weapon, and *One for Each* | All 150 |
 
 **You get one new version, after part 3.** Until then the tree would have holes. Each part stays on a branch of its own and is only merged when it works.

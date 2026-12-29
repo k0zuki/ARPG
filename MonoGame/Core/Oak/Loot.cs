@@ -37,11 +37,16 @@ public sealed partial class Run
     public readonly List<Drop> Drops = [];
     public readonly List<Cache> Caches = [];
     public int Xp, RakeUntil, Collected, Broken, Leached, Bearers;
+    // The bare worth of all acorns, for the lasting tree. Bonuses to experience do not count, or the rich would get richer (decision 105).
+    public int Gathered;
+    // Large enemies felled in this run whose fall opens a keystone.
+    public readonly HashSet<string> Felled = [];
     public string Notice = "";
     public int NoticeUntil;
     public Aptitude Stats { get; private set; }
+    // Lifesteal in tenths of a percent. A rank in a run gives five, a level of the skill smithy one.
     public int LifeSteps { get; private set; }
-    public double Lifesteal => LifeSteps * .5;
+    public double Lifesteal => LifeSteps * .1;
     int Stock(string id) => TrainingRanks.GetValueOrDefault(id);
     // What the ranks of one upgrade give together.
     double Gained(string id) => Stock(id) is var n and > 0 ? n * T.Training.Single(t => t.Id == id).Step : 0;
@@ -57,10 +62,18 @@ public sealed partial class Run
         rest += amount * percent; int extra = rest / 100; rest %= 100; return amount + extra;
     }
     // What the learned steps add. Armour and Ward protect the hero, Haste shortens the dash, in ticks.
-    double Learned(string stat) => Nodes.Sum(k => Grove.Steps[k].Stats?.GetValueOrDefault(stat) ?? 0);
+    double Learned(string stat) => body.GetValueOrDefault(stat) + Nodes.Sum(k => Given(k, stat));
+    double Given(string node, string stat)
+    {
+        if (!Grove.Steps.TryGetValue(node, out var n)) return 0;
+        if (n.Kind == "Road") return roads.GetValueOrDefault(node, Grove.Choices[0]) == stat ? Grove.Web.Road : 0;
+        return n.Stats?.GetValueOrDefault(stat) ?? 0;
+    }
     public int Armour { get; private set; }
     public int Ward { get; private set; }
     int Haste;
+    // How much farther the hero shoves, in tiles.
+    float Thrust;
     public int DashWait => (Is("smith", 1) ? 540 : 420) - Haste;
     void Recalculate()
     {
@@ -69,15 +82,15 @@ public sealed partial class Run
             a.Speed + Round(Gained("speed")) + Round(Learned("speed")),
             a.Area + Round(Gained("area")) + Round(Learned("area")),
             a.Reach + (float)Gained("reach") + (float)Learned("reach"));
-        LifeSteps = Stock("life") + Round(Learned("leech"));
-        Wisdom = Round(Gained("wisdom")); Fortune = Round(Gained("fortune")); Keen = Round(Gained("keen")); Mend = Round(Gained("mend"));
-        Armour = Hero.Armour + Round(Learned("armour")); Ward = Round(Learned("ward") + Gained("ward")); Haste = Frames(Learned("dash") + Gained("dash"));
+        LifeSteps = 5 * (Stock("life") + Round(Learned("leech"))) + Round(10 * Learned("sap"));
+        Wisdom = Round(Gained("wisdom") + Learned("wisdom")); Fortune = Round(Gained("fortune")); Keen = Round(Gained("keen")); Mend = Round(Gained("mend"));
+        Armour = Hero.Armour + Round(Learned("armour")); Ward = Round(Learned("ward") + Gained("ward")); Haste = Frames(Learned("dash") + Gained("dash")); Thrust = (float)Learned("push");
     }
     void Train(string id)
     {
         TrainingRanks[id] = Stock(id) + 1;
         int step = Round(T.Training.Single(t => t.Id == id).Step);
-        if (id == "health") { MaxHp += step; Heal(step); }
+        if (id == "health") { MaxHp += Frail(step); Heal(step); }
         if (id == "power") BonusPower += step;
         Recalculate();
     }
@@ -89,17 +102,17 @@ public sealed partial class Run
         if (Mend == 0 || Tick % (3600 / Mend) != 0 || Tick < Sick || Hp <= 0 || Hp >= MaxHp) return;
         Sip(); if (Hp == MaxHp) credit = 0;
     }
-    // One unit of credit is 1/2000 HP. Two timestamps enforce a rolling window even at a second boundary.
-    // One rank waits 40 ticks between two points, so at most 1.5 HP a second. In a crowd it would otherwise nearly fill the limit alone.
+    // One unit of credit is 1/10000 HP. Two timestamps enforce a rolling window even at a second boundary.
+    // Up to one rank waits 40 ticks between two points, so at most 1.5 HP a second. In a crowd it would otherwise nearly fill the limit alone.
     int credit, oldest = -60, newest = -60;
-    bool Sated => LifeSteps > 1 ? Tick - oldest < 60 : Tick - newest < 40;
+    bool Sated => LifeSteps > 5 ? Tick - oldest < 60 : Tick - newest < 40;
     void Siphon(int inflicted)
     {
         if (LifeSteps == 0 || Hp <= 0 || Hp >= MaxHp || Sated) return;
         credit += inflicted * LifeSteps * (Tick < Sick ? 7 : 10);
-        while (credit >= 2000 && Hp < MaxHp && !Sated)
+        while (credit >= 10000 && Hp < MaxHp && !Sated)
         {
-            oldest = newest; newest = Tick; credit -= 2000;
+            oldest = newest; newest = Tick; credit -= 10000;
             Leached++; Sip();
         }
         if (Hp >= MaxHp || Sated) credit = 0;
@@ -201,7 +214,7 @@ public sealed partial class Run
             Drops.RemoveAt(i);
             switch (d.Kind)
             {
-                case "acorn": int learned = More(d.Amount, Wisdom, ref wiser); Xp += learned; Collected += learned; if (!Hushed) Cue("acorn"); break;
+                case "acorn": Gathered += d.Amount; int learned = More(d.Amount, Wisdom, ref wiser); Xp += learned; Collected += learned; if (!Hushed) Cue("acorn"); break;
                 case "bread": Cue("bread"); Heal(d.Amount); Notify("Rye bread"); break;
                 case "amber": Amber += More(d.Amount, Fortune, ref richer); Cue("amber"); break;
                 default:

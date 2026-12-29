@@ -2,6 +2,8 @@ using System.Numerics;
 using static Skuodas.Data;
 namespace Skuodas;
 public enum State { Fight, Draft, Rest, Won, Lost }
+// One blow the hero took: when, from whom, with what, how much health it cost and how much was left.
+public record Blow(int Tick, string Who, string What, int Damage, int Left, bool Saved = false);
 public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
 {
     public readonly Fighter D = kind;
@@ -19,6 +21,8 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     public int Pin, Ice, CoolIce, Slow, Confuse, Order, Wet, Shock, Burn, Bleed, Mark, Curse, Stacks, Doom, Impale, Stored, Charges, ChargeEnd, LastCharge;
     // Bad News Travels: 0 an ordinary omen, 1 one that will move on when he dies, 2 one that has moved already.
     public int News;
+    // Until when song and drum cannot stop him again.
+    public int Steady;
     // Staring Match: 0 not stared at, 1 his next attack that follows the hero will be fixed, 2 that has happened during this curse.
     public int Stare;
     // His aim does not follow the hero during this blow.
@@ -44,6 +48,8 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     // Since when he looks back at a spirit, and at which. Meanwhile he hardly walks.
     public int Glance = -1000;
     public Soldier? Ghost;
+    // Until when he runs to the place the hero has just left, and where that is.
+    public int Lured; public Vector2 Lure;
     public float Walk;
     public Cast? Wound;
 }
@@ -69,7 +75,7 @@ public sealed class Shot(Vector2 p, Vector2 v, int life, Cast? cast, Soldier? en
     public Cast? C = cast;
     public Soldier? Owner = enemy;
     public HashSet<int> Seen = [];
-    public bool Returning, Skipped;
+    public bool Returning, Skipped, Fledged;
 }
 public sealed class Insect(Vector2 p, int life, Cast c)
 {
@@ -93,6 +99,10 @@ public sealed class Cast(Slot slot, int id, Vector2 origin, double power)
     public double Of(string key) => Slot.Of(key);
     public bool First = true, Crit, Arc, Charge, DotTransfer, DeathPulse, MarkSpread, Broken, Primed, Short, Thunder, Stolen;
     public int Marked, Crosses, Embers;
+    // For the steps of the tree: more damage for this use, in percent. Whether the hero had walked before it. Whom it has met.
+    public double Boost;
+    public bool Rested;
+    public HashSet<int>? Met;
     public Dictionary<int, (int voice, int tick)> Pairs = [];
     public HashSet<int> Victims = [];
 }
@@ -115,6 +125,8 @@ public sealed partial class Run
     public int Room, Tick, Hp, Level = 1, Amber, Kills, Hits, Peak, Spawned, WaveIndex, Dash, Safe, Wall = -60, Hurt, ArmourBreaks, Shield, ShieldUntil, Slow, SlowPct, Sick, Nightmare, Auka, FirstChoice, CastTick = -100, Primary, Chains, BestChain;
     public int Hp90, Hp180, Attacks, RescueUntil, HealTotal, LapKills, Spirits, Visitors;
     public string Weapon = "", LastSource = "";
+    // The last blows the hero took, the newest at the end. For the defeat screen.
+    public readonly List<Blow> Blows = [];
     public Soldier? Quarry;
     public const int RescueFrames = 1800;
     public float Walk, Momentum;
@@ -146,19 +158,21 @@ public sealed partial class Run
     {
         Mode = State.Fight;
         Mobs.Clear(); Areas.Clear(); Bees.Clear(); Shots.Clear(); Waves.Clear(); Fx.Clear(); events.Clear(); deaths.Clear(); Sounds.Clear(); Dead.Clear(); feared.Clear();
-        Tick = WaveIndex = Dash = Safe = Slow = Sick = Nightmare = Hurt = Shield = ShieldUntil = LapKills = DashEnd = 0;
+        Tick = WaveIndex = Dash = Safe = Slow = Sick = Nightmare = Hurt = Shield = ShieldUntil = LapKills = DashEnd = Brisk = 0; stretch = 0;
         firstWave = firstArc = firstCurse = bread = 0; lastHeal = -60; nextBee = 120; Wall = -60; CastTick = -100; Hp90 = Hp180 = 0;
         Shuffled = Dressing = Moving = false; priorAnswer = null; bank = null; Momentum = 0;
         SiteIndex = new[] { 0, 2, 1, 4 }[Room]; P = Pos(SiteIndex); Nav.Fill(P); Scatter(); nextPush = 90; ghosts = coming = trained = 0; drip = 0; nextBearer = T.Marshal.First * 60;
         Bell = -1; FerryUntil = 0; hush = null; hushed = false;
-        foreach (var s in Slots) { s.Due = 20; s.Previous = null; s.Count = 0; s.Cast = -100; }
+        foreach (var s in Slots) { s.Due = 20; s.Previous = null; s.Count = s.Hungry = 0; s.Lead = s.Swell = 0; s.Cast = -100; }
         deck = new(Seed + Room * 5189); visit = deck.NextDouble() < T.Encounters.PlagueChance && !Long; deck.Shuffle(kinds);
         if (God == "devil" && Room == 0 && !Showcase) rollExtra = 2;
     }
     public void Cross()
     {
         if (Mode != State.Rest) return;
-        Sick = 0; Heal(Round(MaxHp * R.RestHealPct / 100d)); Room++; StartRoom();
+        Sick = 0; Heal(Round(MaxHp * R.RestHealPct / 100d)); Room++;
+        // The one who was marked stays behind, and so does the bargain. Nobody could be found and killed in the next fight.
+        Quarry = null; StartRoom();
     }
     // Giltinė's rescue heals in full, also during Sickness.
     void Rescue() => Heal(Round(.4 * MaxHp), true);
@@ -183,8 +197,10 @@ public sealed partial class Run
         var a = source.D.Attack;
         int n = Packet(raw, type ?? a.Type, Hero, Armour, Stage.Hit * (1 - Ward / 100d) * source.Might * (source.Role == "levy" ? .76 : 1) * (N("17") && Mobs.Any(e => e.Alive && e.Stunned > Tick && Dist(e.P, P) <= 2) ? .90 : 1) * (1 - Shelter / 100));
         if (Shield > 0) { int spent = Math.Min(n, Shield); Shield -= spent; n -= spent; }
-        Hp = Math.Max(0, Hp - n); Safe = Tick + Frames(R.HitGrace); Hits++; Hurt = Tick + 13;
+        int had = Hp; Hp = Math.Max(0, Hp - n); Safe = Tick + Frames(R.HitGrace); Hits++; Hurt = Tick + 13;
         LastSource = source.D.Id;
+        // A blow takes no more than was there. What is left is counted after a rescue by Giltinė.
+        void Note(bool saved = false) { Blows.Add(new(Tick, source.D.Name, a.Name, Math.Min(n, had), Hp, saved)); if (Blows.Count > 4) Blows.RemoveAt(0); }
         Show("hurt", P, 30, text: "-" + n); Cue("hurt");
         if (Hp <= 0)
         {
@@ -192,9 +208,11 @@ public sealed partial class Run
             {
                 RescueUsed = true; Hp = 1; Quarry = Mobs.Where(e => e.Elite && e.D.Faction != "night" && e.Alive && Dist(e.P, P) < 16).MinBy(e => Dist(e.P, P));
                 if (Quarry == null) Rescue(); else RescueUntil = Tick + RescueFrames;
+                Note(true);
             }
-            else { Lose(source); return; }
+            else { Note(); Lose(source); return; }
         }
+        else Note();
         if (!status) return;
         if (a.SlowPct > 0 && (Slow == 0 || Tick >= Slow + 120 || Tick < Slow && a.SlowPct > SlowPct))
         {
@@ -220,15 +238,15 @@ public sealed partial class Run
         if (Moving) { Face = Unit(move); if (Math.Abs(Face.X) > .01f) Left = Face.X < 0; still = 0; } else if (++still >= 60) Momentum = 0;
         if (dodge && Tick >= Dash)
         {
-            DashDir = Face; Dash = Tick + DashWait; DashEnd = Tick + 12; Safe = Math.Max(Safe, Tick + 17);
+            DashDir = Face; Dash = Tick + DashWait; DashEnd = Tick + 12; Safe = Math.Max(Safe, Tick + 17); TakeOff();
             if (N("27")) Pool(P, 1.8f, 120); Show("dust", P, 27); Cue("dash");
         }
         bool wet = Terrain.Water(P) || Areas.Any(z => z.Kind == "wet" && z.Includes(P));
-        float rate = Stats.Walk * .001f * (Terrain.Water(P) && !N("20") ? .84f : 1) * (!wet && Is("boatman") && !Is("boatman", 2) ? .9f : 1) * (!wet && N("28") ? .88f : 1) * (Tick < Slow ? 1 - SlowPct * .01f : 1);
+        float rate = Stats.Walk * .001f * (Terrain.Water(P) && !N("20") ? .84f : 1) * (!wet && Is("boatman") && !Is("boatman", 2) ? .9f : 1) * (!wet && N("28") ? .88f : 1) * (Tick < Slow ? 1 - SlowPct * .01f : 1) * (Tick < Brisk ? 1 + (float)Best("brisk") / 100 : 1);
         Vector2 delta = Tick < DashEnd ? DashDir * ((Is("boatman", 2) ? 3 : 5) / 12f) : Moving ? Face * rate : Vector2.Zero;
         var prev = P; P = Terrain.Slide(P, delta);
         if (Dist(P, prev + delta) > .028f) { Contact = P + Unit(delta) * .5f; Wall = Tick; }
-        Walk += Dist(prev, P); Momentum += Dist(prev, P);
+        Walk += Dist(prev, P); Momentum += Dist(prev, P); Stride(Dist(prev, P));
         if (Tick < DashEnd && Tick % 3 == 0) Show("dust", prev, 27);
         if (Tick % 30 == 1) SiteIndex = Enumerable.Range(0, Map.Sites.Length).MinBy(i => Dist(Pos(i), P));
     }
@@ -250,6 +268,7 @@ public sealed partial class Run
         }
         if (Tick % 3 == 1) Status();
         Forget(); Fear();
+        Hasten();
         foreach (var s in Slots) if (s.Due <= Tick) Use(s);
         ActiveEffects();
         while (deaths.Count > 0) deaths.Dequeue()();
@@ -262,6 +281,7 @@ public sealed partial class Run
         if (Mode != State.Fight) return;
         if (Tick >= Limit) { Mode = Route && Room < 3 ? State.Rest : State.Won; if (Mode == State.Won) Cue("victory"); return; }
         if (finds > 0) { finds--; Arm(); return; }
+        if (gift) { gift = false; Present(); return; }
         if (rollExtra > 0) { rollExtra--; Deal(); return; }
         if (Board()) return;
         LevelUp();

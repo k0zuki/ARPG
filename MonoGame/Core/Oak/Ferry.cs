@@ -19,7 +19,7 @@ public sealed partial class Run
                 var links = Slots[i].Links; string old = links[j];
                 foreach (var l in B.Supports)
                 {
-                    if (l.Id == old) continue;
+                    if (l.Id == old || burned.Contains("link:" + l.Id)) continue;
                     links[j] = l.Id; bool ok = Legal(); links[j] = old;
                     if (ok) yield return (i, j, l);
                 }

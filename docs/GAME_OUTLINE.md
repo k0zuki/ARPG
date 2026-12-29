@@ -108,9 +108,9 @@ One forest near Skuodas, seven landmarks, two loops of paths. ◇ A mix of open 
 | | In one run | For ever |
 |---|---|---|
 | **Acorns** ◇ | Experience: a gift at each level | |
-| **Amber** | Separate from experience ✔ Pays for new offers ◇ | What is left pays for the grove ✔ |
+| **Amber** | Separate from experience ✔ Pays for new offers ◇ | What is left pays for the skill smithy ✔ |
 | **Weapons** | From big enemies, one of three ✔ | |
-| **The grove** | | A tree of lasting upgrades in the main menu, more like Path of Exile ✔ One connected web, where most steps always help ✔ Not tied to heroes or to single weapons, so that new ones can be added ✔ One tree for all heroes, 150 steps, six gates to begin at, 40 steps, three keystones ◇ |
+| **The grove** | | A tree of lasting upgrades in the main menu, more like Path of Exile ✔ One connected web, where most steps always help ✔ Not tied to heroes or to single weapons, so that new ones can be added ✔ 150 steps in six regions, keystones in pairs, some opened by felling a large enemy ✔ Lasting experience from every run pays for it ✔ 40 steps, two keystones and a third after a survived run ◇ |
 | **Patrons** | Perkūnas, Velnias, Žemyna or Giltinė: a gift with a price ◇ | |
 
 ## 9. Campaign
@@ -127,7 +127,7 @@ Pixel-style figures in the fight, realistic illustrations with a comic influence
 | Enemies | All ranks of four factions, few poses | The same |
 | Weapons, supports, effects | Complete for today's 12 weapons and 42 supports. Six new supports have no icons yet | Final look |
 | Maps | 1 forest | Other regions |
-| Sound | 42 sound effects and seven pieces of music chosen by the director. Temporary voices and ambience | Real singing, voices |
+| Sound | All sound effects and seven pieces of music chosen by the director. The weather and the singing are recordings | Real singing, voices |
 
 ## 11. Next to other games
 

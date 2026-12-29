@@ -759,7 +759,7 @@
    "region": "Graves",
    "kind": "keystone",
    "name": "Open Graves",
-   "effect": "Whoever dies cursed sends out a pulse of half the damage, once for each use of the weapon. **Price:** curses stack only twice.",
+   "effect": "Whoever dies cursed sends out a pulse of 50 spirit damage, once for each use of the weapon. **Price:** curses stack only twice.",
    "need": "curse",
    "old": "54"
   },

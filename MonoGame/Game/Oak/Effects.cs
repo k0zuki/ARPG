@@ -50,14 +50,17 @@ public sealed partial class CrossingGame
     }
 
     // Warnings near the hero whose aim is already fixed. The hero's own effects, the finds and covering soldiers give way to these.
-    readonly List<(Soldier e, int left)> threats = [];
+    // Since counts the ticks in which the blow has been about to land. It is zero or less before that.
+    readonly List<(Soldier e, int since)> threats = [];
+    // The last ticks before a blow in which soldiers and flames in its way fade.
+    const int Imminent = 36;
     void Threats(Run s, Soldier[] visible)
     {
         threats.Clear();
         foreach (var e in visible)
         {
             int left = e.Wind - s.Tick;
-            if (left > 0 && SignalOf(e) is { } key && left <= Span(e, key) && Beside(e, s.P) < 2) threats.Add((e, left));
+            if (left > 0 && SignalOf(e) is { } key && Span(e, key) is var span && left <= span && Beside(e, s.P) < 2) threats.Add((e, Math.Min(span, Imminent) - left + 1));
         }
     }
     // How far a place is from the ground this blow will strike, in tiles. Zero or less is inside.
@@ -72,17 +75,23 @@ public sealed partial class CrossingGame
         float past = Dist(p, e.P) - Skuodas.Run.Reach(k);
         return Vec.Dot(Unit(p - e.P), e.Face) >= MathF.Cos(Skuodas.Run.Arc(k)) ? past : Math.Max(past, 1);
     }
-    float Quiet(Vec at, float radius = 0)
+    float Quiet(Vec at, float radius = 0, float least = .45f)
     {
         float near = 9; foreach (var (e, _) in threats) near = Math.Min(near, Beside(e, at) - radius);
-        return near <= .3f ? .45f : near >= 1.3f ? 1 : .45f + .55f * (near - .3f);
+        return near <= .3f ? least : near >= 1.3f ? 1 : least + (1 - least) * (near - .3f);
     }
-    // How much of a standing or walking soldier's lower half gives way, because a blow is about to land where he stands.
+    // How much of a soldier's lower half and of the flames on him gives way, because another's blow is about to land there.
+    // His legs cover the ground up to a tile behind his feet, so that counts too.
     float Yield(Run s, Soldier e)
     {
-        if (e.D.Faction is not ("livonian" or "teutonic") || e.Boss || e.Bearer || e.Wind > s.Tick || e.Pray > 0 || e.Rush > s.Tick || e.Spent > s.Tick || e.Stunned > s.Tick || s.Tick - e.Released < 18) return 0;
+        if (e.D.Faction is not ("livonian" or "teutonic") || e.Boss || e.Bearer || e.Pray > 0 || e.Rush > s.Tick || e.Spent > s.Tick) return 0;
         float most = 0;
-        foreach (var (t, left) in threats) if (left <= 24 && Beside(t, e.P) < .2f) most = Math.Max(most, Math.Min(1, (25 - left) / 8f));
+        foreach (var (t, since) in threats)
+        {
+            if (t == e || since <= 0) continue;
+            float near = Math.Min(Beside(t, e.P), Math.Min(Beside(t, e.P - new Vec(0, .5f)), Beside(t, e.P - new Vec(0, 1))));
+            if (near < .45f) most = Math.Max(most, Math.Min(1, since / 6f));
+        }
         return most;
     }
 
@@ -122,7 +131,7 @@ public sealed partial class CrossingGame
                 else { Ring(at, r, Ice, width: 2); Ring(at, r * (1 - Math.Min(1, age / 66f)), Paper, width: 2); }
                 continue;
             }
-            float fade = Math.Clamp(Math.Min(age / 8f, (a.Until - s.Tick) / 16f), 0, 1) * Calm(a, Quiet(a.P, a.Radius));
+            float fade = Math.Clamp(Math.Min(age / 8f, (a.Until - s.Tick) / 16f), 0, 1) * Calm(a, Quiet(a.P, a.Radius, .3f));
             if (Drawn(a.Kind)) Cycle(a.Kind, at, s.Tick + (int)(a.P.X * 7), z: r / (a.Kind == "coals" ? 64 : 96), alpha: fade);
             else { ArtFx(a.Kind, at, age / (float)(a.Until - a.Start), 0, 2 * a.Radius / 3, .86f); Ring(at, r, (a.Kind == "wet" ? Ice : Gold) * .44f, 1, 42, width: 2); }
         }

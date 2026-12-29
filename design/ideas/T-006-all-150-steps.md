@@ -1,5 +1,5 @@
 # T-006 · All 150 steps of the lasting tree
-STATUS: APPROVED on 29 December 2026 (109). Nothing here is programmed. Next: the [order of work](T-006/order.md)
+STATUS: APPROVED on 29 December 2026 (109). Parts 1 and 2 are programmed and checked. Nobody has played them. See the [order of work](T-006/order.md)
 
 The director said yes to three things on 29 December 2026: the shape that ChatGPT drew, lasting experience as payment, and a dash that grows (104 to 106). This is the full list that has to exist before anything is programmed. **[Try it on the map](T-006/tree.html):** download the page, open it and plan a build.
 
@@ -189,7 +189,7 @@ Its call can bring: Omens, Evil Eye. Six road steps.
 | ◆ **One for Each: curse and spirit** | Gain two levels while you carry a weapon that curses and a different one that does spirit damage, such as a song. Then, once, a weapon level from a marshal counts for both. Shares its one use in a run with the other steps of this name. | The pair it names |
 | *On the road* | | |
 | ➜ **Left Behind** | Ordinary soldiers within 4 tiles go for the place you left, for 0.6 s. | Everything |
-| ★ **Open Graves** | Whoever dies cursed sends out a pulse of half the damage, once for each use of the weapon. **Price:** curses stack only twice. | A curse |
+| ★ **Open Graves** | Whoever dies cursed sends out a pulse of 50 spirit damage, once for each use of the weapon. **Price:** curses stack only twice. | A curse |
 | 🔒 **The Last Candle** | You do 25% more damage and your dash is ready 1 s sooner. **Price:** half your maximum health. *Opens when you fell the Wraith.* | Everything |
 
 ### The six crossings

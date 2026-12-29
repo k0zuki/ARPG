@@ -74,10 +74,10 @@ public sealed partial class CrossingGame
         if (d.Bloody && age < 15 && Drawn("spray-blood")) Once("spray-blood", q - new Vec(0, 36), age / 15f, d.Away, 1, alpha: quiet);
     }
     // What a living enemy suffers from, on his body. One in a crowd, two on an elite: the signs beside the bar tell the rest.
-    void Suffering(Run s, Soldier e, Vec q, bool left)
+    void Suffering(Run s, Soldier e, Vec q, bool left, float yield)
     {
         if (e.D.Faction is not ("livonian" or "teutonic")) return;
-        int room = e.Elite || e.Boss ? 2 : 1; float quiet = Quiet(e.P); var spot = figures.Foes.GetValueOrDefault(e.D.Id);
+        int room = e.Elite || e.Boss ? 2 : 1; float quiet = Math.Min(Quiet(e.P), 1 - .8f * yield); var spot = figures.Foes.GetValueOrDefault(e.D.Id);
         void On(string key, bool when, int[]? figure = null, int[]? effect = null)
         {
             if (!when || room == 0 || !Drawn(key)) return;

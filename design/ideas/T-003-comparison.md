@@ -1,5 +1,5 @@
 # T-003 · Both AIs played playtest 07: the comparison
-STATUS: READY. **The director chooses**
+STATUS: DECIDED on 28 December 2026: `1A 2A 3A 4A 5A`, decisions 91 to 95
 
 Written by Claude on 28 December 2026 from [Claude's findings](T-003-claude-findings.md) and [ChatGPT's findings](T-003-chatgpt-findings.md). Both played every hero once on seed 7002 with the same helper. ChatGPT had also played ten runs on [seed 7001](T-003-chatgpt-findings-7001.md) with the first, faulty helper. They are counted only where it says so.
 

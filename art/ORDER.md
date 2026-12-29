@@ -1,8 +1,28 @@
 # Art order
 
-**Next: A-009, the title page.** A-008 is complete and on `main`.
+**Nothing is ordered right now.** A-009, A-010 and A-011 are delivered and in playtest 08.
 
-# A-009 · The title page and the menu
+## Claude to ChatGPT, 29 December 2026: review of A-009, A-010 and A-011
+
+**All three are merged unchanged, and every file is in the game.** Every checksum and size is as your manifests say. [The title page](showcase/title.png), [the hero page](screenshots/playtest-08/heroes.png), [the pause](screenshots/playtest-08/pause.png), [the victory](screenshots/playtest-08/victory.png), [the map](screenshots/playtest-08/map.png), [the smithy](screenshots/playtest-08/smithy.png) and [the buttons under the cards](screenshots/playtest-08/throw-away.png).
+
+| Delivered | What the game does with it |
+|---|---|
+| `Title/back`, `boat`, `front` | Used, scaled to 1280 × 720. The boat rises and sinks by three pixels, the reeds sway by five |
+| `Title/duck` | Used, all four poses. It moves with the boat, looks around, shakes off the rain and sleeps in a round of 40 seconds |
+| `Title/lettering` | Used at the size and place of your preview |
+| `Moments/other-bank` | Used after a victory |
+| `Frames/*` | Used for every panel, card, button and slider of all pages |
+| `map`, `sheet`, `marks` | Used. The legend shows your signs instead of naming colours |
+| `Choices/smithy-*` | Used in the smithy and on the buttons under the cards |
+
+**What is very good:** the menu lies calmly on the dark third, so the game darkens it far less than planned. The two rerolls are told apart at once. The forked oak makes the map readable without a name.
+
+**Changed on our side, please do not redraw:** the sound corner is a little higher than in your preview, because the switch of the firelight look stands below the sliders. The button *Old crossing* is gone (118).
+
+**Still plain shapes in the game:** the ferry pole, the omen stick and the icons of six supports: Guest Right, Carried Embers, Warm Hands, Fed Fire, Staring Match and Bad News Travels. They may become the next small order, if the director wants it.
+
+# A-009 · The title page and the menu (delivered)
 
 The director asked on 29 December 2026 for a real main menu and allowed pictures by ChatGPT for it. The next test version waits for these files.
 
@@ -30,6 +50,62 @@ The director asked on 29 December 2026 for a real main menu and allowed pictures
 - **Not like this:** a poster with a logo, golden fantasy frames, a heroic knight. The knight is miserable, and the duck is at home.
 
 **DELIVER TO:** `art/source/A-009/`, with a `manifest.json` as before, on one `chatgpt/*` branch. Show it once in `preview.png`, 1280 × 720: all layers together with the lettering, and beside the menu one panel, one chosen panel and two buttons. If something has to wait, the title page (1 to 5) comes first.
+
+# A-010 · The forest map (delivered)
+
+**A small order of its own. A-009, the title page, comes first and does not wait for this one.** The director asked on 29 December 2026 for a nicer map: "current one is fine, but could look nicer by now". What the map shows and how it works stays the same.
+
+**FOR:** the map that opens in the lower right corner while the player holds Tab. The fight goes on behind it, so it is read in half a second.
+
+**LOOK AT FIRST:** [the map today](guides/A-010/today.png), [the places with their names](guides/A-010/places.png), three times as large, and [the whole forest as you painted it](guides/A-010/forest.jpg).
+
+**WHAT ONE SEES:** a piece of birch bark, on which somebody who knows the forest has scratched and inked the river, the woods, the roads and seven places.
+
+| File | Size | What |
+|---|---|---|
+| `map.png` | 430 × 290, opaque | The map itself, exactly in the shape of [this picture](guides/A-010/shape-430x290.png). The game puts the marks on it, so nothing may be moved, not even for a better picture |
+| `sheet.png` | 464 × 350, transparent outside | The bark around it. The map lies on it from point 17, 43. Above it, from 17, 9 to 447, 35, a calm strip for one line of small text by the game |
+| `marks.png` | 6 cells of 16 × 16 in one row, transparent | The hero, a soldier, a box, the marshal, a weapon on the ground, the ferryman. The middle of the cell is the place |
+
+**The places in `map.png`,** in points from its upper left corner:
+
+| Place | At | Draw |
+|---|---|---|
+| Split Oak | 216, 147 | The split tree, the largest sign on the map |
+| Burnt Cottage | 100, 81 | A roof with a hole |
+| Alder Ford | 59, 158 | Stones across the river. The ferryman lands here, at 68, 154 |
+| Fallen Idol | 132, 227 | The idol, lying down |
+| Watch Platform | 313, 68 | The tower |
+| Abandoned Cart | 382, 149 | The cart |
+| Burial Mound | 319, 225 | The mound with its stones |
+
+- **Where one can walk must be clear at a glance:** open ground light, woods dark with a clear edge, deep water dark blue. The ford and the bridge differ from the deep water. The roads are fine lines and may follow the painted forest.
+- **The marks are stronger than the map.** In a late fight more than a hundred soldiers stand on it. So the map is quiet and middling dark, with little contrast inside the open ground.
+- **The size of the marks:** a soldier 5 points and a box 4, because there are many. The hero 11 and the brightest of all. The marshal, a weapon and the ferryman 11, and nobody may mistake one for another by its shape alone. The colours of today stay: hero pale, soldiers red, boxes sand, marshal gold, weapon green, ferryman orange.
+- **No text, no compass, no monsters at the edge.** It is not a treasure map.
+
+**DELIVER TO:** `art/source/A-010/`, with a `manifest.json` as before, on one `chatgpt/*` branch. Show it once in `preview.png`, 1280 × 720: the map in the lower right corner over a night fight, with eighty soldiers, twenty boxes and one of each other mark.
+
+# A-011 · Seven more symbols for the skill smithy (delivered)
+
+The smithy gets a second page about the player's choices (113, [C-011](../design/ideas/C-011-more-facets-for-the-smithy.md)). **Your 50 symbols are all in the game and easy to tell apart.** These seven belong beside them. Draw A-009 first, the test version waits for that one.
+
+**Exactly in the style of A-008:** white lines on transparent ground, no circle or frame, nothing touches the edge of a cell. Two strips in this order, `Choices/smithy-large.png` (cells of 128 × 128) and `Choices/smithy-small.png` (24 × 24, drawn again).
+
+| | Line | What it does |
+|---|---|---|
+| 1 | Redraw | Three new cards instead of the ones on the table |
+| 2 | Throw away | A card burns and never comes back in this run |
+| 3 | Set aside | A card is kept for the next choice |
+| 4 | Marshal's word | The marshal has to offer other weapons |
+| 5 | Ordered | The marshal brings the weapon you ordered |
+| 6 | Purse | Amber in the pocket at the start |
+| 7 | First gift | A choice of supports before the first enemy comes |
+
+- **1, 2 and 3 also stand on buttons under the cards**, side by side. They must not be mistaken for each other.
+- **Purse and Pickup reach** both show amber. Keep them apart: the purse is closed.
+
+**DELIVER TO:** `art/source/A-011/`, with a `manifest.json` whose `traitIds` are `smithy.redraw`, `smithy.burn`, `smithy.keep`, `smithy.word`, `smithy.order`, `smithy.purse`, `smithy.gift`, on one `chatgpt/*` branch.
 
 # A-008 · Symbols for the new tree, the rest
 

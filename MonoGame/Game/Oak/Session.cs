@@ -12,37 +12,71 @@ public sealed partial class CrossingGame
 {
     sealed class Memory
     {
-        // Amber waits to be spent in the grove. Points are the steps paid for, learned or given back.
+        // Amber pays for the skill smithy. Xp is the lasting experience of all runs, and it alone says how many points the tree has (decision 105).
         public int Amber { get; set; }
-        public int Points { get; set; }
+        public int Xp { get; set; }
+        // The levels bought in the skill smithy, by the names of its lines. Lines without a level are missing.
+        public Dictionary<string, int> Smithy { get; set; } = [];
+        // The weapon the marshal is asked to bring, if that line has a level.
+        public string Ordered { get; set; } = B.Skills[0].Id;
         // One tree for all heroes: the gate it begins at, and its learned steps.
         public string Gate { get; set; } = Grove.Gates[0];
         public HashSet<string> Learned { get; set; } = [];
+        // What each learned road step gives, and what the next ones will give.
+        public Dictionary<string, string> Roads { get; set; } = [];
+        public string Road { get; set; } = Grove.Choices[0];
+        // The large enemies felled once, by their names in the data, and whether a run of fifteen minutes was survived. Both count for good.
+        public HashSet<string> Deeds { get; set; } = [];
+        public bool Survived { get; set; }
+        // Whether the save of an older version has been brought over, or there was none.
+        public bool Carried { get; set; }
         // The mastery of each hero, in the order of the hero list. New heroes go to the end of that list.
         public int[] Spec { get; set; } = Enumerable.Repeat(-1, B.Heroes.Length).ToArray();
         public int Patron { get; set; }
     }
-    // Version 1 held the old grove. It is read once for its points and never changed, so the older build still works.
+    // What the saves of older versions still tell. Points were steps paid for, in version 1 with levels and in version 2 with amber.
+    sealed class Earlier
+    {
+        public int Amber { get; set; }
+        public int Points { get; set; }
+        public int[] Spec { get; set; } = [];
+        public int Patron { get; set; }
+    }
+    // Versions 1 and 2 held older trees. They are read once and never changed, so the older builds still work.
     static string SaveFile(int version) => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "VelnioNesti", $"oak-v{version}.json");
-    readonly string profile = SaveFile(2);
+    readonly string profile = SaveFile(3);
     Memory memory = new();
     bool pact; int vow;
-    bool classic, oakLoaded, grove, examples, overview, pausedOak, inspect, flashes = true, recorded;
+    bool classic, oakLoaded, grove, examples, overview, pausedOak, inspect, flashes = true, recorded, parting;
     int span; // 0 the long fight, 1 the road, 2 the short fight
-    int pick, example, roll, swap, seed, pointerX, pointerY, hoverX, hoverY, earned;
+    int pick, example, roll, swap, seed, pointerX, pointerY, hoverX, hoverY;
+    // What this run has already brought home: amber, lasting experience and new points.
+    int earned, grown, ripe;
     string warning = "", step = Grove.Gates[0];
     Run? oak;
     Fighter Chosen => B.Heroes[pick];
     Example Demo => Plan.Builds[example];
     Fighter Displayed => examples ? B.Heroes.Single(h => h.Id == Demo.Hero) : Chosen;
     static Rectangle HeroCard(int j) => new(52 + j * 119, 498, 106, 100);
+    // The hero page: what the hero takes along, how long the run is, and the ways out.
+    static readonly Rectangle PactCard = new(52, 388, 250, 96), MasteryPick = new(312, 388, 440, 96), StartButton = new(850, 626, 378, 62);
+    static readonly Rectangle TitleButton = new(1048, 38, 192, 45), GroveButton = new(1048, 91, 192, 45), SmithyButton = new(1048, 144, 192, 45), TrialsButton = new(1048, 197, 192, 45);
+    static readonly (string Name, string Length)[] Spans = [("Split Oak", "15 min"), ("Four fights", "16 min"), ("Short fight", "4 min")];
+    static Rectangle SpanCard(int j) => new(52 + j * 184, 638, 176, 48);
+    // The pause: its three buttons, and the place of a support under its weapon.
+    static readonly Rectangle ResumeButton = new(61, 628, 250, 56), RetryButton = new(323, 628, 190, 56), LeaveButton = new(525, 628, 240, 56);
+    static Rectangle LinkRow(int slot, int i) => new(66 + slot * 293, 238 + i * 39, 268, 34);
     static Rectangle ChoiceCard(int j) => new(73 + j * 385, 216, 364, 352);
-    // After a fight the same seed and a new one are two equal buttons, 0 and 1. A defeat has a picture on the left, and the text moves aside.
-    bool Lamented(Run s) => s.Mode == State.Lost && Sheet("Moments/same-bank") != null;
-    int EndCentre(Run s) => Lamented(s) ? 935 : 640;
-    Rectangle EndButton(Run s, int j) => new(EndCentre(s) - 296 + j * 302, 546, 290, 59);
-    static readonly Rectangle MasteryCard = new(850, 446, 378, 94), PatronCard = new(850, 550, 378, 126);
-    static int StepSize(Step n) => n.Kind switch { "Small" => 6, "Notable" => 10, "Crossing" => 9, "Keystone" => 15, _ => 13 };
+    // After a fight the same seed and a new one are two equal buttons, 0 and 1. Below them 2 leads to the heroes and 3 to the title page.
+    // An end has a picture on the left, and the text moves aside.
+    Texture2D? Ending(Run s) => s.Mode == State.Lost ? Sheet("Moments/same-bank") : s.Mode == State.Won ? Sheet("Moments/other-bank") : null;
+    int EndCentre(Run s) => Ending(s) != null ? 935 : 640;
+    Rectangle EndButton(Run s, int j) => new(EndCentre(s) - 296 + j % 2 * 302, j < 2 ? 546 : 616, 290, j < 2 ? 59 : 42);
+    static readonly Rectangle MasteryCard = new(850, 446, 378, 102), PatronCard = new(850, 558, 378, 118);
+    // The three things a road step can give, in the panel of the grove.
+    static Rectangle RoadCard(int j) => new(874 + j * 111, 262, 105, 42);
+    int Points => Grove.Earned(memory.Xp);
+    Merits Merit => new(Points, memory.Deeds, memory.Survived);
     static Rectangle VowCard(int j) => new(82, 142 + j * 93, 470, 82);
     void Save()
     {
@@ -50,36 +84,71 @@ public sealed partial class CrossingGame
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(profile)!);
+            // A save that could not be read is put aside first and never replaced. It may hold everything the player has earned.
+            if (unread && File.Exists(profile)) File.Move(profile, Path.ChangeExtension(profile, $"unread-{DateTime.UtcNow:yyyyMMdd-HHmmss}.json"));
+            unread = false;
             string tmp = profile + ".new"; File.WriteAllText(tmp, JsonSerializer.Serialize(memory)); File.Move(tmp, profile, true);
         }
         catch (Exception) { warning = "Local save unavailable. Progress lasts until exit."; }
+    }
+    // True while the save on the disk is one that this start could not read.
+    bool unread;
+    // Another program may hold the file for a moment, so a failed read is tried again for half a second.
+    static string Patiently(string file)
+    {
+        for (int left = 5; ; left--)
+            try { return File.ReadAllText(file); }
+            catch (IOException) when (left > 0) { System.Threading.Thread.Sleep(100); }
     }
     void Recall()
     {
         if (capture != null || args.Contains("--oak-check")) return;
         try
         {
-            bool old = !File.Exists(profile); string file = old ? SaveFile(1) : profile;
-            if (!File.Exists(file)) return;
-            var m = JsonSerializer.Deserialize<Memory>(File.ReadAllText(file))!;
-            if (m.Learned == null || m.Spec == null || m.Spec.Any(k => k < -1 || k > 2) || m.Patron is < 0 or > 4 || m.Points < 0 || m.Amber < 0) throw new InvalidDataException();
-            m.Points = Math.Min(m.Points, Grove.Web.Points);
-            // Heroes added since the last save begin without a mastery.
-            m.Spec = [.. m.Spec, .. Enumerable.Repeat(-1, Math.Max(0, B.Heroes.Length - m.Spec.Length))];
-            if (!Grove.Gates.Contains(m.Gate)) m.Gate = Grove.Gates[0];
-            // The steps of the old grove stay paid for and are free to place again. So does a tree that no longer fits the web.
-            bool lost = !Grove.Valid(m.Gate, m.Learned, m.Points);
-            if (lost) m.Learned.Clear();
-            memory = m;
-            if (old && m.Points > 0 || lost) warning = "The grove has changed. Your steps stay paid for and are free to place again.";
+            if (File.Exists(profile))
+            {
+                var m = JsonSerializer.Deserialize<Memory>(Patiently(profile))!;
+                if (m.Learned == null || m.Roads == null || m.Deeds == null || m.Smithy == null || m.Spec == null || m.Spec.Any(k => k < -1 || k > 2) || m.Patron is < 0 or > 4 || m.Xp < 0 || m.Amber < 0) throw new InvalidDataException();
+                m.Spec = Trained(m.Spec);
+                if (!Grove.Choices.Contains(m.Road)) m.Road = Grove.Choices[0];
+                if (!Arts.ContainsKey(m.Ordered ?? "")) m.Ordered = B.Skills[0].Id;
+                if (!Grove.Gates.Contains(m.Gate)) m.Gate = Grove.Gates[0];
+                memory = m;
+            }
         }
-        catch (Exception) { warning = "Could not read the grove save. Started with an empty grove."; }
+        catch (Exception) { unread = true; warning = "Could not read the grove save. The old file is kept. Started with an empty grove."; }
+        // After a failed read this waits for the next start, so that nothing touches the unread file now.
+        if (!memory.Carried && !unread) CarryOver();
+        // If the tree has changed since, nothing is lost: all points are free to place again.
+        if (Grove.Valid(memory.Gate, memory.Learned, Merit)) return;
+        memory.Learned.Clear(); memory.Roads.Clear(); warning = "The grove has changed. All your points are free to place again.";
+    }
+    // Heroes added since the last save begin without a mastery.
+    static int[] Trained(int[] spec) => [.. spec, .. Enumerable.Repeat(-1, Math.Max(0, B.Heroes.Length - spec.Length))];
+    // Once, from the newest older save: every step that was paid for becomes a free point, and the amber paid for it comes back for the smithy.
+    // Points from version 1 cannot be told apart from bought ones in version 2, so they are paid back too. If the file cannot be read, the next start tries again.
+    void CarryOver()
+    {
+        int version = File.Exists(SaveFile(2)) ? 2 : File.Exists(SaveFile(1)) ? 1 : 0;
+        if (version == 0) { memory.Carried = true; return; }
+        try
+        {
+            var old = JsonSerializer.Deserialize<Earlier>(Patiently(SaveFile(version)))!;
+            if (old.Points < 0 || old.Amber < 0) throw new InvalidDataException();
+            int points = Math.Min(old.Points, Grove.Web.Points), amber = old.Amber + (version == 2 ? Grove.Refund(points) : 0);
+            memory.Xp += Grove.Total(points); memory.Amber += amber; memory.Carried = true;
+            if (memory.Spec.All(k => k < 0) && old.Spec != null && old.Spec.All(k => k is >= -1 and <= 2)) memory.Spec = Trained(old.Spec);
+            if (memory.Patron == 0 && old.Patron is > 0 and <= 4) memory.Patron = old.Patron;
+            if (points > 0) warning = FormattableString.Invariant($"A new grove. Your {points} steps are free points now, and you hold {memory.Amber:N0} amber for the smithy.");
+            Save();
+        }
+        catch (Exception) { warning = "Could not read the older grove save. It is kept, and the next start tries again."; }
     }
     void StartOak(bool repeat = false)
     {
         if (!repeat) seed = Random.Shared.Next(1, 9999999);
-        oak = new(pick, seed, span == 1, memory.Learned, memory.Spec[pick], Plan.Blessings[memory.Patron].Id, examples ? Demo : null, span == 0);
-        roll = swap = earned = 0; recorded = pausedOak = overview = inspect = false;
+        oak = new(pick, seed, span == 1, memory.Learned, memory.Spec[pick], Plan.Blessings[memory.Patron].Id, examples ? Demo : null, span == 0, memory.Roads, Smithy.Body(memory.Smithy), memory.Ordered);
+        hand = roll = swap = earned = grown = ripe = 0; recorded = pausedOak = overview = inspect = parting = title = false;
         audio.Stop(); if (!muted) audio.Cue("begin");
         Jump();
     }
@@ -90,7 +159,8 @@ public sealed partial class CrossingGame
         if (recorded || s.Mode is not (State.Lost or State.Won)) return;
         recorded = true; if (capture == null) fell = clock;
         if (s.Showcase) return;
-        BankAmber();
+        if (s.Mode == State.Won && (s.Long || s.Route)) memory.Survived = true;
+        Bank();
         if (capture != null || args.Contains("--oak-check")) return;
         try
         {
@@ -107,6 +177,8 @@ public sealed partial class CrossingGame
                 s.Kills,
                 s.Amber,
                 s.Collected,
+                s.Gathered,
+                s.Felled,
                 s.Broken,
                 s.Leached,
                 s.TrainingRanks,
@@ -122,6 +194,7 @@ public sealed partial class CrossingGame
                 s.God,
                 s.Mastery,
                 s.Nodes,
+                memory.Smithy,
                 s.History,
                 slots = s.Slots.Select(x => new { x.Id, x.Level, x.Links, x.Raised })
             };
@@ -130,18 +203,33 @@ public sealed partial class CrossingGame
         }
         catch (Exception) { warning = "Could not save this run."; }
     }
-    // What is left of the amber comes home from every run, also from a lost or abandoned one.
-    void BankAmber()
+    // The experience of every acorn and what is left of the amber come home from every run, also from a lost or abandoned one.
+    void Bank()
     {
         if (oak == null || oak.Showcase) return;
-        int n = Math.Max(0, oak.Amber - earned);
-        earned += n; memory.Amber += n; if (n > 0) Save();
+        int amber = Math.Max(0, oak.Amber - oak.Purse - earned), xp = Math.Max(0, oak.Gathered - grown), had = Points;
+        earned += amber; memory.Amber += amber; grown += xp; memory.Xp += xp; ripe += Points - had;
+        if (amber + xp > 0 || oak.Mode == State.Won) Save();
     }
-    // Pay for the whole road to a step, or give one step back if nothing hangs on it. What was paid for once can be placed again for free. An empty tree may begin at any gate.
+    // A large enemy that falls for the first time breaks the lock of its keystone at once, whatever becomes of the run.
+    void Unlock(Run s)
+    {
+        if (s.Showcase) return;
+        foreach (string foe in s.Felled)
+            if (memory.Deeds.Add(foe)) { s.Notify("A lock in the grove breaks   /   " + Grove.Locks[foe].Name); Save(); }
+    }
+    // What a road step gives. It can be changed at any time, for nothing. Roads learned later begin with the last choice.
+    void ChooseRoad(int j)
+    {
+        if (Grove.Steps[step].Kind != "Road" || j < 0 || j >= Grove.Choices.Length) return;
+        memory.Road = Grove.Choices[j]; if (memory.Learned.Contains(step)) memory.Roads[step] = memory.Road;
+        Save();
+    }
+    // Learn the whole road to a step, or give one step back if nothing hangs on it. Its point is free again. An empty tree may begin at any gate.
     void ToggleStep()
     {
         var n = Grove.Steps[step]; var list = memory.Learned;
-        if (n.Kind == "Start")
+        if (n.Kind == "Gate")
         {
             if (list.Count > 0) return;
             memory.Gate = step;
@@ -149,13 +237,14 @@ public sealed partial class CrossingGame
         else if (list.Remove(step))
         {
             if (!Grove.Connected(memory.Gate, list)) { list.Add(step); return; }
+            memory.Roads.Remove(step);
         }
         else
         {
             var road = Grove.Road(memory.Gate, list, step);
-            int wanted = list.Count + road.Count, cost = Grove.Cost(memory.Points, wanted);
-            if (road.Count == 0 || wanted > Grove.Web.Points || cost > memory.Amber || n.Kind == "Keystone" && Grove.Keystones(list) >= Grove.Web.Keystones) return;
-            memory.Amber -= cost; memory.Points = Math.Max(memory.Points, wanted); list.UnionWith(road);
+            if (road.Count == 0 || Grove.Against(memory.Gate, list, step, Merit) != "") return;
+            list.UnionWith(road);
+            foreach (string k in road) if (Grove.Steps[k].Kind == "Road") memory.Roads[k] = memory.Road;
         }
         Save();
     }
@@ -177,6 +266,7 @@ public sealed partial class CrossingGame
     void StepOak(Vec move, bool dash)
     {
         var s = oak!; bool saved = s.RescueUsed; s.Advance(move, dash);
+        Unlock(s);
         if (s.RescueUsed && !saved) { rescued = s.Tick; rescueLeft = !s.Left; }
         var target = Vec.Clamp(s.P * 16 - new Vec(320, 199), Vec.Zero, new Vec(Map.Width * 16 - 640, Map.Height * 16 - 360));
         camera = Vec.Lerp(camera, target, .2f); AmbientStep(s);
@@ -216,9 +306,10 @@ public sealed partial class CrossingGame
         bool At(Rectangle r) => click && r.Contains(pointerX, pointerY);
         oldKeys = k; oldPad = pad; oldMouse = m; clock++;
         if (!active) { if (oak?.Mode == State.Fight) pausedOak = true; audio.Stop(); return; }
-        if (Tap(Keys.F11)) { wasFull = !wasFull; display.IsFullScreen = wasFull; display.ApplyChanges(); }
+        if (Tap(Keys.F11)) { wasFull = !wasFull; display.IsFullScreen = wasFull; display.ApplyChanges(); KeepSettings(); }
         if (Tap(Keys.M)) { muted = !muted; if (muted) audio.Stop(); }
-        if (Tap(Keys.F)) flashes = !flashes;
+        if (Tap(Keys.F)) { flashes = !flashes; KeepSettings(); }
+        if (Tap(Keys.L)) SwitchLook();
         IsMouseVisible = oak == null || pausedOak || oak.Mode != State.Fight;
         if (oak == null)
         {
@@ -252,41 +343,51 @@ public sealed partial class CrossingGame
                 }
                 return;
             }
-            if (Tap(Keys.G) || Btn(Buttons.X) || At(grove ? PatronCard : new(1048, 129, 195, 53)))
+            if (smithy) { SmithyInput(Tap, Btn, At, ok, back || tab, vert, delta, digit); return; }
+            if (title && !grove)
+            {
+                if (!SoundInput(m.LeftButton == ButtonState.Pressed, click)) TitleInput(vert, delta, ok, back, click, Tap);
+                return;
+            }
+            if (Tap(Keys.G) || Btn(Buttons.X) || (grove || !examples) && At(grove ? PatronCard : PactCard))
             { examples = false; pact = true; vow = memory.Patron; return; }
             if (grove)
             {
-                if (back || tab || Tap(Keys.T) || At(new(1050, 38, 190, 49))) { grove = false; return; }
+                if (back || tab || Tap(Keys.T) || At(LeaveGrove)) { grove = false; return; }
+                if (Tap(Keys.Q) || Tap(Keys.E) || Btn(Buttons.LeftShoulder) || At(ToSmithy)) { smithy = true; return; }
                 MoveStep(delta, vert);
                 bool moved = pointerX != hoverX || pointerY != hoverY; hoverX = pointerX; hoverY = pointerY;
                 if ((moved || click) && StepUnder() is { } under) { step = under.Id; ok |= click; }
                 if (ok) ToggleStep();
-                if (Tap(Keys.X)) { memory.Learned.Clear(); Save(); }
-                if (memory.Points > 0)
+                for (int j = 0; j < Grove.Choices.Length; j++) if (digit == j || At(RoadCard(j))) ChooseRoad(j);
+                if (Btn(Buttons.RightShoulder)) ChooseRoad((Array.IndexOf(Grove.Choices, memory.Roads.GetValueOrDefault(step, memory.Road)) + 1) % Grove.Choices.Length);
+                if (Tap(Keys.X)) { memory.Learned.Clear(); memory.Roads.Clear(); Save(); }
+                if (Points > 0)
                 {
                     if (Tap(Keys.H) || At(MasteryCard)) { memory.Spec[pick] = (memory.Spec[pick] + 2) % 4 - 1; Save(); }
                 }
                 return;
             }
-            if (back && examples) { examples = false; return; }
-            if (back || Tap(Keys.Q)) { Exit(); return; }
-            if (Tap(Keys.C) || At(new(1048, 23, 195, 43))) { classic = true; return; }
-            if (Tap(Keys.J) || At(new(1048, 76, 195, 43))) { journal = true; return; }
-            if (Tap(Keys.T) || At(new(51, 623, 231, 53))) { grove = true; examples = false; step = memory.Gate; return; }
-            if (Tap(Keys.B) || At(new(291, 623, 219, 53))) examples = !examples;
-            if (tab || At(new(520, 623, 309, 53))) span = Cycle(span + 1, 3);
+            if (back || At(TitleButton)) { title = true; examples = false; entry = 0; return; }
+            if (Tap(Keys.J)) { journal = true; return; }
+            if (Tap(Keys.T) || At(GroveButton)) { grove = true; examples = false; step = memory.Gate; return; }
+            if (Tap(Keys.E) || At(SmithyButton)) { grove = smithy = true; examples = false; step = memory.Gate; return; }
+            if (Tap(Keys.B) || At(TrialsButton)) examples = !examples;
+            if (tab) span = Cycle(span + 1, 3);
+            for (int j = 0; j < 3; j++) if (At(SpanCard(j))) span = j;
+            if (!examples && Points > 0 && (Tap(Keys.H) || Btn(Buttons.RightShoulder) || At(MasteryPick))) { memory.Spec[pick] = (memory.Spec[pick] + 2) % 4 - 1; Save(); }
             if (examples) example = Cycle(example + delta, 8); else pick = digit >= 0 ? digit : Cycle(pick + delta, 10);
             for (int j = 0; j < (examples ? 8 : 10); j++) if (At(HeroCard(j))) { if (examples) example = j; else pick = j; }
-            if (ok || Tap(Keys.Space) || At(new(850, 619, 378, 62))) StartOak();
+            if (ok || Tap(Keys.Space) || At(StartButton)) StartOak();
             return;
         }
         var s = oak;
         if (s.Mode == State.Draft)
         {
             int count = s.Options.Count; roll = Cycle(roll + delta, count);
-            for (int j = 0; j < count; j++) if (digit == j || At(ChoiceCard(j))) { roll = j; ok = true; }
-            if (Tap(Keys.R) || At(new(493, 578, 294, 49))) { s.Reroll(); roll = 0; }
-            else if (ok) { s.Choose(roll); roll = 0; if (!muted) audio.Cue("choose"); }
+            for (int j = 0; j < count; j++) if (digit == j || At(ChoiceCard(j))) { roll = j; ok = !Handed(s, j); }
+            if (ChoiceInput(s, Tap, Btn, At, back)) { }
+            else if (ok && !Handed(s, roll)) { s.Choose(roll); roll = 0; if (!muted) audio.Cue("choose"); }
             return;
         }
         if (s.Mode != State.Fight)
@@ -294,26 +395,30 @@ public sealed partial class CrossingGame
             // While the hero falls, any key brings the result at once. Only trying again needs no result.
             if (Falling(s) && !Tap(Keys.R) && !Btn(Buttons.X)) { if (ok || back || tab || click) fell = -1000; return; }
             if (s.Mode == State.Rest && (ok || click)) { s.Cross(); Jump(); return; }
-            if (back || tab) { BankAmber(); oak = null; return; }
+            if (back || tab || s.Mode != State.Rest && (At(EndButton(s, 2)) || At(EndButton(s, 3)))) { title = back || At(EndButton(s, 3)); entry = 0; examples &= !title; Bank(); oak = null; return; }
             if (Tap(Keys.R) || Btn(Buttons.X) || At(EndButton(s, 0))) StartOak(true);
             else if (ok || At(EndButton(s, 1))) StartOak();
             return;
         }
         if (pausedOak)
         {
-            if (tab) { BankAmber(); oak = null; pausedOak = false; return; }
-            if (Tap(Keys.R)) { BankAmber(); StartOak(true); return; }
+            if (SoundInput(m.LeftButton == ButtonState.Pressed, click)) return;
+            // Ending a run takes two presses. Anything else in between takes the first one back.
+            if (tab || At(LeaveButton) || parting && ok) { if (parting) { Bank(); oak = null; pausedOak = false; } parting = !parting; return; }
+            if (Tap(Keys.R) || At(RetryButton)) { Bank(); StartOak(true); return; }
+            if (parting && (back || click)) { parting = false; return; }
             var links = AllLinks();
             if (links.Length > 0)
             {
                 swap = Cycle(swap + vert + delta, links.Length);
+                for (int j = 0; j < links.Length; j++) if (At(LinkRow(links[j].slot, links[j].index))) swap = j;
                 var a = links[swap];
                 if (digit >= 0 && digit < s.Slots.Count) s.MoveLink(a.slot, a.index, digit, true);
             }
-            if (back || ok || Tap(Keys.P) || Btn(Buttons.Start) || click) pausedOak = false;
+            if (back || ok || Tap(Keys.P) || Btn(Buttons.Start) || At(ResumeButton)) pausedOak = parting = false;
             return;
         }
-        if (back || Tap(Keys.P) || Btn(Buttons.Start)) { pausedOak = true; audio.Stop(); swap = 0; return; }
+        if (back || Tap(Keys.P) || Btn(Buttons.Start)) { pausedOak = true; parting = false; audio.Stop(); swap = 0; return; }
         if (Tap(Keys.E)) s.Eat();
         overview = k.IsKeyDown(Keys.Tab) || pad.IsButtonDown(Buttons.Y);
         inspect = k.IsKeyDown(Keys.V);

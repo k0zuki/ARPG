@@ -39,6 +39,8 @@
   "spirit-strike": {"takes": 2, "volume": 0.322, "gap": 0.12},
   "crossbow": {"takes": 2, "volume": 0.24, "gap": 0.06},
   "ferry-bell": {"takes": 1, "volume": 0.239, "gap": 2},
+  "bolt": {"takes": 3, "volume": 0.061, "gap": 0.06},
+  "crack": {"takes": 2, "volume": 0.225, "gap": 0.06},
   "begin": {"takes": 1, "volume": 0.33, "gap": 1},
   "victory": {"takes": 1, "volume": 0.263, "gap": 1},
   "defeat": {"takes": 1, "volume": 0.568, "gap": 1}

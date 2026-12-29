@@ -759,7 +759,7 @@
       "needs": [],
       "gives": [],
       "effect": "Gain 40% hit damage when paid.",
-      "cost": "Spend 3% maximum HP on cast. At or below cost skip both cost and bonus.",
+      "cost": "Spend 3% maximum HP on cast. It never takes you below a third of your health, and gives no bonus there.",
       "group": "",
       "family": "Debt"
     },
@@ -1160,25 +1160,8 @@
           ]
         }
       ],
-      "nodes": [
-        "forge-2",
-        "62",
-        "forge-5",
-        "63",
-        "forge-6",
-        "10",
-        "11",
-        "12",
-        "13",
-        "forge-8",
-        "15",
-        "16",
-        "17",
-        "forge-10",
-        "14",
-        "forge-11",
-        "18"
-      ]
+      "rules": ["10", "11", "12", "13", "15", "16", "17", "14", "18"],
+      "stats": {"power": 4, "speed": 14, "armour": 6}
     },
     {
       "name": "A spoonful of thunder",
@@ -1211,28 +1194,8 @@
           ]
         }
       ],
-      "nodes": [
-        "storm-2",
-        "66",
-        "storm-5",
-        "67",
-        "storm-6",
-        "30",
-        "31",
-        "32",
-        "33",
-        "storm-8",
-        "35",
-        "36",
-        "37",
-        "39",
-        "storm-10",
-        "34",
-        "storm-11",
-        "38",
-        "40",
-        "41"
-      ]
+      "rules": ["30", "31", "32", "33", "35", "36", "37", "39", "34", "38", "40", "41"],
+      "stats": {"power": 8, "health": 8, "dash": 1.1, "speed": 2}
     },
     {
       "name": "A very heavy lullaby",
@@ -1264,30 +1227,8 @@
           ]
         }
       ],
-      "nodes": [
-        "song-2",
-        "60",
-        "song-5",
-        "61",
-        "song-6",
-        "00",
-        "song-8",
-        "05",
-        "06",
-        "07",
-        "09",
-        "song-11",
-        "08",
-        "forge-5",
-        "63",
-        "10",
-        "11",
-        "12",
-        "13",
-        "forge-7",
-        "forge-10",
-        "14"
-      ]
+      "rules": ["00", "05", "06", "07", "09", "08", "10", "11", "12", "13", "14"],
+      "stats": {"area": 20, "walk": 1, "speed": 8, "health": 3, "armour": 2, "power": 4}
     },
     {
       "name": "Beekeeping in a thunderstorm",
@@ -1320,33 +1261,8 @@
           ]
         }
       ],
-      "nodes": [
-        "river-2",
-        "64",
-        "river-5",
-        "65",
-        "river-6",
-        "20",
-        "river-8",
-        "25",
-        "26",
-        "27",
-        "29",
-        "river-11",
-        "28",
-        "66",
-        "storm-5",
-        "67",
-        "storm-6",
-        "30",
-        "31",
-        "storm-8",
-        "35",
-        "36",
-        "37",
-        "storm-11",
-        "38"
-      ]
+      "rules": ["20", "25", "26", "27", "29", "28", "30", "31", "35", "36", "37", "38"],
+      "stats": {"health": 14, "walk": 11, "dash": 1.2, "armour": 2, "power": 6}
     },
     {
       "name": "Mass for the very small",
@@ -1379,37 +1295,8 @@
           ]
         }
       ],
-      "nodes": [
-        "song-12",
-        "song-13",
-        "forge-5",
-        "63",
-        "forge-12",
-        "10",
-        "11",
-        "12",
-        "13",
-        "forge-7",
-        "hive-2",
-        "68",
-        "hive-5",
-        "69",
-        "hive-12",
-        "hive-13",
-        "hive-6",
-        "40",
-        "hive-8",
-        "45",
-        "46",
-        "47",
-        "49",
-        "hive-11",
-        "48",
-        "graves-12",
-        "graves-13",
-        "50",
-        "51"
-      ]
+      "rules": ["10", "11", "12", "13", "40", "45", "46", "47", "49", "48", "50", "51"],
+      "stats": {"reach": 2.9, "speed": 12, "armour": 2, "area": 2, "power": 4, "ward": 2, "health": 6}
     },
     {
       "name": "The unpaid ferryman",
@@ -1442,28 +1329,8 @@
           ]
         }
       ],
-      "nodes": [
-        "forge-2",
-        "62",
-        "forge-6",
-        "10",
-        "11",
-        "12",
-        "13",
-        "forge-8",
-        "15",
-        "16",
-        "19",
-        "river-5",
-        "65",
-        "20",
-        "21",
-        "22",
-        "23",
-        "river-7",
-        "river-10",
-        "24"
-      ]
+      "rules": ["10", "11", "12", "13", "15", "16", "19", "20", "21", "23", "24"],
+      "stats": {"power": 2, "speed": 8, "armour": 2, "health": 6, "walk": 5, "push": 1, "area": 2}
     },
     {
       "name": "A choir of farm tools",
@@ -1492,35 +1359,8 @@
           "links": []
         }
       ],
-      "nodes": [
-        "song-2",
-        "60",
-        "song-5",
-        "61",
-        "song-6",
-        "00",
-        "01",
-        "02",
-        "03",
-        "song-8",
-        "05",
-        "06",
-        "09",
-        "song-10",
-        "04",
-        "62",
-        "forge-5",
-        "63",
-        "forge-6",
-        "10",
-        "11",
-        "forge-8",
-        "15",
-        "16",
-        "17",
-        "forge-11",
-        "18"
-      ]
+      "rules": ["00", "01", "02", "03", "05", "06", "09", "04", "10", "11", "15", "16", "17", "18"],
+      "stats": {"area": 22, "walk": 1, "speed": 16, "armour": 6}
     },
     {
       "name": "The parish apiary",
@@ -1552,35 +1392,8 @@
           ]
         }
       ],
-      "nodes": [
-        "hive-2",
-        "68",
-        "hive-5",
-        "69",
-        "hive-6",
-        "40",
-        "41",
-        "42",
-        "43",
-        "hive-8",
-        "45",
-        "46",
-        "49",
-        "hive-10",
-        "44",
-        "70",
-        "graves-5",
-        "71",
-        "graves-6",
-        "50",
-        "51",
-        "graves-8",
-        "55",
-        "56",
-        "57",
-        "graves-11",
-        "58"
-      ]
+      "rules": ["40", "41", "42", "43", "45", "46", "49", "44", "50", "51", "55", "56", "57", "58"],
+      "stats": {"reach": 2.3, "ward": 2, "speed": 2, "power": 2, "leech": 2, "health": 6, "area": 2, "armour": 2}
     }
   ]
 }

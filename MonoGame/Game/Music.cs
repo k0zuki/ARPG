@@ -14,6 +14,8 @@ sealed class Music : IDisposable
     readonly Score? score;
     readonly Dictionary<string, Song> songs = new();
     readonly Dictionary<string, int> turn = new(); // Where each scene is in its list. A new day continues with the next piece.
+    // The slider of the player, 0 to 1. It lies over every loudness of the table.
+    public float Gain = 1;
     string scene = "", current = "";
     float fade, share = 1, wait;
     // The piece that is playing now, for its credit on the title screen.
@@ -55,7 +57,7 @@ sealed class Music : IDisposable
             if (current == "") return;
             float goal = hushed ? score.Hushed : paused ? score.Paused : choosing ? score.Choosing : 1;
             share += (goal - share) * .04f;
-            MediaPlayer.Volume = Math.Clamp(score.Volume * score.Pieces[current].Volume * Math.Max(0, fade) * share, 0, 1);
+            MediaPlayer.Volume = Math.Clamp(score.Volume * score.Pieces[current].Volume * Math.Max(0, fade) * share * Gain, 0, 1);
         }
         catch (Exception ex) { songs.Clear(); current = ""; Console.Error.WriteLine("Music stopped: " + ex.Message); }
     }

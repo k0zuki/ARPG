@@ -1,0 +1,105 @@
+{
+  "order": "A-011",
+  "subject": "Skill smithy · Choices",
+  "status": "PROPOSED",
+  "base": "8865a7b988d2dddad120616d0b4ea7256c598b84",
+  "orderCommit": "c9b681c013cec7722ba45c8fcbc6804f67fb604d",
+  "screen": [1280, 720],
+  "layout": "Straight-alpha 8-bit RGBA PNG. White ink on transparent ground. Each strip has seven static symbols, read from column zero at the left. Cell anchors are measured from the top left. Item paths are relative to this manifest. The order and decision 113 are at orderCommit.",
+  "references": [
+    "art/ORDER.md",
+    "docs/DECISIONS.md",
+    "design/ideas/C-011-more-facets-for-the-smithy.md",
+    "art/source/A-008/Sample/smithy-large.png",
+    "art/source/A-008/Sample/smithy-small.png",
+    "art/source/A-008/Rest/smithy-large.png",
+    "art/source/A-008/Rest/smithy-small.png"
+  ],
+  "traitIds": ["smithy.redraw", "smithy.burn", "smithy.keep", "smithy.word", "smithy.order", "smithy.purse", "smithy.gift"],
+  "columnNames": ["Redraw", "Throw away", "Set aside", "Marshal’s word", "Ordered", "Purse", "First gift"],
+  "handoff": [
+    "Use the 24 px cells at whole pixel positions on the page and buttons. Filter each 128 px cell down to 64 px for the detail view. The game adds the colour and frame.",
+    "Use columns 0, 1 and 2 under the three cards for Redraw, Throw away and Set aside. Column 3 is the redraw for the marshal’s weapon offer."
+  ],
+  "symbols": [
+    {
+      "column": 0,
+      "traitId": "smithy.redraw",
+      "notes": "Three cards fan out beneath a returning arrow."
+    },
+    {
+      "column": 1,
+      "traitId": "smithy.burn",
+      "notes": "The top of a tilted card goes up in flames. One corner and part of the suit survive."
+    },
+    {
+      "column": 2,
+      "traitId": "smithy.keep",
+      "notes": "A single upright card marked with a swallowtail bookmark."
+    },
+    {
+      "column": 3,
+      "traitId": "smithy.word",
+      "notes": "A hammer and a spear trade places under the same arrow as Redraw."
+    },
+    {
+      "column": 4,
+      "traitId": "smithy.order",
+      "notes": "One selected sword and a bold check beside its guard."
+    },
+    {
+      "column": 5,
+      "traitId": "smithy.purse",
+      "notes": "Amber sewn into the front of a gathered pouch. The neck is tied shut."
+    },
+    {
+      "column": 6,
+      "traitId": "smithy.gift",
+      "notes": "Three support stones rise from an open gift box."
+    }
+  ],
+  "items": [
+    {
+      "file": "Choices/smithy-large.png",
+      "subject": "Skill smithy · Choices",
+      "view": "Detail at 64 px",
+      "status": "PROPOSED",
+      "opaque": false,
+      "size": [896, 128],
+      "cell": [128, 128],
+      "anchor": [64, 64],
+      "columns": 7,
+      "rows": 1,
+      "columnNames": ["Redraw", "Throw away", "Set aside", "Marshal’s word", "Ordered", "Purse", "First gift"],
+      "traitIds": ["smithy.redraw", "smithy.burn", "smithy.keep", "smithy.word", "smithy.order", "smithy.purse", "smithy.gift"],
+      "frames": 7,
+      "framesPerRow": 7,
+      "loop": false,
+      "method": "Original line art drawn in code at 128 px with individual paths, white strokes and antialiased edges.",
+      "prompt": null,
+      "notes": "The two rerolls share an arrow. The marked card has a swallowtail ribbon. The pouch is cinched around the amber.",
+      "sha256": "7fb40886382c335b03a43bea137125d2266bedee4473a7130a41e43769a39f2e"
+    },
+    {
+      "file": "Choices/smithy-small.png",
+      "subject": "Skill smithy · Choices",
+      "view": "List and choice buttons at 24 px",
+      "status": "PROPOSED",
+      "opaque": false,
+      "size": [168, 24],
+      "cell": [24, 24],
+      "anchor": [12, 12],
+      "columns": 7,
+      "rows": 1,
+      "columnNames": ["Redraw", "Throw away", "Set aside", "Marshal’s word", "Ordered", "Purse", "First gift"],
+      "traitIds": ["smithy.redraw", "smithy.burn", "smithy.keep", "smithy.word", "smithy.order", "smithy.purse", "smithy.gift"],
+      "frames": 7,
+      "framesPerRow": 7,
+      "loop": false,
+      "method": "Redrawn in code on a 24 px grid using wider strokes in proportion to the cell, simplified forms and solid accents.",
+      "prompt": null,
+      "notes": "Check the two rerolls in context. The hammer and spear replace the fan of cards. The purse stays closed beside the open hand of Pickup reach.",
+      "sha256": "08ded804e0e86b1be964ae14efdd7e62dd207f44930971d9c1ed857cfa523cc0"
+    }
+  ]
+}

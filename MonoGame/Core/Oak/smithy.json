@@ -1,0 +1,28 @@
+{
+  "pages": ["The body", "Your choices"],
+  "prices": [100, 250, 600, 1500, 4000],
+  "lines": [
+    {"id": "health", "name": "Health", "text": "+{0} maximum health", "step": 6},
+    {"id": "armour", "name": "Armour", "text": "+{0} armour", "step": 2},
+    {"id": "ward", "name": "Protection", "text": "Every blow does {0}% less damage", "step": 1},
+    {"id": "walk", "name": "Walking speed", "text": "+{0}% walking speed", "step": 1},
+    {"id": "dash", "name": "Dash recovery", "text": "The dash is ready {0} s sooner", "step": 0.1},
+    {"id": "reach", "name": "Pickup reach", "text": "+{0} tiles of pickup reach", "step": 0.3},
+    {"id": "sap", "name": "Lifesteal", "text": "+{0}% lifesteal", "step": 0.1},
+    {"id": "wisdom", "name": "Experience", "text": "+{0}% experience in a run", "step": 2},
+    {"id": "redraw", "name": "Redraw", "text": "{0} more free redraws in a run", "one": "One more free redraw in a run", "step": 1, "page": 1, "prices": [300, 1200, 4000],
+      "about": "Three new cards instead of the ones on the table."},
+    {"id": "burn", "name": "Throw away", "text": "{0} cards in a run", "one": "One card in a run", "step": 1, "page": 1, "prices": [300, 1200, 4000],
+      "about": "The card never comes back in this run, and another takes its place."},
+    {"id": "keep", "name": "Set aside", "text": "{0} cards in a run", "one": "One card in a run", "step": 1, "page": 1, "prices": [300, 1200, 4000],
+      "about": "Take one card now and keep another. It is one of the three at your next choice."},
+    {"id": "word", "name": "Marshal’s word", "text": "{0} redraws of what he leaves", "one": "One redraw of what he leaves", "step": 1, "page": 1, "prices": [300, 1200, 4000],
+      "about": "Three other weapons or levels, as far as there are others."},
+    {"id": "order", "name": "Ordered", "text": "He brings it on visit {0} at the latest", "one": "He brings it on his first visit", "from": 4, "step": -1, "page": 1, "prices": [300, 1200, 4000],
+      "about": "The marshal offers the weapon you order until you hold it."},
+    {"id": "purse", "name": "Purse", "text": "{0} amber at the start of a run", "step": 10, "page": 1, "prices": [100, 300, 1000],
+      "about": "What you do not spend of it stays in the forest."},
+    {"id": "gift", "name": "First gift", "text": "You begin with a choice of three supports", "step": 1, "page": 1, "prices": [4000],
+      "about": "They all fit the weapon you start with."}
+  ]
+}

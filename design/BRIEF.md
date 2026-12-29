@@ -1,39 +1,34 @@
 # The director's page
 
-*Updated 28 December 2026. One page, always current.*
+*Updated 29 December 2026. One page, always current.*
 
-**Playtest 07 is ready.** It has passed the rule checks and the input checks. No person has played it yet. Windows: open `playtest/win-x64/VelnioNesti.exe`. Claude and ChatGPT each played one run with every hero.
+**Playtest 08 is ready, with everything new in it** (118). It passed the rule checks and the input checks. No person has played it yet, and it was not run on Windows here. Open `playtest/win-x64/VelnioNesti.exe`. Your progress from 07 comes along: every step you paid for becomes a free point.
 
 ## What is new
 
 | | What | Decision |
 |---|---|---|
-| **Night spirits** | A footman who looks back almost stops, for 4.5 seconds | 86 |
-| **Boxes** | Trees and huts cover them | 80 |
-| **Night and weather** | Almost everything takes on their colours. Boxes most, soldiers less, acorns, amber and the hero least. Warnings stay bright | 81 |
-| **Marshal** | No sword on his back | 82 |
-| **Blows** | [Eight directions](../art/screenshots/playtest-07/blows-and-fire.png) instead of two, for all ten heroes and all four melee weapons. The hero already turns while raising the weapon | 90 |
-| **Holy fire** | Burns in the middle too. It fades when a blow is about to land in it, so that the thorns stay visible. Puddles fade the same way | |
-| **Bow and rake** | New arrows that leave from the height of the bow. Velnias' rake is a drawing now | |
-| **Waves** | In the 15-minute fight soldiers come in waves every 30 seconds, 18% more each minute ([timeline](../docs/GAME_DESIGN.md#the-long-fight--proposed)) | 83 |
-| **Harder stages** | [At 4:00, 7:00, 10:00 and 13:00, each with a commander and its name on the screen](../art/screenshots/playtest-07/harder-stage.png) | 84 |
-| **Spirits** | Five small bosses instead of about 65 spirits. Each leaves a choice of three gifts | 85 |
-| **Music** | Quieter in the fight | 79 |
-| **Marshal's attack** | He runs at you for about half a second instead of jumping there | 87 |
-| **Weapon levels** | Weapons rise to level 5 in a run. A marshal brings [a new weapon or a level](../art/screenshots/playtest-07/weapon-level.png), also when all four places are full ([table](../docs/GAME_DESIGN.md#the-levels-of-a-weapon--proposed)) | 88 |
-| **Support levels** | A support you carry can come again and rises to level 3. What it gives grows, its price does not ([table](../docs/GAME_DESIGN.md#the-levels-of-a-support--proposed)) | 89 |
+| **Main menu** | [A title page](../art/showcase/title.png) by ChatGPT, sliders for music and effects, new pages for [heroes](../art/screenshots/playtest-08/heroes.png), [pause](../art/screenshots/playtest-08/pause.png) and [victory](../art/screenshots/playtest-08/victory.png) | 114 |
+| **Firelight look** | Firelight 36%, linen 28% over the forest: [on](../art/screenshots/playtest-08/look-on.png), [off](../art/screenshots/playtest-08/look-off.png). The switch is below the sliders, or press L | 115 |
+| **The sacred grove** | [150 steps](../art/showcase/sacred-grove.png), paid with the experience of every run. 98 of them work, the others say so | 99 to 112 |
+| **Skill smithy** | Amber left after a run [trains the body](../art/screenshots/playtest-08/smithy.png) and gives [more say in your choices](../art/screenshots/playtest-08/throw-away.png). All of it can be taken back | 105, 113 |
+| **Map** | [Drawn on birch bark](../art/screenshots/playtest-08/map.png) by ChatGPT | |
+| **Sounds** | The last eight early sounds are replaced by those you picked | 117 |
+| **Warnings** | Legs and flames of soldiers fade more clearly where a blow is about to land | 91 |
+| **Sutartinė, Wake Drum** | Whoever they just stopped cannot be stopped by them again until two seconds after he is free | 92 |
+| **Blood Price** | Never takes you below a third of health, and gives no bonus there | 93 |
+| **Night spirits** | Half as much health again, same blows | 94 |
+| **Words** | *Darnumas* and *Tyla* show an example in your weapon's numbers. The defeat screen lists the last four blows | 95 |
+
+All numbers are Claude's guesses.
 
 ## Questions for you
 
-**Five small decisions from the test by both AIs**, with reasons, in the [comparison](ideas/T-003-comparison.md). One line is enough, such as `1B 2A 3A 4B 5A`.
+**Look at in playtest 08:** do the soldiers and the warnings stay clear under the firelight look, and does the game run smoothly with it? Does the first point of the tree come soon enough (after 50 experience), and is amber worth saving? Do the smithy and the tree together make you too strong?
 
-1. **Warnings in a crowd:** A fade legs and flames over them, B also hide small health bars near the hero, C leave it. Claude: B. ChatGPT: A.
-2. **Sutartinė and Wake Drum:** A nobody can be stopped twice in a row, B leave them. Claude: A. ChatGPT warns against conclusions from these runs.
-3. ***Blood Price*:** A takes nothing below a third of health, B leave it. Claude: A.
-4. **Night spirits:** A more health, B leave them. Claude: A. ChatGPT found them frightening at times.
-5. **Words:** A examples on *Darnumas* and *Tyla* and the last hits on the defeat screen, B leave it. Both: A.
+**Listen for:** is the singing still pleasant after 15 minutes? Do you hear the drawn bow before a shot?
 
-**The lasting tree:** you approved [all 150 steps](ideas/T-006-all-150-steps.md) and the [order of work](ideas/T-006/order.md) (109, 110). Claude programs part 1, apart from playtest 08. ChatGPT has an [order for one sample](../art/ORDER.md) of the symbols, which you will see first.
+**After that:** the first joined weapon, the Mead Barrel, may be programmed once you have played this version and say so (107).
 
 **Which letters?** [Four side by side](../art/screenshots/playtest-06/letters.png). **A, Grenze**, is in the game: a book letter with a trace of the monks' script. **B, Alegreya**, is calmer and the easiest to read when small. **C, Texturina**, is lighter and more ornate. Claude recommends A.
 
@@ -45,20 +40,18 @@
 
 **Guesses to judge in play:** the ferryman's toll and that he chooses the two supports he would take, the strength of the shield wall, and all numbers of the six supports.
 
-**Look at in playtest 07:** does a hammer blow straight up look like a blow? Are the last two minutes too hard? Do levels and gifts make a late build too strong? Are boxes easy enough to find at night?
-
-**Listen for:** do the warnings come through the music, and does it tire you?
+**Still open from playtest 07:** does a hammer blow straight up look like a blow? Are the last two minutes too hard? Do levels and gifts make a late build too strong? Are boxes easy enough to find at night?
 
 **Still open from playtest 05:** are the first three minutes fair for Vingaudas, Krivis and Ragana? Whatever art you accept in the game becomes final.
 
 | Area | Where we are | Waiting for |
 |---|---|---|
-| **Game** | Playtest 07 is the newest build | You: play it |
+| **Game** | Playtest 08 is the newest build | You: play it |
 | **Plan** | [Four stages and an ordered list](../docs/PLAN.md). The campaign comes last | Nobody |
 | **Outline** | [Version 0.2](../docs/GAME_OUTLINE.md) | You: approve it chapter by chapter, when you like |
 | **ChatGPT** | Its instructions are ready. It has no scheduled task for this game yet | You: [set it up once](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) |
 | **Manager** | Reports every second Monday | Nobody |
-| **Art** | All of ChatGPT's art is in the game as drafts. Still plain shapes: the ferry pole, the omen stick and six icons. A-006, blows in eight directions, is [delivered](../art/ORDER.md) and in playtest 07 | You: judge it in the game |
-| **Code** | [First review by ChatGPT](../reviews/code/2026-12-28.md): mostly sound, eight findings. Seven are corrected for playtest 08, not built or tested | The same yes as playtest 08 |
+| **Art** | All of ChatGPT's art is in the game as drafts. Still plain shapes: the ferry pole, the omen stick and six icons of supports. Nothing is ordered right now | You: judge it in the game |
+| **Code** | [First review by ChatGPT](../reviews/code/2026-12-28.md): eight findings, six are corrected in playtest 08. The tree, the smithy and the menu have not been reviewed yet | A yes to a second review |
 
 **Biggest risk now:** the largest crowds. Late in a run there can be about twice as many enemies as before. Whether that stays readable and smooth can only be seen on your computer.

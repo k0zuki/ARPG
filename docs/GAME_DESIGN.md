@@ -21,7 +21,7 @@ Pick a character, inspect their starter and optional mastery, choose a patron or
 | PROPOSED | Split Oak, 15 minutes | One hero, starter weapon, optional profile choices. The first choice in the menu | Alive after 900 s. One unbroken fight is APPROVED (41), its schedule is not. | Zero HP without a rescue ends the run. No rest, no healing between phases, no added weapon power. |
 | PROPOSED | Split Oak, 4 minutes | One hero, starter weapon, optional profile choices | Alive after 240 s. Killing the standard bearer is optional. | Zero HP without a rescue ends the run. |
 | PROPOSED | Four fights | Oak, ford, western road, platform | Four 240 s fights. Rest between fights restores 30% maximum HP. Each cleared fight adds 12% of base weapon power. | Dying before the fourth timer ends loses the attempt. Loose drops and active effects clear at transitions. |
-| PROPOSED | Build trials | Eight prebuilt combinations, B at selection | Use the selected survival duration. Prebuilt gear is retained. | No amber for the grove. The marshal does not add weapons. |
+| PROPOSED | Build trials | Eight prebuilt combinations, B at selection | Use the selected survival duration. Prebuilt gear is retained. | No amber and no lasting experience. The marshal does not add weapons. |
 | PROPOSED | The Last Crossing | C at selection, separate legacy rules and four test loadouts | Hold the ford for 90 s. | See the full [legacy rules](../MonoGame/CLASSIC.md). |
 | PROPOSED | Campaign | Branching world proposal | Final win condition and ending undecided. | Persistent and lost resources beyond the test are undecided. |
 
@@ -37,7 +37,7 @@ The active game uses 60 simulation steps per second. The controls below apply to
 | PROPOSED | Title | C | Open the original crossing. Tab from its loadout screen returns. |
 | PROPOSED | Title or grove | G or patron button | Inspect all five options. Arrows browse. Enter, 1–5 or click chooses. Escape cancels. |
 | PROPOSED | Title | T | Open the grove. |
-| PROPOSED | Grove | Mouse, arrows, Enter, X, H | Pointing at a step shows it and the road to it. Click or Enter learns the whole road, or gives a learned step back. In an empty tree it also chooses the gate. X clears the tree. H cycles mastery after the first point. |
+| PROPOSED | Grove | Mouse, arrows, Enter, 1–3, X, H | Pointing at a step shows it and the road to it. Click or Enter learns the whole road, or gives a learned step back. In an empty tree it also chooses the gate. 1–3 choose what a road step gives. X clears the tree. H cycles mastery after the first point. |
 | PROPOSED | Title | J | Inspect the field guide. Vertical changes faction, horizontal changes rank. Tab opens the arsenal. Horizontal selects the skill, vertical selects its support. |
 | PROPOSED | Combat | WASD, arrows, left stick | Move at normalised speed. Attacks acquire targets automatically. |
 | PROPOSED | Combat | Space | Break Away in facing direction. Five tiles over 12 ticks, normally available every 7 s, with 17 ticks of protection. Terrain stops the dash. |
@@ -82,7 +82,7 @@ Trial values come from [balance.json](../MonoGame/Core/Oak/balance.json), [Loot.
 
 ### Masteries · PROPOSED
 
-One choice per hero or none. The first step paid for in the grove opens mastery selection. The following descriptions preserve the planner’s terms. Implementation details and any discrepancies can be traced through the hero ID in the combat code.
+One choice per hero or none. The first point earned for the grove opens mastery selection. The following descriptions preserve the planner’s terms. Implementation details and any discrepancies can be traced through the hero ID in the combat code.
 
 | Status | Hero | Mastery ID | Mastery | Effect and tradeoff |
 |---|---|---|---|---|
@@ -326,7 +326,7 @@ A hero starts with their own weapon. Each further one takes a slot and needs a w
 
 A front can hit a given foe once. Two different primary voices arriving within 18 ticks score a crossing, or 21 ticks with Near Harmony. The crossing interrupts a normal enemy for half a second before talent and link changes. A boss takes stagger instead. The player’s motion determines the two centres. No rhythm input is required.
 
-The call uses full wave power, the answer 60% and returning or supporting fronts 50% of their own specified multiplier. Each front loses twelve percentage points per target after its first three, down to 20% from the tenth target on. That share also applies to the stagger of the drum, to the 50 damage of the seventh voice and to the bonus damage of a crossing (Darnumas and the crossing step of the tree). The stun of a crossing stays whole. Weaker waves are APPROVED (47), these numbers are not. They are in `trial.waves` of [balance.json](../MonoGame/Core/Oak/balance.json). The following song labels originate in the early scene design. The trial effects describe the current implementation.
+The call uses full wave power, the answer 60% and returning or supporting fronts 50% of their own specified multiplier. Each front loses twelve percentage points per target after its first three, down to 20% from the tenth target on. That share also applies to the stagger of the drum, to the 50 damage of the seventh voice and to the bonus damage of a crossing (Darnumas and the crossing step of the tree). The stun of a crossing stays whole, but whoever was just stopped by song or drum, by a crossing or by their stagger, cannot be stopped by them again until two seconds after he is free (`steady`). He still takes the damage. That is APPROVED (92), the two seconds are not. Bosses and spirits keep their own rule of 4 s. Weaker waves are APPROVED (47), these numbers are not. They are in `trial.waves` of [balance.json](../MonoGame/Core/Oak/balance.json). The following song labels originate in the early scene design. The trial effects describe the current implementation.
 
 | Status | Level | Voice | Trial behaviour |
 |---|---|---|---|
@@ -502,7 +502,7 @@ The list belongs to each weapon, and every offer names the weapon it is for (APP
 
 | Status | Support | ID | Fits | Requires | Grants | Exclusive group | Effect | Cost or tradeoff |
 |---|---|---|---|---|---|---|---|---|
-| PROPOSED | Blood Price | blood | melee, projectile, hex, zone | — | — | — | Gain 40% hit damage when paid. | Spend 3% maximum HP on cast. At or below cost skip both cost and bonus. |
+| PROPOSED | Blood Price | blood | melee, projectile, hex, zone | — | — | — | Gain 40% hit damage when paid. | Spend 3% maximum HP on cast. It never takes you below a third of your health, and gives no bonus there. |
 | PROPOSED | Serration | bleed | melee and sharp, projectile and sharp | physical | bleed | — | Apply bleed. A moving victim takes twice its normal bleed damage. | 15% less hit damage. |
 | PROPOSED | Black Honey | plague | hex, minion | — | poison | — | Apply two poison stacks per hit. At five stacks slow by 40%. | 20% less direct damage. |
 | PROPOSED | Last Word | wake | wave, hex, zone | +curse | — | — | On killing a cursed foe, deal a 70% spirit pulse around the corpse once per cast. | 10% less direct damage. |
@@ -629,8 +629,8 @@ Arrows spend bees. Hot wax bursts, poison spreads, and every third genuine poiso
 | PROPOSED | Rest | 30% maximum HP | End an intermediate road fight and continue. |
 | PROPOSED | Linen dressing | One reward choice for 15 HP | Conditional after the first room, once per fight, at up to 65% HP, eligible even levels 14–28. |
 | PROPOSED | Profile | All amber left at the end of a run | Also after a lost or abandoned run. Closing the game during a run loses it. Build trials bring none. |
-| PROPOSED | Grove | 50 + 12 × (steps already paid for)^1.5 amber, rounded to tens: 50, 60, 80, 110, 150 and so on. One tree for all heroes | Paying with amber is APPROVED (49), the prices are not. Up to 40 steps and three keystones. A step can be given back when nothing hangs on it. It stays paid for and can be placed elsewhere for free. Clearing the tree lets you begin at another gate. Points from older builds count as steps paid for. |
-| PROPOSED | Mastery | Requires one step paid for in the grove | Choose one of three per hero or none. No separate spend in the test. |
+| PROPOSED | Grove | Lasting experience, not amber: 65 × (number of the point)^1.68, rounded to 50. That is 50, 200, 400, 650 and so on. One tree for all heroes | Paying with lasting experience is APPROVED (105), the prices are not. Up to 40 steps and two keystones, with a third after a survived run. Amber left after a run pays for the skill smithy. |
+| PROPOSED | Mastery | Requires one point earned for the grove | Choose one of three per hero or none. No separate spend in the test. |
 | PROPOSED | Death | Run progression lost | A chosen rescue can intervene. Earned grove progress and profile choices persist locally. |
 
 ### Caches · PROPOSED
@@ -671,9 +671,9 @@ Extra experience and amber below one whole point are kept for the next find. A d
 
 ### Lifesteal · PROPOSED
 
-Every rank grants 0.5% of actual primary damage taken by the victim, irrespective of type. Mitigation and remaining HP matter. With one rank, 200 qualifying damage returns one HP. Two grove ranks and two run ranks can reach 2% before the shared rate limit. Direct primary hits, including stings, share the same pool. An altar grants credit only on its first primary hit per target per cast. Damage-over-time ticks, secondary effects, repeated altar damage and overkill grant no credit. Sickness reduces credit by 30%.
+Every rank grants 0.5% of actual primary damage taken by the victim, irrespective of type. Mitigation and remaining HP matter. With one rank, 200 qualifying damage returns one HP. Each level of the skill smithy adds 0.1%, so five are worth one rank. The lasting tree gives none, but some prepared builds bring ranks. Direct primary hits, including stings, share the same pool. An altar grants credit only on its first primary hit per target per cast. Damage-over-time ticks, secondary effects, repeated altar damage and overkill grant no credit. Sickness reduces credit by 30%.
 
-Fractions accumulate until a whole HP is available. The limit across the entire character is one HP every 40 simulation ticks with one rank, and two in any rolling 60 with more. In a crowd a single rank would otherwise come close to the whole limit. Hitting full HP, reaching the cap or starting the next room clears excess credit. Hits at full health or at the cap cannot bank a future heal. The pause screen displays the rate and total recovery. The type split remains **UNDECIDED**.
+Fractions accumulate until a whole HP is available. The limit across the entire character is one HP every 40 simulation ticks up to 0.5%, and two in any rolling 60 above it. In a crowd a single rank would otherwise come close to the whole limit. Hitting full HP, reaching the cap or starting the next room clears excess credit. Hits at full health or at the cap cannot bank a future heal. The pause screen displays the rate and total recovery. The type split remains **UNDECIDED**.
 
 ### Patron choice · PROPOSED
 
@@ -687,22 +687,77 @@ The current menu offers one bargain or no patron. The text below describes the t
 | PROPOSED | Žemyna | The first three successful crossing pairs per fight can root nearby foes for 2 s. | Eating the bread before spending a morsel restores 30% maximum HP once and forfeits roots. |
 | PROPOSED | Giltinė | Once per run, survive lethal damage at 1 HP and kill a nearby marked elite within 30 s to heal 40% of maximum. Immediate healing if none qualifies. | Missing the deadline ends the run. |
 
-### The connected grove · PROPOSED
+### The connected grove · APPROVED, numbers PROPOSED
 
-One web of 150 steps on one screen (decisions 44 to 46, [the plan and a picture](../design/ideas/C-003-one-connected-tree.md)). All heroes share one tree, and nothing in it depends on a hero. The player begins at one of six gates on the rim, one in each region. Another gate can be chosen while no step is learned. A step can be learned when it touches a learned step or the chosen gate. It can be given back when nothing else hangs on it. Choosing a distant step learns the shortest road to it.
+One web of 150 steps on one screen, in the shape that ChatGPT drew (104). All heroes share one tree, and nothing in it depends on a hero (45) or on one weapon (46). **Every step and its number stands in [T-006](../design/ideas/T-006-all-150-steps.md)** (approved, 109), and there is [a map to try](../design/ideas/T-006/tree.html). The game reads `tree.json`, which `Tools/tree.py` writes from the same list. This section describes parts 1 and 2 of the [order of work](../design/ideas/T-006/order.md). Both are programmed and checked. Nobody has played them.
 
-At most 40 steps and 3 keystones, paid for with amber (49). The tree is a long-term goal (50). The prices are `price`, `priceGrowth` and `pricePower` in `tree.json`.
+- **Regions:** River, Forge, Song, Graves, Hive and Storm, each with a gate on the rim. The player begins at one gate. Another can be chosen while no step is learned.
+- **Learning:** a step can be learned when it touches a learned step or the gate. Choosing a distant step learns the shortest road to it. A step can be given back when nothing else hangs on it, and its point is free again.
+- **Road steps** give 2% damage, attack speed or area. The player chooses on each, and may change it at any time.
+- **Keystones** stand in pairs, and only one of the two can be learned (97). One is open from the start. The other opens for good when its large enemy is felled for the first time, even if that run is lost (99, 102):
 
-| Status | Step | It costs | All steps so far | Good runs, estimated |
+| Status | Region | Open from the start | Locked | Opens when this enemy falls |
+|---|---|---|---|---|
+| PROPOSED | River | Inland Sea | Everyone Aboard | A Žaltys, the snake of the night |
+| PROPOSED | Forge | All Nails | Penny Mint | The Teutonic Grand Master |
+| PROPOSED | Song | Wrong Choir | On One Beat | A Vėlė, the shade of the night |
+| PROPOSED | Graves | Open Graves | The Last Candle | The Wraith |
+| PROPOSED | Hive | Every Man a Hive | The Wrong Rod | A Kaukas, the spirit of the house |
+| PROPOSED | Storm | Restless | Firm Footing | The Marshal of the Livonian Order |
+
+- **At most 40 steps and two keystones.** A third needs 25 earned points and a survived run: the 15-minute fight or all four fights of the road.
+- **98 of the 150 steps work.** The others can be learned, but say *Not in the game yet*. They come with part 3.
+- **Steps with a condition**, such as *First Blood*, add up when several apply to the same blow, and then strengthen it once. They count for direct hits of weapons, not for burning, poison or fragments. Their numbers are the `boons` in `tree.json`.
+- **The dash grows with six steps**, one in each region, and everything learned is always on (106).
+
+**Lasting experience pays for the tree (105).** Every acorn picked up in any run counts, also in a lost or abandoned one, but not in build trials. Bonuses to experience in a run do not count here. The next point costs 65 × (its number)^1.68, rounded to 50: `price`, `pricePower` and `priceStep` in `tree.json`. Points are never lost.
+
+| Status | Point | It costs | All points so far | Runs like the director's first full one, 6,870 XP |
 |---|---|---|---|---|
 | PROPOSED | 1 | 50 | 50 | Part of the first |
-| PROPOSED | 5 | 150 | 450 | 1 |
-| PROPOSED | 10 | 370 | 1,820 | 4 |
-| PROPOSED | 20 | 1,040 | 9,050 | 18 |
-| PROPOSED | 30 | 1,920 | 24,160 | 48 |
-| PROPOSED | 40 | 2,970 | 49,020 | 98 |
+| PROPOSED | 5 | 950 | 2,250 | Part of the first |
+| PROPOSED | 10 | 3,100 | 13,100 | 2 |
+| PROPOSED | 20 | 9,950 | 79,400 | 12 |
+| PROPOSED | 25 | 14,500 | 142,550 | 21 |
+| PROPOSED | 30 | 19,700 | 230,400 | 34 |
+| PROPOSED | 40 | 31,950 | 492,650 | 72 |
 
-**The first full run of the director** (playtest 04, Vaidilutė, seed 6473373): 15:00, level 25, 6,009 slain, 90 hits taken, 6,870 XP, 608 amber, 54 boxes, 771 HP by lifesteal. At 608 amber the whole tree, 49,020, takes about 81 such runs. In playtest 05 the marshal and the new boxes bring more, estimated at 70 and 65, so soldiers drop amber less often: every 25th instead of every 15th. By calculation that keeps a run like this one near 600, and at about 780 with all three ranks of Amber fisher, or 63 runs. The same experience ends at level 20 on the new curve. None of this is measured yet.
+By calculation only. Weaker first runs bring less, and later ones with a stronger hero bring more.
+
+**The change from the older tree:** each step paid for becomes a free point, up to 40. The amber paid for it comes back for the skill smithy (105). Mastery and patron stay. The older save files are never changed.
+
+### The skill smithy · payment APPROVED, numbers PROPOSED
+
+A second page beside the grove, opened with E. It trains the body of all heroes with the amber that is left after a run (105). It does not count in build trials. All the amber paid can be taken back at any time, for nothing (113). The numbers are in `smithy.json`. The first page trains the body:
+
+| Status | Line | Each level | All five |
+|---|---|---|---|
+| PROPOSED | Health | +6 | +30 |
+| PROPOSED | Armour | +2 | +10 |
+| PROPOSED | Protection from every blow | 1% | 5% |
+| PROPOSED | Walking speed | +1% | +5% |
+| PROPOSED | Dash recovery | 0.1 s sooner | 0.5 s sooner |
+| PROPOSED | Pickup reach | +0.3 tiles | +1.5 tiles |
+| PROPOSED | Lifesteal | +0.1% | +0.5% |
+| PROPOSED | Experience in a run | +2% | +10% |
+
+The five levels of a line cost 100, 250, 600, 1,500 and 4,000 amber. That is 6,450 for one line and 51,600 for everything, or about 85 runs like the director's first full one, by calculation only. The extra experience counts in the run, not for the points of the tree.
+
+**The second page, your choices** (113), gives more say in what is offered. It strengthens no blow. It is programmed but **not tested**.
+
+| Status | Line | Level 1 | 2 | 3 | Prices |
+|---|---|---|---|---|---|
+| PROPOSED | Redraw: free redraws in a run, besides the first one of each fight | 1 | 2 | 3 | 300, 1,200, 4,000 |
+| PROPOSED | Throw away: a card never comes back in this run, another takes its place | 1 | 2 | 3 | The same |
+| PROPOSED | Set aside: a card is one of the three at the next choice | 1 | 2 | 3 | The same |
+| PROPOSED | Marshal's word: redraw what he leaves | 1 | 2 | 3 | The same |
+| PROPOSED | Ordered: the marshal offers the chosen weapon until the hero holds it, beginning at the latest with his | 3rd visit | 2nd | 1st | The same |
+| PROPOSED | Purse: amber at the start. What is left of it does not come home | 10 | 20 | 30 | 100, 300, 1,000 |
+| PROPOSED | First gift: a choice of three supports before the first enemy comes | Yes | | | 4,000 |
+
+This page costs 32,900 amber in all, both pages 84,500.
+
+**The first full run of the director** (playtest 04, Vaidilutė, seed 6473373): 15:00, level 25, 6,009 slain, 90 hits taken, 6,870 XP, 608 amber, 54 boxes, 771 HP by lifesteal. In playtest 05 the marshal and the new boxes bring more amber, so soldiers drop it less often: every 25th instead of every 15th. By calculation that keeps a run like this one near 600.
 
 **Four recorded runs of the director** (playtest 04, no tree steps, no patron):
 
@@ -715,129 +770,7 @@ At most 40 steps and 3 keystones, paid for with amber (49). The tree is a long-t
 
 Vaidilutė let her enemies strike five times more rarely. Sutartinė, with confusion where rings cross, and the Wake Drum with its stagger hit whole crowds and stop them. Ragana struck one enemy at a time, and the crowd around her grew to 104. The first minutes of playtest 05 were therefore made milder, the later ones not.
 
-A good run is a full 15-minute fight that brings home about 500 amber. In the first check of the long fight a hero who could not be hurt killed 6,039 enemies and held 643 amber at the end. A real player brings home less, because of new offers and missed drops. If it turns out differently, the prices change with it, so that the whole tree stays near 100 good runs.
-
-98 steps always help. The other 52 need a certain weapon, support or effect, and the screen names it. The shortest road to a keystone never leads through such a step. A keystone in the region of the chosen gate is 6 steps away, the farthest 14.
-
-**Weapons added later fit in by themselves (46).** A step never asks for one weapon. It asks for a kind, which each weapon states in `rules.json`: *wave* sings or drums, *melee*, *impact*, *minion* sends out a swarm. Or it asks for what a weapon or support brings, such as *curse*, *mark*, *push*, *impale*, *burn*, *hearth* (a standing fire) or *puddle*. The examples below and in the game are taken from that data. A few steps depend on one support, such as Overcharge, and that support fits every weapon that meets its own needs.
-
-Masteries belong to a hero and patrons to a run. Both are chosen outside the tree. 6 gates: Gate of the Song (wide strikes and songs); Gate of the Forge (heavy blows and armour); Gate of the River (walking, water and shoving); Gate of the Storm (fast attacks and lightning); Gate of the Hive (health, swarms and fire); Gate of the Graves (protection, lifesteal and curses).
-
-#### Small steps · PROPOSED
-
-| Status | Effect | Song | Forge | River | Storm | Hive | Graves | All |
-|---|---|---|---|---|---|---|---|---|
-| PROPOSED | +2% damage for every weapon. | 2 | 5 | — | 4 | 2 | 3 | 16 |
-| PROPOSED | +3 maximum health. | 2 | 1 | 3 | 1 | 4 | 4 | 15 |
-| PROPOSED | +2% attack speed for every weapon. | 2 | 2 | — | 4 | 2 | — | 10 |
-| PROPOSED | +2% area radius and thrust width. | 5 | 1 | 2 | — | — | 1 | 9 |
-| PROPOSED | +2 armour. | — | 4 | 2 | — | — | 1 | 7 |
-| PROPOSED | +1% walking speed. | 1 | — | 4 | 1 | — | — | 6 |
-| PROPOSED | Take 1% less damage of every type. | — | — | — | — | 2 | 4 | 6 |
-| PROPOSED | +0.3 tiles of pickup reach. | 1 | — | — | 1 | 3 | — | 5 |
-| PROPOSED | Dash recovers 0.1 seconds sooner. | — | — | 2 | 2 | — | — | 4 |
-
-#### Song · PROPOSED
-
-| Status | ID | Name | Kind | Effect | Only works with |
-|---|---|---|---|---|---|
-| PROPOSED | 00 | First Breath | Notable | Your first wave in each fight reaches two tiles farther. | A singing or drumming weapon, such as Sutartinė or Wake Drum |
-| PROPOSED | 01 | Near Harmony | Notable | Crossing tolerance increases by 0.05 s. | A singing or drumming weapon, such as Sutartinė or Wake Drum |
-| PROPOSED | 02 | Second Row | Notable | Crossings mark one foe per pair. | A singing or drumming weapon, such as Sutartinė or Wake Drum |
-| PROPOSED | 03 | Hold Still | Notable | Stagger from crossings lasts 0.2 s longer. | A singing or drumming weapon, such as Sutartinė or Wake Drum |
-| PROPOSED | 04 | Wrong Choir | Keystone | While you carry a singing or drumming weapon, impact weapons accept wave supports and send a half-power answering pair every second cast. Impact hits then lose 30%. | A singing or drumming weapon, such as Sutartinė or Wake Drum, and an impact weapon, such as Hammer Blow or Boat Pole Sweep |
-| PROPOSED | 05 | Long Note | Notable | Returning fronts travel 20% faster. | Aidas |
-| PROPOSED | 06 | Flax Thread | Notable | Marks last 1 s longer. | Something that marks, such as Omens or Red Thread |
-| PROPOSED | 07 | Hard Refrain | Notable | First crossing per phrase adds 50 stagger. | A singing or drumming weapon, such as Sutartinė or Wake Drum |
-| PROPOSED | 08 | The Empty Chair | Keystone | The call starts at your previous answer. The answer stays with you. Crossings deal one extra hit, but the first pair starts at your feet. | A singing or drumming weapon, such as Sutartinė or Wake Drum |
-| PROPOSED | 09 | Hammer Song | Crossing | A crossing adds 40 stagger to the nearest other foe. | A singing or drumming weapon, such as Sutartinė or Wake Drum |
-| PROPOSED | 60 | Long echo | Notable | +8% area radius and thrust width. | — |
-| PROPOSED | 61 | Hilltop voice | Notable | +8% area radius and thrust width. | — |
-
-#### Forge · PROPOSED
-
-| Status | ID | Name | Kind | Effect | Only works with |
-|---|---|---|---|---|---|
-| PROPOSED | 10 | Tempered | Notable | Melee adds 10 stagger. | A melee weapon, such as Hammer Blow, Boat Pole Sweep, Spear Thrust or Pitchfork |
-| PROPOSED | 11 | Deep Dent | Notable | Stuns last 0.2 s longer on infantry. | — |
-| PROPOSED | 12 | Crooked Nail | Notable | Impales store 10 more physical power. | Something that impales, such as Spear Thrust or Iron Tines |
-| PROPOSED | 13 | One Good Blow | Notable | Impact hits add 30 more stagger. | An impact weapon, such as Hammer Blow, Boat Pole Sweep, Spear Thrust or Pitchfork |
-| PROPOSED | 14 | All Nails | Keystone | Every impact has a built-in 60% aftershock. Lose 25% primary impact damage. Equipping Aftershock adds 20 percentage points instead of another repeat. | An impact weapon, such as Hammer Blow, Boat Pole Sweep, Spear Thrust or Pitchfork |
-| PROPOSED | 15 | Burr | Notable | Shards fly 2 tiles farther. | Something that throws shards, such as Shrapnel, Flint or Penny Mint |
-| PROPOSED | 16 | Split Rivet | Notable | Breaking armour inflicts bleed. | Fracture |
-| PROPOSED | 17 | Anvil | Notable | Gain 10% damage reduction while within 2 tiles of a stunned foe. | — |
-| PROPOSED | 18 | Penny Mint | Keystone | Every melee cast’s first hit fires two 30% physical shards. Your melee wind-up increases by 0.35 s. | A melee weapon, such as Hammer Blow, Boat Pole Sweep, Spear Thrust or Pitchfork |
-| PROPOSED | 19 | Cold Quench | Crossing | Hitting a wet enemy with a melee attack adds 50 stagger. | A melee weapon, such as Hammer Blow, Boat Pole Sweep, Spear Thrust or Pitchfork |
-| PROPOSED | 62 | Bellows | Notable | +6% attack speed for every weapon. | — |
-| PROPOSED | 63 | Quenching heat | Notable | +6% attack speed for every weapon. | — |
-
-#### River · PROPOSED
-
-| Status | ID | Name | Kind | Effect | Only works with |
-|---|---|---|---|---|---|
-| PROPOSED | 20 | Reed Shoes | Notable | Ignore movement penalties from shallow water. | — |
-| PROPOSED | 21 | Canal | Notable | Puddles last 1 s longer. | Something that leaves puddles, such as Rain Jar, Oarlock or Pallbearer |
-| PROPOSED | 22 | Keel | Notable | Push 1 tile farther. | Something that pushes, such as Boat Pole Sweep, Pitchfork or Battering Ram |
-| PROPOSED | 23 | Low Bridge | Notable | Collisions add 25 stagger. | Something that pushes, such as Boat Pole Sweep, Pitchfork or Battering Ram |
-| PROPOSED | 24 | Everyone Aboard | Keystone | One pushed body can carry a second body for the rest of its push. Both count as mass 3. Push distance halves. | Something that pushes, such as Boat Pole Sweep, Pitchfork or Battering Ram |
-| PROPOSED | 25 | Silt | Notable | Wet lasts 1 s longer after leaving water. | — |
-| PROPOSED | 26 | Ford | Notable | Wet enemies move 15% slower. | — |
-| PROPOSED | 27 | Oarlock | Notable | Break Away leaves a 2 s puddle at its origin. | — |
-| PROPOSED | 28 | Inland Sea | Keystone | Every primary hit wets its target before damage. Move 12% slower outside wet ground. | — |
-| PROPOSED | 29 | Ferry Wire | Crossing | A wet collision shocks its victim for 3 s. | Something that pushes, such as Boat Pole Sweep, Pitchfork or Battering Ram |
-| PROPOSED | 64 | Bare feet | Notable | +5% walking speed. | — |
-| PROPOSED | 65 | Shallow ford | Notable | +5% walking speed. | — |
-
-#### Storm · PROPOSED
-
-| Status | ID | Name | Kind | Effect | Only works with |
-|---|---|---|---|---|---|
-| PROPOSED | 30 | Tin Ring | Notable | Shock lasts 1 s longer. | Something that shocks, such as Perkūnas’ Favour or Perkūnija |
-| PROPOSED | 31 | Two Prongs | Notable | Arcs may travel 2 tiles farther. | Conduction |
-| PROPOSED | 32 | Tall Pine | Notable | First lightning hit each encounter gives one bonus charge with Overcharge. | Overcharge |
-| PROPOSED | 33 | Storm Cell | Notable | Charge lifetime increases by 2 s. | Overcharge |
-| PROPOSED | 34 | Bad Weather | Keystone | Lightning hits on dry targets count as wet for Conduction. Dry arcs jump back once for 2 HP per cast, stopping at 1. | Conduction |
-| PROPOSED | 35 | Cold Iron | Notable | Frozen enemies take 15% extra impact damage. | Something cold, such as Winter Debt, and an impact weapon, such as Hammer Blow or Boat Pole Sweep |
-| PROPOSED | 36 | White Sky | Notable | Shock also slows infantry by 10%. | Something that shocks, such as Perkūnas’ Favour or Perkūnija |
-| PROPOSED | 37 | Copper Wire | Notable | Wet targets take 10% extra lightning damage. | Something that shocks, such as Perkūnas’ Favour or Perkūnija |
-| PROPOSED | 38 | The Wrong Rod | Keystone | Minion stings also count as projectile hits and accept projectile supports. Only two minions may live per weapon, overriding all cap bonuses. | A weapon with minions, such as Angry Swarm |
-| PROPOSED | 39 | Amber Wings | Crossing | One sting per cast adds one charge to a shocked target if Overcharge is in the build. | A weapon with minions, such as Angry Swarm, and Overcharge |
-| PROPOSED | 66 | Storm heart | Notable | +8 maximum health. | — |
-| PROPOSED | 67 | Second wind | Notable | Dash recovers 1 second sooner. | — |
-
-#### Hive · PROPOSED
-
-| Status | ID | Name | Kind | Effect | Only works with |
-|---|---|---|---|---|---|
-| PROPOSED | 40 | A Little Smoke | Notable | Minions pursue 15% faster. | A weapon with minions, such as Angry Swarm |
-| PROPOSED | 41 | Pollen | Notable | Poison from minions lasts 1 s longer. | A weapon with minions, such as Angry Swarm |
-| PROPOSED | 42 | Full Comb | Notable | Each weapon with minions may keep one more alive. | A weapon with minions, such as Angry Swarm |
-| PROPOSED | 43 | Wax Seal | Notable | A sacrificed minion pins the enemies around it for 1 s. | A weapon with minions, such as Angry Swarm, and Living Tithe |
-| PROPOSED | 44 | Every Man a Hive | Keystone | Every third poisoned enemy death hatches two minions for 3 s with their weapon’s supports. Natural hatching loses one minion. | A weapon with minions, such as Angry Swarm |
-| PROPOSED | 45 | Smoker | Notable | Burn duration increases by 1 s. | Something that burns, such as Aukuras, Burning Wax or Walking Coals |
-| PROPOSED | 46 | Warm Wax | Notable | Your nearest fire attracts idle minions from 6 tiles away. | A weapon with minions, such as Angry Swarm, and a standing fire, such as Aukuras |
-| PROPOSED | 47 | Drone | Notable | Sacrificing a minion refreshes the nearest fire by 0.5 s, capped at +2 s per fire. | Living Tithe, and a standing fire, such as Aukuras |
-| PROPOSED | 48 | Last Rites | Keystone | Minions accept impact supports. Each lost minion slams for 60 physical and 45 stagger in radius 2. Stings lose half damage. | A weapon with minions, such as Angry Swarm |
-| PROPOSED | 49 | Wax Effigy | Crossing | Every second sacrificed minion curses one nearby foe. | A weapon with minions, such as Angry Swarm, and Living Tithe |
-| PROPOSED | 68 | Forager | Notable | +0.8 tiles of pickup reach. | — |
-| PROPOSED | 69 | Waxed thread | Notable | +1.2 tiles of pickup reach. | — |
-
-#### Graves · PROPOSED
-
-| Status | ID | Name | Kind | Effect | Only works with |
-|---|---|---|---|---|---|
-| PROPOSED | 50 | Clean Linen | Notable | Curses last 1 s longer. | Something that curses, such as Omens or Evil Eye |
-| PROPOSED | 51 | Shroud | Notable | First curse on a fresh enemy inflicts a mark. | Something that curses, such as Omens or Evil Eye |
-| PROPOSED | 52 | Old Names | Notable | The first cursed kill in a fight heals 5 HP. | Something that curses, such as Omens or Evil Eye |
-| PROPOSED | 53 | Pallbearer | Notable | Cursed deaths wet the ground for 2 s. | Something that curses, such as Omens or Evil Eye |
-| PROPOSED | 54 | Open Graves | Keystone | Cursed deaths send a 50% spirit pulse once per cast. Curses can stack only twice. The pulse cannot spawn another pulse. | Something that curses, such as Omens or Evil Eye |
-| PROPOSED | 55 | Undertow | Notable | Corpse pulses gain 1 tile of reach. | Something that curses, such as Omens or Evil Eye, and Last Word or Open Graves |
-| PROPOSED | 56 | Short Wake | Notable | A kill within 2 tiles reduces Break Away cooldown by 0.2 s, once per cast. | — |
-| PROPOSED | 57 | Heavy Purse | Notable | Killing a marked elite grants 4 extra amber once per enemy. | Something that marks, such as Omens or Red Thread |
-| PROPOSED | 58 | The Parish Collects | Keystone | Pay for Blood Price with your oldest living minion if available. If none is alive, pay double HP. Both cases grant the usual bonus. | Blood Price |
-| PROPOSED | 59 | The Late Verse | Crossing | The first cursed death each phrase marks the nearest enemy. | Something that curses, such as Omens or Evil Eye |
-| PROPOSED | 70 | Blood tithe | Notable | 0.5% lifesteal on direct hits of every type. Limit 1.5 HP per second, from the second rank 2. | — |
-| PROPOSED | 71 | Red roots | Notable | +0.5% lifesteal. Overkill, lingering damage and triggered effects give no life. | — |
+Masteries belong to a hero and patrons to a run. Both are chosen outside the tree. The eight build trials keep the effects of the first tree, whatever the lasting tree becomes.
 
 ### Proposed village and buildings · PROPOSED
 
@@ -965,7 +898,7 @@ That they are rare and strong, like a small boss of the night, is APPROVED (85).
 
 | Status | Part | Rule | At 1:45 | At 11:45 |
 |---|---|---|---|---|
-| PROPOSED | Health | × 3, and 1.4 more each minute | × 5.5, about 440 to 510 | × 19.5, the wraith about 2,700 |
+| PROPOSED | Health | × 4.5, and 2.1 more each minute. More health is APPROVED (94) | × 8.2, about 660 to 770 | × 29, the wraith about 4,050 |
 | PROPOSED | Damage | × 1.6, and 0.06 more each minute | × 1.7 | × 2.3 |
 | PROPOSED | Stagger | They feel 35% of it. A stun holds for 2 s, and then they cannot be staggered for 4 s | | |
 | PROPOSED | Who comes | Vėlė, kaukas and žaltys in an order that changes from run to run, then the first of them again. The wraith comes last | | |

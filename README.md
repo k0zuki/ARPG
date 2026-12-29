@@ -3,8 +3,9 @@
 <p align="center"><b>A dark action roguelite set in medieval Lithuania · the horror comes first, the humour is dry</b><br>
 Made by a director, Claude (code) and ChatGPT (art)</p>
 
-<p align="center"><img src="art/showcase/split-oak-night.png" alt="A night fight at the Split Oak: Herkus the Smith fights among crusaders" width="100%"></p>
-<p align="center"><sub>Test picture from playtest 07. Art, balance and title are not final.</sub></p>
+<p align="center"><img src="art/showcase/title.png" alt="The title page: the ferryman and a drenched knight with a duck on his helmet, a burning hillfort behind them" width="100%"></p>
+<p align="center"><img src="art/showcase/split-oak-night.png" alt="A night fight at the Split Oak: Herkus the Smith among crusaders" width="49%"> <img src="art/showcase/sacred-grove.png" alt="The sacred grove, a round tree of 150 steps with six regions" width="49%"></p>
+<p align="center"><sub>Pictures from playtest 08. Art, balance and title are not final.</sub></p>
 
 <p align="center">
 <a href="design/BRIEF.md">Where we are</a> ·
@@ -21,7 +22,7 @@ Made by a director, Claude (code) and ChatGPT (art)</p>
 
 **APPROVED · Direction.** Baltic pagan belief shapes the world, the weapons and the people. The horror comes first. The humour might be a priest whose eyebrows have nearly swallowed his eyes.
 
-**PROPOSED · The current game.** In Žemaitija, in 1259, the road to the afterlife is congested. Pick one of ten survivors. Run between the Split Oak, the ford and the outer roads. Draw the crusaders across your last position so that Vaidilutė’s answering voice strikes the same soldiers as her call. Collect acorns for experience, spend amber on new offers or keep it for the lasting tree, and hunt the marshal, who carries a choice of three weapons and returns stronger each time. There are more enemies with every minute. Survive fifteen minutes in one unbroken fight, or take the shorter ones.
+**PROPOSED · The current game.** In Žemaitija, in 1259, the road to the afterlife is congested. Pick one of ten survivors. Run between the Split Oak, the ford and the outer roads. Draw the crusaders across your last position so that Vaidilutė’s answering voice strikes the same soldiers as her call. Collect acorns for experience, spend amber on new offers, and hunt the marshal, who carries a choice of three weapons and returns stronger each time. There are more enemies with every minute. What you gather stays with you: experience grows a [tree of 150 steps](design/ideas/T-006-all-150-steps.md), of which 98 work today, and amber pays the skill smithy. Survive fifteen minutes in one unbroken fight, or take the shorter ones.
 
 **UNDECIDED · Release.** The title, final art, balance and campaign remain open.
 
@@ -29,14 +30,14 @@ Made by a director, Claude (code) and ChatGPT (art)</p>
 
 **On Windows:** download the project, then open `playtest/win-x64/VelnioNesti.exe`. **On Linux:** run `./playtest/linux-x64/VelnioNesti`. Keep each program beside its libraries and Assets folder.
 
-**WASD** moves, **Space** dashes, **P** pauses. The weapons attack by themselves. All controls are in the [play guide](MonoGame/README.md).
+**WASD** moves, **Space** dashes, **P** pauses, **Tab** shows the map. The weapons attack by themselves. Music, effects and the firelight look are set in the corner of the main menu and of the pause. All controls are in the [play guide](MonoGame/README.md).
 
 ## Where we are
 
 | Stage (proposed) | | What it means |
 |---|---|---|
 | **1. The 15-minute playtest** | ◀ now | Harder and fuller, with every enemy type and every skill worth choosing |
-| **2. Reasons to come back** | | The lasting tree and rewards |
+| **2. Reasons to come back** | begun | The lasting tree and the skill smithy are in the game. Weapons that join into new ones come next |
 | **3. Look and sound** | | Final style, animation, voices and music |
 | **4. The campaign** | | Village, more regions, bosses and an ending |
 

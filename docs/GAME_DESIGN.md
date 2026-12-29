@@ -728,7 +728,7 @@ By calculation only. Weaker first runs bring less, and later ones with a stronge
 
 ### The skill smithy · payment APPROVED, numbers PROPOSED
 
-A second page beside the grove, opened with E. It trains the body of all heroes with the amber that is left after a run (105). Training is for good and is not given back. It does not count in build trials. The numbers are in `smithy.json`.
+A second page beside the grove, opened with E. It trains the body of all heroes with the amber that is left after a run (105). It does not count in build trials. All the amber paid can be taken back at any time, for nothing (113). The numbers are in `smithy.json`. The first page trains the body:
 
 | Status | Line | Each level | All five |
 |---|---|---|---|
@@ -742,6 +742,20 @@ A second page beside the grove, opened with E. It trains the body of all heroes 
 | PROPOSED | Experience in a run | +2% | +10% |
 
 The five levels of a line cost 100, 250, 600, 1,500 and 4,000 amber. That is 6,450 for one line and 51,600 for everything, or about 85 runs like the director's first full one, by calculation only. The extra experience counts in the run, not for the points of the tree.
+
+**The second page, your choices** (113), gives more say in what is offered. It strengthens no blow. It is programmed but **not tested**.
+
+| Status | Line | Level 1 | 2 | 3 | Prices |
+|---|---|---|---|---|---|
+| PROPOSED | Redraw: free redraws in a run, besides the first one of each fight | 1 | 2 | 3 | 300, 1,200, 4,000 |
+| PROPOSED | Throw away: a card never comes back in this run, another takes its place | 1 | 2 | 3 | The same |
+| PROPOSED | Set aside: a card is one of the three at the next choice | 1 | 2 | 3 | The same |
+| PROPOSED | Marshal's word: redraw what he leaves | 1 | 2 | 3 | The same |
+| PROPOSED | Ordered: the marshal offers the chosen weapon until the hero holds it, beginning at the latest with his | 3rd visit | 2nd | 1st | The same |
+| PROPOSED | Purse: amber at the start. What is left of it does not come home | 10 | 20 | 30 | 100, 300, 1,000 |
+| PROPOSED | First gift: a choice of three supports before the first enemy comes | Yes | | | 4,000 |
+
+This page costs 32,900 amber in all, both pages 84,500.
 
 **The first full run of the director** (playtest 04, Vaidilutė, seed 6473373): 15:00, level 25, 6,009 slain, 90 hits taken, 6,870 XP, 608 amber, 54 boxes, 771 HP by lifesteal. In playtest 05 the marshal and the new boxes bring more amber, so soldiers drop it less often: every 25th instead of every 15th. By calculation that keeps a run like this one near 600.
 

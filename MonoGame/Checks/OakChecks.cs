@@ -48,6 +48,7 @@ static class OakChecks
         Conditions();
         Dashes();
         Lessons();
+        Says();
         Newcomers();
         Bargains();
         Fires();
@@ -379,11 +380,11 @@ static class OakChecks
     // The skill smithy: prices, and every line reaches the hero, but not the build trials.
     static void Lessons()
     {
-        var book = Smithy.Book; int top = Smithy.Top; var none = new Dictionary<string, int>(); var all = book.Lines.ToDictionary(l => l.Id, _ => top);
-        Check(book.Lines.Length == 8 && book.Prices.Zip(book.Prices.Skip(1), (a, b) => b >= 2 * a).All(x => x), "each level costs at least twice as much as the last");
-        Check(Smithy.Price(none, "health") == book.Prices[0] && Smithy.Price(all, "health") == 0 && Smithy.Body(none).Values.All(v => v == 0), "prices of the smithy");
-        Check(book.Lines.All(l => l.Step > 0 && l.Text.Contains("{0}") && !l.Says(3).Contains('{')), "texts of the smithy");
-        var a = new Run(1); var b = new Run(1, body: Smithy.Body(all)); double Full(string id) => book.Lines.Single(l => l.Id == id).Sum(top);
+        var book = Smithy.Book; var body = book.Lines.Where(l => l.Page == 0).ToArray(); var none = new Dictionary<string, int>(); var all = body.ToDictionary(l => l.Id, l => l.Top); var each = book.Lines.ToDictionary(l => l.Id, l => l.Top);
+        Check(body.Length == 8 && book.Lines.All(l => l.Costs.Zip(l.Costs.Skip(1), (a, b) => b >= 2 * a).All(x => x)), "each level costs at least twice as much as the last");
+        Check(Smithy.Price(none, "health") == book.Prices[0] && Smithy.Price(all, "health") == 0 && Smithy.Body(none).Values.All(v => v == 0) && Smithy.Paid(none) == 0 && Smithy.Paid(each) == book.Lines.Sum(l => l.Costs.Sum()), "prices of the smithy");
+        Check(book.Lines.All(l => l.Step != 0 && Enumerable.Range(1, l.Top).All(n => l.Sum(n) > 0 && !l.Says(n).Contains('{'))), "texts of the smithy");
+        var a = new Run(1); var b = new Run(1, body: Smithy.Body(all)); double Full(string id) => book.Lines.Single(l => l.Id == id) is var l ? l.Sum(l.Top) : 0;
         Check(b.MaxHp == a.MaxHp + Full("health") && b.Hp == b.MaxHp && b.Armour == a.Armour + Full("armour") && b.Ward == a.Ward + Full("ward") && b.Stats.Walk == a.Stats.Walk + Full("walk")
             && b.DashWait == a.DashWait - Frames(Full("dash")) && Math.Abs(b.Stats.Reach - a.Stats.Reach - Full("reach")) < .001 && Math.Abs(b.Lifesteal - Full("sap")) < .001 && b.Wisdom == a.Wisdom + Full("wisdom"), "training reaches the hero");
         Check(new Run(1, example: Plan.Builds[0], body: Smithy.Body(all)).MaxHp == new Run(1, example: Plan.Builds[0]).MaxHp, "a build trial takes no training");
@@ -391,7 +392,45 @@ static class OakChecks
         var r = new Run(0, body: new Dictionary<string, double> { ["sap"] = .1 }) { WaveIndex = 26, Hp = 50 }; var foe = r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 6); var cast = new Cast(r.Slots[0], 1, r.P, 1);
         int dealt = 0, last = 0; while (r.Leached == 0 && dealt < 5000) { foe.Hp = foe.Max; r.Damage(foe, 100, "spirit", cast, direct: true); last = foe.Max - foe.Hp; dealt += last; }
         Check(r.Leached == 1 && dealt >= 1000 && dealt - last < 1000, $"one level of lifesteal healed after {dealt} damage");
-        Console.WriteLine($"PASS  {book.Lines.Length} lines of the smithy, {book.Lines.Length * book.Prices.Sum()} amber for all of them");
+        Console.WriteLine($"PASS  {book.Lines.Length} lines of the smithy, {Smithy.Paid(each)} amber for all of them");
+    }
+    // The second page of the smithy: what is thrown away stays away, what is set aside comes back, and the marshal brings what was ordered.
+    static void Says()
+    {
+        static Dictionary<string, double> Has(params (string, double)[] lines) => lines.ToDictionary(l => l.Item1, l => l.Item2);
+        static void Next(Run r) { r.Mobs.Clear(); r.Safe = r.Tick + 99; r.Xp = r.Need; r.Advance(default); Check(r.Mode == State.Draft, "a choice opens"); }
+        for (int seed = 0; seed < 40; seed++)
+        {
+            var r = new Run(seed % B.Heroes.Length, seed, body: Has(("redraw", 2), ("burn", 3), ("keep", 2), ("purse", 20)));
+            Check(r.Amber == 20 && r.Purse == 20, "the purse"); Next(r);
+            r.Reroll(); r.Reroll(); r.Reroll(); Check(r.Amber == 20 && r.Redraws == 0 && r.RollCost == T.RedrawPrice, "three redraws cost nothing"); r.Reroll(); Check(r.Amber == 20 - T.RedrawPrice, "the fourth costs amber");
+            HashSet<string> gone = [];
+            for (int i = 0; i < 3; i++)
+            {
+                int at = r.Options.FindIndex(o => o.Kind != "heal"); var o = r.Options[at]; var rest = r.Options.Where(x => x != o).ToArray();
+                r.Burn(at); gone.Add(o.Kind + o.Id); Check(r.Options.Count == 3 && rest.All(r.Options.Contains) && !r.Options.Contains(o), "only the burnt card is replaced");
+            }
+            Check(r.Burns == 0 && !r.CanBurn(0), "three cards burnt");
+            for (int i = 0; i < 12; i++)
+            {
+                Check(r.Options.All(o => !gone.Contains(o.Kind + o.Id)) && r.Options.Select(o => o.Kind + o.Id).Distinct().Count() == r.Options.Count, "a burnt card stays away, and none comes twice");
+                int hold = r.Options.FindIndex(o => o.Kind != "heal"), take = hold == 0 ? 1 : 0; if (!r.CanKeep(hold)) { r.Choose(0); Next(r); continue; }
+                var kept = r.Options[hold]; r.Keep(hold); r.Choose(take); Check(r.Legal(), "a legal build"); bool fits = kept.Kind != "link" || r.Fits(kept.Slot, kept.Id); Next(r);
+                Check(!fits || r.Options.Any(o => o.Kind == kept.Kind && o.Id == kept.Id), "the card set aside comes back");
+                if (fits) { r.Reroll(); if (r.Amber >= r.RollCost) Check(r.Options.Any(o => o.Id == kept.Id), "and stays when the others are redrawn"); }
+            }
+        }
+        // The marshal's weapons.
+        for (int seed = 0; seed < 30; seed++)
+        {
+            string wish = B.Skills[seed % B.Skills.Length].Id; var r = new Run(1, seed, body: Has(("order", 2), ("word", 1)), order: wish) { WaveIndex = 26 }; r.Caches.Clear();
+            void Find() { r.Mobs.Clear(); r.Drops.Clear(); r.Drops.Add(new("weapon", r.P, 1, r.Tick)); for (int i = 0; i < 40 && r.Mode == State.Fight; i++) r.Advance(default); Check(r.Arming, "a choice of weapons"); }
+            r.Bearers = 1; Find(); var shown = r.Options.Select(o => o.Id).ToArray(); r.Word(); Check(r.Words == 0 && r.Options.Count == 3 && r.Options.All(o => !shown.Contains(o.Id)), "three other weapons"); r.Options.Clear(); r.Mode = State.Fight;
+            r.Bearers = 2; Find(); Check(r.Slots[0].Id == wish || r.Options.Any(o => o.Id == wish), "the ordered weapon comes");
+        }
+        var g = new Run(3, body: Has(("gift", 1))); g.Advance(default); Check(g.Mode == State.Draft && g.Options.Count == 3 && g.Options.All(o => o.Kind == "link"), "the first gift"); g.Choose(0); Check(g.Slots[0].Links.Count == 1 && g.Legal(), "a support from the start");
+        g.Advance(default); Check(g.Mode == State.Fight, "only one first gift");
+        Console.WriteLine("PASS  redraw, throw away, set aside, the marshal's word, the ordered weapon, the purse and the first gift");
     }
     // Every weapon has its own supports, and an offer always names a weapon that is held and that it fits (decision 55).
     static void Fitting()

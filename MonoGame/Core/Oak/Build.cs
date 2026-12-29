@@ -60,7 +60,7 @@ public sealed partial class Run
     public List<string> History = [];
     readonly Random draft;
     public Run(int hero, int seed = 1259, bool route = false, IEnumerable<string>? nodes = null, int mastery = -1, string god = "none", Example? example = null, bool longFight = false,
-        IReadOnlyDictionary<string, string>? roads = null, IReadOnlyDictionary<string, double>? body = null)
+        IReadOnlyDictionary<string, string>? roads = null, IReadOnlyDictionary<string, double>? body = null, string order = "")
     {
         Seed = seed; Route = route; Long = longFight; Showcase = example != null;
         Hero = example == null ? B.Heroes[hero] : B.Heroes.Single(h => h.Id == example.Hero);
@@ -73,6 +73,7 @@ public sealed partial class Run
         Recalculate(); MaxHp = Hp = Frail(Hero.Hp + Round(Learned("health"))); BonusPower = Round(Learned("power"));
         if (example == null) Slots.Add(new(Hero.Starter)); else foreach (var s in example.Slots) Slots.Add(new(s.Skill) { Links = [.. s.Links] });
         if (!Legal()) throw new InvalidOperationException("Incompatible loadout");
+        ordered = order; Pack();
         draft = new(seed ^ 12921); StartRoom();
     }
     // Compute a least fixed point after conversion. Never offer an upgrade which disables an existing link.
@@ -182,17 +183,18 @@ public sealed partial class Run
     public bool Arming => Mode == State.Draft && Options.Count > 0 && Options[0].Kind is "weapon" or "level";
     // The first redraw of a fight is free. After that each one within the same choice costs twice as much as the last.
     int redraws;
-    public int RollCost => Shuffled ? T.RedrawPrice << redraws : 0;
+    public int RollCost => Shuffled && Redraws == 0 ? T.RedrawPrice << redraws : 0;
     public void Reroll()
     {
         if (Mode != State.Draft || Arming || Trading || Amber < RollCost) return;
         Amber -= RollCost;
-        if (Shuffled) redraws++;
+        if (Shuffled && Redraws > 0) Redraws--; else if (Shuffled) redraws++;
         Shuffled = true; Deal(true);
     }
     void Deal(bool shuffle = false)
     {
         if (!shuffle) redraws = 0;
+        if (opening) { Present(); return; }
         Mode = State.Draft; Options.Clear();
         var path = Hero.Path;
         var best = new List<(int order, Option card)>();
@@ -201,7 +203,7 @@ public sealed partial class Run
             var s = Slots[i]; var target = path.FirstOrDefault(x => x.Skill == s.Id);
             foreach (var l in B.Supports)
             {
-                if (!Fits(i, l.Id)) continue;
+                if (!Fits(i, l.Id) || burned.Contains("link:" + l.Id)) continue;
                 int weight = draft.Next(100);
                 if (!shuffle)
                 {
@@ -218,28 +220,34 @@ public sealed partial class Run
         int room = 2 - Options.Count;
         var fresh = best.OrderBy(p => p.order).DistinctBy(p => p.card.Id).Take(room).ToList();
         // A support the hero carries may come again, one level higher. The first card stays a new one as long as one fits.
-        var growing = Slots.SelectMany((s, i) => s.Links.Where(k => !s.Grown(k)).Select(k => (slot: i, id: k, order: draft.Next(100) - (s.Rank(k) > 1 ? B.SupportLevels.Favour : 0)))).OrderBy(g => g.order).ToArray();
+        var growing = Slots.SelectMany((s, i) => s.Links.Where(k => !s.Grown(k) && !burned.Contains("rise:" + k)).Select(k => (slot: i, id: k, order: draft.Next(100) - (s.Rank(k) > 1 ? B.SupportLevels.Favour : 0)))).OrderBy(g => g.order).ToArray();
         if (growing.Length > 0 && fresh.Count == 2 && fresh[1].order > -200 && draft.Next(100) < B.SupportLevels.Chance) fresh.RemoveAt(1);
         foreach (var q in fresh) Options.Add(q.card with { Excludes = Excludes(q.card.Slot, q.card.Id) });
         foreach (var (slot, id, _) in growing.Take(room - fresh.Count))
-        {
-            var l = Links[id]; int now = Slots[slot].Rank(id);
-            Options.Add(new("rise", id, slot, l.Name, l.Grows(now, now + 1), "Its price does not grow." + (now + 1 == l.Top ? " Its highest level." : "")));
-        }
-        foreach (var t in T.Training.Where(t => t.Most == 0 || Stock(t.Id) < t.Most)
+            Options.Add(Growth(slot, id));
+        foreach (var t in T.Training.Where(t => (t.Most == 0 || Stock(t.Id) < t.Most) && !burned.Contains("trait:" + t.Id))
             .OrderBy(t => draft.Next()).Take(3 - Options.Count)) Options.Add(t.Card);
         if (Options.Count < 3) Options.Add(new("heal", "", 0, "Linen dressing", "Restore 15 health.", "Recovery"));
+        Bring(shuffle);
+    }
+    Option Growth(int slot, string id)
+    {
+        var l = Links[id]; int now = Slots[slot].Rank(id);
+        return new("rise", id, slot, l.Name, l.Grows(now, now + 1), "Its price does not grow." + (now + 1 == l.Top ? " Its highest level." : ""));
     }
     // How many more finds are of use: a free place for a weapon, or a level that a weapon still lacks.
     public int Wanting => Math.Max(0, 4 - Slots.Count) + Slots.Sum(s => B.Weapons.Top - s.Level);
     // What a marshal leaves is chosen when it is picked up: a weapon the hero does not hold, or a level for one that he does.
-    void Arm()
+    // Seen: the cards of a choice that is drawn again.
+    void Arm(HashSet<string>? seen = null)
     {
         Mode = State.Draft; Options.Clear();
         var pool = B.Skills.Where(a => Slots.All(s => s.Id != a.Id)).ToArray();
         loot.Shuffle(pool);
         var lower = Enumerable.Range(0, Slots.Count).Where(i => !Slots[i].Full).ToArray();
         loot.Shuffle(lower);
+        if (seen != null) { pool = [.. pool.OrderBy(a => seen.Contains("weapon:" + a.Id))]; lower = [.. lower.OrderBy(i => seen.Contains("level:" + Slots[i].Id))]; }
+        else pool = [.. pool.OrderBy(a => !Promised(a.Id))];
         int levels = Math.Min(lower.Length, Slots.Count >= 4 ? T.WeaponChoices : Slots.Count >= B.Weapons.MixFrom ? 1 : 0);
         foreach (var a in pool.Take(Slots.Count >= 4 ? 0 : T.WeaponChoices - levels))
             Options.Add(new("weapon", a.Id, Slots.Count, a.Name, a.Effect, FormattableString.Invariant($"{a.Raw} {a.Type} damage every {a.Period} s")));
@@ -256,7 +264,9 @@ public sealed partial class Run
     public void Choose(int i)
     {
         if (Mode != State.Draft || i < 0 || i >= Options.Count) return;
-        var b = Options[i];
+        var b = Options[i]; opening = false;
+        if (Aside == b) { Aside = null; Keeps++; }
+        Saved = null;
         if (b.Kind == "weapon")
         {
             Slots.Add(new(b.Id) { Due = Tick + 4 });

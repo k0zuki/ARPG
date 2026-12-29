@@ -5,9 +5,11 @@ Newest first. What was done, how it was checked, what is still open.
 ## 2026-12-29 · Claude · The new tree, part 2
 
 - The director: "Go on with part 2" (111). Programmed on top of part 1, in the same draft: the skill smithy with its eight lines and its own page, the dash that grows with six steps, and 32 steps that change a number. 98 of the 150 steps work now.
-- **Not compiled, not built, not tested.** New rule and input checks and two pictures of the smithy are written but have not run. The next check needs the director's yes.
+- **ChatGPT's 42 other symbols** (A-008) are merged unchanged and in the game, all of them used: 24 pixels on the map and in the rows of the smithy, 64 in the panels. Only the closed lock is used so far, not its breaking.
+- **Checked after the symbols were in, as the director wished:** it compiles, all rule checks and all input checks pass, and 66 pictures were taken. The tree and the smithy were looked at. In the real game, training was bought on a made-up save and was still there after a second start. One name in the smithy stood too close to its diamonds and was moved.
+- **Not checked:** nobody has played it, it was not run on Windows, and no automated players were run for balance.
 - **Changed in the saves:** `oak-v3.json` also keeps the levels of the smithy. A save without them still loads.
-- **Stand-ins until ChatGPT's symbols come (A-008):** the smithy shows names, numbers and small diamonds, over the old background of the grove.
+- **Still a stand-in:** the old background of the grove, on both pages.
 - **Guesses:** steps with a condition add up before they strengthen a blow, and do not count for burning and poison; a wave counts its audience when it starts; *Long Walk* gives its bonus to the next weapon only; *The Last Candle* also halves health gained in the run; soldiers misled by *Left Behind* still strike whoever is in reach; the smithy gives nothing back and does not count in build trials.
 
 ## 2026-12-29 · Claude · The new tree, part 1

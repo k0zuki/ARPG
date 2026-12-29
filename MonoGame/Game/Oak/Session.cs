@@ -73,7 +73,7 @@ public sealed partial class CrossingGame
     int EndCentre(Run s) => Ending(s) != null ? 935 : 640;
     Rectangle EndButton(Run s, int j) => new(EndCentre(s) - 296 + j % 2 * 302, j < 2 ? 546 : 616, 290, j < 2 ? 59 : 42);
     static readonly Rectangle MasteryCard = new(850, 446, 378, 94), PatronCard = new(850, 550, 378, 126);
-    static int StepSize(Step n) => n.Kind switch { "Small" or "Road" => 6, "Dash" => 8, "Named" => 9, "Crossing" => 10, _ => 13 };
+    int StepSize(Step n) => symbols.Contains(n.Id) ? n.Kind == "Keystone" ? 17 : 16 : n.Kind switch { "Small" or "Road" => 6, "Dash" => 8, "Named" => 9, "Crossing" => 10, _ => 13 };
     // The three things a road step can give, in the panel of the grove.
     static Rectangle RoadCard(int j) => new(874 + j * 111, 262, 105, 42);
     int Points => Grove.Earned(memory.Xp);

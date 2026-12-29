@@ -689,7 +689,7 @@ The current menu offers one bargain or no patron. The text below describes the t
 
 ### The connected grove · APPROVED, numbers PROPOSED
 
-One web of 150 steps on one screen, in the shape that ChatGPT drew (104). All heroes share one tree, and nothing in it depends on a hero (45) or on one weapon (46). **Every step and its number stands in [T-006](../design/ideas/T-006-all-150-steps.md)** (approved, 109), and there is [a map to try](../design/ideas/T-006/tree.html). The game reads `tree.json`, which `Tools/tree.py` writes from the same list. This section describes parts 1 and 2 of the [order of work](../design/ideas/T-006/order.md). Part 1 is programmed and checked, part 2 is programmed and **not tested**. Nobody has played either.
+One web of 150 steps on one screen, in the shape that ChatGPT drew (104). All heroes share one tree, and nothing in it depends on a hero (45) or on one weapon (46). **Every step and its number stands in [T-006](../design/ideas/T-006-all-150-steps.md)** (approved, 109), and there is [a map to try](../design/ideas/T-006/tree.html). The game reads `tree.json`, which `Tools/tree.py` writes from the same list. This section describes parts 1 and 2 of the [order of work](../design/ideas/T-006/order.md). Both are programmed and checked. Nobody has played them.
 
 - **Regions:** River, Forge, Song, Graves, Hive and Storm, each with a gate on the rim. The player begins at one gate. Another can be chosen while no step is learned.
 - **Learning:** a step can be learned when it touches a learned step or the gate. Choosing a distant step learns the shortest road to it. A step can be given back when nothing else hangs on it, and its point is free again.

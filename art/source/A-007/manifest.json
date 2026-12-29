@@ -1,0 +1,80 @@
+{
+  "order": "A-007",
+  "part": "Sample · The Mead Barrel",
+  "status": "PROPOSED",
+  "base": "b628c0853526d892366315ffa30f16cd32ec55b5",
+  "screen": [1280, 720],
+  "tilePixels": 32,
+  "layout": "Straight-alpha RGBA PNG. Draw at native size with nearest-neighbour sampling. Read each strip left to right. Columns start at zero. Anchors are pixels from the top left of each cell. File names are relative to this manifest and references are relative to the repository.",
+  "references": [
+    "art/source/A-003/Weapons/jar.png",
+    "art/source/Playtest-05-Polish/Effects/wet.png",
+    "art/source/A-003/Blackthorn-02/warn-levy.png",
+    "art/screenshots/playtest-05/fallen-idol-day.png",
+    "art/screenshots/playtest-05/burial-mound-night-rain.png",
+    "MonoGame/Game/Assets/Oak/Figures/keeper.png",
+    "MonoGame/Game/Assets/Oak/Figures/livonian.shield.png",
+    "MonoGame/Game/Assets/Oak/Figures/livonian.levy.png",
+    "MonoGame/Game/Assets/Oak/Figures/livonian.spear.png"
+  ],
+  "handoff": [
+    "Angry Swarm + Rain Jar. Use the Rain Jar flight path. The cask already turns in its cells. Start the mead at the landing point.",
+    "Draw the pool below thorns and feet. Keep the existing pool fade near threats to the hero, down to 45% at closest overlap. Fade out at expiry in the game.",
+    "Check the copper tips over the darker lower edge in motion. Only the small bubbles on the liquid are included here. The effect above a drunk soldier is for a later order."
+  ],
+  "items": [
+    {
+      "file": "Sample/cask.png",
+      "subject": "Mead Barrel · Cask in flight",
+      "view": "One end-over-end turn, with both oak heads visible in succession.",
+      "status": "PROPOSED",
+      "size": [320, 40],
+      "cell": [40, 40],
+      "anchor": [20, 20],
+      "columns": 8,
+      "rows": 1,
+      "rowNames": ["tumble"],
+      "frames": 8,
+      "framesPerRow": 8,
+      "seconds": 0.5,
+      "fps": 16,
+      "loop": true,
+      "method": "Original pixel art drawn in code. Projected a bowed cask at eight angles with plank seams, recessed heads, iron hoops and a bung.",
+      "prompt": null,
+      "notes": "The two heads pass the viewer in columns 2 and 6. Check the hoop silhouettes against dark trees during a throw.",
+      "sha256": "730c4c73fa5134d320439592aae9edac03e5241de74575b7d453f64df70e7a51"
+    },
+    {
+      "file": "Sample/mead.png",
+      "subject": "Mead Barrel · Spilled mead",
+      "view": "Ground circle with broken cream froth, surface bubbles and a split cask half in the lower left.",
+      "status": "PROPOSED",
+      "size": [1792, 224],
+      "cell": [224, 224],
+      "anchor": [112, 112],
+      "radiusPx": 96,
+      "splitCaskAnchor": [57, 147],
+      "columns": 8,
+      "rows": 1,
+      "rowNames": ["mead surface"],
+      "frames": 8,
+      "framesPerRow": 8,
+      "seconds": 1,
+      "fps": 8,
+      "loop": true,
+      "method": "Original pixel art drawn in code. Cyclic ripples shift the honey reflections and froth inside a fixed circle. The broken staves and hoops are drawn once at the same point in every cell.",
+      "prompt": null,
+      "notes": "The centre averages 58% opacity within 24 px. The liquid reaches the same three-tile edge in every frame. No lifetime fade is baked in.",
+      "sha256": "4ff2bb25157d518a87d16be41f8bc34890612c6542877b355977f97222d09c05"
+    }
+  ],
+  "board": {
+    "file": "Sample/preview.png",
+    "size": [1280, 720],
+    "status": "PROPOSED",
+    "method": "Native-size composition over day and rainy night captures with existing Birutė and Livonian sprites, Blackthorn-02 and Rain Jar art.",
+    "prompt": null,
+    "notes": "Same positions in both views. Cask column 1, both pools at column 3 and full strength, one locked footman warning at column 3. The lower strip shows all eight poses. Staged art preview only.",
+    "sha256": "821f8a9877ba0c10b3b7d8cc9ec244b4f079a6232b1633ecbd44b6507368fc3a"
+  }
+}

@@ -1,4 +1,4 @@
-"""Prepares the recorded sounds of the game: weather, campfire, thunder, singing and the curse.
+"""Prepares the recorded sounds of the game: weather, campfire, thunder, singing, the curse and the menu.
 
 Run from MonoGame/:  python3 Tools/recordings.py [folder with the downloaded recordings]
 Needs numpy and ffmpeg. A recording that is not in the folder is downloaded from its page.
@@ -7,7 +7,7 @@ It uses the echo and the loudness measure of Tools/sounds.py.
 Writes Game/Assets/Recordings/<id>-<take>.wav and recordings.json there, in the form of Sounds/sounds.json.
 For wind, rain and embers, "volume" multiplies the loudness that the game asks for, so it may be above 1.
 Every sound plays as loud as the older one it replaces, unless SOFTER says otherwise. The director picked them all by ear on
-29 December 2026 (decision 117). The authors and licences are in THIRD-PARTY.txt and must stay there.
+29 December 2026 (decisions 117 and 121). The authors and licences are in THIRD-PARTY.txt and must stay there.
 """
 import json
 import subprocess
@@ -15,6 +15,7 @@ import sys
 import tempfile
 import urllib.request
 import wave
+import zipfile
 import zlib
 from pathlib import Path
 
@@ -32,6 +33,12 @@ SOURCES = {
     "thunder.mp3": "https://opengameart.org/sites/default/files/gregor_quendel_-_free_thunder_ambience_-_mp3_0.mp3",
     "rage.wav": "https://opengameart.org/sites/default/files/rage.wav",
 }
+# Small collections of short sounds, and the files taken from each.
+PACKS = {
+    "80-CC0-RPG-SFX_0.zip": ["item_stone_02.ogg", "stones_04.ogg"],
+    "bones_rattle.zip": ["0.ogg", "3.ogg", "4.ogg", "7.ogg", "9.ogg"],
+    "100-CC0-wood-metal-SFX.zip": ["wood_hit_05.ogg"],
+}
 # Three files out of the singing collection VocalSet, which is one zip of 6 GB: where they start and how long they are.
 VOCALSET = "https://zenodo.org/records/1442513/files/VocalSet1-2.zip?download=1"
 SINGERS = {
@@ -48,6 +55,13 @@ def fetch(folder):
     for name, url in SOURCES.items():
         if not (folder / name).exists():
             urllib.request.urlretrieve(url, folder / name)
+    for pack, names in PACKS.items():
+        if not all((folder / name).exists() for name in names):
+            urllib.request.urlretrieve("https://opengameart.org/sites/default/files/" + pack, folder / pack)
+            with zipfile.ZipFile(folder / pack) as z:
+                for entry in z.namelist():
+                    if entry.split("/")[-1] in names and "__MACOSX" not in entry:
+                        (folder / entry.split("/")[-1]).write_bytes(z.read(entry))
     for name, (start, size) in SINGERS.items():
         if not (folder / name).exists():
             ask = urllib.request.Request(VOCALSET, headers={"Range": f"bytes={start}-{start + size + 999}"})
@@ -253,6 +267,32 @@ def recordings(folder):
     }
 
 
+def piece(file, start, end, halftones, fall, low=70):
+    """A short sound out of a file, higher or lower like a tape, with a soft end."""
+    x = lower(S.band(load(file), low, 15000)[int(start * RATE):int(end * RATE)], halftones)
+    x[:35] *= np.linspace(0, 1, 35)
+    n = int(fall * RATE)
+    x[-n:] *= np.cos(np.linspace(0, np.pi / 2, n)) ** 2
+    return x
+
+
+def menu(folder):
+    """id: (takes, loudness against the hammer as in sounds.py, shortest gap). The hover comes often, so it is very quiet."""
+    pebbles, few = folder / "item_stone_02.ogg", folder / "stones_04.ogg"
+
+    def bone(number, end, halftones):
+        return piece(folder / f"{number}.ogg", 0, end, halftones, .03)
+
+    S.rng = np.random.default_rng(zlib.crc32(b"menu-choose-B-0"))
+    lots = S.mix((0, 1, bone(9, .1, -4)), (.07, .75, bone(0, .14, -3)), (.17, .55, bone(4, .11, -1)), (.29, .35, bone(3, .13, 0)),
+                 (.38, .2, bone(7, .06, -1)), (0, .4, piece(folder / "wood_hit_05.ogg", .056, .16, 0, .06)))
+    return {
+        "menu-hover": ([piece(pebbles, .023, .1, h, .05) for h in (-3, -5, -1)], -15, .05),
+        "menu-click": ([piece(few, .021, .11, h, .04) for h in (-3, -5)], -9, .05),
+        "menu-choose": ([S.room(lots, .12, .6)], -3, .05),
+    }
+
+
 def ear(x, whole):
     """Loudness as the ear hears it: of the whole loop, or of the loudest tenth of a second."""
     if x.ndim == 2:
@@ -288,6 +328,13 @@ def build(folder):
             save(OUT / f"{name}-{i + 1}.wav", x * gain / max(gains), rate)
         volume = max(gains) * (1 if loops else asked) * SOFTER.get(name, 1)
         table[name] = {"takes": len(takes), "volume": round(volume, 3), "gap": gap}
+    hammer = np.mean([S.loudness(load(ASSETS / f"Sounds/hammer-{i}.wav")) for i in (1, 2, 3)])
+    for name, (takes, loud, gap) in menu(folder).items():
+        takes = [S.finish(x) for x in takes]
+        gains = [S.HAMMER * 10 ** ((hammer + loud - S.loudness(x)) / 20) for x in takes]
+        for i, (x, gain) in enumerate(zip(takes, gains)):
+            save(OUT / f"{name}-{i + 1}.wav", x * gain / max(gains), RATE)
+        table[name] = {"takes": len(takes), "volume": round(max(gains), 3), "gap": gap}
     lines = ",\n".join(f"  {json.dumps(k)}: {json.dumps(v)}" for k, v in table.items())
     (OUT / "recordings.json").write_text("{\n" + lines + "\n}\n", encoding="utf-8")
     return table

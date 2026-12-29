@@ -4,10 +4,13 @@
   "embers": {"takes": 1, "volume": 2.791, "gap": 0},
   "thunder": {"takes": 2, "volume": 0.258, "gap": 1},
   "roar": {"takes": 1, "volume": 0.153, "gap": 0.1},
-  "v0": {"takes": 1, "volume": 0.164, "gap": 0.05},
+  "v0": {"takes": 1, "volume": 0.163, "gap": 0.05},
   "v1": {"takes": 1, "volume": 0.166, "gap": 0.05},
   "v2": {"takes": 1, "volume": 0.141, "gap": 0.05},
   "v3": {"takes": 1, "volume": 0.167, "gap": 0.05},
   "v4": {"takes": 1, "volume": 0.112, "gap": 0.05},
-  "v5": {"takes": 1, "volume": 0.144, "gap": 0.05}
+  "v5": {"takes": 1, "volume": 0.144, "gap": 0.05},
+  "menu-hover": {"takes": 3, "volume": 0.149, "gap": 0.05},
+  "menu-click": {"takes": 2, "volume": 0.126, "gap": 0.05},
+  "menu-choose": {"takes": 1, "volume": 0.306, "gap": 0.05}
 }

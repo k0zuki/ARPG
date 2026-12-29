@@ -37,6 +37,8 @@ Wind: "Sasino, forest road - trees quivering in the wind" by Maciej Janasik, htt
 Rain: "Pačkėnai, Lithuania, rain in the forest" by alas23, https://archive.org/details/aporee_47589_54069
 Campfire: "Fireplace Sound Loop" by PagDev, https://opengameart.org/content/fireplace-sound-loop
 Curse: "Rage Mode" by Till Behrend, https://opengameart.org/content/rage-mode
+Menu, pebbles and wood: "80 CC0 RPG SFX" and "100 CC0 metal and wood SFX" by rubberduck, https://opengameart.org/content/80-cc0-rpg-sfx and https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+Menu, bones: "Bones rattle" by congusbongus, https://opengameart.org/content/bones-rattle
 
 Libraries supplied with the desktop builds
 

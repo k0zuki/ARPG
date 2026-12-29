@@ -2,6 +2,13 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-29 · Claude · Menu sounds of pebbles and bones
+
+- The director picked three menu sounds by ear (121): pebbles for hover and click, a handful of small bones for a choice. They are cut from free recordings by `MonoGame/Tools/recordings.py`. The hover has three takes and the click two, so that they do not repeat like a machine.
+- The pages already asked for these sounds, so no code changed.
+- **Checked:** the files are the ones the director heard, at the same loudness.
+- **Not compiled and not run** with them. Whether the hover tires on long lists is open. Its volume is `menu-hover` in `MonoGame/Game/Assets/Recordings/recordings.json`.
+
 ## 2026-12-29 · Claude · Sutartinė is weaker
 
 - The director found it still too strong in playtest 08, a mix of damage, reach and stopping, and as strong at level 1 as it should be at level 4 or 5 (120).

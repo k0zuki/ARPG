@@ -1,0 +1,1046 @@
+{
+  "order": "Director concept request · next two maps · third pass",
+  "status": "PROPOSED",
+  "base": "b4551f78eca59a96318cd7b5530264bc2c52cdfe",
+  "screen": [
+    1280,
+    720
+  ],
+  "tile": 32,
+  "method": "Original code-drawn pixel studies using depth-buffered timber meshes with directional light and shadow maps, individual thatch and shingle courses, weathered planks, layered scenery and project sprites for comparison. No image prompt. Day, night and motion scenes are offline compositions.",
+  "references": [
+    "reference/VELNIO-NESTI-Codex.md",
+    "archive/output/Skuodas/Forest-near-Skuodas.md",
+    "docs/GAME_OUTLINE.md",
+    "docs/GAME_DESIGN.md",
+    "docs/ART_DIRECTION.md",
+    "docs/DECISIONS.md",
+    "docs/OPEN_QUESTIONS.md",
+    "art/screenshots/playtest-08/look-on.png",
+    "MonoGame/Core/Oak",
+    "MonoGame/Game/Oak",
+    "MonoGame/Game/Assets/Oak/Map",
+    "MonoGame/Game/Assets/Oak/Chart",
+    "MonoGame/Game/Assets/Oak/Signals",
+    "MonoGame/Game/Assets/Oak/Figures",
+    "MonoGame/Game/Assets/Oak/Finds",
+    "MonoGame/Game/Assets/Oak/alder.png",
+    "MonoGame/Game/Assets/Oak/timber.png",
+    "MonoGame/Game/Assets/Oak/undergrowth.png",
+    "MonoGame/Tools/Fonts",
+    "Second-pass map studies · terrain, props, comparison captures and the fallen alder",
+    "MonoGame/Game/Assets/Oak/timber.png · cart",
+    "MonoGame/Game/Assets/Oak/undergrowth.png · fallen wood and foliage"
+  ],
+  "selection": {
+    "direction": "APPROVED",
+    "file": "Fort/Study-pieces/Hall-B.png",
+    "description": "High Hall B with the side tower"
+  },
+  "notes": "The two maps are proposed. The bog extends into blocked mainland. The new land is scenery only. Art and motion studies have not been tested in the game.",
+  "items": [
+    {
+      "file": "Bog/Mask.png",
+      "subject": "Mask",
+      "view": "Proposed movement, one pixel per tile",
+      "prompt": null,
+      "bytes": 2678,
+      "sha256": "24f81b80dadcab9ce39070e2f00303bedbb958bc4e82b668b5420b65a1021cc3",
+      "size": [
+        160,
+        112
+      ],
+      "notes": "Proposed movement layout. Tile values 0, 3 and 4 are walkable."
+    },
+    {
+      "file": "Bog/Plan.json",
+      "subject": "Plan",
+      "view": "Proposed movement plan",
+      "prompt": null,
+      "bytes": 32363,
+      "sha256": "2a7aa18a8b8f0e0c1ffc368c1a73b811cadb8b11204ca5dfbfc35af7667c9581",
+      "notes": "Proposed movement layout. Tile values 0, 3 and 4 are walkable."
+    },
+    {
+      "file": "Bog/Study-pieces/Windfall.png",
+      "subject": "Uprooted alder across the old road",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 117909,
+      "sha256": "a3078de3ad07019d73196685707b084ceb23e0ccdc637286008816948332f096",
+      "size": [
+        740,
+        392
+      ],
+      "anchor": [
+        370,
+        256
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Bog/Study-pieces/alder.png",
+      "subject": "alder",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 127508,
+      "sha256": "e3d83cf8c20df2b419a779259242345e227d3a9cb752b2e3495028361f979691",
+      "size": [
+        454,
+        402
+      ],
+      "anchor": [
+        204,
+        367
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Bog/Study-pieces/net.png",
+      "subject": "net",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 12867,
+      "sha256": "50fb6d0179ab94c40c090c42b89b001c0b799065b435bb0b5aaec3767e855bd2",
+      "size": [
+        264,
+        196
+      ],
+      "anchor": [
+        132,
+        161
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Bog/Study-pieces/rack.png",
+      "subject": "rack",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 8290,
+      "sha256": "a4051a70ea4492a35a2b686e25924e4faae8ec4814bc7bd7df9dd79228a881f6",
+      "size": [
+        264,
+        196
+      ],
+      "anchor": [
+        132,
+        161
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Bog/Study-pieces/shed.png",
+      "subject": "shed",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 129939,
+      "sha256": "b154ed4b68c4df80653c6d85fdbb27fc5eade31dbd77b2cf0a9d45890d839492",
+      "size": [
+        362,
+        292
+      ],
+      "anchor": [
+        181,
+        272
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Bog/World.png",
+      "subject": "World",
+      "view": "Full terrain at 1×",
+      "prompt": null,
+      "bytes": 41171083,
+      "sha256": "97f5f33b8111fd21d6ce5e6b0e521480243f7c71f7ea53d5371acceb7694297b",
+      "size": [
+        5120,
+        3584
+      ],
+      "notes": "Flattened world at 32 pixels per tile, including scenery."
+    },
+    {
+      "file": "Fort/Mask.png",
+      "subject": "Mask",
+      "view": "Proposed movement, one pixel per tile",
+      "prompt": null,
+      "bytes": 2104,
+      "sha256": "43e77e805b8fc6a78b37fd6e531052619c0beb16fa955a5fa1b5a2301c600578",
+      "size": [
+        120,
+        90
+      ],
+      "notes": "Proposed movement layout. Tile values 0, 3 and 4 are walkable."
+    },
+    {
+      "file": "Fort/Plan.json",
+      "subject": "Plan",
+      "view": "Proposed movement plan",
+      "prompt": null,
+      "bytes": 27187,
+      "sha256": "fbbfbf975216e63f0d2951cd0dd5c1be7cace27375cbb685784daa16669c23d4",
+      "notes": "Proposed movement layout. Tile values 0, 3 and 4 are walkable."
+    },
+    {
+      "file": "Fort/Study-pieces/Hall-B.png",
+      "subject": "Side tower hall",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 400599,
+      "sha256": "50df2a7693c0cfe137c31a09c57c7570752c62fe6623a9c854dc656fbf6e36a2",
+      "size": [
+        698,
+        620
+      ],
+      "anchor": [
+        349,
+        432
+      ],
+      "notes": "APPROVED direction. Use the side tower at tile (61,29). Final in-game appearance pending."
+    },
+    {
+      "file": "Fort/Study-pieces/barracks.png",
+      "subject": "Garrison shield hall",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 170017,
+      "sha256": "78ece8d68d32efcc1caaa713b72b00ee0c99a498a65907e7df75af5466556523",
+      "size": [
+        454,
+        418
+      ],
+      "anchor": [
+        227,
+        303
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Fort/Study-pieces/block.png",
+      "subject": "block",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 119088,
+      "sha256": "af175d212c533830dfe0e1d1778f16525989de12544852a831d46af20e07e3d5",
+      "size": [
+        308,
+        292
+      ],
+      "anchor": [
+        154,
+        272
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Fort/Study-pieces/bucket.png",
+      "subject": "Water bucket",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 2024,
+      "sha256": "abb6d84f7327666f6a8216131c66f5cce98c1321984391a76f9b391d51fb487f",
+      "size": [
+        190,
+        190
+      ],
+      "anchor": [
+        95,
+        148
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Fort/Study-pieces/byre.png",
+      "subject": "Farm byre",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 60889,
+      "sha256": "dff40a6208df3c6161f59712851889fa4dddd3e20c8ec81ce635dff7acf95f31",
+      "size": [
+        302,
+        418
+      ],
+      "anchor": [
+        151,
+        303
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Fort/Study-pieces/cabin.png",
+      "subject": "Cabin with drying linen",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 72250,
+      "sha256": "27588cc142abb681b537aabb222be8073aa761a83f7e09b84152b384e2961f72",
+      "size": [
+        320,
+        418
+      ],
+      "anchor": [
+        160,
+        303
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Fort/Study-pieces/cot.png",
+      "subject": "Cottage with firewood",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 68867,
+      "sha256": "42144197de1669e7cda83a9804d67ad3ddde71a6ce4b64705e2f731076b2a577",
+      "size": [
+        298,
+        418
+      ],
+      "anchor": [
+        149,
+        303
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Fort/Study-pieces/croft.png",
+      "subject": "Croft with a projecting porch",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 87339,
+      "sha256": "e2246bb3f60ce367fca31b59223c77ecaa675ef0aceaf46fd2c68f728e42cd05",
+      "size": [
+        302,
+        418
+      ],
+      "anchor": [
+        151,
+        303
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Fort/Study-pieces/dummy.png",
+      "subject": "Straw target",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 4210,
+      "sha256": "fa9a06dcd25e4dff5e84b8d6752e2a84d7c4e678b5952179f09777cbd7ab9ce7",
+      "size": [
+        190,
+        190
+      ],
+      "anchor": [
+        95,
+        148
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Fort/Study-pieces/forge.png",
+      "subject": "forge",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 142529,
+      "sha256": "37e3bba38e5730c666ac9c0e3f1d010a25aa5fc71d32b9d00250b7dc000336fc",
+      "size": [
+        390,
+        292
+      ],
+      "anchor": [
+        195,
+        272
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Fort/Study-pieces/granary.png",
+      "subject": "granary",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 115821,
+      "sha256": "c33526825a627de81574702962f03e6efb889d19d7d0ce4e11ce5ed457b97212",
+      "size": [
+        344,
+        418
+      ],
+      "anchor": [
+        172,
+        303
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Fort/Study-pieces/hay.png",
+      "subject": "hay",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 7166,
+      "sha256": "a4ca977ae25ef9b6c49ab24440c4f86add95c6c24a20b6a37a539223ad3139b9",
+      "size": [
+        190,
+        190
+      ],
+      "anchor": [
+        95,
+        148
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Fort/Study-pieces/net.png",
+      "subject": "net",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 12849,
+      "sha256": "f9f31843f09fe05c3e8092dc23e3cb4147d343276224d7a77de22453532cca1d",
+      "size": [
+        264,
+        196
+      ],
+      "anchor": [
+        132,
+        161
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Fort/Study-pieces/rack.png",
+      "subject": "rack",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 10537,
+      "sha256": "430c3bd7e112a6f8d673077e98e68d8953381efb647226fc73f1e343fc397973",
+      "size": [
+        264,
+        196
+      ],
+      "anchor": [
+        132,
+        161
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Fort/Study-pieces/shield.png",
+      "subject": "Dropped ridged wooden shield",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 2981,
+      "sha256": "5526f5bbd1c307867b2e905b8e9f511f049f0a5ea66db79b121db6c684199a2f",
+      "size": [
+        190,
+        190
+      ],
+      "anchor": [
+        95,
+        148
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Fort/Study-pieces/smokehouse.png",
+      "subject": "Low smokehouse",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 53298,
+      "sha256": "dd472a9024ecca5939669143cbe6fdf170a5f4e20d148ee8a9594d2b8c3e9001",
+      "size": [
+        274,
+        418
+      ],
+      "anchor": [
+        137,
+        303
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Fort/Study-pieces/spears.png",
+      "subject": "Spear rack",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 4905,
+      "sha256": "801dc60b08fecda2a474e1542e0cb4e2b36485bd6ecb081cab87ae43e92acb3b",
+      "size": [
+        190,
+        190
+      ],
+      "anchor": [
+        95,
+        148
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Fort/Study-pieces/stable.png",
+      "subject": "Three open stalls",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 120547,
+      "sha256": "0bc4c3921cb6dbf24ed863fa8126ffe60f5f168acc57112e0bc919b9c9603158",
+      "size": [
+        392,
+        418
+      ],
+      "anchor": [
+        196,
+        303
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Fort/Study-pieces/turret.png",
+      "subject": "Guard tower with pennant",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 80115,
+      "sha256": "1da1603ac36d30ba267531f05621c5ac4e733ac1cb22c3c53c978ef6847405df",
+      "size": [
+        230,
+        475
+      ],
+      "anchor": [
+        115,
+        353
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Fort/Study-pieces/wattle.png",
+      "subject": "Wattle fence",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 4187,
+      "sha256": "ed145f67369fa1e4bc54d2d915f5d9f9122ceb24c6823f4674bd6f2e3f661e61",
+      "size": [
+        190,
+        190
+      ],
+      "anchor": [
+        95,
+        148
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Fort/Study-pieces/well.png",
+      "subject": "well",
+      "view": "Transparent placement study, ground anchor in pixels",
+      "prompt": null,
+      "bytes": 18228,
+      "sha256": "5da3721af3a5ef086e73d96dacce186cdf4cd17c897904e16314ccf5510d1c3a",
+      "size": [
+        300,
+        259
+      ],
+      "anchor": [
+        150,
+        239
+      ],
+      "notes": "Transparent placement study. Check overlap and collision in the engine."
+    },
+    {
+      "file": "Fort/World.png",
+      "subject": "World",
+      "view": "Full terrain at 1×",
+      "prompt": null,
+      "bytes": 27079300,
+      "sha256": "70ef23aac73d8428c2cdee598a10fa687f8eced49caef2af622109b3fc2280c1",
+      "size": [
+        3840,
+        2880
+      ],
+      "notes": "Flattened world at 32 pixels per tile, including scenery."
+    }
+  ],
+  "reviewRoot": "../../concepts/Map-studies-03",
+  "reviews": [
+    {
+      "file": "Bog/Alder-Boards-Day.png",
+      "subject": "Alder Boards Day",
+      "view": "Staged camera at game scale",
+      "prompt": null,
+      "bytes": 2146408,
+      "sha256": "87895702bd994269fb42c740d13ba8ee49f733a1ac74b187f9b6a502807e1692",
+      "size": [
+        1280,
+        720
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Bog/Alder-Boards-Night.png",
+      "subject": "Alder Boards Night",
+      "view": "Staged camera at game scale",
+      "prompt": null,
+      "bytes": 1810431,
+      "sha256": "084bd34eb9e6b400b703477373e864787a7e558003919f6a919615b463655c31",
+      "size": [
+        1280,
+        720
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Bog/Boundary.png",
+      "subject": "Boundary",
+      "view": "Concept comparison board",
+      "prompt": null,
+      "bytes": 2214963,
+      "sha256": "2db5a1af083ea42afce578eaae00a253280d27c6dcf2e32a96760868dc913e8b",
+      "size": [
+        1600,
+        1000
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Bog/Coast.png",
+      "subject": "Coast",
+      "view": "Concept comparison board",
+      "prompt": null,
+      "bytes": 1756102,
+      "sha256": "998df67f158a7f9fd1a7daf5e9140d198e1f3518d2da67e40820c1837b2ba90d",
+      "size": [
+        1600,
+        1000
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Bog/East-Channel-Day.png",
+      "subject": "East Channel Day",
+      "view": "Staged camera at game scale",
+      "prompt": null,
+      "bytes": 2069854,
+      "sha256": "aeb0f3c4b2b3da6c3221e4b1e122dfe06c9ac0d14b8ccc65a391f06f249b9c59",
+      "size": [
+        1280,
+        720
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Bog/East-Channel-Night.png",
+      "subject": "East Channel Night",
+      "view": "Staged camera at game scale",
+      "prompt": null,
+      "bytes": 1735021,
+      "sha256": "ab7306b52fbc2449c4f8d36a3fbb44f3d48115bd390532615ac0b72808b83175",
+      "size": [
+        1280,
+        720
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Bog/Long-Boards-Day.png",
+      "subject": "Long Boards Day",
+      "view": "Staged camera at game scale",
+      "prompt": null,
+      "bytes": 2010619,
+      "sha256": "a42b1129aeb30009f92386b9b6e9354a64a8ecf7d7e985609c274fa75574dfe9",
+      "size": [
+        1280,
+        720
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Bog/Long-Boards-Night.png",
+      "subject": "Long Boards Night",
+      "view": "Staged camera at game scale",
+      "prompt": null,
+      "bytes": 1708041,
+      "sha256": "d984d314eb18b60c19cb43051dcd69e730f43d628f023fccc9b6d1d0caaf21ce",
+      "size": [
+        1280,
+        720
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Bog/Low-Boards-Day.png",
+      "subject": "Low Boards Day",
+      "view": "Staged camera at game scale",
+      "prompt": null,
+      "bytes": 2096303,
+      "sha256": "ac958e18c6b14ed41793a799e2bdb27bfdb237a57f05f93e4659e83568585a53",
+      "size": [
+        1280,
+        720
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Bog/Low-Boards-Night.png",
+      "subject": "Low Boards Night",
+      "view": "Staged camera at game scale",
+      "prompt": null,
+      "bytes": 1769052,
+      "sha256": "f8fadad070486b2553c14296746b8929dbd2b6a5d131e813f3a561afc7436732",
+      "size": [
+        1280,
+        720
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Bog/Mainland-Day.png",
+      "subject": "Mainland Day",
+      "view": "Staged camera at game scale",
+      "prompt": null,
+      "bytes": 2173422,
+      "sha256": "556a91997cde937cee7e55401d0c6bb9bb628ffbee8a9ef34ef469ac0a02f6f0",
+      "size": [
+        1280,
+        720
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Bog/Mainland-Night.png",
+      "subject": "Mainland Night",
+      "view": "Staged camera at game scale",
+      "prompt": null,
+      "bytes": 1817468,
+      "sha256": "15db64522eda8593c433bbed4f3040cc7e0d41ec8708b8d27f76a29b21ec6127",
+      "size": [
+        1280,
+        720
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Bog/Routes.png",
+      "prompt": null,
+      "bytes": 1738471,
+      "sha256": "471458e928c578a5b7bb3ee52a68a171e29090c92d2f29ae064d57f410ba37cc",
+      "subject": "Reed Ford and Low Boards",
+      "view": "Route comparison board",
+      "size": [
+        1600,
+        1000
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Bog/Scenes.mp4",
+      "prompt": null,
+      "bytes": 5953101,
+      "sha256": "3e1d0a040dfe5f24361131eb72a697891ae595db7968939883e6dcfa7736b92c",
+      "subject": "Pelkės",
+      "view": "Six silent scenes at game scale",
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 576,
+      "fps": 24,
+      "seconds": 24,
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Design/AlegreyaSans-OFL.txt",
+      "subject": "AlegreyaSans OFL",
+      "view": "Design notes or project reference",
+      "prompt": null,
+      "bytes": 4404,
+      "sha256": "81a4678c0753aaae34a14dddb2f1b1f39f902a4c7785ced71a8df139a78b97f6"
+    },
+    {
+      "file": "Design/Field-notes.md",
+      "subject": "Placement and gameplay notes",
+      "view": "Layout, sightlines and route estimates",
+      "prompt": null,
+      "bytes": 4800,
+      "sha256": "3aea30341ffc81061badc5b45e1f17aa5bf2301896f7456fb0eed1ff7623591b"
+    },
+    {
+      "file": "Design/Grenze-OFL.txt",
+      "subject": "Grenze OFL",
+      "view": "Design notes or project reference",
+      "prompt": null,
+      "bytes": 4387,
+      "sha256": "875cd3fb97cb9209fa28966d4dbe657662b42cd6c0f53c942c0750617e7911da"
+    },
+    {
+      "file": "Fieldbook.pdf",
+      "subject": "Fieldbook",
+      "view": "8-page director fieldbook",
+      "prompt": null,
+      "bytes": 5416408,
+      "sha256": "242febd3deb603897173d5051166152c2f5d0014d86f446a29039da7568d9b73",
+      "notes": "Comparison only. B is the selected hall."
+    },
+    {
+      "file": "Fort/Changes.png",
+      "subject": "Changes",
+      "view": "Concept comparison board",
+      "prompt": null,
+      "bytes": 1458942,
+      "sha256": "33506a7a1df4ca372494a8c5bd4bc492b3d1b6e07dd82026120a2b40231a6dd0",
+      "size": [
+        1600,
+        1000
+      ],
+      "notes": "Comparison only. B is the selected hall."
+    },
+    {
+      "file": "Fort/Equipment.png",
+      "subject": "Equipment",
+      "view": "Concept comparison board",
+      "prompt": null,
+      "bytes": 1337902,
+      "sha256": "2cb5769cb9e080c005d278ef0a0713d4e4decfe132f94f5972e99db3d300b0ba",
+      "size": [
+        1600,
+        1000
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Fort/Grain-Store-Day.png",
+      "subject": "Grain Store Day",
+      "view": "Staged camera at game scale",
+      "prompt": null,
+      "bytes": 2133277,
+      "sha256": "0edebbfe982f9c8def0d0f18370354e17286c6e115f408b862cae6485735658f",
+      "size": [
+        1280,
+        720
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Fort/Grain-Store-Night.png",
+      "subject": "Grain Store Night",
+      "view": "Staged camera at game scale",
+      "prompt": null,
+      "bytes": 1767591,
+      "sha256": "238f28f114f4385a148f36c33d5d78120e3e7ecab784a2cf994b08aafc2ec8cc",
+      "size": [
+        1280,
+        720
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Fort/Hall-B-Day.png",
+      "subject": "Hall B Day",
+      "view": "Staged camera at game scale",
+      "prompt": null,
+      "bytes": 2105888,
+      "sha256": "fa1db7429cc6a209ba0ae72a68239ba9d13fa76c3f04ddbbc6fe0c09cd0f79ca",
+      "size": [
+        1280,
+        720
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Fort/Hall-B-Night.png",
+      "subject": "Hall B Night",
+      "view": "Staged camera at game scale",
+      "prompt": null,
+      "bytes": 1739610,
+      "sha256": "af85c1e0cd4b668e14420c6b3152d20e330c66d9bd88f15305d268b081614abd",
+      "size": [
+        1280,
+        720
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Fort/Halls-Night.png",
+      "subject": "Halls Night",
+      "view": "Concept comparison board",
+      "prompt": null,
+      "bytes": 1358075,
+      "sha256": "d36ea746858307c3d8e3757e55e7485fb12a2ed396b5b050662d9cd0410800ef",
+      "size": [
+        1600,
+        1000
+      ],
+      "notes": "Comparison only. B is the selected hall."
+    },
+    {
+      "file": "Fort/Halls.png",
+      "subject": "Halls",
+      "view": "Concept comparison board",
+      "prompt": null,
+      "bytes": 1802247,
+      "sha256": "9f5b3d4bdd2e11ff4ab8958bf8259fedc86979a48c124862e6c38dd5c0f60ee3",
+      "size": [
+        1600,
+        1000
+      ],
+      "notes": "Comparison only. B is the selected hall."
+    },
+    {
+      "file": "Fort/Lower-Village-Day.png",
+      "subject": "Lower Village Day",
+      "view": "Staged camera at game scale",
+      "prompt": null,
+      "bytes": 2163285,
+      "sha256": "69110e9541164e23f62de4cdf4ff108455fd7bca1b713aa422c5980b6cc903e0",
+      "size": [
+        1280,
+        720
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Fort/Lower-Village-Night.png",
+      "subject": "Lower Village Night",
+      "view": "Staged camera at game scale",
+      "prompt": null,
+      "bytes": 1791597,
+      "sha256": "45784d3e3a72f1c59ea195a01033f7c826719a6389ec564e1db913458c125b9a",
+      "size": [
+        1280,
+        720
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Fort/Routes.png",
+      "prompt": null,
+      "bytes": 1693001,
+      "sha256": "4f1fbb23b2eef43bc948e3ecc5f8124bcff738f01aaf962cc5e20ff40e27b2e8",
+      "subject": "Red Gate and the breach",
+      "view": "Route comparison board",
+      "size": [
+        1600,
+        1000
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Fort/Scenes.mp4",
+      "prompt": null,
+      "bytes": 5513881,
+      "sha256": "44776ea4022834a33069dd51b48cba71031ce281d1ed689e3fc8a80f720c3cb9",
+      "subject": "Piliakalniai with High Hall B",
+      "view": "Seven silent scenes at game scale",
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 672,
+      "fps": 24,
+      "seconds": 28,
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Fort/Sightlines.png",
+      "subject": "Sightlines",
+      "view": "Concept comparison board",
+      "prompt": null,
+      "bytes": 1405034,
+      "sha256": "3d8e1880a395ee9991369d74e16499bd97fd9af85448374b63f21cd7d6c95d6a",
+      "size": [
+        1600,
+        1000
+      ],
+      "notes": "Comparison only. B is the selected hall."
+    },
+    {
+      "file": "Fort/Spear-Yard-Day.png",
+      "subject": "Spear Yard Day",
+      "view": "Staged camera at game scale",
+      "prompt": null,
+      "bytes": 2139643,
+      "sha256": "09761f4b83725e74697bb07825a3eac225f5b7e469bd666a084b9775bcfb9c55",
+      "size": [
+        1280,
+        720
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Fort/Spear-Yard-Night.png",
+      "subject": "Spear Yard Night",
+      "view": "Staged camera at game scale",
+      "prompt": null,
+      "bytes": 1773075,
+      "sha256": "057bfeb67be6947a5c14cfaf67c5f88148785633f995af4a137626beb8cdcea9",
+      "size": [
+        1280,
+        720
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Fort/Stables-Day.png",
+      "subject": "Stables Day",
+      "view": "Staged camera at game scale",
+      "prompt": null,
+      "bytes": 2128587,
+      "sha256": "a590d1e6edbf587fbc1047d59f55149380806334a378b4b924e34623496b8628",
+      "size": [
+        1280,
+        720
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Fort/Stables-Night.png",
+      "subject": "Stables Night",
+      "view": "Staged camera at game scale",
+      "prompt": null,
+      "bytes": 1758332,
+      "sha256": "1069b7b761c7310427f8ad9be86f49c40302a53d028382cea887a61ae9ea0cf6",
+      "size": [
+        1280,
+        720
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Overview.png",
+      "subject": "Overview",
+      "view": "Concept comparison board",
+      "prompt": null,
+      "bytes": 2382099,
+      "sha256": "1fa60c1027526c5be4903fa3836289fddddd1815ebc6578ffb01d1828e3a2636",
+      "size": [
+        1600,
+        1000
+      ],
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "README.md",
+      "subject": "Handover for Claude",
+      "view": "Review index and proposed encounters",
+      "prompt": null,
+      "bytes": 2073,
+      "sha256": "dd42cd0f355233d518c9814bc532a9e73a499f82d42b65e7f56c5148e9bcfc98"
+    },
+    {
+      "file": "Route-viewer.html",
+      "subject": "Route viewer",
+      "view": "Self-contained offline route comparison",
+      "prompt": null,
+      "bytes": 13165654,
+      "sha256": "214447ba8800a4872f1912263528db6acde02e179953c903c03b862537243b72",
+      "notes": "Offline review material. No gameplay capture."
+    },
+    {
+      "file": "Woodland-and-High-Hall.mp4",
+      "subject": "Woodland and High Hall",
+      "view": "Staged encounters, silent",
+      "prompt": null,
+      "bytes": 6158418,
+      "sha256": "6094e1eb7b8c84904009e4aa5e919f8bfe1dd7f04aa8ec5e903e27e15e640228",
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 768,
+      "fps": 24,
+      "seconds": 32,
+      "notes": "Comparison only. B is the selected hall."
+    }
+  ]
+}

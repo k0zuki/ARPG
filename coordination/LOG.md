@@ -2,6 +2,13 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-31 · Claude · Upcoming maps in the main menu
+
+- The title page has a new entry, **Upcoming maps** (U). It shows ChatGPT's concept art for **Pelkės**, the bog, and **Piliakalniai**, the hillfort: three places each, by day and by night (161). It is a page to look at. No map was built, and the page says that everything can still change.
+- **Used:** the twelve scenes of map studies 04, whose atmosphere the director had chosen, with High Hall B. **Left out:** earlier versions, High Hall A, the route plans and the traces boards. No other region has concept art of its own yet.
+- The texts are in `MonoGame/Core/Oak/places.json`. A new place needs an entry there, two pictures and a card, made by `MonoGame/Tools/pictures.py`.
+- **Checked:** compiles without warnings, the input checks pass with four new ones, and pictures of the entry and of all six places were looked at, every second one by night. **Not checked:** Windows, and the slow change between day and night in motion. The pictures add 19 MB to the game.
+
 ## 2026-12-31 · Claude · Playtest 10
 
 - **In it (149):** everything below that is marked *not compiled* on this day (138 to 147), ChatGPT's burning wheel (A-014, used unchanged) and a hidden page that starts a run with up to four joined weapons from a list (148). A click on the duck on the title page opens it.

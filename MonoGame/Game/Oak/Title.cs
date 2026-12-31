@@ -97,8 +97,8 @@ public sealed partial class CrossingGame
 
     // The title page comes before the heroes. Whatever is opened from it leads back to it.
     bool title = true; int entry;
-    static readonly string[] Entries = ["Into the forest", "Sacred grove", "Skill smithy", "Field guide", "Quit"];
-    static readonly string[] Shortcuts = ["", "T", "E", "J", ""];
+    static readonly string[] Entries = ["Into the forest", "Sacred grove", "Skill smithy", "Field guide", "Upcoming maps", "Quit"];
+    static readonly string[] Shortcuts = ["", "T", "E", "J", "U", ""];
     static Rectangle EntryRow(int j) => new(60, 282 + j * 46, 340, 40);
     string EntryNote(int j) => j switch
     {
@@ -106,7 +106,8 @@ public sealed partial class CrossingGame
         1 => Points > memory.Learned.Count ? $"{Points - memory.Learned.Count} {(Points - memory.Learned.Count == 1 ? "point" : "points")} to place" : $"{memory.Learned.Count} of {Grove.Web.Points} steps learned",
         2 => FormattableString.Invariant($"{memory.Amber:N0} amber to spend"),
         3 => "Every enemy, weapon and support",
-        4 => "The ferry waits",
+        4 => "Concept art, not playable yet",
+        5 => "The ferry waits",
         _ => "Left and right change the loudness"
     };
     void Enter(int j)
@@ -118,7 +119,8 @@ public sealed partial class CrossingGame
             case 1: grove = true; step = memory.Gate; break;
             case 2: grove = smithy = true; step = memory.Gate; break;
             case 3: journal = true; break;
-            case 4: Exit(); break;
+            case 4: beyond = true; break;
+            case 5: Exit(); break;
         }
     }
     void TitleInput(int vert, int delta, bool ok, bool back, bool click, Func<Keys, bool> tap)

@@ -17,7 +17,8 @@ Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself 
 
 | Where | Input | Action |
 |---|---|---|
-| Title page | Up / down and Enter, mouse | Choose from the list. T, E and J open the grove, the smithy and the field guide directly. Escape points at *Quit*, a second Escape leaves the game. |
+| Title page | Up / down and Enter, mouse | Choose from the list. T, E, J and U open the grove, the smithy, the field guide and the upcoming maps directly. Escape points at *Quit*, a second Escape leaves the game. |
+| Upcoming maps | Arrows, 1–6, mouse | Look at the concept art of maps that are not playable yet. Space shows a place by night or by day. |
 | Title page and pause | Mouse | Drag the two sliders for music and effects in the lower right corner. On the title page the keys reach them too, below the list: left and right change them. |
 | Heroes | Left / right, 1–9 or 0, mouse | Pick among ten heroes. Enter or Space starts. Escape returns to the title page. |
 | Heroes | G, H | G opens the patrons: arrows, 1–5 or a click show one, Enter, the button or a second click on the card makes the bargain. H looks through the three masteries of this hero after the first earned point. |

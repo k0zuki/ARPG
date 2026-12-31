@@ -30,3 +30,15 @@ save(Image.open(title / 'lettering.png').convert('RGBA').resize((283, 148), Imag
 
 for name in ('panel', 'panel-chosen', 'button', 'button-chosen', 'knob'): save(Image.open(art / f'A-009/Frames/{name}.png').convert('RGBA'), f'Frames/{name}')
 for name in ('sheet', 'map', 'marks'): save(Image.open(art / f'A-010/{name}.png').convert('RGBA'), f'Chart/{name}')
+
+# Upcoming maps: the scenes the director chose in map studies 04, by day and by night. The page draws them pixel for pixel.
+# The cards are one sheet, days above nights, in the order of Core/Oak/places.json.
+studies = Path('../art/concepts/Map-studies-04')
+sights = [('Bog', 'Eel-Shed', 'eel-shed'), ('Bog', 'Low-Boards', 'low-boards'), ('Bog', 'The-Landing', 'landing'),
+          ('Fort', 'Lower-Village', 'lower-village'), ('Fort', 'Grain-Store', 'grain-store'), ('Fort', 'High-Hall', 'high-hall')]
+cards = Image.new('RGB', (184 * len(sights), 208))
+for i, (land, source, name) in enumerate(sights):
+    for row, time in enumerate(('Day', 'Night')):
+        scene = Image.open(studies / land / f'{source}-{time}.png').convert('RGB')
+        save(scene, f'Places/{name}-{time.lower()}'); cards.paste(scene.resize((184, 104), Image.LANCZOS), (i * 184, row * 104))
+save(cards, 'Places/cards')

@@ -4,7 +4,7 @@ namespace Skuodas;
 public sealed partial class Run
 {
     (Cast c, int until, double power)? bank;
-    float Width(Slot s) => (Stats.Area + (float)(Wider + s.Swell)) * .01f * (s.Has("widen") ? 1 + (float)s.Of("widen") / 100 : s.Has("focus") ? .65f : 1);
+    public float Width(Slot s) => (Stats.Area + (float)(Wider + s.Swell)) * .01f * (s.Has("widen") ? 1 + (float)s.Of("widen") / 100 : s.Has("focus") ? .65f : 1);
     public double Interval(Slot s) => (s.Interval * (Is("hunt", 0) && s.Id == "bow" ? 1.2 : 1) + (N("18") && Tag(s.Id, "melee") ? .35 : 0)) * 100 / Stats.Speed;
     // What a support does to the damage of its weapon, always.
     static double Weight(string id, int rank) => Links[id].Power * (Links[id].Climb is { Damage: true } ? 1 + Links[id].At(rank) / 100 : 1);

@@ -27,11 +27,13 @@ public sealed partial class Run
             e.Poison.RemoveAll(x => x < Tick);
             Steam(e);
             if (Tick % 60 != 1) continue;
-            if (e.Burn >= Tick) Damage(e, 12, "fire", e.Wound);
+            if (e.Burn >= Tick) Damage(e, Lingers(e.Wound, "burn", 12), "fire", e.Wound);
             if (e.Bleed >= Tick) Damage(e, (10 + (Is("farmer", 2) ? 4 - Slots.Count : 0)) * (e.Moving ? 2 : 1), "physical", e.Wound);
-            if (e.Poison.Count > 0) Damage(e, e.Poison.Count * 4, "poison", e.Wound);
+            if (e.Poison.Count > 0) Damage(e, e.Poison.Count * Lingers(e.Wound, "venom", 4), "poison", e.Wound);
         }
     }
+    // Fire and poison of a joined weapon hurt more, where its numbers say so.
+    static double Lingers(Cast? c, string key, double plain) => c != null && Joins.TryGetValue(c.Id, out var e) ? e.Numbers.GetValueOrDefault(key, plain) : plain;
     void Mark(Soldier e) => e.Mark = Tick + (Is("singer", 1) || Is("hunt", 2) ? 120 : 240) + (N("06") ? 60 : 0);
     void Curse(Soldier e)
     {
@@ -273,7 +275,8 @@ public sealed partial class Run
         if (type == "cold" && e.Wet > Tick && e.CoolIce <= Tick) { e.Wet = 0; e.CoolIce = Tick + 180; if (e.Boss) Force(e, 25); else e.Ice = Tick + 60; Show("ice", e.P, 50); Cue("ice"); }
         if (has("slow")) e.Slow = Tick + Frames(c.Of("slow"));
         Steam(e);
-        if (raw > 0) Show("hit-" + (type switch { "fire" => "fire", "lightning" => "bolt", "cold" => "frost", "poison" => "honey", "spirit" => k switch { "song" => "song", "drum" or "procession" => "drum", "omen" => "bone", _ => "eye" }, _ => k switch { "swarm" => "honey", "bow" => "bow", "jar" => "water", _ => "iron" } }), e.P, 18);
+        if (raw > 0) Show("hit-" + (type switch { "fire" => "fire", "lightning" => "bolt", "cold" => "frost", "poison" => "honey", "spirit" => k switch { "song" => "song", "drum" or "procession" => "drum", "omen" => "bone", _ => "eye" }, _ => k switch { "swarm" => "honey", "bow" => "bow", "jar" or "ferry" => "water", _ => "iron" } }), e.P, 18, size: c.Slot.Joined && type != "physical" ? 1.6f : 1);
+        if (c.Slot.Joined && (type != "physical" || Fact(k, "wet"))) { e.Element = type == "physical" ? "wet" : type; e.Lit = Tick + 180; }
         if (!e.Alive) return;
         if (raw > 0) Disturb(e);
         int points = (slam ? 45 : s.Stagger) + (melee ? (Is("smith") ? 15 : 0) + (N("10") ? 10 : 0) : 0) + (has("heavy") && !repeat ? 60 : 0) + (impact && N("13") ? 30 : 0) + (N("19") && melee && e.Wet > Tick ? 50 : 0) + (open ? (int)Best("stagger", "shield") : 0) + (first && c.Rested ? (int)Best("stagger", "rested") : 0);

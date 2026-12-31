@@ -92,6 +92,12 @@ public sealed partial class CrossingGame
         var own = s.Slots.FirstOrDefault(a => a.Id == s.Hero.Starter) ?? s.Slots[0];
         foreach (var a in s.Slots.OrderByDescending(a => a == own ? int.MaxValue : a.Cast))
         {
+            // A joined weapon has no poses of its own. Whatever is thrown or sent out leaves the hero with empty hands for a moment.
+            if (a.Joined && a.Id is not ("cuckoo" or "wolf" or "procession" or "plough") && s.Tick - a.Cast < beat.After)
+            {
+                if (Math.Abs(a.Aim.X) > .1f) left = a.Aim.X < 0;
+                var throwing = figures.Actions["jar"]; return throwing.First + throwing.After[^1];
+            }
             if (!figures.Actions.TryGetValue(a.Id, out var act)) continue;
             int age = s.Tick - a.Cast; bool melee = a.Id is "hammer" or "sweep" or "spear" or "fork";
             if (age < beat.After)
@@ -183,12 +189,13 @@ public sealed partial class CrossingGame
     static Color Cloth(Soldier e) => e.D.Faction == "livonian" ? new Color(190, 54, 30) : new Color(218, 215, 193);
     void Foe(Run s, Soldier e)
     {
-        var q = Feet(e.P); bool left = e.Left;
+        var q = Feet(e.P); bool left = e.Left; if (e.Drunk > s.Tick) q.X += MathF.Round(4 * Sin((s.Tick + e.Id * 23) * .09f));
         var tint = e.Flash > s.Tick ? new Color(255, 152, 113) : e.Ice > s.Tick ? Ice : Dimmed(s, e.D.Faction == "night" ? "spirit" : "enemy");
         var (sheet, cell) = FoePose(s, e);
         float yield = Yield(s, e);
-        Cell(sheet, cell, q, left, tint, yield);
-        Suffering(s, e, q, left, yield);
+        Kindled(s, e, q, left, yield, true); Clasped(s, e, q, false);
+        Cell(sheet, cell, q, left, e.Flash > s.Tick ? tint : Coloured(s, e, tint), yield);
+        Suffering(s, e, q, left, yield); Kindled(s, e, q, left, yield, false); Clasped(s, e, q, true);
         if (e.Pin > s.Tick) { if (Drawn("pin")) Cycle("pin", q, s.Tick); else ArtFx("pin", q, .3f, z: 2); }
         if (e.Ice > s.Tick && Drawn("frozen")) Once("frozen", q, Math.Clamp(1 - (e.Ice - s.Tick) / 60f, 0, 1), alpha: .85f);
     }
@@ -204,7 +211,7 @@ public sealed partial class CrossingGame
             Box(x - w / 2 - 2, bar - 2, w + 4, 8, Ink); Box(x - w / 2, bar, Math.Max(2, w * e.Hp / e.Max), 4, e.Elite ? Gold : Red);
             if (e.Stagger > 0) Box(x - w / 2, bar + 4, w * e.Stagger / 100, 2, Sand);
         }
-        Badges(s, e, x + w / 2 + 12, bar + 2);
+        Badges(s, e, x + w / 2 + 12, bar + 2); Tallies(s, e, q, spot.Bar);
         if (e.Blessed > s.Tick)
         {
             int t = s.Tick % 30; Signal("heal", t < 8 ? 0 : t < 15 ? 1 : t < 23 ? 2 : 3, new(x - w / 2 - 11, bar + 2));
@@ -243,7 +250,8 @@ public sealed partial class CrossingGame
         bool Near(Vec at) => Feet(at) is { X: > -120 and < 1400, Y: > -40 and < 860 };
         var all = visible.Select(e => (Y: e.P.Y, At: e.P, Draw: (Action)(() => Foe(s, e))))
             .Concat(s.Dead.Where(d => s.Tick - d.Tick < 60 && Near(d.P)).Select(d => (Y: d.P.Y, At: d.P, Draw: (Action)(() => Body(s, d))))
-            .Concat(s.Caches.Where(c => Near(c.P)).Select(c => (Y: c.P.Y, At: c.P, Draw: (Action)(() => Chest(s, c)))))).OrderBy(v => v.Y).ToArray();
+            .Concat(s.Caches.Where(c => Near(c.P)).Select(c => (Y: c.P.Y, At: c.P, Draw: (Action)(() => Chest(s, c)))))
+            .Concat(Standing(s).Where(v => Feet(v.At) is { X: > -220 and < 1500, Y: > -120 and < 960 }))).OrderBy(v => v.Y).ToArray();
         int next = 0; List<Prop> front = [];
         foreach (var p in nearby.Where(p => p.Box.Height >= 64 && all.Any(v => Before(p, v.At * 32))).OrderBy(p => p.Foot))
         {

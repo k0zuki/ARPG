@@ -11,7 +11,7 @@
     "does": "Lure them to her, then get away before she burns.",
     "art": { "id": "more", "name": "Morė", "raw": 130, "period": 10, "type": "fire", "stagger": 0, "reach": 9, "radius": 3, "lasts": 3, "most": 1,
       "effect": "A straw woman stands up in the crowd. Ordinary soldiers go for her instead of you. After 3 seconds she burns upright, and everyone near her burns too. Then she falls." },
-    "numbers": { "far": 5, "lure": 3, "call": 8, "beat": 0.5, "fall": 320 }
+    "numbers": { "far": 5, "lure": 3, "call": 8, "beat": 0.5, "fall": 320, "burn": 40 }
   },
   {
     "from": ["omen", "eye"], "tags": ["hex", "area"], "facts": ["spirit", "curse"],
@@ -46,7 +46,7 @@
     "does": "Dash into the lying wheel and it rolls on.",
     "art": { "id": "wheel", "name": "The Midsummer Wheel", "raw": 270, "period": 6, "type": "fire", "stagger": 45, "reach": 10, "radius": 2.6, "flight": 9, "lasts": 4.5, "most": 2,
       "effect": "A burning wheel rolls into the crowd, leaves a short track of fire, falls over and burns on." },
-    "numbers": { "wide": 1.2, "rest": 110, "track": 60, "trackLasts": 2.5, "kick": 1.8 }
+    "numbers": { "wide": 1.2, "rest": 110, "track": 60, "trackLasts": 2.5, "kick": 1.8, "burn": 40 }
   },
   {
     "from": ["song", "drum"], "tags": ["wave", "area"], "facts": ["spirit"],
@@ -60,7 +60,7 @@
     "does": "Dash to move the embers, so that both ways lead through a crowd.",
     "art": { "id": "aitvaras", "name": "Aitvaras", "raw": 270, "period": 5, "type": "fire", "stagger": 15, "reach": 12, "width": 2.4, "flight": 16, "lasts": 3,
       "effect": "Embers glow where you last dashed. From them a fiery serpent shoots through the crowd and back to you. On the way back he brings the acorns he stole." },
-    "numbers": { "back": 0.8, "embers": 1.8, "glow": 90, "past": 2.5, "gather": 3, "near": 16 }
+    "numbers": { "back": 0.8, "embers": 1.8, "glow": 90, "past": 2.5, "gather": 3, "near": 16, "burn": 40 }
   },
   {
     "from": ["song", "eye"], "tags": ["hex", "gaze", "area"], "facts": ["spirit", "curse", "strongest"],
@@ -81,6 +81,6 @@
     "does": "Lead them back across your own path.",
     "art": { "id": "plough", "name": "Žemyna’s Plough", "raw": 105, "period": 1, "type": "poison", "stagger": 0, "reach": 14, "radius": 1.1, "lasts": 4,
       "effect": "Roots break out of the ground where you have walked. Whoever stands in them walks at half his pace and is poisoned. They stop nobody, there are gaps." },
-    "numbers": { "step": 1.5, "gap": 4, "grow": 0.35 }
+    "numbers": { "step": 1.5, "gap": 4, "grow": 0.35, "venom": 12 }
   }
 ]

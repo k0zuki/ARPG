@@ -39,6 +39,14 @@ public sealed partial class Run
         return Math.Max(30, c.Has("embers") ? Round(life * T.Hearth.EmberLife) : life);
     }
 
+    // How far a weapon has come towards its next use, from 0 to 1, for the bar under its icon. The Procession counts steps, the Cuckoo her loop.
+    public float Ready(Slot s) => s.Id switch
+    {
+        "procession" => (float)((afoot - s.Paced) / (s.Part("stride") * Interval(s) / s.Skill.Period)),
+        "cuckoo" => Out("cuckoo").FirstOrDefault()?.Way ?? 0,
+        _ => 1 - (s.Due - Tick) / (float)Frames(Interval(s))
+    };
+
     void UseJoined(Slot s)
     {
         s.Swell = Starved(s); float w = Width(s);
@@ -124,7 +132,7 @@ public sealed partial class Run
                 case "aitvaras": Fly(w); break;
                 case "sash": Weave(w); break;
                 case "net": Haul(w); break;
-                case "drummer": if (Dist(w.P, P) > w.C!.Slot.Part("lost")) w.Done = true; break;
+                case "drummer": if (Dist(w.P, P) > w.C!.Slot.Part("lost")) { w.Done = true; Depart(w); } break;
                 case "root": Mire(w); break;
             }
             if (w.Done || Tick >= w.Until) Works.RemoveAt(i);
@@ -180,7 +188,7 @@ public sealed partial class Run
         // A fed fire keeps her standing.
         w.Until = Math.Max(w.Until, w.Fire!.Until + 1);
         if (Tick < w.Fire.Until) return;
-        w.Turn(1, Tick); w.Until = Tick + 42; Cue("wall-crash");
+        w.Turn(1, Tick); w.Until = Tick + 130; Cue("wall-crash"); // Her ashes stay for a moment. They do nothing.
         foreach (var e in Near(w.P, w.Fire.Radius).ToArray()) Hit(e, w.C, Share(s, "fall"), false, true);
     }
     // An ordinary soldier goes for the straw woman as he would for the hero. His blow is aimed at her, but it hits the hero if he stands in it.
@@ -300,7 +308,7 @@ public sealed partial class Run
         {
             var v = e.P - w.P; float across = Vector2.Dot(v, side);
             if (Math.Abs(across) > half || Math.Abs(Vector2.Dot(v, w.Dir)) > 1.7f || !w.Met.Add(e.Id)) continue;
-            if (w.Number == 0) { w.Number = 1; w.Since = Tick; }
+            if (w.Number == 0 || Tick - w.Since >= 9) { w.Number = 1; w.Since = Tick; Show("boat-impact", w.P + w.Dir * 1.6f, 30, Angle(w.Dir)); }
             Hit(e, c, w.Again ? After(s) : First(c), !w.Again, w.Again);
             if (e.Alive) Push(e, side * (across == 0 ? e.Id % 2 * 2 - 1 : Math.Sign(across)), s.Skill.Push + (c.Has("ram") ? (float)c.Of("ram") : 0), c);
         }
@@ -317,7 +325,7 @@ public sealed partial class Run
             if (Tick >= DashEnd || Tick - w.Since < 20 || Dist(P, w.P) > s.Part("kick")) return;
             Areas.Remove(w.Fire); w.Fire = null; w.Dir = DashDir; w.Met.Clear(); w.Way = 0; w.Turn(2, Tick); w.Until = Tick + 3600; Cue("dash"); return;
         }
-        if (w.Phase == 2) { if (Tick - w.Since >= 18) w.Turn(0, Tick); return; }
+        if (w.Phase == 2) { if (Tick - w.Since >= 24) w.Turn(0, Tick); return; }
         float step = s.Skill.Flight / 60; var next = w.P + w.Dir * step; bool open = Terrain.Free(next, .4f);
         if (open)
         {
@@ -352,10 +360,13 @@ public sealed partial class Run
         if (s.Has("choir") && before is { } prior) { Beat(prior, .45 * s.Of("choir") / 100, false); Show("shade", prior, 80); }
         // The ninth takes the place of the oldest and his turn.
         int number = Out("drummer").Count();
-        if (number >= s.Skill.Most) { var oldest = Out("drummer").MinBy(d => d.Start)!; number = oldest.Number; Works.Remove(oldest); }
+        if (number >= s.Skill.Most) { var oldest = Out("drummer").MinBy(d => d.Start)!; number = oldest.Number; Works.Remove(oldest); Depart(oldest); }
         else number = Enumerable.Range(0, s.Skill.Most).First(n => Out("drummer").All(d => d.Number != n));
         Works.Add(new("drummer", P, Left ? -Vector2.UnitX : Vector2.UnitX, Tick, int.MaxValue, c) { Number = number, Since = Tick - 100 });
     }
+
+    // Only a picture: the drummer sinks back into the ground.
+    void Depart(Work w) => Show("depart", w.P, 30, w.Dir.X < 0 ? MathF.PI : 0, w.Number % 3);
 
     // AITVARAS. 0 he coils in the embers, 1 he shoots out, 2 he turns, 3 he comes back to the hero with what he stole.
     void Fly(Work w)
@@ -363,7 +374,7 @@ public sealed partial class Run
         var c = w.C!; var s = c.Slot; int age = Tick - w.Since; float step = s.Skill.Flight / 60;
         if (w.Phase is 0 or 2)
         {
-            if (age < (w.Phase == 0 ? 14 : 10)) return;
+            if (age < (w.Phase == 0 ? 14 : 16)) return;
             if (w.Phase == 2) { w.Dir = Unit(P - w.P); w.Met.Clear(); }
             w.Turn(w.Phase + 1, Tick); return;
         }

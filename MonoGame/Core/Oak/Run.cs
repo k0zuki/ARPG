@@ -62,6 +62,8 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     // What the joined weapons do to him. Drunk: until when, from which barrel, and when he can strike again. Baited: until when he goes for the straw woman, and where she stands.
     // Caught: until when stakes or a net hold him. Mired: until when he walks at half his pace. Notches of the cuckoo. Singed: when a track of fire can burn him again.
     public int Drunk, Swing, Baited, Caught, Mired, Notches, Singed;
+    // The element of a joined weapon that struck him, and until when it shows on him. Only for the picture.
+    public string Element = ""; public int Lit;
     public Cast? Barrel; public Vector2 Bait;
 }
 public record Effect(string Id, Vector2 P, int Start, int Life, float Angle, float Size, Vector2? End, string Text);

@@ -137,9 +137,11 @@ public sealed partial class CrossingGame
             if (a.Start > s.Tick || a.Kind is "plague" or "nightmare") continue;
             var at = Feet(a.P); int age = s.Tick - a.Start; float r = a.Radius * 32;
             float fade = Math.Clamp(Math.Min(age / 8f, (a.Until - s.Tick) / 16f), 0, 1) * Calm(a, Quiet(a.P, a.Radius, .3f));
+            if (Soil(s, a, at, fade)) continue;
             if (Drawn(a.Kind)) Cycle(a.Kind, at, s.Tick + (int)(a.P.X * 7), z: r / (a.Kind == "coals" ? 64 : 96), alpha: fade);
             else { ArtFx(a.Kind, at, age / (float)(a.Until - a.Start), 0, 2 * a.Radius / 3, .86f); Ring(at, r, (a.Kind == "wet" ? Ice : Gold) * .44f, 1, 42, width: 2); }
         }
+        Growth(s);
         foreach (var w in s.Waves)
         {
             var at = Feet(w.P); float r = w.R * 32;
@@ -167,6 +169,7 @@ public sealed partial class CrossingGame
     // Everything of the hero's that flies or bursts, each at its own depth in the forest.
     IEnumerable<(float Y, Action Draw)> Flying(Run s)
     {
+        foreach (var v in Soaring(s)) yield return v;
         foreach (var b in s.Bees) yield return (b.P.Y, () => DrawBee(s, b));
         foreach (var q in s.Shots) if (q.Owner == null) yield return (q.P.Y, () => DrawShot(s, q));
         if (s.RakeUntil > s.Tick && Drawn("velnias-rake"))
@@ -189,6 +192,12 @@ public sealed partial class CrossingGame
     void DrawShot(Run s, Skuodas.Shot q)
     {
         var p = Feet(q.P) - new Vec(0, 14); float a = Angle(q.V); bool hostile = q.Owner != null;
+        if (q.Lobbed)
+        {
+            // The barrel flies in a high curve, with its shadow on the ground below.
+            float t = Math.Clamp(1 - q.Life / (float)Math.Max(1, q.Life + q.Age), 0, 1); batch.Draw(halo, new Rectangle((int)p.X - 16, (int)p.Y + 9, 32, 11), Color.Black * .7f);
+            var up = p - new Vec(0, 20 + 110 * MathF.Sin(MathF.PI * t)); if (!Put("cask", s.Tick / 3 % 8, up, q.V.X < 0)) Dot(up - new Vec(9, 9), Bronze, 18); return;
+        }
         string key = hostile ? "arrow-enemy" : q.C!.Id == "jar" ? "jar" : Forms[q.C.Id].Tags.Contains("minion") ? "bee" : q.Returning && Drawn("arrow-return") ? "arrow-return" : "arrow";
         if (!Drawn(key)) { Line(p - Unit(q.V) * 20, p, hostile ? Red : Gold, 4); Dot(p, Paper, 4); return; }
         int row = key switch { "arrow-enemy" => q.Owner!.D.Faction == "livonian" ? 1 : 0, "arrow" => Element(q.C!.Has), "bee" => q.C!.Has("wax") ? 1 : 0, _ => 0 };
@@ -201,6 +210,7 @@ public sealed partial class CrossingGame
         var p = Feet(v.P); float t = (s.Tick - v.Start) / (float)v.Life;
         var end = v.End is { } far ? Feet(far) : p;
         if (Math.Min(p.X, end.X) > 1500 || Math.Max(p.X, end.X) < -220 || Math.Min(p.Y, end.Y) > 1000 || Math.Max(p.Y, end.Y) < -220) return;
+        if (Novel(v, p, t)) return;
         Vec body = p - new Vec(0, 30);
         switch (v.Id)
         {

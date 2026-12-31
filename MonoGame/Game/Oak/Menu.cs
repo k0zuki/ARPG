@@ -41,6 +41,17 @@ public sealed partial class CrossingGame
         Button(GroveButton, free > 0 ? $"T    GROVE   {free} FREE" : "T    SACRED GROVE");
         Button(SmithyButton, "E    SKILL SMITHY");
         Button(TrialsButton, examples ? "B    ALL HEROES" : "B    BUILD TRIALS");
+        if (!examples)
+        {
+            var next = future < 0 ? null : Evolutions[future];
+            Button(FutureButton, next == null ? "V    TRY A NEW WEAPON" : "V    " + Upper(next.Art.Name));
+            if (next != null)
+            {
+                TileIcon(next.Id, FutureButton.X - 74, FutureButton.Y - 9, 64);
+                Box(FutureButton.X - 82, FutureButton.Bottom + 8, 274, 62, Ink * .8f);
+                Wrap($"Begins with {Arts[next.From[0]].Name} and {Arts[next.From[1]].Name} at level 5. Nothing is kept.", FutureButton.X - 72, FutureButton.Bottom + 26, 256, 0, Sand, 17);
+            }
+        }
         Label(examples ? $"Build trials   /   {example + 1} of {Plan.Builds.Length}" : $"Choose a hero   /   {pick + 1:00} of {B.Heroes.Length}", 56, 42, Gold);
         string name = examples ? Demo.Name : h.Name;
         Text(name, 53, 94, Width(name, 5) <= 640 ? 5 : Width(name, 4) <= 660 ? 4 : 3, Paper);

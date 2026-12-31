@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Pelkės",
+    "kind": "The bog",
+    "about": "Deep water, reeds and narrow boards. The ford is wide but slow to wade. The bridges are dry, with little room on them. At night, small lights drift over the water.",
+    "places": [
+      { "id": "eel-shed", "name": "Eel Shed", "about": "The door hangs broken and fish lie on the ground. Whoever worked here left in a hurry.", "x": 200, "y": 0 },
+      { "id": "low-boards", "name": "Low Boards", "about": "The dry way across. A single line of shields could close it.", "x": 240, "y": -60 },
+      { "id": "landing", "name": "The Landing", "about": "The rope is cut, but the oar is still in the boat.", "x": 0, "y": -60 }
+    ]
+  },
+  {
+    "name": "Piliakalniai",
+    "kind": "The hillfort",
+    "about": "Small homes outside the wall, the stores and the High Hall inside. The gate is the short way out. The breach in the wall is the long one.",
+    "places": [
+      { "id": "lower-village", "name": "Lower Village", "about": "Smoke still rises from the roofs. A small wooden horse lies in the lane.", "x": 160, "y": -60 },
+      { "id": "grain-store", "name": "Grain Store", "about": "The door was forced. A trail of grain leads to a broken cart.", "x": 200, "y": -120 },
+      { "id": "high-hall", "name": "High Hall", "about": "A guard room looks down on the yard. At night, somebody carries a lamp through the tower.", "x": 240, "y": -125 }
+    ]
+  }
+]

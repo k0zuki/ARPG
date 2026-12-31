@@ -109,7 +109,7 @@ public sealed partial class CrossingGame
             return;
         }
         GraphicsDevice.SetRenderTarget(frame); GraphicsDevice.Clear(Ink); Begin();
-        if (pact) PatronScreen(); else if (smithy) SmithyScreen(); else if (grove) GroveScreen(); else if (secret && !journal) SecretPage(); else if (title && !journal) TitlePage(); else HeroMenu();
+        if (pact) PatronScreen(); else if (beyond) PlacesPage(); else if (smithy) SmithyScreen(); else if (grove) GroveScreen(); else if (secret && !journal) SecretPage(); else if (title && !journal) TitlePage(); else HeroMenu();
         batch.End();
     }
 }

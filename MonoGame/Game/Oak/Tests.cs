@@ -18,6 +18,8 @@ public sealed partial class CrossingGame
         Test(title, "The game opens with the title page");
         Press(Keys.J); Test(journal, "The guide opens from the title page"); Press(); Press(Keys.Escape); Test(title && !journal, "Back to the title page"); Press();
         Press(Keys.E); Test(smithy && grove, "The smithy opens from the title page"); Press(); Press(Keys.Escape); Test(title && !grove && !smithy, "The smithy leads back"); Press();
+        Press(Keys.U); Test(beyond && sight == 0, "The upcoming maps open from the title page"); Press(Keys.Left); Test(sight == sights.Length - 1, "The places go round"); Press(); Press(Keys.Space); Test(moonlit, "A place by night");
+        Press(); Press(Keys.Escape); Test(title && !beyond, "The upcoming maps lead back"); moonlit = false; sight = 0; Press();
         int loud = settings.Effects; entry = 0; for (int i = 0; i <= Entries.Length; i++) { Press(Keys.Down); Press(); }
         Press(Keys.Left); Test(settings.Effects == loud - 5 && settings.Music == 100 && audio.Gain < 1, "Keys change the effects slider"); Press();
         void Mouse(int x, int y, bool held) { var c = Canvas(); OakInput(default, new MouseState(c.X + x * c.Width / 1280, c.Y + y * c.Height / 720, 0, held ? ButtonState.Pressed : ButtonState.Released, default, default, default, default), default, true); }
@@ -497,6 +499,9 @@ public sealed partial class CrossingGame
             case >= 122 and <= 145:
                 int which = (renderCount - 122) % 12, spell = new[] { 105, 330, 420, 520, 34, 80, 45, 1000, 34, 150, 120, 420 }[which];
                 Joined(which, spell, "", renderCount < 134, renderCount < 134 ? -1 : which % 2 == 0 ? 3 : 5); break;
+            // The entry for the upcoming maps, and their six places, every second one by night.
+            case 146: oak = null; secret = overview = pausedOak = false; title = true; entry = 4; break;
+            case >= 147 and <= 152: beyond = true; sight = renderCount - 147; moonlit = sight % 2 == 1; break;
             case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }

@@ -397,9 +397,9 @@ def snap(folder):
 
 
 def hull(folder):
-    """An old boat under strain, and the water it pushes aside."""
-    return S.mix((0, 1, tame(cut(folder / "amb_deck_creaks.wav", 5.3, 6.9, -2, .01, .7), 8)),
-                 (.05, .55, cut(folder / "wave_03.flac", .3, 1.7, -4, .1, .7)), (0, .55, cut(folder / "splash2.wav", .1, .9, -6, .004, .5)))
+    """An old boat under strain, and the water it pushes aside. As long as the boat is on its way: 2.2 seconds (decision 150)."""
+    return S.mix((0, 1, tame(cut(folder / "amb_deck_creaks.wav", 5.2, 7, -4, .01, .7), 8)),
+                 (.05, .55, cut(folder / "wave_03.flac", .3, 1.9, -5, .1, .7)), (0, .55, cut(folder / "splash2.wav", .1, .9, -6, .004, .5)))
 
 
 def cart_wheel(folder):

@@ -1,4 +1,4 @@
-// Woven linen on a single picture: the paintings and portraits of the menus. Decision 122.
+// Woven linen on a single picture: the paintings and portraits of the menus. Decisions 127 and 129.
 // The weave is the one of look.glsl. Here the threads lie on the screen, because nothing in a menu moves with a map.
 #ifdef GL_ES
 precision highp float;

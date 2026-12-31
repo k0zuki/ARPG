@@ -65,7 +65,7 @@ public sealed partial class CrossingGame
         bool Ahead(string k) => Own(k) || road.Contains(k);
         if (groveBook is { } book && Sheet("Grove/map") is { } ground && Sheet("Grove/roads") is { } ways && Sheet("Grove/medals") is { } medals && Sheet("Grove/emblems") is { } emblems)
         {
-            batch.Draw(ground, new Vector2(0, 0), Color.White);
+            Art(ground, new Rectangle(0, 0, ground.Width, ground.Height), Color.White);
             // Roads lie three times below each other: learned, about to be learned, and as they are. The map shows the last one already, except at the gates.
             void Lane(WebRoad w, int row) => batch.Draw(ways, new Vector2(w.At[0], w.At[1]), new Rectangle(w.From[0], w.From[1] + row * book.Deep, w.From[2], w.From[3]), Color.White);
             foreach (int row in new[] { 2, 1, 0 }) foreach (var w in book.Roads)

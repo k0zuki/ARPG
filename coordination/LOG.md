@@ -2,6 +2,13 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-31 · Claude · Weaker linen behind all buttons
+
+- The linen of the menus has its own strength now, 20% instead of the 28% of the forest (129). It is `MenuLinen` in `MonoGame/Game/Assets/Oak/Look/look.json`.
+- New on linen: the painted map under the tree in the sacred grove and the large pictures in the field guide. The patrons, heroes, title, smithy and the picture after a fight had it already. Letters, buttons and symbols stay clean.
+- **Checked:** the small program for the graphics card compiles in a browser and its packed file reads back correctly. The preview is made from the painting of Velnias.
+- **Not compiled and not run in the game.**
+
 ## 2026-12-29 · Claude · Stopped soldiers hold still, and trees cover finds and weapon effects
 
 - **Why they jerked, found by reading the code:** in the Aukuras every critical burn threw a stopped soldier back again, up to 2.5 times a second. The same happened to anybody stunned who was hit again. Besides, soldiers held by the fork or by ice stopped in the middle of a stride, frozen ones went on finishing their blow, and in a tight crowd the picture changed between walking and standing at every small push. Whoever stood right above or below the hero kept turning from left to right.

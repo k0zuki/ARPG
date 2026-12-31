@@ -32,7 +32,7 @@ public sealed partial class CrossingGame
         var src = new Rectangle(x, top, cuts[n][col + 1] - x, art.Height - top);
         float zoom = Math.Min(365f / src.Width, 450f / src.Height);
         Glow(new(1000, 407), 285, Bronze * .34f);
-        batch.End(); batch.Begin(samplerState: SamplerState.LinearClamp);
+        batch.End(); BeginArt();
         batch.Draw(art, new Vector2(1002, 635), src, Color.White, 0, new Vector2(src.Width / 2, src.Height), zoom, SpriteEffects.None, 0);
         batch.End(); Begin();
         Label(side.Hours + "    /    " + e.Amber + " acorn XP", 60, 202, Gold);

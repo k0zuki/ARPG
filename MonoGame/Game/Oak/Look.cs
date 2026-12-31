@@ -13,8 +13,9 @@ namespace Velnio;
 public sealed partial class CrossingGame
 {
     // Strengths in percent. LightAbove: how many pixels above the hero's feet the middle of the light is.
-    record LookBook(float Firelight, float Linen, float LightAbove);
-    LookBook lookBook = new(0, 0, 0);
+    // MenuLinen: the linen on everything painted that lies behind buttons. It is weaker than the one in the forest.
+    record LookBook(float Firelight, float Linen, float MenuLinen, float LightAbove);
+    LookBook lookBook = new(0, 0, 0, 0);
     Shading? look, weave;
     RenderTarget2D? plain;
     bool Lit => settings.Look && look != null;
@@ -32,7 +33,7 @@ public sealed partial class CrossingGame
             GraphicsDevice.SetRenderTarget(frame);
             using var trial = new SpriteBatch(GraphicsDevice);
             Pass(trial, made, Vec.Zero, Vector4.One);
-            cloth.Parameters["Strength"].SetValue(new Vector4(Math.Clamp(lookBook.Linen / 100, 0, 1), 0, 0, 0));
+            cloth.Parameters["Strength"].SetValue(new Vector4(Math.Clamp(lookBook.MenuLinen / 100, 0, 1), 0, 0, 0));
             trial.Begin(effect: cloth); trial.Draw(pixel, new Rectangle(0, 0, 8, 8), Color.White); trial.End();
             look = made; weave = cloth;
         }

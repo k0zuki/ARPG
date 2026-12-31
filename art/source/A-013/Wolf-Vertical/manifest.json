@@ -1,0 +1,212 @@
+{
+  "order": "A-013",
+  "part": "Iron Wolf · vertical runs and weapon icon",
+  "status": "PROPOSED",
+  "base": "b4551f78eca59a96318cd7b5530264bc2c52cdfe",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "layout": "Straight-alpha RGBA PNG. Use nearest-neighbour sampling. Coordinates are in pixels from the top left of each cell. Files are relative to this manifest.",
+  "sideView": {
+    "commit": "c6a1effbe58d8c63f942ffbd03188cdcd874f8fa",
+    "manifest": "art/source/A-013/manifest.json",
+    "run": "art/source/A-013/wolf/run.png",
+    "sha256": "a632c4033a8d6604141749757219c2e97226a85a62e047a1146675e439b2a60e",
+    "notes": "Keep the original side run, bite and howl. Mirror that run with its anchor to face left. Neither vertical run is mirrored."
+  },
+  "playback": "Use one eight-pose cycle for all run directions. Keep the current frame index when turning. The motion proof advances one pose every four ticks at 60 Hz. It uses a shorter projected ground step for travel into depth. Travel speed and turning in the game remain with integration.",
+  "items": [
+    {
+      "file": "run-up.png",
+      "subject": "The Iron Wolf",
+      "size": [
+        1408,
+        112
+      ],
+      "prompt": null,
+      "sha256": "b53f1d1b582bc0941801509cbecf46bebcb6efae4450a8d70c555da636981f20",
+      "view": "Running away, up the screen",
+      "cell": [
+        176,
+        112
+      ],
+      "anchor": [
+        80,
+        96
+      ],
+      "columns": 8,
+      "rows": 1,
+      "frames": 8,
+      "loop": true,
+      "fps": 15,
+      "previewTicksPerPose": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "column_names": [
+        "Reach",
+        "Far forepaw lands",
+        "Leading paw lands",
+        "Weight forward",
+        "Gather",
+        "Hind contact",
+        "Compression",
+        "Push"
+      ],
+      "method": "Original pixel drawings made in code. Projected the approved gait by joint and keyed the plates, shoulders, legs, head and tail for this view.",
+      "notes": "Rear view with a raised nape, chevron plates and a swinging tail."
+    },
+    {
+      "file": "run-down.png",
+      "subject": "The Iron Wolf",
+      "size": [
+        1408,
+        112
+      ],
+      "prompt": null,
+      "sha256": "73ca426bf35a0b9cd313e71bd937bc8a3ccd5d4bbae5ae0b158faa1b30958576",
+      "view": "Running towards the viewer, down the screen",
+      "cell": [
+        176,
+        112
+      ],
+      "anchor": [
+        80,
+        96
+      ],
+      "columns": 8,
+      "rows": 1,
+      "frames": 8,
+      "loop": true,
+      "fps": 15,
+      "previewTicksPerPose": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "column_names": [
+        "Reach",
+        "Far forepaw lands",
+        "Leading paw lands",
+        "Weight forward",
+        "Gather",
+        "Hind contact",
+        "Compression",
+        "Push"
+      ],
+      "method": "Original pixel drawings made in code. Projected the approved gait by joint and keyed the plates, shoulders, legs, head and tail for this view.",
+      "notes": "Front view with amber eyes, silver muzzle, bared fangs and reaching forepaws."
+    },
+    {
+      "file": "wolf-64.png",
+      "subject": "The Iron Wolf",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": null,
+      "sha256": "78672b8d41fab5620cbbb75237869ee4edcedc68d494309f3328f25ce5c83199",
+      "view": "64 px weapon icon",
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "loop": false,
+      "method": "Original pixel profile drawn in code at both native sizes. Simplified the brow, teeth and collar at 32 px.",
+      "notes": "Centre the icon at its native size."
+    },
+    {
+      "file": "wolf-32.png",
+      "subject": "The Iron Wolf",
+      "size": [
+        32,
+        32
+      ],
+      "prompt": null,
+      "sha256": "ec118b97cc1000c3bb676ad9bb2308b66722e5e82ce6a8a9992470281e455e49",
+      "view": "32 px weapon icon",
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "loop": false,
+      "method": "Original pixel profile drawn in code at both native sizes. Simplified the brow, teeth and collar at 32 px.",
+      "notes": "Centre the icon at its native size."
+    }
+  ],
+  "media": [
+    {
+      "file": "preview.png",
+      "subject": "The Iron Wolf",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": null,
+      "sha256": "86468d735137dc4d1b8b525041cf7e438ea50fd3c00a44621add3d50c6d57faa",
+      "view": "Day and night at 1×, all sixteen new drawings and both icon sizes",
+      "method": "Staged on Map/ground-r1-c2 from the project with existing figures, finds, inventory icons and the approved side run. Offline approximation of the ground, linen and firelight treatments. The wolf uses the hero lighting share for this study.",
+      "notes": "Three views of one wolf for comparison. Staged artwork only. No game run."
+    }
+  ],
+  "review": {
+    "paths": "Repository root",
+    "handover": "art/concepts/A-013/Wolf-Runs/README.md",
+    "files": [
+      {
+        "file": "art/concepts/A-013/Wolf-Runs/Icons.png",
+        "size": [
+          600,
+          129
+        ],
+        "frames": 1,
+        "sha256": "30d9d9c0055d6d620941013b2ca54e11f66877cf0153958f6e649f49ff6ff7c6"
+      },
+      {
+        "file": "art/concepts/A-013/Wolf-Runs/Stride.gif",
+        "size": [
+          600,
+          474
+        ],
+        "frames": 8,
+        "sha256": "47acaa9c0fbfa48bb2764676119f9fe010a48f89e6fac5fa72a3d53edac1810e"
+      },
+      {
+        "file": "art/concepts/A-013/Wolf-Runs/Iron-Wolf.mp4",
+        "size": [
+          1280,
+          720
+        ],
+        "frames": 224,
+        "sha256": "d2ffb236c7b0958117eb34f498962448c3a1b870dc4da1f2bd24fc6afa7d0c8c"
+      }
+    ]
+  }
+}

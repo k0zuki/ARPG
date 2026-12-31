@@ -1,0 +1,155 @@
+{
+  "order": "A-013",
+  "part": "Iron Wolf · diagonal runs",
+  "status": "PROPOSED",
+  "base": "b4551f78eca59a96318cd7b5530264bc2c52cdfe",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "layout": "Straight-alpha RGBA PNG. Use nearest-neighbour sampling. Coordinates are in pixels from the top left of each cell. Files are relative to this manifest.",
+  "related": {
+    "sideCommit": "c6a1effbe58d8c63f942ffbd03188cdcd874f8fa",
+    "side": "art/source/A-013/wolf/run.png",
+    "sideSha256": "a632c4033a8d6604141749757219c2e97226a85a62e047a1146675e439b2a60e",
+    "vertical": "art/source/A-013/Wolf-Vertical/manifest.json"
+  },
+  "playback": "Use the same eight-pose cycle for all eight facings. Carry the frame index across turns. Use the existing side and vertical runs for the four cardinal directions. Mirror the two new runs horizontally for up-left and down-left. The motion study advances one pose every four ticks at 60 Hz. Movement speed and path are illustrative.",
+  "mirror": "Reflect the image and foot point together. For a horizontal flip, the offset from the new top left is (96, 96) in cell-edge coordinates. The world foot point stays fixed.",
+  "items": [
+    {
+      "file": "run-up-right.png",
+      "subject": "The Iron Wolf",
+      "size": [
+        1408,
+        112
+      ],
+      "view": "Running up-right, rear three-quarter view",
+      "mirrorFor": "up-left",
+      "prompt": null,
+      "sha256": "ec37559db725a386ae68a1a0736e7e4fbd24e074265efeb49a495d6ef3fac723",
+      "cell": [
+        176,
+        112
+      ],
+      "anchor": [
+        80,
+        96
+      ],
+      "columns": 8,
+      "rows": 1,
+      "frames": 8,
+      "loop": true,
+      "fps": 15,
+      "previewTicksPerPose": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "column_names": [
+        "Reach",
+        "Far forepaw lands",
+        "Leading paw lands",
+        "Weight forward",
+        "Gather",
+        "Hind contact",
+        "Compression",
+        "Push"
+      ],
+      "method": "Original pixel drawings made in code. Keyed the paw contacts to the side stride, projected the limb joints for this angle and drew the overlapping armour, ears, jaws and tail for this view.",
+      "notes": "The collar and ear rims mark the turn away."
+    },
+    {
+      "file": "run-down-right.png",
+      "subject": "The Iron Wolf",
+      "size": [
+        1408,
+        112
+      ],
+      "view": "Running down-right, front three-quarter view",
+      "mirrorFor": "down-left",
+      "prompt": null,
+      "sha256": "11c5a4c3dd980601be5e3ead575e87fd223e970b8906e33c17498498609017e6",
+      "cell": [
+        176,
+        112
+      ],
+      "anchor": [
+        80,
+        96
+      ],
+      "columns": 8,
+      "rows": 1,
+      "frames": 8,
+      "loop": true,
+      "fps": 15,
+      "previewTicksPerPose": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "column_names": [
+        "Reach",
+        "Far forepaw lands",
+        "Leading paw lands",
+        "Weight forward",
+        "Gather",
+        "Hind contact",
+        "Compression",
+        "Push"
+      ],
+      "method": "Original pixel drawings made in code. Keyed the paw contacts to the side stride, projected the limb joints for this angle and drew the overlapping armour, ears, jaws and tail for this view.",
+      "notes": "The muzzle, fangs and amber eye face into the turn."
+    }
+  ],
+  "media": [
+    {
+      "file": "preview.png",
+      "subject": "Iron Wolf · all eight directions",
+      "size": [
+        1280,
+        720
+      ],
+      "view": "Native size by day and night, plus all sixteen new drawings",
+      "method": "Staged comparison on the project ground-r1-c2 map with Herkus, the existing runs and both diagonal sheets. Offline lighting approximation.",
+      "prompt": null,
+      "sha256": "4f5f1c25a9c30e2ad4178e848e678bc3dc0aa485f843a71823334d30991ca5cd",
+      "notes": "Each wolf illustrates a facing of one companion. Integration and in-game review are pending."
+    }
+  ],
+  "review": {
+    "paths": "Repository root",
+    "handover": "art/concepts/A-013/Wolf-Runs/README.md",
+    "files": [
+      {
+        "file": "art/concepts/A-013/Wolf-Runs/Eight-strides.gif",
+        "size": [
+          600,
+          340
+        ],
+        "frames": 8,
+        "sha256": "70dddef27ac9341e538d6e9bc7ff5358665d0240af3b489ae4a90534d590a320"
+      },
+      {
+        "file": "art/concepts/A-013/Wolf-Runs/Eight-directions.mp4",
+        "size": [
+          1280,
+          720
+        ],
+        "frames": 208,
+        "sha256": "bf8cc2f5cbd9adfa2e7c5593bea40bacd3c39acf93adad92344b49258644cb7d"
+      }
+    ]
+  }
+}

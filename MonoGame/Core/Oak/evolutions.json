@@ -43,10 +43,10 @@
   },
   {
     "from": ["hammer", "altar"], "tags": ["area", "impact", "flame", "zone"], "facts": ["fire", "burn", "hearth", "stun", "crowd"],
-    "does": "Dash into the lying wheel and it rolls on.",
+    "does": "Dash into the lying wheel and it rolls again at once.",
     "art": { "id": "wheel", "name": "The Midsummer Wheel", "raw": 560, "period": 5, "type": "fire", "stagger": 45, "reach": 7.5, "radius": 3.2, "flight": 9, "lasts": 4.5, "most": 2,
-      "effect": "A burning wheel rolls into the crowd, leaves a short track of fire, falls over and burns on." },
-    "numbers": { "wide": 1.2, "rest": 280, "track": 140, "trackLasts": 2.5, "kick": 1.8, "burn": 40 }
+      "effect": "A burning wheel rolls far through the crowd and leaves a track of fire. Then it falls over and burns down, and the next one comes." },
+    "numbers": { "run": 12, "wide": 1.2, "rest": 280, "track": 140, "trackLasts": 2.5, "kick": 1.8, "burn": 40 }
   },
   {
     "from": ["song", "drum"], "tags": ["wave", "area"], "facts": ["spirit"],

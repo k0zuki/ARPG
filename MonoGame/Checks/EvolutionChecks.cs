@@ -110,7 +110,9 @@ static class EvolutionChecks
         // The boat leaves dark water that slows.
         var boat = Stage("ferry", levies); bool mired = false; Go(boat, 220, default, () => mired |= boat.Mobs.Any(e => e.Mired > boat.Tick && e.Wet > boat.Tick)); Check(mired && boat.Mobs.Any(e => e.Element == "wet"), "dark water");
         // The wheel lies down, burns, and gets up again after a dash.
-        var wheel = Stage("wheel", levies); Go(wheel, 90); var lying = wheel.Works.FirstOrDefault(w => w.Kind == "wheel" && w.Phase == 1); Check(lying != null, "the wheel lies down");
+        var wheel = Stage("wheel", levies); float rolled = 0; int wheels = 0; Go(wheel, 130, default, () => { rolled = Math.Max(rolled, wheel.Works.Where(w => w.Kind == "wheel").Select(w => w.Way).DefaultIfEmpty().Max()); wheels = Math.Max(wheels, wheel.Works.Count(w => w.Kind == "wheel")); }); Check(rolled > 10 && wheels == 1, $"the wheel rolled {rolled:0.0} tiles, {wheels} at once");
+        var wait = Stage("wheel", levies); int second = 0; Go(wait, 600, default, () => { if (second == 0 && wait.Slots[0].Count == 2) second = wait.Tick; wheels = Math.Max(wheels, wait.Works.Count(w => w.Kind == "wheel")); }); Check(wheels == 1 && second is > 300 and < 480, $"the next wheel after {second} ticks, {wheels} at once");
+        var lying = wheel.Works.FirstOrDefault(w => w.Kind == "wheel" && w.Phase == 1); Check(lying != null, "the wheel lies down");
         Go(wheel, 25); wheel.P = lying!.P + new Vector2(-1.2f, 0); wheel.Dash = 0; wheel.Advance(Vector2.UnitX, true); Go(wheel, 6, Vector2.UnitX); Check(lying.Phase == 2, "a dash sets it going again"); Go(wheel, 40); Check(lying.Phase is 0 or 1 && lying.Fire == null == (lying.Phase == 0), "it rolls on");
         // The procession grows with the steps, up to eight.
         var walk = Stage("procession", levies); int most = 0; var home = walk.P; for (int i = 0; i < 40; i++) { Go(walk, 60, Unit(home + Dir(i * .7f) * 5 - walk.P)); most = Math.Max(most, walk.Works.Count(w => w.Kind == "drummer")); } Check(most is > 5 and <= 8, $"{most} drummers");

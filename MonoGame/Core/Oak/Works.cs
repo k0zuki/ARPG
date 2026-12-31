@@ -44,6 +44,8 @@ public sealed partial class Run
     {
         "procession" => (float)((afoot - s.Paced) / (s.Part("stride") * Interval(s) / s.Skill.Period)),
         "cuckoo" => Out("cuckoo").FirstOrDefault()?.Way ?? 0,
+        // The next wheel comes when this one has burned down.
+        "wheel" when Rolling is { } w => w.Phase == 1 ? 1 - (w.Until - Tick) / (float)Math.Max(1, w.Until - w.Since) : 0,
         _ => 1 - (s.Due - Tick) / (float)Frames(Interval(s))
     };
 
@@ -56,6 +58,7 @@ public sealed partial class Run
             case "wolf": Bite(s, w); return;
             case "procession": Drum(s, w); return;
             case "plough": Tug(s, w); return;
+            case "wheel" when Rolling != null: s.Due = Tick + 1; return;
         }
         var prey = Target(s);
         if (prey == null) { s.Due = Tick + 4; if (s.Hungry == 0) s.Hungry = Tick; return; }
@@ -314,7 +317,9 @@ public sealed partial class Run
         if (w.Way >= Dist(w.From, w.To)) w.Done = true;
     }
 
-    // THE MIDSUMMER WHEEL. 0 it rolls, 1 it lies and burns, 2 it is getting up after a dash.
+    // THE MIDSUMMER WHEEL. One at a time: it rolls its way, falls and burns down, and only then the next one comes. A dash into it sets it going again at once.
+    // The second wheel of a support does not count. 0 it rolls, 1 it lies and burns, 2 it is getting up after a dash.
+    Work? Rolling => Out("wheel").FirstOrDefault(w => !w.Again);
     void Trundle(Work w)
     {
         var c = w.C!; var s = c.Slot; float wide = Width(s);
@@ -326,14 +331,20 @@ public sealed partial class Run
         }
         if (w.Phase == 2) { if (Tick - w.Since >= 24) w.Turn(0, Tick); return; }
         float step = s.Skill.Flight / 60; var next = w.P + w.Dir * step; bool open = Terrain.Free(next, .4f);
+        // It rolls round a tree instead of falling at its foot.
+        for (int i = 0; i < 8 && !open; i++)
+        {
+            var bent = Dir(Angle(w.Dir) + (i / 2 + 1) * .35f * (i % 2 == 0 ? 1 : -1));
+            if (Terrain.Free(w.P + bent * step, .4f)) { w.Dir = bent; next = w.P + bent * step; open = true; }
+        }
         if (open)
         {
             int marks = (int)(w.Way / .9f); w.P = next; w.Way += step;
             if ((int)(w.Way / .9f) > marks) Areas.Add(new("cinders", w.P, .8f * wide, Tick, Frames(s.Part("trackLasts")), c));
             foreach (var e in Near(w.P, (float)s.Part("wide") * wide).ToArray()) if (w.Met.Add(e.Id)) Hit(e, c, w.Again ? After(s) : First(c), !w.Again, w.Again);
         }
-        if (open && w.Way < s.Skill.Reach) return;
-        w.Fire = new("altar", w.P, s.Skill.Radius * wide * (c.Has("slow") ? .75f : 1), Tick + 18, Burning(c), c); Areas.Add(w.Fire);
+        if (open && w.Way < s.Part("run")) return;
+        w.Fire = new("altar", w.P, s.Skill.Radius * wide * (c.Has("slow") ? .75f : 1), Tick + 18, Round(Burning(c) * Interval(s) / s.Skill.Period), c); Areas.Add(w.Fire); // A faster weapon burns down sooner.
         w.Turn(1, Tick); w.Until = w.Fire.Until;
     }
 

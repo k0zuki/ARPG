@@ -2,6 +2,12 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-31 · Claude · The wheel rolls farther
+
+- It rolls 12 tiles instead of 7.5 and goes round a tree instead of falling at its foot (135). There is one wheel at a time: it burns down in 4.5 seconds, and then the next one comes. A dash into it sets it rolling again at once. The bar under its icon fills while it burns down.
+- Faster attacks shorten the burning, so the next wheel comes sooner.
+- **Not compiled, not checked, not measured.** Two rule checks for it are written and wait for the next allowed build.
+
 ## 2026-12-31 · Claude · Aitvaras burns the enemies, not the ground
 
 - The bed of embers where he starts is gone, with its damage (134). Whoever he passes, there and back, is struck and burns 100 a second for three seconds, before it was 40. The flames leap up on a man as he goes by.

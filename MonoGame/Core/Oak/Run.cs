@@ -59,6 +59,10 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     public int Lured; public Vector2 Lure;
     public float Walk;
     public Cast? Wound;
+    // What the joined weapons do to him. Drunk: until when, from which barrel, and when he can strike again. Baited: until when he goes for the straw woman, and where she stands.
+    // Caught: until when stakes or a net hold him. Mired: until when he walks at half his pace. Notches of the cuckoo. Singed: when a track of fire can burn him again.
+    public int Drunk, Swing, Baited, Caught, Mired, Notches, Singed;
+    public Cast? Barrel; public Vector2 Bait;
 }
 public record Effect(string Id, Vector2 P, int Start, int Life, float Angle, float Size, Vector2? End, string Text);
 public sealed class Area(string kind, Vector2 p, float radius, int start, int life, Cast? cast = null, Soldier? owner = null)
@@ -82,7 +86,8 @@ public sealed class Shot(Vector2 p, Vector2 v, int life, Cast? cast, Soldier? en
     public Cast? C = cast;
     public Soldier? Owner = enemy;
     public HashSet<int> Seen = [];
-    public bool Returning, Skipped, Fledged;
+    // Lobbed: it flies over everyone and bursts where it comes down.
+    public bool Returning, Skipped, Fledged, Lobbed;
 }
 public sealed class Insect(Vector2 p, int life, Cast c)
 {
@@ -166,10 +171,10 @@ public sealed partial class Run
     public void StartRoom()
     {
         Mode = State.Fight;
-        Mobs.Clear(); Areas.Clear(); Bees.Clear(); Shots.Clear(); Waves.Clear(); Fx.Clear(); events.Clear(); deaths.Clear(); Sounds.Clear(); Dead.Clear(); feared.Clear();
+        Mobs.Clear(); Areas.Clear(); Bees.Clear(); Shots.Clear(); Waves.Clear(); Works.Clear(); Fx.Clear(); events.Clear(); deaths.Clear(); Sounds.Clear(); Dead.Clear(); feared.Clear();
         Tick = WaveIndex = Dash = Safe = Slow = Sick = Nightmare = Hurt = Shield = ShieldUntil = LapKills = DashEnd = Brisk = 0; stretch = 0;
         firstWave = firstArc = firstCurse = bread = 0; lastHeal = -60; nextBee = 120; Wall = -60; CastTick = -100; Hp90 = Hp180 = 0;
-        Shuffled = Dressing = Moving = false; priorAnswer = null; bank = null; Momentum = 0;
+        Shuffled = Dressing = Moving = false; priorAnswer = dashedFrom = null; sown = 0; bank = null; Momentum = 0;
         SiteIndex = new[] { 0, 2, 1, 4 }[Room]; P = Pos(SiteIndex); Nav.Fill(P); Scatter(); nextPush = 90; ghosts = coming = trained = 0; drip = 0; nextBearer = T.Marshal.First * 60;
         Bell = -1; FerryUntil = 0; hush = null; hushed = false;
         foreach (var s in Slots) { s.Due = 20; s.Previous = null; s.Count = s.Hungry = 0; s.Lead = s.Swell = 0; s.Cast = -100; }
@@ -291,6 +296,8 @@ public sealed partial class Run
         if (Tick >= Limit) { Mode = Route && Room < 3 ? State.Rest : State.Won; if (Mode == State.Won) Cue("victory"); return; }
         if (finds > 0) { finds--; Arm(); return; }
         if (gift) { gift = false; Present(); return; }
+        if (Exchange()) return;
+        if (ripened) { ripened = false; if (Ripe.Any(e => !asked.Contains(e.Id))) { Propose(); return; } }
         if (rollExtra > 0) { rollExtra--; Deal(); return; }
         if (Board()) return;
         LevelUp();

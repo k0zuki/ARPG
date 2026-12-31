@@ -221,6 +221,9 @@ public sealed partial class Run
             if (spirit && !hushed && Dist(e.P, P) < T.Night.HushWithin) { hushed = true; hush = e; hushFrom = Tick; }
             if (spirit && !Night) { e.Hp = 0; Show("steam", e.P); Cue("steam"); continue; }
             if (e.Stunned > Tick || e.Ice > Tick) { e.Wind = e.Rush = e.Leap = 0; Disturb(e); continue; }
+            // Stakes or a net hold him. Whoever is drunk has forgotten the hero.
+            if (e.Caught > Tick) { e.Wind = e.Rush = e.Leap = 0; e.Moving = e.Charging = false; Disturb(e); continue; }
+            if (e.Drunk > Tick) { Brawl(e); continue; }
             if (e.Rush > Tick) { Rush(e); continue; }
             if (e.Leap > Tick) { Lunge(e); continue; }
             if (e.Spent > Tick) { e.Moving = false; continue; }
@@ -243,6 +246,7 @@ public sealed partial class Run
                 if (Tick >= e.Wind) { e.Wind = 0; Release(e); }
                 continue;
             }
+            if (e.Baited > Tick) { Worry(e); continue; }
             float range = Reach(e.Role), d = Dist(e.P, P);
             if (d > 32 && Tick % 60 == e.Id % 60 && e.Role is not ("zaltys" or "kaukas"))
             {
@@ -315,6 +319,7 @@ public sealed partial class Run
                 if (r < 1.1f) repel += r < .0001f ? Dir(i * 2.39f) : Unit(delta) * (1.05f - MathF.Sqrt(r)) * 2.35f;
             }
             float slow = e.Slow > Tick ? .30f : 0;
+            if (e.Mired > Tick) slow += .5f;
             if (e.Poison.Count >= 5) slow += .4f;
             if (N("26") && e.Wet > Tick) slow += .15f;
             if (N("36") && e.Shock > Tick) slow += .1f;

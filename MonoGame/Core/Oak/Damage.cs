@@ -217,7 +217,7 @@ public sealed partial class Run
             if (c.Crit) Show("critical", e.P);
         }
         if (has("rain") || Fact(k, "wet") || N("28") && primary) Wet(e);
-        bool marked = k == "bow" && e.Mark > Tick;
+        bool marked = Born(k, "bow") && e.Mark > Tick;
         bool foretold = e.Doom > Tick && primary;
         // An omen that can move on is a third weaker.
         double told = foretold && e.News > 0 ? T.News.Share : 1;
@@ -243,7 +243,7 @@ public sealed partial class Run
         int guard = k is "spear" or "fork" or "hammer" or "sweep" or "bow" or "jar" && Guards(e, c.Origin) ? e.D.Attack.FrontReductionPct : 0;
         if (guard > 0) { Show("chip", e.P + e.Face * .5f, 18); Cue("iron-hit"); }
         var raw = (slam ? 60 : s.Raw) * c.Power * mult * learned;
-        Damage(e, raw, type, c, guard, direct: primary && (k != "altar" || c.Victims.Add(e.Id)), seam: e.Stunned > Tick ? (int)Best("seam") : 0);
+        Damage(e, raw, type, c, guard, direct: primary && (!Fact(k, "hearth") || c.Victims.Add(e.Id)), seam: e.Stunned > Tick ? (int)Best("seam") : 0);
         if (Fact(k, "curse")) Curse(e);
         if (has("stare") && e.Stare == 0) e.Stare = 1;
         if (primary && e.Impale > 0 && e.Stored != c.Serial)
@@ -273,13 +273,14 @@ public sealed partial class Run
         if (type == "cold" && e.Wet > Tick && e.CoolIce <= Tick) { e.Wet = 0; e.CoolIce = Tick + 180; if (e.Boss) Force(e, 25); else e.Ice = Tick + 60; Show("ice", e.P, 50); Cue("ice"); }
         if (has("slow")) e.Slow = Tick + Frames(c.Of("slow"));
         Steam(e);
-        if (raw > 0) Show("hit-" + (type switch { "fire" => "fire", "lightning" => "bolt", "cold" => "frost", "spirit" => k switch { "song" => "song", "drum" => "drum", "omen" => "bone", _ => "eye" }, _ => k switch { "swarm" => "honey", "bow" => "bow", "jar" => "water", _ => "iron" } }), e.P, 18);
+        if (raw > 0) Show("hit-" + (type switch { "fire" => "fire", "lightning" => "bolt", "cold" => "frost", "poison" => "honey", "spirit" => k switch { "song" => "song", "drum" or "procession" => "drum", "omen" => "bone", _ => "eye" }, _ => k switch { "swarm" => "honey", "bow" => "bow", "jar" => "water", _ => "iron" } }), e.P, 18);
         if (!e.Alive) return;
         if (raw > 0) Disturb(e);
         int points = (slam ? 45 : s.Stagger) + (melee ? (Is("smith") ? 15 : 0) + (N("10") ? 10 : 0) : 0) + (has("heavy") && !repeat ? 60 : 0) + (impact && N("13") ? 30 : 0) + (N("19") && melee && e.Wet > Tick ? 50 : 0) + (open ? (int)Best("stagger", "shield") : 0) + (first && c.Rested ? (int)Best("stagger", "rested") : 0);
-        if (primary && k != "altar" && (points >= Heavy || c.Crit || k == "bow" && raw >= e.Max * .3)) Reel(e, c, type == "physical");
+        if (primary && !Fact(k, "hearth") && (points >= Heavy || c.Crit || k == "bow" && raw >= e.Max * .3)) Reel(e, c, type == "physical");
         Force(e, Round(points * force * (repeat ? mult : 1) * (c.Primed && !Is("rider", 1) ? 2 : 1)), ring);
-        if (primary && melee)
+        // Stakes, boat and net move whom they catch in their own way.
+        if (primary && melee && !Fact(k, "carries"))
         {
             float shove = k != "fork" && s.Push > 0 || k == "fork" && !first ? s.Push : c.Primed && Is("rider", 1) ? 4 : 0;
             if (has("ram")) shove += (float)c.Of("ram");

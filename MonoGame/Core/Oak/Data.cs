@@ -136,8 +136,11 @@ public static class Data
     public static readonly Planner Plan = Read<Planner>("rules");
     public static readonly Region Map = Read<Region>("scene");
     public static readonly Dictionary<string, Role> Roles = Read<Guide>("roster").Roles.ToDictionary(x => x.Id);
-    public static readonly Dictionary<string, Art> Arts = B.Skills.ToDictionary(x => x.Id);
-    public static readonly Dictionary<string, Form> Forms = Plan.Skills.ToDictionary(x => x.Id);
+    // The weapons that two others become. They are never offered or found, so they stand apart from B.Skills. Arts and Forms know both kinds.
+    public static readonly Evolution[] Evolutions = Read<Evolution[]>("evolutions");
+    public static readonly Dictionary<string, Evolution> Joins = Evolutions.ToDictionary(x => x.Id);
+    public static readonly Dictionary<string, Art> Arts = B.Skills.Concat(Evolutions.Select(e => e.Art)).ToDictionary(x => x.Id);
+    public static readonly Dictionary<string, Form> Forms = Plan.Skills.Concat(Evolutions.Select(e => new Form(e.Id, e.Tags, e.Facts))).ToDictionary(x => x.Id);
     public static readonly Dictionary<string, Link> Links = B.Supports.ToDictionary(x => x.Id);
     public static readonly Dictionary<string, Persona> People = Plan.Heroes.ToDictionary(x => x.Id);
     public static readonly Dictionary<string, Fighter> Ranks = B.Enemies.ToDictionary(x => x.Id);

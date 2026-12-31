@@ -2,9 +2,20 @@
 
 *Updated 31 December 2026. One page, always current.*
 
-**Playtest 09 is ready, with everything new in it** (137). It passed the rule checks and the input checks. No person has played it yet, and it was not run on Windows here. Open `playtest/win-x64/VelnioNesti.exe`. Your progress from 08 comes along.
+**You have played playtest 09, and your first feedback is being programmed.** Nothing of it is in a build yet. Playtest 09 (137): open `playtest/win-x64/VelnioNesti.exe`. Your progress from 08 comes along.
 
-## What is new
+## What changes after your feedback
+
+| | What | Decision |
+|---|---|---|
+| **Joined weapons** | They come with the next weapon you find after both are at level 5, as one card among three. Nothing in the game gives the pairs away any more | 138 |
+| **The Midsummer Wheel** | Only one at a time. Slower, burns down faster, and the next one comes sooner. ChatGPT can draw how it burns down: [A-014](../art/ORDER.md) | 139 |
+| **The Cuckoo** | She flies slower and calls every 2 seconds, like a real one. Each call reaches much farther, and the blow falls with every third call | 146 |
+| **Build trials** | Gone from the menus, and so is the button for trying a new weapon | 140 |
+
+This part has not been compiled or checked. It needs your yes to a build.
+
+## What was new in playtest 09
 
 | | What | Decision |
 |---|---|---|
@@ -18,8 +29,6 @@
 | **Look** | Firelight and linen are always on, without a switch | 136 |
 
 All numbers are Claude's guesses.
-
-**To try a new weapon at once:** press V on the page of the heroes until the one you want is named there. The run begins with both old weapons at level 5 and brings nothing home. In a normal run, take the card, or choose *Not now* and press J in the pause.
 
 ## Questions for you
 
@@ -45,7 +54,7 @@ All numbers are Claude's guesses.
 
 | Area | Where we are | Waiting for |
 |---|---|---|
-| **Game** | Playtest 09 is the newest build | You: play it |
+| **Game** | Playtest 09 is the newest build. Your feedback on it is being programmed | You: a yes to the next build, when you want it |
 | **Plan** | [Four stages and an ordered list](../docs/PLAN.md). The campaign comes last | Nobody |
 | **Outline** | [Version 0.2](../docs/GAME_OUTLINE.md) | You: approve it chapter by chapter, when you like |
 | **ChatGPT** | Its instructions are ready. It has no scheduled task for this game yet | You: [set it up once](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) |

@@ -299,7 +299,6 @@ public sealed partial class Run
         if (finds > 0) { finds--; Arm(); return; }
         if (gift) { gift = false; Present(); return; }
         if (Exchange()) return;
-        if (ripened) { ripened = false; if (Ripe.Any(e => !asked.Contains(e.Id))) { Propose(); return; } }
         if (rollExtra > 0) { rollExtra--; Deal(); return; }
         if (Board()) return;
         LevelUp();

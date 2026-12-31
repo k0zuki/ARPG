@@ -16,9 +16,9 @@
   {
     "from": ["omen", "eye"], "tags": ["hex", "area"], "facts": ["spirit", "curse"],
     "does": "Her loop moves with you. Walk so that the same men lie under it several times.",
-    "art": { "id": "cuckoo", "name": "The Cuckoo", "raw": 130, "period": 4, "type": "spirit", "stagger": 0, "reach": 4, "radius": 2.8, "most": 1,
-      "effect": "She circles you and calls eight times. Each call cuts a notch into everyone below her. When the loop closes, all of them are struck and cursed, harder for each notch." },
-    "numbers": { "calls": 8, "more": 10 }
+    "art": { "id": "cuckoo", "name": "The Cuckoo", "raw": 220, "period": 6, "type": "spirit", "stagger": 0, "reach": 4, "radius": 4.5, "most": 1,
+      "effect": "She circles you slowly and calls three times. Each call cuts a notch into everyone around her. With the third, all of them are struck and cursed, harder for each notch." },
+    "numbers": { "calls": 3, "more": 25, "least": 1.5 }
   },
   {
     "from": ["hammer", "spear"], "tags": ["melee", "sharp", "impact"], "facts": ["physical", "stun"],
@@ -44,7 +44,7 @@
   {
     "from": ["hammer", "altar"], "tags": ["area", "impact", "flame", "zone"], "facts": ["fire", "burn", "hearth", "stun", "crowd"],
     "does": "Dash into the lying wheel and it rolls again at once.",
-    "art": { "id": "wheel", "name": "The Midsummer Wheel", "raw": 900, "period": 5, "type": "fire", "stagger": 45, "reach": 7.5, "radius": 3.2, "flight": 9, "lasts": 4.5, "most": 2,
+    "art": { "id": "wheel", "name": "The Midsummer Wheel", "raw": 900, "period": 4, "type": "fire", "stagger": 45, "reach": 7.5, "radius": 3.2, "flight": 7, "lasts": 2.5, "most": 1,
       "effect": "A burning wheel rolls far through the crowd and leaves a track of fire. Then it falls over and burns down, and the next one comes." },
     "numbers": { "run": 12, "wide": 1.2, "rest": 450, "track": 280, "trackLasts": 2.5, "kick": 1.8, "burn": 40 }
   },

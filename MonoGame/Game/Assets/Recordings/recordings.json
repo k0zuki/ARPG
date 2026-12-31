@@ -16,5 +16,9 @@
   "mead-burst": {"takes": 2, "volume": 0.427, "gap": 0.05},
   "more-burn": {"takes": 1, "volume": 0.249, "gap": 0.1},
   "cuckoo-call": {"takes": 1, "volume": 0.074, "gap": 1.2},
-  "wolf-howl": {"takes": 1, "volume": 0.189, "gap": 0.1}
+  "wolf-howl": {"takes": 1, "volume": 0.189, "gap": 0.1},
+  "net-tear": {"takes": 1, "volume": 0.215, "gap": 0.1},
+  "ferry-pass": {"takes": 1, "volume": 0.355, "gap": 0.1},
+  "wheel-roll": {"takes": 1, "volume": 0.312, "gap": 0.1},
+  "wheel-fall": {"takes": 1, "volume": 0.348, "gap": 0.1}
 }

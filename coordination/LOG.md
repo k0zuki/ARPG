@@ -2,12 +2,21 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
-## 2026-12-31 · Claude · Own sounds for four joined weapons
+## 2026-12-31 · Claude · Own sounds for seven joined weapons
 
-- **In the game's files (147):** the Mead Barrel bursts with a gush of mead, Morė's fire roars for three seconds and no longer starts in silence, the Iron Wolf howls, and the Cuckoo says a whole "cuck-oo". They replace the breaking jar, the shout from the cursed box and the bell of the omen.
-- The files come from `Tools/recordings.py`. Barrel, fire and howl match what the director heard on the listening page. The cuckoo is the same bird, but the call is whole, with its natural pause. How often she calls belongs to decision 146.
+- **In the game's files (147):** the Mead Barrel bursts with a gush of mead, Morė's fire roars for three seconds, the Iron Wolf howls, and the Cuckoo says a whole "cuck-oo". The rope of the Net snaps, the Ferry creaks through the water, and the Wheel rumbles while it rolls and crashes when it falls. A dash that starts the Wheel again also starts its sound again. The Plough stays silent.
+- The files come from `Tools/recordings.py` and match what the director heard on the listening page.
 - **Not checked:** not compiled, not run, not heard in a fight.
-- **Open:** sounds for the Plough, the Net, the Ferry and the Wheel wait for the director's picks.
+
+## 2026-12-31 · Claude · First feedback on the joined weapons and the menu
+
+- **Joining (138):** the card no longer opens by itself. The new weapon lies as the first card among those of the next weapon found, and again at the one after that. If nothing else is of use, *Not now* lies beside it. Weapon cards and the pause no longer show what belongs together, the trade of the fourth weapon no longer says what the partner is for, and J in the pause and V on the page of the heroes are gone.
+- **A marshal** now still brings a weapon when all four are at level 5 and two of them can become one. Otherwise that find would never have come.
+- **The Midsummer Wheel (139):** the pairs were a mistake. *Aftershock*, or a step of the tree, sent a second wheel 0.6 seconds after the first. Now there is one, and *Aftershock* strikes once more where it falls. It rolls 7 tiles a second instead of 9, burns 2.5 seconds instead of 4.5, and the next one comes after about 4.5 seconds instead of 6.
+- **Build trials (140):** out of the title page and the page of the heroes.
+- **The Cuckoo (146):** three slow, wide calls in 6 seconds instead of eight quick ones in 4. Each call is heard, seen as two rings and cuts a notch. The blow comes with the third. However fast the weapon gets, she never calls more often than every 1.5 seconds.
+- **Order A-014** for ChatGPT: the wheel burns down to ash. The delivered sheets show it falling and flames around it, but it stays whole.
+- **Not compiled, not run.** The checks and pictures are rewritten for the new way, but have not run either.
 
 ## 2026-12-31 · Claude · Playtest 09
 

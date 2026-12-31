@@ -54,6 +54,7 @@ public sealed partial class Run
         s.Swell = Starved(s); float w = Width(s);
         switch (s.Id)
         {
+            case "cuckoo" when Out("cuckoo").FirstOrDefault() is { Way: < 1 }: s.Due = Tick + 1; return;
             case "cuckoo": Close(s); return;
             case "wolf": Bite(s, w); return;
             case "procession": Drum(s, w); return;
@@ -94,14 +95,9 @@ public sealed partial class Run
                     var boat = Send("ferry", focus - dir * half, 600); boat.To = focus + dir * half; boat.Again = again;
                     boat.Fire = new("channel", boat.P, art.Width / 2 * w, Tick, Frames(2 * half / art.Flight + art.Lasts), c); Areas.Add(boat.Fire);
                 }
-                Launch(false); Repeat(c, _ => Launch(true)); Cue("jar-break"); break;
+                Launch(false); Repeat(c, _ => { Launch(true); Cue("ferry-pass"); }); Cue("ferry-pass"); break;
             case "wheel":
-                void Roll(Vector2 at, bool again)
-                {
-                    if (Out("wheel").Count() >= art.Most) { var old = Out("wheel").First(); if (old.Fire != null) Areas.Remove(old.Fire); Works.Remove(old); }
-                    Send("wheel", at + dir * .8f, 3600).Again = again;
-                }
-                Roll(P, false); Repeat(c, at => Roll(at, true)); Cue("altar"); break;
+                Send("wheel", P + dir * .8f, 3600); Cue("wheel-roll"); break;
             case "aitvaras":
                 var from = dashedFrom is { } d && Dist(d, P) < s.Part("near") ? d : P;
                 var serpent = Send("aitvaras", from, 900); serpent.Dir = Unit(focus - from); serpent.To = focus + serpent.Dir * (float)s.Part("past");
@@ -208,23 +204,27 @@ public sealed partial class Run
         e.Face = Unit(at - e.P);
     }
 
-    // THE CUCKOO. She arrives at the end of her loop exactly when the weapon is due.
+    // THE CUCKOO. Every call one hears cuts notches, and with the last call of a loop everyone who has some is struck (146).
+    // A bird does not call faster than so many seconds after her last call ("least"). Whatever attack speed is left over then makes the blow harder.
+    float Loop(Slot s) => (float)Math.Max(Interval(s), s.Part("calls") * s.Part("least"));
     void Circle(Work w, Slot s)
     {
-        int calls = (int)s.Part("calls"); w.Way += (1 - w.Way) / Math.Max(1, s.Due - Tick);
+        int calls = (int)s.Part("calls"); w.Way += (float)Math.Min((1 - w.Way) / Math.Max(1, s.Due - Tick), 1 / (60 * calls * s.Part("least")));
         var was = w.P; w.P = P + Dir(w.Way * MathF.Tau) * s.Skill.Reach; w.Dir = w.P - was;
         if (w.Number >= calls || w.Way * calls < w.Number + 1) return;
         w.Number++; w.Since = Tick; Show("cuckoo-call", w.P, 28); Cue("cuckoo-call");
         foreach (var e in Near(w.P, s.Skill.Radius * Width(s))) { e.Notches = Math.Min(calls, e.Notches + 1); Show("notch", e.P, 20); }
+        // Her call has two beats, and the ring on the ground shows both.
+        var at = w.P; Later(24, () => Show("cuckoo-call", at, 28));
     }
     void Close(Slot s)
     {
         if (Out("cuckoo").FirstOrDefault() is { } bird) { bird.Way = 0; bird.Number = 0; }
-        s.Due = Tick + Frames(Interval(s));
+        s.Due = Tick + Frames(Interval(s)); double spare = Loop(s) / Interval(s);
         var cut = Mobs.Where(e => e.Alive && e.Notches > 0).ToArray(); if (cut.Length == 0) return;
         if (Begin(s, P, Face, Width(s), true) is not { } c) return; // Banked: the notches stay for the next loop.
         Cue("spirit-strike");
-        foreach (var e in cut) { int n = e.Notches; e.Notches = 0; Show("eye", e.P, 48); Hit(e, c, n * (1 + (n - 1) * s.Part("more") / 100)); }
+        foreach (var e in cut) { int n = e.Notches; e.Notches = 0; Show("eye", e.P, 48); Hit(e, c, n * (1 + (n - 1) * s.Part("more") / 100) * spare); }
     }
 
     // THE IRON WOLF. 0 he runs, 1 he bites, 2 he howls. Number: when he howls next.
@@ -319,8 +319,8 @@ public sealed partial class Run
     }
 
     // THE MIDSUMMER WHEEL. One at a time: it rolls its way, falls and burns down, and only then the next one comes. A dash into it sets it going again at once.
-    // The second wheel of a support does not count. 0 it rolls, 1 it lies and burns, 2 it is getting up after a dash.
-    Work? Rolling => Out("wheel").FirstOrDefault(w => !w.Again);
+    // Aftershock sends no second wheel (139). It strikes once more around the place where this one falls. 0 it rolls, 1 it lies and burns, 2 it is getting up after a dash.
+    Work? Rolling => Out("wheel").FirstOrDefault();
     void Trundle(Work w)
     {
         var c = w.C!; var s = c.Slot; float wide = Width(s);
@@ -330,7 +330,7 @@ public sealed partial class Run
             if (Tick >= DashEnd || Tick - w.Since < 20 || Dist(P, w.P) > s.Part("kick")) return;
             Areas.Remove(w.Fire); w.Fire = null; w.Dir = DashDir; w.Met.Clear(); w.Way = 0; w.Turn(2, Tick); w.Until = Tick + 3600; Cue("dash"); return;
         }
-        if (w.Phase == 2) { if (Tick - w.Since >= 24) w.Turn(0, Tick); return; }
+        if (w.Phase == 2) { if (Tick - w.Since >= 24) { w.Turn(0, Tick); Cue("wheel-roll"); } return; }
         float step = s.Skill.Flight / 60; var next = w.P + w.Dir * step; bool open = Terrain.Free(next, .4f);
         // It rolls round a tree instead of falling at its foot.
         for (int i = 0; i < 8 && !open; i++)
@@ -342,11 +342,12 @@ public sealed partial class Run
         {
             int marks = (int)(w.Way / .9f); w.P = next; w.Way += step;
             if ((int)(w.Way / .9f) > marks) Areas.Add(new("cinders", w.P, .8f * wide, Tick, Frames(s.Part("trackLasts")), c));
-            foreach (var e in Near(w.P, (float)s.Part("wide") * wide).ToArray()) if (w.Met.Add(e.Id)) Hit(e, c, w.Again ? After(s) : First(c), !w.Again, w.Again);
+            foreach (var e in Near(w.P, (float)s.Part("wide") * wide).ToArray()) if (w.Met.Add(e.Id)) Hit(e, c, First(c));
         }
         if (open && w.Way < s.Part("run")) return;
         w.Fire = new("altar", w.P, s.Skill.Radius * wide * (c.Has("slow") ? .75f : 1), Tick + 18, Round(Burning(c) * Interval(s) / s.Skill.Period), c); Areas.Add(w.Fire); // A faster weapon burns down sooner.
-        w.Turn(1, Tick); w.Until = w.Fire.Until;
+        w.Turn(1, Tick); w.Until = w.Fire.Until; Cue("wheel-fall");
+        c.Origin = w.P; Repeat(c, at => { Show("dust", at); Cue("wall-crash"); foreach (var e in Near(at, s.Skill.Radius * wide).ToArray()) Hit(e, c, After(s), false, true); });
     }
 
     // THE PROCESSION. A beat every five steps. The drummers strike in turn, odd and even. Since: when one last struck.
@@ -453,7 +454,7 @@ public sealed partial class Run
             Hit(e, c, Share(s, "tear"), false, true); Force(e, 60);
             if (e.Alive && c.Has("ram")) Push(e, Unit(e.P - P), (float)c.Of("ram"), c);
         }
-        w.Turn(2, Tick); w.Until = Tick + 30; Cue("wall-crash");
+        w.Turn(2, Tick); w.Until = Tick + 30; Cue("net-tear");
     }
 
     // ŽEMYNA'S PLOUGH. A root every step and a half, and every fourth is missing. Dashes leave none.

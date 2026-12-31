@@ -114,7 +114,7 @@ public sealed partial class CrossingGame
     {
         Box(0, 0, 1280, 720, Ink * .84f);
         Label($"Level {s.Level}    /    {s.Hp} health    /    {s.Kills} slain", 640, 106, Gold, 1);
-        Text(s.Trading ? "The ferryman holds out his hand" : s.Joining ? s.Options[0].Kind == "join" ? "Two weapons can become one" : "One support has no place" : s.Arming ? s.Options[0].Kind == "level" ? "Improve a weapon" : s.Options[^1].Kind == "level" ? "A new weapon, or a better one" : "Choose a weapon" : "Choose a gift", 640, 159, 4, Paper, 1);
+        Text(s.Trading ? "The ferryman holds out his hand" : s.Joining ? "One support has no place" : s.Offering ? "Two weapons can become one" : s.Arming ? s.Options[0].Kind == "level" ? "Improve a weapon" : s.Options[^1].Kind == "level" ? "A new weapon, or a better one" : "Choose a weapon" : "Choose a gift", 640, 159, 4, Paper, 1);
         for (int j = 0; j < s.Options.Count; j++)
         {
             var o = s.Options[j]; var r = ChoiceCard(j); Panel(r, j == roll);
@@ -131,15 +131,10 @@ public sealed partial class CrossingGame
             Wrap(o.Detail, x, r.Y + 157, 316, 1, Paper, 24);
             string example = s.InNumbers(o); if (example != "") Wrap(example, x, r.Y + 294, 318, 0, Green, 17);
             if (o.Excludes != "") Wrap(o.Excludes, x, r.Y + (example == "" ? 294 : 332), 318, 0, Warn, 17);
-            // A weapon that belongs to one he carries is marked, and with what it can become.
-            if (o.Kind is "weapon" or "level" && s.Matches(o.Id).FirstOrDefault() is { } made)
-            {
-                TileIcon(made.Id, r.Right - 52, r.Bottom - 46, 32); Box(x, r.Bottom - 54, r.Width - 50, 1, Bronze);
-                Wrap($"With {Arts[made.Partner(o.Id)].Name}, both at level {B.Weapons.Top}: {made.Art.Name}", x, r.Bottom - 34, 270, 0, Green, 16);
-            }
             Wrap(o.Cost, x, r.Y + (o.Kind == "weapon" ? 278 : 254), 318, 0, Gold, 19);
         }
-        if (s.Joining) Text(s.Options[0].Kind == "join" ? "Both old weapons are gone then, and a place for a new weapon is free." : "The weapons are too full for it. Take one of these instead.", 640, 194, 1, Sand, 1);
+        if (s.Joining) Text("The weapons are too full for it. Take one of these instead.", 640, 194, 1, Sand, 1);
+        else if (s.Offering) Text("Both old weapons are gone then, and a place for a new weapon is free.", 640, 194, 1, Sand, 1);
         else if (s.Trading) Text($"His toll is {T.Ferry.Price} amber.   You have {s.Amber}.", 640, 602, 2, Gold, 1);
         else ChoiceTools(s);
         Label($"1 – {s.Options.Count}    Choose    /    Arrows and Enter", 640, 666, Sand, 1);
@@ -170,7 +165,7 @@ public sealed partial class CrossingGame
         for (int j = 0; j < s.Slots.Count; j++)
         {
             var a = s.Slots[j]; int x = 61 + j * 293;
-            Panel(new(x, 155, 278, 316)); TileIcon(a.Id, x + 9, 171, 47);
+            Panel(new(x, 155, 278, 297)); TileIcon(a.Id, x + 9, 171, 47);
             Text((j + 1) + "   " + a.Skill.Name, x + 62, 186, 2, Paper);
             Text((a.Joined ? "Joined" : $"Level {a.Level}") + $"  ·  {a.Skill.Raw * s.Power(a):0.#}  ·  {s.Interval(a):0.##} s", x + 62, 213, 0, Gold);
             for (int i = 0; i < a.Links.Count; i++)
@@ -182,21 +177,7 @@ public sealed partial class CrossingGame
                 if (a.Rank(id) > 1) Text(a.Rank(id).ToString(), x + 262, y, 1, a.Grown(id) ? Gold : Sand, 1);
             }
         }
-        // What each weapon can become. The missing partner is dark. Its story stands below while the pointer is on it.
-        string story = "";
-        for (int j = 0; j < s.Slots.Count && s.Made == ""; j++)
-        {
-            int x = 61 + j * 293 + 15; var own = s.Slots[j]; Text("Joins with", x, 450, 0, Fog); x += 84;
-            foreach (var e in Skuodas.Run.Futures(own.Id))
-            {
-                string mate = e.Partner(own.Id); var held = s.Slots.Find(z => z.Id == mate); var spot = new Rectangle(x, 436, 28, 28);
-                TileIcon(mate, x, 436, 28); if (held == null) Box(x, 436, 28, 28, Ink * .62f); else Border(spot, held.Full && own.Full ? Gold : Bronze);
-                if (spot.Contains(pointerX, pointerY)) story = $"{own.Skill.Name} and {Arts[mate].Name}, both at level {B.Weapons.Top}, can become {e.Art.Name}. " + e.Art.Effect;
-                x += 42;
-            }
-        }
-        if (story != "") Wrap(story, 64, 500, 890, 1, Paper, 23);
-        else if (links.Length > 0)
+        if (links.Length > 0)
         {
             var v = links[swap]; var item = Links[v.id];
             Text(item.Name, 64, 488, 3, Paper);
@@ -210,7 +191,6 @@ public sealed partial class CrossingGame
         else Wrap(Describe(s.Slots[0].Skill) + (s.Slots[0].Full && !s.Slots[0].Joined ? " " + s.Slots[0].Skill.Peak?.Text : ""), 64, 510, 900, 2, Sand, 26);
         Button(ResumeButton, "ESC    RESUME", !parting);
         Button(RetryButton, "R    RETRY SEED");
-        if (s.Ripe.Length > 0 && !parting) Button(JoinButton, "J    JOIN", true);
         Button(LeaveButton, parting ? "ENTER    END IT" : "TAB    END THE RUN", parting);
         if (parting) Text(!Counts(s) ? "This run ends here. Esc takes it back." : "This run ends here. Its amber and experience come home. Esc takes it back.", 64, 705, 0, Warn);
         SoundPanel();
@@ -245,7 +225,7 @@ public sealed partial class CrossingGame
         }
         Label($"Level {s.Level}    /    {s.Kills} slain    /    {s.Hits} hits taken    /    {s.ArmourBreaks} breaks", cx, Row(455, 487), Paper, 1);
         Text(string.Join(gap, $"{s.Collected} XP collected", $"{s.Amber} amber left", $"{s.Broken} caches broken", $"{s.Leached} HP stolen"), cx, Row(481, 507), 0, Fog, 1);
-        Text(s.Showcase ? "Build trial    ·    Nothing is kept" : s.Practice ? "Try-out of a new weapon    ·    Nothing is kept" : rest ? "The road continues." : FormattableString.Invariant($"+{earned:N0} amber") + gap + FormattableString.Invariant($"+{grown:N0} lasting experience") + (ripe == 0 ? "" : gap + (ripe == 1 ? "1 new point for the grove" : $"{ripe} new points for the grove")), cx, Row(507, 527), 1, Gold, 1);
+        Text(s.Showcase ? "Build trial    ·    Nothing is kept" : rest ? "The road continues." : FormattableString.Invariant($"+{earned:N0} amber") + gap + FormattableString.Invariant($"+{grown:N0} lasting experience") + (ripe == 0 ? "" : gap + (ripe == 1 ? "1 new point for the grove" : $"{ripe} new points for the grove")), cx, Row(507, 527), 1, Gold, 1);
         if (rest) Button(new(444, 546, 392, 59), "ENTER    CONTINUE", true);
         else { Button(EndButton(s, 0), "R    RETRY SEED", true); Button(EndButton(s, 1), "ENTER    NEW SEED", true); }
         if (rest) Hints(cx, 650, 1, ("Tab   Return to heroes", Keys.Tab));

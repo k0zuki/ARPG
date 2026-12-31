@@ -18,33 +18,21 @@ public sealed partial class Run
     public string Made { get; private set; } = "";
     // Whether the fourth weapon has been given away for a missing partner.
     public bool Traded { get; private set; }
-    // A try-out: two weapons are at their last level from the beginning, and nothing comes home.
-    public readonly bool Practice;
     // Supports for which there is no place now. They wait for the next weapon.
     public readonly List<(string Id, int Level)> Waiting = [];
     readonly Queue<(string Id, int Level)> homeless = new();
-    readonly HashSet<string> asked = [];
-    bool ripened;
     Random mender = null!;
 
-    public bool Joining => Mode == State.Draft && Options.Count > 0 && Options[0].Kind is "join" or "exchange";
+    // A new weapon made of two lies among the cards of a find. It always comes first.
+    public bool Offering => Mode == State.Draft && Options.Count > 0 && Options[0].Kind == "join";
+    // After the joining a support has found no place.
+    public bool Joining => Mode == State.Draft && Options.Count > 0 && Options[0].Kind == "exchange";
     // Whether this weapon is the other one, or was made from it. What a hero can do with his own weapon stays with him.
     static bool Born(string weapon, string from) => weapon == from || Joins.TryGetValue(weapon, out var e) && e.From.Contains(from);
     public static IEnumerable<Evolution> Futures(string weapon) => Evolutions.Where(e => e.From.Contains(weapon));
     Slot? Held(string weapon) => Slots.Find(s => s.Id == weapon);
-    // What can be joined now.
+    // What can be joined now. The next find offers it (138). Nothing in the game tells beforehand what belongs together.
     public Evolution[] Ripe => Made != "" ? [] : [.. Evolutions.Where(e => e.From.All(id => Held(id) is { Full: true }))];
-    // What a new weapon could become together with one the hero carries.
-    public IEnumerable<Evolution> Matches(string weapon) => Made != "" ? [] : Futures(weapon).Where(e => Held(e.Partner(weapon)) != null);
-
-    void Rehearse(string join)
-    {
-        mender = new Random(Seed ^ 77213);
-        if (join == "") return;
-        Slots.Clear();
-        foreach (string id in Joins[join].From) { var s = new Slot(id); while (!s.Full) s.Rise(); Slots.Add(s); }
-        ripened = true;
-    }
     // Where every support goes when some weapons leave and a new one comes. First everyone on the weapon that carries him, and those of the old weapons on the new one.
     // Who does not suit it moves to another weapon. Slot is -1 when there is no place for him.
     (List<Slot> Hand, List<(string Id, int Level, int Slot)> Places) Reckon(string[] gone, string born)
@@ -86,13 +74,6 @@ public sealed partial class Run
         var s = Slots[slot]; s.Links.Add(id); level = Math.Min(level, Links[id].Top);
         if (level > 1) s.Raised[id] = level;
     }
-    // The card of each possible joining, and the way to leave it for later.
-    void Propose()
-    {
-        Mode = State.Draft; Options.Clear();
-        foreach (var e in Ripe.Take(2)) { asked.Add(e.Id); Options.Add(new("join", e.Id, 0, e.Art.Name, e.Art.Effect, e.Does, Moves(e))); }
-        Options.Add(new("later", "", 0, "Not now", "Both weapons stay as they are. You find this again in the pause.", "One such joining in a run."));
-    }
     // What happens to the supports, in words.
     public string Moves(Evolution e)
     {
@@ -105,8 +86,6 @@ public sealed partial class Run
         var none = places.Where(p => p.Slot < 0).ToArray(); if (none.Length > 0) says.Add("You exchange: " + Names(none) + ".");
         return string.Join(" ", says);
     }
-    // From the pause.
-    public void Join() { if (Mode == State.Fight && Ripe.Length > 0) Propose(); }
     void Join(Evolution e)
     {
         Settle(e.From, e.Id); Made = e.Id;
@@ -134,10 +113,10 @@ public sealed partial class Run
     {
         if (!CanPart) return null;
         var last = Slots[^1];
-        // For the weapon with the most levels, so that as little as possible is still missing.
+        // For the weapon with the most levels, so that as little as possible is still missing. The card does not say what the partner is for.
         var (own, e) = Slots.SkipLast(1).SelectMany(s => Futures(s.Id).Select(e => (Own: s, e))).OrderByDescending(x => x.Own.Level).ThenBy(_ => mender.Next()).First();
         string partner = e.Partner(own.Id);
-        return new("part", partner, Slots.Count - 1, Arts[partner].Name, $"It takes the place of {last.Skill.Name} and begins at level 1. With {own.Skill.Name} it can become {e.Art.Name}.", $"All levels of {last.Skill.Name} are lost. Once in a run.", Old: last.Id);
+        return new("part", partner, Slots.Count - 1, Arts[partner].Name, $"It takes the place of {last.Skill.Name} and begins at level 1.", $"All levels of {last.Skill.Name} are lost. Once in a run.", Old: last.Id);
     }
     // True when the card was one of these.
     bool Decide(Option b)

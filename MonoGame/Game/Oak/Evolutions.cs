@@ -194,7 +194,7 @@ public sealed partial class CrossingGame
     }
     void Wheel(Work w, Vec at, int tick, int age, int heading, float alpha)
     {
-        var (way, flip) = Drawing(heading); string own = "wheel-" + way + "-"; alpha *= w.Again ? .7f : 1; bool drawn;
+        var (way, flip) = Drawing(heading); string own = "wheel-" + way + "-"; bool drawn;
         Glow(at - new Vec(0, 28), 78, Warn * (.45f * alpha));
         if (w.Phase == 2)
         {
@@ -245,7 +245,7 @@ public sealed partial class CrossingGame
             if (w.Kind == "cuckoo") yield return (w.P.Y + .5f, () =>
             {
                 var at = Feet(w.P); batch.Draw(halo, new Rectangle((int)at.X - 12, (int)at.Y - 4, 24, 8), Color.Black * .6f);
-                bool called = s.Tick - w.Since < 14; Glow(at - new Vec(0, 46), called ? 60 : 34, Ice * (called ? .6f : .3f));
+                bool called = s.Tick - w.Since is < 14 or >= 24 and < 38; Glow(at - new Vec(0, 46), called ? 60 : 34, Ice * (called ? .6f : .3f));
                 int[] beat = [0, 0, 1, 2, 3, 4, 4, 5, 2, 1, 0];
                 if (!Put("cuckoo", beat[s.Tick / 3 % beat.Length], at - new Vec(0, 46), w.Dir.X < 0)) Diamond(at - new Vec(0, 46), 12, Ice, 5);
             });

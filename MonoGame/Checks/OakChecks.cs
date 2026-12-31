@@ -236,7 +236,10 @@ static class OakChecks
         {
             finds++; Check(run.Arming, "a find is no level-up"); int held = run.Slots.Count, wanting = run.Wanting;
             Check(run.Options.Count(o => o.Kind == "level") == (held >= 4 ? run.Options.Count : held >= w.MixFrom ? 1 : 0) && run.Options.Select(o => o.Id).Distinct().Count() == run.Options.Count, "new weapons and levels are mixed");
-            run.Choose(finds % run.Options.Count); Check(run.Wanting <= wanting + top - 2 && run.Legal(), "a find is used up");
+            // Two weapons that belong together are taken when they lie there. So no fourth weapon has to be given away, and the joining itself is left for later.
+            int pair = run.Options.FindIndex(o => o.Kind == "weapon" && run.Matches(o.Id).Any()); run.Choose(pair >= 0 ? pair : finds % run.Options.Count);
+            for (int i = 0; i < 3 && run.Mode == State.Fight; i++) { run.Safe = run.Tick + 999; run.Advance(default); } if (run.Joining) run.Choose(run.Options.Count - 1);
+            Check(run.Wanting <= wanting + top - 2 && run.Legal(), "a find is used up");
         }
         Check(finds == all && run.Slots.Count == 4 && run.Slots.All(s => s.Full) && run.Wanting == 0 && run.Amber == 5, "every weapon reaches its peak, then a find gives amber");
         Console.WriteLine($"PASS  12 weapons climb to level {top}, {finds} finds fill a run");
@@ -352,7 +355,8 @@ static class OakChecks
         {
             var r = new Run(1, nodes: steps) { WaveIndex = 26 }; r.Caches.Clear(); r.Slots.Clear(); r.Slots.Add(new("spear") { Due = 0 });
             var foe = r.Spawn(Ranks["teutonic.master"], r.P + Clear(r) * 2); var at = foe.P;
-            for (int i = 0; i < 3600; i++) { foe.P = at; foe.Hp = foe.Max; foe.Ready = r.Tick + 99; r.Safe = r.Tick + 9; r.Advance(default); }
+            // A level-up would stop the minute, so nobody else stays and nothing is learned.
+            for (int i = 0; i < 3600; i++) { r.Mobs.RemoveAll(x => x != foe); r.Xp = 0; foe.P = at; foe.Hp = foe.Max; foe.Ready = r.Tick + 99; r.Safe = r.Tick + 9; r.Advance(default); }
             return r.Slots[0].Count;
         }
         int calm = Strikes(), set = Strikes("forge.horn3"); Check(set > calm && set <= calm * 1.06 + 1, $"Set Feet: {set} strikes instead of {calm}");

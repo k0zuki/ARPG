@@ -204,7 +204,7 @@ public sealed partial class CrossingGame
         var q = Feet(e.P); var spot = figures.Foes.GetValueOrDefault(e.D.Id) ?? new(-90, -103);
         int side = e.Left ? -1 : 1, x = (int)q.X, bar = (int)q.Y + spot.Bar, intent = (int)q.Y + spot.Intent, w = e.Boss ? 80 : e.Elite ? 52 : 36;
         bool warns = e.Wind > s.Tick, hurt = e.Hp < e.Max;
-        if (e.Burn > s.Tick) Glow(q, 32, Warn * (.65f * (1 - .85f * Yield(s, e))));
+        if (e.Burn > s.Tick) Glow(q, 32, Warn * (.65f * Among(s) * (1 - .85f * Yield(s, e))));
         if (e.News == 2 && e.Doom > s.Tick) Twig(q + new Vec(-16, 3), .3f);
         if (hurt || e.Elite)
         {

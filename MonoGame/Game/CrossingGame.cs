@@ -222,7 +222,8 @@ public sealed partial class CrossingGame : Game
             GraphicsDevice.GetBackBufferData(rgba);
             using var s = File.Create(Path.Combine(capture, $"frame-{renderCount++:00}.png"));
             frame.SaveAsPng(s, 1280, 720);
-            if (renderCount >= (classic ? 9 : 86)) Exit();
+            // --oak-shots folder 89 100 takes only those pictures, so that the work can be shared.
+            if (renderCount >= (classic ? 9 : args[0] == "--oak-shots" && args.Length >= 4 ? int.Parse(args[3]) + 1 : 111)) Exit();
         }
         base.Draw(gameTime);
     }

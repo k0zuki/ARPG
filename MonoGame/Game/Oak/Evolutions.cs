@@ -55,11 +55,14 @@ public sealed partial class CrossingGame
             case "channel":
                 var way = Feet(a.End) - at; float length = way.Length(); var dir = Unit(way.LengthSquared() > 1 ? way : new(1, 0));
                 float left = Math.Clamp((a.Until - s.Tick) / 40f, 0, 1);
-                for (float x = 64; x < length + 64; x += 128)
+                var water = joined.Sheets.TryGetValue("channel", out var bed) ? Sheet("Evolutions/channel") : null; int film = Film(s.Tick, 12, 8, true); const int Slice = 8;
+                if (water == null) { Line(at, at + dir * length, Ice * (.3f * left), 2 * r); return true; }
+                // Laid in thin slices, so that it runs out softly at both ends and gives way softly to a warning.
+                for (float x = 0; x < length; x += Slice)
                 {
-                    // Both ends run out thinly.
-                    float mid = Math.Min(x, length), end = Math.Clamp(Math.Min(mid, length - mid) / 90 + .35f, 0, 1), there = Quiet(a.P + (a.End - a.P) * (mid / Math.Max(1, length)), 1.5f, .3f);
-                    if (!Put("channel", Film(s.Tick, 12, 8, true), at + dir * x, z: r / 32, alpha: left * end * there, angle: Angle(dir))) Line(at + dir * (x - 64), at + dir * Math.Min(length, x + 64), Ice * (.3f * left), 2 * r);
+                    float end = Math.Clamp(Math.Min(x, length - x) / 80, 0, 1), there = Quiet(a.P + (a.End - a.P) * (x / Math.Max(1, length)), 1.5f, .35f); var spot = at + dir * x;
+                    if (spot.X < -80 || spot.X > 1360 || spot.Y < -80 || spot.Y > 800) continue;
+                    batch.Draw(water, new Vector2(spot.X, spot.Y), new Rectangle(film % bed!.Columns * bed.Tile[0] + (int)x % bed.Tile[0], film / bed.Columns * bed.Tile[1], Slice, bed.Tile[1]), Color.White * (.85f * left * end * there), Angle(dir), new Vector2(0, bed.Anchor[1]), new Vector2(1.01f, r / 32), SpriteEffects.None, 0);
                 }
                 return true;
             case "cinders":
@@ -105,7 +108,7 @@ public sealed partial class CrossingGame
     {
         foreach (var w in s.Works)
         {
-            float far = w.Kind == "net" ? -1.1f : w.Kind == "palisade" ? -1 : 0;
+            float far = w.Kind == "net" ? -1.1f : w.Kind == "palisade" ? -1 : w.Kind == "more" ? 1.1f : 0; // The straw woman stands in front of most who crowd around her.
             if (w.Kind is not ("root" or "cuckoo" or "aitvaras" or "sash")) yield return (w.P.Y + far, w.P, () => Stand(s, w));
             if (w.Kind == "net") yield return (w.P.Y + 1.2f, w.P, () => Mesh(s, w, "net-near"));
         }
@@ -144,7 +147,7 @@ public sealed partial class CrossingGame
                 if (!drawn) { Line(at, at - new Vec(0, 90), Sand, 8); Line(at + new Vec(-40, -62), at + new Vec(40, -62), Sand, 8); }
                 break;
             case "wolf": Wolf("wolf", w, at, tick, quiet); break;
-            case "grey": Wolf("grey", w, at, tick, .62f * quiet * Math.Clamp(Math.Min(life, w.Until - tick) / 14f, 0, 1)); break;
+            case "grey": Wolf("grey", w, at, tick, .85f * quiet * Math.Clamp(Math.Min(life, w.Until - tick) / 14f, 0, 1)); break;
             case "palisade":
                 // The row is as wide as its blow. Several drawn rows stand side by side for that.
                 float wide = Arts["palisade"].Width * 32 * s.Width(w.C!.Slot); int rows = Math.Max(1, (int)MathF.Ceiling(wide / 118)); var side = Skuodas.Run.Cross(w.Dir);
@@ -283,26 +286,33 @@ public sealed partial class CrossingGame
         if (e.Mired <= s.Tick || !s.Slots.Any(a => a.Id == "plough")) return;
         Put(front ? "clasp-front" : "clasp-rear", 12 + Film(s.Tick + e.Id * 7, 24, 12, true), q, e.Left, alpha: Quiet(e.P));
     }
-    static readonly Dictionary<string, Color> Hues = new() { ["fire"] = new(255, 150, 70), ["cold"] = new(140, 205, 255), ["lightning"] = new(190, 205, 255), ["spirit"] = new(140, 235, 215), ["poison"] = new(165, 225, 95), ["wet"] = new(120, 175, 225) };
+    static readonly Dictionary<string, Color> Hues = new() { ["fire"] = new(255, 128, 52), ["cold"] = new(140, 205, 255), ["lightning"] = new(190, 205, 255), ["spirit"] = new(140, 235, 215), ["poison"] = new(165, 225, 95), ["wet"] = new(120, 175, 225) };
     // The element of a joined weapon colours him for three seconds, and his body shows it twice as strongly as for any other weapon.
     Color Coloured(Run s, Soldier e, Color plain)
     {
         if (e.Lit <= s.Tick || !Hues.TryGetValue(e.Element, out var hue)) return plain;
-        float left = Math.Min(1, (e.Lit - s.Tick) / 40f), beat = e.Element == "lightning" ? (s.Tick + e.Id * 5) % 11 < 4 ? .9f : .25f : .5f + .15f * Sin((s.Tick + e.Id * 9) * .2f);
+        float left = Math.Min(1, (e.Lit - s.Tick) / 40f), beat = e.Element == "lightning" ? (s.Tick + e.Id * 5) % 11 < 4 ? .9f : .25f : (e.Element == "spirit" ? .62f : .5f) + .15f * Sin((s.Tick + e.Id * 9) * .2f);
         return Color.Lerp(plain, hue, left * beat);
+    }
+    // In a crowd the lights of all of them would melt into one pale cloud, so each shines less.
+    int shining, counted = -1;
+    float Among(Run s)
+    {
+        if (counted != s.Tick) { counted = s.Tick; shining = s.Mobs.Count(e => e.Lit > s.Tick || e.Burn > s.Tick); }
+        return Math.Min(1, 4f / Math.Max(1, shining));
     }
     void Kindled(Run s, Soldier e, Vec q, bool left, float yield, bool behind)
     {
         if (e.Lit <= s.Tick || !Hues.TryGetValue(e.Element, out var hue)) return;
-        float fade = Math.Min(1, (e.Lit - s.Tick) / 40f) * Math.Max(.6f, Quiet(e.P)) * (1 - .6f * yield); int tick = s.Tick + e.Id * 11, side = left ? -1 : 1;
-        var middle = q - new Vec(0, 38); if (behind) Glow(middle, e.Elite ? 74 : 56, hue * ((e.Element == "lightning" ? tick % 11 < 4 ? .8f : .3f : .6f) * fade));
+        float fade = Math.Min(1, (e.Lit - s.Tick) / 40f) * (1 - .6f * yield); int tick = s.Tick + e.Id * 11, side = left ? -1 : 1;
+        var middle = q - new Vec(0, 38); if (behind) Glow(middle, e.Elite ? 74 : 56, hue * ((e.Element == "lightning" ? tick % 11 < 4 ? .8f : .3f : .6f) * fade * Among(s)));
         void Flames(string key, Vec at, float z, float alpha, bool flip)
         {
             if (!Drawn(key)) return;
             var a = figures.Effects[key]; int w = a.Tile[0];
             batch.Draw(Sheet("Effects/" + key)!, P(at), new Rectangle(Turn(key, tick + (behind ? 17 : 0)) * w, 0, w, a.Tile[1]), Color.White * alpha, 0, new Vector2(flip ? w - a.Anchor[0] : a.Anchor[0], a.Anchor[1]), z, flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
         }
-        float size = e.Boss ? 1.7f : e.Elite ? 1.5f : 1.25f;
+        float size = e.Boss ? 1.9f : e.Elite ? 1.7f : 1.45f;
         switch (e.Element)
         {
             case "fire" when e.Burn > s.Tick: if (behind) Flames("body-fire", q + new Vec(0, 2), size * 1.2f, fade, !left); else Flames("body-fire", q, size, fade, left); break;
@@ -311,7 +321,15 @@ public sealed partial class CrossingGame
                 if (behind) { Flames("body-lightning", q, size, fade, !left); break; }
                 for (int j = 0; j < 2 && Drawn("arc"); j++) { var a = q + Dir(tick / 6 * 2.4f + j * 3) * new Vec(20, 8) - new Vec(0, 8); var b = q + Dir(tick / 6 * 1.7f + j * 2) * new Vec(16, 8) - new Vec(0, 66); Bolt(a, b, tick, fade * (tick % 6 < 4 ? 1 : .3f)); }
                 break;
-            case "spirit": Put(behind ? "breath-back" : "breath-front", Film(tick, 24, 17, true), q + new Vec(0, 4), left, z: 1.15f, alpha: fade); break;
+            case "spirit":
+                Put(behind ? "breath-back" : "breath-front", Film(tick, 24, 17, true), q + new Vec(0, 4), left, z: 1.4f, alpha: fade);
+                // Pale threads that wind up around him, half of them behind his back.
+                for (int j = 0; j < 14; j++)
+                {
+                    float t = (tick / 70f + j / 14f) % 1, turn = tick * .09f + t * 9; if (Sin(turn) < 0 != behind) continue;
+                    var a = q + new Vec(24 * MathF.Cos(turn), -4 - 72 * t + 5 * Sin(turn)); Dot(a, hue * (fade * Math.Min(1, 3 * (1 - t))), 5); Dot(a + new Vec(0, 5), hue * (.5f * fade * (1 - t)), 3);
+                }
+                break;
             case "poison":
                 Flames("body-poison", q, size, fade, behind ? !left : left);
                 if (!behind) for (int j = 0; j < 5; j++) { float t = (tick / 50f + j * .21f) % 1; Dot(q + new Vec(((j * 13 + e.Id * 7) % 34 - 17) + 3 * Sin(t * 9 + j), -10 - 66 * t), hue * (fade * (1 - t)), j % 2 == 0 ? 6 : 4); }

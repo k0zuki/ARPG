@@ -74,6 +74,13 @@ public sealed partial class CrossingGame
         Press(Keys.D1); Test(oak!.Mode == State.Fight && oak.Slots[0].Links.Count == 1, "Support equips");
         Press(Keys.P); Press(Keys.R); Test(oak.Tick == 0 && oak.Level == 1, "Restart");
         oak.Amber = oak.Purse + 7; oak.Gathered = 9; int had = memory.Xp; Press(Keys.P); Press(Keys.Tab); Test(oak != null && parting, "Ending a run asks once more"); Press(Keys.Escape); Test(oak != null && pausedOak && !parting, "Escape takes it back"); Press(Keys.Tab); Press(); Press(Keys.Tab); Test(oak == null && memory.Amber == 7 && memory.Xp == had + 9, "Amber and experience come home from an abandoned run"); Press(Keys.B); Press(Keys.Enter); Test(oak!.Showcase && oak.Slots.Count == 2, "Build trials");
+        // A new weapon can be tried out from the beginning. Its card, the way to leave it for later, and the button in the pause. Nothing of it is kept.
+        Press(Keys.P); Press(Keys.Tab); Press(); Press(Keys.Tab); Press(Keys.B); Press(); int amber = memory.Amber, lasting = memory.Xp;
+        Press(Keys.V); Test(future == 0, "A new weapon is chosen to try"); Press(); Press(Keys.Enter); Press(); Test(oak!.Practice && oak.Joining && oak.Options.Count == 2, "The joining card opens the try-out");
+        Press(Keys.D2); Test(oak.Mode == State.Fight && oak.Slots.Count == 2, "Not now keeps both weapons"); Press(); Press(Keys.P); Press();
+        Press(Keys.J); Test(oak.Joining && !pausedOak, "The pause leads back to the card"); Press(); Press(Keys.D1); Test(oak.Made == Evolutions[0].Id && oak.Slots.Count == 1, "Two weapons became one"); Press();
+        oak.Amber = oak.Purse + 50; oak.Gathered = 80; Press(Keys.P); Press(Keys.Tab); Press(); Press(Keys.Tab); Test(oak == null && memory.Amber == amber && memory.Xp == lasting, "A try-out brings nothing home"); Press();
+        for (int i = 0; i < Evolutions.Length; i++) { Press(Keys.V); Press(); } Test(future < 0, "After the last one no weapon is chosen"); Press(Keys.Enter); Press(); Test(!oak!.Practice && oak.Slots.Count == 1, "An ordinary run again");
         // A lost run: the hero falls first, any key brings the result at once, and trying again needs neither.
         void Lose() { oak = new Run(0, 5001, god: "death", longFight: true) { Tick = 9000 }; recorded = false; oak.Quarry = oak.Spawn(Ranks["livonian.knight"], oak.P + new Vec(9, 0)); oak.RescueUntil = 9001; Press(); }
         Lose(); var lost = oak; Test(oak.Mode == State.Lost && Falling(oak), "The hero falls before the result");
@@ -284,6 +291,47 @@ public sealed partial class CrossingGame
         }
         if (which == 4) { s.Spawn(Who("livonian.levy"), s.P + new Vec(4, 0)).Face = -Vec.UnitX; s.Hp = 0; s.Mode = State.Lost; fell = clock - 45; }
     }
+    // A joined weapon in a crowd, so many ticks into the fight. The dash comes when it helps the weapon.
+    void Joined(int which, int ticks, string link = "", bool night = false)
+    {
+        pick = 1; span = 2; examples = false; seed = 5001; future = -1; StartOak(true);
+        var s = oak!; var e = Evolutions[which]; s.WaveIndex = 99; s.Tick = night ? 90 * 60 : 12 * 60; s.Slots.Clear(); s.Slots.Add(new(e.Id)); if (link != "") s.Slots[0].Links.Add(link); s.Safe = 99999; Unpack(e.Id);
+        string[] kinds = ["teutonic.levy", "livonian.levy", "teutonic.spear", "livonian.shield", "teutonic.bow", "livonian.priest"];
+        void Fill() { int foes = s.Mobs.Count; for (int i = foes; i < 22; i++) { var m = s.Spawn(Ranks[kinds[i % kinds.Length]], s.Nav.Reachable(s.P + Dir(i * 2.4f + s.Tick) * (4 + i % 5))); } if (s.Mobs.All(m => !m.Boss)) s.Spawn(Ranks["teutonic.master"], s.Nav.Reachable(s.P + new Vec(6, 2))); }
+        var start = s.P; int end = s.Tick + ticks;
+        while (s.Tick < end)
+        {
+            if (s.Mode == State.Draft) { s.Choose(s.Options.Count - 1); continue; }
+            s.Xp = 0; if (s.Tick % 60 == 0) Fill(); foreach (var m in s.Mobs) m.Hp = m.Max;
+            StepOak(Unit(start + new Vec(6 * MathF.Cos(s.Tick * .0105f), 4 * MathF.Sin(s.Tick * .0105f)) - s.P), e.Id is "wheel" or "aitvaras" && s.Tick % 150 == 0);
+        }
+        s.Safe = 0;
+    }
+    // Every element of a joined weapon on ordinary soldiers and on a commander.
+    void Elements()
+    {
+        pick = 0; span = 2; examples = false; seed = 5001; StartOak(true); var s = oak!; s.Tick = 900; Unpack("mead"); Unpack("sash"); Unpack("plough"); s.Slots.Add(new("plough"));
+        string[] kinds = ["fire", "cold", "lightning", "spirit", "poison", "wet"], who = ["teutonic.levy", "livonian.levy", "teutonic.spear", "teutonic.master", "plague.sheet"];
+        for (int k = 0; k < 6; k++) for (int i = 0; i < 5; i++)
+            {
+                var e = s.Spawn(Ranks[who[i]], s.P + new Vec(k * 5.6f - 16.5f + i % 2 * 2.3f, i * 2.4f - 5.5f)); e.Face = i % 2 == 0 ? Vec.UnitX : -Vec.UnitX; e.Element = kinds[k]; e.Lit = s.Tick + 120; int until = s.Tick + 120;
+                if (k == 0) e.Burn = until; if (k == 1) e.Rime = until; if (k == 2) e.Shock = until; if (k == 3) e.Curse = until; if (k == 4) { e.Poison.Add(until); e.Mired = until; } if (k == 5) e.Wet = until;
+                if (i == 1) { e.Drunk = until; e.Notches = 1 + k; }
+            }
+    }
+    // The joining: 0 the card at the start of a try-out, 1 an exchange, 2 the trade of the fourth weapon, 3 the pause.
+    void Joinery(int which)
+    {
+        pick = 1; span = 0; examples = false; seed = 5001; future = which == 0 ? 3 : -1; StartOak(true); future = -1; var s = oak!; s.WaveIndex = s.Arrivals.Length;
+        void Give(string id, bool full, params string[] links) { var z = new Slot(id); while (full && !z.Full) z.Rise(); z.Links.AddRange(links); s.Slots.Add(z); }
+        void Wait(Func<bool> until) { for (int i = 0; i < 90 && !until(); i++) { s.Safe = s.Tick + 99; StepOak(Vec.Zero, false); } }
+        if (which == 0) { Wait(() => s.Joining); return; }
+        s.Slots.Clear();
+        if (which == 2) { foreach (string id in new[] { "hammer", "song", "swarm", "bow" }) Give(id, false); s.Drops.Add(new("weapon", s.P, 1, 0)); Wait(() => s.Mode == State.Draft); return; }
+        Give("hammer", true, "heavy", "fracture", "shards", "after"); Give("altar", true, "embers", "warm", "fed"); Give("song", false, "aidas"); if (which == 1) Give("drum", false);
+        StepOak(Vec.Zero, false); s.Join(); if (which == 1) { s.Choose(0); Wait(() => s.Mode == State.Draft); return; }
+        s.Choose(s.Options.Count - 1); pausedOak = true;
+    }
     void OakSnapshot()
     {
         void Sim(int hero, int until, bool protect = true, int demo = -1)
@@ -298,6 +346,7 @@ public sealed partial class CrossingGame
             }
             s.Safe = 0;
         }
+        if (renderCount == 0 && args.Length >= 3) renderCount = int.Parse(args[2]);
         switch (renderCount)
         {
             case 0: break;
@@ -367,6 +416,15 @@ public sealed partial class CrossingGame
             // The same moment with the firelight look and without it.
             case 84: Sim(8, 6000); break;
             case 85: settings.Look = false; break;
+            // 86 to 88 belong to the watchers in the forest. The joined weapons, one after the other, then their elements and the joining itself.
+            case >= 89 and <= 100: { int n = renderCount - 89; Joined(n, new[] { 105, 330, 420, 520, 34, 60, 45, 1000, 34, 150, 120, 420 }[n]); break; }
+            case 101: Joined(1, 150); break;
+            case 102: Joined(6, 205); break;
+            case 103: Joined(8, 340, "", true); break;
+            case 104: Elements(); break;
+            case 105 or 106 or 107 or 108: Joinery(renderCount - 105); break;
+            case 109: pausedOak = false; oak = null; pick = 0; future = 8; break;
+            case 110: future = -1; Joined(8, 66); break;
             case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }

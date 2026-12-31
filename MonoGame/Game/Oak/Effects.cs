@@ -136,7 +136,7 @@ public sealed partial class CrossingGame
         {
             if (a.Start > s.Tick || a.Kind is "plague" or "nightmare") continue;
             var at = Feet(a.P); int age = s.Tick - a.Start; float r = a.Radius * 32;
-            float fade = Math.Clamp(Math.Min(age / 8f, (a.Until - s.Tick) / 16f), 0, 1) * Calm(a, Quiet(a.P, a.Radius, .3f));
+            float fade = Math.Clamp(Math.Min(age / 8f, (a.Until - s.Tick) / 16f), 0, 1) * Calm(a, Quiet(a.P, a.Radius, a.C is { Slot.Joined: true } ? .5f : .3f));
             if (Soil(s, a, at, fade)) continue;
             if (Drawn(a.Kind)) Cycle(a.Kind, at, s.Tick + (int)(a.P.X * 7), z: r / (a.Kind == "coals" ? 64 : 96), alpha: fade);
             else { ArtFx(a.Kind, at, age / (float)(a.Until - a.Start), 0, 2 * a.Radius / 3, .86f); Ring(at, r, (a.Kind == "wet" ? Ice : Gold) * .44f, 1, 42, width: 2); }

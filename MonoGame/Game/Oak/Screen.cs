@@ -142,13 +142,13 @@ public sealed partial class CrossingGame
         if (s.Joining) Text(s.Options[0].Kind == "join" ? "Both old weapons are gone then, and a place for a new weapon is free." : "The weapons are too full for it. Take one of these instead.", 640, 194, 1, Sand, 1);
         else if (s.Trading) Text($"His toll is {T.Ferry.Price} amber.   You have {s.Amber}.", 640, 602, 2, Gold, 1);
         else ChoiceTools(s);
-        Label("1 – 3    Choose    /    Arrows and Enter", 640, 666, Sand, 1);
+        Label($"1 – {s.Options.Count}    Choose    /    Arrows and Enter", 640, 666, Sand, 1);
     }
     // Two weapons and what becomes of them, and where the supports of both go.
     void JoinCard(Run s, Option o, Rectangle r, int j)
     {
         Unpack(o.Id); var e = Joins[o.Id]; int x = r.X + 25, wide = r.Width - 50;
-        Label($"{j + 1}    /    {Arts[e.From[0]].Name} + {Arts[e.From[1]].Name}", x, r.Y + 32, Gold);
+        Label($"{j + 1}   /   {Arts[e.From[0]].Name} + {Arts[e.From[1]].Name}", x, r.Y + 32, Gold);
         TileIcon(o.Id, x, r.Y + 50, 64); TileIcon(e.From[0], r.Right - 91, r.Y + 78, 32); Text("+", r.Right - 52, r.Y + 95, 1, Gold, 1); TileIcon(e.From[1], r.Right - 45, r.Y + 78, 32);
         Text(o.Name, x + 76, r.Y + 72, Width(o.Name, 3) > 236 ? 2 : 3, Paper); Text("A new weapon", x + 76, r.Y + 98, 0, Green);
         Box(x, r.Y + 126, wide, 1, Bronze);
@@ -210,7 +210,7 @@ public sealed partial class CrossingGame
         else Wrap(Describe(s.Slots[0].Skill) + (s.Slots[0].Full && !s.Slots[0].Joined ? " " + s.Slots[0].Skill.Peak?.Text : ""), 64, 510, 900, 2, Sand, 26);
         Button(ResumeButton, "ESC    RESUME", !parting);
         Button(RetryButton, "R    RETRY SEED");
-        if (s.Ripe.Length > 0 && !parting) Button(JoinButton, "J    JOIN TWO WEAPONS", true);
+        if (s.Ripe.Length > 0 && !parting) Button(JoinButton, "J    JOIN", true);
         Button(LeaveButton, parting ? "ENTER    END IT" : "TAB    END THE RUN", parting);
         if (parting) Text(!Counts(s) ? "This run ends here. Esc takes it back." : "This run ends here. Its amber and experience come home. Esc takes it back.", 64, 705, 0, Warn);
         SoundPanel();

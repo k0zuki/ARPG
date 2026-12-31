@@ -47,9 +47,8 @@ public sealed partial class CrossingGame
             Button(FutureButton, next == null ? "V    TRY A NEW WEAPON" : "V    " + Upper(next.Art.Name));
             if (next != null)
             {
-                TileIcon(next.Id, FutureButton.X - 74, FutureButton.Y - 9, 64);
-                Box(FutureButton.X - 82, FutureButton.Bottom + 8, 274, 62, Ink * .8f);
-                Wrap($"Begins with {Arts[next.From[0]].Name} and {Arts[next.From[1]].Name} at level 5. Nothing is kept.", FutureButton.X - 72, FutureButton.Bottom + 26, 256, 0, Sand, 17);
+                Box(FutureButton.X - 82, FutureButton.Bottom + 8, 274, 84, Ink * .85f); TileIcon(next.Id, FutureButton.X - 74, FutureButton.Bottom + 18, 64);
+                Wrap($"Begins with {Arts[next.From[0]].Name} and {Arts[next.From[1]].Name} at level 5. Nothing is kept.", FutureButton.X + 2, FutureButton.Bottom + 28, 184, 0, Sand, 17);
             }
         }
         Label(examples ? $"Build trials   /   {example + 1} of {Plan.Builds.Length}" : $"Choose a hero   /   {pick + 1:00} of {B.Heroes.Length}", 56, 42, Gold);

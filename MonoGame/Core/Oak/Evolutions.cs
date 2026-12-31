@@ -16,6 +16,8 @@ public sealed partial class Run
 {
     // The weapon joined in this run. A run makes one.
     public string Made { get; private set; } = "";
+    // A try-out: the run begins with finished joined weapons instead of the hero's own, and nothing of it comes home (148).
+    public readonly bool Practice;
     // Whether the fourth weapon has been given away for a missing partner.
     public bool Traded { get; private set; }
     // Supports for which there is no place now. They wait for the next weapon.

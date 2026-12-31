@@ -80,6 +80,9 @@ for way in ('right', 'down-right', 'down', 'up', 'up-right'):
     for name in ('roll', 'fire', 'licks', 'tip', 'under', 'over'):
         if (art / seven / f'wheel/{way}/{name}.png').exists():
             bring(f'wheel-{way}-{name}', seven, f'wheel/{way}/{name}.png')
+# How the wheel burns down: order A-014.
+for name in ('burn', 'burn-fire', 'burn-licks'):
+    bring('wheel-' + name, 'T-002/Wheel-burn', f'wheel/{name}.png')
 # The third pass.
 third = 'T-002/Pass-03'
 for name in ('spill-far', 'spill-near'):

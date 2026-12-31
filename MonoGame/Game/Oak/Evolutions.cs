@@ -97,6 +97,7 @@ public sealed partial class CrossingGame
         }
         foreach (var v in s.Fx)
         {
+            if (v.Id == "ash") { Put("wheel-burn", 11, Feet(v.P), alpha: Quiet(v.P, 1.5f) * (1 - (s.Tick - v.Start) / (float)v.Life)); continue; }
             if (v.Id != "echo") continue;
             float t = (s.Tick - v.Start) / (float)v.Life, z = v.Size * 2.4f * 32 / 66; var at = Feet(v.P);
             if (!Put("echo", v.Start % 2 * 14 + Math.Min(13, (int)(t * 14)), at, z: z, alpha: Quiet(v.P, 2))) Ring(at, 77 * v.Size * t, Ice * (1 - t), width: 3);
@@ -195,7 +196,7 @@ public sealed partial class CrossingGame
     void Wheel(Work w, Vec at, int tick, int age, int heading, float alpha)
     {
         var (way, flip) = Drawing(heading); string own = "wheel-" + way + "-"; bool drawn;
-        Glow(at - new Vec(0, 28), 78, Warn * (.45f * alpha));
+        Glow(at - new Vec(0, 28), 78, Warn * (.45f * alpha * (w.Phase == 1 ? 1 - w.Number / 12f : 1)));
         if (w.Phase == 2)
         {
             int cell = Array.IndexOf(KickRows, way) * 12 + Film(age, 30, 12);
@@ -209,8 +210,10 @@ public sealed partial class CrossingGame
         }
         else if (w.Phase == 1)
         {
-            float left = Math.Clamp((w.Until - tick) / 30f, .25f, 1);
-            Put("wheel-fallen-fire", Film(tick, 20, 12, true), at, alpha: alpha * left, z: 1.25f); drawn = Put(own + "tip", 8, at, flip, alpha: alpha); Put("wheel-fallen-licks", Film(tick, 20, 12, true), at, alpha: alpha * left, z: 1.25f);
+            // It chars, breaks and sinks into ash. The full flames give way to the low ones, and those die before the end.
+            float t = Math.Clamp((age - 18) / (float)Math.Max(1, w.Until - w.Since - 18), 0, 1), full = Math.Clamp((.735f - t) / .65f, 0, 1), low = (1 - full) * Math.Clamp((.915f - t) / .195f, 0, 1); int cell = Film(tick, 20, 12, true);
+            void Fire(string layer) { Put("wheel-fallen-" + layer, cell, at, alpha: alpha * full, z: 1.25f); Put("wheel-burn-" + layer, cell, at, alpha: alpha * low, z: 1.25f); }
+            Fire("fire"); drawn = Put("wheel-burn", w.Number, at, alpha: alpha) || Put(own + "tip", 8, at, flip, alpha: alpha); Fire("licks");
         }
         else
         {
@@ -353,7 +356,7 @@ public sealed partial class CrossingGame
         switch (v.Id)
         {
             case "cuckoo-call": float r = Arts["cuckoo"].Radius * 32; Ring(p, r * MathF.Sqrt(t), Hues["spirit"] * ((1 - t) * Quiet(v.P, 2)), 1, 48, width: 3); Ring(p, r, Hues["spirit"] * (.35f * (1 - t)), 1, 48, width: 2); return true;
-            case "spill" or "echo" or "depart" or "boat-impact" or "notch": return true;
+            case "ash" or "spill" or "echo" or "depart" or "boat-impact" or "notch": return true;
         }
         return false;
     }

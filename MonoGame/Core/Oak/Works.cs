@@ -326,8 +326,10 @@ public sealed partial class Run
         var c = w.C!; var s = c.Slot; float wide = Width(s);
         if (w.Phase == 1)
         {
-            w.Until = w.Fire!.Until;
-            if (Tick >= DashEnd || Tick - w.Since < 20 || Dist(P, w.P) > s.Part("kick")) return;
+            // Number: which of the twelve steps of its burning it has reached. From "whole" on it breaks apart, and a dash can no longer set it going.
+            w.Until = w.Fire!.Until; int since = w.Since + 18; w.Number = Math.Clamp((Tick - since) * 12 / Math.Max(1, w.Until - since), w.Number, 11);
+            if (Tick >= w.Until) { Show("ash", w.P, 40); return; }
+            if (w.Number >= s.Part("whole") || Tick >= DashEnd || Tick - w.Since < 20 || Dist(P, w.P) > s.Part("kick")) return;
             Areas.Remove(w.Fire); w.Fire = null; w.Dir = DashDir; w.Met.Clear(); w.Way = 0; w.Turn(2, Tick); w.Until = Tick + 3600; Cue("dash"); return;
         }
         if (w.Phase == 2) { if (Tick - w.Since >= 24) { w.Turn(0, Tick); Cue("wheel-roll"); } return; }
@@ -346,7 +348,7 @@ public sealed partial class Run
         }
         if (open && w.Way < s.Part("run")) return;
         w.Fire = new("altar", w.P, s.Skill.Radius * wide * (c.Has("slow") ? .75f : 1), Tick + 18, Round(Burning(c) * Interval(s) / s.Skill.Period), c); Areas.Add(w.Fire); // A faster weapon burns down sooner.
-        w.Turn(1, Tick); w.Until = w.Fire.Until; Cue("wheel-fall");
+        w.Turn(1, Tick); w.Number = 0; w.Until = w.Fire.Until; Cue("wheel-fall");
         c.Origin = w.P; Repeat(c, at => { Show("dust", at); Cue("wall-crash"); foreach (var e in Near(at, s.Skill.Radius * wide).ToArray()) Hit(e, c, After(s), false, true); });
     }
 

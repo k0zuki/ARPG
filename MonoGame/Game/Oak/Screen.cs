@@ -166,7 +166,7 @@ public sealed partial class CrossingGame
         {
             var a = s.Slots[j]; int x = 61 + j * 293;
             Panel(new(x, 155, 278, 297)); TileIcon(a.Id, x + 9, 171, 47);
-            Text((j + 1) + "   " + a.Skill.Name, x + 62, 186, 2, Paper);
+            string name = (j + 1) + "   " + a.Skill.Name; Text(name, x + 62, 186, Width(name, 2) > 208 ? 1 : 2, Paper);
             Text((a.Joined ? "Joined" : $"Level {a.Level}") + $"  ·  {a.Skill.Raw * s.Power(a):0.#}  ·  {s.Interval(a):0.##} s", x + 62, 213, 0, Gold);
             for (int i = 0; i < a.Links.Count; i++)
             {
@@ -225,7 +225,7 @@ public sealed partial class CrossingGame
         }
         Label($"Level {s.Level}    /    {s.Kills} slain    /    {s.Hits} hits taken    /    {s.ArmourBreaks} breaks", cx, Row(455, 487), Paper, 1);
         Text(string.Join(gap, $"{s.Collected} XP collected", $"{s.Amber} amber left", $"{s.Broken} caches broken", $"{s.Leached} HP stolen"), cx, Row(481, 507), 0, Fog, 1);
-        Text(s.Showcase ? "Build trial    ·    Nothing is kept" : rest ? "The road continues." : FormattableString.Invariant($"+{earned:N0} amber") + gap + FormattableString.Invariant($"+{grown:N0} lasting experience") + (ripe == 0 ? "" : gap + (ripe == 1 ? "1 new point for the grove" : $"{ripe} new points for the grove")), cx, Row(507, 527), 1, Gold, 1);
+        Text(s.Showcase ? "Build trial    ·    Nothing is kept" : s.Practice ? "Try-out of joined weapons    ·    Nothing is kept" : rest ? "The road continues." : FormattableString.Invariant($"+{earned:N0} amber") + gap + FormattableString.Invariant($"+{grown:N0} lasting experience") + (ripe == 0 ? "" : gap + (ripe == 1 ? "1 new point for the grove" : $"{ripe} new points for the grove")), cx, Row(507, 527), 1, Gold, 1);
         if (rest) Button(new(444, 546, 392, 59), "ENTER    CONTINUE", true);
         else { Button(EndButton(s, 0), "R    RETRY SEED", true); Button(EndButton(s, 1), "ENTER    NEW SEED", true); }
         if (rest) Hints(cx, 650, 1, ("Tab   Return to heroes", Keys.Tab));

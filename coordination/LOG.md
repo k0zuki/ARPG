@@ -2,6 +2,13 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-31 · Claude · Playtest 10
+
+- **In it (149):** everything below that is marked *not compiled* on this day (138 to 147), ChatGPT's burning wheel (A-014, used unchanged) and a hidden page that starts a run with up to four joined weapons from a list (148). A click on the duck on the title page opens it.
+- **Checked, with the director's yes:** it compiles without a warning. All 73 rule checks and all input checks pass. 120 pictures were taken and looked at. The finished Linux build passes the input checks too, and starts normally without a missing sound.
+- **Corrected on the way:** with its faster return the wheel did 4842 a second in a crowd, so its blow is 720 instead of 900, its track 225 instead of 280 and the lying wheel 360 instead of 450. Now it does 3980. In playtest 09 it did 3472. The slower Cuckoo had become a little weaker, so her blow is 250 instead of 220. Two texts ran out of their frames.
+- **Not checked:** nobody has played it. Not run on Windows. No speed, no sound by ear in a fight, no automated player for the balance of a whole run.
+
 ## 2026-12-31 · Claude · Own sounds for seven joined weapons
 
 - **In the game's files (147):** the Mead Barrel bursts with a gush of mead, Morė's fire roars for three seconds, the Iron Wolf howls, and the Cuckoo says a whole "cuck-oo". The rope of the Net snaps, the Ferry creaks through the water, and the Wheel rumbles while it rolls and crashes when it falls. A dash that starts the Wheel again also starts its sound again. The Plough stays silent.

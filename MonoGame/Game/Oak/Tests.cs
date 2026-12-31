@@ -95,6 +95,15 @@ public sealed partial class CrossingGame
         Idle(30); Test(oak.Mode == State.Fight, "Two weapons at their last level open nothing"); Lying(); Test(oak.Offering && oak.Options.Count == 3, "The next find offers what they become");
         Press(Keys.D2); Test(oak.Mode == State.Fight && oak.Made == "" && oak.Slots.Count == 3, "Another card leaves both weapons"); Press(); Lying(); Test(oak.Offering, "The find after it offers it again");
         Press(Keys.D1); Test(oak.Made == Evolutions[0].Id && oak.Slots.Count == 2, "Two weapons became one"); Press();
+        // The duck of the title page keeps a page of joined weapons. Such a run begins with those chosen, leads back to the page and brings nothing home.
+        Press(Keys.P); Press(Keys.Tab); Press(); Press(Keys.Tab); Press(); Press(Keys.Escape); Press(); Test(title && oak == null, "Back to the title page from a run");
+        void Touch(Microsoft.Xna.Framework.Rectangle r) { Mouse(r.Center.X, r.Center.Y, false); Mouse(r.Center.X, r.Center.Y, true); Mouse(r.Center.X, r.Center.Y, false); }
+        Mouse(Duck.Center.X, Duck.Center.Y, false); Test(!reaching, "Nothing gives the duck away"); Touch(Duck); Test(secret, "The duck opens its page"); Press(Keys.Enter); Press(); Test(oak == null, "Without a weapon no run begins");
+        for (int i = 0; i < 5; i++) Touch(SecretCard(i)); Test(chosen.Count == 4, "Four weapons at most"); Touch(SecretCard(0)); Touch(SecretCard(1)); Test(chosen.SequenceEqual([Evolutions[2].Id, Evolutions[3].Id]), "A second click lays a weapon back");
+        int purse = memory.Amber, lasting = memory.Xp; Touch(StartButton); Test(oak!.Practice && oak.Slots.Select(w => w.Id).SequenceEqual(chosen), "A run with the chosen weapons");
+        Press(Keys.P); Press(Keys.R); Press(); Test(oak.Practice && oak.Slots.Count == 2, "The same again"); oak.Amber = oak.Purse + 50; oak.Gathered = 80;
+        Press(Keys.P); Press(Keys.Tab); Press(); Press(Keys.Tab); Press(); Test(oak == null && secret && memory.Amber == purse && memory.Xp == lasting, "It leads back to the page and brings nothing home");
+        Press(Keys.Escape); Press(); Test(title && !secret, "And back to the title page"); Press(Keys.Enter); Press(); Press(Keys.Enter); Press(); Test(!oak!.Practice && oak.Slots.Count == 1, "An ordinary run again");
         // A lost run: the hero falls first, any key brings the result at once, and trying again needs neither.
         void Lose() { oak = new Run(0, 5001, god: "death", longFight: true) { Tick = 9000 }; recorded = false; oak.Quarry = oak.Spawn(Ranks["livonian.knight"], oak.P + new Vec(9, 0)); oak.RescueUntil = 9001; Press(); }
         Lose(); var lost = oak; Test(oak.Mode == State.Lost && Falling(oak), "The hero falls before the result");
@@ -334,6 +343,12 @@ public sealed partial class CrossingGame
         }
         s.Safe = 0;
     }
+    void Burned(int which)
+    {
+        Joined(6, 40); var s = oak!; bool Reached() => which == 3 ? s.Fx.Any(v => v.Id == "ash" && s.Tick - v.Start > 12) : s.Works.Any(w => w.Kind == "wheel" && w.Phase == 1 && w.Number >= new[] { 4, 9, 11 }[which]);
+        for (int i = 0; i < 700 && !Reached(); i++) { if (s.Mode == State.Draft) { s.Choose(0); continue; } s.Safe = s.Tick + 99; s.Xp = 0; foreach (var m in s.Mobs) m.Hp = m.Max; StepOak(Vec.Zero, false); }
+        s.Safe = 0;
+    }
     // Every element of a joined weapon on ordinary soldiers and on a commander.
     void Elements()
     {
@@ -459,6 +474,10 @@ public sealed partial class CrossingGame
             case 111: Frightened(); break;
             case 112: Visit(0, 40); oak!.Drops.Add(new("weapon", oak.P + new Vec(-30, 4), 1, 0)); break;
             case 113: overview = true; break;
+            // The hidden page, a pause of its run, and the wheel burning down: charred, breaking, embers, fading ash.
+            case 114: overview = false; oak = null; secret = true; pick = 3; chosen.Clear(); chosen.AddRange(["wheel", "cuckoo", "net"]); break;
+            case 115: StartOak(true); for (int j = 0; j < 90; j++) StepOak(Vec.Zero, false); pausedOak = true; break;
+            case 116 or 117 or 118 or 119: secret = pausedOak = false; Burned(renderCount - 116); break;
             case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }

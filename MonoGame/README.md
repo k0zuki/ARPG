@@ -1,4 +1,4 @@
-# VELNIO NEŠTI  /  Forest near Skuodas · Playtest 09
+# VELNIO NEŠTI  /  Forest near Skuodas · Playtest 10
 
 **PROPOSED** · The numbers and rules below describe this playable experiment.
 
@@ -34,7 +34,6 @@ Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself 
 | Combat | Esc or P | Pause and inspect your build. Losing focus also pauses live combat. |
 | Reward | 1–3, click or arrows and Enter | Take a card. R redraws free once per fight, then for 5 amber, and twice as much for each further one in the same choice. Tab does nothing here. Once the smithy has taught you, X throws the lit card away and C sets it aside for the next choice. With the mouse, click the button and then the card. |
 | Pause | Arrows, then 1–4 | Inspect a support and move it to a compatible skill. The panel warns about Velnias’s maximum HP cost. |
-| Pause | J | Join two weapons that are ready, if you left it for later. The small icons below each weapon show its partners. |
 | Pause | Tab twice, or Tab and Enter | End the run and return to the heroes. Escape after the first press takes it back. |
 | Pause or result | R | Retry this seed from the start. |
 | Result | Tab / Escape | Return to the heroes or to the title page. At the final result R and Enter are two equal buttons: the same seed or a new one. |
@@ -49,7 +48,7 @@ Each hero starts with their own weapon. In normal runs, hunt the marshal under t
 
 Gather acorns to earn experience. Seven XP earn the first choice, and every following level costs 35% more. There are more enemies with every minute, through all four fights of the road. Each level restores 2 HP. Pick a compatible support or an upgrade for the hero, such as damage, experience, amber or healing over time. General lifesteal grants 0.5% per rank from primary damage after defences, ignoring overkill, ailments and repeat fire ticks. It accumulates fractions and caps recovery at 1.5 HP per second up to 0.5%, two above it. P shows current rates and HP stolen.
 
-Move or dash through a barrel, pot or crate. Bread heals, amber pays for redraws, an empty container can provoke a stunning shout and Velnias’s rake gathers acorns from the whole forest. Tab shows the map on birch bark: a crown for the marshal, a green blade for weapon choices, small sand-coloured squares for boxes and a boat for the ferryman.
+Move or dash through a barrel, pot or crate. Bread heals, amber pays for redraws, an empty container can provoke a stunning shout and Velnias’s rake gathers acorns from the whole forest. Tab shows the map on birch bark: a crown for the marshal, a green blade for weapon choices, small sand-coloured squares for boxes and a boat for the ferryman. If you leave a weapon behind, a gold frame at the edge of the screen points back to it.
 
 The grove is one web of 150 steps. All heroes share one tree, which begins at one of six gates. Every acorn you pick up counts towards its points, also in a lost run or when you leave through Tab. The first point costs 50 experience, the tenth about 3,000 and the fortieth about 32,000. A step given back frees its point. The tree takes at most 40 steps and two keystones. Of each pair of keystones you can learn one. Six are locked until you fell a certain large enemy for the first time. A third keystone needs 25 points and a survived run. Many steps say *Not in the game yet* and do nothing for now. E opens the skill smithy beside the grove. There the amber left after your runs trains the body of all heroes in eight lines of five levels: health, armour, protection, walking speed, dash recovery, pickup reach, lifesteal and experience. A second page gives more say in what is offered: free redraws, throwing a card away, setting one aside, redrawing the marshal's weapons, ordering a weapon, amber at the start and a first gift. X takes back all the amber you have paid. Patrons are available immediately through G. The first point unlocks mastery. Each hero can use one of three masteries or keep the unmodified passive.
 
@@ -66,7 +65,7 @@ Experience, amber, steps, masteries and the patron live in the local application
 - Whoever dies falls, and shows what killed him: blood, char, ice, smoke, foam or something pale that leaves him. Bodies are gone in about a second, stains within seven. A heavy blow makes a soldier reel, but only a stun stops his attack.
 - In the 15-minute fight a wave comes every 30 seconds, mostly from one side. At 4:00, 7:00, 10:00 and 13:00 the fight becomes harder.
 - A night spirit comes alone and is a small boss. Fell it before dawn and choose a gift.
-- At night, a footman who suddenly looks over his shoulder has a spirit behind him. He almost stops for as long as he looks. The acorns fall silent when it comes close.
+- At night, a footman who suddenly looks over his shoulder has a spirit behind him. He almost stops for as long as he looks. While he looks he does not strike. The acorns fall silent when it comes close.
 
 ## Test build scope
 

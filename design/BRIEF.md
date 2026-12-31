@@ -2,41 +2,37 @@
 
 *Updated 31 December 2026. One page, always current.*
 
-**You have played playtest 09, and your first feedback is being programmed.** Nothing of it is in a build yet. Playtest 09 (137): open `playtest/win-x64/VelnioNesti.exe`. Your progress from 08 comes along.
+**Playtest 10 is built and checked (149), but nobody has played it yet.** Open `playtest/win-x64/VelnioNesti.exe`. Your progress comes along.
 
-## What changes after your feedback
+## The hidden page
+
+On the title page, **click the duck on the knight's helmet**. [This page](../art/screenshots/evolutions/hidden-page.jpg) opens. Click up to four of the twelve joined weapons, choose a hero and the length of the run, and press Enter. The hero starts with exactly those weapons. No amber and no experience come home from such a run, and afterwards the game leads back to the page. Esc goes back to the title (148).
+
+## What is new in playtest 10
 
 | | What | Decision |
 |---|---|---|
-| **Joined weapons** | They come with the next weapon you find after both are at level 5, as one card among three. Nothing in the game gives the pairs away any more | 138 |
-| **The Midsummer Wheel** | Only one at a time. Slower, burns down faster, and the next one comes sooner. ChatGPT can draw how it burns down: [A-014](../art/ORDER.md) | 139 |
+| **Joined weapons** | They come with the next weapon you find after both are at level 5, as one card among three. Nothing in a normal run gives the pairs away any more | 138 |
+| **The Midsummer Wheel** | Only one at a time. Slower, and the next one comes sooner. It [burns down to ash](../art/screenshots/evolutions/midsummer-wheel-burning.jpg), drawn by ChatGPT. A dash lifts it again until it breaks apart | 139 |
 | **The Cuckoo** | She flies slower and calls every 2 seconds, like a real one. Each call reaches much farther, and the blow falls with every third call | 146 |
-| **Build trials** | Gone from the menus, and so is the button for trying a new weapon | 140 |
+| **Sounds** | Seven joined weapons have the sounds you picked | 147 |
+| **Spirits** | Every kind frightens up to 8 footmen around it. They almost stop and do not strike for 4.5 seconds | 141 |
+| **Finds** | The texts stay twice as long. A gold frame at the edge of the screen points to a weapon you left behind | 142, 143 |
+| **Rays of light** | Clouds pass over them, and their brightness changes slowly | 144 |
+| **Tree and smithy** | One mouse click is enough | 145 |
+| **Build trials** | Gone from the menus | 140 |
 
-This part has not been compiled or checked. It needs your yes to a build.
-
-## What was new in playtest 09
-
-| | What | Decision |
-|---|---|---|
-| **Joined weapons** | Two weapons at level 5 become one of [twelve new ones](../art/screenshots/evolutions/all-twelve.jpg), with [this card](../art/screenshots/evolutions/joining-card.jpg). In a crowd they do 1.6 to 6.7 times as much damage as the two old ones together, see the [table](../docs/GAME_DESIGN.md#the-joined-weapons--proposed) | 103, 130, 132 |
-| **Elements on enemies** | [Fire, frost, lightning, curse, poison and water](../art/screenshots/evolutions/elements.jpg) stay visible on whoever was struck | 133 |
-| **Aitvaras, the wheel** | The enemies he passes burn, not the ground. The wheel rolls 12 tiles, burns down, and then the next one comes. A dash into it sets it rolling at once | 134, 135 |
-| **Enemies** | All are tougher, a little at the start and much more at the end. The marshal grows with every visit. The priests' healing can be felt | 122, 123, 125 |
-| **Weapons and finds** | Sutartinė is weaker. Velnias' rake is a rare find | 120, 124 |
-| **The forest** | Brighter days, darker nights, rays of light. Trees and huts partly cover finds and weapon effects. Stopped soldiers hold still. Three watchers now and then look out from behind trees | 127, 128, 131 |
-| **Pages** | A new page for the patrons, and what only each hero can do. Linen behind all buttons. An own mouse pointer | 126, 129 |
-| **Look** | Firelight and linen are always on, without a switch | 136 |
-
-All numbers are Claude's guesses.
+All numbers are Claude's guesses. Each wheel hits less hard than before, because the next one comes sooner. Together they do a little more than in playtest 09.
 
 ## Questions for you
 
-**First of all:** do you see the mouse pointer now?
+**The new weapons:** does each one feel worth two weapons at level 5? Is any of them far too strong or hard to see? Against a single commander Morė, the Palisade, the Mead Barrel, Aitvaras and the Cuckoo do less than their two old weapons. Does that bother you? *Claude's guesses:* only one joining in a run, and no levels for a joined weapon.
 
-**The new weapons:** does each one feel worth two weapons at level 5? Is any of them far too strong or hard to see? Against a single commander Morė, the Cuckoo, the Palisade, the Mead Barrel and Aitvaras do less than their two old weapons. Does that bother you? *Claude's guesses:* only one joining in a run, and no levels for a joined weapon.
+**The new sounds:** does the Cuckoo's call now fit what she does? Is any sound too loud when several weapons play at once?
 
-**The fight:** are the enemies tough enough now, also with the tree and the smithy? Are the last two minutes too hard? Are soldiers and warnings clear in the darker night? Does it run smoothly?
+**The mouse pointer:** do you see it now?
+
+**The fight:** do frightened footmen make the nights too easy? Are the enemies tough enough now, also with the tree and the smithy? Are the last two minutes too hard? Are soldiers and warnings clear in the darker night? Does it run smoothly?
 
 **Which letters?** [Four side by side](../art/screenshots/playtest-06/letters.png). **A, Grenze**, is in the game: a book letter with a trace of the monks' script. **B, Alegreya**, is calmer and the easiest to read when small. **C, Texturina**, is lighter and more ornate. Claude recommends A.
 
@@ -54,7 +50,7 @@ All numbers are Claude's guesses.
 
 | Area | Where we are | Waiting for |
 |---|---|---|
-| **Game** | Playtest 09 is the newest build. Your feedback on it is being programmed | You: a yes to the next build, when you want it |
+| **Game** | Playtest 10 is the newest build | You: play it |
 | **Plan** | [Four stages and an ordered list](../docs/PLAN.md). The campaign comes last | Nobody |
 | **Outline** | [Version 0.2](../docs/GAME_OUTLINE.md) | You: approve it chapter by chapter, when you like |
 | **ChatGPT** | Its instructions are ready. It has no scheduled task for this game yet | You: [set it up once](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) |

@@ -70,7 +70,7 @@ public sealed partial class CrossingGame
     // Two cards alone stand in the middle, and those about joined weapons are taller.
     Rectangle ChoiceCard(int j) => new(73 + (oak!.Options.Count == 2 ? 192 : 0) + j * 385, 216, 364, oak.Joining || oak.Offering ? 410 : 352);
     // A build trial counts for nothing. Since decision 140 no button leads to one, only the checks and pictures use them.
-    static bool Counts(Run s) => !s.Showcase;
+    static bool Counts(Run s) => !s.Showcase && !s.Practice;
     // After a fight the same seed and a new one are two equal buttons, 0 and 1. Below them 2 leads to the heroes and 3 to the title page.
     // An end has a picture on the left, and the text moves aside.
     Texture2D? Ending(Run s) => s.Mode == State.Lost ? Sheet("Moments/same-bank") : s.Mode == State.Won ? Sheet("Moments/other-bank") : null;
@@ -153,7 +153,8 @@ public sealed partial class CrossingGame
     void StartOak(bool repeat = false)
     {
         if (!repeat) seed = Random.Shared.Next(1, 9999999);
-        oak = new(pick, seed, span == 1, memory.Learned, memory.Spec[pick], Plan.Blessings[memory.Patron].Id, examples ? Demo : null, span == 0, memory.Roads, Smithy.Body(memory.Smithy), memory.Ordered);
+        oak = new(pick, seed, span == 1, memory.Learned, memory.Spec[pick], Plan.Blessings[memory.Patron].Id, examples ? Demo : null, span == 0, memory.Roads, Smithy.Body(memory.Smithy), memory.Ordered, secret ? [.. chosen] : null);
+        foreach (var w in oak.Slots) Unpack(w.Id);
         hand = roll = swap = earned = grown = ripe = 0; recorded = pausedOak = overview = inspect = chart = edges = parting = title = false;
         audio.Stop(); if (!muted) audio.Cue("begin");
         Jump();
@@ -356,6 +357,7 @@ public sealed partial class CrossingGame
                 return;
             }
             if (smithy) { SmithyInput(Tap, Btn, At, ok, back || tab, vert, delta, digit); return; }
+            if (secret) { SecretInput(delta, digit, ok, back, tab, click, Tap, At); return; }
             if (title && !grove)
             {
                 if (!SoundInput(m.LeftButton == ButtonState.Pressed, click)) TitleInput(vert, delta, ok, back, click, Tap);
@@ -420,7 +422,7 @@ public sealed partial class CrossingGame
             // While the hero falls, any key brings the result at once. Only trying again needs no result.
             if (Falling(s) && !Tap(Keys.R) && !Btn(Buttons.X)) { if (ok || back || tab || click) fell = -1000; return; }
             if (s.Mode == State.Rest && (ok || click)) { s.Cross(); Jump(); return; }
-            if (back || tab || s.Mode != State.Rest && (At(EndButton(s, 2)) || At(EndButton(s, 3)))) { title = back || At(EndButton(s, 3)); entry = 0; examples &= !title; Bank(); oak = null; return; }
+            if (back || tab || s.Mode != State.Rest && (At(EndButton(s, 2)) || At(EndButton(s, 3)))) { title = back || At(EndButton(s, 3)); entry = 0; examples &= !title; secret &= !title; Bank(); oak = null; return; }
             if (Tap(Keys.R) || Btn(Buttons.X) || At(EndButton(s, 0))) StartOak(true);
             else if (ok || At(EndButton(s, 1))) StartOak();
             return;

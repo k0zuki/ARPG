@@ -64,9 +64,9 @@ public sealed partial class Run
     public List<string> History = [];
     readonly Random draft;
     public Run(int hero, int seed = 1259, bool route = false, IEnumerable<string>? nodes = null, int mastery = -1, string god = "none", Example? example = null, bool longFight = false,
-        IReadOnlyDictionary<string, string>? roads = null, IReadOnlyDictionary<string, double>? body = null, string order = "")
+        IReadOnlyDictionary<string, string>? roads = null, IReadOnlyDictionary<string, double>? body = null, string order = "", string[]? given = null)
     {
-        Seed = seed; Route = route; Long = longFight; Showcase = example != null;
+        Seed = seed; Route = route; Long = longFight; Showcase = example != null; Practice = given is { Length: > 0 };
         Hero = example == null ? B.Heroes[hero] : B.Heroes.Single(h => h.Id == example.Hero);
         Mastery = example?.Choice ?? mastery; God = example?.God ?? god;
         // A prepared build brings its own rules and takes nothing from the tree.
@@ -77,6 +77,7 @@ public sealed partial class Run
         Recalculate(); MaxHp = Hp = Frail(Hero.Hp + Round(Learned("health"))); BonusPower = Round(Learned("power"));
         if (example == null) Slots.Add(new(Hero.Starter)); else foreach (var s in example.Slots) Slots.Add(new(s.Skill) { Links = [.. s.Links] });
         mender = new(seed ^ 77213);
+        if (Practice) { Slots.Clear(); foreach (string id in given!) Slots.Add(new(id)); Made = given[0]; }
         if (!Legal()) throw new InvalidOperationException("Incompatible loadout");
         ordered = order; Pack();
         draft = new(seed ^ 12921); StartRoom();

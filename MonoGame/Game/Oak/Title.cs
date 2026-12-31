@@ -133,6 +133,8 @@ public sealed partial class CrossingGame
                 reaching = true; under = EntryRow(j); if (click) gesture = 2; if (moved || click) entry = j;
                 if (click) { Enter(j); return; }
             }
+        // The duck keeps a secret. Nothing shows that one can click on it.
+        if (click && Duck.Contains(pointerX, pointerY)) { secret = true; gesture = 2; return; }
         for (int j = 0; j < Shortcuts.Length; j++) if (Shortcuts[j] != "" && tap(Enum.Parse<Keys>(Shortcuts[j]))) { Enter(j); return; }
         // Escape only points at the way out. A second press takes it.
         if (back) { if (entry == Entries.Length - 1) Exit(); else entry = Entries.Length - 1; return; }

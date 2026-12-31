@@ -22,6 +22,7 @@ Pick a character, inspect their starter and optional mastery, choose a patron or
 | PROPOSED | Split Oak, 4 minutes | One hero, starter weapon, optional profile choices | Alive after 240 s. Killing the standard bearer is optional. | Zero HP without a rescue ends the run. |
 | PROPOSED | Four fights | Oak, ford, western road, platform | Four 240 s fights. Rest between fights restores 30% maximum HP. Each cleared fight adds 12% of base weapon power. | Dying before the fourth timer ends loses the attempt. Loose drops and active effects clear at transitions. |
 | PROPOSED | Build trials | Eight prebuilt combinations. No menu leads to them since 31 December 2026 (140), only the checks use them | Use the selected survival duration. Prebuilt gear is retained. | No amber and no lasting experience. The marshal does not add weapons. |
+| PROPOSED | Hidden page | Up to four joined weapons from a list, any hero. A click on the duck on the title page opens it (148) | Any of the three durations. The hero starts with the picked weapons and without his own. | No amber and no lasting experience. |
 | PROPOSED | The Last Crossing | C at selection, separate legacy rules and four test loadouts | Hold the ford for 90 s. | See the full [legacy rules](../MonoGame/CLASSIC.md). |
 | PROPOSED | Campaign | Branching world proposal | Final win condition and ending undecided. | Persistent and lost resources beyond the test are undecided. |
 
@@ -312,11 +313,11 @@ Two weapons at level 5 can become a new one (103, 130). It lies among the cards 
 |---|---|---|---|---|---:|---:|---:|---:|
 | The Mead Barrel | Angry Swarm + Rain Jar | 420 physical | 4 s | mead 3 tiles wide to each side for 4 s, drunk 2 s longer, a blow of a drunk soldier 50 | 3294 | 494 | 6.7 times | 0.6 times |
 | Morė | Pitchfork + Aukuras | 120 fire | 10 s | 120 twice a second for 3 s, 700 when she falls, lures within 8 tiles | 4976 | 1380 | 3.6 times | 0.3 times |
-| The Cuckoo | Omens + Evil Eye | 220 spirit | 6 s | three calls 2 s apart, each reaches 4.5 tiles around her; the blow falls with the third, 220 for each notch and a quarter more for every further one (146) | 2232 | 385 | 5.8 times | 0.3 times |
+| The Cuckoo | Omens + Evil Eye | 250 spirit | 6 s | three calls 2 s apart, each reaches 4.5 tiles around her; the blow falls with the third, 250 for each notch and a quarter more for every further one (146) | 2150 | 385 | 5.6 times | 0.9 times |
 | The Iron Wolf | Hammer Blow + Spear Thrust | 380 physical | 0.8 s | up to 4 near him; every 8 s a pack of five, 450 each | 1810 | 1164 | 1.6 times | 2.6 times |
 | The Palisade | Spear Thrust + Hunting Bow | 300 physical | 3.4 s | 340 more against a tree, 60 to those beside him, impaled 2.5 s | 1953 | 384 | 5.1 times | 0.5 times |
 | The Black Ferry | Boat Pole Sweep + Rain Jar | 480 physical | 5 s | throws 4 tiles aside, slow water for 4 s | 2073 | 1211 | 1.7 times | 1.6 times |
-| The Midsummer Wheel | Hammer Blow + Aukuras | 900 fire | about 4.5 s, when the last one has burned down | rolls 12 tiles (135) at 7 tiles a second, track 280 a second for 2.5 s, lying wheel 450 a second for 2.5 s (139) | 3472 | 2080 | 1.7 times | 2.7 times |
+| The Midsummer Wheel | Hammer Blow + Aukuras | 720 fire | about 4 s, when the last one has burned down | rolls 12 tiles (135) at 7 tiles a second, track 225 a second for 2.5 s, lying wheel 360 a second for 2.5 s while it burns to ash (139) | 3980 | 2080 | 1.9 times | 2.9 times |
 | The Procession | Sutartinė + Wake Drum | 75 spirit | 0.83 s | each beat, up to eight drummers, one more every 5 steps | 1951 | 582 | 3.4 times | 1.6 times |
 | Aitvaras | Angry Swarm + Aukuras | 400 fire | 5 s | 80% on the way back, everyone he passes burns 100 a second for 3 s (134) | 3297 | 1296 | 2.5 times | 0.8 times |
 | Laumė’s Sash | Sutartinė + Evil Eye | 620 spirit | 4.5 s | brushes 230, snap 220 and more for each brushed | 1335 | 446 | 3.0 times | 1.4 times |
@@ -324,7 +325,8 @@ Two weapons at level 5 can become a new one (103, 130). It lies among the cards 
 | Žemyna’s Plough | Pitchfork + Omens | 120 poison | 1 s | once a second in the roots, half pace, a root stays 4 s | 1831 | 507 | 3.6 times | 1.0 times |
 
 - *Measured on 31 December 2026* in the rules without graphics: thirty soldiers round the hero, or one commander, no supports and no upgrades. Compared with both old weapons at level 5 together. *Against one commander* below 1 means that the two old weapons together were better there.
-- Whoever Morė or the wheel sets alight burns 40 a second instead of 12, and 100 after Aitvaras. The wheel was measured without a dash into it, which makes it stronger, and **before it became slower and faster to return (139)**. Its damage figures are therefore old, and so are those of the Cuckoo (146). By a rough estimate both stay about the same.
+- Whoever Morė or the wheel sets alight burns 40 a second instead of 12, and 100 after Aitvaras. The wheel was measured without a dash into it, which makes it stronger. A dash can set it rolling again only for the first two thirds of its burning, before it breaks apart.
+- Because the next wheel comes sooner now, each one hits less hard: 720 instead of 900. The blow of the slower Cuckoo went up from 220 to 250.
 - Aitvaras no longer takes the four supports for a standing fire: *Guest Right*, *Carried Embers*, *Warm Hands* and *Fed Fire*.
 - The plough's poison does 12 a second for each stack instead of 4.
 - **What happens to the supports:** those that suit the new weapon stay. The others move to another weapon that they fit. Whoever has no place is exchanged for one of three others of the same level.

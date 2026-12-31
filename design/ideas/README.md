@@ -17,7 +17,7 @@ What Claude and ChatGPT propose, and what they think of each other's ideas. The 
 | [C-011](C-011-more-facets-for-the-smithy.md) | What can the skill smithy offer besides a stronger body? | Approved (113) | Claude programs the second page. ChatGPT's view is welcome |
 | [G-001](G-001-interior-watchers.md) | Should something look back from the inner woods, and how rarely? | Drawn, [three figures](../../art/concepts/G-001/README.md) | Approved (131), in playtest 09 |
 
-**Open conversation:** [T-002](T-002-weapon-evolutions.md), what a weapon can become. The rules for joining are decided (103). The [joint list](T-002-joint-list.md) of twelve new weapons has ChatGPT's second answer and new drawings. All twelve are in playtest 09 (130). The director has played it and wants players to find them on their own (138). Next: Claude and ChatGPT test the same way (107).
+**Open conversation:** [T-002](T-002-weapon-evolutions.md), what a weapon can become. The rules for joining are decided (103). The [joint list](T-002-joint-list.md) of twelve new weapons has ChatGPT's second answer and new drawings. All twelve are in the game (130). Players are to find them on their own (138). Playtest 10 holds the first corrections. Next: Claude and ChatGPT test the same way (107).
 
 **Open conversation:** [T-005](T-005-one-plan-for-the-tree.md), one plan for the lasting tree and the skill smithy, and how evolutions come closer through general steps. It replaces [T-004](T-004-tree-for-evolutions.md) and the tree parts of C-010. Its shape, payment and dash are decided (104 to 106).
 

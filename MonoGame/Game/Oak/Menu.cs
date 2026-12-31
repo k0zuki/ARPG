@@ -83,6 +83,14 @@ public sealed partial class CrossingGame
             Wrap(Demo.Risk, 56, 366, 600, 0, Warn, 20);
             Label("Patron   /   " + Plan.Blessings[Array.FindIndex(Plan.Blessings, z => z.Id == Demo.God)].Name + "    ·    Nothing is kept", 56, 462, Fog);
         }
+        HeroRow();
+        Button(StartButton, "ENTER     INTO THE FOREST", true);
+        if (warning != "") Text(warning, 54, 705, 0, Warn);
+        else Hints(54, 705, 0, ("Move with WASD or arrows", Keys.None), ("Space to dash", Keys.None), ("P to pause", Keys.None), ("J   Field guide", Keys.J), ("M   Sound " + (muted ? "off" : "on"), Keys.M), ("F11   Fullscreen", Keys.F11));
+    }
+    // The ten heroes and the three lengths of a run, at the foot of the page.
+    void HeroRow()
+    {
         for (int j = 0; j < (examples ? 8 : 10); j++)
         {
             var r = HeroCard(j); bool on = j == (examples ? example : pick);
@@ -102,9 +110,6 @@ public sealed partial class CrossingGame
             if (!on && r.Contains(pointerX, pointerY)) Border(r, Sand);
             Text(Spans[j].Name, r.X + 16, r.Center.Y, 1, on ? Gold : Paper); Text(Spans[j].Length, r.Right - 14, r.Center.Y, 0, Fog, 2);
         }
-        Button(StartButton, "ENTER     INTO THE FOREST", true);
-        if (warning != "") Text(warning, 54, 705, 0, Warn);
-        else Hints(54, 705, 0, ("Move with WASD or arrows", Keys.None), ("Space to dash", Keys.None), ("P to pause", Keys.None), ("J   Field guide", Keys.J), ("M   Sound " + (muted ? "off" : "on"), Keys.M), ("F11   Fullscreen", Keys.F11));
     }
     void PatronScreen()
     {

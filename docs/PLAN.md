@@ -31,7 +31,7 @@ Nothing from a later stage is built early. A good idea for later goes to the [id
 | 6g | The corrected 08 (119 to 129), the twelve joined weapons, the forest watchers, the last icons (130 to 137) | Claude | Built as playtest 09 and played |
 | 6h | The first feedback on playtest 09, own sounds for the joined weapons, the burning wheel, a hidden page to try them (138 to 149) | Claude | Built as playtest 10 and played |
 | 6i | The first feedback on playtest 10 (150 to 152), the last 52 steps of the lasting tree (160), the page of upcoming maps (161) | Claude | Built as playtest 11 and checked (162). To be played |
-| 6j | Measure the tree with the same weapons on both sides, all heroes, three fights each. One fight is measured, but the weapons differed. The harder nights (113) wait for this | Claude | The director's yes |
+| 6j | Harder nights (113): five steps before a run, each with 10% more enemy health and 20% more amber. The tree is measured and leaves room for them | Claude | The director's yes |
 | 7 | Set up ChatGPT's scheduled task for this game, [section 8](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) | Director | |
 | 8 | First code review, [guide](CODE_REVIEW.md) | ChatGPT | 7, and an open window |
 | 9 | Review the outline chapter by chapter, [GAME_OUTLINE.md](GAME_OUTLINE.md) | Director, with comments from ChatGPT | 7 |

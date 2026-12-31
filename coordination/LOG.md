@@ -2,6 +2,35 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-31 · Claude · The tree measured fairly: 60 long fights
+
+- **How, with the director's yes:** the automated player, all ten heroes, seeds 5001 to 5003, each fight without the tree and with it. The same four weapons in the same order on both sides, taken from the hero's path in `balance.json`. For each hero Claude's program picked the 40 steps that suit those weapons. He is healed in full below half his health, so all but one fight last 15 minutes. That one, Vaidilutė with the tree, ended early by a single blow. `Checks -- --compare 5001 3`, three minutes.
+- **Not in it:** the smithy, joined weapons, calls and *One for Each*, and everything that needs standing still. The player is not clever, so only the difference between the two sides means something. Most of the ten trees share the same keystones, *All Nails* and *Inland Sea*, so the other ten are not judged.
+
+| Minutes | Slain, no tree | Slain, tree | Health lost, no tree | Health lost, tree | Enemies around, no tree | Enemies around, tree |
+|---|---|---|---|---|---|---|
+| 0 to 3 | 324 | 330 | 232 | 140 | 27 | 19 |
+| 3 to 6 | 587 | 589 | 245 | 183 | 28 | 21 |
+| 6 to 9 | 946 | 963 | 580 | 373 | 56 | 42 |
+| 9 to 12 | 1,381 | 1,473 | 1,164 | 846 | 102 | 78 |
+| 12 to 15 | 1,892 | 2,274 | 1,848 | 1,420 | 150 | 131 |
+
+| Hero, whole fight | Slain, no tree | Slain, tree | Health lost, no tree | Health lost, tree | Difference |
+|---|---|---|---|---|---|
+| Vaidilutė | 5,731 | 5,660 | 2,856 | 2,388 | -16% |
+| Herkus the Smith | 5,461 | 5,889 | 2,766 | 986 | -64% |
+| Ferryman Skirgaila | 5,693 | 5,833 | 3,134 | 2,648 | -16% |
+| Krivis | 4,962 | 5,577 | 4,008 | 3,013 | -25% |
+| Beekeeper Birutė | 4,829 | 4,749 | 4,053 | 4,392 | +8% |
+| Vingaudas the Guardian | 4,743 | 5,612 | 4,357 | 4,039 | -7% |
+| Seer Rimgaila | 5,569 | 5,750 | 4,148 | 2,718 | -34% |
+| The Huntress Austėja | 5,009 | 5,878 | 4,837 | 2,834 | -41% |
+| Ragana | 4,387 | 5,834 | 6,551 | 2,502 | -62% |
+| Butautas of the Village | 4,920 | 5,505 | 3,984 | 4,090 | +3% |
+
+- **Result:** a full tree helps clearly, but does not break the fight. On average 27% less health lost and 10% more slain. Nothing in the tree is changed. Ragana and Herkus save the most health, Birutė and Butautas none. Three fights for each hero are few, so the single heroes are only a hint.
+- **Harder nights (113):** Claude recommends the five steps as planned, 10% more enemy health and 20% more amber each. Whether the last one is too hard has not been measured.
+
 ## 2026-12-31 · Claude · One long fight measured, without the tree and with it
 
 - **How:** the automated player, Vaidilutė, seed 5001, the 15-minute fight of playtest 11. Once with no step, once with the 40 steps of *The full choir* from T-006, without the smithy. Whenever he had less than half his health he was healed in full, so that both fights last to the end. He takes the first card and does not play like a person. `Checks -- --measure`, about 7 seconds.

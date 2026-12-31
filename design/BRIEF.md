@@ -15,7 +15,7 @@
 | **The lasting tree** | All 150 steps work. Until now 52 of them did nothing | 160 |
 | **Upcoming maps** | [A new page](../art/showcase/upcoming-maps.png) in the main menu, key U. It shows the concept art of Pelkės and Piliakalniai, by day and by night. This settles neither which map comes first nor when | 161 |
 
-**The measured long fight:** the automated player played Vaidilutė's 15 minutes twice, without the tree and with all 40 points in *The full choir*. With the tree he did worse: 4,598 slain instead of 5,432, and about twice the health lost. But he found other weapons than the tree was made for, so this does not show whether a fitting tree is too strong. **Next, with your yes:** the same comparison with the same weapons both times, all ten heroes and three different fights each.
+**The tree is measured** in 60 long fights of the automated player, with the same weapons on both sides. A full tree of 40 steps costs him about a quarter less health (27%) and slays 10% more, 20% more in the last three minutes. That helps clearly, but it is not too strong. It helps some heroes much more than others: Ragana and Herkus lose less than half as much health, Birutė and Butautas lose as much as before. **Next, with your yes:** the harder nights as planned (113), five steps with 10% more enemy health and 20% more amber each.
 
 ## The hidden page, for trying joined weapons
 

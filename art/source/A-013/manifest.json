@@ -1,0 +1,493 @@
+{
+  "order": "A-013",
+  "status": "PROPOSED",
+  "base": "b4551f78eca59a96318cd7b5530264bc2c52cdfe",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "layout": "Straight-alpha RGBA PNG at native resolution. Use nearest-neighbour sampling. Read frames left to right, then top to bottom, indexed from zero. Anchors are measured from the top left of each cell. Source sheet and board files are relative to this manifest. References, original sources, the handover and animation paths are relative to the repository root.",
+  "method": "Original pixel drawings made in code, a selective palette change and one unchanged project sheet. No generated prompts, ground shadows or text in the source sprites.",
+  "references": [
+    "art/ORDER.md",
+    "art/source/T-002/Seven-02/manifest.json",
+    "art/concepts/T-002/Procession-02/Spirits-with-drums.png",
+    "art/concepts/T-002/Procession-02/manifest.json",
+    "art/concepts/T-002/Wolf-and-Procession.png",
+    "art/screenshots/playtest-05/fallen-idol-day.png",
+    "art/screenshots/playtest-08/look-off.png",
+    "art/screenshots/playtest-08/look-on.png",
+    "MonoGame/Game/Assets/Oak/Look/look.json",
+    "MonoGame/Tools/look.glsl",
+    "MonoGame/Game/Assets/Oak/Signals/warn-levy.png",
+    "MonoGame/Game/Assets/Oak/Figures",
+    "MonoGame/Game/Assets/Oak/Finds",
+    "MonoGame/Tools/Fonts"
+  ],
+  "plough": {
+    "variants": 5,
+    "framesPerVariant": 44,
+    "phases": [
+      {
+        "frames": [
+          0,
+          19
+        ],
+        "fps": 30,
+        "loop": false,
+        "action": "Crack, lift clods, grow the root"
+      },
+      {
+        "frames": [
+          20,
+          31
+        ],
+        "fps": 21,
+        "loop": true,
+        "action": "Flex while active"
+      },
+      {
+        "frames": [
+          32,
+          43
+        ],
+        "fps": 29,
+        "loop": false,
+        "action": "Recede and clear"
+      }
+    ],
+    "placement": "Lay alternating cuts and short forks along the path after the feet clear. Mirror for variation. Anchor bind over the affected feet. Keep the middle loop active for the remaining lifetime.",
+    "review": "Only the wood changes. Green leaves, broken ground, positions, alpha and timing match Seven-02. At full strength the grey bark separates from copper. The warm soil highlights can still compete with the thorns."
+  },
+  "procession": {
+    "stepsPerBeat": 5,
+    "slots": 8,
+    "playback": "Alternate odd slots striking the centre with even slots striking the rim. Use the same slot number for the replacement when the oldest leaves. Choose the row independently of the beat. Reverse the rise for a departure.",
+    "review": "The gold drumhead separates contact from the blue-green rest. Check the footprint and pale hems on grass in motion."
+  },
+  "wolf": {
+    "scope": "Side view sample only. Mirror the whole cell and its anchor for travel to the left.",
+    "timing": "The proposed preview timings below are in 60 Hz ticks. Match the travelling stride to movement. Hold the planted howl as needed.",
+    "pack": "For one pass through the crowd, render the run in greyscale at 50% opacity. No extra pack sheet.",
+    "review": "The amber eye, bright jaws and overlapping plates identify the lone wolf. The grey pack is intentionally quieter against mail. Check it in a crowded night fight."
+  },
+  "preview": "Staged comparisons only. Each scene uses one source pixel per screen pixel on captured ground, with project figures and a local approximation of the Firelight 36 and Linen 28 treatment, LightAbove 26. No game run. Preview images are for review only.",
+  "items": [
+    {
+      "file": "plough/break.png",
+      "subject": "Žemyna’s Plough",
+      "view": "Broken earth and growing roots",
+      "status": "PROPOSED",
+      "size": [
+        1056,
+        1920
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        64
+      ],
+      "columns": 11,
+      "rows": 20,
+      "frames": 220,
+      "loop": false,
+      "playback": "Five consecutive variants. Each spans four rows of 11 frames. Use the phases in plough below.",
+      "notes": "Frame = variant × 44 + local frame. Includes moving clods, emerging tips, foliage and the closing cut. The last cell of each variant is transparent.",
+      "prompt": null,
+      "sha256": "e918589bcebe3552dbd43bf0fd516e63d5cbf229a0ead6c8930094b9fdc588d4",
+      "source": "art/source/T-002/Seven-02/plough/break.png",
+      "method": "Remapped the original wood palette to pale birch grey, preserving every alpha value and all non-wood colours."
+    },
+    {
+      "file": "plough/bind.png",
+      "subject": "Žemyna’s Plough",
+      "view": "bind",
+      "status": "PROPOSED",
+      "size": [
+        576,
+        288
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "anchor": [
+        36,
+        56
+      ],
+      "columns": 8,
+      "rows": 4,
+      "frames": 32,
+      "fps": 24,
+      "loop": false,
+      "playback": "Wind 0–11, loop 12–23 while caught, unwind 24–31. The last cell is clear.",
+      "notes": "Winding tips on the boot. Frames 0, 1 and 31 are clear.",
+      "prompt": null,
+      "sha256": "87bdc266d5babb5010a7687212a509f200063f7b077ea1c211b2ade59a65b860",
+      "source": "art/source/T-002/Seven-02/plough/bind.png",
+      "method": "Remapped the original wood palette to pale birch grey, preserving every alpha value and all non-wood colours."
+    },
+    {
+      "file": "procession/drummers.png",
+      "subject": "Procession spirits",
+      "view": "Facing right, straight-alpha RGBA",
+      "size": [
+        528,
+        276
+      ],
+      "cell": [
+        88,
+        92
+      ],
+      "anchor": [
+        40,
+        81
+      ],
+      "columns": 6,
+      "rows": 3,
+      "row_names": [
+        "Veiled mourner",
+        "Village elder",
+        "Carved mask"
+      ],
+      "column_names": [
+        "Rest",
+        "Backswing",
+        "Approach",
+        "Centre strike",
+        "Rim strike",
+        "Recovery"
+      ],
+      "indices": "Zero-based",
+      "centre_sequence": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        0
+      ],
+      "rim_sequence": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        0
+      ],
+      "prompt": null,
+      "method": "Unmodified byte-for-byte copy of the original project drawing.",
+      "notes": "Choose one contact column per strike. The newcomer inherits the oldest number once all eight places are taken.",
+      "sha256": "b151dc7f0a5b227b1f6208e48ac282cc23b315552d77695c0e6e94ba79d4a98b",
+      "frames": 18,
+      "framesPerRow": 6,
+      "loop": false,
+      "source": "art/concepts/T-002/Procession-02/Spirits-with-drums.png",
+      "status": "PROPOSED"
+    },
+    {
+      "file": "procession/rise.png",
+      "subject": "The Procession",
+      "view": "Facing right, emerging from a footprint",
+      "cell": [
+        88,
+        92
+      ],
+      "anchor": [
+        40,
+        81
+      ],
+      "columns": 5,
+      "rows": 3,
+      "frames": 15,
+      "framesPerRow": 5,
+      "row_names": [
+        "Veiled mourner",
+        "Village elder",
+        "Carved mask"
+      ],
+      "column_names": [
+        "Footprint",
+        "Head and shoulders",
+        "Half risen",
+        "Almost upright",
+        "Rest"
+      ],
+      "loop": false,
+      "previewTicksPerPose": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "method": "Drew the footprint, rising mist and articulated lift in pixels using the original drummers as models. The last pose copies the matching rest cell.",
+      "notes": "Use one row forward to appear, backwards to leave. Frame 4 of each row matches drummers column 0 exactly. Remove the footprint after the final reverse frame.",
+      "status": "PROPOSED",
+      "size": [
+        440,
+        276
+      ],
+      "prompt": null,
+      "sha256": "7c78ed77ea72362844ac923577ee6027ea4298b509cfb4c92429cb9961869015"
+    },
+    {
+      "file": "procession/procession-64.png",
+      "subject": "The Procession",
+      "view": "64 px inventory icon",
+      "cell": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "loop": false,
+      "method": "Drew a veiled profile, hide drum and beater in pixels with separate small-size detail choices.",
+      "notes": "Centre the icon at its native size.",
+      "status": "PROPOSED",
+      "size": [
+        64,
+        64
+      ],
+      "prompt": null,
+      "sha256": "862ae415e41288576dc7b2731186e558880cabd960fdb5e4ddf874607943d104"
+    },
+    {
+      "file": "procession/procession-32.png",
+      "subject": "The Procession",
+      "view": "32 px inventory icon",
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "loop": false,
+      "method": "Drew a veiled profile, hide drum and beater in pixels with separate small-size detail choices.",
+      "notes": "Centre the icon at its native size.",
+      "status": "PROPOSED",
+      "size": [
+        32,
+        32
+      ],
+      "prompt": null,
+      "sha256": "ec8880a2d2fbc3f6c7633a05bc59b78c3bdb3baeb91ddae7f32397545319aee6"
+    },
+    {
+      "file": "wolf/run.png",
+      "subject": "The Iron Wolf",
+      "view": "Facing right, run",
+      "cell": [
+        176,
+        112
+      ],
+      "anchor": [
+        80,
+        96
+      ],
+      "columns": 8,
+      "rows": 1,
+      "frames": 8,
+      "column_names": [
+        "Reach",
+        "Far forepaw lands",
+        "Leading paw lands",
+        "Weight forward",
+        "Gather",
+        "Hind contact",
+        "Compression",
+        "Push"
+      ],
+      "loop": true,
+      "previewTicksPerPose": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "method": "Keyed paws, leg joints, plates, neck, jaws and tail in pixel art using the original left-hand Iron Wolf design as the model.",
+      "notes": "One stride. At the proof speed the feet travel back 14 px per drawing, 112 px per cycle.",
+      "status": "PROPOSED",
+      "size": [
+        1408,
+        112
+      ],
+      "prompt": null,
+      "sha256": "a632c4033a8d6604141749757219c2e97226a85a62e047a1146675e439b2a60e"
+    },
+    {
+      "file": "wolf/bite.png",
+      "subject": "The Iron Wolf",
+      "view": "Facing right, bite",
+      "cell": [
+        176,
+        112
+      ],
+      "anchor": [
+        80,
+        96
+      ],
+      "columns": 3,
+      "rows": 1,
+      "frames": 3,
+      "column_names": [
+        "Open",
+        "Snap",
+        "Recover"
+      ],
+      "loop": false,
+      "previewTicksPerPose": [
+        8,
+        6,
+        10
+      ],
+      "method": "Keyed paws, leg joints, plates, neck, jaws and tail in pixel art using the original left-hand Iron Wolf design as the model.",
+      "notes": "Enter from the run, close the jaws on the second pose and return to the stride after the third.",
+      "status": "PROPOSED",
+      "size": [
+        528,
+        112
+      ],
+      "prompt": null,
+      "sha256": "6f4c9d91009bbc34a8afcabe70c24b77d1079b604f645fa8317b5cf74f09a2cd"
+    },
+    {
+      "file": "wolf/howl.png",
+      "subject": "The Iron Wolf",
+      "view": "Facing right, howl",
+      "cell": [
+        176,
+        112
+      ],
+      "anchor": [
+        80,
+        96
+      ],
+      "columns": 5,
+      "rows": 1,
+      "frames": 5,
+      "column_names": [
+        "Plant",
+        "Lift",
+        "Hold",
+        "Lower",
+        "Settle"
+      ],
+      "loop": false,
+      "previewTicksPerPose": [
+        10,
+        10,
+        72,
+        12,
+        18
+      ],
+      "method": "Keyed paws, leg joints, plates, neck, jaws and tail in pixel art using the original left-hand Iron Wolf design as the model.",
+      "notes": "Keep the paws planted. Send the grey pack once during pose index 2.",
+      "status": "PROPOSED",
+      "size": [
+        880,
+        112
+      ],
+      "prompt": null,
+      "sha256": "49ce03f602cead4fe285e1f2aacd4d3bb7f022102d01557da4f02981ac49bc10"
+    }
+  ],
+  "media": [
+    {
+      "file": "plough/preview.png",
+      "subject": "Žemyna’s Plough",
+      "view": "1× day and night review board",
+      "size": [
+        1280,
+        720
+      ],
+      "method": "Composed project sprites and exported cells on captured ground with an offline look approximation.",
+      "prompt": null,
+      "notes": "Old and new on identical ground. Eighteen roots and one boot bind at full opacity around the same locked levy warning, column 3. No player effect fade.",
+      "sha256": "c49df36e278ac4d12edeb664c4abab58c3a7ebc86cb155adbfb6bc944ebc5b23"
+    },
+    {
+      "file": "procession/preview.png",
+      "subject": "The Procession",
+      "view": "1× day and night review board",
+      "size": [
+        1280,
+        720
+      ],
+      "method": "Composed project sprites and exported cells on captured ground with an offline look approximation.",
+      "prompt": null,
+      "notes": "Third beat by day and night. Below, the three entrances read backwards for a departure. The two rows on the right compare alternate contacts.",
+      "sha256": "e6b7d693e4990895588392b4f5b2296b278a2f8e023b741534474f6e18df2fba"
+    },
+    {
+      "file": "wolf/preview.png",
+      "subject": "The Iron Wolf",
+      "view": "1× day and night review board",
+      "size": [
+        1280,
+        720
+      ],
+      "method": "Composed project sprites and exported cells on captured ground with an offline look approximation.",
+      "prompt": null,
+      "notes": "Day hunt and night howl, with the same hero, soldiers, night spirits and loot. Three grey copies of the running wolf demonstrate the pack once.",
+      "sha256": "391d2d8d99143a1c43c9a781409d3e5a84ad0e4b15029ba99c73a2cccab41022"
+    }
+  ],
+  "handover": "art/concepts/A-013/README.md",
+  "animations": [
+    {
+      "file": "art/concepts/A-013/Plough.mp4",
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 108,
+      "fps": 30,
+      "durationSeconds": 3.6,
+      "prompt": null,
+      "sha256": "2b9c5b1f5d4bec3f9c06e30ff2c359ed297534c3bb7b38d7c7522c327982c8fb"
+    },
+    {
+      "file": "art/concepts/A-013/Procession.mp4",
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 108,
+      "fps": 30,
+      "durationSeconds": 3.6,
+      "prompt": null,
+      "sha256": "d18b82d2a4c9c47c4d7a11fa31b8c6cfced8b6c7586c22715c30535ae63f3966"
+    },
+    {
+      "file": "art/concepts/A-013/Iron-Wolf.mp4",
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 157,
+      "fps": 30,
+      "durationSeconds": 5.233333,
+      "prompt": null,
+      "sha256": "954f5c3debb212bf55548f7dd996c08830dd225fb9d6d586fd5a180184937f62"
+    }
+  ]
+}

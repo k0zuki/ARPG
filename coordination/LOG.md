@@ -2,6 +2,14 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-31 · Claude · The joined weapons in the light and behind the trees (152)
+
+- **Light, found by reading:** all twelve were drawn at full brightness at any hour. Only what lies over the whole picture reached them: falling rain, rays of light and the linen. Now wood, iron, straw, wool, rope, water and the spirits take on night, dusk and rain, each its own share (`air` in `figures.json`). Flames, embers and spirit light stay bright. Morė brightens when she catches fire, and the wheel darkens as it burns down.
+- **Trees:** most were covered already, but not all of each picture. A tree counted only if it stood within about a tile and a half, so the bow of the ferry, the edge of the net or the end of the palisade could lie over a tree further off. Now the whole picture counts.
+- Aitvaras lay over every tree that stood behind the hero. The sash, the rope of the net and the palisade had one depth for their whole length. Now each piece has its own. The rings of the Cuckoo's call lie on the ground, under the figures and behind the trees.
+- **For the next build:** take pictures of all twelve at night, in rain and behind trees.
+- **Not compiled and not run.**
+
 ## 2026-12-31 · Claude · First feedback on playtest 10: sash, wolf, ferry
 
 - **Laumė's Sash:** when it snapped, its near end stayed where the hero had stood, so the band hung in the air behind whoever kept walking. Now it stays in the hand until it has run back. Only the picture was wrong, the blow is the same.

@@ -2,7 +2,7 @@
 
 *Updated 31 December 2026. One page, always current.*
 
-**You are playing playtest 10 (149), and your first feedback is programmed, but not in a build yet:** Laumė's Sash stays in the hand when it snaps, the Iron Wolf and his pack go round obstacles (151), and the Black Ferry is half as fast (150). To play, open `playtest/win-x64/VelnioNesti.exe`. Your progress comes along.
+**You are playing playtest 10 (149), and your first feedback is programmed, but not in a build yet:** Laumė's Sash stays in the hand when it snaps, the Iron Wolf and his pack go round obstacles (151), the Black Ferry is half as fast (150), and all twelve weapons darken at night and in rain and are covered by trees (152). To play, open `playtest/win-x64/VelnioNesti.exe`. Your progress comes along.
 
 ## The hidden page
 

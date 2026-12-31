@@ -4,7 +4,7 @@
  "still": {"lead": 12, "after": 22},
  "moving": {"lead": 6, "after": 14},
  "turn": [25, 68],
- "air": {"box": 0.9, "enemy": 0.6, "spirit": 0.35, "hero": 0.3, "find": 0.35, "dust": 0.6},
+ "air": {"box": 0.9, "enemy": 0.6, "spirit": 0.35, "hero": 0.3, "find": 0.35, "dust": 0.6, "joined": 0.6, "water": 0.8, "embers": 0.3},
  "actions": {
   "hammer": {"first": 12, "before": [0, 1, 2], "after": [3, 3, 4]},
   "sweep": {"first": 17, "before": [0, 1], "after": [2, 3, 4]},

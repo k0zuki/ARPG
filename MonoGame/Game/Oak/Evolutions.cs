@@ -28,12 +28,28 @@ public sealed partial class CrossingGame
         // The threads around the drummers also show the curses of the other spirit weapons.
         if (id is "cuckoo" or "sash") foreach (string key in new[] { "breath-back", "breath-front" }) Sheet("Evolutions/" + key);
     }
+    // Wood, iron, straw, wool and water grow dark with the night and the rain like everything else in the forest (152). Fire and spirit light shine by themselves.
+    // Which kind of thing a sheet shows, by the beginning of its name. The first that fits counts. How much each kind takes on is in figures.json under "air".
+    static readonly (string Name, string Kind)[] Stuff =
+    [
+        ("boat-", "water"), ("spill", "water"), ("mead", "water"), ("channel", "water"), ("boat", "joined"), ("cask", "joined"), ("more-lure", "joined"), ("cuckoo", "joined"), ("wolf", "joined"),
+        ("palisade", "joined"), ("wool", "joined"), ("sash", "joined"), ("parting", "joined"), ("net", "joined"), ("towline", "joined"), ("root", "joined"), ("clasp", "joined"),
+        ("grey", "spirit"), ("drummers", "spirit"), ("rise", "spirit"), ("kick-lift", "embers")
+    ];
+    readonly Dictionary<string, string> stuff = [];
+    Color Shaded(string key)
+    {
+        if (!stuff.TryGetValue(key, out string? kind))
+            // The wood of the wheel glows in its own fire. All its other sheets are flames.
+            stuff[key] = kind = key == "wheel-burn" || key.StartsWith("wheel-") && (key.EndsWith("-roll") || key.EndsWith("-tip")) ? "embers" : Stuff.FirstOrDefault(v => key.StartsWith(v.Name)).Kind ?? "";
+        return kind == "" || oak == null ? Color.White : Dimmed(oak, kind);
+    }
     // One cell of a sheet, counted from left to right and then down. False when there is no such picture.
     bool Put(string key, int index, Vec at, bool flip = false, float z = 1, float alpha = 1, Color? tint = null, float angle = 0)
     {
         if (!joined.Sheets.TryGetValue(key, out var c) || Sheet("Evolutions/" + key) is not { } sheet) return false;
         int w = c.Tile[0], h = c.Tile[1];
-        batch.Draw(sheet, P(at), new Rectangle(index % c.Columns * w, index / c.Columns * h, w, h), (tint ?? Color.White) * alpha, angle,
+        batch.Draw(sheet, P(at), new Rectangle(index % c.Columns * w, index / c.Columns * h, w, h), (tint ?? Shaded(key)) * alpha, angle,
             new Vector2(flip ? w - c.Anchor[0] : c.Anchor[0], c.Anchor[1]), z, flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
         return true;
     }
@@ -55,14 +71,14 @@ public sealed partial class CrossingGame
             case "channel":
                 var way = Feet(a.End) - at; float length = way.Length(); var dir = Unit(way.LengthSquared() > 1 ? way : new(1, 0));
                 float left = Math.Clamp((a.Until - s.Tick) / 40f, 0, 1);
-                var water = joined.Sheets.TryGetValue("channel", out var bed) ? Sheet("Evolutions/channel") : null; int film = Film(s.Tick, 12, 8, true); const int Slice = 8;
+                var water = joined.Sheets.TryGetValue("channel", out var bed) ? Sheet("Evolutions/channel") : null; int film = Film(s.Tick, 12, 8, true); var shade = Shaded("channel"); const int Slice = 8;
                 if (water == null) { Line(at, at + dir * length, Ice * (.3f * left), 2 * r); return true; }
                 // Laid in thin slices, so that it runs out softly at both ends and gives way softly to a warning.
                 for (float x = 0; x < length; x += Slice)
                 {
                     float end = Math.Clamp(Math.Min(x, length - x) / 80, 0, 1), there = Quiet(a.P + (a.End - a.P) * (x / Math.Max(1, length)), 1.5f, .35f); var spot = at + dir * x;
                     if (spot.X < -80 || spot.X > 1360 || spot.Y < -80 || spot.Y > 800) continue;
-                    batch.Draw(water, new Vector2(spot.X, spot.Y), new Rectangle(film % bed!.Columns * bed.Tile[0] + (int)x % bed.Tile[0], film / bed.Columns * bed.Tile[1], Slice, bed.Tile[1]), Color.White * (.85f * left * end * there), Angle(dir), new Vector2(0, bed.Anchor[1]), new Vector2(1.01f, r / 32), SpriteEffects.None, 0);
+                    batch.Draw(water, new Vector2(spot.X, spot.Y), new Rectangle(film % bed!.Columns * bed.Tile[0] + (int)x % bed.Tile[0], film / bed.Columns * bed.Tile[1], Slice, bed.Tile[1]), shade * (.85f * left * end * there), Angle(dir), new Vector2(0, bed.Anchor[1]), new Vector2(1.01f, r / 32), SpriteEffects.None, 0);
                 }
                 return true;
             case "cinders":
@@ -97,21 +113,57 @@ public sealed partial class CrossingGame
         }
         foreach (var v in s.Fx)
         {
-            if (v.Id == "ash") { Put("wheel-burn", 11, Feet(v.P), alpha: Quiet(v.P, 1.5f) * (1 - (s.Tick - v.Start) / (float)v.Life)); continue; }
+            if (v.Id == "ash") { Put("wheel-burn", 11, Feet(v.P), alpha: Quiet(v.P, 1.5f) * (1 - (s.Tick - v.Start) / (float)v.Life), tint: Shaded("cask")); continue; }
+            // How far the cuckoo's call reaches. It lies on the ground, so whatever stands in front of it covers it.
+            if (v.Id == "cuckoo-call")
+            {
+                float far = Arts["cuckoo"].Radius * 32, part = (s.Tick - v.Start) / (float)v.Life; var bird = Feet(v.P);
+                Ring(bird, far * MathF.Sqrt(part), Hues["spirit"] * ((1 - part) * Quiet(v.P, 2)), 1, 48, width: 3); Ring(bird, far, Hues["spirit"] * (.35f * (1 - part)), 1, 48, width: 2); continue;
+            }
             if (v.Id != "echo") continue;
             float t = (s.Tick - v.Start) / (float)v.Life, z = v.Size * 2.4f * 32 / 66; var at = Feet(v.P);
             if (!Put("echo", v.Start % 2 * 14 + Math.Min(13, (int)(t * 14)), at, z: z, alpha: Quiet(v.P, 2))) Ring(at, 77 * v.Size * t, Ice * (1 - t), width: 3);
         }
     }
 
+    // The room a picture takes up on the map, in pixels, turned to either side. Every tree that touches it and stands in front of it covers its part of it.
+    Rectangle Extent(Vec p, string key, float z = 1)
+    {
+        var at = p * 32; if (!joined.Sheets.TryGetValue(key, out var c)) return Body(at);
+        float half = Math.Max(c.Anchor[0], c.Tile[0] - c.Anchor[0]) * z;
+        return new(Round(at.X - half), Round(at.Y - c.Anchor[1] * z), Round(2 * half), Round(c.Tile[1] * z));
+    }
     // Whatever stands among the soldiers, each at its own depth. The nearer ones cover the ones behind.
-    IEnumerable<(float Y, Vec At, Action Draw)> Standing(Run s)
+    IEnumerable<(float Y, Vec At, Rectangle Room, Action Draw)> Standing(Run s)
     {
         foreach (var w in s.Works)
         {
-            float far = w.Kind == "net" ? -1.1f : w.Kind == "palisade" ? -1 : w.Kind == "more" ? 1.1f : 0; // The straw woman stands in front of most who crowd around her.
-            if (w.Kind is not ("root" or "cuckoo" or "aitvaras" or "sash")) yield return (w.P.Y + far, w.P, () => Stand(s, w));
-            if (w.Kind == "net") yield return (w.P.Y + 1.2f, w.P, () => Mesh(s, w, "net-near"));
+            if (w.Kind == "palisade")
+            {
+                // The row is as wide as its blow. Several drawn rows stand side by side for that, each at its own depth.
+                float wide = Arts["palisade"].Width * 32 * s.Width(w.C!.Slot); int rows = Math.Max(1, (int)MathF.Ceiling(wide / 118)); var side = Skuodas.Run.Cross(w.Dir);
+                for (int i = 0; i < rows; i++)
+                {
+                    var off = side * ((i - (rows - 1) / 2f) * (rows == 1 ? 0 : (wide - 110) / (rows - 1))); var spot = w.P + off / 32;
+                    yield return (spot.Y - 1, spot, Extent(spot, "palisade-rise"), () => Stakes(s, w, off));
+                }
+                continue;
+            }
+            float far = w.Kind == "net" ? -1.1f : w.Kind == "more" ? 1.1f : 0; // The straw woman stands in front of most who crowd around her.
+            string size = w.Kind switch { "more" => "more-lure", "wolf" or "grey" => "wolf-run", "ferry" => "boat-wake", "wheel" => "kick-rear", "stake" => "palisade-pin-break", "net" => "net-near", _ => "rise" };
+            var room = Extent(w.P, size, w.Kind == "net" ? w.C!.Slot.Skill.Radius * 32 * s.Width(w.C.Slot) / 76 : 1);
+            if (w.Kind is not ("root" or "cuckoo" or "aitvaras" or "sash")) yield return (w.P.Y + far, w.P, room, () => Stand(s, w));
+            if (w.Kind != "net") continue;
+            yield return (w.P.Y + 1.2f, w.P, room, () => Mesh(s, w, "net-near"));
+            if (w.Phase == 2) continue;
+            // The rope, from the hero's hand to the knot of the net, piece by piece, so that trees and soldiers in between cover their part of it.
+            int cell = NetCell(w, s.Tick); float z = w.Phase == 0 ? 1 : w.C!.Slot.Skill.Radius * 32 * s.Width(w.C.Slot) / 76;
+            var knot = Feet(w.P) + (joined.Tow.Length > cell ? new Vec(joined.Tow[cell][0], joined.Tow[cell][1]) * z : Vec.Zero); var hand = Feet(s.P) - new Vec(0, 34); var way = knot - hand; float length = way.Length(); var dir = Unit(way);
+            for (float x = 0; x < length; x += 32)
+            {
+                var from = hand + dir * x; var to = hand + dir * Math.Min(length, x + 32); var under = Vec.Lerp(s.P, w.P, x / length); var ground = under * 32;
+                yield return (under.Y, under, new Rectangle(Round(ground.X) - 34, Round(ground.Y) - 68, 68, 104), () => { if (!Put("towline", 0, from, alpha: .95f, angle: Angle(dir))) Line(from, to, Sand, 2); });
+            }
         }
         foreach (var v in s.Fx)
         {
@@ -120,12 +172,19 @@ public sealed partial class CrossingGame
             if (v.Id == "spill")
             {
                 int cell = Film(age, 30, 18);
-                yield return (v.P.Y - 1, v.P, () => { if (!Put("spill-far", cell, at, z: v.Size, alpha: quiet)) Ring(at, 96 * v.Size * age / v.Life, Gold * (1 - age / (float)v.Life), width: 6); });
-                yield return (v.P.Y + 1.5f, v.P, () => Put("spill-near", cell, at, z: v.Size, alpha: quiet));
+                yield return (v.P.Y - 1, v.P, Extent(v.P, "spill-far", v.Size), () => { if (!Put("spill-far", cell, at, z: v.Size, alpha: quiet)) Ring(at, 96 * v.Size * age / v.Life, Gold * (1 - age / (float)v.Life), width: 6); });
+                yield return (v.P.Y + 1.5f, v.P, Extent(v.P, "spill-near", v.Size), () => Put("spill-near", cell, at, z: v.Size, alpha: quiet));
             }
-            else if (v.Id == "boat-impact") yield return (v.P.Y + .6f, v.P, () => Put("boat-impact", Heading(Dir(v.Angle)) * 12 + Film(age, 24, 12), at, alpha: quiet));
-            else yield return (v.P.Y, v.P, () => { Put("breath-back", 16 - Film(age, 30, 17), at); Put("rise", (int)v.Size * 5 + Math.Max(0, 4 - age / 6), at, MathF.Cos(v.Angle) < 0, alpha: .85f); });
+            else if (v.Id == "boat-impact") yield return (v.P.Y + .6f, v.P, Extent(v.P, "boat-impact"), () => Put("boat-impact", Heading(Dir(v.Angle)) * 12 + Film(age, 24, 12), at, alpha: quiet));
+            else yield return (v.P.Y, v.P, Extent(v.P, "rise"), () => { Put("breath-back", 16 - Film(age, 30, 17), at); Put("rise", (int)v.Size * 5 + Math.Max(0, 4 - age / 6), at, MathF.Cos(v.Angle) < 0, alpha: .85f); });
         }
+    }
+    // One drawn row of the palisade.
+    void Stakes(Run s, Work w, Vec off)
+    {
+        int age = s.Tick - w.Since, heading = Heading(w.Dir); float quiet = Quiet(w.P, 1); var at = Feet(w.P) + off; var side = Skuodas.Run.Cross(w.Dir);
+        bool there = w.Phase switch { 0 => Put("palisade-rise", heading * 7 + Math.Min(6, age * 7 / 8), at, alpha: quiet), 1 => Put("palisade-rush", heading * 12 + Film(s.Tick, 18, 12, true), at, alpha: (w.Again ? .55f : 1) * quiet), _ => Put("palisade-break", heading * 9 + Math.Min(8, age * 9 / 24), at, alpha: quiet) };
+        if (!there) for (int j = -2; j <= 2; j++) Line(at + side * (j * 20), at + side * (j * 20) + w.Dir * 40, Sand, 6);
     }
     void Stand(Run s, Work w)
     {
@@ -134,11 +193,11 @@ public sealed partial class CrossingGame
         {
             case "more":
                 Shadow(at / 2); var fire = w.Fire!; bool drawn;
-                if (w.Phase == 1) drawn = Put("more-fall", age < 10 ? 0 : age < 20 ? 1 : 2, at, alpha: quiet * Math.Clamp((w.Until - tick) / 30f, 0, 1));
+                if (w.Phase == 1) drawn = Put("more-fall", age < 10 ? 0 : age < 20 ? 1 : 2, at, alpha: quiet * Math.Clamp((w.Until - tick) / 30f, 0, 1), tint: Color.Lerp(Color.White, Shaded("more-lure"), Math.Min(1, age / 40f)));
                 else if (tick >= fire.Start)
                 {
                     Glow(at - new Vec(0, 50), 110, Warn * .55f);
-                    drawn = Put("more-standing-fire", Math.Clamp((tick - fire.Start) * 45 / Math.Max(1, fire.Until - fire.Start), 0, 44), at, alpha: quiet);
+                    drawn = Put("more-standing-fire", Math.Clamp((tick - fire.Start) * 45 / Math.Max(1, fire.Until - fire.Start), 0, 44), at, alpha: quiet, tint: Color.Lerp(Shaded("more-lure"), Color.White, Math.Min(1, (tick - fire.Start) / 20f))); // Her own fire lights her.
                 }
                 else
                 {
@@ -149,15 +208,6 @@ public sealed partial class CrossingGame
                 break;
             case "wolf": Wolf("wolf", w, at, tick, quiet); break;
             case "grey": Wolf("grey", w, at, tick, .85f * quiet * Math.Clamp(Math.Min(life, w.Until - tick) / 14f, 0, 1)); break;
-            case "palisade":
-                // The row is as wide as its blow. Several drawn rows stand side by side for that.
-                float wide = Arts["palisade"].Width * 32 * s.Width(w.C!.Slot); int rows = Math.Max(1, (int)MathF.Ceiling(wide / 118)); var side = Skuodas.Run.Cross(w.Dir);
-                foreach (var off in Enumerable.Range(0, rows).Select(i => side * ((i - (rows - 1) / 2f) * (rows == 1 ? 0 : (wide - 110) / (rows - 1)))).OrderBy(o => o.Y))
-                {
-                    bool there = w.Phase switch { 0 => Put("palisade-rise", heading * 7 + Math.Min(6, age * 7 / 8), at + off, alpha: quiet), 1 => Put("palisade-rush", heading * 12 + Film(tick, 18, 12, true), at + off, alpha: (w.Again ? .55f : 1) * quiet), _ => Put("palisade-break", heading * 9 + Math.Min(8, age * 9 / 24), at + off, alpha: quiet) };
-                    if (!there) for (int j = -2; j <= 2; j++) Line(at + off + side * (j * 20), at + off + side * (j * 20) + w.Dir * 40, Sand, 6);
-                }
-                break;
             case "stake":
                 var body = Feet(w.Prey!.P) - new Vec(0, 34);
                 // The rest of the row bursts at the first one caught. Then one stake stays in each of them.
@@ -213,7 +263,7 @@ public sealed partial class CrossingGame
             // It chars, breaks and sinks into ash. The full flames give way to the low ones, and those die before the end.
             float t = Math.Clamp((age - 18) / (float)Math.Max(1, w.Until - w.Since - 18), 0, 1), full = Math.Clamp((.735f - t) / .65f, 0, 1), low = (1 - full) * Math.Clamp((.915f - t) / .195f, 0, 1); int cell = Film(tick, 20, 12, true);
             void Fire(string layer) { Put("wheel-fallen-" + layer, cell, at, alpha: alpha * full, z: 1.25f); Put("wheel-burn-" + layer, cell, at, alpha: alpha * low, z: 1.25f); }
-            Fire("fire"); drawn = Put("wheel-burn", w.Number, at, alpha: alpha) || Put(own + "tip", 8, at, flip, alpha: alpha); Fire("licks");
+            Fire("fire"); drawn = Put("wheel-burn", w.Number, at, alpha: alpha, tint: Color.Lerp(Shaded("wheel-burn"), Shaded("cask"), w.Number / 11f)) || Put(own + "tip", 8, at, flip, alpha: alpha); Fire("licks");
         }
         else
         {
@@ -234,10 +284,6 @@ public sealed partial class CrossingGame
     {
         var at = Feet(w.P); int cell = NetCell(w, s.Tick); float r = w.C!.Slot.Skill.Radius * 32 * s.Width(w.C.Slot), z = w.Phase == 0 ? 1 : r / 76, quiet = Quiet(w.P, 2, .6f); bool far = key == "net-far";
         if (!Put(key, cell, at, z: z, alpha: quiet) && far) Ring(at, r, Sand, .6f, 24, width: 2);
-        if (!far || w.Phase == 2) return;
-        // The rope, from the hero's hand to the knot of the net.
-        var knot = at + (joined.Tow.Length > cell ? new Vec(joined.Tow[cell][0], joined.Tow[cell][1]) * z : Vec.Zero); var hand = Feet(s.P) - new Vec(0, 34); var way = knot - hand; float length = way.Length(); var dir = Unit(way);
-        for (float x = 0; x < length; x += 32) if (!Put("towline", 0, hand + dir * x, alpha: .95f, angle: Angle(dir))) { Line(hand, knot, Sand, 2); break; }
     }
 
     // What flies above everyone's heads.
@@ -252,35 +298,37 @@ public sealed partial class CrossingGame
                 int[] beat = [0, 0, 1, 2, 3, 4, 4, 5, 2, 1, 0];
                 if (!Put("cuckoo", beat[s.Tick / 3 % beat.Length], at - new Vec(0, 46), w.Dir.X < 0)) Diamond(at - new Vec(0, 46), 12, Ice, 5);
             });
-            if (w.Kind == "aitvaras") yield return (Math.Max(w.P.Y, s.P.Y), () =>
+            if (w.Kind == "aitvaras") yield return (w.P.Y, () =>
             {
                 var at = Feet(w.P) - new Vec(0, 26); int h = Heading(w.Dir), age = s.Tick - w.Since; string half = h < 4 ? "-a" : "-b"; float quiet = Quiet(w.P, 1, .6f);
                 Glow(at, 95, Warn * (.6f * quiet)); bool turning = w.Phase is 0 or 2;
                 bool drawn = turning && w.Phase == 2 ? Put("coil" + half, h % 4 * 24 + Math.Min(23, age * 24 / 16), at, alpha: quiet) : Put("flight" + half, h % 4 * 16 + Film(s.Tick, 20, 16, true), at, alpha: quiet * (w.Phase == 0 ? age / 14f : 1));
                 if (!drawn) { Line(at - w.Dir * 80, at, Warn, 14); Dot(at - new Vec(8, 8), Gold, 16); }
             });
-            if (w.Kind == "sash") yield return (Math.Max(w.P.Y, s.P.Y), () => Sash(s, w));
+            if (w.Kind == "sash") foreach (var piece in Sash(s, w)) yield return piece;
         }
     }
-    void Sash(Run s, Work w)
+    // Piece by piece, because one end may hang behind a tree and the other in front of it.
+    IEnumerable<(float Y, Action Draw)> Sash(Run s, Work w)
     {
         var hand = Feet(s.P) - new Vec(0, 36); var there = Feet(w.P) - new Vec(0, 34); int age = s.Tick - w.Since;
         // Snapped, its loose end runs back to the hand, wherever the hero has walked meanwhile.
         float part = w.Phase == 1 ? age / 28f : 0; var end = Vec.Lerp(there, hand, part * .9f);
-        var way = end - hand; float length = way.Length(); if (length < 6) return;
+        var way = end - hand; float length = way.Length(); if (length < 6) yield break; var last = Vec.Lerp(w.P, s.P, part * .9f);
         float ready = Math.Clamp((s.Tick - w.Start) / (float)Math.Max(1, w.Until - w.Start), 0, 1), slack = w.Phase == 1 ? 0 : 60 * (1 - ready) * (1 - ready) * Math.Min(1, length / 200), alpha = w.Phase == 1 ? 1 - part * .5f : 1;
         // It hangs in a curve and is pulled straight before it snaps.
         Vec Hang(float u) => hand + way * u + new Vec(0, slack * 4 * u * (1 - u));
-        if (!joined.Sheets.TryGetValue("wool", out var c) || Sheet("Evolutions/wool") is not { } wool) { for (int j = 0; j < 12; j++) Line(Hang(j / 12f), Hang((j + 1) / 12f), Warn * alpha, 7); return; }
-        int n = Math.Max(1, (int)MathF.Round(length / 16)); float twist = (s.Tick - w.Start) / 70f % 1.6f - .3f;
+        if (!joined.Sheets.TryGetValue("wool", out var c) || Sheet("Evolutions/wool") is not { } wool) { yield return (last.Y, () => { for (int j = 0; j < 12; j++) Line(Hang(j / 12f), Hang((j + 1) / 12f), Warn * alpha, 7); }); yield break; }
+        int n = Math.Max(1, (int)MathF.Round(length / 16)); float twist = (s.Tick - w.Start) / 70f % 1.6f - .3f; var shade = Shaded("wool");
         for (int j = 0; j < n; j++)
         {
             Vec a = Hang(j / (float)n), b = Hang((j + 1f) / n); var step = b - a; float u = (j + .5f) / n;
             // Half a turn travels along the band.
             int cell = slack < 1 ? 0 : (int)(Math.Clamp((u - twist) / .3f, 0, 1) * 12);
-            batch.Draw(wool, P(a), new Rectangle(cell % c.Columns * 48 + j % 3 * 16, cell / c.Columns * c.Tile[1], 16, c.Tile[1]), Color.White * alpha, Angle(step), new Vector2(0, c.Anchor[1]), new Vector2(step.Length() / 16 + .04f, 1.35f), SpriteEffects.None, 0);
+            var strip = new Rectangle(cell % c.Columns * 48 + j % 3 * 16, cell / c.Columns * c.Tile[1], 16, c.Tile[1]);
+            yield return (s.P.Y + (last.Y - s.P.Y) * u, () => batch.Draw(wool, P(a), strip, shade * alpha, Angle(step), new Vector2(0, c.Anchor[1]), new Vector2(step.Length() / 16 + .04f, 1.35f), SpriteEffects.None, 0));
         }
-        if (w.Phase == 0) Put("sash-fringes", Film(s.Tick, 12, 12, true), there, way.X < 0); else Put("parting", Heading(w.Dir) * 14 + Math.Min(13, age / 2), end);
+        yield return (last.Y, () => { if (w.Phase == 0) Put("sash-fringes", Film(s.Tick, 12, 12, true), there, way.X < 0); else Put("parting", Heading(w.Dir) * 14 + Math.Min(13, age / 2), end); });
     }
 
     // What joined weapons do to a soldier, before and behind his figure.
@@ -355,8 +403,7 @@ public sealed partial class CrossingGame
     {
         switch (v.Id)
         {
-            case "cuckoo-call": float r = Arts["cuckoo"].Radius * 32; Ring(p, r * MathF.Sqrt(t), Hues["spirit"] * ((1 - t) * Quiet(v.P, 2)), 1, 48, width: 3); Ring(p, r, Hues["spirit"] * (.35f * (1 - t)), 1, 48, width: 2); return true;
-            case "ash" or "spill" or "echo" or "depart" or "boat-impact" or "notch": return true;
+            case "cuckoo-call" or "ash" or "spill" or "echo" or "depart" or "boat-impact" or "notch": return true;
         }
         return false;
     }

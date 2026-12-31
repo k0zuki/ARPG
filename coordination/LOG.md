@@ -6,7 +6,7 @@ Newest first. What was done, how it was checked, what is still open.
 
 - **Laumė's Sash:** when it snapped, its near end stayed where the hero had stood, so the band hung in the air behind whoever kept walking. Now it stays in the hand until it has run back. Only the picture was wrong, the blow is the same.
 - **The Iron Wolf (151)** ran in a straight line through everything. Now he finds his way like the soldiers do, and does not bite through a wall. His pack starts and ends on open ground, and each wolf goes round what stands in his lane.
-- **The Black Ferry (150)** glides at 10 tiles a second instead of 20. The sound thread is asked to let the creaking last as long as the longer pass.
+- **The Black Ferry (150)** glides at 10 tiles a second instead of 20. Its creaking is longer (2.1 seconds instead of 1.8) and about two halftones deeper, from the same recordings, so that it lasts as long as the pass. Nobody has heard it in the game.
 - A rule check for the wolves at twelve places in the forest is written.
 - **Not compiled and not run.**
 

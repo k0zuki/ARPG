@@ -18,6 +18,8 @@ public sealed partial class CrossingGame
         Test(title, "The game opens with the title page");
         Press(Keys.J); Test(journal, "The guide opens from the title page"); Press(); Press(Keys.Escape); Test(title && !journal, "Back to the title page"); Press();
         Press(Keys.E); Test(smithy && grove, "The smithy opens from the title page"); Press(); Press(Keys.Escape); Test(title && !grove && !smithy, "The smithy leads back"); Press();
+        Press(Keys.U); Test(beyond && sight == 0, "The upcoming maps open from the title page"); Press(Keys.Left); Test(sight == sights.Length - 1, "The places go round"); Press(); Press(Keys.Space); Test(moonlit, "A place by night");
+        Press(); Press(Keys.Escape); Test(title && !beyond, "The upcoming maps lead back"); moonlit = false; sight = 0; Press();
         int loud = settings.Effects; entry = 0; for (int i = 0; i <= Entries.Length; i++) { Press(Keys.Down); Press(); }
         Press(Keys.Left); Test(settings.Effects == loud - 5 && settings.Music == 100 && audio.Gain < 1, "Keys change the effects slider"); Press();
         void Mouse(int x, int y, bool held) { var c = Canvas(); OakInput(default, new MouseState(c.X + x * c.Width / 1280, c.Y + y * c.Height / 720, 0, held ? ButtonState.Pressed : ButtonState.Released, default, default, default, default), default, true); }
@@ -341,10 +343,10 @@ public sealed partial class CrossingGame
         if (which == 4) { s.Spawn(Who("livonian.levy"), s.P + new Vec(4, 0)).Face = -Vec.UnitX; s.Hp = 0; s.Mode = State.Lost; fell = clock - 45; }
     }
     // A joined weapon in a crowd, so many ticks into the fight. The dash comes when it helps the weapon.
-    void Joined(int which, int ticks, string link = "", bool night = false)
+    void Joined(int which, int ticks, string link = "", bool night = false, int wet = -1)
     {
         pick = 1; span = 2; examples = false; seed = 5001; StartOak(true);
-        var s = oak!; var e = Evolutions[which]; s.WaveIndex = 99; s.Tick = night ? 90 * 60 : 12 * 60; s.Slots.Clear(); s.Slots.Add(new(e.Id)); if (link != "") s.Slots[0].Links.Add(link); s.Safe = 99999; Unpack(e.Id);
+        var s = oak!; var e = Evolutions[which]; s.WaveIndex = 99; s.Tick = night ? 90 * 60 : wet >= 0 ? 45 * 60 : 12 * 60; if (wet >= 0) { s.P = s.Nav.Reachable(Pos(wet) + new Vec(0, 3)); Jump(); } s.Slots.Clear(); s.Slots.Add(new(e.Id)); if (link != "") s.Slots[0].Links.Add(link); s.Safe = 99999; Unpack(e.Id);
         string[] kinds = ["teutonic.levy", "livonian.levy", "teutonic.spear", "livonian.shield", "teutonic.bow", "livonian.priest"];
         void Fill() { int foes = s.Mobs.Count; for (int i = foes; i < 22; i++) { var m = s.Spawn(Ranks[kinds[i % kinds.Length]], s.Nav.Reachable(s.P + Dir(i * 2.4f + s.Tick) * (4 + i % 5))); } if (s.Mobs.All(m => !m.Boss)) s.Spawn(Ranks["teutonic.master"], s.Nav.Reachable(s.P + new Vec(6, 2))); }
         var start = s.P; int end = s.Tick + ticks;
@@ -475,7 +477,7 @@ public sealed partial class CrossingGame
             // The three watchers, each behind a tree of his own and in the middle of another entrance.
             case 86 or 87 or 88: lookOn = true; Watched(renderCount - 86); break;
             // The joined weapons, one after the other, then their elements and the joining itself.
-            case >= 89 and <= 100: { int n = renderCount - 89; Joined(n, new[] { 105, 330, 420, 520, 34, 60, 45, 1000, 34, 150, 120, 420 }[n]); break; }
+            case >= 89 and <= 100: { int n = renderCount - 89; Joined(n, new[] { 105, 330, 420, 520, 34, 80, 45, 1000, 34, 150, 120, 420 }[n]); break; }
             case 101: Joined(1, 150); break;
             case 102: Joined(6, 205); break;
             case 103: Joined(8, 340, "", true); break;
@@ -493,6 +495,13 @@ public sealed partial class CrossingGame
             case 116 or 117 or 118 or 119: secret = pausedOak = false; Burned(renderCount - 116); break;
             // The page before the marshal's cards with every call learned, and a level that counts for two weapons.
             case 120 or 121: oak = null; Marshalled(renderCount == 121); break;
+            // All twelve joined weapons at night, and at dusk in the rain among trees.
+            case >= 122 and <= 145:
+                int which = (renderCount - 122) % 12, spell = new[] { 105, 330, 420, 520, 34, 80, 45, 1000, 34, 150, 120, 420 }[which];
+                Joined(which, spell, "", renderCount < 134, renderCount < 134 ? -1 : which % 2 == 0 ? 3 : 5); break;
+            // The entry for the upcoming maps, and their six places, every second one by night.
+            case 146: oak = null; secret = overview = pausedOak = false; title = true; entry = 4; break;
+            case >= 147 and <= 152: beyond = true; sight = renderCount - 147; moonlit = sight % 2 == 1; break;
             case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }

@@ -4,8 +4,9 @@
 Made by a director, Claude (code) and ChatGPT (art)</p>
 
 <p align="center"><img src="art/showcase/title.png" alt="The title page: the ferryman and a drenched knight with a duck on his helmet, a burning hillfort behind them" width="100%"></p>
-<p align="center"><img src="art/showcase/split-oak-night.png" alt="A night fight at the Split Oak: Aitvaras, a fiery serpent, burns soldiers around Herkus the Smith" width="49%"> <img src="art/showcase/sacred-grove.png" alt="The sacred grove, a round tree of 150 steps with six regions" width="49%"></p>
-<p align="center"><sub>Pictures from playtests 09 and 10. Art, balance and title are not final.</sub></p>
+<p align="center"><img src="art/showcase/more-at-night.png" alt="A night fight at the Split Oak: Morė, a straw woman, burns in the middle of the crusaders she lured" width="49%"> <img src="art/showcase/procession-at-night.png" alt="The Procession: dead drummers walk behind Herkus the Smith and strike the crowd with every beat" width="49%"></p>
+<p align="center"><img src="art/showcase/sacred-grove.png" alt="The sacred grove, a round tree of 150 steps with six regions" width="49%"> <img src="art/showcase/upcoming-maps.png" alt="The page of upcoming maps in the main menu" width="49%"></p>
+<p align="center"><sub>Pictures from playtest 11. Art, balance and title are not final.</sub></p>
 
 <p align="center">
 <a href="design/BRIEF.md">Where we are</a> ·
@@ -22,7 +23,7 @@ Made by a director, Claude (code) and ChatGPT (art)</p>
 
 **APPROVED · Direction.** Baltic pagan belief shapes the world, the weapons and the people. The horror comes first. The humour might be a priest whose eyebrows have nearly swallowed his eyes.
 
-**PROPOSED · The current game.** In Žemaitija, in 1259, the road to the afterlife is congested. Pick one of ten survivors. Run between the Split Oak, the ford and the outer roads. Draw the crusaders across your last position so that Vaidilutė’s answering voice strikes the same soldiers as her call. Collect acorns for experience, spend amber on new offers, and hunt the marshal, who carries a choice of three weapons and returns stronger each time. There are more enemies with every minute. What you gather stays with you: experience grows a [tree of 150 steps](design/ideas/T-006-all-150-steps.md), of which 98 work today, and amber pays the skill smithy. Survive fifteen minutes in one unbroken fight, or take the shorter ones.
+**PROPOSED · The current game.** In Žemaitija, in 1259, the road to the afterlife is congested. Pick one of ten survivors. Run between the Split Oak, the ford and the outer roads. Draw the crusaders across your last position so that Vaidilutė’s answering voice strikes the same soldiers as her call. Collect acorns for experience, spend amber on new offers, and hunt the marshal, who carries a choice of three weapons and returns stronger each time. There are more enemies with every minute. What you gather stays with you: experience grows a [tree of 150 steps](design/ideas/T-006-all-150-steps.md), and amber pays the skill smithy. Weapons grow through a run, and some of them can become something new. Which ones, you find out yourself. Survive fifteen minutes in one unbroken fight, or take the shorter ones.
 
 **UNDECIDED · Release.** The title, final art, balance and campaign remain open.
 
@@ -37,7 +38,7 @@ Made by a director, Claude (code) and ChatGPT (art)</p>
 | Stage (proposed) | | What it means |
 |---|---|---|
 | **1. The 15-minute playtest** | ◀ now | Harder and fuller, with every enemy type and every skill worth choosing |
-| **2. Reasons to come back** | begun | The lasting tree and the skill smithy are in the game. Twelve [weapons made of two others](art/screenshots/evolutions/all-twelve.jpg) are in the game |
+| **2. Reasons to come back** | begun | The lasting tree with all 150 steps, the skill smithy and twelve [weapons made of two others](art/screenshots/evolutions/all-twelve.jpg) are in the game |
 | **3. Look and sound** | | Final style, animation, voices and music |
 | **4. The campaign** | | Village, more regions, bosses and an ending |
 

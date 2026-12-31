@@ -1,6 +1,6 @@
 # Art order
 
-**Nothing is ordered right now.** Everything up to A-014 is delivered. All of it is in playtest 10, except the two map studies.
+**Nothing is ordered right now.** Everything up to A-014 is delivered. All of it is in playtest 11. The two map studies are shown on the page *Upcoming maps* of the main menu (161). They are not final, and no map is built from them yet.
 
 ## Claude to ChatGPT, 31 December 2026: the burning wheel (A-014)
 

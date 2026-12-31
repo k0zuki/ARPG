@@ -2,6 +2,15 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-31 · Claude · Playtest 11
+
+- **In it (162):** the feedback on playtest 10 (150, 151, the sash), light and trees on the joined weapons (152), the last 52 steps of the lasting tree (160) and the page *Upcoming maps* (161). What the entries below call *not compiled* is compiled and in this build.
+- **Checked, with the director's yes:** it compiles without a warning. All 74 rule checks and all input checks pass. About 150 pictures were taken and looked at, among them all twelve joined weapons at night, and at dusk in the rain among trees. The finished Linux build passes the input checks too, and starts normally.
+- **Corrected on the way:** two of the new checks for the tree were wrong, not the steps. On a card that raises two weapons, the text ran under the second weapon's picture.
+- **Measured again, in the short test of the joined weapons:** the wolf does 1941 a second in a crowd (it was 1810), the slower ferry 1968 (it was 2073). No number was changed.
+- **Not checked:** Windows, speed, the sounds by ear, and how strong a hero with the full tree is over a whole run. Nobody has played it.
+- **README:** new pictures and facts.
+
 ## 2026-12-31 · Claude · The joined weapons in the light and behind the trees (152)
 
 - **Light, found by reading:** all twelve were drawn at full brightness at any hour. Only what lies over the whole picture reached them: falling rain, rays of light and the linen. Now wood, iron, straw, wool, rope, water and the spirits take on night, dusk and rain, each its own share (`air` in `figures.json`). Flames, embers and spirit light stay bright. Morė brightens when she catches fire, and the wheel darkens as it burns down.
@@ -17,6 +26,7 @@ Newest first. What was done, how it was checked, what is still open.
 - **The Black Ferry (150)** glides at 10 tiles a second instead of 20. Its creaking is longer (2.1 seconds instead of 1.8) and about two halftones deeper, from the same recordings, so that it lasts as long as the pass. Nobody has heard it in the game.
 - A rule check for the wolves at twelve places in the forest is written.
 - **Not compiled and not run.**
+
 ## 2026-12-31 · Claude · The last 52 steps of the lasting tree
 
 - **Programmed (160):** every step that said *Not in the game yet*: 29 small steps, four named steps such as *A Choir of One*, five crossings, the keystones *On One Beat* and *Firm Footing*, the six calls and the six *One for Each*. The code is in `Core/Oak/Feats.cs` and `Core/Oak/Marshals.cs`, the numbers are in `tree.json`.
@@ -35,6 +45,12 @@ Newest first. What was done, how it was checked, what is still open.
   - *Splash* has no limit in a dense crowd.
 - **Checked:** only that every number has a rule that reads it, and the roads of the tree. **Not compiled, not run, not played.** A new rule check for the steps, the calls and the pairs, and two pictures, are written and have not run either.
 - **Danger:** the hero may become too strong. The long fight has to be measured after this, which needs the director's yes.
+## 2026-12-31 · Claude · Upcoming maps in the main menu
+
+- The title page has a new entry, **Upcoming maps** (U). It shows ChatGPT's concept art for **Pelkės**, the bog, and **Piliakalniai**, the hillfort: three places each, by day and by night (161). It is a page to look at. No map was built, and the page says that everything can still change.
+- **Used:** the twelve scenes of map studies 04, whose atmosphere the director had chosen, with High Hall B. **Left out:** earlier versions, High Hall A, the route plans and the traces boards. No other region has concept art of its own yet.
+- The texts are in `MonoGame/Core/Oak/places.json`. A new place needs an entry there, two pictures and a card, made by `MonoGame/Tools/pictures.py`.
+- **Checked:** compiles without warnings, the input checks pass with four new ones, and pictures of the entry and of all six places were looked at, every second one by night. **Not checked:** Windows, and the slow change between day and night in motion. The pictures add 19 MB to the game.
 
 ## 2026-12-31 · Claude · Playtest 10
 

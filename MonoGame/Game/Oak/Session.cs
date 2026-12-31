@@ -356,6 +356,7 @@ public sealed partial class CrossingGame
                 }
                 return;
             }
+            if (beyond) { PlacesInput(delta + vert, digit, ok, back, tab, Tap, At); return; }
             if (smithy) { SmithyInput(Tap, Btn, At, ok, back || tab, vert, delta, digit); return; }
             if (secret) { SecretInput(delta, digit, ok, back, tab, click, Tap, At); return; }
             if (title && !grove)

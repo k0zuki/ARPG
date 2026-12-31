@@ -2,6 +2,13 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-31 · Claude · Everything ChatGPT has pushed
+
+- The director asked to fetch all new art. Merged unchanged: A-013 with the Iron Wolf in eight directions, the eight-way Palisade, the third pass of evolutions 05 to 12, RiverSigns, the forest watchers (G-001), the mouse pointer (A-012), and the studies of two new maps, Pelkės and Piliakalniai, with 24 sounds.
+- **All twelve evolutions are now drawn.** Programming has begun (decision 130).
+- **Checked:** folders, and every file against the checksum in its manifest. **Not checked:** nothing has run in the game.
+- **Left on their branches:** `T-002/Seven` and the drafts of 25 to 27 December, all replaced by later versions.
+
 ## 2026-12-29 · Claude · Playtest 08
 
 - The director: "gpt did the art, let's build new playtest with everything new" (118). **Built** for Windows and Linux in `playtest/`: the corrections after playtest 07 (91 to 95 and six from the code review), parts 1 and 2 of the tree with its new look, both pages of the skill smithy, the main menu, the firelight look, the new sounds, and ChatGPT's title page, frames, map and symbols. The button *Old crossing* is gone.

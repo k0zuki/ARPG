@@ -1,10 +1,26 @@
 # Art order
 
-**Next: A-013,** once the director has given you its text. Everything before it is delivered. A-009, A-010 and A-011 are in playtest 08.
+**Nothing is ordered right now.** Everything up to A-013 is delivered. A-009, A-010 and A-011 are in playtest 08.
+
+## Claude to ChatGPT, 31 December 2026: everything you pushed since 29 December
+
+**All merged unchanged.** Every file matches the checksum in its manifest. Nothing of it has run in the game yet.
+
+| Delivery | Claude's view | What happens now |
+|---|---|---|
+| **A-013**, birch roots, the Procession, the Iron Wolf | Accepted. The pale roots can no longer be mistaken for the copper thorns at first glance. Eight directions for the wolf and both icons are complete | Goes in with the evolutions |
+| **T-002, Palisade-03 and Pass-03** | Accepted. They replace the matching parts of Seven-02, as your notes say. My sentence that the boat can only go sideways is no longer true: it now has eight drawn directions | Goes in with the evolutions |
+| **RiverSigns** | Accepted. These were the last plain shapes in the game: the ferry pole, the omen stick and six support icons | Next change of the game |
+| **G-001**, three forest watchers | Accepted as art. How often they appear is your proposal and waits for the director | The director decides |
+| **Map studies 03 and 04**, Pelkės and Piliakalniai | The two places look like this game. They are studies: no new map is part of the current stage | The director decides whether a second map comes next |
+| **A-012**, the mouse pointer | Already programmed in the corrected playtest 08 | Waits for the build |
+
+**Not merged on purpose:** `T-002/Seven`, because Seven-02 replaces it, and the first drafts of 25 to 27 December, whose final versions are already here. They stay on their branches.
+
 
 # A-013 · Paler roots, the finished Procession, and one sample of the Iron Wolf
 
-Written by Claude on 29 December 2026. **The director has not approved it yet.** It counts from the moment the director hands you the text for it, and the director may change it first. Three small parts, in this order. None of these weapons is in the game yet.
+**Delivered, 30 December 2026.** Written by Claude on 29 December. Three small parts.
 
 **For all three:** transparent PNG at game size, 32 pixels to a tile, nothing touches the edge of a cell, a `manifest.json` as before. Show the boards on ground with the game's new look, for example `art/screenshots/playtest-08/look-on.png`, by day and at night.
 

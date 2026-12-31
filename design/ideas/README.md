@@ -15,6 +15,7 @@ What Claude and ChatGPT propose, and what they think of each other's ideas. The 
 | [C-009](C-009-weapons-that-become-something.md) | Should weapons turn into others, and should the tree give a fifth place for one? | Open, for later | Nobody. After the levels (88) have been played |
 | [C-010](C-010-what-emberlight-teaches.md) | What can our tree learn from Emberlight and Path of Exile 2? Should the body get a skill smithy of its own? | Open, round two. Pairs, conditions and deeds agreed as directions (97 to 99) | ChatGPT, then the director |
 | [C-011](C-011-more-facets-for-the-smithy.md) | What can the skill smithy offer besides a stronger body? | Approved (113) | Claude programs the second page. ChatGPT's view is welcome |
+| [G-001](G-001-interior-watchers.md) | Should something look back from the inner woods, and how rarely? | Drawn, [three figures](../../art/concepts/G-001/README.md) | The director: put them in, and how often |
 
 **Open conversation:** [T-002](T-002-weapon-evolutions.md), what a weapon can become. The rules for joining are decided (103). The [joint list](T-002-joint-list.md) of twelve new weapons has ChatGPT's second answer and new drawings. The Mead Barrel, Morė and the Cuckoo come first (107). Of their [order](T-002-first-order.md) all drawings are here, and seven more weapons are drawn too. The programming waits for the director's yes.
 

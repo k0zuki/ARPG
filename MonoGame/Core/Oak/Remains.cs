@@ -54,9 +54,9 @@ public sealed partial class Run
             e.Treads = e.Drift.Length() > (e.Treads ? go / 2 : go);
         }
     }
-    // A spirit has come close to the hero. The nearest footman who has it behind him and is not striking looks back at it and almost stops.
-    // Once for each spirit, and each time another man.
-    readonly HashSet<int> feared = [];
+    // A spirit has come close to the hero. The footmen around it look back at it one after the other, almost stop and do not strike meanwhile.
+    // All kinds of spirits frighten alike. Each man fears the same spirit once. The number counts how many a spirit has frightened.
+    readonly Dictionary<int, int> feared = [];
     public static int LookTicks => Frames(T.Fear.Seconds);
     public bool Looking(Soldier e) => e.Ghost != null && Tick < e.Glance + LookTicks;
     void Fear()
@@ -64,15 +64,14 @@ public sealed partial class Run
         if (!Night || Tick % 10 != 0) return;
         foreach (var ghost in Mobs)
         {
-            if (ghost.D.Faction != "night" || !ghost.Alive || feared.Contains(ghost.Id) || Dist(ghost.P, P) > T.Fear.Within) continue;
-            var man = Mobs.Where(e => e.Role == "levy" && e.Alive && !Looking(e) && e.Wind <= Tick && e.Stunned <= Tick && e.Ice <= Tick && Behind(e, ghost.P) && Dist(e.P, ghost.P) < T.Fear.Sees)
+            if (ghost.D.Faction != "night" || !ghost.Alive || feared.GetValueOrDefault(ghost.Id) >= T.Fear.Most || Dist(ghost.P, P) > T.Fear.Within) continue;
+            var man = Mobs.Where(e => e.Role == "levy" && e.Alive && !Looking(e) && e.Wind <= Tick && e.Stunned <= Tick && e.Ice <= Tick && e.Haunt != ghost.Id && Dist(e.P, ghost.P) < T.Fear.Sees)
                 .MinBy(e => Dist(e.P, ghost.P));
             if (man == null) continue;
-            feared.Add(ghost.Id); man.Glance = Tick; man.Ghost = ghost;
+            feared[ghost.Id] = feared.GetValueOrDefault(ghost.Id) + 1; man.Haunt = ghost.Id; man.Glance = Tick; man.Ghost = ghost;
         }
     }
-    static bool Behind(Soldier e, Vector2 what) => (what.X - e.P.X) * e.Face.X < 0 && MathF.Abs(what.X - e.P.X) > .8f;
-    // He keeps the spirit at his back and his eyes on it, also when it walks past him. Where it fell he goes on staring.
+    // He turns the spirit his back and his eyes on it, also when it walks past him. Where it fell he goes on staring.
     static Vector2 Past(Soldier e) => MathF.Abs(e.Ghost!.P.X - e.P.X) > .8f ? new(e.Ghost.P.X > e.P.X ? -1 : 1, 0) : e.Face;
     void Forget()
     {

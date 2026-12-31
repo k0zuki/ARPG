@@ -5,5 +5,8 @@
   "Daylight": [32, 26, 12],
   "DaylightInRain": 25,
   "ClearEdges": 50,
-  "Rays": 18
+  "Rays": 30,
+  "Passing": 80,
+  "PassingShade": 30,
+  "Sway": 14
 }

@@ -34,15 +34,25 @@ public sealed partial class CrossingGame
     }
     void SmithyInput(Func<Keys, bool> tap, Func<Buttons, bool> press, Func<Rectangle, bool> at, bool ok, bool leave, int vert, int delta, int digit)
     {
+        bool settled = Settled();
         if (tap(Keys.X) || press(Buttons.X) || at(UndoButton)) { TakeBack(); return; }
         if (tap(Keys.Q) || tap(Keys.E) || press(Buttons.LeftShoulder) || at(PageButton)) { smithy = undoing = false; return; }
-        if (leave || at(new(1050, 38, 190, 49))) { smithy = grove = undoing = false; return; }
+        if (leave || at(new(1050, 38, 190, 49))) { smithy = grove = undoing = false; kept = ""; return; }
         int turned = Cycle(bench + delta, Smithy.Book.Pages.Length);
         for (int j = 0; j < Smithy.Book.Pages.Length; j++) if (at(BenchTab(j))) turned = j;
         if (turned != bench) { bench = turned; craft = 0; undoing = false; return; }
-        int was = craft; craft = Cycle(craft + vert, Bench.Length);
-        // A click on a line only looks. Buying needs Enter or the button.
-        for (int j = 0; j < Bench.Length; j++) if (digit == j || at(CraftRow(j))) craft = j;
+        int was = craft; craft = Cycle(craft + vert, Bench.Length); if (vert != 0) kept = Bench[craft].Id;
+        // Pointing at a line shows it, and one click trains it. All the amber can be taken back, so a wrong click costs nothing.
+        bool moved = Moved();
+        for (int j = 0; j < Bench.Length; j++)
+        {
+            bool over = CraftRow(j).Contains(pointerX, pointerY), hit = at(CraftRow(j));
+            if (digit == j || hit || moved && over) craft = j;
+            if (over && craft == j) Linger(Bench[j].Id, hit);
+            ok |= hit && settled;
+        }
+        int back = Array.FindIndex(Bench, l => l.Id == kept);
+        if (moved && pointerX >= OrderButton.X - 24 && back >= 0) craft = back;
         if (was != craft) undoing = false;
         if (Bench[craft].Id == "order" && (tap(Keys.C) || press(Buttons.Y) || at(OrderButton)))
         {
@@ -95,8 +105,7 @@ public sealed partial class CrossingGame
         }
         else Text("This line is complete.", 874, 345, 1, Green);
         if (line.Id == "order") { Button(OrderButton, "C    " + Upper(Arts[memory.Ordered].Name)); TileIcon(memory.Ordered, OrderButton.X + 7, OrderButton.Y + 7, 36); }
-        else Wrap("Training does not count in the build trials.", 874, 515, 330, 0, Fog, 18);
         if (paid > 0) Button(UndoButton, undoing ? "X    AGAIN TO TAKE IT ALL BACK" : FormattableString.Invariant($"X    TAKE BACK {paid:N0} AMBER"));
-        Text("Arrows, 1 – 8 or click   Choose    ·    Left and right   Page    ·    Enter   Train    ·    X   Take everything back", 640, 708, 0, Fog, 1);
+        Hints(640, 708, 1, ("Arrows or mouse   Look", Keys.None), ("Click or Enter   Train", Keys.None), ("Left and right   Page", Keys.None), ("X   Take everything back", Keys.X));
     }
 }

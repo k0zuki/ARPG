@@ -21,7 +21,8 @@ Pick a character, inspect their starter and optional mastery, choose a patron or
 | PROPOSED | Split Oak, 15 minutes | One hero, starter weapon, optional profile choices. The first choice in the menu | Alive after 900 s. One unbroken fight is APPROVED (41), its schedule is not. | Zero HP without a rescue ends the run. No rest, no healing between phases, no added weapon power. |
 | PROPOSED | Split Oak, 4 minutes | One hero, starter weapon, optional profile choices | Alive after 240 s. Killing the standard bearer is optional. | Zero HP without a rescue ends the run. |
 | PROPOSED | Four fights | Oak, ford, western road, platform | Four 240 s fights. Rest between fights restores 30% maximum HP. Each cleared fight adds 12% of base weapon power. | Dying before the fourth timer ends loses the attempt. Loose drops and active effects clear at transitions. |
-| PROPOSED | Build trials | Eight prebuilt combinations, B at selection | Use the selected survival duration. Prebuilt gear is retained. | No amber and no lasting experience. The marshal does not add weapons. |
+| PROPOSED | Build trials | Eight prebuilt combinations. No menu leads to them since 31 December 2026 (140), only the checks use them | Use the selected survival duration. Prebuilt gear is retained. | No amber and no lasting experience. The marshal does not add weapons. |
+| PROPOSED | Hidden page | Up to four joined weapons from a list, any hero. A click on the duck on the title page opens it (148) | Any of the three durations. The hero starts with the picked weapons and without his own. | No amber and no lasting experience. |
 | PROPOSED | The Last Crossing | C at selection, separate legacy rules and four test loadouts | Hold the ford for 90 s. | See the full [legacy rules](../MonoGame/CLASSIC.md). |
 | PROPOSED | Campaign | Branching world proposal | Final win condition and ending undecided. | Persistent and lost resources beyond the test are undecided. |
 
@@ -37,7 +38,8 @@ The active game uses 60 simulation steps per second. The controls below apply to
 | PROPOSED | Title | C | Open the original crossing. Tab from its loadout screen returns. |
 | PROPOSED | Title or grove | G or patron button | Inspect all five options. Arrows browse. Enter, 1–5 or click chooses. Escape cancels. |
 | PROPOSED | Title | T | Open the grove. |
-| PROPOSED | Grove | Mouse, arrows, Enter, 1–3, X, H | Pointing at a step shows it and the road to it. Click or Enter learns the whole road, or gives a learned step back. In an empty tree it also chooses the gate. 1–3 choose what a road step gives. X clears the tree. H cycles mastery after the first point. |
+| PROPOSED | Grove | Mouse, arrows, Enter, 1–3, X, H | Pointing at a step shows it and the road to it. Click or Enter learns the whole road, or gives a learned step back. In an empty tree it also chooses the gate. 1–3 or a click choose what a road step gives. X clears the tree. H cycles mastery after the first point. One click is enough everywhere (APPROVED, 145). |
+| PROPOSED | Smithy | Mouse, arrows, Enter, 1–8, X, C | Pointing at a line shows it. One click (APPROVED, 145) or Enter trains it. X twice takes all the amber back. C or a click changes the ordered weapon. |
 | PROPOSED | Title | J | Inspect the field guide. Vertical changes faction, horizontal changes rank. Tab opens the arsenal. Horizontal selects the skill, vertical selects its support. |
 | PROPOSED | Combat | WASD, arrows, left stick | Move at normalised speed. Attacks acquire targets automatically. |
 | PROPOSED | Combat | Space | Break Away in facing direction. Five tiles over 12 ticks, normally available every 7 s, with 17 ticks of protection. Terrain stops the dash. |
@@ -305,17 +307,17 @@ That weapons gain levels in a run, and that marshals bring them, is APPROVED (88
 
 ### The joined weapons · PROPOSED
 
-Two weapons at level 5 can become a new one (103, 130). It has no levels of its own and carries five supports. **All numbers are Claude's** and stand in [`evolutions.json`](../MonoGame/Core/Oak/evolutions.json).
+Two weapons at level 5 can become a new one (103, 130). It lies among the cards of the next weapon the hero finds. Whoever takes another card sees it again at the find after that. The game never says beforehand which weapons belong together (138). It has no levels of its own and carries five supports. **All numbers are Claude's** and stand in [`evolutions.json`](../MonoGame/Core/Oak/evolutions.json).
 
 | New weapon | From | Hit | Every | Also | Damage a second in a crowd | The two old ones | More | Against one commander |
 |---|---|---|---|---|---:|---:|---:|---:|
 | The Mead Barrel | Angry Swarm + Rain Jar | 420 physical | 4 s | mead 3 tiles wide to each side for 4 s, drunk 2 s longer, a blow of a drunk soldier 50 | 3294 | 494 | 6.7 times | 0.6 times |
 | Morė | Pitchfork + Aukuras | 120 fire | 10 s | 120 twice a second for 3 s, 700 when she falls, lures within 8 tiles | 4976 | 1380 | 3.6 times | 0.3 times |
-| The Cuckoo | Omens + Evil Eye | 130 spirit | 4 s | 130 for each of up to eight notches, one loop in 4 s | 2232 | 385 | 5.8 times | 0.3 times |
+| The Cuckoo | Omens + Evil Eye | 250 spirit | 6 s | three calls 2 s apart, each reaches 4.5 tiles around her; the blow falls with the third, 250 for each notch and a quarter more for every further one (146) | 2150 | 385 | 5.6 times | 0.9 times |
 | The Iron Wolf | Hammer Blow + Spear Thrust | 380 physical | 0.8 s | up to 4 near him; every 8 s a pack of five, 450 each | 1810 | 1164 | 1.6 times | 2.6 times |
 | The Palisade | Spear Thrust + Hunting Bow | 300 physical | 3.4 s | 340 more against a tree, 60 to those beside him, impaled 2.5 s | 1953 | 384 | 5.1 times | 0.5 times |
 | The Black Ferry | Boat Pole Sweep + Rain Jar | 480 physical | 5 s | throws 4 tiles aside, slow water for 4 s | 2073 | 1211 | 1.7 times | 1.6 times |
-| The Midsummer Wheel | Hammer Blow + Aukuras | 900 fire | about 6 s, when the last one has burned down | rolls 12 tiles (135), track 280 a second for 2.5 s, lying wheel 450 a second for 4.5 s | 3472 | 2080 | 1.7 times | 2.7 times |
+| The Midsummer Wheel | Hammer Blow + Aukuras | 720 fire | about 4 s, when the last one has burned down | rolls 12 tiles (135) at 7 tiles a second, track 225 a second for 2.5 s, lying wheel 360 a second for 2.5 s while it burns to ash (139) | 3980 | 2080 | 1.9 times | 2.9 times |
 | The Procession | Sutartinė + Wake Drum | 75 spirit | 0.83 s | each beat, up to eight drummers, one more every 5 steps | 1951 | 582 | 3.4 times | 1.6 times |
 | Aitvaras | Angry Swarm + Aukuras | 400 fire | 5 s | 80% on the way back, everyone he passes burns 100 a second for 3 s (134) | 3297 | 1296 | 2.5 times | 0.8 times |
 | Laumė’s Sash | Sutartinė + Evil Eye | 620 spirit | 4.5 s | brushes 230, snap 220 and more for each brushed | 1335 | 446 | 3.0 times | 1.4 times |
@@ -323,7 +325,8 @@ Two weapons at level 5 can become a new one (103, 130). It has no levels of its 
 | Žemyna’s Plough | Pitchfork + Omens | 120 poison | 1 s | once a second in the roots, half pace, a root stays 4 s | 1831 | 507 | 3.6 times | 1.0 times |
 
 - *Measured on 31 December 2026* in the rules without graphics: thirty soldiers round the hero, or one commander, no supports and no upgrades. Compared with both old weapons at level 5 together. *Against one commander* below 1 means that the two old weapons together were better there.
-- Whoever Morė or the wheel sets alight burns 40 a second instead of 12, and 100 after Aitvaras. The wheel was measured without a dash into it, which makes it stronger.
+- Whoever Morė or the wheel sets alight burns 40 a second instead of 12, and 100 after Aitvaras. The wheel was measured without a dash into it, which makes it stronger. A dash can set it rolling again only for the first two thirds of its burning, before it breaks apart.
+- Because the next wheel comes sooner now, each one hits less hard: 720 instead of 900. The blow of the slower Cuckoo went up from 220 to 250.
 - Aitvaras no longer takes the four supports for a standing fire: *Guest Right*, *Carried Embers*, *Warm Hands* and *Fed Fire*.
 - The plough's poison does 12 a second for each stack instead of 4.
 - **What happens to the supports:** those that suit the new weapon stay. The others move to another weapon that they fit. Whoever has no place is exchanged for one of three others of the same level.
@@ -666,7 +669,7 @@ Arrows spend bees. Hot wax bursts, poison spreads, and every third genuine poiso
 
 Ten candidate sites are sampled around each of seven landmarks. Nearby or overlapping placements are skipped. The game shuffles the following bag of 16 separately at each landmark and takes ten. The entries are in `trial.boxes.prizes`. Break a pot, crate or barrel by moving within 1.24 tiles with sight, or two tiles while dashing. Rewards are hidden until the object breaks.
 
-**On trial (PROPOSED):** every 8 s a new object appears out of sight, if fewer than six stand within 35 tiles. Its content is drawn from the same bag. `trial.boxes` in [balance.json](../MonoGame/Core/Oak/balance.json) holds the numbers, and 0 seconds switches it off. Before, a broken object never came back.
+**On trial (PROPOSED):** every 8 s a new object appears out of sight, if fewer than six stand within 35 tiles. Its content is drawn from the same bag. `trial.boxes` in [balance.json](../MonoGame/Core/Oak/balance.json) holds the numbers, and 0 seconds switches it off. Before, a broken object never came back. The text about what was inside stays 4.33 s instead of 2.17 s (APPROVED, 142).
 
 | Status | Contents | Entries per bag | Effect |
 |---|---|---|---|
@@ -937,15 +940,15 @@ They cannot be frozen, pinned, pushed or confused, like the masters.
 
 A spirit fixes its aim at once, so its warning is drawn during the whole wind-up. The blow then fills exactly the ground it strikes. The edges of the screen darken while a spirit is within 16 tiles. When it comes within 9 tiles it silences the acorns until it has struck, for 8 s at most (APPROVED, 76. The numbers are not).
 
-### The footman who looks back · PROPOSED
+### Footmen fear every spirit · PROPOSED
 
-That he slows down and looks for longer is APPROVED (86). The numbers are in `trial.fear`.
+That they slow down and look for longer is APPROVED (86), and that all kinds of spirits frighten soldiers is APPROVED too (141). The numbers are in `trial.fear`.
 
 | Status | Part | Value |
 |---|---|---|
-| PROPOSED | Who | The nearest footman who has the spirit behind him, within 8 tiles of it, and is not striking. One for each spirit |
+| PROPOSED | Who | Footmen within 8 tiles of the spirit who are not striking, one after the other, at most 8 for each spirit and each man once. Until playtest 09 it was one man, and only if he had the spirit behind him |
 | PROPOSED | When | The spirit comes within 11 tiles of the hero |
-| PROPOSED | How long | 4.5 s, or until he strikes. In playtest 06 it was 1.8 s |
+| PROPOSED | How long | 4.5 s, and he does not strike meanwhile. Until playtest 09 a man near the hero could strike at once, which ended it |
 | PROPOSED | Walking speed meanwhile | 10%. In playtest 06 it was 100% |
 
 ### Blows in eight directions · PROPOSED

@@ -29,7 +29,7 @@ It is played in English, with Lithuanian names and letters. ✔
 | **Split Oak, long** | 15 minutes without a rest ✔ | Survive. Every enemy type comes ✔ |
 | **Split Oak, short** | 4 minutes | Survive |
 | **The road** | Four fights of 4 minutes, with rests | Survive all four |
-| **Build trials** | As above | Try eight prepared builds. No lasting reward |
+| **Build trials** | As above | Try eight prepared builds. No lasting reward. Out of the menus since decision 140 |
 
 The long fight is the next playtest. ✔ It is in the game since playtest 04, and the director has played it to the end once.
 

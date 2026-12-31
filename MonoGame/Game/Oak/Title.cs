@@ -97,17 +97,16 @@ public sealed partial class CrossingGame
 
     // The title page comes before the heroes. Whatever is opened from it leads back to it.
     bool title = true; int entry;
-    static readonly string[] Entries = ["Into the forest", "Build trials", "Sacred grove", "Skill smithy", "Field guide", "Quit"];
-    static readonly string[] Shortcuts = ["", "B", "T", "E", "J", ""];
+    static readonly string[] Entries = ["Into the forest", "Sacred grove", "Skill smithy", "Field guide", "Quit"];
+    static readonly string[] Shortcuts = ["", "T", "E", "J", ""];
     static Rectangle EntryRow(int j) => new(60, 282 + j * 46, 340, 40);
     string EntryNote(int j) => j switch
     {
         0 => "Choose a hero and walk",
-        1 => $"{Plan.Builds.Length} finished builds to try out",
-        2 => Points > memory.Learned.Count ? $"{Points - memory.Learned.Count} {(Points - memory.Learned.Count == 1 ? "point" : "points")} to place" : $"{memory.Learned.Count} of {Grove.Web.Points} steps learned",
-        3 => FormattableString.Invariant($"{memory.Amber:N0} amber to spend"),
-        4 => "Every enemy, weapon and support",
-        5 => "The ferry waits",
+        1 => Points > memory.Learned.Count ? $"{Points - memory.Learned.Count} {(Points - memory.Learned.Count == 1 ? "point" : "points")} to place" : $"{memory.Learned.Count} of {Grove.Web.Points} steps learned",
+        2 => FormattableString.Invariant($"{memory.Amber:N0} amber to spend"),
+        3 => "Every enemy, weapon and support",
+        4 => "The ferry waits",
         _ => "Left and right change the loudness"
     };
     void Enter(int j)
@@ -116,11 +115,10 @@ public sealed partial class CrossingGame
         switch (j)
         {
             case 0: title = examples = false; break;
-            case 1: title = false; examples = true; break;
-            case 2: grove = true; step = memory.Gate; break;
-            case 3: grove = smithy = true; step = memory.Gate; break;
-            case 4: journal = true; break;
-            case 5: Exit(); break;
+            case 1: grove = true; step = memory.Gate; break;
+            case 2: grove = smithy = true; step = memory.Gate; break;
+            case 3: journal = true; break;
+            case 4: Exit(); break;
         }
     }
     void TitleInput(int vert, int delta, bool ok, bool back, bool click, Func<Keys, bool> tap)
@@ -135,6 +133,8 @@ public sealed partial class CrossingGame
                 reaching = true; under = EntryRow(j); if (click) gesture = 2; if (moved || click) entry = j;
                 if (click) { Enter(j); return; }
             }
+        // The duck keeps a secret. Nothing shows that one can click on it.
+        if (click && Duck.Contains(pointerX, pointerY)) { secret = true; gesture = 2; return; }
         for (int j = 0; j < Shortcuts.Length; j++) if (Shortcuts[j] != "" && tap(Enum.Parse<Keys>(Shortcuts[j]))) { Enter(j); return; }
         // Escape only points at the way out. A second press takes it.
         if (back) { if (entry == Entries.Length - 1) Exit(); else entry = Entries.Length - 1; return; }

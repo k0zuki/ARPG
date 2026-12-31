@@ -64,9 +64,9 @@ public sealed partial class Run
     public List<string> History = [];
     readonly Random draft;
     public Run(int hero, int seed = 1259, bool route = false, IEnumerable<string>? nodes = null, int mastery = -1, string god = "none", Example? example = null, bool longFight = false,
-        IReadOnlyDictionary<string, string>? roads = null, IReadOnlyDictionary<string, double>? body = null, string order = "", string join = "")
+        IReadOnlyDictionary<string, string>? roads = null, IReadOnlyDictionary<string, double>? body = null, string order = "", string[]? given = null)
     {
-        Seed = seed; Route = route; Long = longFight; Showcase = example != null; Practice = join != "";
+        Seed = seed; Route = route; Long = longFight; Showcase = example != null; Practice = given is { Length: > 0 };
         Hero = example == null ? B.Heroes[hero] : B.Heroes.Single(h => h.Id == example.Hero);
         Mastery = example?.Choice ?? mastery; God = example?.God ?? god;
         // A prepared build brings its own rules and takes nothing from the tree.
@@ -76,7 +76,8 @@ public sealed partial class Run
         this.roads = roads ?? new Dictionary<string, string>(); this.body = example?.Stats ?? body ?? new Dictionary<string, double>();
         Recalculate(); MaxHp = Hp = Frail(Hero.Hp + Round(Learned("health"))); BonusPower = Round(Learned("power"));
         if (example == null) Slots.Add(new(Hero.Starter)); else foreach (var s in example.Slots) Slots.Add(new(s.Skill) { Links = [.. s.Links] });
-        Rehearse(join);
+        mender = new(seed ^ 77213);
+        if (Practice) { Slots.Clear(); foreach (string id in given!) Slots.Add(new(id)); Made = given[0]; }
         if (!Legal()) throw new InvalidOperationException("Incompatible loadout");
         ordered = order; Pack();
         draft = new(seed ^ 12921); StartRoom();
@@ -185,7 +186,7 @@ public sealed partial class Run
         return valid;
     }
     public int Need => Round(R.FirstCost * Math.Pow(R.CostGrowth, Level - 1));
-    public bool Arming => Mode == State.Draft && Options.Count > 0 && Options[0].Kind is "weapon" or "level" or "part";
+    public bool Arming => Mode == State.Draft && Options.Count > 0 && Options[0].Kind is "weapon" or "level" or "part" or "join";
     // The first redraw of a fight is free. After that each one within the same choice costs twice as much as the last.
     int redraws;
     public int RollCost => Shuffled && Redraws == 0 ? T.RedrawPrice << redraws : 0;
@@ -240,8 +241,8 @@ public sealed partial class Run
         var l = Links[id]; int now = Slots[slot].Rank(id);
         return new("rise", id, slot, l.Name, l.Grows(now, now + 1), "Its price does not grow." + (now + 1 == l.Top ? " Its highest level." : ""));
     }
-    // How many more finds are of use: a free place for a weapon, or a level that a weapon still lacks.
-    public int Wanting => Math.Max(0, 4 - Slots.Count) + Slots.Sum(s => B.Weapons.Top - s.Level) + (CanPart ? 1 : 0);
+    // How many more finds are of use: a free place for a weapon, a level that a weapon still lacks, or two weapons that can become one.
+    public int Wanting => Math.Max(0, 4 - Slots.Count) + Slots.Sum(s => B.Weapons.Top - s.Level) + (CanPart || Ripe.Length > 0 ? 1 : 0);
     // What a marshal leaves is chosen when it is picked up: a weapon the hero does not hold, or a level for one that he does.
     // Seen: the cards of a choice that is drawn again.
     void Arm(HashSet<string>? seen = null)
@@ -253,13 +254,15 @@ public sealed partial class Run
         loot.Shuffle(lower);
         if (seen != null) { pool = [.. pool.OrderBy(a => seen.Contains("weapon:" + a.Id))]; lower = [.. lower.OrderBy(i => seen.Contains("level:" + Slots[i].Id))]; }
         else pool = [.. pool.OrderBy(a => !Promised(a.Id))];
-        int levels = Math.Min(lower.Length, Slots.Count >= 4 ? T.WeaponChoices : Slots.Count >= B.Weapons.MixFrom ? 1 : 0);
-        foreach (var a in pool.Take(Slots.Count >= 4 ? 0 : T.WeaponChoices - levels))
+        // Two weapons at their last level that belong together: what they become takes the place of an ordinary card. Whoever leaves it sees it again at the next find.
+        foreach (var e in Ripe.Take(2)) Options.Add(new("join", e.Id, 0, e.Art.Name, e.Art.Effect, e.Does, Moves(e)));
+        int room = T.WeaponChoices - Options.Count, levels = Math.Min(lower.Length, Slots.Count >= 4 ? room : Slots.Count >= B.Weapons.MixFrom ? 1 : 0);
+        foreach (var a in pool.Take(Slots.Count >= 4 ? 0 : room - levels))
             Options.Add(new("weapon", a.Id, Slots.Count, a.Name, a.Effect, FormattableString.Invariant($"{a.Raw} {a.Type} damage every {a.Period} s")));
         var part = Part();
         foreach (int i in lower.Take(part != null ? Math.Min(levels, T.WeaponChoices - 1) : levels)) Options.Add(Higher(i));
-        if (part == null) return;
-        Options.Add(part); if (Options.Count == 1) Options.Add(new("later", "", 0, "Not now", "Keep all four weapons as they are.", ""));
+        if (part != null) Options.Add(part);
+        if (Options.All(o => o.Kind is "join" or "part")) Options.Add(new("later", "", 0, "Not now", "All weapons stay as they are.", ""));
     }
     Option Higher(int i)
     {
@@ -284,7 +287,7 @@ public sealed partial class Run
         }
         if (b.Kind == "level")
         {
-            var s = Slots[b.Slot]; s.Rise(); ripened = true;
+            var s = Slots[b.Slot]; s.Rise();
             History.Add($"{b.Name}  level {s.Level}"); Notify($"{b.Name}   /   Level {s.Level}");
             Options.Clear(); Mode = State.Fight; return;
         }

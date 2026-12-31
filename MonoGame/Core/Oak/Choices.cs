@@ -72,7 +72,7 @@ public sealed partial class Run
             Options.Add(new("link", l.Id, 0, l.Name, l.Effect, l.Cost, Excludes(0, l.Id)));
     }
     // What the marshal left is drawn again. What lay there comes last, so with enough others all three are new.
-    public bool CanWord => Arming && Words > 0 && (Slots.Count < 4 || Slots.Count(s => !s.Full) > Options.Count);
+    public bool CanWord => Arming && !Offering && Words > 0 && (Slots.Count < 4 || Slots.Count(s => !s.Full) > Options.Count);
     public void Word()
     {
         if (!CanWord) return;

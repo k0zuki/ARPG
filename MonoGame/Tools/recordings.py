@@ -1,4 +1,4 @@
-"""Prepares the recorded sounds of the game: weather, campfire, thunder, singing, the curse and the menu.
+"""Prepares the recorded sounds of the game: weather, campfire, thunder, singing, the curse, the menu and the joined weapons.
 
 Run from MonoGame/:  python3 Tools/recordings.py [folder with the downloaded recordings]
 Needs numpy and ffmpeg. A recording that is not in the folder is downloaded from its page.
@@ -7,7 +7,7 @@ It uses the echo and the loudness measure of Tools/sounds.py.
 Writes Game/Assets/Recordings/<id>-<take>.wav and recordings.json there, in the form of Sounds/sounds.json.
 For wind, rain and embers, "volume" multiplies the loudness that the game asks for, so it may be above 1.
 Every sound plays as loud as the older one it replaces, unless SOFTER says otherwise. The director picked them all by ear on
-29 December 2026 (decisions 117 and 121). The authors and licences are in THIRD-PARTY.txt and must stay there.
+29 and 31 December 2026 (decisions 117, 121 and 147). The authors and licences are in THIRD-PARTY.txt and must stay there.
 """
 import json
 import subprocess
@@ -32,12 +32,24 @@ SOURCES = {
     "fire.wav": "https://opengameart.org/sites/default/files/fire.wav",
     "thunder.mp3": "https://opengameart.org/sites/default/files/gregor_quendel_-_free_thunder_ambience_-_mp3_0.mp3",
     "rage.wav": "https://opengameart.org/sites/default/files/rage.wav",
+    "torch.wav": "https://opengameart.org/sites/default/files/Waving%20Torch.wav",
+    "cuckoo-pirna.mp3": "https://archive.org/download/aporee_51119_58350/Kuckuck.mp3",
+    "Wolf_howls.ogg": "https://upload.wikimedia.org/wikipedia/commons/8/87/Wolf_howls.ogg",
+    "whip.wav": "https://opengameart.org/sites/default/files/whip.wav",
+    "wave_03.flac": "https://opengameart.org/sites/default/files/wave_03_cc0-11505__transitking__wavesound.flac",
 }
 # Small collections of short sounds, and the files taken from each.
 PACKS = {
     "80-CC0-RPG-SFX_0.zip": ["item_stone_02.ogg", "stones_04.ogg"],
     "bones_rattle.zip": ["0.ogg", "3.ogg", "4.ogg", "7.ogg", "9.ogg"],
     "100-CC0-wood-metal-SFX.zip": ["wood_hit_05.ogg"],
+    "water-splash-slime-sfx.zip": ["splash_02.ogg", "splash_07.ogg", "splash_08.ogg"],
+    "sfx_breaking_and_falling.zip": ["bfh1_wood_breaking_02.ogg"],
+    "sfx_loops.zip": ["rolling.ogg"],
+    # Python cannot open these three. They must be unpacked by hand, and the files laid into the folder.
+    "splash.7z": ["splash2.wav"],
+    "independent_nu_ljudbank-wood_crack_hit_destruction.7z": ["crack08.mp3.flac"],
+    "pirate_pack_vol_1.7z": ["sfx_rope_pull_02.wav", "sfx_rope_pull_03.wav", "amb_deck_creaks.wav", "sfx_chest_close.wav"],
 }
 # Three files out of the singing collection VocalSet, which is one zip of 6 GB: where they start and how long they are.
 VOCALSET = "https://zenodo.org/records/1442513/files/VocalSet1-2.zip?download=1"
@@ -58,6 +70,8 @@ def fetch(folder):
     for pack, names in PACKS.items():
         if not all((folder / name).exists() for name in names):
             urllib.request.urlretrieve("https://opengameart.org/sites/default/files/" + pack, folder / pack)
+            if pack.endswith(".7z"):
+                sys.exit(f"Unpack {folder / pack}, lay {', '.join(names)} beside it and start again")
             with zipfile.ZipFile(folder / pack) as z:
                 for entry in z.namelist():
                     if entry.split("/")[-1] in names and "__MACOSX" not in entry:
@@ -293,6 +307,143 @@ def menu(folder):
     }
 
 
+# ---------------------------------------------------------------- the joined weapons
+
+def cut(file, start, end, halftones, rise, fall, low=60, high=16000):
+    x = keep(load(file, 1, max(0, start - .2), end - start + .4), low, high)[int(min(start, .2) * RATE):]
+    return fades(lower(x[:int((end - start) * RATE)], halftones), rise, fall)
+
+
+def alone(x, low, high):
+    """Follows the loudest voice of a pack and holds the others back."""
+    size, hop = 4096, 512
+    window = np.sqrt(np.hanning(size + 1)[:-1])
+    x = np.pad(x, size)
+    frames = np.stack([np.fft.rfft(x[i:i + size] * window) for i in range(0, len(x) - size, hop)])
+    f = np.fft.rfftfreq(size, 1 / RATE)
+    near = np.where((f > low) & (f < high))[0]
+    strength = np.log(np.abs(frames)[:, near] + 1e-6)
+    leap = np.abs(near[:, None] - near[None]) * .35  # A voice glides, it does not jump.
+    best, back = strength[0].copy(), []
+    for row in strength[1:]:
+        ways = best[None] - leap
+        back.append(ways.argmax(1))
+        best = ways.max(1) + row
+    path = [best.argmax()]
+    for way in back[::-1]:
+        path.append(way[path[-1]])
+    pitch = np.convolve(np.pad(f[near[np.array(path[::-1])]], 3, "edge"), np.ones(7) / 7, "valid")
+    share = np.zeros(frames.shape)
+    for tone in range(1, 14):
+        share = np.maximum(share, np.exp(-((f[None] - tone * pitch[:, None]) / (34 * (1 + .25 * tone))) ** 2))
+    frames = frames * (.12 + .88 * share)
+    out = np.zeros(len(x))
+    for i, frame in enumerate(frames):
+        out[i * hop:i * hop + size] += np.fft.irfft(frame) * window
+    return out[size:-size] / 4
+
+
+def mead(folder, take):
+    """A little wood, then mead that pours, foams and bubbles."""
+    down = (take - 1) * -1.5  # The second take is a little lower.
+    S.rng = np.random.default_rng(zlib.crc32(f"C{take}".encode()))
+    foam = S.band(S.noise(.9), 2500, 9000) * S.swell(.9, .12, 2.2)
+    bubbles = S.scatter(.8, 34, S.bubble, 1.4)
+    first = folder / ("splash_08.ogg" if take == 1 else "splash_02.ogg")
+    return S.room(S.mix((0, .45, S.wood(.15, 300 + 30 * take, .02)), (0, .5, cut(folder / "bfh1_wood_breaking_02.ogg", .04, .1, -4 + down, .001, .03)),
+                        (.01, .95, cut(first, .03, .6, -4 + down, .002, .25)), (.12, .7, cut(folder / "splash_07.ogg", .35, 1.1, -5 + down, .05, .3)),
+                        (.1, .18, foam), (.15, .3, bubbles)), .1, .5)
+
+
+def bonfire(folder):
+    """Three seconds: she flares up, roars and dies down."""
+    torch, seconds = folder / "torch.wav", 3.2
+    life = np.interp(S.clock(seconds), [0, .03, .25, 1.6, 2.6, seconds], [.3, .9, 1, .7, .35, 0])
+    S.rng = np.random.default_rng(zlib.crc32(b"mB"))
+    gusts = np.concatenate([cut(torch, a, b, -7, .05, .12) for a, b in ((3.5, 4.05), (1.95, 2.45), (.95, 1.4), (2.7, 3.2))])
+    roar = S.band(S.noise(seconds), 45, 420)
+    flutter = 1 + .35 * S.level(S.band(S.noise(seconds), 3, 11))
+    x = S.mix((0, 1, cut(torch, 3.52, 4.15, -6, .02, .25)), (0, .75, roar * flutter * life),
+              (.25, .6, fades(gusts, .05, .4)[:int(2.8 * RATE)]), (.1, .4, S.air(3, [260, 420, 300], .9) * life[:3 * RATE]),
+              (.1, .4, S.scatter(2.8, 45, S.crackle)))
+    return fades(tame(x[:int(seconds * RATE)], 7), .004, .6)
+
+
+def cuckoo(folder):
+    """One whole call, high and low, with the pause of the bird itself."""
+    S.rng = np.random.default_rng(zlib.crc32(b"cuckoo"))
+    call = cut(folder / "cuckoo-pirna.mp3", 10.13, 10.76, -4, .015, .12, 430, 1500)
+    return fades(S.room(call, .55, 1.6, 1600)[:int(1.7 * RATE)], .004, .08)
+
+
+def howl(folder):
+    """One wolf out of the pack, lower, and iron that rings with him."""
+    x = alone(keep(load(folder / "Wolf_howls.ogg", 1, 20.35, 3.3), 300, 9000), 400, 820)
+    x = S.drive(fades(lower(keep(x[int(.2 * RATE):][:int(2 * RATE)], 300, 9000), -7), .03, .8), 1.8)
+    t = S.clock(1.2)
+    body = sum(a * np.sin(2 * np.pi * f * t) * .5 ** (t / .16) for f, a in
+               ((212, .5), (311, .9), (443, .7), (652, .6), (871, .5), (1290, .35), (1760, .25)))
+    size = len(x) + len(body)
+    ringing = np.fft.irfft(np.fft.rfft(x, size) * np.fft.rfft(body, size), size)
+    S.rng = np.random.default_rng(zlib.crc32(b"wC"))
+    return fades(S.mix((0, 1, x), (0, .55, ringing), (0, .25, S.iron(1.2, 340, .22)))[:int(3.2 * RATE)], .004, .8)
+
+
+def snap(folder):
+    """The net tightens for a moment, then the rope tears."""
+    S.rng = np.random.default_rng(zlib.crc32(b"nA"))
+    return S.room(S.mix((0, .45, cut(folder / "sfx_rope_pull_03.wav", .72, .95, -3, .002, .05)), (.13, 1, cut(folder / "whip.wav", .548, .85, -6, .001, .2)),
+                        (.13, .6, S.thump(.25, 210, 75, .05)), (.16, .4, cut(folder / "sfx_rope_pull_02.wav", 2.25, 2.6, -4, .004, .2))), .14, .7)
+
+
+def hull(folder):
+    """An old boat under strain, and the water it pushes aside."""
+    return S.mix((0, 1, tame(cut(folder / "amb_deck_creaks.wav", 5.3, 6.9, -2, .01, .7), 8)),
+                 (.05, .55, cut(folder / "wave_03.flac", .3, 1.7, -4, .1, .7)), (0, .55, cut(folder / "splash2.wav", .1, .9, -6, .004, .5)))
+
+
+def cart_wheel(folder):
+    """It rolls for 1.7 seconds: wood that rumbles, spokes that knock, fire. Then it falls."""
+    torch, seconds = folder / "torch.wav", 1.85
+    count = int(seconds * RATE)
+
+    def whole(x):
+        return np.r_[x[:count], np.zeros(max(0, count - len(x)))]
+
+    life = np.interp(S.clock(seconds), [0, .04, 1.5, seconds], [.4, 1, .85, 0])
+    S.rng = np.random.default_rng(zlib.crc32(b"wA"))
+    spokes = [S.wood(.12, pitch, .022) for pitch in (210, 185, 225, 170)]
+    knocks, at, i = [], 0, 0
+    while at < seconds - .2:
+        knocks.append((at, 1 - .08 * (i % 2), spokes[i % 4]))
+        at, i = at + .13, i + 1
+    fire = np.concatenate([cut(torch, a, b, -2, .05, .12) for a, b in ((3.52, 4.1), (1.95, 2.45), (.95, 1.4))])
+    fire = whole(fades(fire[:int(1.8 * RATE)], .01, .3))
+    rumble = np.resize(cut(folder / "rolling.ogg", 0, 1.05, 0, .01, .01, 70), int(2.2 * RATE))
+    rolls = S.mix((0, .8, lower(rumble, -4)[:count] * life), (0, .75, whole(S.mix(*knocks))), (0, .6, fire * life), (0, .25, S.scatter(1.6, 40, S.crackle)))
+    falls = S.room(S.mix((0, .9, cut(folder / "sfx_chest_close.wav", .3, .68, -4, .002, .2)), (0, .8, S.drive(S.thump(.35, 150, 58, .07), 2)),
+                         (.12, .5, cut(folder / "crack08.mp3.flac", .38, .56, -4, .002, .1)), (.02, .55, cut(torch, 3.6, 4.1, -4, .01, .25)),
+                         (.1, .3, S.scatter(.7, 30, S.crackle, 1.4))), .12, .6)
+    return fades(rolls[:count], .004, .3), falls
+
+
+def joined(folder):
+    """id: (takes, loudness against the hammer, shortest gap).
+
+    The cuckoo is quiet, because she calls all the time. A real one never calls sooner than after 1.2 seconds."""
+    rolls, falls = cart_wheel(folder)
+    return {
+        "mead-burst": ([mead(folder, 1), mead(folder, 2)], 1.21, .05),
+        "more-burn": ([bonfire(folder)], -3.72, .1),
+        "cuckoo-call": ([cuckoo(folder)], -6.93, 1.2),
+        "wolf-howl": ([howl(folder)], 1.9, .1),
+        "net-tear": ([snap(folder)], -2, .1),
+        "ferry-pass": ([hull(folder)], -1, .1),
+        "wheel-roll": ([rolls], -4, .1),
+        "wheel-fall": ([falls], -1.5, .1),
+    }
+
+
 def ear(x, whole):
     """Loudness as the ear hears it: of the whole loop, or of the loudest tenth of a second."""
     if x.ndim == 2:
@@ -329,7 +480,7 @@ def build(folder):
         volume = max(gains) * (1 if loops else asked) * SOFTER.get(name, 1)
         table[name] = {"takes": len(takes), "volume": round(volume, 3), "gap": gap}
     hammer = np.mean([S.loudness(load(ASSETS / f"Sounds/hammer-{i}.wav")) for i in (1, 2, 3)])
-    for name, (takes, loud, gap) in menu(folder).items():
+    for name, (takes, loud, gap) in {**menu(folder), **joined(folder)}.items():
         takes = [S.finish(x) for x in takes]
         gains = [S.HAMMER * 10 ** ((hammer + loud - S.loudness(x)) / 20) for x in takes]
         for i, (x, gain) in enumerate(zip(takes, gains)):

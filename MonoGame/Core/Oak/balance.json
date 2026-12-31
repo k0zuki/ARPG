@@ -154,6 +154,7 @@
       "seconds": 8,
       "near": 6,
       "within": 35,
+      "told": 4.33,
       "prizes": {"amber": 5, "bread": 3, "empty": 3, "acorn": 3, "rake": 2}
     },
     "marshal": {
@@ -207,7 +208,8 @@
       "within": 11,
       "sees": 8,
       "seconds": 4.5,
-      "pace": 0.1
+      "pace": 0.1,
+      "most": 8
     },
     "waves": {
       "answer": 0.6,

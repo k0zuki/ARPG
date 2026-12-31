@@ -61,18 +61,15 @@ public sealed partial class CrossingGame
     // The hero page: what the hero takes along, how long the run is, and the ways out.
     static readonly Rectangle GiftCard = new(52, 244, 700, 138);
     static readonly Rectangle PactCard = new(52, 388, 250, 96), MasteryPick = new(312, 388, 440, 96), StartButton = new(850, 626, 378, 62);
-    static readonly Rectangle TitleButton = new(1048, 38, 192, 45), GroveButton = new(1048, 91, 192, 45), SmithyButton = new(1048, 144, 192, 45), TrialsButton = new(1048, 197, 192, 45);
+    static readonly Rectangle TitleButton = new(1048, 38, 192, 45), GroveButton = new(1048, 91, 192, 45), SmithyButton = new(1048, 144, 192, 45);
     static readonly (string Name, string Length)[] Spans = [("Split Oak", "15 min"), ("Four fights", "16 min"), ("Short fight", "4 min")];
     static Rectangle SpanCard(int j) => new(52 + j * 184, 638, 176, 48);
     // The pause: its three buttons, and the place of a support under its weapon.
     static readonly Rectangle ResumeButton = new(61, 628, 250, 56), RetryButton = new(323, 628, 190, 56), LeaveButton = new(525, 628, 240, 56);
     static Rectangle LinkRow(int slot, int i) => new(66 + slot * 293, 238 + i * 39, 268, 34);
-    // Two cards alone stand in the middle, and those about new weapons are taller.
-    Rectangle ChoiceCard(int j) => new(73 + (oak!.Options.Count == 2 ? 192 : 0) + j * 385, 216, 364, oak.Joining ? 410 : 352);
-    // The joining of two weapons in the pause, and the try-out of a new weapon on the hero page. Such a run counts for nothing.
-    static readonly Rectangle JoinButton = new(777, 628, 176, 56), FutureButton = new(1048, 250, 192, 45);
-    // Which new weapon the next run begins with, or -1.
-    int future = -1;
+    // Two cards alone stand in the middle, and those about joined weapons are taller.
+    Rectangle ChoiceCard(int j) => new(73 + (oak!.Options.Count == 2 ? 192 : 0) + j * 385, 216, 364, oak.Joining || oak.Offering ? 410 : 352);
+    // A build trial counts for nothing. Since decision 140 no button leads to one, only the checks and pictures use them.
     static bool Counts(Run s) => !s.Showcase && !s.Practice;
     // After a fight the same seed and a new one are two equal buttons, 0 and 1. Below them 2 leads to the heroes and 3 to the title page.
     // An end has a picture on the left, and the text moves aside.
@@ -156,7 +153,8 @@ public sealed partial class CrossingGame
     void StartOak(bool repeat = false)
     {
         if (!repeat) seed = Random.Shared.Next(1, 9999999);
-        oak = new(pick, seed, span == 1, memory.Learned, memory.Spec[pick], Plan.Blessings[memory.Patron].Id, examples ? Demo : null, span == 0, memory.Roads, Smithy.Body(memory.Smithy), memory.Ordered, future < 0 || examples ? "" : Evolutions[future].Id);
+        oak = new(pick, seed, span == 1, memory.Learned, memory.Spec[pick], Plan.Blessings[memory.Patron].Id, examples ? Demo : null, span == 0, memory.Roads, Smithy.Body(memory.Smithy), memory.Ordered, secret ? [.. chosen] : null);
+        foreach (var w in oak.Slots) Unpack(w.Id);
         hand = roll = swap = earned = grown = ripe = 0; recorded = pausedOak = overview = inspect = chart = edges = parting = title = false;
         audio.Stop(); if (!muted) audio.Cue("begin");
         Jump();
@@ -270,7 +268,7 @@ public sealed partial class CrossingGame
     Step? StepUnder()
     {
         float Gap(Step n) => Vec.Distance(new(n.X, n.Y), new(pointerX, pointerY));
-        var n = Grove.Web.Nodes.MinBy(Gap)!; return Gap(n) <= StepSize(n) + 5 ? n : null;
+        var n = Grove.Web.Nodes.MinBy(Gap)!; return Gap(n) <= StepSize(n) + 8 ? n : null;
     }
     (int slot, int index, string id)[] AllLinks() => oak!.Slots.SelectMany((s, i) => s.Links.Select((id, j) => (i, j, id))).ToArray();
     void StepOak(Vec move, bool dash)
@@ -359,6 +357,7 @@ public sealed partial class CrossingGame
                 return;
             }
             if (smithy) { SmithyInput(Tap, Btn, At, ok, back || tab, vert, delta, digit); return; }
+            if (secret) { SecretInput(delta, digit, ok, back, tab, click, Tap, At); return; }
             if (title && !grove)
             {
                 if (!SoundInput(m.LeftButton == ButtonState.Pressed, click)) TitleInput(vert, delta, ok, back, click, Tap);
@@ -368,11 +367,19 @@ public sealed partial class CrossingGame
             { examples = false; pact = true; vow = memory.Patron; return; }
             if (grove)
             {
-                if (back || tab || Tap(Keys.T) || At(LeaveGrove)) { grove = clearing = false; return; }
+                bool settled = Settled();
+                if (back || tab || Tap(Keys.T) || At(LeaveGrove)) { grove = clearing = false; kept = ""; return; }
                 if (Tap(Keys.Q) || Tap(Keys.E) || Btn(Buttons.LeftShoulder) || At(ToSmithy)) { smithy = true; return; }
-                MoveStep(delta, vert);
-                bool moved = pointerX != hoverX || pointerY != hoverY; hoverX = pointerX; hoverY = pointerY;
-                if (StepUnder() is { } under) { reaching = true; this.under = new(under.X, under.Y, 1, 1); if (click) gesture = 2; if (moved || click) { step = under.Id; ok |= click; } }
+                MoveStep(delta, vert); if (delta != 0 || vert != 0) kept = step;
+                // Pointing at a step shows it, and one click learns the road to it or gives it back.
+                bool moved = Moved();
+                if (StepUnder() is { } under)
+                {
+                    reaching = true; this.under = new(under.X, under.Y, 1, 1); if (click) gesture = 2;
+                    if (moved || click) { step = under.Id; ok |= click && settled; }
+                    if (step == under.Id) Linger(step, click);
+                }
+                else if (moved && pointerX >= MasteryCard.X && Grove.Steps.ContainsKey(kept)) step = kept;
                 if (ok) ToggleStep();
                 for (int j = 0; j < Grove.Choices.Length; j++) if (digit == j || At(RoadCard(j))) ChooseRoad(j);
                 if (Btn(Buttons.RightShoulder)) ChooseRoad((Array.IndexOf(Grove.Choices, memory.Roads.GetValueOrDefault(step, memory.Road)) + 1) % Grove.Choices.Length);
@@ -393,9 +400,7 @@ public sealed partial class CrossingGame
             if (Tap(Keys.J)) { journal = true; return; }
             if (Tap(Keys.T) || At(GroveButton)) { grove = true; examples = false; step = memory.Gate; return; }
             if (Tap(Keys.E) || At(SmithyButton)) { grove = smithy = true; examples = false; step = memory.Gate; return; }
-            if (Tap(Keys.B) || At(TrialsButton)) examples = !examples;
             if (tab) span = Cycle(span + 1, 3);
-            if (!examples && (Tap(Keys.V) || At(FutureButton))) future = Cycle(future + 2, Evolutions.Length + 1) - 1;
             for (int j = 0; j < 3; j++) if (At(SpanCard(j))) span = j;
             if (!examples && Points > 0 && (Tap(Keys.H) || Btn(Buttons.RightShoulder) || At(MasteryPick))) { memory.Spec[pick] = (memory.Spec[pick] + 2) % 4 - 1; Save(); }
             if (examples) example = Cycle(example + delta, 8); else pick = digit >= 0 ? digit : Cycle(pick + delta, 10);
@@ -417,7 +422,7 @@ public sealed partial class CrossingGame
             // While the hero falls, any key brings the result at once. Only trying again needs no result.
             if (Falling(s) && !Tap(Keys.R) && !Btn(Buttons.X)) { if (ok || back || tab || click) fell = -1000; return; }
             if (s.Mode == State.Rest && (ok || click)) { s.Cross(); Jump(); return; }
-            if (back || tab || s.Mode != State.Rest && (At(EndButton(s, 2)) || At(EndButton(s, 3)))) { title = back || At(EndButton(s, 3)); entry = 0; examples &= !title; Bank(); oak = null; return; }
+            if (back || tab || s.Mode != State.Rest && (At(EndButton(s, 2)) || At(EndButton(s, 3)))) { title = back || At(EndButton(s, 3)); entry = 0; examples &= !title; secret &= !title; Bank(); oak = null; return; }
             if (Tap(Keys.R) || Btn(Buttons.X) || At(EndButton(s, 0))) StartOak(true);
             else if (ok || At(EndButton(s, 1))) StartOak();
             return;
@@ -428,7 +433,6 @@ public sealed partial class CrossingGame
             // Ending a run takes two presses. Anything else in between takes the first one back.
             if (tab || At(LeaveButton) || parting && ok) { if (parting) { Bank(); oak = null; pausedOak = false; } parting = !parting; return; }
             if (Tap(Keys.R) || At(RetryButton)) { Bank(); StartOak(true); return; }
-            if (!parting && s.Ripe.Length > 0 && (Tap(Keys.J) || At(JoinButton))) { pausedOak = false; roll = 0; s.Join(); return; }
             if (parting && (back || click)) { parting = false; return; }
             var links = AllLinks();
             if (links.Length > 0)

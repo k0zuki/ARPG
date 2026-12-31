@@ -2,6 +2,54 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-31 · Claude · Playtest 10
+
+- **In it (149):** everything below that is marked *not compiled* on this day (138 to 147), ChatGPT's burning wheel (A-014, used unchanged) and a hidden page that starts a run with up to four joined weapons from a list (148). A click on the duck on the title page opens it.
+- **Checked, with the director's yes:** it compiles without a warning. All 73 rule checks and all input checks pass. 120 pictures were taken and looked at. The finished Linux build passes the input checks too, and starts normally without a missing sound.
+- **Corrected on the way:** with its faster return the wheel did 4842 a second in a crowd, so its blow is 720 instead of 900, its track 225 instead of 280 and the lying wheel 360 instead of 450. Now it does 3980. In playtest 09 it did 3472. The slower Cuckoo had become a little weaker, so her blow is 250 instead of 220. Two texts ran out of their frames.
+- **Not checked:** nobody has played it. Not run on Windows. No speed, no sound by ear in a fight, no automated player for the balance of a whole run.
+
+## 2026-12-31 · Claude · Own sounds for seven joined weapons
+
+- **In the game's files (147):** the Mead Barrel bursts with a gush of mead, Morė's fire roars for three seconds, the Iron Wolf howls, and the Cuckoo says a whole "cuck-oo". The rope of the Net snaps, the Ferry creaks through the water, and the Wheel rumbles while it rolls and crashes when it falls. A dash that starts the Wheel again also starts its sound again. The Plough stays silent.
+- The files come from `Tools/recordings.py` and match what the director heard on the listening page.
+- **Not checked:** not compiled, not run, not heard in a fight.
+
+## 2026-12-31 · Claude · First feedback on the joined weapons and the menu
+
+- **Joining (138):** the card no longer opens by itself. The new weapon lies as the first card among those of the next weapon found, and again at the one after that. If nothing else is of use, *Not now* lies beside it. Weapon cards and the pause no longer show what belongs together, the trade of the fourth weapon no longer says what the partner is for, and J in the pause and V on the page of the heroes are gone.
+- **A marshal** now still brings a weapon when all four are at level 5 and two of them can become one. Otherwise that find would never have come.
+- **The Midsummer Wheel (139):** the pairs were a mistake. *Aftershock*, or a step of the tree, sent a second wheel 0.6 seconds after the first. Now there is one, and *Aftershock* strikes once more where it falls. It rolls 7 tiles a second instead of 9, burns 2.5 seconds instead of 4.5, and the next one comes after about 4.5 seconds instead of 6.
+- **Build trials (140):** out of the title page and the page of the heroes.
+- **The Cuckoo (146):** three slow, wide calls in 6 seconds instead of eight quick ones in 4. Each call is heard, seen as two rings and cuts a notch. The blow comes with the third. However fast the weapon gets, she never calls more often than every 1.5 seconds.
+- **Order A-014** for ChatGPT: the wheel burns down to ash. The delivered sheets show it falling and flames around it, but it stays whole.
+- **Not compiled, not run.** The checks and pictures are rewritten for the new way, but have not run either.
+
+## 2026-12-31 · Claude · Spirits frighten, longer texts, a pointer to a left weapon (141 to 143)
+
+- **Spirits (141).** Found by reading: wraith, vėlė, kaukas and žaltys had the same rule, so none was left out. But each frightened a single footman, only if he happened to have the spirit behind him, and he forgot his fear as soon as he raised his weapon. Now up to 8 footmen around any spirit look back at it one after the other, almost stop for 4.5 seconds and do not strike. Spearmen, bowmen and all others are not afraid, because no pose is drawn for them.
+- **Texts (142).** *Empty*, *Velnias' rake* and *Rye bread* stay 4.33 seconds instead of 2.17. The hint about pots and barrels stays 11.3 seconds instead of 5.7, and the hint after it moves back by as much.
+- **Weapon (143).** Out of sight, the nearest dropped weapon shows as a picture in a gold frame at the edge of the screen, with a point towards it. It makes room for the ferryman's pole. Plain shapes by Claude, no drawing was ordered.
+- A rule check for the fear of all four spirits and the pictures 111 to 113 are written.
+- **Not compiled and not run.** Frightened footmen make the nights a little easier.
+
+## 2026-12-31 · Claude · Clouds pass over the rays of light
+
+- After playtest 09 (144). White clouds drift from west to east. They cover the rays one after the other, for some seconds, and take away up to 80% of a ray.
+- Each ray is now two beams that sway against each other by a few pixels, so the streaks in the light move. All rays together grow and fade over about a minute, and the ground loses up to a third of its extra daylight under a cloud.
+- An uncovered ray is stronger than before (30 instead of 18), because some are always hidden. The strengths are in `MonoGame/Game/Assets/Oak/Look/sky.json`.
+- **Checked:** only a preview of 40 seconds, made with the same numbers on a screenshot.
+- **Not compiled and not run in the game.** Open: does a strong ray disturb in a fight.
+
+## 2026-12-31 · Claude · One click in the tree and the smithy
+
+- **The smithy:** pointing at a line shows it, one click trains it (145). Before, a click only showed the line, and a second one on the button bought it. Pages, the ordered weapon and taking the amber back could be clicked already.
+- **The tree:** one click already learned a step or gave it back, but the texts only spoke of Enter. They now say *Click or Enter*. Small steps are easier to hit.
+- **A mistake found by reading the code:** on the way from a step to the panel the pointer crossed other steps, and the panel changed to them. So what a road step gives could hardly be chosen with the mouse. Now the step or line that was clicked, or rested on for a quarter of a second, comes back when the pointer reaches the panel.
+- For a third of a second after either page opens, a click learns and trains nothing. It may be the second half of a double click in the menu.
+- The page of the patrons keeps its second click, because the first one shows what the bargain costs.
+- **Not compiled and not run.** New input checks for all of this are written.
+
 ## 2026-12-31 · Claude · Playtest 09
 
 - **In it:** the corrected playtest 08 (119 to 129), the twelve joined weapons (130, 132 to 135), the forest watchers (131), the ferry pole, the omen stick and the last six icons. Firelight and linen are always on, without a switch (136).

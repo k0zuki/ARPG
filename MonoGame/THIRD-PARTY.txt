@@ -24,13 +24,23 @@ https://www.silvermansound.com/free-music/the-witch-trial
 
 Recorded sounds
 
-Changes made for the game: cut, made into loops, filtered, loudness adjusted. The singing was also cut into single notes, moved to the pitches of the game, held longer, laid over each other and given an echo. The curse was lowered and given an echo.
+Changes made for the game: cut, made into loops, filtered, loudness adjusted. The singing was also cut into single notes, moved to the pitches of the game, held longer, laid over each other and given an echo. The curse was lowered and given an echo. The sounds of the joined weapons were lowered, laid over each other and mixed with sounds made in code.
 
 Licensed under Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
 Singing: "VocalSet: A Singing Voice Dataset" by Julia Wilkins, Prem Seetharaman, Alison Wahl and Bryan Pardo, Northwestern University
 https://doi.org/10.5281/zenodo.1442513
 Thunder: "Thunder / Lightning Ambience, Field Recording" by Gregor Quendel
 https://opengameart.org/content/thunder-lightning-ambience-field-recording
+Fisher's Net, Black Ferry and Midsummer Wheel: "Pirate Pack Vol 1" by JC Sounds
+https://opengameart.org/content/jc-sounds-pirate-pack-vol-1
+Fisher's Net: "Whip sound" by Reemax
+https://opengameart.org/content/whip-sound
+
+Licensed under Creative Commons Attribution 3.0 Unported, https://creativecommons.org/licenses/by/3.0/
+Morė's fire and Midsummer Wheel: "Torch Fire Spell" by spookymodem
+https://opengameart.org/content/torch-fire-spell
+Black Ferry: "Water splashes" by Michel Baradari
+https://opengameart.org/content/water-splashes
 
 In the public domain or under CC0, named here with thanks
 Wind: "Sasino, forest road - trees quivering in the wind" by Maciej Janasik, https://archive.org/details/aporee_18579_21581
@@ -39,6 +49,11 @@ Campfire: "Fireplace Sound Loop" by PagDev, https://opengameart.org/content/fire
 Curse: "Rage Mode" by Till Behrend, https://opengameart.org/content/rage-mode
 Menu, pebbles and wood: "80 CC0 RPG SFX" and "100 CC0 metal and wood SFX" by rubberduck, https://opengameart.org/content/80-cc0-rpg-sfx and https://opengameart.org/content/100-cc0-metal-and-wood-sfx
 Menu, bones: "Bones rattle" by congusbongus, https://opengameart.org/content/bones-rattle
+Mead Barrel: "40 CC0 water / splash / slime SFX" and "75 CC0 breaking / falling / hit sfx" by rubberduck, https://opengameart.org/content/40-cc0-water-splash-slime-sfx and https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+Cuckoo: "Marktweg, 01796 Pirna, Deutschland - Cuckoo" by echofreak, https://archive.org/details/aporee_51119_58350
+Black Ferry: "Water Waves" by transitking, https://opengameart.org/content/water-waves
+Midsummer Wheel: "30 CC0 SFX loops" by rubberduck and "35 wooden cracks/hits/destructions" by Independent.nu, https://opengameart.org/content/30-cc0-sfx-loops and https://opengameart.org/content/35-wooden-crackshitsdestructions
+Iron Wolf: "Wolf howls", U.S. Fish and Wildlife Service, https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg
 
 Libraries supplied with the desktop builds
 

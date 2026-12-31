@@ -54,7 +54,7 @@ R['Hive'] = dict(kinds='Fire, poison and helpers', weapons='Aukuras and Angry Sw
   open=('Every Man a Hive', 'Every third enemy who dies poisoned sends out two bees for 3 s. **Price:** each use of the swarm sends one bee fewer.', 'minion', '44'),
   shut=('The Wrong Rod', 'The stings of your helpers count as shots too, and take supports for shots. **Price:** only two helpers can live for each weapon.', 'minion', '38'), deed='Fell a Kaukas, the spirit of the house',
   wheels=[('Embers', [('Broad Hearth', 'The fourth enemy hit by one attack burns for 1 s.', None, None), ('Full Belly', 'At full health, the first enemy you hit after picking up an acorn burns for 2 s. Once every 5 s.', None, None), ('Smoker', 'Burning lasts 1 s longer.', 'burn', '45'), ('Good Wood', 'Break a box and the nearest enemy within 2 tiles of it burns for 2 s.', None, None)],
-             ('What the Fire Leaves', 'Whoever dies burning leaves embers for 1.5 s, 1 tile wide. They set fire to one enemy who steps on them.', 'burn', None)),
+             ('What the Fire Leaves', 'Whoever dies burning leaves embers for 1.5 s that reach 1 tile. They set fire to one enemy who steps on them.', 'burn', None)),
           ('Bees', [('Royal Jelly', 'A helper that kills flies straight to the nearest enemy within 3 tiles for one more sting. Once in its life.', 'minion', None), ('A Little Smoke', 'Helpers fly 15% faster.', 'minion', '40'), ('Pollen', 'Poison lasts 1 s longer.', 'poison', '41'), ('Hum', 'Two kills within 1 s draw their acorns to you from 2 tiles farther away. Once every 3 s.', None, None)],
              ('The Call of the Hive', CALL.format('a weapon with fire or helpers'), None, None)),
           ('Hearth', [('Banked Fire', 'When a fire on the ground goes out, everyone still in it takes one last hit of half strength.', 'hearth', None), ('Warm Spot', '6% more damage while you stand in a zone or a puddle of your own.', 'zone', None), ('Last Drop', '8% more damage against someone below a third of his health.', None, None), ('Dry Straw', 'Kill with a direct hit while you stand on dry ground, and the nearest dry enemy within 1 tile of the dead man burns for 1 s. Once every 4 s.', None, None)],
@@ -72,7 +72,7 @@ ORDER = ['River', 'Forge', 'Song', 'Graves', 'Hive', 'Storm']  # against the clo
 X = {('River', 'Forge'): ('Splash', 'When you shove a wet man into something, he splashes: everyone within 1.5 tiles becomes wet and takes 40 damage.', 'push'),
      ('Forge', 'Song'): ('A Crack in the Beat', 'The first hit by another weapon on someone who has just been stunned does 50% more damage, once for each stun.', 'stun'),
      ('Song', 'Graves'): ('Sung Loose', 'A wave uses up one layer of a curse and does 40% more damage to that enemy, once for each use of the wave.', 'wave+curse'),
-     ('Graves', 'Hive'): ('A Coal Goes Out', 'The first enemy in each use of a weapon who dies burning and not cursed sends out a pulse of 35% damage, 2 tiles wide.', 'burn'),
+     ('Graves', 'Hive'): ('A Coal Goes Out', 'The first enemy in each use of a weapon who dies burning and not cursed sends out a pulse of 35% damage that reaches 2 tiles.', 'burn'),
      ('Hive', 'Storm'): ('Any Wound Will Do', '10% more damage against whoever bleeds, burns or is poisoned. One wound counts as much as three.', 'wound'),
      ('Storm', 'River'): ('Dry Shot', 'A shot or throw that hits someone wet and not marked hits as if he were marked, 50% harder, and dries him. Once every 4 s for each enemy.', 'projectile+wet')}
 

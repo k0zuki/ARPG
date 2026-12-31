@@ -71,7 +71,7 @@ public sealed partial class Run
         {
             int cap = Is("priest", 0) || Is("priest", 2) ? 1 : s.Skill.Most;
             // The fires of a joined weapon have a limit of their own.
-            if (Areas.Count(x => x.Kind == "altar" && !x.C!.Slot.Joined) >= cap) Areas.Remove(Areas.First(x => x.Kind == "altar" && !x.C!.Slot.Joined));
+            if (Areas.Count(x => x.Kind == "altar" && !x.C!.Slot.Joined) >= cap) { var old = Areas.First(x => x.Kind == "altar" && !x.C!.Slot.Joined); Areas.Remove(old); Quench(old); }
             int life = Frames(s.Skill.Lasts) + (Is("priest", 0) ? 120 : 0) - (has("guest") ? Frames(T.Hearth.GuestCost) : 0);
             if (has("embers")) life = Round(life * T.Hearth.EmberLife);
             Areas.Add(new("altar", Is("priest", 2) ? P : focus, (Is("priest", 2) ? 2 : s.Skill.Radius) * w * (has("slow") ? .75f : 1), Tick, life, c));
@@ -140,10 +140,12 @@ public sealed partial class Run
         float r = (wave ? range : Far(s, Arts["song"].Reach * w, true)) + (N("00") && firstWave++ == 0 ? 2 : 0) - (has("slow") ? 2 : 0);
         double mult = wave ? 1 : .5;
         var at = N("08") ? priorAnswer ?? origin : origin;
-        Front(c, at, 0, r, mult * (Is("singer", 0) && k == "song" ? 1.6 : 1));
+        var call = Front(c, at, 0, r, mult * (Is("singer", 0) && k == "song" ? 1.6 : 1));
         if (k == "drum" || Level >= 2 || !wave) Later(60, () =>
         {
-            priorAnswer = P; Front(c, P, 1, r, Is("singer", 0) && k == "song" ? 0 : mult);
+            // A Choir of One: a call that has met a single man leaves the answer with him.
+            var from = Known("lone") != null && call.Seen.Count == 1 ? call.Man!.P : P;
+            priorAnswer = from; Front(c, from, 1, r, Is("singer", 0) && k == "song" ? 0 : mult);
         });
         if (has("aidas")) Later(Frames(r / (wave ? s.Skill.Flight : 4)), () => Front(c, at, -1, r, mult * .625 * s.Of("aidas") / 100));
         if (has("choir") && s.Previous is { } prior) { Front(c, prior, 2, r, mult * .45 * s.Of("choir") / 100); Show("shade", prior, 80); }
@@ -172,12 +174,13 @@ public sealed partial class Run
             Hit(e, c, mult, !after, after); if (stopped) break;
         }
     }
-    void Front(Cast c, Vector2 p, int voice, float size, double power)
+    Wave Front(Cast c, Vector2 p, int voice, float size, double power)
     {
         power *= Audience(p, size);
-        Waves.Add(new(p, c, voice, size, (Tag(c.Id, "wave") ? c.Slot.Skill.Flight : 4) * (voice < 0 && N("05") ? 1.2f : 1), power));
+        var front = new Wave(p, c, voice, size, (Tag(c.Id, "wave") ? c.Slot.Skill.Flight : 4) * (voice < 0 && N("05") ? 1.2f : 1), power); Waves.Add(front);
         if (c.Id == "drum") Cue("drum"); else Cue("v" + ((Primary + (voice == 1 ? 2 : 0)) % 6));
         Show(c.Id == "drum" ? "beat" : voice == 0 ? "call" : voice < 0 ? "return" : "answer", p, 56);
+        return front;
     }
     // Darnumas: one full blow and what the two weaker ones lost.
     const double CrossBonus = 1.4;
@@ -188,7 +191,7 @@ public sealed partial class Run
         bool free = e.Steady <= Tick;
         if (e.Boss) Force(e, 25);
         else if (free && c.Has("confuse")) { e.Confuse = Tick + 120; Show("discord", e.P); }
-        else if (free) { e.Stunned = Math.Max(e.Stunned, Tick + (N("03") ? 42 : 30)); e.Wind = 0; }
+        else if (free) { e.Stunned = Math.Max(e.Stunned, Tick + (N("03") ? 42 : 30)); Dazed(e, c.Id); e.Wind = 0; }
         if (N("02") && c.Crosses == 1) Mark(e);
         if (Is("singer", 1) && Closest(e.P, 4, z => z != e) is { } n) Mark(n);
         if (N("07") && c.Crosses == 1 && free) Force(e, 50);
@@ -219,6 +222,7 @@ public sealed partial class Run
             foreach (var e in Near(w.P, w.R + .48f))
             {
                 if (MathF.Abs(Dist(e.P, w.P) - w.R) > .47f || !w.Seen.Add(e.Id)) continue;
+                w.Man ??= e;
                 // Fronts lose energy through a crowd, and so do their bonuses. The stun of a crossing does not.
                 double share = T.Waves.Share(w.Seen.Count);
                 // The voices are the gift of Vaidilutė, not of the song. One use curses the same soldier once, however many fronts reach him (decision 120).
@@ -239,12 +243,13 @@ public sealed partial class Run
     {
         for (int i = Areas.Count - 1; i >= 0; i--)
         {
-            var a = Areas[i]; if (Tick >= a.Until) { Areas.RemoveAt(i); continue; }
+            var a = Areas[i]; if (Tick >= a.Until) { Areas.RemoveAt(i); Quench(a); continue; }
             if (a.Kind == "altar" && a.C!.Has("guest") && !a.Welcomed) Welcome(a);
             if (Tick < a.Next) continue;
             switch (a.Kind)
             {
                 case "wet": foreach (var e in Near(a.P, a.Radius)) Wet(e); a.Next = Tick + 3; break;
+                case "sparks": Smother(a); break;
                 case "altar":
                 case "coals":
                     if (a.C is { Slot.Joined: true } made) { Smoulder(a, made); break; }
@@ -252,7 +257,7 @@ public sealed partial class Run
                     if (a.Kind == "altar" && a.Includes(P)) Sick = 0;
                     foreach (var z in Near(a.P, a.Radius))
                     {
-                        if (a.Kind == "altar") Hit(z, a.C!); else Damage(z, 25, "fire", a.C);
+                        if (a.Kind == "altar") Hit(z, a.C!); else { Damage(z, 25, "fire", a.C); Loosen(z); }
                     }
                     a.Next = Tick + 60; break;
                 case "mead": foreach (var e in Near(a.P, a.Radius)) { Souse(e, a.C!); if (a.C!.Has("slow")) e.Slow = Tick + Frames(a.C.Of("slow")); } a.Next = Tick + 6; break;
@@ -276,7 +281,7 @@ public sealed partial class Run
         var s = c.Slot; a.Next = Tick + (s.Id == "more" ? Frames(s.Part("beat")) : 60); if (a.Kind == "altar" && a.Includes(P)) Sick = 0;
         foreach (var z in Near(a.P, a.Radius).ToArray())
         {
-            if (a.Kind == "coals") Damage(z, 25, "fire", c);
+            if (a.Kind == "coals") { Damage(z, 25, "fire", c); Loosen(z); }
             // Every beat of Morė's fire is her blow. For the others the blow has been struck, and the fire is what stays.
             else if (s.Id == "more") Hit(z, c); else Hit(z, c, Share(s, "rest"), false, true);
         }
@@ -343,10 +348,11 @@ public sealed partial class Run
             var e = b.Target;
             if (e == null || !e.Alive || Dist(e.P, P) > 18) e = b.Target = Closest(b.P, 14, z => z.Mark > Tick) ?? Closest(b.P, 14);
             var anchor = e?.P ?? (N("46") ? Areas.FirstOrDefault(z => z.Kind == "altar" && Dist(z.P, b.P) <= 6)?.P : null) ?? P;
-            var dest = anchor + Dir(i * 1.95f + Tick * .073f) * (e == null ? 1.55f : .58f);
-            b.P += Unit(dest - b.P) * Math.Min(.19f * (N("40") ? 1.15f : 1) * (c.Has("homing") ? .8f : 1), Dist(dest, b.P));
+            b.Darting &= e != null;
+            var dest = b.Darting ? anchor : anchor + Dir(i * 1.95f + Tick * .073f) * (e == null ? 1.55f : .58f);
+            b.P += Unit(dest - b.P) * Math.Min((b.Darting ? .38f : .19f) * (N("40") ? 1.15f : 1) * (c.Has("homing") ? .8f : 1), Dist(dest, b.P));
             if (e == null || Dist(e.P, b.P) > 1 || Tick < b.Next) continue;
-            b.Next = Tick + 60;
+            b.Next = Tick + 60; b.Darting = false;
             if (N("38"))
             {
                 // Wrong Rod gives each sting a flight. Its cast still owns the charge and fragment limits.
@@ -355,10 +361,10 @@ public sealed partial class Run
                 {
                     float angle = heading + (j == 0 ? 0 : j == 1 ? .314f : -.314f);
                     Shots.Add(new(b.P, Dir(angle) * .29f, c.Has("orbit") ? Frames(c.Of("orbit")) : 24, c, null,
-                        (c.Has("volley") ? (float)c.Of("volley") / 100 : 1) * (c.Has("return") ? .85f : 1) * (b.Heir ? 1 + (float)c.Of("heir") / 100 : 1)));
+                        (c.Has("volley") ? (float)c.Of("volley") / 100 : 1) * (c.Has("return") ? .85f : 1) * (b.Heir ? 1 + (float)c.Of("heir") / 100 : 1)) { Bee = b });
                 }
             }
-            else Hit(e, c, b.Heir ? 1 + c.Of("heir") / 100 : 1);
+            else { Hit(e, c, b.Heir ? 1 + c.Of("heir") / 100 : 1); if (!e.Alive) Sweeten(b); }
         }
     }
     void Fork(Cast c, Soldier e)
@@ -420,7 +426,7 @@ public sealed partial class Run
                     else if (q.Returning || Tag(c.Id, "minion") || c.Victims.Add(e.Id))
                     {
                         bool stopped = !Tag(c.Id, "minion") && !q.Returning && Guards(e, before);
-                        Hit(e, c, q.Power, !q.Returning); Fledge(q, e);
+                        Hit(e, c, q.Power, !q.Returning); Fledge(q, e); if (!e.Alive && q.Bee is { } bee) Sweeten(bee);
                         if (stopped) { q.Life = 0; }
                         else
                         {

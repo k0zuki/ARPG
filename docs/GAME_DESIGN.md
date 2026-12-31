@@ -721,7 +721,7 @@ The current menu offers one bargain or no patron. The text below describes the t
 
 ### The connected grove · APPROVED, numbers PROPOSED
 
-One web of 150 steps on one screen, in the shape that ChatGPT drew (104). All heroes share one tree, and nothing in it depends on a hero (45) or on one weapon (46). **Every step and its number stands in [T-006](../design/ideas/T-006-all-150-steps.md)** (approved, 109), and there is [a map to try](../design/ideas/T-006/tree.html). The game reads `tree.json`, which `Tools/tree.py` writes from the same list. This section describes parts 1 and 2 of the [order of work](../design/ideas/T-006/order.md). Both are programmed and checked. Nobody has played them.
+One web of 150 steps on one screen, in the shape that ChatGPT drew (104). All heroes share one tree, and nothing in it depends on a hero (45) or on one weapon (46). **Every step and its number stands in [T-006](../design/ideas/T-006-all-150-steps.md)** (approved, 109), and there is [a map to try](../design/ideas/T-006/tree.html). The game reads `tree.json`, which `Tools/tree.py` writes from the same list. This section describes all three parts of the [order of work](../design/ideas/T-006/order.md). Both are programmed and checked. Nobody has played them.
 
 - **Regions:** River, Forge, Song, Graves, Hive and Storm, each with a gate on the rim. The player begins at one gate. Another can be chosen while no step is learned.
 - **Learning:** a step can be learned when it touches a learned step or the gate. Choosing a distant step learns the shortest road to it. A step can be given back when nothing else hangs on it, and its point is free again.
@@ -738,7 +738,8 @@ One web of 150 steps on one screen, in the shape that ChatGPT drew (104). All he
 | PROPOSED | Storm | Restless | Firm Footing | The Marshal of the Livonian Order |
 
 - **At most 40 steps and two keystones.** A third needs 25 earned points and a survived run: the 15-minute fight or all four fights of the road.
-- **98 of the 150 steps work.** The others can be learned, but say *Not in the game yet*. They come with part 3.
+- **All 150 steps have their effect in the code (160).** The last 52 are not compiled and not played. In playtest 10 they still say *Not in the game yet*.
+- **A call** works once in a run: before the marshal's cards open, the hero may ask for one kind of weapon, and one card is such a weapon. **One for Each** works once in a run too: after two levels gained with a fitting pair, the next weapon level for one of the two counts for both.
 - **Steps with a condition**, such as *First Blood*, add up when several apply to the same blow, and then strengthen it once. They count for direct hits of weapons, not for burning, poison or fragments. Their numbers are the `boons` in `tree.json`.
 - **The dash grows with six steps**, one in each region, and everything learned is always on (106).
 

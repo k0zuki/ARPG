@@ -30,6 +30,7 @@ Nothing from a later stage is built early. A good idea for later goes to the [id
 | 6f | Everything new since 07 (91 to 118): corrections, the lasting tree, the skill smithy, the main menu, the firelight look, new sounds | Claude | Built as playtest 08 and played |
 | 6g | The corrected 08 (119 to 129), the twelve joined weapons, the forest watchers, the last icons (130 to 137) | Claude | Built as playtest 09 and played |
 | 6h | The first feedback on playtest 09, own sounds for the joined weapons, the burning wheel, a hidden page to try them (138 to 149) | Claude | Built as playtest 10 and checked. To be played |
+| 6i | The last 52 steps of the lasting tree (160) | Claude | Programmed, not compiled. The director's yes to the next build |
 | 7 | Set up ChatGPT's scheduled task for this game, [section 8](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) | Director | |
 | 8 | First code review, [guide](CODE_REVIEW.md) | ChatGPT | 7, and an open window |
 | 9 | Review the outline chapter by chapter, [GAME_OUTLINE.md](GAME_OUTLINE.md) | Director, with comments from ChatGPT | 7 |

@@ -231,6 +231,19 @@ public sealed partial class CrossingGame
         s.Slots[1].Rise(); for (int i = 0; i < 3; i++) s.Slots[0].Rise();
         s.Drops.Add(new("weapon", s.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false);
     }
+    // A find for a hero who has learned the calls, or who has gained two levels with a pair of One for Each.
+    void Marshalled(bool pair)
+    {
+        memory = new() { Learned = pair ? ["forge.anvil"] : [.. Grove.Web.Nodes.Where(n => n.Call != null).Select(n => n.Id)] };
+        pick = 1; span = 0; examples = false; seed = 5001; StartOak(true);
+        var s = oak!; if (pair) { s.Slots.Clear(); foreach (string id in new[] { "hammer", "altar", "bow", "song" }) s.Slots.Add(new(id)); }
+        for (int i = 0; pair && i < 2; i++) { s.Safe = s.Tick + 999; s.Mobs.Clear(); s.Xp = s.Need; StepOak(Vec.Zero, false); s.Choose(s.Options.Count - 1); }
+        for (int i = 0; i < 12 && (i == 0 || pair && s.Options.All(o => o.Kind != "level" || o.Old == "")); i++)
+        {
+            if (s.Mode == State.Draft) s.Choose(0);
+            s.Safe = s.Tick + 999; s.Mobs.Clear(); s.Drops.Add(new("weapon", s.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false);
+        }
+    }
     // A level-up that offers a level for a support, beside a new one.
     void Growth()
     {
@@ -478,6 +491,8 @@ public sealed partial class CrossingGame
             case 114: overview = false; oak = null; secret = true; pick = 3; chosen.Clear(); chosen.AddRange(["wheel", "cuckoo", "net"]); break;
             case 115: StartOak(true); for (int j = 0; j < 90; j++) StepOak(Vec.Zero, false); pausedOak = true; break;
             case 116 or 117 or 118 or 119: secret = pausedOak = false; Burned(renderCount - 116); break;
+            // The page before the marshal's cards with every call learned, and a level that counts for two weapons.
+            case 120 or 121: oak = null; Marshalled(renderCount == 121); break;
             case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }

@@ -67,6 +67,9 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     // The element of a joined weapon that struck him, and until when it shows on him. Only for the picture.
     public string Element = ""; public int Lit;
     public Cast? Barrel; public Vector2 Bait;
+    // For the steps of the tree, see Feats.cs. Fresh: he has become wet and nobody has struck him since. Began: when his charge began. Dazer and Dazed: which weapon brought the stun that ends at this tick. Cracked: the stun that has been used.
+    // Rattled: hits by helpers and fires. Bared: until when his plates hang loose. Hobbled: until when he walks slower. Last: the strike that hit him last, and when.
+    public bool Fresh; public int Began, Dazed, Cracked, Rattled, Bared, Hobbled, LastAt; public string Dazer = ""; public Cast? Last;
 }
 public record Effect(string Id, Vector2 P, int Start, int Life, float Angle, float Size, Vector2? End, string Text);
 public sealed class Area(string kind, Vector2 p, float radius, int start, int life, Cast? cast = null, Soldier? owner = null)
@@ -92,10 +95,14 @@ public sealed class Shot(Vector2 p, Vector2 v, int life, Cast? cast, Soldier? en
     public HashSet<int> Seen = [];
     // Lobbed: it flies over everyone and bursts where it comes down.
     public bool Returning, Skipped, Fledged, Lobbed;
+    // The helper whose sting flies, with the Wrong Rod.
+    public Insect? Bee;
 }
 public sealed class Insect(Vector2 p, int life, Cast c)
 {
     public Vector2 P = p; public int End = life, Next; public Cast C = c; public bool Heir; public Soldier? Target;
+    // It has had its extra sting, and it is flying to it.
+    public bool Sweet, Darting;
 }
 public sealed class Wave(Vector2 at, Cast cast, int voice, float size, float speed, double power)
 {
@@ -103,6 +110,8 @@ public sealed class Wave(Vector2 at, Cast cast, int voice, float size, float spe
     public int Voice = voice; public float R = voice == -1 ? size : 0, Size = size, Speed = speed;
     public double Power = power;
     public HashSet<int> Seen = [];
+    // The first one it has met.
+    public Soldier? Man;
 }
 public sealed class Cast(Slot slot, int id, Vector2 origin, double power)
 {
@@ -119,6 +128,9 @@ public sealed class Cast(Slot slot, int id, Vector2 origin, double power)
     public double Boost;
     public bool Rested;
     public HashSet<int>? Met;
+    // What has happened once in this use already, in all (0) or to one enemy.
+    HashSet<(string, int)>? done;
+    public bool Once(string what, int enemy = 0) => (done ??= []).Add((what, enemy));
     // Whom the voices of Vaidilutė have cursed in this use.
     public HashSet<int>? Cursed;
     public Dictionary<int, (int voice, int tick)> Pairs = [];
@@ -175,7 +187,7 @@ public sealed partial class Run
     public void StartRoom()
     {
         Mode = State.Fight;
-        Mobs.Clear(); Areas.Clear(); Bees.Clear(); Shots.Clear(); Waves.Clear(); Works.Clear(); Fx.Clear(); events.Clear(); deaths.Clear(); Sounds.Clear(); Dead.Clear(); feared.Clear();
+        Mobs.Clear(); Areas.Clear(); Bees.Clear(); Shots.Clear(); Waves.Clear(); Works.Clear(); Fx.Clear(); events.Clear(); deaths.Clear(); Sounds.Clear(); Dead.Clear(); feared.Clear(); Unwind();
         Tick = WaveIndex = Dash = Safe = Slow = Sick = Nightmare = Hurt = Shield = ShieldUntil = LapKills = DashEnd = Brisk = 0; stretch = 0;
         firstWave = firstArc = firstCurse = bread = 0; lastHeal = -60; nextBee = 120; Wall = -60; CastTick = -100; Hp90 = Hp180 = 0;
         Shuffled = Dressing = Moving = false; priorAnswer = dashedFrom = null; sown = 0; bank = null; Momentum = 0;
@@ -214,6 +226,7 @@ public sealed partial class Run
         if (Tick < Safe || Mode != State.Fight) return;
         var a = source.D.Attack;
         int n = Packet(raw, type ?? a.Type, Hero, Armour, Stage.Hit * (1 - Ward / 100d) * source.Might * (source.Role == "levy" ? .76 : 1) * (N("17") && Mobs.Any(e => e.Alive && e.Stunned > Tick && Dist(e.P, P) <= 2) ? .90 : 1) * (1 - Shelter / 100));
+        n = Soften(n);
         if (Shield > 0) { int spent = Math.Min(n, Shield); Shield -= spent; n -= spent; }
         int had = Hp; Hp = Math.Max(0, Hp - n); Safe = Tick + Frames(R.HitGrace); Hits++; Hurt = Tick + 13;
         LastSource = source.D.Id;
@@ -273,7 +286,7 @@ public sealed partial class Run
         if (Mode != State.Fight) return;
         Tick++; Sounds.Clear(); Fx.RemoveAll(f => f.Start + f.Life <= Tick);
         if (ShieldUntil <= Tick) Shield = 0;
-        WalkStep(move, dash); Regrow(); Gather(); Pressure();
+        WalkStep(move, dash); Roam(); Regrow(); Gather(); Pressure();
         if (WaveIndex < Arrivals.Length && Tick >= Arrivals[WaveIndex] * 60) { Nav.Fill(P); Patrol(Arrivals[WaveIndex++]); }
         if (Rain && Tick / 60 % 112 == 48 && Tick % 60 == 12) Cue("thunder");
         while (events.TryPeek(out _, out var at) && at.Item1 <= Tick && Mode == State.Fight) events.Dequeue()();
@@ -287,7 +300,7 @@ public sealed partial class Run
         if (Tick % 3 == 1) Status();
         Forget(); Fear();
         Hasten();
-        foreach (var s in Slots) if (s.Due <= Tick) Use(s);
+        if (Beating) OnBeat(); else foreach (var s in Slots) if (s.Due <= Tick) Use(s);
         ActiveEffects();
         while (deaths.Count > 0) deaths.Dequeue()();
         if (Mode != State.Fight) return;
@@ -298,7 +311,8 @@ public sealed partial class Run
         if (Tick == 5400) Hp90 = Hp; if (Tick == 10800) Hp180 = Hp;
         if (Mode != State.Fight) return;
         if (Tick >= Limit) { Mode = Route && Room < 3 ? State.Rest : State.Won; if (Mode == State.Won) Cue("victory"); return; }
-        if (finds > 0) { finds--; Arm(); return; }
+        // A level that counted for two may have made the last find useless.
+        if (finds > 0) { finds--; if (Wanting == 0) Amber += 5; else { if (!Hail()) Arm(); return; } }
         if (gift) { gift = false; Present(); return; }
         if (Exchange()) return;
         if (rollExtra > 0) { rollExtra--; Deal(); return; }

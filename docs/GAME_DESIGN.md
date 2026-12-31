@@ -311,7 +311,7 @@ Two weapons at level 5 can become a new one (103, 130). It lies among the cards 
 |---|---|---|---|---|---:|---:|---:|---:|
 | The Mead Barrel | Angry Swarm + Rain Jar | 420 physical | 4 s | mead 3 tiles wide to each side for 4 s, drunk 2 s longer, a blow of a drunk soldier 50 | 3294 | 494 | 6.7 times | 0.6 times |
 | Morė | Pitchfork + Aukuras | 120 fire | 10 s | 120 twice a second for 3 s, 700 when she falls, lures within 8 tiles | 4976 | 1380 | 3.6 times | 0.3 times |
-| The Cuckoo | Omens + Evil Eye | 220 spirit | 6 s | three calls 2 s apart, 4.5 tiles wide each; the blow falls with the third, 220 for each notch and a quarter more for every further one (146) | 2232 | 385 | 5.8 times | 0.3 times |
+| The Cuckoo | Omens + Evil Eye | 220 spirit | 6 s | three calls 2 s apart, each reaches 4.5 tiles around her; the blow falls with the third, 220 for each notch and a quarter more for every further one (146) | 2232 | 385 | 5.8 times | 0.3 times |
 | The Iron Wolf | Hammer Blow + Spear Thrust | 380 physical | 0.8 s | up to 4 near him; every 8 s a pack of five, 450 each | 1810 | 1164 | 1.6 times | 2.6 times |
 | The Palisade | Spear Thrust + Hunting Bow | 300 physical | 3.4 s | 340 more against a tree, 60 to those beside him, impaled 2.5 s | 1953 | 384 | 5.1 times | 0.5 times |
 | The Black Ferry | Boat Pole Sweep + Rain Jar | 480 physical | 5 s | throws 4 tiles aside, slow water for 4 s | 2073 | 1211 | 1.7 times | 1.6 times |

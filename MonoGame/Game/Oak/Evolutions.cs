@@ -194,7 +194,7 @@ public sealed partial class CrossingGame
     }
     void Wheel(Work w, Vec at, int tick, int age, int heading, float alpha)
     {
-        var (way, flip) = Drawing(heading); string own = "wheel-" + way + "-"; alpha *= w.Again ? .7f : 1; bool drawn;
+        var (way, flip) = Drawing(heading); string own = "wheel-" + way + "-"; bool drawn;
         Glow(at - new Vec(0, 28), 78, Warn * (.45f * alpha));
         if (w.Phase == 2)
         {

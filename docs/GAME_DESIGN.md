@@ -21,7 +21,7 @@ Pick a character, inspect their starter and optional mastery, choose a patron or
 | PROPOSED | Split Oak, 15 minutes | One hero, starter weapon, optional profile choices. The first choice in the menu | Alive after 900 s. One unbroken fight is APPROVED (41), its schedule is not. | Zero HP without a rescue ends the run. No rest, no healing between phases, no added weapon power. |
 | PROPOSED | Split Oak, 4 minutes | One hero, starter weapon, optional profile choices | Alive after 240 s. Killing the standard bearer is optional. | Zero HP without a rescue ends the run. |
 | PROPOSED | Four fights | Oak, ford, western road, platform | Four 240 s fights. Rest between fights restores 30% maximum HP. Each cleared fight adds 12% of base weapon power. | Dying before the fourth timer ends loses the attempt. Loose drops and active effects clear at transitions. |
-| PROPOSED | Build trials | Eight prebuilt combinations, B at selection | Use the selected survival duration. Prebuilt gear is retained. | No amber and no lasting experience. The marshal does not add weapons. |
+| PROPOSED | Build trials | Eight prebuilt combinations. No menu leads to them since 31 December 2026 (140), only the checks use them | Use the selected survival duration. Prebuilt gear is retained. | No amber and no lasting experience. The marshal does not add weapons. |
 | PROPOSED | The Last Crossing | C at selection, separate legacy rules and four test loadouts | Hold the ford for 90 s. | See the full [legacy rules](../MonoGame/CLASSIC.md). |
 | PROPOSED | Campaign | Branching world proposal | Final win condition and ending undecided. | Persistent and lost resources beyond the test are undecided. |
 
@@ -305,7 +305,7 @@ That weapons gain levels in a run, and that marshals bring them, is APPROVED (88
 
 ### The joined weapons · PROPOSED
 
-Two weapons at level 5 can become a new one (103, 130). It has no levels of its own and carries five supports. **All numbers are Claude's** and stand in [`evolutions.json`](../MonoGame/Core/Oak/evolutions.json).
+Two weapons at level 5 can become a new one (103, 130). It lies among the cards of the next weapon the hero finds. Whoever takes another card sees it again at the find after that. The game never says beforehand which weapons belong together (138). It has no levels of its own and carries five supports. **All numbers are Claude's** and stand in [`evolutions.json`](../MonoGame/Core/Oak/evolutions.json).
 
 | New weapon | From | Hit | Every | Also | Damage a second in a crowd | The two old ones | More | Against one commander |
 |---|---|---|---|---|---:|---:|---:|---:|
@@ -315,7 +315,7 @@ Two weapons at level 5 can become a new one (103, 130). It has no levels of its 
 | The Iron Wolf | Hammer Blow + Spear Thrust | 380 physical | 0.8 s | up to 4 near him; every 8 s a pack of five, 450 each | 1810 | 1164 | 1.6 times | 2.6 times |
 | The Palisade | Spear Thrust + Hunting Bow | 300 physical | 3.4 s | 340 more against a tree, 60 to those beside him, impaled 2.5 s | 1953 | 384 | 5.1 times | 0.5 times |
 | The Black Ferry | Boat Pole Sweep + Rain Jar | 480 physical | 5 s | throws 4 tiles aside, slow water for 4 s | 2073 | 1211 | 1.7 times | 1.6 times |
-| The Midsummer Wheel | Hammer Blow + Aukuras | 900 fire | about 6 s, when the last one has burned down | rolls 12 tiles (135), track 280 a second for 2.5 s, lying wheel 450 a second for 4.5 s | 3472 | 2080 | 1.7 times | 2.7 times |
+| The Midsummer Wheel | Hammer Blow + Aukuras | 900 fire | about 4.5 s, when the last one has burned down | rolls 12 tiles (135) at 7 tiles a second, track 280 a second for 2.5 s, lying wheel 450 a second for 2.5 s (139) | 3472 | 2080 | 1.7 times | 2.7 times |
 | The Procession | Sutartinė + Wake Drum | 75 spirit | 0.83 s | each beat, up to eight drummers, one more every 5 steps | 1951 | 582 | 3.4 times | 1.6 times |
 | Aitvaras | Angry Swarm + Aukuras | 400 fire | 5 s | 80% on the way back, everyone he passes burns 100 a second for 3 s (134) | 3297 | 1296 | 2.5 times | 0.8 times |
 | Laumė’s Sash | Sutartinė + Evil Eye | 620 spirit | 4.5 s | brushes 230, snap 220 and more for each brushed | 1335 | 446 | 3.0 times | 1.4 times |
@@ -323,7 +323,7 @@ Two weapons at level 5 can become a new one (103, 130). It has no levels of its 
 | Žemyna’s Plough | Pitchfork + Omens | 120 poison | 1 s | once a second in the roots, half pace, a root stays 4 s | 1831 | 507 | 3.6 times | 1.0 times |
 
 - *Measured on 31 December 2026* in the rules without graphics: thirty soldiers round the hero, or one commander, no supports and no upgrades. Compared with both old weapons at level 5 together. *Against one commander* below 1 means that the two old weapons together were better there.
-- Whoever Morė or the wheel sets alight burns 40 a second instead of 12, and 100 after Aitvaras. The wheel was measured without a dash into it, which makes it stronger.
+- Whoever Morė or the wheel sets alight burns 40 a second instead of 12, and 100 after Aitvaras. The wheel was measured without a dash into it, which makes it stronger, and **before it became slower and faster to return (139)**. Its three damage figures are therefore old. By a rough estimate they stay about the same.
 - Aitvaras no longer takes the four supports for a standing fire: *Guest Right*, *Carried Embers*, *Warm Hands* and *Fed Fire*.
 - The plough's poison does 12 a second for each stack instead of 4.
 - **What happens to the supports:** those that suit the new weapon stay. The others move to another weapon that they fit. Whoever has no place is exchanged for one of three others of the same level.

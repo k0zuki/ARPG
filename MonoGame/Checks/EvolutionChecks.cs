@@ -54,13 +54,16 @@ static class EvolutionChecks
     }
     static void Joining()
     {
+        void Lie(Run r) { r.Drops.Add(new("weapon", r.P, 1, r.Tick)); for (int i = 0; i < 60 && r.Mode == State.Fight; i++) { r.Safe = 9999; r.Xp = 0; r.Advance(default); } Check(r.Arming, "a choice of weapons"); }
         foreach (var e in Evolutions)
         {
-            var r = new Run(1, 5001, longFight: true, join: e.Id); r.Advance(default);
-            Check(r.Joining && r.Options[0].Id == e.Id && r.Options[^1].Kind == "later", e.Id + " is offered at the start of a try-out");
-            r.Choose(1); Check(r.Mode == State.Fight && r.Slots.Count == 2 && r.Made == "", "later leaves both"); r.Join(); Check(r.Joining, "it can be found again in the pause");
-            r.Choose(0); Check(r.Made == e.Id && r.Slots.Count == 1 && r.Slots[0].Id == e.Id && r.Ripe.Length == 0, "two became one"); Check(r.Practice && r.Legal(), "legal");
-            r.Advance(Vector2.UnitX); Check(!r.Joining, "one in a run");
+            var r = new Run(1, 5001, longFight: true) { WaveIndex = 99 }; r.Slots.Clear(); r.Slots.Add(Full(e.From[0])); r.Slots.Add(new(e.From[1])); while (r.Slots[1].Level < B.Weapons.Top - 1) r.Slots[1].Rise();
+            Lie(r); Check(!r.Offering, e.Id + " is offered too early"); int up = r.Options.FindIndex(o => o.Kind == "level"); Check(up >= 0 && r.Options[up].Id == e.From[1], "the last level is on offer"); r.Choose(up);
+            for (int i = 0; i < 60; i++) { r.Safe = 9999; r.Xp = 0; r.Advance(default); } Check(r.Mode == State.Fight && r.Ripe.Length == 1, "nothing opens before the next find");
+            Lie(r); Check(r.Offering && r.Options[0].Id == e.Id && r.Options.Count == T.WeaponChoices && r.Options.Skip(1).All(o => o.Kind == "weapon"), e.Id + " lies among the cards of the next find");
+            r.Choose(1); Check(r.Mode == State.Fight && r.Slots.Count == 3 && r.Made == "", "another card leaves both"); Lie(r); Check(r.Offering, "the find after it offers it again");
+            r.Choose(0); Check(r.Made == e.Id && r.Slots.Count == 2 && r.Slots[0].Id == e.Id && r.Ripe.Length == 0 && r.Legal(), "two became one");
+            Lie(r); Check(!r.Offering, "one in a run");
         }
         // Supports: what suits it stays, the rest moves or is exchanged at the same level, and nobody is lost.
         int stayed = 0, moved = 0, traded = 0, waited = 0;
@@ -69,7 +72,7 @@ static class EvolutionChecks
             var r = new Run(1, 7001, longFight: true) { WaveIndex = 99 }; r.Slots.Clear(); r.Slots.Add(Full(e.From[0])); r.Slots.Add(Full(e.From[1])); r.Slots.Add(new(B.Skills.First(s => !e.From.Contains(s.Id)).Id));
             foreach (int slot in new[] { 0, 1 }) foreach (var l in B.Supports) if (r.Slots[slot].Links.Count < 3 && r.Fits(slot, l.Id)) { r.Slots[slot].Links.Add(l.Id); if (l.Top > 1) r.Slots[slot].Raised[l.Id] = 2; }
             Check(r.Legal(), "a full hand"); var had = r.Slots.SelectMany(s => s.Links.Select(k => (k, Level: s.Rank(k)))).ToArray();
-            r.Join(); Check(r.Joining && r.Options[0].Excludes != "", "the card tells where the supports go"); r.Choose(0);
+            Lie(r); Check(r.Offering && r.Options[0].Excludes != "", "the card tells where the supports go"); r.Choose(0);
             for (int i = 0; i < 40 && r.Mode != State.Lost; i++) { r.Safe = 9999; if (r.Mode == State.Draft) { Check(r.Options[0].Kind == "exchange", "an exchange"); traded++; r.Choose(0); } else r.Advance(default); Check(r.Legal(), e.Id + ": the supports fit"); }
             Check(r.Slots.Sum(s => s.Links.Count) + r.Waiting.Count == had.Length, $"{e.Id}: {had.Length} supports became {r.Slots.Sum(s => s.Links.Count)} and {r.Waiting.Count} wait");
             stayed += r.Slots.First(s => s.Id == e.Id).Links.Count(k => had.Any(h => h.k == k)); moved += r.Slots.Where(s => s.Id != e.Id).Sum(s => s.Links.Count); waited += r.Waiting.Count;
@@ -110,8 +113,10 @@ static class EvolutionChecks
         // The boat leaves dark water that slows.
         var boat = Stage("ferry", levies); bool mired = false; Go(boat, 220, default, () => mired |= boat.Mobs.Any(e => e.Mired > boat.Tick && e.Wet > boat.Tick)); Check(mired && boat.Mobs.Any(e => e.Element == "wet"), "dark water");
         // The wheel lies down, burns, and gets up again after a dash.
-        var wheel = Stage("wheel", levies); float rolled = 0; int wheels = 0; Go(wheel, 130, default, () => { rolled = Math.Max(rolled, wheel.Works.Where(w => w.Kind == "wheel").Select(w => w.Way).DefaultIfEmpty().Max()); wheels = Math.Max(wheels, wheel.Works.Count(w => w.Kind == "wheel")); }); Check(rolled > 10 && wheels == 1, $"the wheel rolled {rolled:0.0} tiles, {wheels} at once");
-        var wait = Stage("wheel", levies); int second = 0; Go(wait, 600, default, () => { if (second == 0 && wait.Slots[0].Count == 2) second = wait.Tick; wheels = Math.Max(wheels, wait.Works.Count(w => w.Kind == "wheel")); }); Check(wheels == 1 && second is > 300 and < 480, $"the next wheel after {second} ticks, {wheels} at once");
+        var wheel = Stage("wheel", levies); float rolled = 0; int wheels = 0; Go(wheel, 150, default, () => { rolled = Math.Max(rolled, wheel.Works.Where(w => w.Kind == "wheel").Select(w => w.Way).DefaultIfEmpty().Max()); wheels = Math.Max(wheels, wheel.Works.Count(w => w.Kind == "wheel")); }); Check(rolled > 10 && wheels == 1, $"the wheel rolled {rolled:0.0} tiles, {wheels} at once");
+        var wait = Stage("wheel", levies); int second = 0; Go(wait, 600, default, () => { if (second == 0 && wait.Slots[0].Count == 2) second = wait.Tick; wheels = Math.Max(wheels, wait.Works.Count(w => w.Kind == "wheel")); }); Check(wheels == 1 && second is > 220 and < 360, $"the next wheel after {second} ticks, {wheels} at once");
+        // Neither Aftershock nor the step of the tree sends a second wheel.
+        var after = Stage("wheel", levies); after.Slots[0].Links.Add("after"); int pairs = 0; Go(after, 600, default, () => pairs = Math.Max(pairs, after.Works.Count(w => w.Kind == "wheel"))); Check(pairs == 1, $"{pairs} wheels at once with Aftershock");
         var lying = wheel.Works.FirstOrDefault(w => w.Kind == "wheel" && w.Phase == 1); Check(lying != null, "the wheel lies down");
         Go(wheel, 25); wheel.P = lying!.P + new Vector2(-1.2f, 0); wheel.Dash = 0; wheel.Advance(Vector2.UnitX, true); Go(wheel, 6, Vector2.UnitX); Check(lying.Phase == 2, "a dash sets it going again"); Go(wheel, 40); Check(lying.Phase is 0 or 1 && lying.Fire == null == (lying.Phase == 0), "it rolls on");
         // The procession grows with the steps, up to eight.

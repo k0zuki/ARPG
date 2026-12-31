@@ -95,7 +95,6 @@ public sealed partial class CrossingGame
         }
         else Text("This line is complete.", 874, 345, 1, Green);
         if (line.Id == "order") { Button(OrderButton, "C    " + Upper(Arts[memory.Ordered].Name)); TileIcon(memory.Ordered, OrderButton.X + 7, OrderButton.Y + 7, 36); }
-        else Wrap("Training does not count in the build trials.", 874, 515, 330, 0, Fog, 18);
         if (paid > 0) Button(UndoButton, undoing ? "X    AGAIN TO TAKE IT ALL BACK" : FormattableString.Invariant($"X    TAKE BACK {paid:N0} AMBER"));
         Text("Arrows, 1 – 8 or click   Choose    ·    Left and right   Page    ·    Enter   Train    ·    X   Take everything back", 640, 708, 0, Fog, 1);
     }

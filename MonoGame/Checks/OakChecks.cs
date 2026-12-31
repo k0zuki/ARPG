@@ -229,19 +229,22 @@ static class OakChecks
             Check(Arts[a.Id] == a && r.Slots[0].Id == a.Id, "a level leaked into the next run");
             r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 2); Play(r, 245, true, false); Check(r.Slots[0].Count > 0, a.Id + " did not cast at its peak");
         }
-        var run = new Run(1) { WaveIndex = 26 }; int finds = 0, all = 3 + 4 * (top - 1);
+        var run = new Run(1) { WaveIndex = 26 }; int finds = 0, all = 3 + 4 * (top - 1), whole = all + 1 + top;
         Check(run.Wanting == 3 + top - 1, "three places and the levels of one weapon");
         void Find() { run.Mobs.Clear(); run.Drops.Clear(); run.Safe = run.Tick + 999; run.Drops.Add(new("weapon", run.P, 1, run.Tick)); for (int i = 0; i < 40 && run.Mode == State.Fight; i++) run.Advance(default); }
-        for (Find(); run.Mode == State.Draft && finds <= all; Find())
+        for (Find(); run.Mode == State.Draft && finds <= whole; Find())
         {
             finds++; Check(run.Arming, "a find is no level-up"); int held = run.Slots.Count, wanting = run.Wanting;
-            Check(run.Options.Count(o => o.Kind == "level") == (held >= 4 ? run.Options.Count : held >= w.MixFrom ? 1 : 0) && run.Options.Select(o => o.Id).Distinct().Count() == run.Options.Count, "new weapons and levels are mixed");
-            // Two weapons that belong together are taken when they lie there. So no fourth weapon has to be given away, and the joining itself is left for later.
-            int pair = run.Options.FindIndex(o => o.Kind == "weapon" && run.Matches(o.Id).Any()); run.Choose(pair >= 0 ? pair : finds % run.Options.Count);
-            for (int i = 0; i < 3 && run.Mode == State.Fight; i++) { run.Safe = run.Tick + 999; run.Advance(default); } if (run.Joining) run.Choose(run.Options.Count - 1);
+            // Two weapons that can become one come first. They are left lying until nothing else is of use, then taken. That frees a place for one more weapon with all its levels.
+            int joins = run.Options.Count(o => o.Kind == "join"), others = run.Options.Count(o => o.Kind is "weapon" or "level"), lower = run.Slots.Count(s => !s.Full);
+            Check(run.Offering == (joins > 0) && joins == Math.Min(2, run.Ripe.Length), "what two weapons become lies among the cards"); if (others == 0) { Check(run.Options[^1].Kind == "later", "one can leave it"); run.Choose(0); continue; }
+            Check(run.Options.Count(o => o.Kind == "level") == (held >= 4 ? others : held >= w.MixFrom ? Math.Min(1, lower) : 0) && run.Options.Select(o => o.Id).Distinct().Count() == run.Options.Count, "new weapons and levels are mixed");
+            // Two weapons that belong together are taken when they lie there. So no fourth weapon has to be given away.
+            int pair = run.Options.FindIndex(o => o.Kind == "weapon" && run.Made == "" && Evolutions.Any(e => e.From.Contains(o.Id) && run.Slots.Any(s => s.Id == e.Partner(o.Id)))); run.Choose(pair >= 0 ? pair : joins + finds % others);
+            for (int i = 0; i < 3 && run.Mode == State.Fight; i++) { run.Safe = run.Tick + 999; run.Advance(default); } Check(run.Mode == State.Fight, "a level opens nothing by itself");
             Check(run.Wanting <= wanting + top - 2 && run.Legal(), "a find is used up");
         }
-        Check(finds == all && run.Slots.Count == 4 && run.Slots.All(s => s.Full) && run.Wanting == 0 && run.Amber == 5, "every weapon reaches its peak, then a find gives amber");
+        Check(finds == whole && run.Made != "" && run.Slots.Count == 4 && run.Slots.All(s => s.Full) && run.Wanting == 0 && run.Amber == 5, "every weapon reaches its peak, then a find gives amber");
         Console.WriteLine($"PASS  12 weapons climb to level {top}, {finds} finds fill a run");
     }
     // Every support grows by one number, its price does not, and a level comes only for a support that is carried (decision 89).

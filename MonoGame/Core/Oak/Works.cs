@@ -96,12 +96,7 @@ public sealed partial class Run
                 }
                 Launch(false); Repeat(c, _ => Launch(true)); Cue("jar-break"); break;
             case "wheel":
-                void Roll(Vector2 at, bool again)
-                {
-                    if (Out("wheel").Count() >= art.Most) { var old = Out("wheel").First(); if (old.Fire != null) Areas.Remove(old.Fire); Works.Remove(old); }
-                    Send("wheel", at + dir * .8f, 3600).Again = again;
-                }
-                Roll(P, false); Repeat(c, at => Roll(at, true)); Cue("altar"); break;
+                Send("wheel", P + dir * .8f, 3600); Cue("altar"); break;
             case "aitvaras":
                 var from = dashedFrom is { } d && Dist(d, P) < s.Part("near") ? d : P;
                 var serpent = Send("aitvaras", from, 900); serpent.Dir = Unit(focus - from); serpent.To = focus + serpent.Dir * (float)s.Part("past");
@@ -318,8 +313,8 @@ public sealed partial class Run
     }
 
     // THE MIDSUMMER WHEEL. One at a time: it rolls its way, falls and burns down, and only then the next one comes. A dash into it sets it going again at once.
-    // The second wheel of a support does not count. 0 it rolls, 1 it lies and burns, 2 it is getting up after a dash.
-    Work? Rolling => Out("wheel").FirstOrDefault(w => !w.Again);
+    // Aftershock sends no second wheel (139). It strikes once more around the place where this one falls. 0 it rolls, 1 it lies and burns, 2 it is getting up after a dash.
+    Work? Rolling => Out("wheel").FirstOrDefault();
     void Trundle(Work w)
     {
         var c = w.C!; var s = c.Slot; float wide = Width(s);
@@ -341,11 +336,12 @@ public sealed partial class Run
         {
             int marks = (int)(w.Way / .9f); w.P = next; w.Way += step;
             if ((int)(w.Way / .9f) > marks) Areas.Add(new("cinders", w.P, .8f * wide, Tick, Frames(s.Part("trackLasts")), c));
-            foreach (var e in Near(w.P, (float)s.Part("wide") * wide).ToArray()) if (w.Met.Add(e.Id)) Hit(e, c, w.Again ? After(s) : First(c), !w.Again, w.Again);
+            foreach (var e in Near(w.P, (float)s.Part("wide") * wide).ToArray()) if (w.Met.Add(e.Id)) Hit(e, c, First(c));
         }
         if (open && w.Way < s.Part("run")) return;
         w.Fire = new("altar", w.P, s.Skill.Radius * wide * (c.Has("slow") ? .75f : 1), Tick + 18, Round(Burning(c) * Interval(s) / s.Skill.Period), c); Areas.Add(w.Fire); // A faster weapon burns down sooner.
         w.Turn(1, Tick); w.Until = w.Fire.Until;
+        c.Origin = w.P; Repeat(c, at => { Show("dust", at); Cue("wall-crash"); foreach (var e in Near(at, s.Skill.Radius * wide).ToArray()) Hit(e, c, After(s), false, true); });
     }
 
     // THE PROCESSION. A beat every five steps. The drummers strike in turn, odd and even. Since: when one last struck.

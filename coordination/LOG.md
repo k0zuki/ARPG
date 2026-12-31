@@ -2,6 +2,15 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-31 · Claude · First feedback on the joined weapons and the menu
+
+- **Joining (138):** the card no longer opens by itself. The new weapon lies as the first card among those of the next weapon found, and again at the one after that. If nothing else is of use, *Not now* lies beside it. Weapon cards and the pause no longer show what belongs together, the trade of the fourth weapon no longer says what the partner is for, and J in the pause and V on the page of the heroes are gone.
+- **A marshal** now still brings a weapon when all four are at level 5 and two of them can become one. Otherwise that find would never have come.
+- **The Midsummer Wheel (139):** the pairs were a mistake. *Aftershock*, or a step of the tree, sent a second wheel 0.6 seconds after the first. Now there is one, and *Aftershock* strikes once more where it falls. It rolls 7 tiles a second instead of 9, burns 2.5 seconds instead of 4.5, and the next one comes after about 4.5 seconds instead of 6.
+- **Build trials (140):** out of the title page and the page of the heroes.
+- **Order A-014** for ChatGPT: the wheel burns down to ash. The delivered sheets show it falling and flames around it, but it stays whole.
+- **Not compiled, not run.** The checks and pictures are rewritten for the new way, but have not run either.
+
 ## 2026-12-31 · Claude · Playtest 09
 
 - **In it:** the corrected playtest 08 (119 to 129), the twelve joined weapons (130, 132 to 135), the forest watchers (131), the ferry pole, the omen stick and the last six icons. Firelight and linen are always on, without a switch (136).

@@ -2,7 +2,7 @@
 
 *Updated 31 December 2026. One page, always current.*
 
-**Playtest 10 is built and checked (149), but nobody has played it yet.** Open `playtest/win-x64/VelnioNesti.exe`. Your progress comes along.
+**You are playing playtest 10 (149), and your first feedback is programmed, but not in a build yet:** Laumė's Sash stays in the hand when it snaps, the Iron Wolf and his pack go round obstacles (151), the Black Ferry is half as fast (150), and all twelve weapons darken at night and in rain and are covered by trees (152). To play, open `playtest/win-x64/VelnioNesti.exe`. Your progress comes along.
 
 ## The hidden page
 
@@ -23,6 +23,10 @@ On the title page, **click the duck on the knight's helmet**. [This page](../art
 | **Build trials** | Gone from the menus | 140 |
 
 All numbers are Claude's guesses. Each wheel hits less hard than before, because the next one comes sooner. Together they do a little more than in playtest 09.
+
+## Ready for the next build
+
+**All 150 steps of the tree** have their effect in the code now (160). In playtest 10 the last 52 still do nothing. They are not compiled yet: that comes with the next build, once you say yes. After that the long fight should be measured once, because the hero may have become too strong.
 
 ## Questions for you
 
@@ -50,7 +54,7 @@ All numbers are Claude's guesses. Each wheel hits less hard than before, because
 
 | Area | Where we are | Waiting for |
 |---|---|---|
-| **Game** | Playtest 10 is the newest build | You: play it |
+| **Game** | Playtest 10 is the newest build. Your first feedback on it is programmed, not compiled | You: a yes to the next build, when you want it |
 | **Plan** | [Four stages and an ordered list](../docs/PLAN.md). The campaign comes last | Nobody |
 | **Outline** | [Version 0.2](../docs/GAME_OUTLINE.md) | You: approve it chapter by chapter, when you like |
 | **ChatGPT** | Its instructions are ready. It has no scheduled task for this game yet | You: [set it up once](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) |

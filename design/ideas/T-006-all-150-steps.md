@@ -1,5 +1,5 @@
 # T-006 · All 150 steps of the lasting tree
-STATUS: APPROVED on 29 December 2026 (109). Parts 1 and 2 are programmed and checked. Nobody has played them. See the [order of work](T-006/order.md)
+STATUS: APPROVED on 29 December 2026 (109). Parts 1 and 2 are in the game. Part 3, the last 52 steps, is programmed (160) but not compiled. See the [order of work](T-006/order.md)
 
 The director said yes to three things on 29 December 2026: the shape that ChatGPT drew, lasting experience as payment, and a dash that grows (104 to 106). This is the full list that has to exist before anything is programmed. **[Try it on the map](T-006/tree.html):** download the page, open it and plan a build.
 
@@ -145,7 +145,7 @@ Its call can bring: Aukuras, Angry Swarm. Six road steps.
 | **Full Belly** | At full health, the first enemy you hit after picking up an acorn burns for 2 s. Once every 5 s. | Everything |
 | **Smoker** | Burning lasts 1 s longer. | Something that burns |
 | **Good Wood** | Break a box and the nearest enemy within 2 tiles of it burns for 2 s. | Everything |
-| ◆ **What the Fire Leaves** | Whoever dies burning leaves embers for 1.5 s, 1 tile wide. They set fire to one enemy who steps on them. | Something that burns |
+| ◆ **What the Fire Leaves** | Whoever dies burning leaves embers for 1.5 s that reach 1 tile. They set fire to one enemy who steps on them. | Something that burns |
 | *Wheel: Bees* | | |
 | **Royal Jelly** | A helper that kills flies straight to the nearest enemy within 3 tiles for one more sting. Once in its life. | Helpers, such as bees |
 | **A Little Smoke** | Helpers fly 15% faster. | Helpers, such as bees |
@@ -199,7 +199,7 @@ Its call can bring: Omens, Evil Eye. Six road steps.
 | River and Forge | **Splash** | When you shove a wet man into something, he splashes: everyone within 1.5 tiles becomes wet and takes 40 damage. | Something that shoves |
 | Forge and Song | **A Crack in the Beat** | The first hit by another weapon on someone who has just been stunned does 50% more damage, once for each stun. | Something that staggers |
 | Song and Graves | **Sung Loose** | A wave uses up one layer of a curse and does 40% more damage to that enemy, once for each use of the wave. | A wave and a curse |
-| Graves and Hive | **A Coal Goes Out** | The first enemy in each use of a weapon who dies burning and not cursed sends out a pulse of 35% damage, 2 tiles wide. | Something that burns |
+| Graves and Hive | **A Coal Goes Out** | The first enemy in each use of a weapon who dies burning and not cursed sends out a pulse of 35% damage that reaches 2 tiles. | Something that burns |
 | Hive and Storm | **Any Wound Will Do** | 10% more damage against whoever bleeds, burns or is poisoned. One wound counts as much as three. | Something that bleeds, burns or poisons |
 | Storm and River | **Dry Shot** | A shot or throw that hits someone wet and not marked hits as if he were marked, 50% harder, and dries him. Once every 4 s for each enemy. | A shot and water |
 

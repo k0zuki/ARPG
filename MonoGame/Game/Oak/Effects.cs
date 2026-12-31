@@ -110,8 +110,8 @@ public sealed partial class CrossingGame
         Sign(10 + Math.Clamp(e.Charges, 1, 3), e.Charges > 0);
         Sign(Row("marked"), e.Mark > s.Tick); Sign(Row("cursed"), e.Curse > s.Tick); Sign(Row("iron"), e.Impale > 0);
         Sign(Row("burning"), e.Burn > s.Tick); Sign(Row("poisoned"), e.Poison.Count > 0); Sign(Row("bleeding"), e.Bleed > s.Tick);
-        Sign(Row("shocked"), e.Shock > s.Tick); Sign(Row("confused"), e.Confuse > s.Tick); Sign(Row("slowed"), e.Slow > s.Tick);
-        Sign(Row("bare"), e.Armour == 0 && e.D.Armour > 0); Sign(Row("wet"), e.Wet > s.Tick);
+        Sign(Row("shocked"), e.Shock > s.Tick); Sign(Row("confused"), e.Confuse > s.Tick); Sign(Row("slowed"), e.Slow > s.Tick || e.Hobbled > s.Tick);
+        Sign(Row("bare"), (e.Armour == 0 || e.Bared > s.Tick) && e.D.Armour > 0); Sign(Row("wet"), e.Wet > s.Tick);
     }
 
     // How strongly each fire and puddle shows. It gives way to a warning gently, because a large fire must not flicker.
@@ -138,8 +138,10 @@ public sealed partial class CrossingGame
             var at = Feet(a.P); int age = s.Tick - a.Start; float r = a.Radius * 32;
             float fade = Math.Clamp(Math.Min(age / 8f, (a.Until - s.Tick) / 16f), 0, 1) * Calm(a, Quiet(a.P, a.Radius, a.C is { Slot.Joined: true } ? .5f : .3f));
             if (Soil(s, a, at, fade)) continue;
-            if (Drawn(a.Kind)) Cycle(a.Kind, at, s.Tick + (int)(a.P.X * 7), z: r / (a.Kind == "coals" ? 64 : 96), alpha: fade);
-            else { ArtFx(a.Kind, at, age / (float)(a.Until - a.Start), 0, 2 * a.Radius / 3, .86f); Ring(at, r, (a.Kind == "wet" ? Ice : Gold) * .44f, 1, 42, width: 2); }
+            // What a burning man leaves is a small patch of the same coals.
+            string floor = a.Kind == "sparks" ? "coals" : a.Kind;
+            if (Drawn(floor)) Cycle(floor, at, s.Tick + (int)(a.P.X * 7), z: r / (floor == "coals" ? 64 : 96), alpha: fade);
+            else { ArtFx(floor, at, age / (float)(a.Until - a.Start), 0, 2 * a.Radius / 3, .86f); Ring(at, r, (a.Kind == "wet" ? Ice : Gold) * .44f, 1, 42, width: 2); }
         }
         Growth(s);
         foreach (var w in s.Waves)

@@ -108,6 +108,13 @@ static class EvolutionChecks
         var quick = Stage("cuckoo", levies); int heard = 0, last = -999, least = 999; Go(quick, 900, default, () => { quick.Slots[0].Due -= 3; foreach (var w in quick.Works.Where(w => w.Kind == "cuckoo" && w.Since == quick.Tick && w.Number > 0)) { heard++; least = Math.Min(least, w.Since - last); last = w.Since; } }); Check(heard > 5 && least >= 88, $"{heard} calls, {least} ticks apart"); Check(notches >= 2 && bird.Mobs.Any(e => e.Hp < Whole && e.Curse > bird.Tick), $"cuckoo {notches} notches");
         // The wolf: bites on his own and calls the pack.
         var wolf = Stage("wolf", levies); bool pack = false; Go(wolf, 700, default, () => pack |= wolf.Works.Any(w => w.Kind == "grey")); Check(pack && wolf.Mobs.Any(e => e.Hp < Whole), "wolf");
+        // Neither he nor the pack is ever inside something solid, and he still bites there.
+        int bites = 0; for (int s = 0; s < 12; s++)
+        {
+            var wood = Stage("wolf", levies); wood.P = wood.Nav.Reachable(Pos(s % 7) + Dir(s) * 5); foreach (var e in wood.Mobs) e.P = wood.Nav.Reachable(wood.P + Dir(s * 1.3f + e.Id) * 5);
+            Go(wood, 640, default, () => { foreach (var w in wood.Works.Where(w => w.Kind is "wolf" or "grey")) Check(Terrain.Free(w.P, .3f), $"{w.Kind} inside something solid at {w.P}"); }); if (wood.Slots[0].Count > 0) bites++;
+        }
+        Check(bites == 12, $"the wolf bites at {bites} of 12 places");
         // The palisade: moves whom it catches, and stakes stay at trees.
         var row = Stage("palisade", levies); float far = 0; Go(row, 200, default, () => far = Math.Max(far, row.Mobs.Max(e => Dist(e.P, row.P)))); Check(far > 8, $"pushed to {far:0.0}");
         bool impaled = false; for (int s = 0; s < 12 && !impaled; s++) { var wall = Stage("palisade", levies); wall.P = wall.Nav.Reachable(Pos(s % 7) + Dir(s) * 5); foreach (var e in wall.Mobs) e.P = wall.Nav.Reachable(wall.P + Dir(s * 1.3f) * 3); Go(wall, 420, default, () => impaled |= wall.Works.Any(w => w.Kind == "stake")); } Check(impaled, "nobody was impaled");

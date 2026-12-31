@@ -16,7 +16,7 @@ public sealed partial class CrossingGame
     // Bar and Intent: heights over the feet. Crown, Mouth and Fallen: where the head is, standing and in each cell of the .hurt sheet.
     record Spot(int Bar, int Intent, int[]? Crown = null, int[]? Mouth = null, int[][]? Fallen = null);
     record SignalCell(int[] Tile, int[] Anchor);
-    // Air: how much of the night and the weather each kind of thing takes on, from 0 to 1. The ground takes all of it. Warnings and effects are missing here: they stay bright.
+    // Air: how much of the night and the weather each kind of thing takes on, from 0 to 1. The ground takes all of it. Warnings, flames and ordinary weapon effects are missing here: they stay bright. Joined, water and embers belong to the joined weapons.
     // Turn: from how many degrees above or below the horizontal the hero strikes on the diagonal, and from how many straight up or down.
     record FigureBook(float Stride, int[] Idle, Beat Still, Beat Moving, float[] Turn, Dictionary<string, float> Air, Dictionary<string, Swing> Actions, Dictionary<string, Spot> Foes, Dictionary<string, SignalCell> Signals, Dictionary<string, Strip> Effects);
     FigureBook figures = null!;
@@ -248,12 +248,12 @@ public sealed partial class CrossingGame
     {
         // The dead and the boxes lie among the living, each at its own depth.
         bool Near(Vec at) => Feet(at) is { X: > -120 and < 1400, Y: > -40 and < 860 };
-        var all = visible.Select(e => (Y: e.P.Y, At: e.P, Draw: (Action)(() => Foe(s, e))))
-            .Concat(s.Dead.Where(d => s.Tick - d.Tick < 60 && Near(d.P)).Select(d => (Y: d.P.Y, At: d.P, Draw: (Action)(() => Body(s, d))))
-            .Concat(s.Caches.Where(c => Near(c.P)).Select(c => (Y: c.P.Y, At: c.P, Draw: (Action)(() => Chest(s, c)))))
+        var all = visible.Select(e => (Y: e.P.Y, At: e.P, Room: Body(e.P * 32), Draw: (Action)(() => Foe(s, e))))
+            .Concat(s.Dead.Where(d => s.Tick - d.Tick < 60 && Near(d.P)).Select(d => (Y: d.P.Y, At: d.P, Room: Body(d.P * 32), Draw: (Action)(() => Body(s, d))))
+            .Concat(s.Caches.Where(c => Near(c.P)).Select(c => (Y: c.P.Y, At: c.P, Room: Body(c.P * 32), Draw: (Action)(() => Chest(s, c)))))
             .Concat(Standing(s).Where(v => Feet(v.At) is { X: > -220 and < 1500, Y: > -120 and < 960 }))).OrderBy(v => v.Y).ToArray();
         int next = 0; List<Prop> front = [];
-        foreach (var p in nearby.Where(p => p.Box.Height >= 64 && all.Any(v => Before(p, v.At * 32))).OrderBy(p => p.Foot))
+        foreach (var p in nearby.Where(p => p.Box.Height >= 64 && all.Any(v => v.At.Y * 32 < p.Foot && p.Box.Intersects(v.Room))).OrderBy(p => p.Foot))
         {
             if (next < all.Length && all[next].Y * 32 < p.Foot)
             {

@@ -104,7 +104,7 @@ public sealed partial class Run
             if (N("38") && tags.Contains("minion")) tags.Add("projectile");
             if (N("48") && tags.Contains("minion")) tags.Add("impact");
             if (N("14") && tags.Contains("impact")) f.Add("aftershock");
-            if (N("18") && tags.Contains("melee")) f.Add("fragment");
+            if (N("18") && tags.Contains("melee") || boons.Contains("fan") && tags.Contains("impact")) f.Add("fragment");
             if (f.Contains("physical") && (s.Has("bolt") || s.Has("frost")))
             {
                 f.Remove("physical"); f.Add(s.Has("bolt") ? "lightning" : "cold");
@@ -192,7 +192,7 @@ public sealed partial class Run
     public int RollCost => Shuffled && Redraws == 0 ? T.RedrawPrice << redraws : 0;
     public void Reroll()
     {
-        if (Mode != State.Draft || Arming || Trading || Joining || Amber < RollCost) return;
+        if (Mode != State.Draft || Arming || Trading || Joining || Hailing || Amber < RollCost) return;
         Amber -= RollCost;
         if (Shuffled && Redraws > 0) Redraws--; else if (Shuffled) redraws++;
         Shuffled = true; Deal(true);
@@ -245,15 +245,17 @@ public sealed partial class Run
     public int Wanting => Math.Max(0, 4 - Slots.Count) + Slots.Sum(s => B.Weapons.Top - s.Level) + (CanPart || Ripe.Length > 0 ? 1 : 0);
     // What a marshal leaves is chosen when it is picked up: a weapon the hero does not hold, or a level for one that he does.
     // Seen: the cards of a choice that is drawn again.
-    void Arm(HashSet<string>? seen = null)
+    // Call: the call that he answers.
+    void Arm(HashSet<string>? seen = null, Step? call = null)
     {
-        Mode = State.Draft; Options.Clear();
+        Mode = State.Draft; Options.Clear(); if (seen == null) calling = call;
         var pool = B.Skills.Where(a => Slots.All(s => s.Id != a.Id)).ToArray();
         loot.Shuffle(pool);
         var lower = Enumerable.Range(0, Slots.Count).Where(i => !Slots[i].Full).ToArray();
         loot.Shuffle(lower);
         if (seen != null) { pool = [.. pool.OrderBy(a => seen.Contains("weapon:" + a.Id))]; lower = [.. lower.OrderBy(i => seen.Contains("level:" + Slots[i].Id))]; }
         else pool = [.. pool.OrderBy(a => !Promised(a.Id))];
+        pool = Answered(pool);
         // Two weapons at their last level that belong together: what they become takes the place of an ordinary card. Whoever leaves it sees it again at the next find.
         foreach (var e in Ripe.Take(2)) Options.Add(new("join", e.Id, 0, e.Art.Name, e.Art.Effect, e.Does, Moves(e)));
         int room = T.WeaponChoices - Options.Count, levels = Math.Min(lower.Length, Slots.Count >= 4 ? room : Slots.Count >= B.Weapons.MixFrom ? 1 : 0);
@@ -263,6 +265,7 @@ public sealed partial class Run
         foreach (int i in lower.Take(part != null ? Math.Min(levels, T.WeaponChoices - 1) : levels)) Options.Add(Higher(i));
         if (part != null) Options.Add(part);
         if (Options.All(o => o.Kind is "join" or "part")) Options.Add(new("later", "", 0, "Not now", "All weapons stay as they are.", ""));
+        Answer();
     }
     Option Higher(int i)
     {
@@ -270,7 +273,8 @@ public sealed partial class Run
         string gain = rung.Peak && now.Peak != null ? now.Peak.Text : rung.Speed > 0 ? $"{rung.Speed}% faster." : $"{rung.Power}% more damage.";
         string numbers = next.Raw != now.Raw ? $"{now.Raw} damage becomes {next.Raw}."
             : next.Period != now.Period ? FormattableString.Invariant($"Every {now.Period:0.##} s becomes every {next.Period:0.##} s.") : "";
-        return new("level", s.Id, i, now.Name, gain, (numbers + (s.Level + 1 == B.Weapons.Top ? " Its highest level." : "")).Trim());
+        var twin = Twin(s);
+        return new("level", s.Id, i, now.Name, gain + (twin == null ? "" : $" One for Each: {twin.Skill.Name} gains a level too."), (numbers + (s.Level + 1 == B.Weapons.Top ? " Its highest level." : "")).Trim(), Old: twin?.Id ?? "");
     }
     public void Choose(int i)
     {
@@ -288,7 +292,7 @@ public sealed partial class Run
         if (b.Kind == "level")
         {
             var s = Slots[b.Slot]; s.Rise();
-            History.Add($"{b.Name}  level {s.Level}"); Notify($"{b.Name}   /   Level {s.Level}");
+            History.Add($"{b.Name}  level {s.Level}"); Notify($"{b.Name}   /   Level {s.Level}"); Double(b);
             Options.Clear(); Mode = State.Fight; return;
         }
         if (Trading) { Trade(b); return; }
@@ -302,7 +306,7 @@ public sealed partial class Run
     void LevelUp()
     {
         if (Mode != State.Fight || Xp < Need) return;
-        Xp -= Need; Level++; Heal(R.LevelHeal); if (Level == 2) FirstChoice = Tick;
+        Xp -= Need; Level++; Rivet(); Heal(R.LevelHeal); if (Level == 2) FirstChoice = Tick;
         Cue("level-up"); Deal();
     }
 }

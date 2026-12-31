@@ -34,6 +34,15 @@ Newest first. What was done, how it was checked, what is still open.
 - **Checked:** only a preview of 40 seconds, made with the same numbers on a screenshot.
 - **Not compiled and not run in the game.** Open: does a strong ray disturb in a fight.
 
+## 2026-12-31 · Claude · One click in the tree and the smithy
+
+- **The smithy:** pointing at a line shows it, one click trains it (145). Before, a click only showed the line, and a second one on the button bought it. Pages, the ordered weapon and taking the amber back could be clicked already.
+- **The tree:** one click already learned a step or gave it back, but the texts only spoke of Enter. They now say *Click or Enter*. Small steps are easier to hit.
+- **A mistake found by reading the code:** on the way from a step to the panel the pointer crossed other steps, and the panel changed to them. So what a road step gives could hardly be chosen with the mouse. Now the step or line that was clicked, or rested on for a quarter of a second, comes back when the pointer reaches the panel.
+- For a third of a second after either page opens, a click learns and trains nothing. It may be the second half of a double click in the menu.
+- The page of the patrons keeps its second click, because the first one shows what the bargain costs.
+- **Not compiled and not run.** New input checks for all of this are written.
+
 ## 2026-12-31 · Claude · Playtest 09
 
 - **In it:** the corrected playtest 08 (119 to 129), the twelve joined weapons (130, 132 to 135), the forest watchers (131), the ferry pole, the omen stick and the last six icons. Firelight and linen are always on, without a switch (136).

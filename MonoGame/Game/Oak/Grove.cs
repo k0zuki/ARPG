@@ -18,6 +18,13 @@ public sealed partial class CrossingGame
     static readonly Rectangle ToSmithy = new(850, 16, 184, 40), LeaveGrove = new(1044, 16, 184, 40);
     // The radius of a step for the mouse, the same as in Tools/grove.py.
     static int StepSize(Step n) => n.Kind switch { "Small" => 7, "Road" => 8, "Dash" or "Named" => 15, "Crossing" => 19, _ => 17 };
+    // What the pointer rests on, for how long, and what stays shown when it goes over to the panel. Steps and lines that it only crosses on the way there do not count.
+    string resting = "", kept = ""; int rested, seen = -1000, opened;
+    const int Lingers = 15, Settles = 20;
+    void Linger(string id, bool click) { if (id != resting) { resting = id; rested = 0; } if (click || ++rested >= Lingers) kept = id; }
+    bool Moved() { bool moved = pointerX != hoverX || pointerY != hoverY; hoverX = pointerX; hoverY = pointerY; return moved; }
+    // For a moment after the grove or the smithy opens, a click changes nothing. It may be the second half of a double click on the page before.
+    bool Settled() { if (clock - seen > 1) opened = clock; seen = clock; return clock - opened >= Settles; }
     // A panel with a second line inside and cut corners.
     void Carved(Rectangle r)
     {
@@ -118,9 +125,9 @@ public sealed partial class CrossingGame
         if (n.Rival != null) y = Wrap("One or the other: " + Grove.Steps[n.Rival].Name, 874, y + 2, 330, 0, Paper, 17);
         if (!Grove.Open(n, merit)) Wrap("Opens for good: " + n.Deed!.Text, 874, y + 2, 330, 0, Warn, 17);
         if (n.Soon) Text("Not in the game yet. It does nothing for now.", 874, 394, 0, Warn);
-        string hint = n.Kind == "Gate" ? step == memory.Gate ? "Your road begins here" : list.Count == 0 ? "Enter to begin here" : "Clear the tree to begin here" :
-            list.Contains(step) ? Grove.Connected(memory.Gate, [.. list.Where(k => k != step)]) ? "Enter to give it back" : "Other steps hang on this one" :
-            against != "" ? against : road.Count == 1 ? "Enter to learn" : $"Enter to learn {road.Count} steps";
+        string hint = n.Kind == "Gate" ? step == memory.Gate ? "Your road begins here" : list.Count == 0 ? "Click or Enter to begin here" : "Clear the tree to begin here" :
+            list.Contains(step) ? Grove.Connected(memory.Gate, [.. list.Where(k => k != step)]) ? "Click or Enter to give it back" : "Other steps hang on this one" :
+            against != "" ? against : road.Count == 1 ? "Click or Enter to learn" : $"Click or Enter to learn {road.Count} steps";
         Text(hint, 874, 418, 1, Gold);
         var spec = memory.Spec[pick] < 0 ? null : People[Chosen.Id].Masteries[memory.Spec[pick]];
         var god = Plan.Blessings[memory.Patron];
@@ -130,7 +137,7 @@ public sealed partial class CrossingGame
         Label("G    Patron    /    " + god.Name, 868, 580, Gold);
         Wrap(points > 0 ? spec?.Effect ?? "Cycle this hero’s three masteries. Each comes at a cost." : "Earn a first point for the grove to unlock masteries.", 868, 506, 345, 0, Paper, 17);
         Wrap(god.Effect, 868, 601, 345, 0, Paper, 17);
-        Hints(1228, 700, 2, ("Arrows or mouse   Inspect", Keys.None), ("Enter   Learn or give back", Keys.Enter), (clearing ? "X   Again to clear" : "X   Clear", Keys.X));
+        Hints(1228, 700, 2, ("Click or Enter   Learn or give back", Keys.None), (clearing ? "X   Again to clear" : "X   Clear", Keys.X));
     }
     // The same web in plain lines, if the pictures of the grove are missing.
     void PlainWeb(HashSet<string> list, List<string> road, Merits merit, Func<string, Color> Tint)

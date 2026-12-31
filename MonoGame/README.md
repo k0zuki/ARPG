@@ -22,8 +22,8 @@ Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself 
 | Heroes | Left / right, 1–9 or 0, mouse | Pick among ten heroes. Enter or Space starts. Escape returns to the title page. |
 | Heroes | G, H | G opens the patrons: arrows, 1–5 or a click show one, Enter, the button or a second click on the card makes the bargain. H looks through the three masteries of this hero after the first earned point. |
 | Heroes | Tab, mouse | Switch between the 15-minute fight at the Split Oak, the 16-minute road and the 4-minute fight. |
-| Heroes | E | Open the skill smithy. |
-| Heroes | T | Open the sacred grove. Point with the mouse or arrows. Click or Enter learns the whole road to a step, or gives a learned step back. In an empty tree, choose one of six gates to begin at. 1–3 choose what a road step gives. X twice clears the tree. H changes mastery after the first earned point. G opens the patron screen. Browse with arrows and press Enter to select. |
+| Heroes | E | Open the skill smithy. Pointing at a line shows it, one click or Enter trains it. Left / right or a click changes the page. X twice takes all the amber back. |
+| Heroes | T | Open the sacred grove. Pointing at a step shows it, with the mouse or arrows. One click or Enter learns the whole road to it, or gives a learned step back. The step you rested on or clicked stays shown when the pointer goes over to the panel. In an empty tree, choose one of six gates to begin at. 1–3 choose what a road step gives. X twice clears the tree. H changes mastery after the first earned point. G opens the patron screen. Browse with arrows and press Enter to select. |
 | Heroes | J | Study the four factions. Up / down changes faction. Left / right changes rank. Tab opens the arsenal. |
 | Arsenal | Left / right, up / down | Compare skills and supports. The hint says whether a support fits the skill, fits with help from another support or weapon, or does not fit. Talents are not counted. |
 | Combat | WASD or arrows | Move. Skills aim and fire automatically. Spear Thrust follows movement when a target is in that lane, then falls back to a nearby foe. |

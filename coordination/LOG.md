@@ -4,8 +4,8 @@ Newest first. What was done, how it was checked, what is still open.
 
 ## 2026-12-31 · Claude · Own sounds for four joined weapons
 
-- **In the game's files (146, 147):** the Mead Barrel bursts with a gush of mead, Morė's fire roars for three seconds and no longer starts in silence, the Iron Wolf howls, and the Cuckoo says a whole "cuck-oo". They replace the breaking jar, the shout from the cursed box and the bell of the omen.
-- The files come from `Tools/recordings.py`. Barrel, fire and howl match what the director heard on the listening page. The cuckoo is the same bird, but the call is whole, with its natural pause.
+- **In the game's files (147):** the Mead Barrel bursts with a gush of mead, Morė's fire roars for three seconds and no longer starts in silence, the Iron Wolf howls, and the Cuckoo says a whole "cuck-oo". They replace the breaking jar, the shout from the cursed box and the bell of the omen.
+- The files come from `Tools/recordings.py`. Barrel, fire and howl match what the director heard on the listening page. The cuckoo is the same bird, but the call is whole, with its natural pause. How often she calls belongs to decision 146.
 - **Not checked:** not compiled, not run, not heard in a fight.
 - **Open:** sounds for the Plough, the Net, the Ferry and the Wheel wait for the director's picks.
 

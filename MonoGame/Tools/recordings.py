@@ -7,7 +7,7 @@ It uses the echo and the loudness measure of Tools/sounds.py.
 Writes Game/Assets/Recordings/<id>-<take>.wav and recordings.json there, in the form of Sounds/sounds.json.
 For wind, rain and embers, "volume" multiplies the loudness that the game asks for, so it may be above 1.
 Every sound plays as loud as the older one it replaces, unless SOFTER says otherwise. The director picked them all by ear on
-29 and 31 December 2026 (decisions 117, 121 and 146). The authors and licences are in THIRD-PARTY.txt and must stay there.
+29 and 31 December 2026 (decisions 117, 121 and 147). The authors and licences are in THIRD-PARTY.txt and must stay there.
 """
 import json
 import subprocess

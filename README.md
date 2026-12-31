@@ -4,7 +4,7 @@
 Made by a director, Claude (code) and ChatGPT (art)</p>
 
 <p align="center"><img src="art/showcase/title.png" alt="The title page: the ferryman and a drenched knight with a duck on his helmet, a burning hillfort behind them" width="100%"></p>
-<p align="center"><img src="art/showcase/split-oak-night.png" alt="A night fight at the Split Oak: Aitvaras, a fiery serpent, shoots away from Herkus the Smith" width="49%"> <img src="art/showcase/sacred-grove.png" alt="The sacred grove, a round tree of 150 steps with six regions" width="49%"></p>
+<p align="center"><img src="art/showcase/split-oak-night.png" alt="A night fight at the Split Oak: Aitvaras, a fiery serpent, burns soldiers around Herkus the Smith" width="49%"> <img src="art/showcase/sacred-grove.png" alt="The sacred grove, a round tree of 150 steps with six regions" width="49%"></p>
 <p align="center"><sub>Pictures from playtest 09. Art, balance and title are not final.</sub></p>
 
 <p align="center">

@@ -114,6 +114,7 @@ public sealed partial class CrossingGame
     {
         Box(0, 0, 1280, 720, Ink * .84f);
         Label($"Level {s.Level}    /    {s.Hp} health    /    {s.Kills} slain", 640, 106, Gold, 1);
+        if (s.Hailing) { CallPage(s); return; }
         Text(s.Trading ? "The ferryman holds out his hand" : s.Joining ? "One support has no place" : s.Offering ? "Two weapons can become one" : s.Arming ? s.Options[0].Kind == "level" ? "Improve a weapon" : s.Options[^1].Kind == "level" ? "A new weapon, or a better one" : "Choose a weapon" : "Choose a gift", 640, 159, 4, Paper, 1);
         for (int j = 0; j < s.Options.Count; j++)
         {
@@ -123,7 +124,7 @@ public sealed partial class CrossingGame
             Label((j + 1) + "    /    " + (o.Kind == "weapon" ? $"Weapon {s.Slots.Count + 1} of 4" : o.Kind == "level" ? $"Your weapon   /   Level {s.Slots[o.Slot].Level + 1} of {B.Weapons.Top}" : o.Kind == "swap" ? "For " + s.Slots[o.Slot].Skill.Name : o.Kind == "keep" ? "Stay on this bank" : o.Kind == "later" ? "Wait" : o.Kind == "part" ? "In place of " + Arts[o.Old].Name : o.Kind == "exchange" ? "For " + s.Slots[o.Slot].Skill.Name : o.Kind == "link" ? "For " + s.Slots[o.Slot].Skill.Name : o.Kind == "rise" ? $"Level {s.Slots[o.Slot].Rank(o.Id) + 1} of {Links[o.Id].Top}" : o.Kind == "trait" ? "For the hero   /   " + Rank(s, o.Id) : "Provision"), x, r.Y + 32, Gold);
             if (o.Kind is "link" or "rise" or "weapon" or "level" or "swap" or "part" or "exchange") TileIcon(o.Id, x, r.Y + 58, 53);
             else { Diamond(new(x + 26, r.Y + 83), 23, Gold, 2); Diamond(new(x + 26, r.Y + 83), 17, Bronze); if (o.Kind is not ("keep" or "later")) Text("+", x + 26, r.Y + 83, 3, o.Id == "life" ? Warn : Green, 1); }
-            if (o.Kind is "link" or "rise" or "swap" or "exchange") TileIcon(s.Slots[o.Slot].Id, r.Right - 45, r.Y + 14, 32); else if (o.Kind == "part") TileIcon(o.Old, r.Right - 45, r.Y + 14, 32);
+            if (o.Kind is "link" or "rise" or "swap" or "exchange") TileIcon(s.Slots[o.Slot].Id, r.Right - 45, r.Y + 14, 32); else if (o.Kind == "part" || o.Kind == "level" && o.Old != "") TileIcon(o.Old, r.Right - 45, r.Y + 14, 32);
             if (o.Kind == "exchange") Text("Instead of  " + Links[o.Old].Name, x + 67, r.Y + 111, 0, Warn);
             if (o.Kind == "swap") Text("He takes  " + Links[o.Old].Name, x + 67, r.Y + 111, 0, Warn);
             Text(o.Name, x + 67, r.Y + 83, Width(o.Name, 3) > 240 ? 2 : 3, Paper);

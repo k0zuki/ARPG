@@ -323,6 +323,7 @@ public sealed partial class Run
             if (e.Poison.Count >= 5) slow += .4f;
             if (N("26") && e.Wet > Tick) slow += .15f;
             if (N("36") && e.Shock > Tick) slow += .1f;
+            if (e.Hobbled > Tick) slow += (float)Best("hobble") / 100;
             float speed = Pace(e) * (d > 13 ? 1.12f : 1) * (e.Role == "spear" && d is > 4 and < 7 ? 1.24f : 1) * (1 - Math.Min(.6f, slow)) * (e.Order > Tick ? 1.32f : 1) * (e.Standard > Tick ? Ways.BannerPace : 1) * (Looking(e) ? T.Fear.Pace : 1);
             var prior = e.P; var motion = to + repel;
             e.P = Terrain.Slide(e.P, motion / Math.Max(1, motion.Length()) * speed / 30, .35f);
@@ -414,7 +415,7 @@ public sealed partial class Run
         Dist(p, e.P) <= Reach(e.Role) && Vector2.Dot(Unit(p - e.P), e.Face) >= MathF.Cos(Arc(e.Role)) && (e.Role != "vele" || Dist(p, e.P) > .75f);
     void Release(Soldier e)
     {
-        if (e.Charging) { e.Charging = false; e.Rush = Tick + Round(Ways.ChargeTo / Ways.ChargePace * 60); return; }
+        if (e.Charging) { e.Charging = false; e.Began = Tick; e.Rush = Tick + Round(Ways.ChargeTo / Ways.ChargePace * 60); return; }
         e.Released = Tick;
         var a = e.D.Attack; string k = e.Role;
         if (e.Confuse > Tick)

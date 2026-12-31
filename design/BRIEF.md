@@ -24,6 +24,10 @@ On the title page, **click the duck on the knight's helmet**. [This page](../art
 
 All numbers are Claude's guesses. Each wheel hits less hard than before, because the next one comes sooner. Together they do a little more than in playtest 09.
 
+## Ready for the next build
+
+**All 150 steps of the tree** have their effect in the code now (160). In playtest 10 the last 52 still do nothing. They are not compiled yet: that comes with the next build, once you say yes. After that the long fight should be measured once, because the hero may have become too strong.
+
 ## Questions for you
 
 **The new weapons:** does each one feel worth two weapons at level 5? Is any of them far too strong or hard to see? Against a single commander Morė, the Palisade, the Mead Barrel, Aitvaras and the Cuckoo do less than their two old weapons. Does that bother you? *Claude's guesses:* only one joining in a run, and no levels for a joined weapon.

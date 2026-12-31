@@ -130,6 +130,9 @@ public sealed partial class Run
             case "part":
                 Traded = true; Settle([b.Old], b.Id); History.Add($"{Arts[b.Old].Name} for {b.Name}"); Notify($"{Arts[b.Old].Name} for {b.Name}"); break;
             case "later": break;
+            // Then the cards themselves open.
+            case "call": Arm(call: Grove.Steps[b.Id]); return true;
+            case "silent": Arm(); return true;
             default: return false;
         }
         Options.Clear(); Mode = State.Fight; return true;

@@ -17,6 +17,24 @@ Newest first. What was done, how it was checked, what is still open.
 - **The Black Ferry (150)** glides at 10 tiles a second instead of 20. Its creaking is longer (2.1 seconds instead of 1.8) and about two halftones deeper, from the same recordings, so that it lasts as long as the pass. Nobody has heard it in the game.
 - A rule check for the wolves at twelve places in the forest is written.
 - **Not compiled and not run.**
+## 2026-12-31 · Claude · The last 52 steps of the lasting tree
+
+- **Programmed (160):** every step that said *Not in the game yet*: 29 small steps, four named steps such as *A Choir of One*, five crossings, the keystones *On One Beat* and *Firm Footing*, the six calls and the six *One for Each*. The code is in `Core/Oak/Feats.cs` and `Core/Oak/Marshals.cs`, the numbers are in `tree.json`.
+- **The calls:** whoever has learned one sees a short page before the marshal's cards and may call for a kind of weapon, once in a run. One of the cards then is such a weapon. *Look without calling* keeps the call for later.
+- **One for Each:** after two hero levels with a fitting pair, the next level for one of the two counts for both. The card shows the second weapon.
+- **Two texts in the list are clearer now:** how far the pulse of *A Coal Goes Out* reaches (2 tiles), and how the embers of *What the Fire Leaves* work.
+- **Claude's guesses, all quick to change:**
+  - "30% shards" and "35% pulses" are 30 and 35 damage, as elsewhere in the game.
+  - *Iron Fan* needs a man without any armour, so first something has to break his plates.
+  - *Hard Landing* and *Sung Loose* work once per enemy and use of a weapon.
+  - *Within one tile* is measured to the edge of a body.
+  - With *On One Beat* all weapons wait for their average time. Whatever makes one weapon faster brings the beat closer by its share.
+  - *Quick Hands* and *Tailwind* do not call the Procession, the Cuckoo, the Wheel or a weapon that waits for an enemy.
+  - A call looks at the weapon itself, not at its supports.
+  - The second weapon of *One for Each* is the fitting one closest to its last level.
+  - *Splash* has no limit in a dense crowd.
+- **Checked:** only that every number has a rule that reads it, and the roads of the tree. **Not compiled, not run, not played.** A new rule check for the steps, the calls and the pairs, and two pictures, are written and have not run either.
+- **Danger:** the hero may become too strong. The long fight has to be measured after this, which needs the director's yes.
 
 ## 2026-12-31 · Claude · Playtest 10
 

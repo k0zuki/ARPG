@@ -1,5 +1,5 @@
 # T-006 · All 150 steps of the lasting tree
-STATUS: APPROVED on 29 December 2026 (109). Parts 1 and 2 are programmed and checked. Nobody has played them. See the [order of work](T-006/order.md)
+STATUS: APPROVED on 29 December 2026 (109). Parts 1 and 2 are in the game. Part 3, the last 52 steps, is programmed (160) but not compiled. See the [order of work](T-006/order.md)
 
 The director said yes to three things on 29 December 2026: the shape that ChatGPT drew, lasting experience as payment, and a dash that grows (104 to 106). This is the full list that has to exist before anything is programmed. **[Try it on the map](T-006/tree.html):** download the page, open it and plan a build.
 

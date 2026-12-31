@@ -46,7 +46,7 @@ public sealed partial class Run
         "cuckoo" => Out("cuckoo").FirstOrDefault()?.Way ?? 0,
         // The next wheel comes when this one has burned down.
         "wheel" when Rolling is { } w => w.Phase == 1 ? 1 - (w.Until - Tick) / (float)Math.Max(1, w.Until - w.Since) : 0,
-        _ => 1 - (s.Due - Tick) / (float)Frames(Interval(s))
+        _ => 1 - (s.Due - Tick) / (float)(Beating ? rhythm : Frames(Interval(s)))
     };
 
     void UseJoined(Slot s)
@@ -332,7 +332,7 @@ public sealed partial class Run
             // Something solid stands behind him.
             w.Held.Remove(e); int hold = Frames(s.Part("hold"));
             Works.Add(new("stake", e.P, w.Dir, Tick, Tick + hold, c) { Prey = e }); Show("shatter", e.P); Cue("wall-crash");
-            Damage(e, s.Part("pin") * c.Power, c.Has("bolt") ? "lightning" : c.Has("frost") ? "cold" : "physical", c); if (e.Alive) Pin(e, hold);
+            Damage(e, s.Part("pin") * c.Power, c.Has("bolt") ? "lightning" : c.Has("frost") ? "cold" : "physical", c); if (e.Alive) Pin(e, hold); Crush(e, c);
         }
         if (w.Way < s.Skill.Reach + (c.Has("ram") ? (float)c.Of("ram") : 0) + Thrust && Terrain.Free(w.P + w.Dir * .5f, .2f)) return;
         foreach (var e in w.Held) Force(e, (int)s.Part("spill"));

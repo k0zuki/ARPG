@@ -11,6 +11,7 @@ public sealed partial class CrossingGame
     int hand;
     (char Key, string Caption, bool Hot)[] Tools(Run s)
     {
+        if (s.Hailing) return [];
         if (s.Arming) return s.CanWord ? [('R', $"      R    WORD WITH HIM   /   {s.Words}", false)] : [];
         List<(char, string, bool)> list = [('R', s.RollCost > 0 ? $"R    {s.RollCost} AMBER    /    {s.Amber} HELD" : s.Shuffled ? $"R    REDRAW   /   {s.Redraws} FREE" : "R    REDRAW   /   FREE", false)];
         if (s.Burns > 0) list.Add(('X', hand == 1 ? "CLICK A CARD" : $"X    THROW AWAY   /   {s.Burns}", hand == 1));
@@ -33,10 +34,24 @@ public sealed partial class CrossingGame
             else if (s.Saved == o) Label("You set this aside", r.Center.X, r.Y - 10, Green, 1);
         }
     }
+    // The marshal's find before it is opened, for a hero who knows a call (Core/Oak/Marshals.cs). One line for each call, and the last one opens it without.
+    void CallPage(Run s)
+    {
+        Text("Call before you look?", 640, 159, 4, Paper, 1);
+        Text("Once in a run. The weapon you call for then lies among the cards.", 640, 199, 1, Sand, 1);
+        for (int j = 0; j < s.Options.Count; j++)
+        {
+            var o = s.Options[j]; var r = ChoiceCard(j); Panel(r, j == roll);
+            Label($"{j + 1}   /", r.X + 18, r.Center.Y, Gold);
+            if (o.Kind == "call") Symbol(o.Id, r.X + 70, r.Center.Y, Gold);
+            Text(o.Name, r.X + 98, r.Center.Y, 1, Paper); Text(o.Detail, r.Right - 18, r.Center.Y, 0, Sand, 2);
+        }
+        Label($"1 – {s.Options.Count}    Choose    /    Arrows and Enter", 640, 666, Sand, 1);
+    }
     // True if the choice itself has nothing more to do in this step.
     bool ChoiceInput(Run s, Func<Keys, bool> tap, Func<Buttons, bool> press, Func<Rectangle, bool> at, bool back)
     {
-        if (s.Trading || s.Joining) return false;
+        if (s.Trading || s.Joining || s.Hailing) return false;
         if (back && hand > 0) { hand = 0; return true; }
         var tools = Tools(s);
         for (int j = 0; j < tools.Length; j++)

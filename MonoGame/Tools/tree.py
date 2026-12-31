@@ -22,7 +22,7 @@ WORDS = {'#wave': 'a singing or drumming weapon', '#melee': 'a close weapon', '#
 # Steps that only change a number. The rest is done by a rule in the code, under the number the step had in the old tree.
 STATS = {'river.current1': {'push': .5}, 'graves.shut': {'dash': 1, 'frail': 50}}
 # Steps that change a number under a condition. What each word means stands in Core/Oak/Steps.cs. Limits are seconds, tiles or percent, whatever the condition counts.
-def boon(gives, amount, when='', limit=0, range=0, count=0): return {k: v for k, v in dict(gives=gives, amount=amount, when=when, limit=limit, range=range, count=count).items() if v or k in ('gives', 'amount')}
+def boon(gives, amount, when='', limit=0, range=0, count=0, every=0): return {k: v for k, v in dict(gives=gives, amount=amount, when=when, limit=limit, range=range, count=count, every=every).items() if v or k in ('gives', 'amount')}
 BOONS = {
     'river.ford2': [boon('power', 6, 'wet')], 'river.current3': [boon('power', 15, 'strode', limit=6)], 'river.rain1': [boon('tiles', 1, 'water')],
     'forge.horn1': [boon('power', 6, 'crowded', range=3, count=3)], 'forge.horn2': [boon('power', 8, 'unhurt')], 'forge.horn3': [boon('speed', 6, 'still', limit=1)], 'forge.horn4': [boon('area', 6, 'healthy', limit=80)],
@@ -36,6 +36,23 @@ BOONS = {
     'storm.feather2': [boon('speed', 10, 'dashed', limit=2)], 'storm.feather3': [boon('flight', 15)], 'storm.lightning3': [boon('power', 6, 'fast', limit=1.5)],
     'storm.open': [boon('speed', 15, 'walking'), boon('reach', -20, 'walking')],
     'forge.dash': [boon('brisk', 20, limit=1)], 'song.dash': [boon('heels', 20, range=1.5)], 'graves.dash': [boon('lure', .6, range=4)], 'hive.dash': [boon('smoke', .5, range=4)], 'storm.dash': [boon('spark', .25)]}
+# Steps with an effect of their own (160). What each word does, and what its numbers mean there, stands in Core/Oak/Feats.cs. Every: seconds of rest between two uses.
+BOONS |= {
+    'river.current4': [boon('undertow', 50)], 'river.current': [boon('pressed', 2)], 'river.rain4': [boon('weight', 20)], 'river.ford1': [boon('shake', 1, range=1.5, every=4)],
+    'forge.breaker': [boon('fan', 30, count=3)], 'forge.anvil1': [boon('drive', 1)], 'forge.anvil2': [boon('plates', 10, count=3)], 'forge.anvil3': [boon('landing', 40)], 'forge.anvil4': [boon('scald', 1)],
+    'song.shut': [boon('power', 20), boon('beat', 1)], 'song.voice': [boon('lone', 1)],
+    'song.choir1': [boon('row', 15, range=1)], 'song.choir2': [boon('elbow', 1, range=2, count=3, every=4)], 'song.choir4': [boon('twice', 20, limit=2, every=4)],
+    'graves.eye1': [boon('look', 2)], 'graves.eye2': [boon('name', 6)], 'graves.eye4': [boon('hobble', 20, limit=50, range=2, count=1)], 'graves.moon1': [boon('pale', 4, range=2)], 'graves.moon4': [boon('shadow', 50, range=5)],
+    'graves.candle1': [boon('brace', 5, limit=1)], 'graves.candle4': [boon('hands', 1, limit=1, every=6)],
+    'hive.embers1': [boon('broad', 1, count=4)], 'hive.embers2': [boon('belly', 2, every=5)], 'hive.embers4': [boon('wood', 2, range=2)], 'hive.embers': [boon('leave', 1.5, limit=3, range=1)],
+    'hive.bees1': [boon('jelly', 1, range=3)], 'hive.bees4': [boon('hum', 2, limit=1, every=3)], 'hive.hearth1': [boon('banked', 50)], 'hive.hearth4': [boon('straw', 1, range=1, every=4)],
+    'storm.shut': [boon('footing', 50, limit=1, range=3), boon('firm', 15)], 'storm.arrow4': [boon('light', 1, range=2, every=3)], 'storm.feather1': [boon('tailwind', 1, every=4)], 'storm.feather4': [boon('beak', 10, limit=3)],
+    'storm.lightning1': [boon('static', 1, limit=8)], 'storm.lightning4': [boon('sky', 2, range=2)],
+    'river-forge': [boon('splash', 40, range=1.5)], 'forge-song': [boon('crack', 50)], 'song-graves': [boon('loose', 40)], 'graves-hive': [boon('coal', 35, range=2)], 'storm-river': [boon('dry', 50, every=4)]}
+# The calls: which kinds of weapon each can bring. One for Each: the two kinds, and how many levels must be gained with both. The same words as in NEED, but only the weapon itself counts.
+CALL = {'river.rain': ['wet', 'push'], 'forge.horn': ['#melee'], 'song.rhythm': ['#wave'], 'graves.moon': ['curse'], 'hive.bees': ['burn', '#minion'], 'storm.feather': ['#projectile']}
+PAIR = {'river.ford': [['push'], ['curse']], 'forge.anvil': [['#impact'], ['#zone']], 'song.choir': [['#wave'], ['#impact']], 'graves.candle': [['curse'], ['spirit']], 'hive.hearth': [['#minion'], ['#zone']], 'storm.lightning': [['#melee'], ['#sharp']]}
+BOONS |= {i: [boon('call', 1)] for i in CALL} | {i: [boon('rivets', 2)] for i in PAIR}
 # Steps that do what a step of the old tree did, under a new name.
 RULES = {'river.dash': '27'}
 DEED = {'song': 'night.vele', 'forge': 'teutonic.master', 'river': 'night.zaltys', 'storm': 'livonian.marshal', 'hive': 'night.kaukas', 'graves': 'night.wraith'}
@@ -65,6 +82,8 @@ for s in D['steps']:
     if i in NEEDS or s['need'] in NEED: n['needs'] = NEEDS.get(i) or NEED[s['need']]
     if i in STATS: n['stats'] = STATS[i]
     if i in BOONS: n['boons'] = BOONS[i]
+    if i in CALL: n['call'] = CALL[i]; n['asks'] = effect.split(' call for ')[1].split('. ')[0]
+    if i in PAIR: n['pair'] = PAIR[i]
     if i in RULES or s.get('old') and i not in STATS: n['rule'] = RULES.get(i) or s['old']
     if not n.keys() & {'stats', 'boons', 'rule'} and kind not in ('Gate', 'Road'): n['soon'] = True
     if kind == 'Keystone': n['rival'] = i.replace('.open', '.shut') if i.endswith('.open') else i.replace('.shut', '.open')
@@ -96,6 +115,8 @@ for n in nodes:
     for g in n.get('needs', []):
         assert g[0] in WORDS or g[0][0] in '=@', (n['id'], g)
         for e in g: assert sources(e), (n['id'], e)
+    for g in [n.get('call', []), *n.get('pair', [])]:
+        for e in g: assert any(e in f['facts'] or e[1:] in f['tags'] and e[0] == '#' for f in F), (n['id'], e)
 assert all(any(e['id'] == d for e in B['enemies']) for d in DEED.values())
 gaps = sorted((math.dist((a['x'], a['y']), (b['x'], b['y'])), a['id'], b['id']) for k, a in enumerate(nodes) for b in nodes[:k])
 works = [n for n in nodes if n['kind'] != 'Gate' and not n.get('soon')]

@@ -1,0 +1,225 @@
+{
+  "order": "T-002",
+  "part": "Palisade-03 · eight directions and two endings",
+  "status": "PROPOSED",
+  "base": "b4551f78eca59a96318cd7b5530264bc2c52cdfe",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "layout": "Straight-alpha RGBA PNG at native resolution. Nearest-neighbour sampling. One direction per row, clockwise from east. Frame and row numbers start at zero. Anchors are measured from the top left of each cell. Files are relative to this manifest.",
+  "dependsOn": "art/source/T-002/Seven-02/manifest.json",
+  "playback": "Choose one pre-drawn direction. Play rise once and loop rush at the same anchor. Rise frame 6 matches rush frame 0. Both endings open with that same pose. For contact during another flutter phase, start the ending on frame 1. Draw one sheet at a time. Use the existing Seven-02 icons.",
+  "outcomes": {
+    "open": "Play break once. All six stakes split and the last frame is empty. The pieces are decorative.",
+    "timber": "Play pin-break once. The leading outside point stays lodged while the crossbars, five other shafts and bindings separate. Hold the last frame until the pin ends. This sheet replaces both the Seven-02 release and its separate peg. Use the contact offsets below to line up the surviving tip."
+  },
+  "review": "Proposed art. The top panels stage all eight directions together for inspection. Each actual attack travels in one direction. The lower panels show different instants of the two endings. Gameplay and collision remain with Claude.",
+  "references": [
+    "art/source/T-002/Seven-02/palisade",
+    "art/screenshots/playtest-08/look-on.png",
+    "MonoGame/Game/Assets/Oak/Map/ground-r1-c2.png",
+    "MonoGame/Game/Assets/Oak/Map/abandoned-cart-west-wattle.png",
+    "MonoGame/Game/Assets/Oak/Effects/dust.png",
+    "MonoGame/Game/Assets/Oak/Figures",
+    "MonoGame/Game/Assets/Oak/Finds",
+    "MonoGame/Tools/Fonts",
+    "MonoGame/Game/Assets/Oak/Map/abandoned-cart-north-wattle.png"
+  ],
+  "items": [
+    {
+      "file": "rise.png",
+      "subject": "The Palisade",
+      "view": "Six stakes lift from the ground",
+      "size": [
+        1344,
+        1536
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        96
+      ],
+      "columns": 7,
+      "rows": 8,
+      "rowNames": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "framesPerRow": 7,
+      "fps": 30,
+      "loop": false,
+      "prompt": null,
+      "method": "Original pixel animation drawn in code from the Seven-02 birch stakes. Projected the shafts and lashings separately for each view. Reflected the left-facing counterparts and animated the falling debris in screen space.",
+      "notes": "Play once. Share the last frame with the start of rush.",
+      "sha256": "bc30c0929a40f9cd981107a14ba0b0553156f39689f3be32f4eab4b75a35b816"
+    },
+    {
+      "file": "rush.png",
+      "subject": "The Palisade",
+      "view": "Birch stakes with fluttering ties",
+      "size": [
+        2304,
+        1536
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        96
+      ],
+      "columns": 12,
+      "rows": 8,
+      "rowNames": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "framesPerRow": 12,
+      "fps": 18,
+      "loop": true,
+      "prompt": null,
+      "method": "Original pixel animation drawn in code from the Seven-02 birch stakes. Projected the shafts and lashings separately for each view. Reflected the left-facing counterparts and animated the falling debris in screen space.",
+      "notes": "Keep the same row for the full charge.",
+      "sha256": "f5963679ef3909948cd3deb16b957d4182eb2830ef760dfb2ef915e9c67cc832"
+    },
+    {
+      "file": "break.png",
+      "subject": "The Palisade",
+      "view": "Open ground · six stakes break",
+      "size": [
+        1728,
+        1536
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        96
+      ],
+      "columns": 9,
+      "rows": 8,
+      "rowNames": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "framesPerRow": 9,
+      "fps": 24,
+      "loop": false,
+      "prompt": null,
+      "method": "Original pixel animation drawn in code from the Seven-02 birch stakes. Projected the shafts and lashings separately for each view. Reflected the left-facing counterparts and animated the falling debris in screen space.",
+      "notes": "Stop at impact. Clear on the last frame.",
+      "sha256": "c83dec2cc28ab243805faabed0452f5a3ca843ef1632f263dc40e8d1daaea4dc"
+    },
+    {
+      "file": "pin-break.png",
+      "subject": "The Palisade",
+      "view": "Timber · five stakes break and one pins",
+      "size": [
+        1728,
+        1536
+      ],
+      "cell": [
+        192,
+        192
+      ],
+      "anchor": [
+        96,
+        96
+      ],
+      "columns": 9,
+      "rows": 8,
+      "rowNames": [
+        "E",
+        "SE",
+        "S",
+        "SW",
+        "W",
+        "NW",
+        "N",
+        "NE"
+      ],
+      "framesPerRow": 9,
+      "fps": 24,
+      "loop": false,
+      "prompt": null,
+      "method": "Original pixel animation drawn in code from the Seven-02 birch stakes. Projected the shafts and lashings separately for each view. Reflected the left-facing counterparts and animated the falling debris in screen space.",
+      "notes": "Stop at contact. Keep frame 8 while pinned. It contains the only surviving stake.",
+      "sha256": "7eb6d9c298116bf5adab0aeca729eebe6d9d919bc7f18bc764b2d553585eb57b"
+    }
+  ],
+  "media": [
+    {
+      "file": "preview.png",
+      "subject": "The Palisade",
+      "view": "Eight directions, open ground and timber at 1×",
+      "size": [
+        1280,
+        720
+      ],
+      "prompt": null,
+      "method": "Staged on the Skuodas ground with approximate lighting and a crop of the Playtest 08 look-on capture at night.",
+      "notes": "The open-ground panel below shows the split. The fence panel shows the hold.",
+      "sha256": "a773a926aa0299c86d396a829334b07e452ee02fbc0bb84dabf336aea048365e"
+    }
+  ],
+  "pinTipFromAnchor": {
+    "E": [
+      44,
+      -52
+    ],
+    "SE": [
+      62,
+      -3
+    ],
+    "S": [
+      43,
+      44
+    ],
+    "SW": [
+      -63,
+      -3
+    ],
+    "W": [
+      -45,
+      -52
+    ],
+    "NW": [
+      -1,
+      -64
+    ],
+    "N": [
+      -43,
+      -43
+    ],
+    "NE": [
+      0,
+      -64
+    ]
+  }
+}

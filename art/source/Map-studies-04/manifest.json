@@ -1,0 +1,1289 @@
+{
+  "order": "Map studies 04 · After the raid",
+  "status": "PROPOSED",
+  "tile": 32,
+  "screen": [
+    1280,
+    720
+  ],
+  "method": "Original programmatic pixel drawing, timed cloth, reed, wake and lamp animations, layered with the third-pass landscapes and the existing hero, dugout and fire art. Original synthesized stereo sound effects in the review reels. No music. The WAV files isolate original synthesized sound cues, with edge fades, loop crossfades, level adjustment and 44.1 kHz PCM export.",
+  "references": [
+    "art/source/Map-studies-03",
+    "art/concepts/Map-studies-03",
+    "MonoGame/Game/Assets/Oak/Figures",
+    "MonoGame/Game/Assets/Oak/Map/alder-ford-fire.png",
+    "MonoGame/Game/Assets/Oak/timber.png",
+    "MonoGame/Core/Oak/scene.json",
+    "MonoGame/Tools/Fonts"
+  ],
+  "notes": "Both maps are offline studies. Use the landscapes from artBase. No terrain, encounter or runtime change. The two appearance rates are proposals.",
+  "base": "b4551f78eca59a96318cd7b5530264bc2c52cdfe",
+  "artBase": "7411e1cd9d5749fc90d37a6a34120ae2fc183247",
+  "selection": "The director selected the atmospheric direction. Final assets, perspective and visual consistency remain open for refinement.",
+  "items": [
+    {
+      "file": "Audio/board-creak-1.wav",
+      "subject": "board creak 1",
+      "scene": "Low-Boards",
+      "view": "Individual sound cue",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 19449,
+      "seconds": 0.44102,
+      "loop": false,
+      "sourceTake": "Day",
+      "notes": "Isolated foley from the preview synthesis. Adjust gain and position at integration.",
+      "sha256": "c1af0230be589e0b0f7865354231d8c59b5254b2c41f4cd234ece173ba419279",
+      "bytes": 38942
+    },
+    {
+      "file": "Audio/board-creak-2.wav",
+      "subject": "board creak 2",
+      "scene": "Low-Boards",
+      "view": "Individual sound cue",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 19039,
+      "seconds": 0.431723,
+      "loop": false,
+      "sourceTake": "Day",
+      "notes": "Isolated foley from the preview synthesis. Adjust gain and position at integration.",
+      "sha256": "6996d2dcd1aebe39f48874d082ef26c535fdb4716741333f9b1c8ef5816f040f",
+      "bytes": 38122
+    },
+    {
+      "file": "Audio/board-creak-3.wav",
+      "subject": "board creak 3",
+      "scene": "Low-Boards",
+      "view": "Individual sound cue",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 22545,
+      "seconds": 0.511224,
+      "loop": false,
+      "sourceTake": "Day",
+      "notes": "Isolated foley from the preview synthesis. Adjust gain and position at integration.",
+      "sha256": "b3b4473bebc1c9ff2dd0c92ded0c030845c06ef80ce3891220b63b367449f927",
+      "bytes": 45134
+    },
+    {
+      "file": "Audio/board-drip-1.wav",
+      "subject": "board drip 1",
+      "scene": "Low-Boards",
+      "view": "Individual sound cue",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 8687,
+      "seconds": 0.196984,
+      "loop": false,
+      "sourceTake": "Day",
+      "notes": "Isolated foley from the preview synthesis. Adjust gain and position at integration.",
+      "sha256": "0c5ff30e57354a36d084a59a3c94a71476e4e735130cf98301f3f7ff302113e8",
+      "bytes": 17418
+    },
+    {
+      "file": "Audio/board-drip-2.wav",
+      "subject": "board drip 2",
+      "scene": "Low-Boards",
+      "view": "Individual sound cue",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 8687,
+      "seconds": 0.196984,
+      "loop": false,
+      "sourceTake": "Day",
+      "notes": "Isolated foley from the preview synthesis. Adjust gain and position at integration.",
+      "sha256": "f6c20a0d83ad37d34ccf1e59e246617c1ed695fe4cd45ecb4b1314ef4498d14e",
+      "bytes": 17418
+    },
+    {
+      "file": "Audio/board-step-1.wav",
+      "subject": "board step 1",
+      "scene": "Low-Boards",
+      "view": "Individual sound cue",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 12744,
+      "seconds": 0.28898,
+      "loop": false,
+      "sourceTake": "Day",
+      "notes": "Isolated foley from the preview synthesis. Adjust gain and position at integration.",
+      "sha256": "3743504f809455cbc6f7e8aafc6be7b49ce7dd69ad1c079384c11412d1f3762b",
+      "bytes": 25532
+    },
+    {
+      "file": "Audio/board-step-2.wav",
+      "subject": "board step 2",
+      "scene": "Low-Boards",
+      "view": "Individual sound cue",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 12744,
+      "seconds": 0.28898,
+      "loop": false,
+      "sourceTake": "Day",
+      "notes": "Isolated foley from the preview synthesis. Adjust gain and position at integration.",
+      "sha256": "823e3b459b07a29a4fbaf556137c1ac803997447c93df6fb7ce1bb6f0febe475",
+      "bytes": 25532
+    },
+    {
+      "file": "Audio/board-step-3.wav",
+      "subject": "board step 3",
+      "scene": "Low-Boards",
+      "view": "Individual sound cue",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 12744,
+      "seconds": 0.28898,
+      "loop": false,
+      "sourceTake": "Day",
+      "notes": "Isolated foley from the preview synthesis. Adjust gain and position at integration.",
+      "sha256": "7bead8a0943ec047a3cea1a63c7e46cb2ed2b19f3f588c77597d03f2ad304523",
+      "bytes": 25532
+    },
+    {
+      "file": "Audio/bog-water.wav",
+      "subject": "bog water",
+      "scene": "Low-Boards",
+      "view": "Continuous ambience",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleFrames": 220500,
+      "seconds": 5,
+      "loop": true,
+      "sourceTake": "Day",
+      "notes": "Five-second loop with a crossfade. Set low in the scene.",
+      "sha256": "0bfef00210262ee64484d6a85d232e3121ceb79b67acda66b0b53df496588ab5",
+      "bytes": 882044
+    },
+    {
+      "file": "Audio/earth-step-1.wav",
+      "subject": "earth step 1",
+      "scene": "Low-Boards",
+      "view": "Individual sound cue",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 11421,
+      "seconds": 0.25898,
+      "loop": false,
+      "sourceTake": "Day",
+      "notes": "Isolated foley from the preview synthesis. Adjust gain and position at integration.",
+      "sha256": "cf7376df6584c8409644c68e7e4cdebe717c3a25fb4b265a1a027a334dd3896b",
+      "bytes": 22886
+    },
+    {
+      "file": "Audio/earth-step-2.wav",
+      "subject": "earth step 2",
+      "scene": "Low-Boards",
+      "view": "Individual sound cue",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 11421,
+      "seconds": 0.25898,
+      "loop": false,
+      "sourceTake": "Day",
+      "notes": "Isolated foley from the preview synthesis. Adjust gain and position at integration.",
+      "sha256": "b47dbf5dffda3ec722a098984ec61dcf53af4103567e3793e8c855f2b2e38ccd",
+      "bytes": 22886
+    },
+    {
+      "file": "Audio/grain-pecks.wav",
+      "subject": "grain pecks",
+      "scene": "Grain-Store",
+      "view": "Individual sound cue",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 64871,
+      "seconds": 1.470998,
+      "loop": false,
+      "sourceTake": "Day",
+      "notes": "Isolated foley from the preview synthesis. Adjust gain and position at integration.",
+      "sha256": "807857f62f8b8d122964dbf58509f8747ddad5153e93256ea61351ba49cbe176",
+      "bytes": 129786
+    },
+    {
+      "file": "Audio/hearth.wav",
+      "subject": "hearth",
+      "scene": "High-Hall",
+      "view": "Continuous ambience",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 220500,
+      "seconds": 5,
+      "loop": true,
+      "sourceTake": "Night",
+      "notes": "Five-second loop with a crossfade. Set low in the scene.",
+      "sha256": "2b4bc7427d96a77ff8fdaf5d0948a50a047a3baf077ee1dbffc2bf5fb88d3a87",
+      "bytes": 441044
+    },
+    {
+      "file": "Audio/linen.wav",
+      "subject": "linen",
+      "scene": "Lower-Village",
+      "view": "Individual sound cue",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 143944,
+      "seconds": 3.264036,
+      "loop": false,
+      "sourceTake": "Day",
+      "notes": "Isolated foley from the preview synthesis. Adjust gain and position at integration.",
+      "sha256": "dbb3a61f9853e03d06754b6d2e12aa2fc5d5336fe6e35fa412ddd9ab036bbd7f",
+      "bytes": 287932
+    },
+    {
+      "file": "Audio/net-weights.wav",
+      "subject": "net weights",
+      "scene": "Eel-Shed",
+      "view": "Individual sound cue",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 115409,
+      "seconds": 2.616984,
+      "loop": false,
+      "sourceTake": "Day",
+      "notes": "Isolated foley from the preview synthesis. Adjust gain and position at integration.",
+      "sha256": "a911999eab2ef06356acdddeeaeecda2e3c4186bcbf8fdba104a2757f7345953",
+      "bytes": 230862
+    },
+    {
+      "file": "Audio/pennant.wav",
+      "subject": "pennant",
+      "scene": "High-Hall",
+      "view": "Individual sound cue",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 141387,
+      "seconds": 3.206054,
+      "loop": false,
+      "sourceTake": "Night",
+      "notes": "Isolated foley from the preview synthesis. Adjust gain and position at integration.",
+      "sha256": "e2fa7201edd7f3a25290ee348a571bb1eab801a9a0960e3a460252cb400a7b90",
+      "bytes": 282818
+    },
+    {
+      "file": "Audio/shed-hinge.wav",
+      "subject": "shed hinge",
+      "scene": "Eel-Shed",
+      "view": "Individual sound cue",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 32363,
+      "seconds": 0.733855,
+      "loop": false,
+      "sourceTake": "Day",
+      "notes": "Isolated foley from the preview synthesis. Adjust gain and position at integration.",
+      "sha256": "9b36cda82fb0db68d2f382f7067343d6547f64793553a95e66195fdfd760142c",
+      "bytes": 64770
+    },
+    {
+      "file": "Audio/skiff-1.wav",
+      "subject": "skiff 1",
+      "scene": "The-Landing",
+      "view": "Individual sound cue",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 32501,
+      "seconds": 0.736984,
+      "loop": false,
+      "sourceTake": "Night",
+      "notes": "Isolated foley from the preview synthesis. Adjust gain and position at integration.",
+      "sha256": "d92dddfa01f25798fd77f6df3e5b2d9e7a9bf7d0f2c305072c70b847550dd9da",
+      "bytes": 65046
+    },
+    {
+      "file": "Audio/skiff-2.wav",
+      "subject": "skiff 2",
+      "scene": "The-Landing",
+      "view": "Individual sound cue",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 32501,
+      "seconds": 0.736984,
+      "loop": false,
+      "sourceTake": "Night",
+      "notes": "Isolated foley from the preview synthesis. Adjust gain and position at integration.",
+      "sha256": "9c9a984661b6e4f5b4370ea3cdc95229851a14e13dae7393efb218e2b9971997",
+      "bytes": 65046
+    },
+    {
+      "file": "Audio/skiff-3.wav",
+      "subject": "skiff 3",
+      "scene": "The-Landing",
+      "view": "Individual sound cue",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 32501,
+      "seconds": 0.736984,
+      "loop": false,
+      "sourceTake": "Night",
+      "notes": "Isolated foley from the preview synthesis. Adjust gain and position at integration.",
+      "sha256": "2b49e67fea9982b0c272dcc0e0411363c1fd6b99747b813be53226c14ddbeb14",
+      "bytes": 65046
+    },
+    {
+      "file": "Audio/tower-steps.wav",
+      "subject": "tower steps",
+      "scene": "High-Hall",
+      "view": "Individual sound cue",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 66987,
+      "seconds": 1.51898,
+      "loop": false,
+      "sourceTake": "Night",
+      "notes": "Isolated foley from the preview synthesis. Adjust gain and position at integration.",
+      "sha256": "f49f30ae6359b0efe3118af4103ef3a1281f973f5eb11dae393a4a0cdbc794ac",
+      "bytes": 134018
+    },
+    {
+      "file": "Audio/tower-timber.wav",
+      "subject": "tower timber",
+      "scene": "High-Hall",
+      "view": "Individual sound cue",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 25039,
+      "seconds": 0.567778,
+      "loop": false,
+      "sourceTake": "Night",
+      "notes": "Isolated foley from the preview synthesis. Adjust gain and position at integration.",
+      "sha256": "d83ff587f08dc511e5d11f3f078a5478322bf3257ff190e2cea1be790fd37857",
+      "bytes": 50122
+    },
+    {
+      "file": "Audio/wind.wav",
+      "subject": "wind",
+      "scene": "Lower-Village",
+      "view": "Continuous ambience",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 2,
+      "sampleRate": 44100,
+      "sampleFrames": 220500,
+      "seconds": 5,
+      "loop": true,
+      "sourceTake": "Day",
+      "notes": "Five-second loop with a crossfade. Set low in the scene.",
+      "sha256": "90f18bbb346626b2f8479589d6c898fa2db51682decab83dc754c91536ac1ddb",
+      "bytes": 882044
+    },
+    {
+      "file": "Audio/wings.wav",
+      "subject": "wings",
+      "scene": "Grain-Store",
+      "view": "Individual sound cue",
+      "prompt": null,
+      "format": "PCM 16-bit little-endian",
+      "channels": 1,
+      "sampleRate": 44100,
+      "sampleFrames": 61872,
+      "seconds": 1.402993,
+      "loop": false,
+      "sourceTake": "Day",
+      "notes": "Isolated foley from the preview synthesis. Adjust gain and position at integration.",
+      "sha256": "08ec98dfa308ecb6959764d1d842345619495df8da2a6735740b5b4d15345ee8",
+      "bytes": 123788
+    },
+    {
+      "file": "Bog/Clean/Eel-Shed.png",
+      "subject": "Nets removed",
+      "prompt": null,
+      "scene": "Eel-Shed",
+      "view": "Clean background patch",
+      "size": [
+        292,
+        146
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "worldPixel": [
+        3017,
+        605
+      ],
+      "notes": "Opaque daylight replacement patch for the flattened third pass. Apply under the separate moving parts.",
+      "bytes": 103782,
+      "sha256": "28b68c8c50fae9645e93a97a9d3078c6cf4681b0b31ddd0a6b7b2c4c371f9986"
+    },
+    {
+      "file": "Bog/Clean/Landing.png",
+      "subject": "Dugout removed",
+      "prompt": null,
+      "scene": "The-Landing",
+      "view": "Clean background patch",
+      "size": [
+        245,
+        197
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "worldPixel": [
+        4858,
+        2563
+      ],
+      "notes": "Opaque daylight replacement patch for the flattened third pass. Apply under the separate moving parts.",
+      "bytes": 97894,
+      "sha256": "c7097ef66815f5bc851ba604783f37b2dca67e8a93e986abb5da6f5fbfbe4c12"
+    },
+    {
+      "file": "Bog/Pieces/Bent-Reeds.png",
+      "subject": "Reeds in a crosswind",
+      "prompt": null,
+      "scene": "Low-Boards",
+      "view": "Animation study",
+      "size": [
+        736,
+        522
+      ],
+      "cell": [
+        92,
+        87
+      ],
+      "anchor": [
+        42,
+        61
+      ],
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 12,
+      "seconds": 4,
+      "loop": false,
+      "notes": "Place in broken groups at the waterline. The anchored base stays put.",
+      "bytes": 179804,
+      "sha256": "df461581bd2d80c41cfacc600fdf3e00c7b827f47e70409c2c23c1d731b514ef"
+    },
+    {
+      "file": "Bog/Pieces/Bog-Fire.png",
+      "subject": "Pale flame and broken reflection",
+      "prompt": null,
+      "scene": "The-Landing",
+      "view": "Animation study",
+      "size": [
+        912,
+        900
+      ],
+      "cell": [
+        152,
+        150
+      ],
+      "anchor": [
+        76,
+        82
+      ],
+      "columns": 6,
+      "rows": 6,
+      "frames": 36,
+      "fps": 12,
+      "seconds": 3,
+      "loop": false,
+      "notes": "The anchor is on the water. Move it horizontally over deep water. Ends clear. Do not stack a second glow.",
+      "bytes": 322476,
+      "sha256": "7b6320000c50d8138f68ce709cf8fd6be6dd4fe255051809f24310f4db3d8e80"
+    },
+    {
+      "file": "Bog/Pieces/Falling-Water.png",
+      "subject": "Drip and rings below a plank",
+      "prompt": null,
+      "scene": "Low-Boards",
+      "view": "Animation study",
+      "size": [
+        440,
+        256
+      ],
+      "cell": [
+        88,
+        64
+      ],
+      "anchor": [
+        44,
+        12
+      ],
+      "columns": 5,
+      "rows": 4,
+      "frames": 20,
+      "fps": 16,
+      "seconds": 1.25,
+      "loop": false,
+      "notes": "Anchor at the drip origin. Leave the last cell clear.",
+      "bytes": 12138,
+      "sha256": "49046405798bd5e36d388576b8e29157bf85afd8d21267614f8738553953716a"
+    },
+    {
+      "file": "Bog/Pieces/Landing-Aftermath.png",
+      "subject": "Frayed rope, eel trap and madder rag",
+      "prompt": null,
+      "scene": "The-Landing",
+      "view": "Placement study",
+      "size": [
+        323,
+        151
+      ],
+      "cell": [
+        323,
+        151
+      ],
+      "anchor": [
+        4,
+        4
+      ],
+      "worldPixel": [
+        4543,
+        2620
+      ],
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "loop": false,
+      "notes": "Place over the matching clean daytime plate before the night treatment. This anchor registers the top left of the painted area.",
+      "bytes": 29355,
+      "sha256": "1772e293f3012bd8d5a8301d16d4a4075d56dc485145e8b462ee634d01879764"
+    },
+    {
+      "file": "Bog/Pieces/Loose-Timber.png",
+      "subject": "Driftwood caught on Low Boards",
+      "prompt": null,
+      "scene": "Low-Boards",
+      "view": "Placement study",
+      "size": [
+        121,
+        65
+      ],
+      "cell": [
+        121,
+        65
+      ],
+      "anchor": [
+        4,
+        4
+      ],
+      "worldPixel": [
+        1460,
+        2719
+      ],
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "loop": false,
+      "notes": "Place over the matching clean daytime plate before the night treatment. This anchor registers the top left of the painted area.",
+      "bytes": 4457,
+      "sha256": "54baa14dca2536a5ef025e0b465720fa951223dc714fc76842121af01ae37242"
+    },
+    {
+      "file": "Bog/Pieces/Shed-Aftermath.png",
+      "subject": "Broken door, empty trap, scattered catch and tracks",
+      "prompt": null,
+      "scene": "Eel-Shed",
+      "view": "Placement study",
+      "size": [
+        594,
+        342
+      ],
+      "cell": [
+        594,
+        342
+      ],
+      "anchor": [
+        4,
+        4
+      ],
+      "worldPixel": [
+        2765,
+        495
+      ],
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "loop": false,
+      "notes": "Place over the matching clean daytime plate before the night treatment. This anchor registers the top left of the painted area.",
+      "bytes": 77905,
+      "sha256": "15fbfbb77089f8510f8bcd38be81b5c21feaa467d76f05ae3bef8484473640e6"
+    },
+    {
+      "file": "Bog/Pieces/Torn-Nets.png",
+      "subject": "Fish drying beside a torn net",
+      "prompt": null,
+      "scene": "Eel-Shed",
+      "view": "Animation study",
+      "size": [
+        1632,
+        1248
+      ],
+      "cell": [
+        272,
+        156
+      ],
+      "anchor": [
+        12,
+        16
+      ],
+      "worldPixel": [
+        3066,
+        620
+      ],
+      "columns": 6,
+      "rows": 8,
+      "frames": 48,
+      "fps": 12,
+      "seconds": 4,
+      "loop": false,
+      "notes": "Remove the old nets and use the rack in Shed-Aftermath. Hold the resting pose between gusts.",
+      "bytes": 740095,
+      "sha256": "43ef96ff3b355480a0719a2f52cb67738fe64c4bd7d73f8be6011b6742aca862"
+    },
+    {
+      "file": "Fort/Clean/High-Hall.png",
+      "subject": "Hall flag removed from the mast",
+      "prompt": null,
+      "scene": "High-Hall",
+      "view": "Clean background patch",
+      "size": [
+        62,
+        43
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "worldPixel": [
+        1765,
+        553
+      ],
+      "notes": "Opaque daylight replacement patch for the flattened third pass. Apply under the separate moving parts.",
+      "bytes": 5448,
+      "sha256": "ba0b2aad5a36ee1ca0591e03927f0b374669ce9ab55ede87afbc1e311cb090b7"
+    },
+    {
+      "file": "Fort/Clean/Line.png",
+      "subject": "Bare washing line",
+      "prompt": null,
+      "scene": "Lower-Village",
+      "view": "Clean background patch",
+      "size": [
+        73,
+        55
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "worldPixel": [
+        685,
+        2450
+      ],
+      "notes": "Opaque daylight replacement patch for the flattened third pass. Apply under the separate moving parts.",
+      "bytes": 9565,
+      "sha256": "abd78e14107f0e1577794186f463e165fa832f2e94aae1bcdd481576fbe70d96"
+    },
+    {
+      "file": "Fort/Clean/Tower.png",
+      "subject": "Tower flag removed from the mast",
+      "prompt": null,
+      "scene": "High-Hall",
+      "view": "Clean background patch",
+      "size": [
+        63,
+        51
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "worldPixel": [
+        2335,
+        607
+      ],
+      "notes": "Opaque daylight replacement patch for the flattened third pass. Apply under the separate moving parts.",
+      "bytes": 6467,
+      "sha256": "d7d45849808ce49916d81c7d6658cb973021c546fb49d0b0dba3ebadeab9394c"
+    },
+    {
+      "file": "Fort/Pieces/Chimney.png",
+      "subject": "Smoke from a village hearth",
+      "prompt": null,
+      "scene": "Lower-Village",
+      "view": "Animation study",
+      "size": [
+        2880,
+        1476
+      ],
+      "cell": [
+        288,
+        246
+      ],
+      "anchor": [
+        54,
+        205
+      ],
+      "columns": 10,
+      "rows": 6,
+      "frames": 60,
+      "fps": 12,
+      "seconds": 5,
+      "loop": false,
+      "notes": "Set directly above the chimney. Blend the ends if needed between gusts.",
+      "bytes": 1089830,
+      "sha256": "f9450cc91f6979ba217d7db197d092dbc2f8769fd6ed25c22ee5d76533660e0b"
+    },
+    {
+      "file": "Fort/Pieces/Flight.png",
+      "subject": "Carrion bird wing cycle",
+      "prompt": null,
+      "scene": "Grain-Store",
+      "view": "Animation study",
+      "size": [
+        432,
+        220
+      ],
+      "cell": [
+        72,
+        110
+      ],
+      "anchor": [
+        36,
+        65
+      ],
+      "columns": 6,
+      "rows": 2,
+      "frames": 12,
+      "fps": 24,
+      "seconds": 0.5,
+      "loop": true,
+      "notes": "Right facing. Animate the flight path and shadow independently.",
+      "bytes": 6825,
+      "sha256": "a0efbee33afc3a825fba1597021bc68610224d5e9b57c2180ab4681fa7179e3b"
+    },
+    {
+      "file": "Fort/Pieces/Hall-Pennant.png",
+      "subject": "High Hall B pennant",
+      "prompt": null,
+      "scene": "High-Hall",
+      "view": "Animation study",
+      "size": [
+        640,
+        408
+      ],
+      "cell": [
+        80,
+        68
+      ],
+      "anchor": [
+        10,
+        10
+      ],
+      "worldPixel": [
+        1765,
+        561
+      ],
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 12,
+      "seconds": 4,
+      "loop": false,
+      "notes": "Fly from the bare staff. Both cloth panels follow the wind.",
+      "bytes": 127630,
+      "sha256": "7b7c0d05dab6a42db17e5faedf2eb326ca8bb2dd202437c5bce44e8955d1dd30"
+    },
+    {
+      "file": "Fort/Pieces/Light-Behind-Posts.png",
+      "subject": "A carried light passes behind the posts",
+      "prompt": null,
+      "scene": "High-Hall",
+      "view": "Animation study",
+      "size": [
+        2574,
+        1648
+      ],
+      "cell": [
+        286,
+        206
+      ],
+      "anchor": [
+        92,
+        93
+      ],
+      "worldPixel": [
+        2303,
+        802
+      ],
+      "columns": 9,
+      "rows": 8,
+      "frames": 72,
+      "fps": 12,
+      "seconds": 6,
+      "loop": false,
+      "notes": "The anchor is the upper left of the opening. Use after the night grade. Keep the last frame between appearances.",
+      "bytes": 1227108,
+      "sha256": "1ef91fef0db99929b09151228a4e6bf400cbf15a0c3e5a6e73937cb2712d8836"
+    },
+    {
+      "file": "Fort/Pieces/Peck.png",
+      "subject": "Carrion bird pecking",
+      "prompt": null,
+      "scene": "Grain-Store",
+      "view": "Animation study",
+      "size": [
+        416,
+        80
+      ],
+      "cell": [
+        52,
+        40
+      ],
+      "anchor": [
+        26,
+        30
+      ],
+      "columns": 8,
+      "rows": 2,
+      "frames": 16,
+      "fps": 12,
+      "seconds": 1.3333333333333333,
+      "loop": true,
+      "notes": "Right facing. Flight is on a separate sheet. Supply the ground shadow once.",
+      "bytes": 4931,
+      "sha256": "b10a0f4bf1b9aafbcc97aaf88b118ea5125de1e3065f3e903d46a05ea808ee96"
+    },
+    {
+      "file": "Fort/Pieces/Pull-Toy.png",
+      "subject": "Wooden pull horse, stool and mending",
+      "prompt": null,
+      "scene": "Lower-Village",
+      "view": "Placement study",
+      "size": [
+        402,
+        359
+      ],
+      "cell": [
+        402,
+        359
+      ],
+      "anchor": [
+        4,
+        4
+      ],
+      "worldPixel": [
+        787,
+        2239
+      ],
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "loop": false,
+      "notes": "Place over the matching clean daytime plate before the night treatment. This anchor registers the top left of the painted area.",
+      "bytes": 16182,
+      "sha256": "430fab6799d5eb30f5bbd229f682c4591cf7db7790a727667efdd27321179526"
+    },
+    {
+      "file": "Fort/Pieces/Rye-Trail.png",
+      "subject": "Split grain sack, ruts and broken store door",
+      "prompt": null,
+      "scene": "Grain-Store",
+      "view": "Placement study",
+      "size": [
+        718,
+        276
+      ],
+      "cell": [
+        718,
+        276
+      ],
+      "anchor": [
+        4,
+        4
+      ],
+      "worldPixel": [
+        990,
+        1561
+      ],
+      "columns": 1,
+      "rows": 1,
+      "frames": 1,
+      "loop": false,
+      "notes": "Place over the matching clean daytime plate before the night treatment. This anchor registers the top left of the painted area.",
+      "bytes": 59318,
+      "sha256": "5c0801ced7b44aad249d166018c4352402473a0e1d20f6583418c0eacc74675c"
+    },
+    {
+      "file": "Fort/Pieces/Tower-Pennant.png",
+      "subject": "Watchtower pennant",
+      "prompt": null,
+      "scene": "High-Hall",
+      "view": "Animation study",
+      "size": [
+        640,
+        408
+      ],
+      "cell": [
+        80,
+        68
+      ],
+      "anchor": [
+        10,
+        10
+      ],
+      "worldPixel": [
+        2335,
+        623
+      ],
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 12,
+      "seconds": 4,
+      "loop": false,
+      "notes": "Fly from the bare staff. Both cloth panels follow the wind.",
+      "bytes": 112597,
+      "sha256": "8841a5ed9093d8bafe151400a1be4ef936550922e9d066a402409029f444f2e6"
+    },
+    {
+      "file": "Fort/Pieces/Washing.png",
+      "subject": "Worn shirt and two lengths of linen",
+      "prompt": null,
+      "scene": "Lower-Village",
+      "view": "Animation study",
+      "size": [
+        672,
+        608
+      ],
+      "cell": [
+        112,
+        76
+      ],
+      "anchor": [
+        13,
+        13
+      ],
+      "worldPixel": [
+        685,
+        2459
+      ],
+      "columns": 6,
+      "rows": 8,
+      "frames": 48,
+      "fps": 12,
+      "seconds": 4,
+      "loop": false,
+      "notes": "The anchor is the upper left support on the original line. Hold the last frame in a lull.",
+      "bytes": 211384,
+      "sha256": "d1718c45224630a959918fdc87af3c83b49739270ffb742e25fdfbb276c0b207"
+    }
+  ],
+  "reviewRoot": "../../concepts/Map-studies-04",
+  "reviews": [
+    {
+      "file": "After-Dark.png",
+      "subject": "After Dark",
+      "prompt": null,
+      "bytes": 1681927,
+      "sha256": "e0f371e032e3fe70076e1ad3abf344270e9301f4d7f9a9e5cc1d35383cf32f3d",
+      "size": [
+        1600,
+        1000
+      ],
+      "view": "Game-scale comparison board"
+    },
+    {
+      "file": "After-the-Raid.mp4",
+      "subject": "After the Raid",
+      "prompt": null,
+      "bytes": 20741573,
+      "sha256": "7225c68d081052522749cb55f990249f14672a2795d9ea10089ed8922b7d5486",
+      "view": "Staged animation reel",
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 864,
+      "fps": 24,
+      "seconds": 36,
+      "audio": "Stereo foley study, 48 kHz"
+    },
+    {
+      "file": "Bog/Eel-Shed-Day.png",
+      "subject": "Eel Shed Day",
+      "prompt": null,
+      "bytes": 2155962,
+      "sha256": "a8fe3ee4bab2f10614a6dca00a2c1b69e843a180062c9e5cef8ad1fc54f840e1",
+      "size": [
+        1280,
+        720
+      ],
+      "view": "Game-scale still"
+    },
+    {
+      "file": "Bog/Eel-Shed-Night.png",
+      "subject": "Eel Shed Night",
+      "prompt": null,
+      "bytes": 1836200,
+      "sha256": "b164632f3257646de4b73fe795e413b1073e5abcbd4066561c0ab98b6d388989",
+      "size": [
+        1280,
+        720
+      ],
+      "view": "Game-scale still"
+    },
+    {
+      "file": "Bog/Low-Boards-Day.png",
+      "subject": "Low Boards Day",
+      "prompt": null,
+      "bytes": 2109135,
+      "sha256": "a5aad53db7c10babda5bf1f38e21c11ce1a0fd2ec042311427e7793843dcc9df",
+      "size": [
+        1280,
+        720
+      ],
+      "view": "Game-scale still"
+    },
+    {
+      "file": "Bog/Low-Boards-Night.png",
+      "subject": "Low Boards Night",
+      "prompt": null,
+      "bytes": 1791911,
+      "sha256": "57a6a310746f085c87b21a640dbb1a26a2846e84edbbba5baf47a707f69687be",
+      "size": [
+        1280,
+        720
+      ],
+      "view": "Game-scale still"
+    },
+    {
+      "file": "Bog/Reel.mp4",
+      "subject": "Reel",
+      "prompt": null,
+      "bytes": 22181600,
+      "sha256": "423403438192b9cb5dfc629afc9055b3fea1fc57b7ddb81824d2525ac5d12179",
+      "view": "Staged animation reel",
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 864,
+      "fps": 24,
+      "seconds": 36,
+      "audio": "Stereo foley study, 48 kHz"
+    },
+    {
+      "file": "Bog/The-Landing-Day.png",
+      "subject": "The Landing Day",
+      "prompt": null,
+      "bytes": 2145174,
+      "sha256": "86f22cd250b9fd7ad3171b460f08565cfdd5eb1143b7523638bc8e688c1d781a",
+      "size": [
+        1280,
+        720
+      ],
+      "view": "Game-scale still"
+    },
+    {
+      "file": "Bog/The-Landing-Night.png",
+      "subject": "The Landing Night",
+      "prompt": null,
+      "bytes": 1828633,
+      "sha256": "fa6cb0e9f9833ddca6663dabcbd554366a71a61ff8d90c899b015aa60189f3c3",
+      "size": [
+        1280,
+        720
+      ],
+      "view": "Game-scale still"
+    },
+    {
+      "file": "Design/Field-notes.md",
+      "subject": "Field notes",
+      "prompt": null,
+      "bytes": 4886,
+      "sha256": "d5f0332f19b3ba7cdfe2798a41087b278b8082202114122ddc56ba48b13cdff5",
+      "view": "Review notes"
+    },
+    {
+      "file": "Fieldbook.pdf",
+      "subject": "Fieldbook",
+      "prompt": null,
+      "bytes": 5912906,
+      "sha256": "f8b7849b47abb6567e1dde0cfe4c6fe599f678d05d31e3b5393d17bf722870aa",
+      "view": "Four-page board review"
+    },
+    {
+      "file": "Fort/Grain-Store-Day.png",
+      "subject": "Grain Store Day",
+      "prompt": null,
+      "bytes": 2141174,
+      "sha256": "c83212be304018028f375a1cd263e420fd711a6864f717fb71400fe3fb7f6208",
+      "size": [
+        1280,
+        720
+      ],
+      "view": "Game-scale still"
+    },
+    {
+      "file": "Fort/Grain-Store-Night.png",
+      "subject": "Grain Store Night",
+      "prompt": null,
+      "bytes": 1824366,
+      "sha256": "34d8dc5470f49f2222d8b065b563922473ba85862b43f41e1c206d1276a617b8",
+      "size": [
+        1280,
+        720
+      ],
+      "view": "Game-scale still"
+    },
+    {
+      "file": "Fort/High-Hall-Day.png",
+      "subject": "High Hall Day",
+      "prompt": null,
+      "bytes": 2100358,
+      "sha256": "bd11f9914f101706f5c63b07947c4c6e4735cb29580be9153c947587a85aa588",
+      "size": [
+        1280,
+        720
+      ],
+      "view": "Game-scale still"
+    },
+    {
+      "file": "Fort/High-Hall-Night.png",
+      "subject": "High Hall Night",
+      "prompt": null,
+      "bytes": 1780430,
+      "sha256": "e746e13b9accf76f9fc8edaec3726cb0f00e7c4e3564d69b52ec78ce2cdece53",
+      "size": [
+        1280,
+        720
+      ],
+      "view": "Game-scale still"
+    },
+    {
+      "file": "Fort/Lower-Village-Day.png",
+      "subject": "Lower Village Day",
+      "prompt": null,
+      "bytes": 2154309,
+      "sha256": "4929b3db2af37984a1d595b4e9e9f9225ef3a2f13a8317469e3d6dfecf272814",
+      "size": [
+        1280,
+        720
+      ],
+      "view": "Game-scale still"
+    },
+    {
+      "file": "Fort/Lower-Village-Night.png",
+      "subject": "Lower Village Night",
+      "prompt": null,
+      "bytes": 1836472,
+      "sha256": "666831e0c146dd9a66e3829d75a13c725328abf6c53750ae64e75e1819d92cb9",
+      "size": [
+        1280,
+        720
+      ],
+      "view": "Game-scale still"
+    },
+    {
+      "file": "Fort/Reel.mp4",
+      "subject": "Reel",
+      "prompt": null,
+      "bytes": 18199335,
+      "sha256": "1f72ad0c4d11cc821a6d27c4fa72c64037c01bcfde3c04c0045fccfe4b5047d8",
+      "view": "Staged animation reel",
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 864,
+      "fps": 24,
+      "seconds": 36,
+      "audio": "Stereo foley study, 48 kHz"
+    },
+    {
+      "file": "Movement.png",
+      "subject": "Movement",
+      "prompt": null,
+      "bytes": 1291057,
+      "sha256": "5871843269a232ea93ebeccce1c0dae9c6e51a0eaa53e7cc02af89f16c66c3c9",
+      "size": [
+        1600,
+        1000
+      ],
+      "view": "Game-scale comparison board"
+    },
+    {
+      "file": "Nightfall.png",
+      "subject": "Nightfall",
+      "prompt": null,
+      "bytes": 1284277,
+      "sha256": "17920200de660ac07480aba4a46fc2126499cef560dc4eba829ab648be32b722",
+      "size": [
+        1600,
+        1000
+      ],
+      "view": "Game-scale comparison board"
+    },
+    {
+      "file": "README.md",
+      "subject": "Handover for Claude",
+      "prompt": null,
+      "bytes": 1861,
+      "sha256": "5a162229e202250245149d539bf6bec80deb2ba3ba53452f7e37234307b50c48",
+      "view": "Review notes",
+      "notes": "Timing recommendations and links to the original landscape commit."
+    },
+    {
+      "file": "Traces.png",
+      "subject": "Traces",
+      "prompt": null,
+      "bytes": 1405530,
+      "sha256": "25972cbd7893670fffeac05a3f5a1002b4a49a7f9b37b014ae5dcb0e9845ef1e",
+      "size": [
+        1600,
+        1000
+      ],
+      "view": "Game-scale comparison board"
+    }
+  ]
+}

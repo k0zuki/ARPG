@@ -2,6 +2,14 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-31 · Claude · First feedback on playtest 10: sash, wolf, ferry
+
+- **Laumė's Sash:** when it snapped, its near end stayed where the hero had stood, so the band hung in the air behind whoever kept walking. Now it stays in the hand until it has run back. Only the picture was wrong, the blow is the same.
+- **The Iron Wolf (151)** ran in a straight line through everything. Now he finds his way like the soldiers do, and does not bite through a wall. His pack starts and ends on open ground, and each wolf goes round what stands in his lane.
+- **The Black Ferry (150)** glides at 10 tiles a second instead of 20. The sound thread is asked to let the creaking last as long as the longer pass.
+- A rule check for the wolves at twelve places in the forest is written.
+- **Not compiled and not run.**
+
 ## 2026-12-31 · Claude · Playtest 10
 
 - **In it (149):** everything below that is marked *not compiled* on this day (138 to 147), ChatGPT's burning wheel (A-014, used unchanged) and a hidden page that starts a run with up to four joined weapons from a list (148). A click on the duck on the title page opens it.

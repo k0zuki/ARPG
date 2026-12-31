@@ -264,8 +264,8 @@ public sealed partial class CrossingGame
     }
     void Sash(Run s, Work w)
     {
-        var hand = Feet(w.Phase == 0 ? s.P : w.From) - new Vec(0, 36); var there = Feet(w.P) - new Vec(0, 34); int age = s.Tick - w.Since;
-        // Snapped, its loose end runs back to the hand.
+        var hand = Feet(s.P) - new Vec(0, 36); var there = Feet(w.P) - new Vec(0, 34); int age = s.Tick - w.Since;
+        // Snapped, its loose end runs back to the hand, wherever the hero has walked meanwhile.
         float part = w.Phase == 1 ? age / 28f : 0; var end = Vec.Lerp(there, hand, part * .9f);
         var way = end - hand; float length = way.Length(); if (length < 6) return;
         float ready = Math.Clamp((s.Tick - w.Start) / (float)Math.Max(1, w.Until - w.Start), 0, 1), slack = w.Phase == 1 ? 0 : 60 * (1 - ready) * (1 - ready) * Math.Min(1, length / 200), alpha = w.Phase == 1 ? 1 - part * .5f : 1;

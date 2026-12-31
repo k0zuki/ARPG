@@ -114,7 +114,7 @@ public sealed partial class Run
     void AdvanceWorks()
     {
         // The two that are always there.
-        foreach (var s in Slots) if (s.Id is "cuckoo" or "wolf" && !Out(s.Id).Any()) Works.Add(new(s.Id, P + Vector2.UnitX, Vector2.UnitX, Tick, int.MaxValue) { Number = s.Id == "wolf" ? Tick + Frames(s.Part("howl")) : 0 });
+        foreach (var s in Slots) if (s.Id is "cuckoo" or "wolf" && !Out(s.Id).Any()) Works.Add(new(s.Id, P, Vector2.UnitX, Tick, int.MaxValue) { Number = s.Id == "wolf" ? Tick + Frames(s.Part("howl")) : 0 });
         for (int i = Works.Count - 1; i >= 0; i--)
         {
             var w = Works[i];
@@ -228,8 +228,17 @@ public sealed partial class Run
     }
 
     // THE IRON WOLF. 0 he runs, 1 he bites, 2 he howls. Number: when he howls next.
+    // He and his pack go round trees, huts and deep water like everyone else, and never leave the forest (151). Nav always leads to the hero, so they have two fields of their own.
+    const float Paws = .35f;
+    readonly Terrain hunt = new(), trail = new();
+    static void Lope(Work w, Vector2 to, float step)
+    {
+        var prior = w.P; w.P = Terrain.Slide(w.P, Unit(to - w.P) * Math.Min(step, Dist(to, w.P)), Paws);
+        float gone = Dist(prior, w.P); w.Way += gone; if (gone > .001f) w.Dir = Unit(w.P - prior);
+    }
     void Hunt(Work w, Slot s)
     {
+        if (!Terrain.Free(w.P, .3f) || Dist(w.P, P) > 40) w.P = P;
         if (w.Phase == 2)
         {
             if (Tick - w.Since == 20) Pack(w, s);
@@ -244,14 +253,26 @@ public sealed partial class Run
         }
         float range = s.Skill.Reach;
         if (w.Prey is not { Alive: true } || Dist(w.Prey.P, P) > range + 3)
-            w.Prey = Near(P, range).OrderBy(e => e.Role is "bow" or "priest" ? 0 : 1).ThenBy(e => Vector2.DistanceSquared(e.P, w.P)).FirstOrDefault();
-        var goal = w.Prey?.P ?? P + Cross(Face) * 1.7f; float gap = Dist(goal, w.P), step = Math.Min((float)s.Part("pace") / 60 * (w.Prey == null && gap < 4 ? .6f : 1), Math.Max(0, gap - (w.Prey == null ? .3f : .9f)));
-        if (step < .01f) { w.To = w.P; return; }
-        w.Dir = Unit(goal - w.P); w.To = goal; w.P += w.Dir * step; w.Way += step; // He is a dream of iron. Trees do not stop him.
+        {
+            w.Prey = null; var near = Near(P, range).ToArray();
+            if (near.Length > 0)
+            {
+                // Whoever stands behind a long way round comes last, marksmen too.
+                hunt.Fill(w.P);
+                w.Prey = near.Where(e => hunt.Steps(e.P) < int.MaxValue).OrderBy(e => hunt.Steps(e.P) > s.Part("detour") ? 1 : 0).ThenBy(e => e.Role is "bow" or "priest" ? 0 : 1).ThenBy(e => hunt.Steps(e.P)).FirstOrDefault();
+            }
+        }
+        var goal = P; float stop = 1.2f;
+        if (w.Prey != null) { goal = w.Prey.P; stop = .9f; }
+        else foreach (var heel in new[] { P + Cross(Face) * 1.7f, P - Cross(Face) * 1.7f }) if (Terrain.Sight(P, heel, Paws) && Terrain.Free(heel, Paws)) { goal = heel; stop = .3f; break; }
+        float gap = Dist(goal, w.P), step = (float)s.Part("pace") / 60 * (w.Prey == null && gap < 4 ? .6f : 1);
+        if (Terrain.Sight(w.P, goal, .1f)) step = Math.Min(step, gap - stop);
+        if (step < .01f) { w.To = w.P; if (w.Prey != null) w.Dir = Unit(goal - w.P); return; }
+        w.To = goal; hunt.Fill(goal); Lope(w, hunt.Towards(w.P, goal), step);
     }
     void Bite(Slot s, float wide)
     {
-        if (Out("wolf").FirstOrDefault() is not { Phase: < 2 } w || w.Prey is not { Alive: true } prey || Dist(prey.P, w.P) > 1.3f) { s.Due = Tick + 2; return; }
+        if (Out("wolf").FirstOrDefault() is not { Phase: < 2 } w || w.Prey is not { Alive: true } prey || Dist(prey.P, w.P) > 1.3f || !Terrain.Sight(w.P, prey.P, .1f)) { s.Due = Tick + 2; return; }
         if (Begin(s, prey.P, w.Dir, wide, true) is not { } c) return;
         c.Origin = w.P; w.Turn(1, Tick); Cue("spear");
         var struck = Near(prey.P, s.Skill.Radius * wide).Where(e => e != prey).OrderBy(e => Dist(e.P, prey.P)).Take(s.Skill.Targets - 1).Prepend(prey).ToArray();
@@ -261,15 +282,31 @@ public sealed partial class Run
     }
     void Pack(Work wolf, Slot s)
     {
-        var c = new Cast(s, ++castId, P, Power(s)); int n = (int)s.Part("pack"); var side = Cross(wolf.Dir); HashSet<int> met = [];
-        int life = Frames(s.Part("packRun") / s.Part("packPace"));
+        var c = new Cast(s, ++castId, P, Power(s)); int n = (int)s.Part("pack"); var dir = wolf.Dir; var side = Cross(dir); HashSet<int> met = [];
+        const float behind = 8; float run = (float)s.Part("packRun"); double detour = s.Part("detour");
+        // Way round something solid takes longer. Whoever arrives fades out by himself.
+        int life = Frames(1.4 * run / s.Part("packPace"));
+        bool Open(Vector2 at) => Terrain.Free(at, Paws) && Nav.Steps(at) <= detour;
+        // From behind the hero to a place ahead of him, as far as the forest allows.
+        Nav.Fill(P); var goal = Terrain.Slide(P, dir * (run - behind), Paws);
+        for (float far = run - behind; far > 4; far--) if (Open(P + dir * far)) { goal = P + dir * far; break; }
         for (int i = 0; i < n; i++)
-            Works.Add(new("grey", P - wolf.Dir * (8 + i % 2 * 1.3f) + side * ((i - (n - 1) / 2f) * 1.7f), wolf.Dir, Tick, Tick + life, c) { Met = met, Number = i });
+        {
+            var lane = side * ((i - (n - 1) / 2f) * 1.7f); var start = Terrain.Slide(P, lane, Paws);
+            for (float back = behind + i % 2 * 1.3f; back > 0; back--) if (Open(P - dir * back + lane)) { start = P - dir * back + lane; break; }
+            Works.Add(new("grey", start, dir, Tick, Tick + life, c) { Met = met, Number = i, From = goal, To = Open(goal + lane) ? goal + lane : goal });
+        }
     }
-    // Every enemy is struck once by the whole pack.
+    // Every enemy is struck once by the whole pack. To: where his own lane ends. From: where the whole pack is going. Since: when something solid last stood before him.
     void Pass(Work w)
     {
-        var s = w.C!.Slot; float step = (float)s.Part("packPace") / 60; w.P += w.Dir * step; w.Way += step; w.C.Origin = w.P;
+        var s = w.C!.Slot; float step = (float)s.Part("packPace") / 60; var to = w.To;
+        if (!Terrain.Sight(w.P, to, Paws))
+        {
+            if (!Terrain.Sight(w.P, w.P + Unit(to - w.P) * 2.5f, Paws)) w.Since = Tick;
+            if (w.Since > w.Start && Tick - w.Since < 12) { trail.Fill(w.From); to = trail.Towards(w.P, w.From); }
+        }
+        Lope(w, to, step); w.C.Origin = w.P; if (Dist(w.P, w.To) < step * 14) w.Until = Math.Min(w.Until, Tick + 14);
         foreach (var e in Near(w.P, (float)s.Part("lane") * Width(s)).ToArray()) if (w.Met.Add(e.Id)) Hit(e, w.C, Share(s, "packRaw"), false);
     }
 
@@ -404,7 +441,7 @@ public sealed partial class Run
     void Weave(Work w)
     {
         if (w.Phase == 1) return;
-        var c = w.C!; var s = c.Slot; w.From = P; float reach = Range(s);
+        var c = w.C!; var s = c.Slot; float reach = Range(s);
         if (w.Prey is not { Alive: true }) w.Prey = Near(P, reach + 2).Where(e => Terrain.Sight(P, e.P)).MaxBy(e => e.Hp);
         if (w.Prey is not { } prey) { w.Done = true; return; }
         w.P = prey.P; w.Dir = Unit(prey.P - P);

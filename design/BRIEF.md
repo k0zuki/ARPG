@@ -2,7 +2,7 @@
 
 *Updated 31 December 2026. One page, always current.*
 
-**Playtest 10 is built and checked (149), but nobody has played it yet.** Open `playtest/win-x64/VelnioNesti.exe`. Your progress comes along.
+**You are playing playtest 10 (149), and your first feedback is programmed, but not in a build yet:** Laumė's Sash stays in the hand when it snaps, the Iron Wolf and his pack go round obstacles (151), and the Black Ferry is half as fast (150). To play, open `playtest/win-x64/VelnioNesti.exe`. Your progress comes along.
 
 ## The hidden page
 
@@ -50,7 +50,7 @@ All numbers are Claude's guesses. Each wheel hits less hard than before, because
 
 | Area | Where we are | Waiting for |
 |---|---|---|
-| **Game** | Playtest 10 is the newest build | You: play it |
+| **Game** | Playtest 10 is the newest build. Your first feedback on it is programmed, not compiled | You: a yes to the next build, when you want it |
 | **Plan** | [Four stages and an ordered list](../docs/PLAN.md). The campaign comes last | Nobody |
 | **Outline** | [Version 0.2](../docs/GAME_OUTLINE.md) | You: approve it chapter by chapter, when you like |
 | **ChatGPT** | Its instructions are ready. It has no scheduled task for this game yet | You: [set it up once](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) |

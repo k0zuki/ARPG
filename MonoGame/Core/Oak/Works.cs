@@ -145,7 +145,7 @@ public sealed partial class Run
     void Spill(Shot q)
     {
         var c = q.C!; var s = c.Slot; float radius = s.Skill.Radius * Width(s) * (c.Has("slow") ? .75f : 1);
-        Areas.Add(new("mead", q.P, radius, Tick, Frames(s.Skill.Lasts), c)); Show("spill", q.P, 36, size: radius / 3); Cue("jar-break");
+        Areas.Add(new("mead", q.P, radius, Tick, Frames(s.Skill.Lasts), c)); Show("spill", q.P, 36, size: radius / 3); Cue("mead-burst");
         var struck = Near(q.P, radius).OrderBy(e => Dist(q.P, e.P)).ToArray();
         foreach (var e in struck) if (c.Victims.Add(e.Id)) Hit(e, c, q.Power);
         if (struck.Length > 0) { Fledge(q, struck[0]); Fork(c, struck[0]); }
@@ -187,6 +187,7 @@ public sealed partial class Run
         var s = w.C!.Slot;
         if (w.Phase == 1) return;
         foreach (var e in Near(w.P, (float)s.Part("call"))) if (!e.Elite) { e.Baited = Tick + 10; e.Bait = w.P; }
+        if (Tick == w.Fire!.Start) Cue("more-burn");
         // A fed fire keeps her standing.
         w.Until = Math.Max(w.Until, w.Fire!.Until + 1);
         if (Tick < w.Fire.Until) return;
@@ -213,7 +214,7 @@ public sealed partial class Run
         int calls = (int)s.Part("calls"); w.Way += (1 - w.Way) / Math.Max(1, s.Due - Tick);
         var was = w.P; w.P = P + Dir(w.Way * MathF.Tau) * s.Skill.Reach; w.Dir = w.P - was;
         if (w.Number >= calls || w.Way * calls < w.Number + 1) return;
-        w.Number++; w.Since = Tick; Show("cuckoo-call", w.P, 28); Cue("omen");
+        w.Number++; w.Since = Tick; Show("cuckoo-call", w.P, 28); Cue("cuckoo-call");
         foreach (var e in Near(w.P, s.Skill.Radius * Width(s))) { e.Notches = Math.Min(calls, e.Notches + 1); Show("notch", e.P, 20); }
     }
     void Close(Slot s)
@@ -239,7 +240,7 @@ public sealed partial class Run
         if (Tick >= w.Number && Near(P, 11).Take((int)s.Part("least")).Count() == (int)s.Part("least"))
         {
             // He looks the way the hero last walked, and the pack will run that way.
-            w.Dir = Face; w.Turn(2, Tick); w.Number = Tick + Frames(s.Part("howl") * Interval(s) / s.Skill.Period); Cue("roar"); return;
+            w.Dir = Face; w.Turn(2, Tick); w.Number = Tick + Frames(s.Part("howl") * Interval(s) / s.Skill.Period); Cue("wolf-howl"); return;
         }
         float range = s.Skill.Reach;
         if (w.Prey is not { Alive: true } || Dist(w.Prey.P, P) > range + 3)

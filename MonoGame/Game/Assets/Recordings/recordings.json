@@ -12,5 +12,9 @@
   "v5": {"takes": 1, "volume": 0.144, "gap": 0.05},
   "menu-hover": {"takes": 3, "volume": 0.149, "gap": 0.05},
   "menu-click": {"takes": 2, "volume": 0.126, "gap": 0.05},
-  "menu-choose": {"takes": 1, "volume": 0.306, "gap": 0.05}
+  "menu-choose": {"takes": 1, "volume": 0.306, "gap": 0.05},
+  "mead-burst": {"takes": 2, "volume": 0.427, "gap": 0.05},
+  "more-burn": {"takes": 1, "volume": 0.249, "gap": 0.1},
+  "cuckoo-call": {"takes": 1, "volume": 0.074, "gap": 1.2},
+  "wolf-howl": {"takes": 1, "volume": 0.189, "gap": 0.1}
 }

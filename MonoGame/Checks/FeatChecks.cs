@@ -48,7 +48,9 @@ static class FeatChecks
         var fan = Stage("forge.breaker", "hammer", ("teutonic.levy", 2, 0), ("teutonic.levy", 5, 0), ("teutonic.levy", -4, 0)); fan.E[0].Armour = 0; Go(fan, 20); Check(Lost(fan.E[1]) > 0 && Lost(fan.E[2]) == 0, "Iron Fan strikes those behind him");
         var drive = Stage("forge.anvil1", "hammer", ("teutonic.shield", 2, 0)); Go(drive, 20); Check(Dist(drive.E[0].P, drive.R.P) is > 2.7f and < 3.4f, "Driving Blow");
         var bees = Stage("forge.anvil2", "swarm", ("teutonic.marshal", 3, 0)); int whole = bees.E[0].Armour; Go(bees, 260); Check(bees.E[0].Armour == whole - 10, "Loose Plates, once");
-        var twice = Stage("song.choir4", "fork", ("teutonic.marshal", 2, 0)); int shaken = 0; Go(twice, 160, default, () => shaken = Math.Max(shaken, twice.E[0].Stagger)); Check(shaken == 20, $"Twice the Same: {shaken}");
+        // The smith adds a stagger of his own to every blow, so only the difference counts.
+        int Shaken(string steps) { var s = Stage(steps, "fork", ("teutonic.marshal", 2, 0)); int most = 0; Go(s, 160, default, () => most = Math.Max(most, s.E[0].Stagger)); return most; }
+        int twice = Shaken("song.choir4"), once = Shaken(""); Check(once > 0 && twice == once + 20, $"Twice the Same: {twice} instead of {once}");
         var beak = Stage("storm.feather4", "bow", ("teutonic.shield", 4, 0)); beak.E[0].Face = way; Go(beak, 14, default, () => beak.E[0].Face = way); Check(beak.E[0].Bared > beak.R.Tick, "Sharp Beak from behind");
         var name = Stage("graves.eye2", "bow", ("livonian.marshal", 4, 0)); Go(name, 30); Check(name.E[0].Curse > name.R.Tick && name.E[0].Stacks == 1, "A Name on the List");
         var look = Stage("graves.eye1", "eye", ("teutonic.master", 4, 0)); bool marked = false; Go(look, 130, default, () => marked |= look.E[0].Mark > look.R.Tick); Check(marked, "Hard Look");
@@ -69,7 +71,7 @@ static class FeatChecks
     static void Fires()
     {
         var scald = Stage("forge.anvil4", "bow", ("teutonic.levy", 3, 0)); scald.R.Slots[0].Due = 9999; scald.E[0].Wet = scald.E[0].Burn = 60; Go(scald, 6); Check(scald.E[0].Wet == 0 && Dist(scald.E[0].P, scald.R.P) > 3.8f, "Scald");
-        var wide = Stage("hive.embers1", "hammer", ("teutonic.levy", 2, -1.5f), ("teutonic.levy", 2, -.5f), ("teutonic.levy", 2, .5f), ("teutonic.levy", 2, 1.5f)); Go(wide, 6); Check(wide.E.Count(e => e.Burn > wide.R.Tick) == 1, "Broad Hearth");
+        var wide = Stage("hive.embers1", "hammer", ("teutonic.levy", 2, -1.2f), ("teutonic.levy", 2, -.4f), ("teutonic.levy", 2, .4f), ("teutonic.levy", 2, 1.2f)); Go(wide, 6); Check(wide.E.All(e => Lost(e) > 0) && wide.E.Count(e => e.Burn > wide.R.Tick) == 1, $"Broad Hearth: {wide.E.Count(e => Lost(e) > 0)} struck, {wide.E.Count(e => e.Burn > wide.R.Tick)} burn");
         var wood = Stage("hive.embers4", "bow", ("teutonic.levy", 1.5f, 0)); wood.R.Slots[0].Due = 9999; wood.R.Caches.Add(new(wood.R.P, 0, "bread")); Go(wood, 3); Check(wood.E[0].Burn > wood.R.Tick, "Good Wood");
         var full = Stage("hive.embers2", "bow", ("teutonic.levy", 4, 0)); full.R.Slots[0].Due = 25; full.R.Drops.Add(new("acorn", full.R.P, 1, 0)); Go(full, 45); Check(full.E[0].Burn > full.R.Tick, "Full Belly");
         int Burnt(string steps) { var s = Stage(steps, "altar", ("teutonic.levy", 4, 0)); s.R.Slots[0].Due = 2; Go(s, 4); s.R.Slots[0].Due = 9999; Go(s, 320, default, () => { s.R.Slots[0].Due = 9999; s.E[0].Burn = 0; }); return Lost(s.E[0]); }

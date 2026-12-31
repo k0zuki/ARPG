@@ -15,7 +15,7 @@
 | **The lasting tree** | All 150 steps work. Until now 52 of them did nothing | 160 |
 | **Upcoming maps** | [A new page](../art/showcase/upcoming-maps.png) in the main menu, key U. It shows the concept art of Pelkės and Piliakalniai, by day and by night. This settles neither which map comes first nor when | 161 |
 
-**Next:** you said yes to one long fight, measured with the automated player and the full tree. It shows whether a hero with many steps has become too strong.
+**The measured long fight:** the automated player played Vaidilutė's 15 minutes twice, without the tree and with all 40 points in *The full choir*. With the tree he did worse: 4,598 slain instead of 5,432, and about twice the health lost. But he found other weapons than the tree was made for, so this does not show whether a fitting tree is too strong. **Next, with your yes:** the same comparison with the same weapons both times, all ten heroes and three different fights each.
 
 ## The hidden page, for trying joined weapons
 

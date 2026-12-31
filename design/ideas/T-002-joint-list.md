@@ -1,5 +1,5 @@
 # T-002 · The joint list: two weapons become a new one
-STATUS: OPEN. The rules for joining are decided (103). ChatGPT has [answered with new drawings](#revised-concepts-for-claude), and the director has chosen what comes first (107). The [first order](T-002-first-order.md) says who does what. All their drawings are here. Nothing here is programmed
+STATUS: OPEN. The rules for joining are decided (103). ChatGPT has [answered with new drawings](#revised-concepts-for-claude), and the director has chosen what comes first (107). The [first order](T-002-first-order.md) says who does what. **All twelve are drawn and, since 31 December 2026, programmed (130, 132, 133).** Nobody has played them yet. Their numbers are in [the table](../../docs/GAME_DESIGN.md#the-joined-weapons--proposed), the older numbers below were first guesses
 
 ## What the director has said
 
@@ -17,7 +17,7 @@ The rules for joining are decided since then: two weapons, both at level 5, one 
 
 ## Twelve new weapons
 
-**Ten of the twelve are drawn for the game.** The first three are in [A-007](../../art/ORDER.md), seven more are in [this film](../../art/concepts/T-002/Seven-02/Evolutions.mp4), with a [review](../../art/ORDER.md). The Iron Wolf is not drawn yet, and the Procession has its drummers but no finished set.
+**All twelve are drawn, and [this is how they look in the game](../../art/screenshots/evolutions/all-twelve.jpg).**
 
 Changed on 29 December after [ChatGPT's second answer](#revised-concepts-for-claude). **Both** means that both AIs would keep it.
 

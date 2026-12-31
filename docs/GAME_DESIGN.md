@@ -303,6 +303,31 @@ That weapons gain levels in a run, and that marshals bring them, is APPROVED (88
 - Levels last for the run. Supports, upgrades and masteries count on top of them.
 - Some supports and masteries set a limit that a last step cannot lift: *Staring Match* still strikes one enemy, and one of the pitchfork's masteries too. The longer reach still counts.
 
+### The joined weapons · PROPOSED
+
+Two weapons at level 5 can become a new one (103, 130). It has no levels of its own and carries five supports. **All numbers are Claude's** and stand in [`evolutions.json`](../MonoGame/Core/Oak/evolutions.json).
+
+| New weapon | From | Hit | Every | Also | Damage a second in a crowd | The two old ones | More | Against one commander |
+|---|---|---|---|---|---:|---:|---:|---:|
+| The Mead Barrel | Angry Swarm + Rain Jar | 420 physical | 4 s | mead 3 tiles wide to each side for 4 s, drunk 2 s longer, a blow of a drunk soldier 50 | 3294 | 494 | 6.7 times | 0.6 times |
+| Morė | Pitchfork + Aukuras | 120 fire | 10 s | 120 twice a second for 3 s, 700 when she falls, lures within 8 tiles | 4976 | 1380 | 3.6 times | 0.3 times |
+| The Cuckoo | Omens + Evil Eye | 130 spirit | 4 s | 130 for each of up to eight notches, one loop in 4 s | 2232 | 385 | 5.8 times | 0.3 times |
+| The Iron Wolf | Hammer Blow + Spear Thrust | 380 physical | 0.8 s | up to 4 near him; every 8 s a pack of five, 450 each | 1810 | 1164 | 1.6 times | 2.6 times |
+| The Palisade | Spear Thrust + Hunting Bow | 300 physical | 3.4 s | 340 more against a tree, 60 to those beside him, impaled 2.5 s | 1953 | 384 | 5.1 times | 0.5 times |
+| The Black Ferry | Boat Pole Sweep + Rain Jar | 480 physical | 5 s | throws 4 tiles aside, slow water for 4 s | 2073 | 1211 | 1.7 times | 1.6 times |
+| The Midsummer Wheel | Hammer Blow + Aukuras | 560 fire | 5 s | track 140 a second for 2.5 s, lying wheel 280 a second for 4.5 s | 4224 | 2080 | 2.0 times | 2.6 times |
+| The Procession | Sutartinė + Wake Drum | 75 spirit | 0.83 s | each beat, up to eight drummers, one more every 5 steps | 1951 | 582 | 3.4 times | 1.6 times |
+| Aitvaras | Angry Swarm + Aukuras | 400 fire | 5 s | 80% on the way back, embers 130 a second for 3 s | 2834 | 1296 | 2.2 times | 0.7 times |
+| Laumė’s Sash | Sutartinė + Evil Eye | 620 spirit | 4.5 s | brushes 230, snap 220 and more for each brushed | 1335 | 446 | 3.0 times | 1.4 times |
+| The Fisher’s Net | Boat Pole Sweep + Hunting Bow | 200 physical | 6 s | 90 four times a second while dragged, 380 when it tears | 2376 | 1036 | 2.3 times | 1.3 times |
+| Žemyna’s Plough | Pitchfork + Omens | 120 poison | 1 s | once a second in the roots, half pace, a root stays 4 s | 1831 | 507 | 3.6 times | 1.0 times |
+
+- *Measured on 31 December 2026* in the rules without graphics: thirty soldiers round the hero, or one commander, no supports and no upgrades. Compared with both old weapons at level 5 together. *Against one commander* below 1 means that the two old weapons together were better there.
+- Fire of Morė, the wheel and Aitvaras burns 40 a second instead of 12. The plough's poison does 12 a second for each stack instead of 4.
+- **What happens to the supports:** those that suit the new weapon stay. The others move to another weapon that they fit. Whoever has no place is exchanged for one of three others of the same level.
+- **The wrong fourth weapon:** once in a run, before anything is joined and while no two weapons belong together, a marshal offers to trade one of the four for a missing partner at level 1.
+- **Claude's guesses:** only one joining in a run. The place that becomes free can be filled with a new weapon.
+
 ### What each weapon does · PROPOSED
 
 A hero starts with their own weapon. Each further one takes a slot and needs a weapon drop in a normal run. The older design's percentages remain in the full systems manuscript.

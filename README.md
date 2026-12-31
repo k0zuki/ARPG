@@ -37,7 +37,7 @@ Made by a director, Claude (code) and ChatGPT (art)</p>
 | Stage (proposed) | | What it means |
 |---|---|---|
 | **1. The 15-minute playtest** | ◀ now | Harder and fuller, with every enemy type and every skill worth choosing |
-| **2. Reasons to come back** | begun | The lasting tree and the skill smithy are in the game. Weapons that join into new ones come next |
+| **2. Reasons to come back** | begun | The lasting tree and the skill smithy are in the game. Twelve [weapons made of two others](art/screenshots/evolutions/all-twelve.jpg) are programmed and wait for the next build |
 | **3. Look and sound** | | Final style, animation, voices and music |
 | **4. The campaign** | | Village, more regions, bosses and an ending |
 

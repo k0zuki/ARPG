@@ -23,6 +23,7 @@ Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself 
 | Heroes | G, H | G opens the patrons: arrows, 1–5 or a click show one, Enter, the button or a second click on the card makes the bargain. H looks through the three masteries of this hero after the first earned point. |
 | Heroes | Tab, mouse | Switch between the 15-minute fight at the Split Oak, the 16-minute road and the 4-minute fight. |
 | Heroes | B | Try eight prebuilt combinations. Left / right selects one. Enter starts. These runs bring nothing home. |
+| Heroes | V | Try a joined weapon: every press names the next of the twelve. The run begins with its two old weapons at level 5 and brings nothing home. |
 | Heroes | E | Open the skill smithy. |
 | Heroes | T | Open the sacred grove. Point with the mouse or arrows. Click or Enter learns the whole road to a step, or gives a learned step back. In an empty tree, choose one of six gates to begin at. 1–3 choose what a road step gives. X twice clears the tree. H changes mastery after the first earned point. G opens the patron screen. Browse with arrows and press Enter to select. |
 | Heroes | J | Study the four factions. Up / down changes faction. Left / right changes rank. Tab opens the arsenal. |
@@ -35,6 +36,7 @@ Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself 
 | Combat | Esc or P | Pause and inspect your build. Losing focus also pauses live combat. |
 | Reward | 1–3, click or arrows and Enter | Take a card. R redraws free once per fight, then for 5 amber, and twice as much for each further one in the same choice. Tab does nothing here. Once the smithy has taught you, X throws the lit card away and C sets it aside for the next choice. With the mouse, click the button and then the card. |
 | Pause | Arrows, then 1–4 | Inspect a support and move it to a compatible skill. The panel warns about Velnias’s maximum HP cost. |
+| Pause | J | Join two weapons that are ready, if you left it for later. The small icons below each weapon show its partners. |
 | Pause | Tab twice, or Tab and Enter | End the run and return to the heroes. Escape after the first press takes it back. |
 | Pause or result | R | Retry this seed from the start. |
 | Result | Tab / Escape | Return to the heroes or to the title page. At the final result R and Enter are two equal buttons: the same seed or a new one. |

@@ -1,6 +1,6 @@
 # The director's page
 
-*Updated 29 December 2026. One page, always current.*
+*Updated 31 December 2026. One page, always current.*
 
 **Playtest 08 is ready, with everything new in it** (118). It passed the rule checks and the input checks. No person has played it yet, and it was not run on Windows here. Open `playtest/win-x64/VelnioNesti.exe`. Your progress from 07 comes along: every step you paid for becomes a free point.
 
@@ -30,7 +30,16 @@ All numbers are Claude's guesses.
 
 **Listen for:** is the singing still pleasant after 15 minutes? Do you hear the drawn bow before a shot?
 
-**After that:** the first joined weapon, the Mead Barrel, may be programmed once you have played this version and say so (107).
+## The twelve joined weapons are programmed
+
+[All twelve in the game](../art/screenshots/evolutions/all-twelve.jpg), [the card that joins two](../art/screenshots/evolutions/joining-card.jpg). They wait in a draft together with the corrected version of 08. The rules and the keys are checked, and pictures were looked at. **Nobody has played them, and there is no Windows version yet.**
+
+- **They hit much harder (132):** in a crowd 1.6 to 6.7 times as much as the two old weapons together, see the [table](../docs/GAME_DESIGN.md#the-joined-weapons--proposed). Against a single commander Morė, the Cuckoo, the Palisade, the Mead Barrel and Aitvaras do less than the two old ones did.
+- **Elements show on every body (133):** [fire, frost, lightning, curse, poison and water](../art/screenshots/evolutions/elements.jpg).
+- **To try them out:** press V on the page of the heroes until the weapon you want is named there. The run then begins with both old weapons at level 5. Such a run brings nothing home.
+- **Guesses to judge in play:** all numbers, only one joining in a run, and that no level follows after it.
+
+**What I need from you:** a yes to a Windows version of everything together.
 
 **Which letters?** [Four side by side](../art/screenshots/playtest-06/letters.png). **A, Grenze**, is in the game: a book letter with a trace of the monks' script. **B, Alegreya**, is calmer and the easiest to read when small. **C, Texturina**, is lighter and more ornate. Claude recommends A.
 
@@ -48,7 +57,7 @@ All numbers are Claude's guesses.
 
 | Area | Where we are | Waiting for |
 |---|---|---|
-| **Game** | Playtest 08 is the newest build | You: play it |
+| **Game** | Playtest 08 is the newest build. The corrected version and the joined weapons are programmed | You: a yes to the next build |
 | **Plan** | [Four stages and an ordered list](../docs/PLAN.md). The campaign comes last | Nobody |
 | **Outline** | [Version 0.2](../docs/GAME_OUTLINE.md) | You: approve it chapter by chapter, when you like |
 | **ChatGPT** | Its instructions are ready. It has no scheduled task for this game yet | You: [set it up once](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) |

@@ -39,6 +39,7 @@ Ask in chat, and wait for a yes, before you: open a window, start or schedule an
 |---|---|
 | `Core/Oak/` | **The rules of the current game:** fights, damage, skills, loot, ranks. No graphics |
 | `Core/Oak/balance.json` | Heroes, enemies, skills, supports, the schedule of a fight, general numbers |
+| `Core/Oak/evolutions.json` | The twelve joined weapons and their numbers. Their rules are in `Evolutions.cs` and `Works.cs`, their drawings come from `Tools/evolutions.py` |
 | `Core/Oak/rules.json` | How supports fit together, patrons, prepared builds |
 | `Core/Oak/tree.json` | The lasting tree: steps, roads, places on the screen, points. Written by `Tools/tree.py` from `design/ideas/T-006/steps.json` |
 | `Core/Oak/roster.json`, `scene.json` | Texts for enemy roles. The forest map |

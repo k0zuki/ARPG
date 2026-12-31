@@ -2,6 +2,18 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-31 · Claude · All twelve weapon evolutions
+
+- **Joining (103, 130):** two weapons at level 5 that belong together open a card. The new weapon takes the place of both, supports stay, move or are exchanged, and one place is free. *Not now* keeps it for the pause, key J. Weapon cards and the pause show what belongs together. A marshal can trade the fourth weapon once.
+- **Twelve new weapons** with their own rules in `Core/Oak/Works.cs` and all numbers in `Core/Oak/evolutions.json`. They hit 1.6 to 6.7 times as hard in a crowd as their two old ones (132).
+- **Elements on bodies (133):** fire, frost, lightning, curse, poison and water stay visible on whoever was struck for up to three seconds.
+- **To try them out:** V on the page of the heroes begins a run with two ready weapons. It brings nothing home.
+- **Checked, with the director's yes:** it compiles. All rule checks pass, also for the corrected playtest 08 underneath, which had never run before. New ones cover all twelve joinings, every hero with every new weapon, every support that fits, and the same seed giving the same fight. All input checks pass. 22 pictures were looked at.
+- **One older check was wrong, not the game:** the minute of *Set Feet* stopped early at a level-up.
+- **Not checked:** nobody has played it. No Windows build, no speed, no balance in a whole run. No automated player.
+- **Sounds that are missing:** they borrow the sounds of the old weapons for now. Own ones are wanted for the bursting barrel, straw fire, the Cuckoo's call and the howl.
+- **Still plain signs:** six icons of supports and the ferry pole. They come with the change of the art thread.
+
 ## 2026-12-31 · Claude · Everything ChatGPT has pushed
 
 - The director asked to fetch all new art. Merged unchanged: A-013 with the Iron Wolf in eight directions, the eight-way Palisade, the third pass of evolutions 05 to 12, RiverSigns, the forest watchers (G-001), the mouse pointer (A-012), and the studies of two new maps, Pelkės and Piliakalniai, with 24 sounds.

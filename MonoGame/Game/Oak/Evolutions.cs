@@ -324,9 +324,9 @@ public sealed partial class CrossingGame
             case "spirit":
                 Put(behind ? "breath-back" : "breath-front", Film(tick, 24, 17, true), q + new Vec(0, 4), left, z: 1.4f, alpha: fade);
                 // Pale threads that wind up around him, half of them behind his back.
-                for (int j = 0; j < 14; j++)
+                for (int j = 0, many = (int)(14 * Math.Max(.35f, Among(s))); j < many; j++)
                 {
-                    float t = (tick / 70f + j / 14f) % 1, turn = tick * .09f + t * 9; if (Sin(turn) < 0 != behind) continue;
+                    float t = (tick / 70f + j / (float)many) % 1, turn = tick * .09f + t * 9; if (Sin(turn) < 0 != behind) continue;
                     var a = q + new Vec(24 * MathF.Cos(turn), -4 - 72 * t + 5 * Sin(turn)); Dot(a, hue * (fade * Math.Min(1, 3 * (1 - t))), 5); Dot(a + new Vec(0, 5), hue * (.5f * fade * (1 - t)), 3);
                 }
                 break;

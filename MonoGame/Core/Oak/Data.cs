@@ -118,7 +118,9 @@ public record Boxes(double Seconds, int Near, float Within, double Told, Diction
 }
 // The marshal who carries the weapons. He returns after Every seconds, never twice at once. Hp and Hit are shares of a marshal's own values on his first visit. Each further visit multiplies them by their growth.
 public record Champion(int First, int Every, double Hp, double HpGrowth, double Hit, double HitGrowth, float Pace, int Amber, int AmberPerVisit);
-public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices, int RedrawPrice, int AmberOneIn, Upgrade[] Training, Heaps Heaps, Rake Rake, Boxes Boxes, Champion Marshal, LongFight Long, Habits Habits, Dark Night, Fright Fear, Fronts Waves, Debt Blood, Ferry Ferry, Tidings News, Hearth Hearth);
+// The harder nights a player may choose before a run (113). Each step gives every enemy so many percent more health, and so much more of the amber that is found.
+public record Steeper(int Steps, int Hp, int Amber);
+public record Schedule(int Duration, int StartHour, int[] Arrivals, Stage[] Phases, Gates Encounters, int WeaponUpgradePct, Crowd Crowd, int WeaponChoices, int RedrawPrice, int AmberOneIn, Upgrade[] Training, Heaps Heaps, Rake Rake, Boxes Boxes, Champion Marshal, LongFight Long, Habits Habits, Dark Night, Fright Fear, Fronts Waves, Debt Blood, Ferry Ferry, Tidings News, Hearth Hearth, Steeper Harder);
 public record Constants(int ArmourK, int MinResistPct, int MaxResistPct, double HitGrace, int LevelHeal, int RestHealPct, int RemedyHP,
     int RemedyAtPct, int[] RemedyLevels, int FirstCost, double CostGrowth, int DayFirePct, int NightSpiritPct, int RainColdLightningPct, int DaySeconds);
 public record Book(Fighter[] Heroes, Fighter[] Enemies, Art[] Skills, Link[] Supports, Schedule Trial, Constants Rules, Ladder Weapons, SupportGrowth SupportLevels);

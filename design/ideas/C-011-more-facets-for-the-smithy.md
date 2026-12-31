@@ -1,5 +1,5 @@
 # C-011 · More facets for the skill smithy
-STATUS: APPROVED on 29 December 2026 (113). The second page and the refund are in playtest 08, checked but not played. Harder nights follow after the long fight has been measured
+STATUS: APPROVED on 29 December 2026 (113). The second page and the refund are in playtest 08, checked but not played. Harder nights are programmed, not compiled
 PROBLEM:       The smithy only makes the body stronger: eight lines of small numbers. The director asked for more facets, and to look at what other games put there.
 WHAT YOU SEE:  You burn a card you never want to see again. The third marshal carries the weapon you ordered at home, because your evolution needs it.
 TOUCHES:       105 (amber pays for the smithy), 64 (upgrades in a run), 88 (levels from marshals), 103 (joining weapons). It changes no decision. The tree stays free of single weapons (46), the smithy would know one: the one you order.

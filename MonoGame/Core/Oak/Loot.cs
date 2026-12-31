@@ -223,7 +223,7 @@ public sealed partial class Run
             {
                 case "acorn": Gathered += d.Amount; int learned = More(d.Amount, Wisdom, ref wiser); Xp += learned; Collected += learned; Nibble(d); if (!Hushed) Cue("acorn"); break;
                 case "bread": Cue("bread"); Heal(d.Amount); Notify("Rye bread", Told); break;
-                case "amber": Amber += More(d.Amount, Fortune, ref richer); Cue("amber"); break;
+                case "amber": Amber += More(d.Amount, Fortune + T.Harder.Amber * Harder, ref richer); Cue("amber"); break;
                 default:
                     if (Wanting > finds) { finds++; Cue("weapon-found"); }
                     else { Amber += 5; Cue("amber"); Notify("Nothing left to improve   /   5 amber"); }

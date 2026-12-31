@@ -158,7 +158,7 @@ public sealed partial class CrossingGame
     void PauseOak(Run s)
     {
         Box(0, 0, 1280, 720, Ink * .95f);
-        Text(s.Hero.Name, 61, 58, 4, Paper); Label("Paused   /   " + s.Stage.Name + "    ·    " + Clock(s.Tick), 1216, 46, Gold, 2);
+        Text(s.Hero.Name, 61, 58, 4, Paper); Label("Paused   /   " + s.Stage.Name + (s.Harder > 0 ? $"    ·    Harder nights {s.Harder}" : "") + "    ·    " + Clock(s.Tick), 1216, 46, Gold, 2);
         Label($"Seed {s.Seed}   ·   {s.Kills} slain   ·   {s.Hits} hits taken", 1216, 72, Fog, 2);
         Text($"{s.Hp} / {s.MaxHp} HP     ·     {s.Armour} armour     ·     " + string.Join("     ", s.Hero.Resist.Select(k => k.Key + " " + k.Value + "%")), 64, 116, 1, Sand);
         Text($"Walk {s.Stats.Walk}%    ·    Attack {s.Stats.Speed}%    ·    Area {s.Stats.Area}%    ·    Pickup {s.Stats.Reach:0.0} tiles    ·    Lifesteal {s.Lifesteal:0.#}%   ({s.Leached} HP)" + Extras(s) + $"    ·    {s.Amber} amber", 64, 139, 0, Green);
@@ -212,8 +212,9 @@ public sealed partial class CrossingGame
         Label(Upper(s.Stage.Name) + "   /   " + Clock(s.Tick) + "   /   SEED " + s.Seed, cx, 113, Gold, 1);
         Text(lost ? "The river takes its due" : rest ? "A moment by the fire" : "The ferryman calls", cx, Row(187, 163), 4, Paper, 1);
         Rule(cx - 280, Row(248, 209), 560);
-        Text(lost ? s.Result : rest ? "Next   /   " + T.Phases[s.Room + 1].Name : s.Hero.Name + " survived the crossing", cx, Row(295, 245), 3, lost ? Warn : Green, 1);
+        Text(lost ? s.Result : rest ? "Next   /   " + T.Phases[s.Room + 1].Name : s.Hero.Name + (s.Harder > 0 ? $" survived harder night {s.Harder}" : " survived the crossing"), cx, Row(295, 245), 3, lost ? Warn : Green, 1);
         Wrap(lost ? s.Source : rest ? "Carry your build forward. Recover 30% of max HP and gain 12% of base weapon power." : "The boatman counts his passengers twice. There is one more than he took on.", cx, Row(351, 286), picture ? 570 : 664, 2, Sand, Row(28, 25), 1);
+        if (unlocked > 0) Label($"Harder nights   /   Step {unlocked} of {T.Harder.Steps} is open", cx, 440, Gold, 1);
         if (blows)
         {
             Label("The last blows", cx, 375, Gold, 1);

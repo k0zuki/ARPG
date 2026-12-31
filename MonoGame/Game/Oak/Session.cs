@@ -28,6 +28,9 @@ public sealed partial class CrossingGame
         // The large enemies felled once, by their names in the data, and whether a run of fifteen minutes was survived. Both count for good.
         public HashSet<string> Deeds { get; set; } = [];
         public bool Survived { get; set; }
+        // Harder nights: the step chosen for the next run, and the hardest one survived. The step after that is open, the first one once a long run was survived.
+        public int Harder { get; set; }
+        public int Hardest { get; set; }
         // Whether the save of an older version has been brought over, or there was none.
         public bool Carried { get; set; }
         // The mastery of each hero, in the order of the hero list. New heroes go to the end of that list.
@@ -80,6 +83,10 @@ public sealed partial class CrossingGame
     // The three things a road step can give, in the panel of the grove.
     static Rectangle RoadCard(int j) => new(874 + j * 111, 262, 105, 42);
     int Points => Grove.Earned(memory.Xp);
+    // How many steps of the harder nights are open. Unlocked: the one that the run just survived has opened, or 0.
+    int Nights => memory.Survived ? Math.Min(T.Harder.Steps, memory.Hardest + 1) : 0;
+    int unlocked;
+    static readonly Rectangle NightCard = new(612, 638, 226, 48);
     Merits Merit => new(Points, memory.Deeds, memory.Survived);
     // The page of the patrons: five cards in a row at the bottom, and the pledge under the text about the one looked at.
     static Rectangle VowCard(int j) => new(52 + j * 238, 572, 224, 90);
@@ -119,7 +126,8 @@ public sealed partial class CrossingGame
                 if (!Grove.Choices.Contains(m.Road)) m.Road = Grove.Choices[0];
                 if (B.Skills.All(k => k.Id != m.Ordered)) m.Ordered = B.Skills[0].Id;
                 if (!Grove.Gates.Contains(m.Gate)) m.Gate = Grove.Gates[0];
-                memory = m;
+                m.Hardest = Math.Clamp(m.Hardest, 0, T.Harder.Steps);
+                memory = m; memory.Harder = Math.Clamp(m.Harder, 0, Nights);
             }
         }
         catch (Exception) { unread = true; warning = "Could not read the grove save. The old file is kept. Started with an empty grove."; }
@@ -153,9 +161,9 @@ public sealed partial class CrossingGame
     void StartOak(bool repeat = false)
     {
         if (!repeat) seed = Random.Shared.Next(1, 9999999);
-        oak = new(pick, seed, span == 1, memory.Learned, memory.Spec[pick], Plan.Blessings[memory.Patron].Id, examples ? Demo : null, span == 0, memory.Roads, Smithy.Body(memory.Smithy), memory.Ordered, secret ? [.. chosen] : null);
+        oak = new(pick, seed, span == 1, memory.Learned, memory.Spec[pick], Plan.Blessings[memory.Patron].Id, examples ? Demo : null, span == 0, memory.Roads, Smithy.Body(memory.Smithy), memory.Ordered, secret ? [.. chosen] : null, examples || secret ? 0 : memory.Harder);
         foreach (var w in oak.Slots) Unpack(w.Id);
-        hand = roll = swap = earned = grown = ripe = 0; recorded = pausedOak = overview = inspect = chart = edges = parting = title = false;
+        hand = roll = swap = earned = grown = ripe = unlocked = 0; recorded = pausedOak = overview = inspect = chart = edges = parting = title = false;
         audio.Stop(); if (!muted) audio.Cue("begin");
         Jump();
     }
@@ -166,7 +174,10 @@ public sealed partial class CrossingGame
         if (recorded || s.Mode is not (State.Lost or State.Won)) return;
         recorded = true; if (capture == null) fell = clock;
         if (!Counts(s)) return;
-        if (s.Mode == State.Won && (s.Long || s.Route)) memory.Survived = true;
+        if (s.Mode == State.Won && (s.Long || s.Route))
+        {
+            int open = Nights; memory.Survived = true; memory.Hardest = Math.Max(memory.Hardest, s.Harder); if (Nights > open) unlocked = Nights;
+        }
         Bank();
         if (capture != null || args.Contains("--oak-check")) return;
         try
@@ -177,6 +188,7 @@ public sealed partial class CrossingGame
                 s.Seed,
                 s.Route,
                 s.Long,
+                s.Harder,
                 s.Room,
                 s.Tick,
                 s.Level,
@@ -403,6 +415,7 @@ public sealed partial class CrossingGame
             if (Tap(Keys.E) || At(SmithyButton)) { grove = smithy = true; examples = false; step = memory.Gate; return; }
             if (tab) span = Cycle(span + 1, 3);
             for (int j = 0; j < 3; j++) if (At(SpanCard(j))) span = j;
+            if (!examples && (Tap(Keys.N) || Btn(Buttons.LeftShoulder) || At(NightCard)) && Nights > 0) { memory.Harder = Cycle(memory.Harder + 1, Nights + 1); Save(); }
             if (!examples && Points > 0 && (Tap(Keys.H) || Btn(Buttons.RightShoulder) || At(MasteryPick))) { memory.Spec[pick] = (memory.Spec[pick] + 2) % 4 - 1; Save(); }
             if (examples) example = Cycle(example + delta, 8); else pick = digit >= 0 ? digit : Cycle(pick + delta, 10);
             for (int j = 0; j < (examples ? 8 : 10); j++) if (At(HeroCard(j))) { if (examples) example = j; else pick = j; }

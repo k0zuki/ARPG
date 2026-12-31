@@ -759,6 +759,17 @@ By calculation only. Weaker first runs bring less, and later ones with a stronge
 
 **The change from the older tree:** each step paid for becomes a free point, up to 40. The amber paid for it comes back for the skill smithy (105). Mastery and patron stay. The older save files are never changed.
 
+### Harder nights · idea APPROVED (113), numbers PROPOSED
+
+Chosen on the hero page before a run, never bought. It holds for the whole run, by day too, and for every enemy.
+
+| Status | Step | Enemy health | Amber found | Opens when |
+|---|---|---|---|---|
+| PROPOSED | 1 | +10% | +20% | The 15-minute fight or all four fights are survived |
+| PROPOSED | 2 to 5 | +10% each | +20% each | The step before is survived in one of these runs |
+
+The numbers are `harder` in [balance.json](../MonoGame/Core/Oak/balance.json). Enemies do not hit harder.
+
 ### The skill smithy · payment APPROVED, numbers PROPOSED
 
 A second page beside the grove, opened with E. It trains the body of all heroes with the amber that is left after a run (105). It does not count in build trials. All the amber paid can be taken back at any time, for nothing (113). The numbers are in `smithy.json`. The first page trains the body:

@@ -73,7 +73,7 @@ public sealed partial class CrossingGame
                 }
                 return true;
             case "altar" when a.C is { Slot.Joined: true }:
-                // A bed of embers with a clear edge: whoever stands inside burns. The straw woman, the wheel or nothing stands in the middle of it.
+                // A bed of embers with a clear edge: whoever stands inside burns. The straw woman or the wheel stands in the middle of it.
                 Glow(at, r * 1.15f, Warn * (.5f * fade)); Ring(at, r, Warn * (.75f * fade), 1, 48, width: 2);
                 int bits = (int)(r * r / 420);
                 for (int j = 0; j < bits; j++)
@@ -313,6 +313,8 @@ public sealed partial class CrossingGame
             batch.Draw(Sheet("Effects/" + key)!, P(at), new Rectangle(Turn(key, tick + (behind ? 17 : 0)) * w, 0, w, a.Tile[1]), Color.White * alpha, 0, new Vector2(flip ? w - a.Anchor[0] : a.Anchor[0], a.Anchor[1]), z, flip ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0);
         }
         float size = e.Boss ? 1.9f : e.Elite ? 1.7f : 1.45f;
+        // The fire of Aitvaras lies on nobody but the men he passed, so it leaps up on them as he goes by.
+        if (e.Element == "fire" && e.Wound?.Id == "aitvaras") size *= 1.15f + .4f * Math.Clamp((e.Lit - s.Tick - 140) / 40f, 0, 1);
         switch (e.Element)
         {
             case "fire" when e.Burn > s.Tick: if (behind) Flames("body-fire", q + new Vec(0, 2), size * 1.2f, fade, !left); else Flames("body-fire", q, size, fade, left); break;

@@ -2,6 +2,12 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-31 · Claude · Aitvaras burns the enemies, not the ground
+
+- The bed of embers where he starts is gone, with its damage (134). Whoever he passes, there and back, is struck and burns 100 a second for three seconds, before it was 40. The flames leap up on a man as he goes by.
+- The four supports for a standing fire no longer fit him, because he has none.
+- **Not compiled, not checked, not measured.** The pictures in `art/screenshots/evolutions` still show the old embers. The next allowed build checks it.
+
 ## 2026-12-31 · Claude · All twelve weapon evolutions
 
 - **Joining (103, 130):** two weapons at level 5 that belong together open a card. The new weapon takes the place of both, supports stay, move or are exchanged, and one place is free. *Not now* keeps it for the pause, key J. Weapon cards and the pause show what belongs together. A marshal can trade the fourth weapon once.

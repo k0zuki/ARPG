@@ -56,11 +56,11 @@
     "numbers": { "stride": 5, "rise": 0.25, "lost": 30 }
   },
   {
-    "from": ["swarm", "altar"], "tags": ["area", "flame", "zone"], "facts": ["fire", "burn", "hearth", "crowd"],
-    "does": "Dash to move the embers, so that both ways lead through a crowd.",
-    "art": { "id": "aitvaras", "name": "Aitvaras", "raw": 400, "period": 5, "type": "fire", "stagger": 15, "reach": 12, "width": 2.4, "flight": 16, "lasts": 3,
-      "effect": "Embers glow where you last dashed. From them a fiery serpent shoots through the crowd and back to you. On the way back he brings the acorns he stole." },
-    "numbers": { "back": 0.8, "embers": 1.8, "glow": 130, "past": 2.5, "gather": 3, "near": 16, "burn": 40 }
+    "from": ["swarm", "altar"], "tags": ["area", "zone"], "facts": ["fire", "burn", "crowd"],
+    "does": "Dash to choose where he rises, so that both ways lead through a crowd.",
+    "art": { "id": "aitvaras", "name": "Aitvaras", "raw": 400, "period": 5, "type": "fire", "stagger": 15, "reach": 12, "width": 2.4, "flight": 16,
+      "effect": "A fiery serpent rises where you last dashed. He shoots through the crowd and back to you, and everyone he passes is struck and set on fire. On the way back he brings the acorns he stole." },
+    "numbers": { "back": 0.8, "past": 2.5, "gather": 3, "near": 16, "burn": 100 }
   },
   {
     "from": ["song", "eye"], "tags": ["hex", "gaze", "area"], "facts": ["spirit", "curse", "strongest"],

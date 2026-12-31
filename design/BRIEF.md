@@ -34,7 +34,8 @@ All numbers are Claude's guesses.
 
 [All twelve in the game](../art/screenshots/evolutions/all-twelve.jpg), [the card that joins two](../art/screenshots/evolutions/joining-card.jpg). They wait in a draft together with the corrected version of 08. The rules and the keys are checked, and pictures were looked at. **Nobody has played them, and there is no Windows version yet.**
 
-- **They hit much harder (132):** in a crowd 1.6 to 6.7 times as much as the two old weapons together, see the [table](../docs/GAME_DESIGN.md#the-joined-weapons--proposed). Against a single commander Morė, the Cuckoo, the Palisade, the Mead Barrel and Aitvaras do less than the two old ones did.
+- **They hit much harder (132):** in a crowd 1.6 to 6.7 times as much as the two old weapons together, see the [table](../docs/GAME_DESIGN.md#the-joined-weapons--proposed). Against a single commander Morė, the Cuckoo, the Palisade and the Mead Barrel do less than the two old ones did.
+- **Aitvaras changed since (134):** no fire on the ground any more. Whoever he passes is struck and burns himself. This change is not compiled or seen yet, and the pictures still show the old fire on the ground.
 - **Elements show on every body (133):** [fire, frost, lightning, curse, poison and water](../art/screenshots/evolutions/elements.jpg).
 - **To try them out:** press V on the page of the heroes until the weapon you want is named there. The run then begins with both old weapons at level 5. Such a run brings nothing home.
 - **Guesses to judge in play:** all numbers, only one joining in a run, and that no level follows after it.

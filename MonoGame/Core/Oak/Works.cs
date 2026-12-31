@@ -101,7 +101,6 @@ public sealed partial class Run
                 Roll(P, false); Repeat(c, at => Roll(at, true)); Cue("altar"); break;
             case "aitvaras":
                 var from = dashedFrom is { } d && Dist(d, P) < s.Part("near") ? d : P;
-                Areas.Add(new("altar", from, (float)s.Part("embers") * w * (s.Has("slow") ? .75f : 1), Tick, Burning(c), c));
                 var serpent = Send("aitvaras", from, 900); serpent.Dir = Unit(focus - from); serpent.To = focus + serpent.Dir * (float)s.Part("past");
                 Cue("altar"); break;
             case "sash": Send("sash", P, Frames(art.Lasts)).Prey = prey; Cue("eye"); break;
@@ -368,7 +367,7 @@ public sealed partial class Run
     // Only a picture: the drummer sinks back into the ground.
     void Depart(Work w) => Show("depart", w.P, 30, w.Dir.X < 0 ? MathF.PI : 0, w.Number % 3);
 
-    // AITVARAS. 0 he coils in the embers, 1 he shoots out, 2 he turns, 3 he comes back to the hero with what he stole.
+    // AITVARAS. Nothing burns on the ground: whoever he passes is struck and carries the fire himself. 0 he coils where the last dash began, 1 he shoots out, 2 he turns, 3 he comes back to the hero with what he stole.
     void Fly(Work w)
     {
         var c = w.C!; var s = c.Slot; int age = Tick - w.Since; float step = s.Skill.Flight / 60;
@@ -380,7 +379,7 @@ public sealed partial class Run
         }
         if (w.Phase == 3) w.Dir = Unit(P - w.P);
         w.P += w.Dir * step; w.Way += step;
-        foreach (var e in Near(w.P, s.Skill.Width / 2 * Width(s)).ToArray()) if (w.Met.Add(e.Id)) Hit(e, c, w.Phase == 1 ? 1 : s.Part("back"), w.Phase == 1);
+        foreach (var e in Near(w.P, s.Skill.Width / 2 * Width(s) * (c.Has("slow") ? .75f : 1)).ToArray()) if (w.Met.Add(e.Id)) Hit(e, c, w.Phase == 1 ? 1 : s.Part("back"), w.Phase == 1);
         if (w.Phase == 1) { if (Dist(w.P, w.To) <= step || w.Way > 40) w.Turn(2, Tick); return; }
         foreach (var d in Drops) if (d.Kind is "acorn" or "amber" && Dist(d.P, w.P) < s.Part("gather")) d.Flying = true;
         if (Dist(w.P, P) < 1 || age > 240) w.Done = true;

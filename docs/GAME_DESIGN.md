@@ -317,13 +317,15 @@ Two weapons at level 5 can become a new one (103, 130). It has no levels of its 
 | The Black Ferry | Boat Pole Sweep + Rain Jar | 480 physical | 5 s | throws 4 tiles aside, slow water for 4 s | 2073 | 1211 | 1.7 times | 1.6 times |
 | The Midsummer Wheel | Hammer Blow + Aukuras | 560 fire | 5 s | track 140 a second for 2.5 s, lying wheel 280 a second for 4.5 s | 4224 | 2080 | 2.0 times | 2.6 times |
 | The Procession | Sutartinė + Wake Drum | 75 spirit | 0.83 s | each beat, up to eight drummers, one more every 5 steps | 1951 | 582 | 3.4 times | 1.6 times |
-| Aitvaras | Angry Swarm + Aukuras | 400 fire | 5 s | 80% on the way back, embers 130 a second for 3 s | 2834 | 1296 | 2.2 times | 0.7 times |
+| Aitvaras | Angry Swarm + Aukuras | 400 fire | 5 s | 80% on the way back, everyone he passes burns 100 a second for 3 s (134) | not measured again | 1296 | | |
 | Laumė’s Sash | Sutartinė + Evil Eye | 620 spirit | 4.5 s | brushes 230, snap 220 and more for each brushed | 1335 | 446 | 3.0 times | 1.4 times |
 | The Fisher’s Net | Boat Pole Sweep + Hunting Bow | 200 physical | 6 s | 90 four times a second while dragged, 380 when it tears | 2376 | 1036 | 2.3 times | 1.3 times |
 | Žemyna’s Plough | Pitchfork + Omens | 120 poison | 1 s | once a second in the roots, half pace, a root stays 4 s | 1831 | 507 | 3.6 times | 1.0 times |
 
 - *Measured on 31 December 2026* in the rules without graphics: thirty soldiers round the hero, or one commander, no supports and no upgrades. Compared with both old weapons at level 5 together. *Against one commander* below 1 means that the two old weapons together were better there.
-- Fire of Morė, the wheel and Aitvaras burns 40 a second instead of 12. The plough's poison does 12 a second for each stack instead of 4.
+- Whoever Morė or the wheel sets alight burns 40 a second instead of 12, and 100 after Aitvaras. With his old fire on the ground Aitvaras did 2.2 times as much as his two old weapons in a crowd, and 0.7 times against one commander.
+- Aitvaras no longer takes the four supports for a standing fire: *Guest Right*, *Carried Embers*, *Warm Hands* and *Fed Fire*.
+- The plough's poison does 12 a second for each stack instead of 4.
 - **What happens to the supports:** those that suit the new weapon stay. The others move to another weapon that they fit. Whoever has no place is exchanged for one of three others of the same level.
 - **The wrong fourth weapon:** once in a run, before anything is joined and while no two weapons belong together, a marshal offers to trade one of the four for a missing partner at level 1.
 - **Claude's guesses:** only one joining in a run. The place that becomes free can be filled with a new weapon.

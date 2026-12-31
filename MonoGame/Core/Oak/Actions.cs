@@ -278,7 +278,7 @@ public sealed partial class Run
         {
             if (a.Kind == "coals") Damage(z, 25, "fire", c);
             // Every beat of Morė's fire is her blow. For the others the blow has been struck, and the fire is what stays.
-            else if (s.Id == "more") Hit(z, c); else Hit(z, c, Share(s, s.Id == "wheel" ? "rest" : "glow"), false, true);
+            else if (s.Id == "more") Hit(z, c); else Hit(z, c, Share(s, "rest"), false, true);
         }
     }
     // Guest Right: the first ordinary soldier who steps into the fire from outside stops there. Whoever stood in it from the start fights on.

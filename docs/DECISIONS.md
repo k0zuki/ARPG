@@ -155,6 +155,7 @@ New decisions go here, with a number, a date and a reason. The 27 rows above cou
 | 130 | 2026-12-30 | All twelve weapon evolutions are programmed, together with joining two weapons. The order of work is Claude's choice. A build and tests still need their own yes. | The director: "start working on all weapon evos". |
 | 132 | 2026-12-31 | A joined weapon hits much harder than the two weapons it came from, and does more to the crowd. | The director: "the evolutions should have considerable damage/effect". The numbers are Claude's, see the [table](GAME_DESIGN.md#the-joined-weapons--proposed). |
 | 133 | 2026-12-31 | Whoever is struck by a joined weapon with an element shows it clearly on his body: he burns, freezes, twitches in lightning, is cursed, poisoned or drips. | The director: "the evolutions that have element damage, like aitvaras, should set enemies on fire very visibly etc". That "etc" means every element is Claude's reading. |
+| 134 | 2026-12-31 | Aitvaras leaves no fire on the ground. The enemies he passes are struck and burn themselves. | The director: "I'd imagine it more like the units that aitvaras passes get damaged and set on fire". The numbers are Claude's. |
 
 Number 131 belongs to the forest watchers and comes with their own change.
 

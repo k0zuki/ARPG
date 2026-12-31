@@ -8,6 +8,7 @@ Newest first. What was done, how it was checked, what is still open.
 - **A marshal** now still brings a weapon when all four are at level 5 and two of them can become one. Otherwise that find would never have come.
 - **The Midsummer Wheel (139):** the pairs were a mistake. *Aftershock*, or a step of the tree, sent a second wheel 0.6 seconds after the first. Now there is one, and *Aftershock* strikes once more where it falls. It rolls 7 tiles a second instead of 9, burns 2.5 seconds instead of 4.5, and the next one comes after about 4.5 seconds instead of 6.
 - **Build trials (140):** out of the title page and the page of the heroes.
+- **The Cuckoo (146):** three slow, wide calls in 6 seconds instead of eight quick ones in 4. Each call is heard, seen as two rings and cuts a notch. The blow comes with the third. However fast the weapon gets, she never calls more often than every 1.5 seconds.
 - **Order A-014** for ChatGPT: the wheel burns down to ash. The delivered sheets show it falling and flames around it, but it stays whole.
 - **Not compiled, not run.** The checks and pictures are rewritten for the new way, but have not run either.
 

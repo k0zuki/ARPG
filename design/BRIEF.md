@@ -10,6 +10,7 @@
 |---|---|---|
 | **Joined weapons** | They come with the next weapon you find after both are at level 5, as one card among three. Nothing in the game gives the pairs away any more | 138 |
 | **The Midsummer Wheel** | Only one at a time. Slower, burns down faster, and the next one comes sooner. ChatGPT can draw how it burns down: [A-014](../art/ORDER.md) | 139 |
+| **The Cuckoo** | She flies slower and calls every 2 seconds, like a real one. Each call reaches much farther, and the blow falls with every third call | 146 |
 | **Build trials** | Gone from the menus, and so is the button for trying a new weapon | 140 |
 
 This part has not been compiled or checked. It needs your yes to a build.

@@ -54,6 +54,7 @@ public sealed partial class Run
         s.Swell = Starved(s); float w = Width(s);
         switch (s.Id)
         {
+            case "cuckoo" when Out("cuckoo").FirstOrDefault() is { Way: < 1 }: s.Due = Tick + 1; return;
             case "cuckoo": Close(s); return;
             case "wolf": Bite(s, w); return;
             case "procession": Drum(s, w); return;
@@ -202,23 +203,27 @@ public sealed partial class Run
         e.Face = Unit(at - e.P);
     }
 
-    // THE CUCKOO. She arrives at the end of her loop exactly when the weapon is due.
+    // THE CUCKOO. Every call one hears cuts notches, and with the last call of a loop everyone who has some is struck (146).
+    // A bird does not call faster than so many seconds after her last call ("least"). Whatever attack speed is left over then makes the blow harder.
+    float Loop(Slot s) => (float)Math.Max(Interval(s), s.Part("calls") * s.Part("least"));
     void Circle(Work w, Slot s)
     {
-        int calls = (int)s.Part("calls"); w.Way += (1 - w.Way) / Math.Max(1, s.Due - Tick);
+        int calls = (int)s.Part("calls"); w.Way += (float)Math.Min((1 - w.Way) / Math.Max(1, s.Due - Tick), 1 / (60 * calls * s.Part("least")));
         var was = w.P; w.P = P + Dir(w.Way * MathF.Tau) * s.Skill.Reach; w.Dir = w.P - was;
         if (w.Number >= calls || w.Way * calls < w.Number + 1) return;
         w.Number++; w.Since = Tick; Show("cuckoo-call", w.P, 28); Cue("omen");
         foreach (var e in Near(w.P, s.Skill.Radius * Width(s))) { e.Notches = Math.Min(calls, e.Notches + 1); Show("notch", e.P, 20); }
+        // Her call has two beats, and the ring on the ground shows both.
+        var at = w.P; Later(24, () => Show("cuckoo-call", at, 28));
     }
     void Close(Slot s)
     {
         if (Out("cuckoo").FirstOrDefault() is { } bird) { bird.Way = 0; bird.Number = 0; }
-        s.Due = Tick + Frames(Interval(s));
+        s.Due = Tick + Frames(Interval(s)); double spare = Loop(s) / Interval(s);
         var cut = Mobs.Where(e => e.Alive && e.Notches > 0).ToArray(); if (cut.Length == 0) return;
         if (Begin(s, P, Face, Width(s), true) is not { } c) return; // Banked: the notches stay for the next loop.
         Cue("spirit-strike");
-        foreach (var e in cut) { int n = e.Notches; e.Notches = 0; Show("eye", e.P, 48); Hit(e, c, n * (1 + (n - 1) * s.Part("more") / 100)); }
+        foreach (var e in cut) { int n = e.Notches; e.Notches = 0; Show("eye", e.P, 48); Hit(e, c, n * (1 + (n - 1) * s.Part("more") / 100) * spare); }
     }
 
     // THE IRON WOLF. 0 he runs, 1 he bites, 2 he howls. Number: when he howls next.

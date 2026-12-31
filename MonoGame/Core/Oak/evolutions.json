@@ -16,9 +16,9 @@
   {
     "from": ["omen", "eye"], "tags": ["hex", "area"], "facts": ["spirit", "curse"],
     "does": "Her loop moves with you. Walk so that the same men lie under it several times.",
-    "art": { "id": "cuckoo", "name": "The Cuckoo", "raw": 130, "period": 4, "type": "spirit", "stagger": 0, "reach": 4, "radius": 2.8, "most": 1,
-      "effect": "She circles you and calls eight times. Each call cuts a notch into everyone below her. When the loop closes, all of them are struck and cursed, harder for each notch." },
-    "numbers": { "calls": 8, "more": 10 }
+    "art": { "id": "cuckoo", "name": "The Cuckoo", "raw": 220, "period": 6, "type": "spirit", "stagger": 0, "reach": 4, "radius": 4.5, "most": 1,
+      "effect": "She circles you slowly and calls three times. Each call cuts a notch into everyone around her. With the third, all of them are struck and cursed, harder for each notch." },
+    "numbers": { "calls": 3, "more": 25, "least": 1.5 }
   },
   {
     "from": ["hammer", "spear"], "tags": ["melee", "sharp", "impact"], "facts": ["physical", "stun"],

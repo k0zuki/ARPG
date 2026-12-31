@@ -103,8 +103,9 @@ static class EvolutionChecks
         var more = Stage("more", levies); int lured = 0, stands = 0, burns = -1; Go(more, 200, default, () => { if (more.Mobs.Any(e => e.Baited > more.Tick)) lured++; if (more.Works.Any(w => w.Kind == "more")) { if (stands == 0) stands = more.Tick; } if (burns < 0 && more.Mobs.FirstOrDefault(e => e.Hp < Whole) is { } hurt) { burns = more.Tick; } });
         Check(lured > 100, "nobody is lured"); Check(burns - stands is > 170 and < 200, $"she burns after {burns - stands} ticks"); Check(more.Mobs.Any(e => e.Burn > more.Tick && e.Element == "fire" && e.Lit > more.Tick), "nobody burns visibly");
         int cast = more.Slots[0].Cast; Go(more, 620); Check(more.Slots[0].Cast - cast is > 540 and < 640, $"the next one after {more.Slots[0].Cast - cast} ticks");
-        // The cuckoo: notches, then one blow for all.
-        var bird = Stage("cuckoo", [.. levies.Select(l => (l.Item1, l.Item2 - 2, l.Item3))]); int notches = 0; Go(bird, 300, default, () => notches = Math.Max(notches, bird.Mobs.Max(e => e.Notches))); Check(notches >= 2 && bird.Mobs.Any(e => e.Hp < Whole && e.Curse > bird.Tick), $"cuckoo {notches} notches");
+        // The cuckoo: notches, then one blow for all. She never calls faster than a real one, also with every bonus to attack speed.
+        var bird = Stage("cuckoo", [.. levies.Select(l => (l.Item1, 2 - l.Item2, l.Item3))]); int notches = 0; Go(bird, 460, default, () => notches = Math.Max(notches, bird.Mobs.Max(e => e.Notches)));
+        var quick = Stage("cuckoo", levies); int heard = 0, last = -999, least = 999; Go(quick, 900, default, () => { quick.Slots[0].Due -= 3; foreach (var w in quick.Works.Where(w => w.Kind == "cuckoo" && w.Since == quick.Tick && w.Number > 0)) { heard++; least = Math.Min(least, w.Since - last); last = w.Since; } }); Check(heard > 5 && least >= 88, $"{heard} calls, {least} ticks apart"); Check(notches >= 2 && bird.Mobs.Any(e => e.Hp < Whole && e.Curse > bird.Tick), $"cuckoo {notches} notches");
         // The wolf: bites on his own and calls the pack.
         var wolf = Stage("wolf", levies); bool pack = false; Go(wolf, 700, default, () => pack |= wolf.Works.Any(w => w.Kind == "grey")); Check(pack && wolf.Mobs.Any(e => e.Hp < Whole), "wolf");
         // The palisade: moves whom it catches, and stakes stay at trees.

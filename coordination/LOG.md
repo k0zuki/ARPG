@@ -28,7 +28,7 @@ Newest first. What was done, how it was checked, what is still open.
 | Ragana | 4,387 | 5,834 | 6,551 | 2,502 | -62% |
 | Butautas of the Village | 4,920 | 5,505 | 3,984 | 4,090 | +3% |
 
-- **Result:** a full tree helps clearly, but does not break the fight. On average 27% less health lost and 10% more slain. Nothing in the tree is changed. Ragana and Herkus gain most, Birutė and Butautas nothing. Three fights for each hero are few, so the single heroes are only a hint.
+- **Result:** a full tree helps clearly, but does not break the fight. On average 27% less health lost and 10% more slain. Nothing in the tree is changed. Ragana and Herkus save the most health, Birutė and Butautas none. Three fights for each hero are few, so the single heroes are only a hint.
 - **Harder nights (113):** Claude recommends the five steps as planned, 10% more enemy health and 20% more amber each. Whether the last one is too hard has not been measured.
 
 ## 2026-12-31 · Claude · One long fight measured, without the tree and with it

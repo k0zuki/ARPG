@@ -2,12 +2,129 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-31 · Claude · Playtest 09
+
+- **In it:** the corrected playtest 08 (119 to 129), the twelve joined weapons (130, 132 to 135), the forest watchers (131), the ferry pole, the omen stick and the last six icons. Firelight and linen are always on, without a switch (136).
+- **Checked, with the director's yes:** it compiles without a warning. All rule checks and all input checks pass. All 111 pictures were looked at. The finished Linux build passes the input checks too.
+- **Corrected on the way:** the new wheel was hardly stronger than its two old weapons, because it now leaves the crowd behind. Its blow is 900 instead of 560, its track 280 instead of 140 and the lying wheel 450 instead of 280 a second. On the pause page the partners of a weapon covered its fifth support, and one button on the page of the heroes was too narrow for its text.
+- **The watchers** can be seen by day when one looks for them. By night Thorn Crown is almost invisible in the picture, only the eyes show. The art thread may want to look at that.
+- **Not checked:** nobody has played it. Not run on Windows. No speed, no sounds, no automated player for the balance of a whole run.
+- **Own sounds** for the bursting barrel, straw fire, the Cuckoo's call and the howl are still missing.
+
+## 2026-12-31 · Claude · The wheel rolls farther
+
+- It rolls 12 tiles instead of 7.5 and goes round a tree instead of falling at its foot (135). There is one wheel at a time: it burns down in 4.5 seconds, and then the next one comes. A dash into it sets it rolling again at once. The bar under its icon fills while it burns down.
+- Faster attacks shorten the burning, so the next wheel comes sooner.
+- Checked with playtest 09, see above.
+
+## 2026-12-31 · Claude · Aitvaras burns the enemies, not the ground
+
+- The bed of embers where he starts is gone, with its damage (134). Whoever he passes, there and back, is struck and burns 100 a second for three seconds, before it was 40. The flames leap up on a man as he goes by.
+- The four supports for a standing fire no longer fit him, because he has none.
+- Checked with playtest 09, see above.
+
+## 2026-12-31 · Claude · All twelve weapon evolutions
+
+- **Joining (103, 130):** two weapons at level 5 that belong together open a card. The new weapon takes the place of both, supports stay, move or are exchanged, and one place is free. *Not now* keeps it for the pause, key J. Weapon cards and the pause show what belongs together. A marshal can trade the fourth weapon once.
+- **Twelve new weapons** with their own rules in `Core/Oak/Works.cs` and all numbers in `Core/Oak/evolutions.json`. They hit 1.6 to 6.7 times as hard in a crowd as their two old ones (132).
+- **Elements on bodies (133):** fire, frost, lightning, curse, poison and water stay visible on whoever was struck for up to three seconds.
+- **To try them out:** V on the page of the heroes begins a run with two ready weapons. It brings nothing home.
+- **Checked, with the director's yes:** it compiles. All rule checks pass, also for the corrected playtest 08 underneath, which had never run before. New ones cover all twelve joinings, every hero with every new weapon, every support that fits, and the same seed giving the same fight. All input checks pass. 22 pictures were looked at.
+- **One older check was wrong, not the game:** the minute of *Set Feet* stopped early at a level-up.
+- **Not checked:** nobody has played it. No Windows build, no speed, no balance in a whole run. No automated player.
+- **Sounds that are missing:** they borrow the sounds of the old weapons for now. Own ones are wanted for the bursting barrel, straw fire, the Cuckoo's call and the howl.
+
 ## 2026-12-31 · Claude · Everything ChatGPT has pushed
 
 - The director asked to fetch all new art. Merged unchanged: A-013 with the Iron Wolf in eight directions, the eight-way Palisade, the third pass of evolutions 05 to 12, RiverSigns, the forest watchers (G-001), the mouse pointer (A-012), and the studies of two new maps, Pelkės and Piliakalniai, with 24 sounds.
 - **All twelve evolutions are now drawn.** Programming has begun (decision 130).
 - **Checked:** folders, and every file against the checksum in its manifest. **Not checked:** nothing has run in the game.
 - **Left on their branches:** `T-002/Seven` and the drafts of 25 to 27 December, all replaced by later versions.
+
+## 2026-12-31 · Claude · Three watchers at the treeline (G-001, 131)
+
+- **Used, all three sheets unchanged,** with ChatGPT's eight trees, its odds and its three entrances. The same entrance never comes twice in a row. The figures replace the old shadow, the eyes alone stay and may now appear along the inner edges of the forest too. They do nothing, make no sound and lie under night and fog.
+- **How often, by calculation:** about five sightings in a full run of 15 minutes, at most. One of the eight trees is in the picture from about a fifth of all places where the hero can stand, so a figure should show itself about once in two runs. Eyes come more often.
+- More trees or other odds are a change in `MonoGame/Tools/watchers.py`. The drawing is in `MonoGame/Game/Oak/Watchers.cs`.
+- **Checked:** checksums and sizes, and that all eight trees follow the rules of the map and stand on a birch at the right point of its trunk. **Not compiled and not run.** Three pictures for the next allowed test are prepared.
+- **To look at then, as ChatGPT asks:** the hand on a swaying trunk, Crooked Back beside a warning, and the crown against dense leaves at night.
+
+## 2026-12-31 · Claude · The ferry pole, the omen stick and the last six icons (RiverSigns)
+
+- **Used, all nine pictures unchanged:** the pole with its cloth at Alder Ford and at the edge of the screen, the omen stick in flight and at the boots, and the icons of Guest Right, Carried Embers, Warm Hands, Fed Fire, Staring Match and Bad News Travels. No plain shape on ChatGPT's list is left. `MonoGame/Tools/signs.py` converts them.
+- The ring, the lowering of the pole, the 50 ticks of the bell tug and the 32 ticks of the stick are as before.
+- **Claude's choices:** the pole at the ford darkens at night like the boxes, the sign at the edge does not, because it has to be found. While the pole is lowered it turns and no longer becomes shorter. At the edge only its upper part is drawn, as far as the old one reached.
+- **Checked:** checksums and sizes, and that the 42 older icons are unchanged point by point. **Not compiled and not run.** Bad News Travels at 27 points on the pause page is still to be looked at in the game.
+- It is separate from the corrected playtest 08, which comes without this art.
+
+## 2026-12-31 · Claude · Weaker linen behind all buttons
+
+- The linen of the menus has its own strength now, 20% instead of the 28% of the forest (129). It is `MenuLinen` in `MonoGame/Game/Assets/Oak/Look/look.json`.
+- New on linen: the painted map under the tree in the sacred grove and the large pictures in the field guide. The patrons, heroes, title, smithy and the picture after a fight had it already. Letters, buttons and symbols stay clean.
+- **Checked:** the small program for the graphics card compiles in a browser and its packed file reads back correctly. The preview is made from the painting of Velnias.
+- **Not compiled and not run in the game.**
+
+## 2026-12-29 · Claude · Stopped soldiers hold still, and trees cover finds and weapon effects
+
+- **Why they jerked, found by reading the code:** in the Aukuras every critical burn threw a stopped soldier back again, up to 2.5 times a second. The same happened to anybody stunned who was hit again. Besides, soldiers held by the fork or by ice stopped in the middle of a stride, frozen ones went on finishing their blow, and in a tight crowd the picture changed between walking and standing at every small push. Whoever stood right above or below the hero kept turning from left to right.
+- **Changed:** only the blow that stops a soldier throws him back, then he stays doubled over until he is free. Fire no longer throws anybody back. Ice holds one pose, a pinned soldier stands. In a crowd a soldier is seen walking only when he really gets along, and he keeps his side until he clearly turns. A stunned knight still breathes on his knees, that is drawn so on purpose.
+- **Only the pictures changed,** not how long anybody is stopped, not the damage and not the paths.
+- **Trees and huts (128)** now cover acorns, amber, bread and weapon effects in part. Fires, puddles, rings of song and drum and blood lie under them on the ground. Warnings, enemy arrows, blows of spirits, a dropped weapon and the hero's ring stay in front. New file `MonoGame/Game/Oak/Layers.cs`.
+- **Not compiled and not run.** Three more sheets of the size of the screen are drawn for every picture, so the speed is worth a look on the director's computer.
+
+## 2026-12-29 · Claude · A new page for the patrons, and what only each hero can do
+
+- **Patrons (126):** the text about the patron is now the largest thing on the page: the name, what you get and what it costs, each under its own heading. The painting fills the screen. The five patrons stand in a row of cards at the bottom. A click, an arrow or a number only shows a patron. The button, Enter or a second click makes the bargain. The texts are written new and say the exact numbers, compared with the code.
+- **Heroes (126):** every hero has a panel with what no other hero can do. Krivis's shows the five amounts of Auka and what happens at each, Vaidilutė's the level at which each voice comes. Weapon, walk, speed, area and pickup moved up into one row to make room.
+- **In the fight:** Krivis sees the next amount beside his Auka, for example 12 / 25, and a line tells him what has just happened when he reaches one.
+- **Found:** after 200 Auka nothing more happens for the rest of a run. That is unchanged.
+- The numbers for tougher enemies, the marshal, the rake and the priests (122 to 125) are merged into the same branch.
+- **Not compiled and not run.** The two pages were composed outside the game with its own letters and frames, to see that every text fits.
+
+## 2026-12-29 · Claude · Tougher enemies, a stronger marshal, a rarer rake and healing that counts
+
+- **Enemies (122):** the health of every enemy is multiplied by 1.15, 1.4, 1.7, 2.05 and 2.45 in the five stages of the long fight, instead of 1, 1.08, 1.16, 1.25 and 1.35. The four road fights get 1.15, 1.3, 1.5 and 1.7. Spirits grow a little slower by themselves, so that the last ones can still be beaten before dawn.
+- **Weapons:** only the Wake Drum changes, 6.5 tiles instead of 7.5 like the song, because it would otherwise be the strongest of all. The calls of Wrong Choir follow.
+- **Marshal (123):** he now grows with every visit and not with the minutes. If nobody lets him wait, he has about 670 health at 4:00 instead of 520, 4,070 at 10:25 instead of 1,410, and 8,400 at 13:10 instead of 1,850.
+- **Rake (124):** 2 of 16 entries in the bag of every box, 12.5%. The bag is now in `balance.json`. Acorns fill most of the gap.
+- **Priests (125):** they heal a share of the full health, 20% a second for the Livonians and 12% for the Teutons. Any hit by a weapon still breaks the prayer for 4 seconds, so rings that reach a priest stop him all the time.
+- **Checks:** four rule checks follow the new numbers, one of them now also covers the rake.
+- **Not compiled and not run.** Everything is by calculation.
+- **Watch:** the first three minutes for Krivis, Ragana and Vingaudas. A late marshal who takes too long. More living soldiers at once, so also speed. Fewer kills early also mean slower levels.
+
+## 2026-12-29 · Claude · Linen on the menus, clearer day and night, rays of light
+
+- Three wishes of the director after playtest 08 (127).
+- **Menus.** The title painting, hero portraits, patron paintings and cards, the grove behind the tree and the smithy, and the picture after a fight lie on linen at the same 28% as the forest. Letters, frames, symbols and the map do not. New pictures get it with `BeginArt()` or `Art()` in `MonoGame/Game/Oak/Look.cs`.
+- **Day and night.** By day the ground is up to 32% brighter and warmer, and the dark edges of the screen are half as strong. Warnings, fire and amber keep their colour. By night the dark over the ground is 70% instead of 55%. Rain takes away most of the extra brightness, slowly and not at once.
+- **Rays.** Nine soft beams stay at their place in the forest while the camera moves. They turn redder towards evening and are gone at night and in rain.
+- All numbers are in `MonoGame/Game/Assets/Oak/Look/sky.json`. The rules of the fight are untouched.
+- **Checked:** both small programs for the graphics card compile in a browser and their packed files read back correctly. Previews were made from screenshots of playtest 08.
+- **Not compiled and not run in the game.** Open: are soldiers and spirits still easy to see in the darker night, do the rays disturb, and speed.
+
+## 2026-12-29 · Claude · Menu sounds of pebbles and bones
+
+- The director picked three menu sounds by ear (121): pebbles for hover and click, a handful of small bones for a choice. They are cut from free recordings by `MonoGame/Tools/recordings.py`. The hover has three takes and the click two, so that they do not repeat like a machine.
+- The pages already asked for these sounds, so no code changed.
+- **Checked:** the files are the ones the director heard, at the same loudness.
+- **Not compiled and not run** with them. Whether the hover tires on long lists is open. Its volume is `menu-hover` in `MonoGame/Game/Assets/Recordings/recordings.json`.
+
+## 2026-12-29 · Claude · Sutartinė is weaker
+
+- The director found it still too strong in playtest 08, a mix of damage, reach and stopping, and as strong at level 1 as it should be at level 4 or 5 (120).
+- **Why it was so strong:** it reaches everybody around without aiming, so it grows with the crowd. Every ring cursed again, so the burst of 50 came about every 4.5 seconds. And a **mistake, there since the first version:** the voices of Vaidilutė from her third level on worked for every hero who found the song.
+- **Changed:** 48 damage instead of 60, 6.5 tiles instead of 7.5, one tile more at level 5 instead of 1.5. The voices are hers alone. One use curses the same soldier once, so the burst needs three uses. Level 5 now has the damage and reach that level 1 had.
+- **By calculation, with 15 soldiers inside 7.5 tiles:** Vaidilutė about 245 damage a second at level 1 instead of 356, and 342 at level 5 instead of 499. Other heroes with the song lose about half. For comparison at level 1: hammer 162, sweep 229. The tree and the smithy add little to the song.
+- **Not compiled and not run.** A new rule check for the voices is written, the example on the card *Tyla* and the 24 neutral hits of the song in the checks follow the new damage.
+- **Watch:** the Wake Drum keeps its numbers and now reaches farther than the song. For any other hero it is the stronger of the two.
+
+## 2026-12-29 · Claude · First corrections to playtest 08
+
+- **The invisible pointer (119).** The code asks Windows to show it on every page, and MonoGame passes that on correctly, so the cause is **not found**. The game now draws a pointer of its own, which does not depend on Windows. It turns amber over everything that can be clicked. In the fight it appears while the mouse moves. It is ChatGPT's sun pin, order [A-012](../art/ORDER.md), delivered the same day (`MonoGame/Tools/pointer.py`).
+- **Everything by mouse.** Keys named in the lines of help can be clicked: fullscreen, lightning, sound and field guide, learning and clearing in the grove, moving a support to another weapon in the pause, and map, edges and pause in the fight. Clearing the grove now asks once more.
+- **Sounds.** Rain at 80% and the six notes of the song at 40% of before. The effects slider begins at 85; whoever still has the 100 of the first build gets 85 once. The yell from an empty box begins at the yell itself, without 0.87 seconds of growl before it.
+- **Prepared for menu sounds:** the pages already ask for `menu-hover`, `menu-click` and `menu-choose`. They stay silent, or use the older sound, until the director has picked new ones.
+- **Not compiled and not run yet.** The director chose to wait until all feedback is in. New input checks for clicking are written.
 
 ## 2026-12-29 · Claude · Playtest 08
 

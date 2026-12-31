@@ -91,11 +91,11 @@ public sealed partial class Run
     public Soldier Spawn(Fighter d, Vector2 p, bool bearer = false)
     {
         var m = T.Marshal; double minutes = Room * T.Duration / 60d + Tick / 3600d;
-        Soldier e = new(d, ++Spawned, p, Round(d.Hp * Stage.Hp * (bearer ? m.Hp + m.HpPerMinute * minutes : d.Faction == "night" ? T.Night.Hp + T.Night.HpPerMinute * minutes : 1)), Tick) { Bearer = bearer };
+        Soldier e = new(d, ++Spawned, p, Round(d.Hp * Stage.Hp * (bearer ? m.Hp * Math.Pow(m.HpGrowth, Bearers) : d.Faction == "night" ? T.Night.Hp + T.Night.HpPerMinute * minutes : 1)), Tick) { Bearer = bearer };
         if (d.Faction == "night") e.Might = T.Night.Hit + T.Night.HitPerMinute * minutes;
         if (bearer)
         {
-            e.Might = m.Hit + m.HitPerMinute * minutes; nextBearer = Tick + m.Every * 60; Cue("marshal");
+            e.Might = m.Hit * Math.Pow(m.HitGrowth, Bearers); nextBearer = Tick + m.Every * 60; Cue("marshal");
             Notify(++Bearers == 1 ? "The marshal   /   He carries a choice of weapons" : "The marshal returns   /   Stronger than before");
         }
         e.Seek = P; Mobs.Add(e); Show("dust", p, 28);
@@ -221,6 +221,9 @@ public sealed partial class Run
             if (spirit && !hushed && Dist(e.P, P) < T.Night.HushWithin) { hushed = true; hush = e; hushFrom = Tick; }
             if (spirit && !Night) { e.Hp = 0; Show("steam", e.P); Cue("steam"); continue; }
             if (e.Stunned > Tick || e.Ice > Tick) { e.Wind = e.Rush = e.Leap = 0; Disturb(e); continue; }
+            // Stakes or a net hold him. Whoever is drunk has forgotten the hero.
+            if (e.Caught > Tick) { e.Wind = e.Rush = e.Leap = 0; e.Moving = e.Charging = false; Disturb(e); continue; }
+            if (e.Drunk > Tick) { Brawl(e); continue; }
             if (e.Rush > Tick) { Rush(e); continue; }
             if (e.Leap > Tick) { Lunge(e); continue; }
             if (e.Spent > Tick) { e.Moving = false; continue; }
@@ -243,6 +246,7 @@ public sealed partial class Run
                 if (Tick >= e.Wind) { e.Wind = 0; Release(e); }
                 continue;
             }
+            if (e.Baited > Tick) { Worry(e); continue; }
             float range = Reach(e.Role), d = Dist(e.P, P);
             if (d > 32 && Tick % 60 == e.Id % 60 && e.Role is not ("zaltys" or "kaukas"))
             {
@@ -315,6 +319,7 @@ public sealed partial class Run
                 if (r < 1.1f) repel += r < .0001f ? Dir(i * 2.39f) : Unit(delta) * (1.05f - MathF.Sqrt(r)) * 2.35f;
             }
             float slow = e.Slow > Tick ? .30f : 0;
+            if (e.Mired > Tick) slow += .5f;
             if (e.Poison.Count >= 5) slow += .4f;
             if (N("26") && e.Wet > Tick) slow += .15f;
             if (N("36") && e.Shock > Tick) slow += .1f;
@@ -387,7 +392,7 @@ public sealed partial class Run
         e.P = Terrain.Slide(e.P, e.Thrown * step, .35f); e.Walk += Dist(prior, e.P); e.Moving = true;
         if (Tick % 4 == 0) Show("dust", prior, 27);
     }
-    // A priest kneels and prays while wounded men of his Order stand in his circle. Twice a second it heals all of them.
+    // A priest kneels and prays while wounded men of his Order stand in his circle. Twice a second it gives all of them a share of their full health, in percent.
     // Circles do not add up. A weapon that hits him, a stagger or ice breaks the prayer.
     void Tend(Soldier e)
     {
@@ -397,7 +402,7 @@ public sealed partial class Run
         if (wounded.Length == 0) { e.Pray = 0; return; }
         if (e.Pray == 0) { e.Pray = Tick; e.Moving = false; }
         if (Tick - e.Pray < Frames(Ways.PrayerStart)) return;
-        foreach (var z in wounded) if (z.Blessed <= Tick) { z.Hp = Math.Min(z.Max, z.Hp + a.Heal); z.Blessed = Tick + 29; }
+        foreach (var z in wounded) if (z.Blessed <= Tick) { z.Hp = Math.Min(z.Max, z.Hp + Math.Max(1, Round(z.Max * a.Heal / 100d * (z.Role is "marshal" or "master" ? Ways.PrayerLeader : 1)))); z.Blessed = Tick + 29; }
     }
     void Disturb(Soldier e)
     {

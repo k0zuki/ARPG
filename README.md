@@ -4,8 +4,8 @@
 Made by a director, Claude (code) and ChatGPT (art)</p>
 
 <p align="center"><img src="art/showcase/title.png" alt="The title page: the ferryman and a drenched knight with a duck on his helmet, a burning hillfort behind them" width="100%"></p>
-<p align="center"><img src="art/showcase/split-oak-night.png" alt="A night fight at the Split Oak: Herkus the Smith among crusaders" width="49%"> <img src="art/showcase/sacred-grove.png" alt="The sacred grove, a round tree of 150 steps with six regions" width="49%"></p>
-<p align="center"><sub>Pictures from playtest 08. Art, balance and title are not final.</sub></p>
+<p align="center"><img src="art/showcase/split-oak-night.png" alt="A night fight at the Split Oak: Aitvaras, a fiery serpent, burns soldiers around Herkus the Smith" width="49%"> <img src="art/showcase/sacred-grove.png" alt="The sacred grove, a round tree of 150 steps with six regions" width="49%"></p>
+<p align="center"><sub>Pictures from playtest 09. Art, balance and title are not final.</sub></p>
 
 <p align="center">
 <a href="design/BRIEF.md">Where we are</a> ·
@@ -30,14 +30,14 @@ Made by a director, Claude (code) and ChatGPT (art)</p>
 
 **On Windows:** download the project, then open `playtest/win-x64/VelnioNesti.exe`. **On Linux:** run `./playtest/linux-x64/VelnioNesti`. Keep each program beside its libraries and Assets folder.
 
-**WASD** moves, **Space** dashes, **P** pauses, **Tab** shows the map. The weapons attack by themselves. Music, effects and the firelight look are set in the corner of the main menu and of the pause. All controls are in the [play guide](MonoGame/README.md).
+**WASD** moves, **Space** dashes, **P** pauses, **Tab** shows the map. The weapons attack by themselves. Music and effects are set in the corner of the main menu and of the pause. All controls are in the [play guide](MonoGame/README.md).
 
 ## Where we are
 
 | Stage (proposed) | | What it means |
 |---|---|---|
 | **1. The 15-minute playtest** | ◀ now | Harder and fuller, with every enemy type and every skill worth choosing |
-| **2. Reasons to come back** | begun | The lasting tree and the skill smithy are in the game. Weapons that join into new ones come next |
+| **2. Reasons to come back** | begun | The lasting tree and the skill smithy are in the game. Twelve [weapons made of two others](art/screenshots/evolutions/all-twelve.jpg) are in the game |
 | **3. Look and sound** | | Final style, animation, voices and music |
 | **4. The campaign** | | Village, more regions, bosses and an ending |
 

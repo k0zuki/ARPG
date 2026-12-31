@@ -1,5 +1,5 @@
 # T-002 · First order: the Mead Barrel, Morė and the Cuckoo
-STATUS: OPEN. On 29 December 2026 the director allowed **only the drawing for now**. ChatGPT has drawn all of it, [review in A-007](../../art/ORDER.md). **Nothing is programmed.** The director has played playtest 08 since, so the next step is the director's yes to begin
+STATUS: OPEN. On 29 December 2026 the director allowed **only the drawing for now**. ChatGPT has drawn all of it, [review in A-007](../../art/ORDER.md). **Programmed on 31 December 2026** together with the other nine (130). The numbers in the game are higher than here, see [the table](../../docs/GAME_DESIGN.md#the-joined-weapons--proposed)
 
 The director chose these three on 29 December 2026 (107), the barrel first. The rules for joining are decided (103). **The numbers here are Claude's guesses**, except those with a decision, and will stand in the data file.
 

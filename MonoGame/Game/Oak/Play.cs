@@ -54,7 +54,7 @@ public sealed partial class CrossingGame
         {
             if (s.Mode == State.Draft)
             {
-                if (s.Level < Habit || wishes.Length == 0 || s.Trading) return;
+                if (s.Level < Habit || wishes.Length == 0 || s.Trading || s.Joining) return;
                 int at = wishes.Select(x => s.Options.FindIndex(o => o.Name.Equals(x, StringComparison.OrdinalIgnoreCase))).FirstOrDefault(i => i >= 0, 0);
                 Console.WriteLine($"  {Clock(s.Tick)} took {s.Options[at].Name}"); Take(at); continue;
             }

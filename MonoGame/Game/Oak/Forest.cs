@@ -55,12 +55,15 @@ public sealed partial class CrossingGame
         TDoc Load<TDoc>(string key) => JsonSerializer.Deserialize<TDoc>(File.ReadAllText(Asset("Oak/" + key + ".json")), new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
         atlas = Load<Index>("atlas"); vfx = Load<BookFx>("effects");
         figures = Load<FigureBook>("figures");
+        if (File.Exists(Asset("Oak/Evolutions/sheets.json"))) joined = Load<JoinedArt>("Evolutions/sheets");
         if (File.Exists(Asset("Oak/Grove/grove.json"))) groveBook = Load<GroveBook>("Grove/grove");
         if (File.Exists(Asset("Oak/Symbols/symbols.json"))) symbols = Load<SymbolBook>("Symbols/symbols").Ids;
+        if (File.Exists(Asset("Oak/Watchers/watchers.json"))) watching = Load<WatchBook>("Watchers/watchers");
+        if (File.Exists(Asset("Oak/Signs/signs.json"))) signs = Load<SignBook>("Signs/signs");
         portraitFiles = Directory.GetFiles(Asset("Oak"), "??-*.png").OrderBy(f => f).Select(f => Path.GetFileNameWithoutExtension(f)).ToArray();
         foreach (var k in new[] { "seals", "alder", "timber", "undergrowth", "effects-0" }) Picture(k);
         // Read now, so that no enemy makes the fight stutter when he first appears.
-        foreach (var folder in new[] { "Figures", "Signals", "Icons", "Patrons", "Finds", "Effects", "Map", "Moments", "Title", "Frames", "Symbols", "Chart" }) if (Directory.Exists(Asset("Oak/" + folder)))
+        foreach (var folder in new[] { "Figures", "Signals", "Icons", "Patrons", "Finds", "Effects", "Map", "Moments", "Title", "Frames", "Symbols", "Chart", "Pointer", "Signs", "Watchers" }) if (Directory.Exists(Asset("Oak/" + folder)))
             foreach (var f in Directory.GetFiles(Asset("Oak/" + folder), "*.png")) Picture(folder + "/" + Path.GetFileNameWithoutExtension(f));
         mapTexture = new(GraphicsDevice, Map.Width, Map.Height);
         mapTexture.SetData(Map.Tiles.SelectMany(row => row.Select(c => c switch
@@ -72,11 +75,11 @@ public sealed partial class CrossingGame
             '5' => new Color(54, 48, 36),
             _ => new Color(99, 93, 68)
         })).ToArray());
-        field = new(GraphicsDevice, 1280, 720);
+        field = new(GraphicsDevice, 1280, 720); puddles = new(GraphicsDevice, 1280, 720); litter = new(GraphicsDevice, 1280, 720); flying = new(GraphicsDevice, 1280, 720);
         land = Load<Land>("Map/map"); Settle();
         oakLoaded = true; ReadSettings(); Recall(); LoadLook();
     }
-    void UnloadOak() { foreach (var texture in oakArt.Values) texture.Dispose(); mapTexture?.Dispose(); field?.Dispose(); UnloadLook(); }
+    void UnloadOak() { foreach (var texture in oakArt.Values) texture.Dispose(); mapTexture?.Dispose(); field?.Dispose(); puddles?.Dispose(); litter?.Dispose(); flying?.Dispose(); UnloadLook(); }
     Vec Screen(Vec p) => p * 16 - scroll;
     static float Sin(float v) => MathF.Sin(v);
     static float Cos(float v) => MathF.Cos(v);
@@ -84,9 +87,7 @@ public sealed partial class CrossingGame
     record Bird(Vec P, int Start, float Speed, float Rise, float Phase);
     readonly List<Bird> flock = [];
     Random ambience = null!;
-    int flyAt, watchAt, watchEnd;
-    bool shadow;
-    Vec eyes;
+    int flyAt;
     void AmbientStep(Run s)
     {
         int t = s.Tick;
@@ -102,28 +103,17 @@ public sealed partial class CrossingGame
         flock.RemoveAll(q => t - q.Start > 900);
         steps.RemoveAll(q => t - q.Start >= 80 || t < q.Start);
         if (s.Moving && t % 18 == 0 && Terrain.Water(s.P)) steps.Add((s.P, t));
-        if (t >= watchAt)
-        {
-            watchAt = t + 290;
-            for (int i = 0; i < 80; i++)
-            {
-                int x = (int)camera.X / 16 + ambience.Next(1, 38), y = (int)camera.Y / 16 + ambience.Next(5, 20);
-                if (Terrain.Tile(x, y) != '1' || Terrain.Tile(x, y - 1) != '1' || Dist(s.P, new(x, y)) < 6) continue;
-                if (Terrain.Block(x + 3, y) && Terrain.Block(x - 3, y) && Terrain.Block(x, y + 3) && Terrain.Block(x, y - 3)) continue;
-                if (x > 22 && x < 178 && y > 20 && y < 113) continue;
-                eyes = new(x, y); watchEnd = t + 240; watchAt = t + ambience.Next(2600, 5200); shadow = ambience.Next(2) == 0; break;
-            }
-        }
+        Watch(s);
     }
-    static readonly Color NightAir = new(8, 21, 43), DuskAir = new(170, 77, 32);
+    static readonly Color NightAir = new(6, 16, 34), DuskAir = new(170, 77, 32);
     // How thickly the colours of the hour and of the rain lie over the ground.
-    static (float night, float dusk) Haze(double hour, float dark, bool rain)
-        => (.075f + dark * .48f + (rain ? .08f : 0), .105f * Math.Max(0, 1 - Math.Abs((float)hour - 18) / 2.75f));
+    (float night, float dusk) Haze(double hour, float dark)
+        => ((sky.DayHaze + dark * (sky.NightHaze - sky.DayHaze) + clouds * sky.RainHaze) / 100, .105f * Math.Max(0, 1 - Math.Abs((float)hour - 18) / 2.75f));
     // The same for things that stand on the ground but are drawn after it, such as boxes. Wood and clay are about this bright: 120, 90, 70.
     // Every kind of thing takes on its own share of it, set in figures.json.
     Color Dimmed(Run s, string kind)
     {
-        var (night, dusk) = Haze(s.Hour, (float)(1 - s.Sun), s.Rain); float kept = (1 - night) * (1 - dusk);
+        var (night, dusk) = Haze(s.Hour, (float)(1 - s.Sun)); float kept = (1 - night) * (1 - dusk);
         float share = figures.Air[kind];
         float Part(int n, int d, float own) => 1 - share * (1 - Math.Min(1, kept + (n * night * (1 - dusk) + d * dusk) / own));
         return new Color(Part(NightAir.R, DuskAir.R, 120), Part(NightAir.G, DuskAir.G, 90), Part(NightAir.B, DuskAir.B, 70));
@@ -132,28 +122,11 @@ public sealed partial class CrossingGame
     float dread;
     void Woodlands(Run s)
     {
-        scroll = new Vec(MathF.Round(camera.X), MathF.Round(camera.Y));
-        Grounds(s);
+        Grounds(s); DrawWatcher(s);
         int tick = s.Tick / 5 * 5; float t = tick / 60f;
         batch.End(); BeginDoubled();
-        // Silhouettes sit below the weather, fog and dusk colour pass.
-        if (watchEnd > tick)
-        {
-            var p = Screen(eyes);
-            float a = Math.Clamp(Math.Min(watchEnd - tick, 240 - watchEnd + tick) / 64f, 0, 1);
-            if (shadow) for (int j = 0; j < 26; j++)
-                {
-                    float w = j < 8 ? Math.Min(3, 1 + j) : Math.Min(7, 3 + (j - 7) * .8f);
-                    int x = (int)p.X + Round(Sin(t * .9f + j * .14f)), y = (int)p.Y - 26 + j;
-                    float alpha = .48f * a * Math.Min(1, (26 - j) / 13f);
-                    Box(x - (int)w, y, 2 * (int)w, 1, Color.Black * alpha);
-                    Box(x - (int)w - 1, y, 2 * (int)w + 2, 1, Color.Black * (alpha * .24f));
-                }
-            p.Y -= shadow ? 21 : 8;
-            if (Math.Abs(watchEnd - tick - 120) > 6) for (int i = -1; i <= 1; i += 2)
-                { Glow(p + new Vec(i * 2, 0), 4, Gold * (a * .18f)); Dot(p + new Vec(i * 2, 0), Sand * (.74f * a)); }
-        }
-        float dark = (float)(1 - s.Sun); var (night, dusk) = Haze(s.Hour, dark, s.Rain);
+        DrawEyes(s);
+        float dark = (float)(1 - s.Sun); var (night, dusk) = Haze(s.Hour, dark);
         Box(0, 0, 640, 360, NightAir * night); Box(0, 0, 640, 360, DuskAir * dusk);
         for (int i = 0; i < 10; i++)
         {
@@ -207,7 +180,8 @@ public sealed partial class CrossingGame
                 int f = s.Tick % 6720 - 2880; if (f >= 0 && f < 20) Box(0, 0, 640, 360, Ice * (.24f * (1 - f / 20f)));
             }
         }
-        batch.Draw(vignette, Vector2.Zero, Color.White);
+        batch.End(); Rays(s); BeginDoubled();
+        batch.Draw(vignette, Vector2.Zero, Color.White * (1 - sky.ClearEdges / 100 * Bright(s)));
         if (!pausedOak && s.Mode == State.Fight) dread += ((s.Mobs.Any(e => e.Alive && e.D.Faction == "night" && Dist(e.P, s.P) < 16) ? 1 : 0) - dread) * .03f;
         if (dread > .02f) batch.Draw(vignette, Vector2.Zero, Color.White * (dread * .85f));
         if (s.Hurt > s.Tick) Box(0, 0, 640, 360, Red * ((s.Hurt - s.Tick) * .013f * (s.Mode == State.Lost ? Math.Clamp(1 - (clock - fell) / 30f, 0, 1) : 1)));

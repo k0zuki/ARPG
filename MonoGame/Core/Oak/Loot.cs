@@ -118,7 +118,7 @@ public sealed partial class Run
         if (Hp >= MaxHp || Sated) credit = 0;
     }
     Random loot = null!, stock = null!, luck = null!;
-    static readonly string[] Prizes = ["amber", "bread", "rake", "empty", "amber", "bread", "acorn", "empty", "rake", "amber"];
+    static string[] Prizes => T.Boxes.Bag;
     // A trial: broken boxes are replaced by new ones out of sight, so the forest never runs empty.
     void Restock()
     {

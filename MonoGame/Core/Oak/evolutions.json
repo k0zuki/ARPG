@@ -1,0 +1,86 @@
+[
+  {
+    "from": ["swarm", "jar"], "tags": ["projectile", "area", "zone"], "facts": ["physical", "crowd"],
+    "does": "Throw it where the crowd is thickest, and stay out of reach of the brawl.",
+    "art": { "id": "mead", "name": "The Mead Barrel", "raw": 420, "period": 4, "type": "physical", "stagger": 20, "reach": 10, "radius": 3, "flight": 16, "lasts": 4,
+      "effect": "A barrel bursts in the thickest crowd. Ordinary soldiers in the mead are drunk: they forget you and beat each other. Commanders and spirits stay sober." },
+    "numbers": { "sober": 2, "blow": 50, "every": 1.2, "seek": 6 }
+  },
+  {
+    "from": ["fork", "altar"], "tags": ["flame", "area", "zone"], "facts": ["fire", "burn", "hearth", "crowd"],
+    "does": "Lure them to her, then get away before she burns.",
+    "art": { "id": "more", "name": "Morė", "raw": 120, "period": 10, "type": "fire", "stagger": 0, "reach": 9, "radius": 3.4, "lasts": 3, "most": 1,
+      "effect": "A straw woman stands up in the crowd. Ordinary soldiers go for her instead of you. After 3 seconds she burns upright, and everyone near her burns too. Then she falls." },
+    "numbers": { "far": 5, "lure": 3, "call": 8, "beat": 0.5, "fall": 700, "burn": 40 }
+  },
+  {
+    "from": ["omen", "eye"], "tags": ["hex", "area"], "facts": ["spirit", "curse"],
+    "does": "Her loop moves with you. Walk so that the same men lie under it several times.",
+    "art": { "id": "cuckoo", "name": "The Cuckoo", "raw": 130, "period": 4, "type": "spirit", "stagger": 0, "reach": 4, "radius": 2.8, "most": 1,
+      "effect": "She circles you and calls eight times. Each call cuts a notch into everyone below her. When the loop closes, all of them are struck and cursed, harder for each notch." },
+    "numbers": { "calls": 8, "more": 10 }
+  },
+  {
+    "from": ["hammer", "spear"], "tags": ["melee", "sharp", "impact"], "facts": ["physical", "stun"],
+    "does": "Before a howl he looks the way you last walked. So you aim the pack.",
+    "art": { "id": "wolf", "name": "The Iron Wolf", "raw": 380, "period": 0.8, "type": "physical", "stagger": 35, "reach": 13, "radius": 1.6, "targets": 4, "most": 1,
+      "effect": "He is always there and hunts alone, marksmen and priests first. From time to time he howls, and a grey pack runs through the crowd." },
+    "numbers": { "pace": 11, "howl": 8, "least": 3, "pack": 5, "packRaw": 450, "packPace": 14, "packRun": 24, "lane": 1.1 }
+  },
+  {
+    "from": ["spear", "bow"], "tags": ["melee", "sharp", "impact", "area"], "facts": ["physical", "impale", "push", "stun", "carries", "crowd"],
+    "does": "Stand so that trees are behind them.",
+    "art": { "id": "palisade", "name": "The Palisade", "raw": 300, "period": 3.4, "type": "physical", "stagger": 40, "reach": 8, "width": 5.5, "flight": 13,
+      "effect": "A row of stakes rushes away from you and pushes everyone before it. Whoever is pushed against a tree, a hut or a fence is impaled there. Large enemies are hurt where they stand." },
+    "numbers": { "pin": 340, "hold": 2.5, "spill": 60 }
+  },
+  {
+    "from": ["sweep", "jar"], "tags": ["melee", "area", "impact", "zone"], "facts": ["physical", "push", "wet", "stun", "carries", "crowd"],
+    "does": "It keeps its line, even if you turn away. Set it going and leave.",
+    "art": { "id": "ferry", "name": "The Black Ferry", "raw": 480, "period": 5, "type": "physical", "stagger": 30, "reach": 10, "width": 3.4, "flight": 20, "push": 4, "lasts": 4,
+      "effect": "An empty boat rushes once through the crowd and throws soldiers to both sides. The dark water behind it slows everyone for a while." },
+    "numbers": { "run": 22 }
+  },
+  {
+    "from": ["hammer", "altar"], "tags": ["area", "impact", "flame", "zone"], "facts": ["fire", "burn", "hearth", "stun", "crowd"],
+    "does": "Dash into the lying wheel and it rolls again at once.",
+    "art": { "id": "wheel", "name": "The Midsummer Wheel", "raw": 900, "period": 5, "type": "fire", "stagger": 45, "reach": 7.5, "radius": 3.2, "flight": 9, "lasts": 4.5, "most": 2,
+      "effect": "A burning wheel rolls far through the crowd and leaves a track of fire. Then it falls over and burns down, and the next one comes." },
+    "numbers": { "run": 12, "wide": 1.2, "rest": 450, "track": 280, "trackLasts": 2.5, "kick": 1.8, "burn": 40 }
+  },
+  {
+    "from": ["song", "drum"], "tags": ["wave", "area"], "facts": ["spirit"],
+    "does": "Walk round a crowd, and it stands inside your funeral. Whoever stands still is silent.",
+    "art": { "id": "procession", "name": "The Procession", "raw": 75, "period": 0.83, "type": "spirit", "stagger": 0, "reach": 2.4, "radius": 2.4, "most": 8,
+      "effect": "Every five steps you strike the drum, and one of the dead stands up in your footprint with a drum of his own. They take turns, one half on each beat. Dashes do not count." },
+    "numbers": { "stride": 5, "rise": 0.25, "lost": 30 }
+  },
+  {
+    "from": ["swarm", "altar"], "tags": ["area", "zone"], "facts": ["fire", "burn", "crowd"],
+    "does": "Dash to choose where he rises, so that both ways lead through a crowd.",
+    "art": { "id": "aitvaras", "name": "Aitvaras", "raw": 400, "period": 5, "type": "fire", "stagger": 15, "reach": 12, "width": 2.4, "flight": 16,
+      "effect": "A fiery serpent rises where you last dashed. He shoots through the crowd and back to you, and everyone he passes is struck and set on fire. On the way back he brings the acorns he stole." },
+    "numbers": { "back": 0.8, "past": 2.5, "gather": 3, "near": 16, "burn": 100 }
+  },
+  {
+    "from": ["song", "eye"], "tags": ["hex", "gaze", "area"], "facts": ["spirit", "curse", "strongest"],
+    "does": "Walk sideways to sweep it over his friends.",
+    "art": { "id": "sash", "name": "Laumė’s Sash", "raw": 620, "period": 4.5, "type": "spirit", "stagger": 40, "reach": 9, "width": 1.8, "targets": 8, "lasts": 3,
+      "effect": "A woven band runs from you to the strongest enemy. Whoever it brushes is hurt and cursed. Then it pulls straight and snaps, harder for each of them." },
+    "numbers": { "brush": 230, "more": 25, "snap": 220, "slack": 6 }
+  },
+  {
+    "from": ["sweep", "bow"], "tags": ["melee", "area", "impact"], "facts": ["physical", "push", "stun", "carries", "crowd"],
+    "does": "Drag them into water or fire, or walk round a heavy one.",
+    "art": { "id": "net", "name": "The Fisher’s Net", "raw": 200, "period": 6, "type": "physical", "stagger": 25, "reach": 9, "radius": 2.6, "lasts": 4,
+      "effect": "A net falls on a group and you hold the rope. Walk away and it drags them behind you until it tears. A heavy enemy holds it fast." },
+    "numbers": { "throw": 0.4, "drag": 90, "tear": 380, "rope": 3.5, "haul": 14, "slack": 7, "pull": 0.2 }
+  },
+  {
+    "from": ["fork", "omen"], "tags": ["hex", "area", "zone"], "facts": ["poison"],
+    "does": "Lead them back across your own path.",
+    "art": { "id": "plough", "name": "Žemyna’s Plough", "raw": 120, "period": 1, "type": "poison", "stagger": 0, "reach": 14, "radius": 1.1, "lasts": 4,
+      "effect": "Roots break out of the ground where you have walked. Whoever stands in them walks at half his pace and is poisoned. They stop nobody, there are gaps." },
+    "numbers": { "step": 1.5, "gap": 4, "grow": 0.35, "venom": 12 }
+  }
+]

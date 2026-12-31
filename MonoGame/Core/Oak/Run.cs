@@ -45,6 +45,13 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     public int Reeled = -100, Rime;
     public float Recoil;
     public bool Cut;
+    // So that nobody twitches in the pictures. Drift: how he really gets along, without the pushing of a crowd. Was: where he stood a moment ago.
+    // Treads: whether he is seen walking. Halted: since when he is stunned or frozen, 0 when he is not. Kept: the side he looked to last.
+    public Vector2 Drift, Was = p;
+    public bool Treads, Kept = true;
+    public int Halted;
+    // Who looks almost straight up or down keeps his side.
+    public bool Left => Math.Abs(Face.X) > .12f ? Face.X < 0 : Kept;
     // Since when he looks back at a spirit, and at which. Meanwhile he hardly walks.
     public int Glance = -1000;
     public Soldier? Ghost;
@@ -52,6 +59,12 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     public int Lured; public Vector2 Lure;
     public float Walk;
     public Cast? Wound;
+    // What the joined weapons do to him. Drunk: until when, from which barrel, and when he can strike again. Baited: until when he goes for the straw woman, and where she stands.
+    // Caught: until when stakes or a net hold him. Mired: until when he walks at half his pace. Notches of the cuckoo. Singed: when a track of fire can burn him again.
+    public int Drunk, Swing, Baited, Caught, Mired, Notches, Singed;
+    // The element of a joined weapon that struck him, and until when it shows on him. Only for the picture.
+    public string Element = ""; public int Lit;
+    public Cast? Barrel; public Vector2 Bait;
 }
 public record Effect(string Id, Vector2 P, int Start, int Life, float Angle, float Size, Vector2? End, string Text);
 public sealed class Area(string kind, Vector2 p, float radius, int start, int life, Cast? cast = null, Soldier? owner = null)
@@ -75,7 +88,8 @@ public sealed class Shot(Vector2 p, Vector2 v, int life, Cast? cast, Soldier? en
     public Cast? C = cast;
     public Soldier? Owner = enemy;
     public HashSet<int> Seen = [];
-    public bool Returning, Skipped, Fledged;
+    // Lobbed: it flies over everyone and bursts where it comes down.
+    public bool Returning, Skipped, Fledged, Lobbed;
 }
 public sealed class Insect(Vector2 p, int life, Cast c)
 {
@@ -103,6 +117,8 @@ public sealed class Cast(Slot slot, int id, Vector2 origin, double power)
     public double Boost;
     public bool Rested;
     public HashSet<int>? Met;
+    // Whom the voices of Vaidilutė have cursed in this use.
+    public HashSet<int>? Cursed;
     public Dictionary<int, (int voice, int tick)> Pairs = [];
     public HashSet<int> Victims = [];
 }
@@ -157,10 +173,10 @@ public sealed partial class Run
     public void StartRoom()
     {
         Mode = State.Fight;
-        Mobs.Clear(); Areas.Clear(); Bees.Clear(); Shots.Clear(); Waves.Clear(); Fx.Clear(); events.Clear(); deaths.Clear(); Sounds.Clear(); Dead.Clear(); feared.Clear();
+        Mobs.Clear(); Areas.Clear(); Bees.Clear(); Shots.Clear(); Waves.Clear(); Works.Clear(); Fx.Clear(); events.Clear(); deaths.Clear(); Sounds.Clear(); Dead.Clear(); feared.Clear();
         Tick = WaveIndex = Dash = Safe = Slow = Sick = Nightmare = Hurt = Shield = ShieldUntil = LapKills = DashEnd = Brisk = 0; stretch = 0;
         firstWave = firstArc = firstCurse = bread = 0; lastHeal = -60; nextBee = 120; Wall = -60; CastTick = -100; Hp90 = Hp180 = 0;
-        Shuffled = Dressing = Moving = false; priorAnswer = null; bank = null; Momentum = 0;
+        Shuffled = Dressing = Moving = false; priorAnswer = dashedFrom = null; sown = 0; bank = null; Momentum = 0;
         SiteIndex = new[] { 0, 2, 1, 4 }[Room]; P = Pos(SiteIndex); Nav.Fill(P); Scatter(); nextPush = 90; ghosts = coming = trained = 0; drip = 0; nextBearer = T.Marshal.First * 60;
         Bell = -1; FerryUntil = 0; hush = null; hushed = false;
         foreach (var s in Slots) { s.Due = 20; s.Previous = null; s.Count = s.Hungry = 0; s.Lead = s.Swell = 0; s.Cast = -100; }
@@ -273,7 +289,7 @@ public sealed partial class Run
         ActiveEffects();
         while (deaths.Count > 0) deaths.Dequeue()();
         if (Mode != State.Fight) return;
-        Orders();
+        Orders(); Gait();
         while (deaths.Count > 0) deaths.Dequeue()();
         Mobs.RemoveAll(e => !e.Alive);
         Peak = Math.Max(Peak, Mobs.Count);
@@ -282,6 +298,8 @@ public sealed partial class Run
         if (Tick >= Limit) { Mode = Route && Room < 3 ? State.Rest : State.Won; if (Mode == State.Won) Cue("victory"); return; }
         if (finds > 0) { finds--; Arm(); return; }
         if (gift) { gift = false; Present(); return; }
+        if (Exchange()) return;
+        if (ripened) { ripened = false; if (Ripe.Any(e => !asked.Contains(e.Id))) { Propose(); return; } }
         if (rollExtra > 0) { rollExtra--; Deal(); return; }
         if (Board()) return;
         LevelUp();

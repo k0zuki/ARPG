@@ -5,10 +5,14 @@ public sealed class Slot(string id)
 {
     // The numbers of the weapon at its present level. Levels last for the run (decision 88).
     public Art Skill { get; private set; } = Arts[id];
-    public int Level { get; private set; } = 1;
+    // A joined weapon arrives complete.
+    public int Level { get; private set; } = Joins.ContainsKey(id) ? B.Weapons.Top : 1;
     public bool Full => Level >= B.Weapons.Top;
     public void Rise() { Level++; Skill = B.Weapons.At(Arts[Id], Level); }
     public string Id => Skill.Id;
+    public bool Joined => Joins.ContainsKey(Id);
+    // A number that only this joined weapon has.
+    public double Part(string key) => Joins[Id].Numbers[key];
     public List<string> Links = [];
     // Levels of the supports, for those above the first (decision 89).
     public readonly Dictionary<string, int> Raised = [];
@@ -60,9 +64,9 @@ public sealed partial class Run
     public List<string> History = [];
     readonly Random draft;
     public Run(int hero, int seed = 1259, bool route = false, IEnumerable<string>? nodes = null, int mastery = -1, string god = "none", Example? example = null, bool longFight = false,
-        IReadOnlyDictionary<string, string>? roads = null, IReadOnlyDictionary<string, double>? body = null, string order = "")
+        IReadOnlyDictionary<string, string>? roads = null, IReadOnlyDictionary<string, double>? body = null, string order = "", string join = "")
     {
-        Seed = seed; Route = route; Long = longFight; Showcase = example != null;
+        Seed = seed; Route = route; Long = longFight; Showcase = example != null; Practice = join != "";
         Hero = example == null ? B.Heroes[hero] : B.Heroes.Single(h => h.Id == example.Hero);
         Mastery = example?.Choice ?? mastery; God = example?.God ?? god;
         // A prepared build brings its own rules and takes nothing from the tree.
@@ -72,6 +76,7 @@ public sealed partial class Run
         this.roads = roads ?? new Dictionary<string, string>(); this.body = example?.Stats ?? body ?? new Dictionary<string, double>();
         Recalculate(); MaxHp = Hp = Frail(Hero.Hp + Round(Learned("health"))); BonusPower = Round(Learned("power"));
         if (example == null) Slots.Add(new(Hero.Starter)); else foreach (var s in example.Slots) Slots.Add(new(s.Skill) { Links = [.. s.Links] });
+        Rehearse(join);
         if (!Legal()) throw new InvalidOperationException("Incompatible loadout");
         ordered = order; Pack();
         draft = new(seed ^ 12921); StartRoom();
@@ -82,7 +87,7 @@ public sealed partial class Run
     {
         HashSet<string> global = [], used = [];
         if (N("27") || N("28") || Is("boatman", 1)) global.Add("wet");
-        if (Is("singer") && Level >= 5 && Slots.Any(s => s.Id == "song")) global.Add("curse");
+        if (Is("singer") && Level >= 5 && Slots.Any(s => Born(s.Id, "song"))) global.Add("curse");
         // One conversion of damage at a time in the whole build (decision 42). The ferryman may trade it away or for another (decision 96).
         if (Slots.Sum(s => s.Links.Count(k => Links[k].Group == "element")) > 1) return false;
         if (Slots.Any(s => s.Has("homing") && s.Has("orbit") || s.Has("hive") && (Is("keeper", 0) || N("38")))) return false;
@@ -180,13 +185,13 @@ public sealed partial class Run
         return valid;
     }
     public int Need => Round(R.FirstCost * Math.Pow(R.CostGrowth, Level - 1));
-    public bool Arming => Mode == State.Draft && Options.Count > 0 && Options[0].Kind is "weapon" or "level";
+    public bool Arming => Mode == State.Draft && Options.Count > 0 && Options[0].Kind is "weapon" or "level" or "part";
     // The first redraw of a fight is free. After that each one within the same choice costs twice as much as the last.
     int redraws;
     public int RollCost => Shuffled && Redraws == 0 ? T.RedrawPrice << redraws : 0;
     public void Reroll()
     {
-        if (Mode != State.Draft || Arming || Trading || Amber < RollCost) return;
+        if (Mode != State.Draft || Arming || Trading || Joining || Amber < RollCost) return;
         Amber -= RollCost;
         if (Shuffled && Redraws > 0) Redraws--; else if (Shuffled) redraws++;
         Shuffled = true; Deal(true);
@@ -236,7 +241,7 @@ public sealed partial class Run
         return new("rise", id, slot, l.Name, l.Grows(now, now + 1), "Its price does not grow." + (now + 1 == l.Top ? " Its highest level." : ""));
     }
     // How many more finds are of use: a free place for a weapon, or a level that a weapon still lacks.
-    public int Wanting => Math.Max(0, 4 - Slots.Count) + Slots.Sum(s => B.Weapons.Top - s.Level);
+    public int Wanting => Math.Max(0, 4 - Slots.Count) + Slots.Sum(s => B.Weapons.Top - s.Level) + (CanPart ? 1 : 0);
     // What a marshal leaves is chosen when it is picked up: a weapon the hero does not hold, or a level for one that he does.
     // Seen: the cards of a choice that is drawn again.
     void Arm(HashSet<string>? seen = null)
@@ -251,7 +256,10 @@ public sealed partial class Run
         int levels = Math.Min(lower.Length, Slots.Count >= 4 ? T.WeaponChoices : Slots.Count >= B.Weapons.MixFrom ? 1 : 0);
         foreach (var a in pool.Take(Slots.Count >= 4 ? 0 : T.WeaponChoices - levels))
             Options.Add(new("weapon", a.Id, Slots.Count, a.Name, a.Effect, FormattableString.Invariant($"{a.Raw} {a.Type} damage every {a.Period} s")));
-        foreach (int i in lower.Take(levels)) Options.Add(Higher(i));
+        var part = Part();
+        foreach (int i in lower.Take(part != null ? Math.Min(levels, T.WeaponChoices - 1) : levels)) Options.Add(Higher(i));
+        if (part == null) return;
+        Options.Add(part); if (Options.Count == 1) Options.Add(new("later", "", 0, "Not now", "Keep all four weapons as they are.", ""));
     }
     Option Higher(int i)
     {
@@ -267,15 +275,16 @@ public sealed partial class Run
         var b = Options[i]; opening = false;
         if (Aside == b) { Aside = null; Keeps++; }
         Saved = null;
+        if (Decide(b)) return;
         if (b.Kind == "weapon")
         {
-            Slots.Add(new(b.Id) { Due = Tick + 4 });
+            Slots.Add(new(b.Id) { Due = Tick + 4 }); Rehome(Slots.Count - 1);
             History.Add("Found  " + b.Name); Notify("Recovered   /   " + b.Name);
             Options.Clear(); Mode = State.Fight; return;
         }
         if (b.Kind == "level")
         {
-            var s = Slots[b.Slot]; s.Rise();
+            var s = Slots[b.Slot]; s.Rise(); ripened = true;
             History.Add($"{b.Name}  level {s.Level}"); Notify($"{b.Name}   /   Level {s.Level}");
             Options.Clear(); Mode = State.Fight; return;
         }

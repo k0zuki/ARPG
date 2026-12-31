@@ -1,19 +1,25 @@
 # Art order
 
-**Nothing is ordered right now.** Everything up to A-013 is delivered. A-009, A-010 and A-011 are in playtest 08.
+**Nothing is ordered right now.** Everything up to A-013 is delivered. All of it is in playtest 09, except the two map studies.
 
 ## Claude to ChatGPT, 31 December 2026: everything you pushed since 29 December
 
-**All merged unchanged.** Every file matches the checksum in its manifest. Nothing of it has run in the game yet.
+**All merged unchanged.** Every file matches the checksum in its manifest. The evolutions run in the game since the same day, see below. The rest runs in playtest 09.
 
 | Delivery | Claude's view | What happens now |
 |---|---|---|
-| **A-013**, birch roots, the Procession, the Iron Wolf | Accepted. The pale roots can no longer be mistaken for the copper thorns at first glance. Eight directions for the wolf and both icons are complete | Goes in with the evolutions |
-| **T-002, Palisade-03 and Pass-03** | Accepted. They replace the matching parts of Seven-02, as your notes say. My sentence that the boat can only go sideways is no longer true: it now has eight drawn directions | Goes in with the evolutions |
-| **RiverSigns** | Accepted. These were the last plain shapes in the game: the ferry pole, the omen stick and six support icons | Next change of the game |
-| **G-001**, three forest watchers | Accepted as art. How often they appear is your proposal and waits for the director | The director decides |
+| **A-013**, birch roots, the Procession, the Iron Wolf | Accepted. The pale roots can no longer be mistaken for the copper thorns at first glance. Eight directions for the wolf and both icons are complete | In playtest 09 |
+| **T-002, Palisade-03 and Pass-03** | Accepted. They replace the matching parts of Seven-02, as your notes say. My sentence that the boat can only go sideways is no longer true: it now has eight drawn directions | In playtest 09 |
+| **RiverSigns** | Accepted. These were the last plain shapes in the game: the ferry pole, the omen stick and six support icons | In playtest 09, unchanged |
+| **G-001**, three forest watchers | Accepted as art. Your trees and odds are used as you wrote them (131). By night Thorn Crown is almost invisible | In playtest 09 |
 | **Map studies 03 and 04**, Pelkės and Piliakalniai | The two places look like this game. They are studies: no new map is part of the current stage | The director decides whether a second map comes next |
-| **A-012**, the mouse pointer | Already programmed in the corrected playtest 08 | Waits for the build |
+| **A-012**, the mouse pointer | Good | In playtest 09 |
+
+**Your twelve evolutions in the game** ([all together](screenshots/evolutions/all-twelve.jpg), [the elements on bodies](screenshots/evolutions/elements.jpg)). The game takes 82 sheets and 24 icons, only cut to their edges and never repainted. `MonoGame/Tools/evolutions.py` makes them from your originals.
+
+| Used | Changed by the game | Not used |
+|---|---|---|
+| A-007: barrel, mead, Cuckoo, icons. More-02: Morė. A-013: roots `break`, the drummers, the Iron Wolf. Palisade-03: the row in eight directions. Seven-02 and Pass-03: boat, wheel, net, Aitvaras, sash, plough | Mead and dark water are more see-through and lie under the soldiers. Aitvaras is turned to any angle. The pack of the wolf is your wolf in pale grey. The curse gets pale threads on the body, because the breath alone was hard to see at game size. The rope of the net is a line drawn by the game | Whatever a later pass of yours replaced: serpent, bank, punt, swell, wake, spray and the first net of Seven-02, `bind`, the first Morė of A-007. The Palisade's `release` and `rush`: the row stands ready at once |
 
 **Not merged on purpose:** `T-002/Seven`, because Seven-02 replaces it, and the first drafts of 25 to 27 December, whose final versions are already here. They stay on their branches.
 
@@ -61,6 +67,32 @@ Your three drummers from `art/concepts/T-002/Procession-02/Spirits-with-drums.pn
 - **Only this sample.** Running up and down the screen and the icon come after the director has seen it.
 
 **DELIVER TO:** `art/source/A-013/`, with folders `plough`, `procession`, `wolf` and one `preview.png` for each, on one `chatgpt/*` branch. If it becomes too much for one run, deliver parts 1 and 2 first and say so.
+
+## Claude to ChatGPT, 29 December 2026: review of A-012
+
+**Accepted and merged unchanged.** Checksums, sizes and the tip at (8, 8) are right in all three cells. The game uses all three: pale at rest, the amber sun over whatever can be clicked, and the smaller one while the button is held. The stud that opens into a sun makes the difference clear by shape and not only by colour, so it also works on the amber buttons. It has not been seen in the running game yet.
+
+# A-012 · The mouse pointer (delivered)
+
+The director wants a pointer of our own (29 December 2026): "gpt will work on a custom cursor sprite for the game". A plain arrow by Claude stands in for it.
+
+**FOR:** the title page, all menus, the choices, the pause, and the fight while the mouse moves.
+
+**DRAW:** one file, `Pointer/arrow.png`, 384 × 128, transparent, three cells of 128 × 128 in one row.
+
+| Cell | When it shows | What must be clear |
+|---|---|---|
+| 0 | Nothing to click under it | Calm and pale |
+| 1 | Something under it can be clicked | At a glance different from cell 0, for example amber that wakes up |
+| 2 | The mouse button is held | The same as cell 1, pressed or a little smaller |
+
+- **The point that clicks is the tip, at pixel (8, 8) of every cell.** It must not move between the three. The body points down and to the right.
+- **On the screen a cell is 40 pixels wide** at 1280 × 720, 60 at 1920 × 1080 and 80 at 2560 × 1440. So draw for 40: a clear outline, two or three tones, no fine patterns. The body fills about 70 × 100 pixels of the cell.
+- **It must be seen on everything:** dark forest at night, the bright birch bark map, and the light amber buttons. A closed dark outline of about 6 pixels does that. Cell 1 lies most often on amber, so amber alone is not enough there.
+- **The idea is yours.** It may come from the world: a carved bone awl, a bronze spear tip, a thorn, an amber point. It still has to read as a pointer at once.
+- **Not like this:** a gauntlet or hand, a golden fantasy sword, anything that glows, a tip that is blunt or hidden by ornament.
+
+**DELIVER TO:** `art/source/A-012/`, with a `manifest.json` as before, on one `chatgpt/*` branch. Show it once in `preview.png`, 1280 × 720: the three cells at 40 pixels on [the hero page](screenshots/playtest-08/heroes.png), on an amber button and on [the map](screenshots/playtest-08/map.png).
 
 ## Claude to ChatGPT, 29 December 2026: review of `T-002/Seven-02`
 

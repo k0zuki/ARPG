@@ -4,7 +4,7 @@ namespace Skuodas;
 public sealed partial class Run
 {
     (Cast c, int until, double power)? bank;
-    float Width(Slot s) => (Stats.Area + (float)(Wider + s.Swell)) * .01f * (s.Has("widen") ? 1 + (float)s.Of("widen") / 100 : s.Has("focus") ? .65f : 1);
+    public float Width(Slot s) => (Stats.Area + (float)(Wider + s.Swell)) * .01f * (s.Has("widen") ? 1 + (float)s.Of("widen") / 100 : s.Has("focus") ? .65f : 1);
     public double Interval(Slot s) => (s.Interval * (Is("hunt", 0) && s.Id == "bow" ? 1.2 : 1) + (N("18") && Tag(s.Id, "melee") ? .35 : 0)) * 100 / Stats.Speed;
     // What a support does to the damage of its weapon, always.
     static double Weight(string id, int rank) => Links[id].Power * (Links[id].Climb is { Damage: true } ? 1 + Links[id].At(rank) / 100 : 1);
@@ -12,7 +12,7 @@ public sealed partial class Run
     {
         double mult = 1 + (T.WeaponUpgradePct * Room + BonusPower) / 100d;
         foreach (var k in s.Links) mult *= Weight(k, s.Rank(k));
-        if (Is("keeper") && !Tag(s.Id, "minion")) mult *= .85;
+        if (Is("keeper") && !Tag(s.Id, "minion") && !Born(s.Id, "swarm")) mult *= .85;
         if (Is("smith", 0) && Tag(s.Id, "melee")) mult *= .9;
         if (Choir && Tag(s.Id, "impact") && !Tag(s.Id, "wave")) mult *= .7;
         return mult;
@@ -37,7 +37,8 @@ public sealed partial class Run
         if (nearest == null) return null;
         if (Fact(k, "seeks") || s.Has("homing")) nearest = Closest(P, range, z => z.Mark > Tick && Terrain.Sight(P, z.P)) ?? nearest;
         if (k is "eye" or "omen") nearest = Near(P, range + .3f).Where(z => Terrain.Sight(P, z.P)).MaxBy(z => z.Hp) ?? nearest;
-        if (k is "altar" or "jar" or "sweep") nearest = Near(P, range + .3f).Where(z => Terrain.Sight(P, z.P)).MaxBy(z => Near(z.P, 2.7f).Count()) ?? nearest;
+        if (Fact(k, "strongest")) nearest = Near(P, range + .3f).Where(z => Terrain.Sight(P, z.P)).MaxBy(z => z.Hp) ?? nearest;
+        if (k is "altar" or "jar" or "sweep" || Fact(k, "crowd")) nearest = Near(P, range + .3f).Where(z => Terrain.Sight(P, z.P)).MaxBy(z => Near(z.P, 2.7f).Count()) ?? nearest;
         return nearest;
     }
     Vector2 Toward(Slot s, Soldier target)
@@ -47,6 +48,7 @@ public sealed partial class Run
     }
     void Use(Slot s)
     {
+        if (s.Joined) { UseJoined(s); return; }
         string k = s.Id; float w = Width(s), range = Range(s);
         bool has(string link) => s.Has(link);
         bool melee = Tag(k, "melee"), impact = Tag(k, "impact"), wave = Tag(k, "wave"), minion = Tag(k, "minion");
@@ -56,52 +58,20 @@ public sealed partial class Run
         if (nearest == null) { s.Due = Tick + 4; if (s.Hungry == 0) s.Hungry = Tick; return; }
         // With more area it may just have found somebody, so the reach is measured again.
         s.Hungry = 0; w = Width(s); range = Range(s);
-        Primary++; s.Count++; CastTick = Tick; Weapon = k;
-        s.Due = Tick + Frames(Interval(s));
         var origin = P; var focus = nearest.P; var dir = Toward(s, nearest);
-        CastDir = s.Aim = dir; s.Cast = Tick;
-        if (Math.Abs(dir.X) > .1) Left = dir.X < 0;
-        var c = new Cast(s, ++castId, P, Power(s)); Ready(c);
-        if (Is("rider") && k == "spear" && Momentum >= (Is("rider", 0) ? 4 : 6)) { c.Primed = true; Momentum = 0; }
-        if (has("silence"))
-        {
-            if (s.Count % 3 == 0) { Show("store", P); return; }
-            if (s.Count > 1 && s.Count % 3 == 1) { c.Power *= 1 + s.Of("silence") / 100; Show("banked-hit", P); }
-        }
-        if (has("blood"))
-        {
-            int price = Round(MaxHp * T.Blood.Price / 100 * (N("58") ? 2 : 1));
-            bool able = Hp >= MaxHp * T.Blood.Floor / 100; // Below a third neither health nor a bee buys anything (decision 93).
-            if (able && N("58") && Bees.Count > 0) { LoseBee(Bees[0], true); c.Power *= 1 + s.Of("blood") / 100; }
-            else if (Hp - price >= MaxHp * T.Blood.Floor / 100) { Hp -= price; c.Power *= 1 + s.Of("blood") / 100; Show("price", P); }
-        }
-        if (has("rain")) { Show("rain", focus, 42); foreach (var z in Near(focus, 2.75f * w)) Wet(z); }
-        if (has("haste")) Show("speed", P, 16);
+        if (Begin(s, focus, dir, w) is not { } c) return;
         if (melee)
         {
             Melee(c, origin, dir, range, 1, false);
             Repeat(c, at => Melee(c, at, dir, range, After(s), true));
             Cue(k);
         }
-        if (wave || impact && Choir && s.Count % 2 == 0)
-        {
-            float r = (wave ? range : Far(s, 7.5f * w, true)) + (N("00") && firstWave++ == 0 ? 2 : 0) - (has("slow") ? 2 : 0);
-            double mult = wave ? 1 : .5;
-            var at = N("08") ? priorAnswer ?? origin : origin;
-            Front(c, at, 0, r, mult * (Is("singer", 0) && k == "song" ? 1.6 : 1));
-            if (k == "drum" || Level >= 2 || !wave) Later(60, () =>
-            {
-                priorAnswer = P; Front(c, P, 1, r, Is("singer", 0) && k == "song" ? 0 : mult);
-            });
-            if (has("aidas")) Later(Frames(r / (wave ? s.Skill.Flight : 4)), () => Front(c, at, -1, r, mult * .625 * s.Of("aidas") / 100));
-            if (has("choir") && s.Previous is { } prior) { Front(c, prior, 2, r, mult * .45 * s.Of("choir") / 100); Show("shade", prior, 80); }
-            if (k == "drum") Repeat(c, q => Front(c, q, 2, r, After(s)));
-            s.Previous = at;
-        }
+        if (wave || impact && Choir && s.Count % 2 == 0) Sing(c, range, w);
         if (Fact(k, "hearth"))
         {
             int cap = Is("priest", 0) || Is("priest", 2) ? 1 : s.Skill.Most;
-            if (Areas.Count(x => x.Kind == "altar") >= cap) Areas.Remove(Areas.First(x => x.Kind == "altar"));
+            // The fires of a joined weapon have a limit of their own.
+            if (Areas.Count(x => x.Kind == "altar" && !x.C!.Slot.Joined) >= cap) Areas.Remove(Areas.First(x => x.Kind == "altar" && !x.C!.Slot.Joined));
             int life = Frames(s.Skill.Lasts) + (Is("priest", 0) ? 120 : 0) - (has("guest") ? Frames(T.Hearth.GuestCost) : 0);
             if (has("embers")) life = Round(life * T.Hearth.EmberLife);
             Areas.Add(new("altar", Is("priest", 2) ? P : focus, (Is("priest", 2) ? 2 : s.Skill.Radius) * w * (has("slow") ? .75f : 1), Tick, life, c));
@@ -133,6 +103,52 @@ public sealed partial class Run
             }
             Cue(k == "jar" ? "jar-throw" : k);
         }
+    }
+    // What every use brings along, whatever the weapon then does. Null when Tyla has banked this use. Quiet: the hero himself does not strike, so he neither turns nor swings.
+    Cast? Begin(Slot s, Vector2 focus, Vector2 dir, float w, bool quiet = false)
+    {
+        string k = s.Id; bool has(string link) => s.Has(link);
+        Primary++; s.Count++;
+        s.Due = Tick + Frames(Interval(s));
+        if (!quiet)
+        {
+            CastTick = Tick; Weapon = k; CastDir = s.Aim = dir; s.Cast = Tick;
+            if (Math.Abs(dir.X) > .1) Left = dir.X < 0;
+        }
+        var c = new Cast(s, ++castId, P, Power(s)); Ready(c);
+        if (Is("rider") && Born(k, "spear") && Momentum >= (Is("rider", 0) ? 4 : 6)) { c.Primed = true; Momentum = 0; }
+        if (has("silence"))
+        {
+            if (s.Count % 3 == 0) { Show("store", P); return null; }
+            if (s.Count > 1 && s.Count % 3 == 1) { c.Power *= 1 + s.Of("silence") / 100; Show("banked-hit", P); }
+        }
+        if (has("blood"))
+        {
+            int price = Round(MaxHp * T.Blood.Price / 100 * (N("58") ? 2 : 1));
+            bool able = Hp >= MaxHp * T.Blood.Floor / 100; // Below a third neither health nor a bee buys anything (decision 93).
+            if (able && N("58") && Bees.Count > 0) { LoseBee(Bees[0], true); c.Power *= 1 + s.Of("blood") / 100; }
+            else if (Hp - price >= MaxHp * T.Blood.Floor / 100) { Hp -= price; c.Power *= 1 + s.Of("blood") / 100; Show("price", P); }
+        }
+        if (has("rain")) { Show("rain", focus, 42); foreach (var z in Near(focus, 2.75f * w)) Wet(z); }
+        if (has("haste")) Show("speed", P, 16);
+        return c;
+    }
+    // Call and answer. With Wrong Choir a heavy weapon sings too, at half strength.
+    void Sing(Cast c, float range, float w)
+    {
+        var s = c.Slot; string k = s.Id; bool wave = Tag(k, "wave"); var origin = P; bool has(string link) => s.Has(link);
+        float r = (wave ? range : Far(s, Arts["song"].Reach * w, true)) + (N("00") && firstWave++ == 0 ? 2 : 0) - (has("slow") ? 2 : 0);
+        double mult = wave ? 1 : .5;
+        var at = N("08") ? priorAnswer ?? origin : origin;
+        Front(c, at, 0, r, mult * (Is("singer", 0) && k == "song" ? 1.6 : 1));
+        if (k == "drum" || Level >= 2 || !wave) Later(60, () =>
+        {
+            priorAnswer = P; Front(c, P, 1, r, Is("singer", 0) && k == "song" ? 0 : mult);
+        });
+        if (has("aidas")) Later(Frames(r / (wave ? s.Skill.Flight : 4)), () => Front(c, at, -1, r, mult * .625 * s.Of("aidas") / 100));
+        if (has("choir") && s.Previous is { } prior) { Front(c, prior, 2, r, mult * .45 * s.Of("choir") / 100); Show("shade", prior, 80); }
+        if (k == "drum") Repeat(c, q => Front(c, q, 2, r, After(s)));
+        s.Previous = at;
     }
     double After(Slot s) => (s.Has("after") ? s.Of("after") : 60) / 100 + (N("14") && s.Has("after") || Is("smith", 0) ? .2 : 0);
     void Repeat(Cast c, Action<Vector2> callback)
@@ -185,6 +201,15 @@ public sealed partial class Run
             bank = null; Show("bell", e.P, 48); foreach (var t in Near(e.P, 3)) Damage(t, v.power, "physical", v.c);
         }
     }
+    // What Vaidilutė's voice does to one soldier, at her present level. Leading: he is the first one her own call reaches.
+    void Voice(Soldier e, Cast c, double share, bool leading)
+    {
+        if (Level >= 3) Mark(e);
+        if (Level >= 4 && e.Wind > 0 && e.Steady <= Tick && leading) { e.Wind = 0; e.Steady = Tick + Frames(T.Waves.Steady); }
+        if (Level < 5 || !(c.Cursed ??= []).Add(e.Id)) return;
+        Curse(e);
+        if (Level >= 7 && e.Stacks >= 3) { Damage(e, 50 * share, "spirit", c); e.Stacks = e.Curse = 0; Show("discord", e.P); }
+    }
     void AdvanceWaves()
     {
         for (int i = Waves.Count - 1; i >= 0; i--)
@@ -196,13 +221,8 @@ public sealed partial class Run
                 if (MathF.Abs(Dist(e.P, w.P) - w.R) > .47f || !w.Seen.Add(e.Id)) continue;
                 // Fronts lose energy through a crowd, and so do their bonuses. The stun of a crossing does not.
                 double share = T.Waves.Share(w.Seen.Count);
-                if (c.Id == "song")
-                {
-                    if (Level >= 3) Mark(e);
-                    if (Level >= 4 && e.Wind > 0 && e.Steady <= Tick && w.Voice == 0 && w.Seen.Count == 1) { e.Wind = 0; e.Steady = Tick + Frames(T.Waves.Steady); }
-                    if (Level >= 5) Curse(e);
-                    if (Level >= 7 && e.Stacks >= 3) { Damage(e, 50 * share, "spirit", c); e.Stacks = e.Curse = 0; Show("discord", e.P); }
-                }
+                // The voices are the gift of Vaidilutė, not of the song. One use curses the same soldier once, however many fronts reach him (decision 120).
+                if (c.Id == "song" && Is("singer")) Voice(e, c, share, w.Voice == 0 && w.Seen.Count == 1);
                 double scale = w.Voice switch { 0 => 1, 1 => T.Waves.Answer, _ => T.Waves.Support };
                 Hit(e, c, w.Power * scale * share, w.Voice is 0 or 1, force: share, ring: true);
                 if (w.Voice is 0 or 1)
@@ -227,6 +247,7 @@ public sealed partial class Run
                 case "wet": foreach (var e in Near(a.P, a.Radius)) Wet(e); a.Next = Tick + 3; break;
                 case "altar":
                 case "coals":
+                    if (a.C is { Slot.Joined: true } made) { Smoulder(a, made); break; }
                     if (a.Kind == "altar" && Is("priest", 2)) { a.P = P; if (Tick % 60 == 0) Hp = Math.Max(1, Hp - 1); }
                     if (a.Kind == "altar" && a.Includes(P)) Sick = 0;
                     foreach (var z in Near(a.P, a.Radius))
@@ -234,6 +255,11 @@ public sealed partial class Run
                         if (a.Kind == "altar") Hit(z, a.C!); else Damage(z, 25, "fire", a.C);
                     }
                     a.Next = Tick + 60; break;
+                case "mead": foreach (var e in Near(a.P, a.Radius)) { Souse(e, a.C!); if (a.C!.Has("slow")) e.Slow = Tick + Frames(a.C.Of("slow")); } a.Next = Tick + 6; break;
+                case "channel": foreach (var e in Mobs) if (e.Alive && a.Includes(e.P)) { Wet(e); e.Mired = Tick + 12; } a.Next = Tick + 6; break;
+                case "cinders":
+                    foreach (var e in Near(a.P, a.Radius).ToArray()) if (e.Singed <= Tick) { e.Singed = Tick + 60; Hit(e, a.C!, Share(a.C!.Slot, "track"), false, true); }
+                    a.Next = Tick + 10; break;
                 case "nightmare":
                     if (a.Includes(P)) Impact(a.Owner!, a.Owner!.D.Attack.EchoRaw, "spirit", false);
                     a.Next = a.Until; break;
@@ -242,6 +268,17 @@ public sealed partial class Run
                     if (Tick % 60 == 0) foreach (var e in Mobs.Where(e => e.Alive && e.D.Faction != "plague" && a.Includes(e.P))) Damage(e, 9, "poison", null);
                     break;
             }
+        }
+    }
+    // The standing fire of a joined weapon, and the coals its supports leave.
+    void Smoulder(Area a, Cast c)
+    {
+        var s = c.Slot; a.Next = Tick + (s.Id == "more" ? Frames(s.Part("beat")) : 60); if (a.Kind == "altar" && a.Includes(P)) Sick = 0;
+        foreach (var z in Near(a.P, a.Radius).ToArray())
+        {
+            if (a.Kind == "coals") Damage(z, 25, "fire", c);
+            // Every beat of Morė's fire is her blow. For the others the blow has been struck, and the fire is what stays.
+            else if (s.Id == "more") Hit(z, c); else Hit(z, c, Share(s, "rest"), false, true);
         }
     }
     // Guest Right: the first ordinary soldier who steps into the fire from outside stops there. Whoever stood in it from the start fights on.
@@ -357,12 +394,14 @@ public sealed partial class Run
             if (c != null && c.Has("homing") && !q.Returning && Closest(q.P, 9, e => e.Mark > Tick && !q.Seen.Contains(e.Id)) is { } marked)
                 q.V = Unit(Vector2.Lerp(Unit(q.V), Unit(marked.P - q.P), .17f)) * q.V.Length();
             if (c != null && c.Has("orbit")) q.P = P + Dir(q.Age * .087f + Angle(q.V)) * 3; else q.P += q.V;
-            if (!Terrain.Free(q.P, .05f)) { q.P = before; q.Life = 0; }
+            if (!Terrain.Free(q.P, .05f) && !q.Lobbed) { q.P = before; q.Life = 0; }
+            // The straw woman stops what is shot at her.
+            if (c == null && Works.Any(x => x.Kind == "more" && x.Phase == 0 && Dist(x.P, q.P) < .5f)) q.Life = 0;
             if (c == null)
             {
                 if (Segment(P, before, q.P) < .46f) { Impact(q.Owner!, q.Owner!.D.Attack.Raw); q.Life = 0; }
             }
-            else
+            else if (!q.Lobbed)
             {
                 var e = Closest(q.P, .64f, z => !q.Seen.Contains(z.Id));
                 if (e != null)
@@ -398,10 +437,10 @@ public sealed partial class Run
                 if (c.Id == "jar") Shatter(q);
                 q.Returning = true; q.Seen.Clear(); q.Life = q.Age; q.V = (q.Start - q.P) / q.Age; q.Power = (float)c.Of("return") / 100; continue;
             }
-            if (c?.Id == "jar") Shatter(q);
+            if (c?.Id == "jar") Shatter(q); else if (q.Lobbed) Spill(q);
             Shots.RemoveAt(i);
         }
     }
-    void ActiveEffects() { Zones(); AdvanceWaves(); Swarm(); Projectiles(); }
+    void ActiveEffects() { Zones(); AdvanceWaves(); AdvanceWorks(); Swarm(); Projectiles(); }
 }
 

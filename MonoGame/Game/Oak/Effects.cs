@@ -117,24 +117,31 @@ public sealed partial class CrossingGame
     // How strongly each fire and puddle shows. It gives way to a warning gently, because a large fire must not flicker.
     readonly Dictionary<Skuodas.Area, float> calm = [];
     float Calm(Skuodas.Area pool, float to) => calm[pool] = calm.TryGetValue(pool, out float now) ? now + (to - now) * .25f : to;
+    // The echoes of a night spirit. They are a danger, so no tree covers them.
+    void Nightmares(Run s)
+    {
+        foreach (var a in s.Areas)
+        {
+            if (a.Start > s.Tick || a.Kind != "nightmare") continue;
+            var at = Feet(a.P); int age = s.Tick - a.Start; float r = a.Radius * 32;
+            if (Sheet("Signals/nightmare") != null) Signal("nightmare", age < 66 ? age * 8 / 66 : Math.Min(9, 8 + (age - 66) / 7), at);
+            else { Ring(at, r, Ice, width: 2); Ring(at, r * (1 - Math.Min(1, age / 66f)), Paper, width: 2); }
+        }
+    }
     // What the hero leaves on the ground, under all figures.
     void Pools(Run s)
     {
         foreach (var gone in calm.Keys.Where(k => !s.Areas.Contains(k)).ToArray()) calm.Remove(gone);
         foreach (var a in s.Areas)
         {
-            if (a.Start > s.Tick || a.Kind == "plague") continue;
+            if (a.Start > s.Tick || a.Kind is "plague" or "nightmare") continue;
             var at = Feet(a.P); int age = s.Tick - a.Start; float r = a.Radius * 32;
-            if (a.Kind == "nightmare")
-            {
-                if (Sheet("Signals/nightmare") != null) Signal("nightmare", age < 66 ? age * 8 / 66 : Math.Min(9, 8 + (age - 66) / 7), at);
-                else { Ring(at, r, Ice, width: 2); Ring(at, r * (1 - Math.Min(1, age / 66f)), Paper, width: 2); }
-                continue;
-            }
-            float fade = Math.Clamp(Math.Min(age / 8f, (a.Until - s.Tick) / 16f), 0, 1) * Calm(a, Quiet(a.P, a.Radius, .3f));
+            float fade = Math.Clamp(Math.Min(age / 8f, (a.Until - s.Tick) / 16f), 0, 1) * Calm(a, Quiet(a.P, a.Radius, a.C is { Slot.Joined: true } ? .5f : .3f));
+            if (Soil(s, a, at, fade)) continue;
             if (Drawn(a.Kind)) Cycle(a.Kind, at, s.Tick + (int)(a.P.X * 7), z: r / (a.Kind == "coals" ? 64 : 96), alpha: fade);
             else { ArtFx(a.Kind, at, age / (float)(a.Until - a.Start), 0, 2 * a.Radius / 3, .86f); Ring(at, r, (a.Kind == "wet" ? Ice : Gold) * .44f, 1, 42, width: 2); }
         }
+        Growth(s);
         foreach (var w in s.Waves)
         {
             var at = Feet(w.P); float r = w.R * 32;
@@ -148,43 +155,62 @@ public sealed partial class CrossingGame
     static string Hit(string id) => "hit-" + id[4..] switch { "bolt" => "lightning", "frost" => "cold", "eye" => "spirit", "bone" => "omen", "honey" => "sting", var same => same };
     // Which row of a weapon's sheet: plain iron, lightning or cold.
     static int Element(Func<string, bool> has) => has("bolt") ? 1 : has("frost") ? 2 : 0;
-    // Everything that flies or bursts between the enemies and the hero.
+    // Dangers, and what announces something, lie over the trees. So does the hero's own ring.
+    static bool Danger(Skuodas.Effect v) => v.Id is "roar" or "stare" || v.Id.StartsWith("spirit-");
     void Air(Run s)
     {
+        batch.Draw(flying, Vector2.Zero, Color.White);
+        foreach (var q in s.Shots) if (q.Owner != null) DrawShot(s, q);
+        foreach (var v in s.Fx) if (v.Text == "" && Danger(v)) Show(s, v);
         var hero = Feet(s.P);
-        foreach (var b in s.Bees)
-        {
-            var p = Feet(b.P) - new Vec(0, 24); Glow(p, 12, Gold * .33f);
-            var way = (b.Target?.P ?? s.P) - b.P;
-            if (Drawn("bee")) Cycle("bee", p, s.Tick + (int)(b.P.X * 5), way.LengthSquared() > .01f ? Angle(way) : 0, b.C.Has("wax") ? 1 : 0); else Dot(p, Gold, 6);
-        }
-        foreach (var q in s.Shots)
-        {
-            var p = Feet(q.P) - new Vec(0, 14); float a = Angle(q.V); bool hostile = q.Owner != null;
-            string key = hostile ? "arrow-enemy" : q.C!.Id == "jar" ? "jar" : Forms[q.C.Id].Tags.Contains("minion") ? "bee" : q.Returning && Drawn("arrow-return") ? "arrow-return" : "arrow";
-            if (!Drawn(key)) { Line(p - Unit(q.V) * 20, p, hostile ? Red : Gold, 4); Dot(p, Paper, 4); continue; }
-            int row = key switch { "arrow-enemy" => q.Owner!.D.Faction == "livonian" ? 1 : 0, "arrow" => Element(q.C!.Has), "bee" => q.C!.Has("wax") ? 1 : 0, _ => 0 };
-            // The hero looses an arrow from the height of the bow. It sinks to the height of a chest within the first three tiles.
-            if (q.C?.Id == "bow" && !q.Returning && Dist(q.Start, s.P) < 3) p.Y -= 40 * Math.Max(0, 1 - Dist(q.P, q.Start) / 3);
-            Cycle(key, p, s.Tick, key == "jar" ? 0 : a, row);
-        }
+        Glow(hero - new Vec(0, 30), 72, Gold * .18f);
+        Ring(hero, 22, s.Safe > s.Tick ? Ice : Paper, .42f, 28, width: 2);
+    }
+    // Everything of the hero's that flies or bursts, each at its own depth in the forest.
+    IEnumerable<(float Y, Action Draw)> Flying(Run s)
+    {
+        foreach (var v in Soaring(s)) yield return v;
+        foreach (var b in s.Bees) yield return (b.P.Y, () => DrawBee(s, b));
+        foreach (var q in s.Shots) if (q.Owner == null) yield return (q.P.Y, () => DrawShot(s, q));
         if (s.RakeUntil > s.Tick && Drawn("velnias-rake"))
         {
             // Five turns around the hero. Each time the rake is drawn in from far away, and fades on the way back out.
             float turn = (1 - (s.RakeUntil - s.Tick) / (float)Frames(T.Rake.Seconds)) * 5, part = turn % 1, angle = turn * MathF.Tau;
             float reach = part < .85f ? 208 - 90 * part / .85f : 118 + 90 * (part - .85f) / .15f;
             float seen = part < .1f ? part / .1f : part < .85f ? 1 : 1 - (part - .85f) / .15f;
-            Cycle("velnias-rake", hero + Dir(angle) * reach, 0, angle, alpha: seen);
+            var away = Dir(angle) * reach;
+            yield return (s.P.Y + away.Y / 32, () => Cycle("velnias-rake", Feet(s.P) + away, 0, angle, alpha: seen));
         }
-        foreach (var v in s.Fx) if (v.Text == "") Show(s, v);
-        Glow(hero - new Vec(0, 30), 72, Gold * .18f);
-        Ring(hero, 22, s.Safe > s.Tick ? Ice : Paper, .42f, 28, width: 2);
+        foreach (var v in s.Fx) if (v.Text == "" && !Danger(v)) yield return (Math.Max(v.P.Y, v.End?.Y ?? v.P.Y), () => Show(s, v));
+    }
+    void DrawBee(Run s, Skuodas.Insect b)
+    {
+        var p = Feet(b.P) - new Vec(0, 24); Glow(p, 12, Gold * .33f);
+        var way = (b.Target?.P ?? s.P) - b.P;
+        if (Drawn("bee")) Cycle("bee", p, s.Tick + (int)(b.P.X * 5), way.LengthSquared() > .01f ? Angle(way) : 0, b.C.Has("wax") ? 1 : 0); else Dot(p, Gold, 6);
+    }
+    void DrawShot(Run s, Skuodas.Shot q)
+    {
+        var p = Feet(q.P) - new Vec(0, 14); float a = Angle(q.V); bool hostile = q.Owner != null;
+        if (q.Lobbed)
+        {
+            // The barrel flies in a high curve, with its shadow on the ground below.
+            float t = Math.Clamp(1 - q.Life / (float)Math.Max(1, q.Life + q.Age), 0, 1); batch.Draw(halo, new Rectangle((int)p.X - 16, (int)p.Y + 9, 32, 11), Color.Black * .7f);
+            var up = p - new Vec(0, 20 + 110 * MathF.Sin(MathF.PI * t)); if (!Put("cask", s.Tick / 3 % 8, up, q.V.X < 0)) Dot(up - new Vec(9, 9), Bronze, 18); return;
+        }
+        string key = hostile ? "arrow-enemy" : q.C!.Id == "jar" ? "jar" : Forms[q.C.Id].Tags.Contains("minion") ? "bee" : q.Returning && Drawn("arrow-return") ? "arrow-return" : "arrow";
+        if (!Drawn(key)) { Line(p - Unit(q.V) * 20, p, hostile ? Red : Gold, 4); Dot(p, Paper, 4); return; }
+        int row = key switch { "arrow-enemy" => q.Owner!.D.Faction == "livonian" ? 1 : 0, "arrow" => Element(q.C!.Has), "bee" => q.C!.Has("wax") ? 1 : 0, _ => 0 };
+        // The hero looses an arrow from the height of the bow. It sinks to the height of a chest within the first three tiles.
+        if (q.C?.Id == "bow" && !q.Returning && Dist(q.Start, s.P) < 3) p.Y -= 40 * Math.Max(0, 1 - Dist(q.P, q.Start) / 3);
+        Cycle(key, p, s.Tick, key == "jar" ? 0 : a, row);
     }
     void Show(Run s, Skuodas.Effect v)
     {
         var p = Feet(v.P); float t = (s.Tick - v.Start) / (float)v.Life;
         var end = v.End is { } far ? Feet(far) : p;
         if (Math.Min(p.X, end.X) > 1500 || Math.Max(p.X, end.X) < -220 || Math.Min(p.Y, end.Y) > 1000 || Math.Max(p.Y, end.Y) < -220) return;
+        if (Novel(v, p, t)) return;
         Vec body = p - new Vec(0, 30);
         switch (v.Id)
         {

@@ -171,7 +171,7 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 | PROPOSED | livonian.shield | Bash | physical | 11 | 3.6 | 0.7 | 24 | frontReductionPct 60 |
 | PROPOSED | livonian.knight | Sword cut | physical | 21 | 4.2 | 0.9 | 23 | — |
 | PROPOSED | livonian.banner | Staff strike | physical | 13 | 5.2 | 1.25 | 27 | — |
-| PROPOSED | livonian.priest | Rebuke | spirit | 11 | 6.4 | 1.6 | 23 | heal 3 every 0.5 s for every wounded soldier within 4.5 tiles |
+| PROPOSED | livonian.priest | Rebuke | spirit | 11 | 6.4 | 1.6 | 23 | heal 10% of full health every 0.5 s for every wounded soldier within 4.5 tiles |
 | PROPOSED | livonian.marshal | Mace | physical | 23 | 5.5 | 1.35 | 27 | — |
 | PROPOSED | livonian.master | Sword sweep | physical | 28 | 6.2 | 1.8 | 27 | — |
 | PROPOSED | teutonic.levy | Shortsword | physical | 11 | 2.7 | 0.55 | 24 | — |
@@ -180,7 +180,7 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 | PROPOSED | teutonic.shield | Bash | physical | 12 | 3.9 | 0.7 | 24 | frontReductionPct 70 |
 | PROPOSED | teutonic.knight | Sword cut | physical | 15 | 4.9 | 0.9 | 23 | secondRaw 12, delay 0.9 |
 | PROPOSED | teutonic.banner | Staff strike | physical | 15 | 5.6 | 1.25 | 27 | — |
-| PROPOSED | teutonic.priest | Rebuke | spirit | 13 | 7.2 | 1.6 | 23 | heal 2 every 0.5 s for every wounded soldier within 6 tiles |
+| PROPOSED | teutonic.priest | Rebuke | spirit | 13 | 7.2 | 1.6 | 23 | heal 6% of full health every 0.5 s for every wounded soldier within 6 tiles |
 | PROPOSED | teutonic.marshal | Mace | physical | 25 | 5.9 | 1.35 | 27 | — |
 | PROPOSED | teutonic.master | Sword sweep | physical | 30 | 6.7 | 1.8 | 27 | — |
 | PROPOSED | night.wraith | Reach | spirit | 12 | 6 | 1 | 27 | echoRaw 7, echoType spirit, echoAt [1.1, 3.1], markSeconds 4 |
@@ -211,14 +211,14 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 | Status | Trial variation | Numbers | Action |
 |---|---|---|---|
 | PROPOSED | Ordinary levy | 76% raw multiplier. Up to 4 levy wind-ups at a time, one more every 3 minutes | From 9 tiles each footman heads for his own place around the hero, 2 tiles away. Together they close the circle. |
-| PROPOSED | Marshal with a weapon | A marshal's own values: HP × (0.45 + 0.2 per minute), blows × (0.5 + 0.07 per minute). At the start about 175 HP Livonian or 200 Teutonic, after ten minutes 940 or 1,090, before the stage scaling. Pace 4.6. The marshals of 4:00 and 7:00 are the same man, unless he is already there. | Sword on his back and gold marker. Elite drops, and a choice of weapons or levels until every weapon is at its highest. |
+| PROPOSED | Marshal with a weapon | A marshal's own values: HP × 0.6 and blows × 0.6 on the first visit. Every further visit multiplies his health by 1.2 and his blows by 1.08 (APPROVED, 123, the numbers are not). With the stage scaling and nobody missed: about 270 HP at 0:20, 670 at 4:00, 1,950 at 7:40, 4,070 at 10:25 and 8,400 at 13:10. Pace 4.6. The marshals of 4:00 and 7:00 are the same man, unless he is already there. | Sword on his back and gold marker. Elite drops, and a choice of weapons or levels until every weapon is at its highest. |
 | PROPOSED | Spear | 1.24× approach speed at 4–7 tiles. Holds at 3–3.9 tiles, steps back below 3 | The spear turns into the thrust lane. He keeps you at the point of it. |
 | PROPOSED | Crossbow | Livonian pair at ±0.095 radians and 18 tiles/s. Teutonic single at 21.6 tiles/s. | Two lanes or one quick shot. Ground blocks bolts. Every half second he looks for a place 8–10 tiles away with a clear line, room around him, other soldiers in between and no second bow within 2 tiles. He shoots from there. Kept from it for 1.5 s, he shoots from where he is. Closer than 6 tiles he leaves. |
 | PROPOSED | Shield | Front arc of about 68° to each side. Turns 100° per second. Takes 60% less from the front, Teutonic 70%. 1.55 tiles of shove, 2.3 Teutonic | Arrows and thrusts stop at the shield. Bees, waves, fire and hexes pass. Stagger or ice opens it. He strikes only where he faces, and turns to screen a nearby crossbowman. |
 | PROPOSED | Knight | Charges from 5–10 tiles: 1.1 s warning along a lane, then 10 tiles at 15 tiles/s. Afterwards open for 1.5 s, taking 25% more damage. A wall or tree stuns him for 2 s | He cannot steer. Below 5 tiles he uses the sword as before, and then steps up to 1.9 tiles forward at 9 tiles/s. Teutonic knights have a second cut. |
 | PROPOSED | Marshal | After his warning of 1.35 s he runs 4.2 tiles down his lane at 9 tiles/s, about half a second, and strikes whom he meets, 1.3 tiles ahead of him (`habits.lungePace`) | That one sees him coming is APPROVED (87), the numbers are not. Step out of the lane, also while he runs. The žaltys lunges in the same way. |
 | PROPOSED | Banner | Radius 7. Soldiers of his own order inside it move 25% faster and take half the stagger | Keeps 5.5–7 tiles away while he has followers. Driven soldiers carry a small pennon. |
-| PROPOSED | Priest | Circle of 4.5 tiles, Teutonic 6. It opens in 1 s, then heals twice a second, 3 health each time, Teutonic 2. A broken prayer cannot begin again for 4 s | He kneels as soon as a wounded soldier of his Order is inside, and stays there. Any hit by a weapon breaks the prayer, also stagger and ice. Burning, poison and bleeding do not. Two circles on one soldier do not add up. Without wounded soldiers he uses rebuke. |
+| PROPOSED | Priest | Circle of 4.5 tiles, Teutonic 6. It opens in 1 s, then heals twice a second, 10% of full health each time, Teutonic 6%. A marshal or master gets a tenth of that (`habits.prayerLeader`). That the healing must be felt is APPROVED (125), the numbers are not. A broken prayer cannot begin again for 4 s | He kneels as soon as a wounded soldier of his Order is inside, and stays there. Any hit by a weapon breaks the prayer, also stagger and ice. Burning, poison and bleeding do not. Two circles on one soldier do not add up. Without wounded soldiers he uses rebuke. |
 | PROPOSED | Command | 10-tile command radius, 135 ticks of orders, 1.32× ordered movement | Banner, marshal or master can order allies on release. The master has a broad sweep and boss stun rules. |
 | PROPOSED | Night spirits | 20:00–05:00, none new after 04:00. One at a time. In the long fight two in the first night and three in the second (85), in the short fights in place of the first patrol in the dark and every tenth after it | Small bosses: see [their numbers](#night-spirits-in-numbers--proposed). Soldiers’ reinforcements hold back for 9 s. Wraith echoes, vėlė hem, kaukas bound and žaltys lunge. At dawn a spirit leaves, and its gift is lost |
 | PROPOSED | Plague visitors | 3% roll per fight. At most one visit, first eligible patrol from 45 s. | The Sheet Keeper lays a strip. The Grain Widow plants sequential patches. Sickness applies on contact. |
@@ -227,7 +227,7 @@ Damage is raw before mitigation. Columns for cooldown, wind-up and additional ti
 
 **Hit order.** Select a target, snapshot the cast origin and modifiers, resolve conversion and delivery, apply the packet to the enemy’s current defences, then process follow-up damage, control, status, death rewards and queued death effects. Each front tracks its victims. Cast-local flags constrain repeats, secondary discharge and death pulses. The [action scheduler](../MonoGame/Core/Oak/Actions.cs), [damage resolver](../MonoGame/Core/Oak/Damage.cs) and [loadout resolver](../MonoGame/Core/Oak/Build.cs) are preserved in full.
 
-**Damage.** Physical defence multiplies by 100 / (100 + nonnegative armour). Other types multiply by 1 minus their resistance as a fraction, clamped to −25% through 60%. Multiply raw damage by power, weather, defence, remaining frontal guard, shock and curse modifiers. Round once to the nearest point, with halves up and a minimum of one for positive raw damage. Nonpositive raw damage deals zero. Incoming damage applies stage scaling, defensive traits and shields. A damaging contact opens a 0.7 s grace interval. The original [528 packet fixtures](../MonoGame/Core/Oak/fixtures.json) isolate neutral hits.
+**Damage.** Physical defence multiplies by 100 / (100 + nonnegative armour). Other types multiply by 1 minus their resistance as a fraction, clamped to −25% through 60%. Multiply raw damage by power, weather, defence, remaining frontal guard, shock and curse modifiers. Round once to the nearest point, with halves up and a minimum of one for positive raw damage. Nonpositive raw damage deals zero. Incoming damage applies stage scaling, defensive traits and shields. A damaging contact opens a 0.7 s grace interval. The [528 packet fixtures](../MonoGame/Core/Oak/fixtures.json) isolate neutral hits. The 24 of Sutartinė follow its new damage (120), the others are the original ones.
 
 **Targeting.** Melee favours a nearby visible enemy. A spear can follow the direction of movement. Bow and swarm prefer a mark. Eye and Omens favour high HP. Jar, fire and sweep seek clusters. The shared navigation field and local separation guide pursuit. A bright warning is committed to its direction. Stepping across it is often safer than retreating along it.
 
@@ -261,8 +261,8 @@ Taken from [balance.json](../MonoGame/Core/Oak/balance.json), where the damage, 
 | **Hunting Bow** | projectile, line, sharp | 90 | physical | 1.9 | 47 | 15 | 1 | 0 | 50% more damage to marked enemies |
 | **Rain Jar** | projectile, area, zone | 35 | physical | 3.2 | 11 | 10 | All within 3 | 0 | Wets. Puddle for 4 s |
 | **Angry Swarm** | minion, sharp | 20 | physical | 3 | 80 | 12 | 1 per bee | 0 | Poison. 3 bees for 4 s, one sting a second each, at most 6 alive |
-| **Sutartinė** | wave, area | 60 | spirit | 3 | 32 | 7.5 | All the ring reaches | 0 | Answer after 1 s with 60% damage, from the hero's level 2. Crossing rings stun |
-| **Wake Drum** | wave, area, impact | 45 | spirit | 3 | 24 | 7.5 | All the rings reach | 36 | Answer after 1 s with 60% damage, from the hero's level 1. Crossing rings stun |
+| **Sutartinė** | wave, area | 48 | spirit | 3 | 26 | 6.5 | All the ring reaches | 0 | Answer after 1 s with 60% damage, from the hero's level 2. Crossing rings stun |
+| **Wake Drum** | wave, area, impact | 45 | spirit | 3 | 24 | 6.5 | All the rings reach | 36 | Answer after 1 s with 60% damage, from the hero's level 1. Crossing rings stun |
 | **Omens** | hex, area, lot | 58 | spirit | 2.7 | 21 | 10 | 3, the others within 3.8 | 0 | Marks and curses. The next hit within 4 s deals 30 more |
 | **Evil Eye** | hex, gaze | 76 | spirit | 1.8 | 42 | 9 | 2, the other within 4 | 0 | Curses and poisons |
 | **Aukuras** | zone, area, flame | 32 | fire | 4 | 40 | 10 | All within 3 | 0 | Burns. Fire for 5 s, one hit a second, at most 2 fires |
@@ -292,8 +292,8 @@ That weapons gain levels in a run, and that marshals bring them, is APPROVED (88
 | **Hunting Bow** | 90, 101, 112 | 1.9, 1.73 | 25 more damage and 30 stagger |
 | **Rain Jar** | 35, 39, 43 | 3.2, 2.91 | Puddle of 3.6 tiles instead of 3, for 6 s instead of 4 |
 | **Angry Swarm** | 20, 22, 25 | 3, 2.73 | Bees live 5.5 s instead of 4 |
-| **Sutartinė** | 60, 67, 74 | 3, 2.73 | The ring reaches 9 tiles instead of 7.5 |
-| **Wake Drum** | 45, 50, 56 | 3, 2.73 | The rings reach 9 tiles instead of 7.5 |
+| **Sutartinė** | 48, 54, 60 | 3, 2.73 | The ring reaches 7.5 tiles instead of 6.5 |
+| **Wake Drum** | 45, 50, 56 | 3, 2.73 | The rings reach 7.5 tiles instead of 6.5 |
 | **Omens** | 58, 65, 72 | 2.7, 2.45 | Sees 12 tiles instead of 10, marks 5 instead of 3 |
 | **Evil Eye** | 76, 85, 94 | 1.8, 1.64 | Sees 11 tiles instead of 9, strikes 3 instead of 2 |
 | **Aukuras** | 32, 36, 40 | 4, 3.64 | Fires burn 7 s instead of 5 |
@@ -302,6 +302,33 @@ That weapons gain levels in a run, and that marshals bring them, is APPROVED (88
 - **By calculation:** levels 2 to 4 together make a weapon 36% stronger against one enemy. Filling everything takes 19 finds, and at most 17 marshals fit into 15 minutes, so no marshal comes for nothing and not every weapon reaches level 5.
 - Levels last for the run. Supports, upgrades and masteries count on top of them.
 - Some supports and masteries set a limit that a last step cannot lift: *Staring Match* still strikes one enemy, and one of the pitchfork's masteries too. The longer reach still counts.
+
+### The joined weapons · PROPOSED
+
+Two weapons at level 5 can become a new one (103, 130). It has no levels of its own and carries five supports. **All numbers are Claude's** and stand in [`evolutions.json`](../MonoGame/Core/Oak/evolutions.json).
+
+| New weapon | From | Hit | Every | Also | Damage a second in a crowd | The two old ones | More | Against one commander |
+|---|---|---|---|---|---:|---:|---:|---:|
+| The Mead Barrel | Angry Swarm + Rain Jar | 420 physical | 4 s | mead 3 tiles wide to each side for 4 s, drunk 2 s longer, a blow of a drunk soldier 50 | 3294 | 494 | 6.7 times | 0.6 times |
+| Morė | Pitchfork + Aukuras | 120 fire | 10 s | 120 twice a second for 3 s, 700 when she falls, lures within 8 tiles | 4976 | 1380 | 3.6 times | 0.3 times |
+| The Cuckoo | Omens + Evil Eye | 130 spirit | 4 s | 130 for each of up to eight notches, one loop in 4 s | 2232 | 385 | 5.8 times | 0.3 times |
+| The Iron Wolf | Hammer Blow + Spear Thrust | 380 physical | 0.8 s | up to 4 near him; every 8 s a pack of five, 450 each | 1810 | 1164 | 1.6 times | 2.6 times |
+| The Palisade | Spear Thrust + Hunting Bow | 300 physical | 3.4 s | 340 more against a tree, 60 to those beside him, impaled 2.5 s | 1953 | 384 | 5.1 times | 0.5 times |
+| The Black Ferry | Boat Pole Sweep + Rain Jar | 480 physical | 5 s | throws 4 tiles aside, slow water for 4 s | 2073 | 1211 | 1.7 times | 1.6 times |
+| The Midsummer Wheel | Hammer Blow + Aukuras | 900 fire | about 6 s, when the last one has burned down | rolls 12 tiles (135), track 280 a second for 2.5 s, lying wheel 450 a second for 4.5 s | 3472 | 2080 | 1.7 times | 2.7 times |
+| The Procession | Sutartinė + Wake Drum | 75 spirit | 0.83 s | each beat, up to eight drummers, one more every 5 steps | 1951 | 582 | 3.4 times | 1.6 times |
+| Aitvaras | Angry Swarm + Aukuras | 400 fire | 5 s | 80% on the way back, everyone he passes burns 100 a second for 3 s (134) | 3297 | 1296 | 2.5 times | 0.8 times |
+| Laumė’s Sash | Sutartinė + Evil Eye | 620 spirit | 4.5 s | brushes 230, snap 220 and more for each brushed | 1335 | 446 | 3.0 times | 1.4 times |
+| The Fisher’s Net | Boat Pole Sweep + Hunting Bow | 200 physical | 6 s | 90 four times a second while dragged, 380 when it tears | 2376 | 1036 | 2.3 times | 1.3 times |
+| Žemyna’s Plough | Pitchfork + Omens | 120 poison | 1 s | once a second in the roots, half pace, a root stays 4 s | 1831 | 507 | 3.6 times | 1.0 times |
+
+- *Measured on 31 December 2026* in the rules without graphics: thirty soldiers round the hero, or one commander, no supports and no upgrades. Compared with both old weapons at level 5 together. *Against one commander* below 1 means that the two old weapons together were better there.
+- Whoever Morė or the wheel sets alight burns 40 a second instead of 12, and 100 after Aitvaras. The wheel was measured without a dash into it, which makes it stronger.
+- Aitvaras no longer takes the four supports for a standing fire: *Guest Right*, *Carried Embers*, *Warm Hands* and *Fed Fire*.
+- The plough's poison does 12 a second for each stack instead of 4.
+- **What happens to the supports:** those that suit the new weapon stay. The others move to another weapon that they fit. Whoever has no place is exchanged for one of three others of the same level.
+- **The wrong fourth weapon:** once in a run, before anything is joined and while no two weapons belong together, a marshal offers to trade one of the four for a missing partner at level 1.
+- **Claude's guesses:** only one joining in a run. The place that becomes free can be filled with a new weapon.
 
 ### What each weapon does · PROPOSED
 
@@ -316,7 +343,7 @@ A hero starts with their own weapon. Each further one takes a slot and needs a w
 | PROPOSED | Hunting Bow | bow | physical | Shoot the closest marked foe within 15 tiles, otherwise the nearest. Consume a mark for 50% more damage. Stops at the first body. |
 | PROPOSED | Rain Jar | jar | physical, wet | Throw at a group within 10 tiles. Shatter on impact, leaving a radius 3 puddle for 4 s. The splash wets before damage. |
 | PROPOSED | Angry Swarm | swarm | physical, poison | Send three bees after the nearest marked foe, otherwise the nearest. Each stings once per second for 4 s and poisons. Six living bees per skill. |
-| PROPOSED | Sutartinė | song | spirit, crossing | Travel at 4 tiles/s to 7.5 tiles before area modifiers. From the hero's level 2 the answer starts at the new position after 1 s. Crossing two voices staggers. |
+| PROPOSED | Sutartinė | song | spirit, crossing | Travel at 4 tiles/s to 6.5 tiles before area modifiers. From the hero's level 2 the answer starts at the new position after 1 s. Crossing two voices staggers. |
 | PROPOSED | Wake Drum | drum | spirit, crossing, stun | Two fronts a second apart can cross at the hero's level 1. Each adds 36 stagger before other effects. |
 | PROPOSED | Omens | omen | spirit, curse, mark | Mark and curse the strongest foe within 10 tiles and two neighbours. Their next direct hit taken within 4 s deals 30 extra spirit damage once. |
 | PROPOSED | Evil Eye | eye | spirit, curse, poison | Curse and poison the highest-health enemy within 9 tiles and the one nearest to it. If it dies cursed, pass one curse to two nearby foes once. |
@@ -326,7 +353,9 @@ A hero starts with their own weapon. Each further one takes a slot and needs a w
 
 A front can hit a given foe once. Two different primary voices arriving within 18 ticks score a crossing, or 21 ticks with Near Harmony. The crossing interrupts a normal enemy for half a second before talent and link changes. A boss takes stagger instead. The player’s motion determines the two centres. No rhythm input is required.
 
-The call uses full wave power, the answer 60% and returning or supporting fronts 50% of their own specified multiplier. Each front loses twelve percentage points per target after its first three, down to 20% from the tenth target on. That share also applies to the stagger of the drum, to the 50 damage of the seventh voice and to the bonus damage of a crossing (Darnumas and the crossing step of the tree). The stun of a crossing stays whole, but whoever was just stopped by song or drum, by a crossing or by their stagger, cannot be stopped by them again until two seconds after he is free (`steady`). He still takes the damage. That is APPROVED (92), the two seconds are not. Bosses and spirits keep their own rule of 4 s. Weaker waves are APPROVED (47), these numbers are not. They are in `trial.waves` of [balance.json](../MonoGame/Core/Oak/balance.json). The following song labels originate in the early scene design. The trial effects describe the current implementation.
+The call uses full wave power, the answer 60% and returning or supporting fronts 50% of their own specified multiplier. Each front loses twelve percentage points per target after its first three, down to 20% from the tenth target on. That share also applies to the stagger of the drum, to the 50 damage of the seventh voice and to the bonus damage of a crossing (Darnumas and the crossing step of the tree). The stun of a crossing stays whole, but whoever was just stopped by song or drum, by a crossing or by their stagger, cannot be stopped by them again until two seconds after he is free (`steady`). He still takes the damage. That is APPROVED (92), the two seconds are not. Bosses and spirits keep their own rule of 4 s. Weaker waves are APPROVED (47), these numbers are not. They are in `trial.waves` of [balance.json](../MonoGame/Core/Oak/balance.json).
+
+Voices 3 to 7 belong to Vaidilutė alone. Any other hero who finds Sutartinė gets the call, the answer and the crossing. One use of the song curses the same soldier once, however many fronts reach him, so three uses are needed for the burst of the seventh voice. At its highest level the song is now what it was at its first until playtest 08 (120). The following song labels originate in the early scene design. The trial effects describe the current implementation.
 
 | Status | Level | Voice | Trial behaviour |
 |---|---|---|---|
@@ -635,17 +664,17 @@ Arrows spend bees. Hot wax bursts, poison spreads, and every third genuine poiso
 
 ### Caches · PROPOSED
 
-Ten candidate sites are sampled around each of seven landmarks. Nearby or overlapping placements are skipped. The game shuffles the following ten-entry reward bag separately at each landmark before omissions. Break a pot, crate or barrel by moving within 1.24 tiles with sight, or two tiles while dashing. Rewards are hidden until the object breaks.
+Ten candidate sites are sampled around each of seven landmarks. Nearby or overlapping placements are skipped. The game shuffles the following bag of 16 separately at each landmark and takes ten. The entries are in `trial.boxes.prizes`. Break a pot, crate or barrel by moving within 1.24 tiles with sight, or two tiles while dashing. Rewards are hidden until the object breaks.
 
 **On trial (PROPOSED):** every 8 s a new object appears out of sight, if fewer than six stand within 35 tiles. Its content is drawn from the same bag. `trial.boxes` in [balance.json](../MonoGame/Core/Oak/balance.json) holds the numbers, and 0 seconds switches it off. Before, a broken object never came back.
 
 | Status | Contents | Entries per bag | Effect |
 |---|---|---|---|
-| PROPOSED | Amber | 3 | 5 amber. |
-| PROPOSED | Rye bread | 2 | 18 HP before sickness, waits on the ground while health is full. |
-| PROPOSED | Acorns | 1 | 4 XP. |
-| PROPOSED | Empty | 2 | A frustrated shout sends an expanding ripple. Interrupt and daze visible foes for 132 ticks, bosses for 36. |
-| PROPOSED | Velnias’s rake | 2 | The spinning rake calls all acorns for 6 s. On the screen they start at 2 tiles a second and gain speed up to 16, so one can watch them come (APPROVED, 56, the numbers are not). Those out of sight hurry to the edge first. |
+| PROPOSED | Amber | 5 | 5 amber. |
+| PROPOSED | Rye bread | 3 | 18 HP before sickness, waits on the ground while health is full. |
+| PROPOSED | Acorns | 3 | 4 XP. |
+| PROPOSED | Empty | 3 | A frustrated shout sends an expanding ripple. Interrupt and daze visible foes for 132 ticks, bosses for 36. |
+| PROPOSED | Velnias’s rake | 2, which is 12.5%. A rare find of 10 to 15% is APPROVED (124) | The spinning rake calls all acorns for 6 s. On the screen they start at 2 tiles a second and gain speed up to 16, so one can watch them come (APPROVED, 56, the numbers are not). Those out of sight hurry to the edge first. |
 
 ### Upgrades for the hero · PROPOSED
 
@@ -834,10 +863,10 @@ Room multipliers stack with unit base values. Bonus weapon power is measured aga
 
 | Status | Road fight | Duration | HP × | Enemy hit × | Teutonic draw | Player base bonus | Commander at 200 s |
 |---|---|---|---|---|---|---|---|
-| PROPOSED | Split Oak | 240 s | 1 | 1 | 23% | 0% | Standard Bearer |
-| PROPOSED | Alder Ford | 240 s | 1.06 | 1.02 | 42% | 12% | Marshal |
-| PROPOSED | Western road | 240 s | 1.12 | 1.05 | 58% | 24% | Master of Livonia |
-| PROPOSED | Watch platform | 240 s | 1.18 | 1.08 | 72% | 36% | Grand Master |
+| PROPOSED | Split Oak | 240 s | 1.15 | 1 | 23% | 0% | Standard Bearer |
+| PROPOSED | Alder Ford | 240 s | 1.3 | 1.02 | 42% | 12% | Marshal |
+| PROPOSED | Western road | 240 s | 1.5 | 1.05 | 58% | 24% | Master of Livonia |
+| PROPOSED | Watch platform | 240 s | 1.7 | 1.08 | 72% | 36% | Grand Master |
 
 **PROPOSED · Scheduled arrivals in seconds.** 0, 17, 28, 37, 48, 59, 69, 79, 89, 99, 108, 117, 126, 134, 142, 150, 158, 166, 174, 182, 190, 200, 208, 216, 224, 232. The first arrival resolves on the first update. The original patrol groups remain. Steady reinforcements approach from outside the viewport on connected floor, and distant mobile ranks can be repositioned offscreen. Each group uses a reachable point beyond the camera margin. The special command patrol and plague replacement rules are independent of the additional group cap.
 
@@ -847,15 +876,15 @@ One unbroken fight of 900 s at the Split Oak (decision 41). The numbers are in `
 
 **Waves (APPROVED, 83. The numbers are not).** A new wave comes every 30 s, 30 in all. It pours in for up to 14 s from one side and then ebbs. Between the waves a thin stream from all sides goes on, so the fight never stops. A wave and its stream begin with 45 soldiers and grow by 18% every minute. 30% of them are the stream. The first two waves have no knights and no priests.
 
-**Harder stages (APPROVED, 84. The times and numbers are not).** Each stage opens with its commander, with a wave half as large again, and with its name on the screen.
+**Harder stages (APPROVED, 84. The times and numbers are not).** That all enemies are tankier than in playtest 08 is APPROVED (122). There the health was × 1, 1.08, 1.16, 1.25 and 1.35. Each stage opens with its commander, with a wave half as large again, and with its name on the screen.
 
 | Status | From | Stage | HP × | Enemy hit × | Teutonic draw | Trained squads of five in a wave | Sides | Its first wave, and the stream until the next |
 |---|---|---|---|---|---|---|---|---|
-| PROPOSED | 0:00 | The scouts | 1 | 1 | 23% | 2 | 1 | 31 and 14 |
-| PROPOSED | 4:00 | The vanguard | 1.08 | 1.03 | 42% | 3 | 1 | 92 and 26 |
-| PROPOSED | 7:00 | The host | 1.16 | 1.07 | 55% | 4 | 2 | 151 and 43 |
-| PROPOSED | 10:00 | The great host | 1.25 | 1.11 | 68% | 5 | 2 | 247 and 71 |
-| PROPOSED | 13:00 | The last assault | 1.35 | 1.15 | 80% | 6 | 3 | 406 and 116 |
+| PROPOSED | 0:00 | The scouts | 1.15 | 1 | 23% | 2 | 1 | 31 and 14 |
+| PROPOSED | 4:00 | The vanguard | 1.4 | 1.03 | 42% | 3 | 1 | 92 and 26 |
+| PROPOSED | 7:00 | The host | 1.7 | 1.07 | 55% | 4 | 2 | 151 and 43 |
+| PROPOSED | 10:00 | The great host | 2.05 | 1.11 | 68% | 5 | 2 | 247 and 71 |
+| PROPOSED | 13:00 | The last assault | 2.45 | 1.15 | 80% | 6 | 3 | 406 and 116 |
 
 Footmen wait while the crowd is at its limit (60, and 8 more every minute), and those who have not come by the next wave stay away. So late waves are only as large as the hero can make room for. By calculation about 6,000 soldiers are sent in all, about as many as in playtest 06: fewer until minute nine, more after minute eleven.
 
@@ -898,7 +927,7 @@ That they are rare and strong, like a small boss of the night, is APPROVED (85).
 
 | Status | Part | Rule | At 1:45 | At 11:45 |
 |---|---|---|---|---|
-| PROPOSED | Health | × 4.5, and 2.1 more each minute. More health is APPROVED (94) | × 8.2, about 660 to 770 | × 29, the wraith about 4,050 |
+| PROPOSED | Health | × 4.5, and 1.7 more each minute, then the scaling of the stage. More health is APPROVED (94, 122) | × 7.5, with the stage about 650 to 800 | × 24.5, with the stage about 5,500 for the wraith |
 | PROPOSED | Damage | × 1.6, and 0.06 more each minute | × 1.7 | × 2.3 |
 | PROPOSED | Stagger | They feel 35% of it. A stun holds for 2 s, and then they cannot be staggered for 4 s | | |
 | PROPOSED | Who comes | Vėlė, kaukas and žaltys in an order that changes from run to run, then the first of them again. The wraith comes last | | |

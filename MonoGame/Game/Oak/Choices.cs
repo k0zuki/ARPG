@@ -36,7 +36,7 @@ public sealed partial class CrossingGame
     // True if the choice itself has nothing more to do in this step.
     bool ChoiceInput(Run s, Func<Keys, bool> tap, Func<Buttons, bool> press, Func<Rectangle, bool> at, bool back)
     {
-        if (s.Trading) return false;
+        if (s.Trading || s.Joining) return false;
         if (back && hand > 0) { hand = 0; return true; }
         var tools = Tools(s);
         for (int j = 0; j < tools.Length; j++)

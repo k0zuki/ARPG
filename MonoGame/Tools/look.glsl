@@ -6,7 +6,8 @@ precision highp float;
 uniform sampler2D ps_s0;
 // look[0]: the camera's place on the map, then the middle of the light on the screen, all in pixels.
 // look[1]: how strong the firelight is, then the linen, from 0 to 1.
-uniform vec4 look[2];
+// look[2]: how much brighter the day makes red, green and blue. 1 changes nothing.
+uniform vec4 look[3];
 varying vec4 vFrontColor;
 varying vec4 vTexCoord0;
 
@@ -64,7 +65,10 @@ void main()
 {
     vec2 p = vTexCoord0.xy * SIZE;
     vec3 c = at(p);
-    c = mix(c, linen(p, c), look[1].y);
-    c = mix(c, clamp(firelight(p, c), 0.0, 1.0), look[1].x);
+    // Warnings, fire and amber keep their colour in bright daylight.
+    float strong = loud(c);
+    if (look[1].y > 0.0) c = mix(c, linen(p, c), look[1].y);
+    if (look[1].x > 0.0) c = mix(c, clamp(firelight(p, c), 0.0, 1.0), look[1].x);
+    c *= mix(look[2].rgb, vec3(1.0), strong * 0.85);
     gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
 }

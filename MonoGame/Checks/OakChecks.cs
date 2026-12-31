@@ -53,6 +53,8 @@ static class OakChecks
         Bargains();
         Fires();
         Limits();
+        Voices();
+        EvolutionChecks.Verify();
         var gate = new Run(0);
         var sheet = gate.Spawn(Ranks["plague.sheet"], gate.P + Vector2.UnitX);
         gate.Tick = 1; gate.Impact(sheet, 10); int hp = gate.Hp; gate.Impact(sheet, 10); Check(gate.Hp == hp && gate.Sick > 0, "grace");
@@ -176,7 +178,7 @@ static class OakChecks
         var priest = c.Spawn(Ranks["livonian.priest"], c.P + way * 9);
         Soldier[] hurt = [c.Spawn(Ranks["livonian.shield"], c.P + way * 8), c.Spawn(Ranks["livonian.levy"], c.P + way * 7), c.Spawn(Ranks["teutonic.levy"], c.P + way * 6)];
         foreach (var e in hurt) { e.Hp = 40; e.Pin = 1000; }
-        Wait(c, 125); Check(hurt[0].Hp > 40 && hurt[1].Hp > 40 && hurt[2].Hp == 40, "a prayer heals everyone of its Order");
+        Wait(c, 125); Check(hurt[0].Hp > 40 && hurt[1].Hp > 40 && hurt[2].Hp == 40, "a prayer heals everyone of its Order"); Check(hurt.Take(2).All(e => e.Hp - 40 >= Round(e.Max * .1)), "a prayer gives a share of the full health");
         priest.Stunned = c.Tick + 10; Wait(c, 2); Check(priest.Pray == 0 && priest.Broken > c.Tick, "a stagger breaks the prayer");
         var d = new Run(1) { WaveIndex = 26 }; var archer = d.Spawn(Ranks["teutonic.bow"], d.P + way * 4);
         Wait(d, 150); Check(Dist(archer.P, d.P) > 6.5f && d.Attacks > 0, "crossbowman takes a place at a distance and shoots");
@@ -234,7 +236,10 @@ static class OakChecks
         {
             finds++; Check(run.Arming, "a find is no level-up"); int held = run.Slots.Count, wanting = run.Wanting;
             Check(run.Options.Count(o => o.Kind == "level") == (held >= 4 ? run.Options.Count : held >= w.MixFrom ? 1 : 0) && run.Options.Select(o => o.Id).Distinct().Count() == run.Options.Count, "new weapons and levels are mixed");
-            run.Choose(finds % run.Options.Count); Check(run.Wanting <= wanting + top - 2 && run.Legal(), "a find is used up");
+            // Two weapons that belong together are taken when they lie there. So no fourth weapon has to be given away, and the joining itself is left for later.
+            int pair = run.Options.FindIndex(o => o.Kind == "weapon" && run.Matches(o.Id).Any()); run.Choose(pair >= 0 ? pair : finds % run.Options.Count);
+            for (int i = 0; i < 3 && run.Mode == State.Fight; i++) { run.Safe = run.Tick + 999; run.Advance(default); } if (run.Joining) run.Choose(run.Options.Count - 1);
+            Check(run.Wanting <= wanting + top - 2 && run.Legal(), "a find is used up");
         }
         Check(finds == all && run.Slots.Count == 4 && run.Slots.All(s => s.Full) && run.Wanting == 0 && run.Amber == 5, "every weapon reaches its peak, then a find gives amber");
         Console.WriteLine($"PASS  12 weapons climb to level {top}, {finds} finds fill a run");
@@ -350,7 +355,8 @@ static class OakChecks
         {
             var r = new Run(1, nodes: steps) { WaveIndex = 26 }; r.Caches.Clear(); r.Slots.Clear(); r.Slots.Add(new("spear") { Due = 0 });
             var foe = r.Spawn(Ranks["teutonic.master"], r.P + Clear(r) * 2); var at = foe.P;
-            for (int i = 0; i < 3600; i++) { foe.P = at; foe.Hp = foe.Max; foe.Ready = r.Tick + 99; r.Safe = r.Tick + 9; r.Advance(default); }
+            // A level-up would stop the minute, so nobody else stays and nothing is learned.
+            for (int i = 0; i < 3600; i++) { r.Mobs.RemoveAll(x => x != foe); r.Xp = 0; foe.P = at; foe.Hp = foe.Max; foe.Ready = r.Tick + 99; r.Safe = r.Tick + 9; r.Advance(default); }
             return r.Slots[0].Count;
         }
         int calm = Strikes(), set = Strikes("forge.horn3"); Check(set > calm && set <= calm * 1.06 + 1, $"Set Feet: {set} strikes instead of {calm}");
@@ -568,7 +574,7 @@ static class OakChecks
         {
             var card = new Option("link", id, 0, "", "", ""); Check(v.InNumbers(card).StartsWith("Example"), id + " has an example");
         }
-        Check(v.InNumbers(new("link", "silence", 0, "", "", "")).Contains("60, 0 and 156") && v.InNumbers(new("link", "aidas", 0, "", "", "")) == "", "the example shows this weapon");
+        Check(v.InNumbers(new("link", "silence", 0, "", "", "")).Contains("48, 0 and 125") && v.InNumbers(new("link", "aidas", 0, "", "", "")) == "", "the example shows this weapon");
         var h = new Run(1) { WaveIndex = 26 }; h.Slots[0].Due = 99999; var foot = h.Spawn(Ranks["teutonic.levy"], h.P + Vector2.UnitX * 9);
         for (int i = 0; i < 6; i++) { h.Safe = 0; h.Hp = h.MaxHp; h.Impact(foot, 10); }
         Check(h.Blows.Count == 4 && h.Blows[^1].Left == h.Hp && h.Blows[^1].Damage == h.MaxHp - h.Hp, "the last four blows are kept");
@@ -576,6 +582,25 @@ static class OakChecks
         for (int i = 0; i < 2; i++) { late.Safe = 0; late.Hp = 3; late.Impact(killer, 500); }
         Check(late.Mode == State.Lost && late.Blows.Count == 2 && late.Blows[0].Saved && late.Blows[0].Left > 0 && !late.Blows[1].Saved && late.Blows.All(b => b.Damage == 3), "a rescue is not shown as a death");
         Console.WriteLine("PASS  no second stop at once, Blood Price has a floor, examples and last blows");
+    }
+    // The voices belong to Vaidilutė alone, and one use of the song curses the same soldier once (decision 120).
+    static void Voices()
+    {
+        (int mark, int stacks) Sung(int hero, int uses)
+        {
+            var r = new Run(hero) { WaveIndex = 26, Level = 7 }; r.Caches.Clear(); r.Slots.Clear(); r.Slots.Add(new("song") { Due = 99999 });
+            var foe = r.Spawn(Ranks["teutonic.master"], r.P + Vector2.UnitX * 3);
+            for (int i = 0; i < uses; i++)
+            {
+                var c = new Cast(r.Slots[0], 90000 + i, r.P, .01); foreach (int voice in new[] { 0, 1, 2 }) r.Waves.Add(new(r.P, c, voice, 6, 4, .01));
+                for (int k = 0; k < 90; k++) { foe.P = r.P + Vector2.UnitX * 3; foe.Ready = r.Tick + 99; r.Safe = r.Tick + 9; r.Advance(default); }
+            }
+            return (foe.Mark, foe.Stacks);
+        }
+        Check(Sung(1, 1) == (0, 0), "the voices of Vaidilutė for another hero");
+        Check(Sung(0, 1) is { mark: > 0, stacks: 1 } && Sung(0, 2).stacks == 2 && Sung(0, 3).stacks == 0, "three fronts, one curse, and the third use bursts it");
+        var a = Arts["song"]; var top = B.Weapons.At(a, B.Weapons.Top); Check(top.Raw > a.Raw && top.Reach > a.Reach, "the song still grows");
+        Console.WriteLine("PASS  the voices belong to Vaidilutė, and one use curses once");
     }
     static void Rewards()
     {
@@ -630,8 +655,9 @@ static class OakChecks
         }
         Check(ticks is > 75 and < 200, $"a raked acorn takes {ticks} ticks");
         var lord = new Run(2) { WaveIndex = 26 }; var first = lord.Spawn(Ranks["livonian.marshal"], lord.P + Vector2.UnitX * 18, true);
-        lord.Tick = 36000; var later = lord.Spawn(Ranks["livonian.marshal"], lord.P + Vector2.UnitX * 18, true);
-        Check(later.Max > 3 * first.Max && later.Might > first.Might, "the marshal returns stronger");
+        lord.Bearers = 9; var later = lord.Spawn(Ranks["livonian.marshal"], lord.P + Vector2.UnitX * 18, true);
+        Check(later.Max > 4 * first.Max && later.Might > 1.5 * first.Might, "the marshal returns stronger");
+        Check(T.Boxes.Bag.Count(p => p == "rake") / (double)T.Boxes.Bag.Length is >= .1 and <= .15 && T.Boxes.Bag.Length >= 10, "the rake is a rare find");
         var bare = new Run(2) { WaveIndex = 26 }; bare.Caches.Clear();
         for (int i = 0; i < 1800 && bare.Mode != State.Lost; i++)
         {
@@ -665,7 +691,7 @@ static class OakChecks
         Check(h.Legal(), "order-independent support resolution");
         var target = h.Spawn(Ranks["livonian.shield"], h.P + new Vector2(2, 0)); target.Face = Vector2.UnitX; target.Pin = 21;
         Play(h, 20, false, false);
-        Check(target.Hp == 71 && target.Armour == 0 && target.Stunned > 0 && h.Shield == 10, $"post-hit armour break  {target.Hp} HP, {target.Armour} armour, stunned until {target.Stunned}, shield {h.Shield}");
+        Check(target.Hp == target.Max - 71 && target.Armour == 0 && target.Stunned > 0 && h.Shield == 10, $"post-hit armour break  {target.Hp} HP, {target.Armour} armour, stunned until {target.Stunned}, shield {h.Shield}");
         h.Slots[0].Links = ["fracture"];
         Check(!h.Legal(), "missing stagger source");
         var lance = new Run(5); lance.Slots[0].Links = ["bleed"]; Check(lance.Legal(), "a spear draws blood");

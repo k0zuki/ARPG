@@ -12,9 +12,9 @@
         "spirit",
         "crossing"
       ],
-      "power": 60,
+      "power": 48,
       "seconds": 3,
-      "effect": "A ring expands at 4 tiles/s to 7.5 tiles. From your second level, answer from your new position after 1 s. Each front hits each foe once. A crossing staggers.",
+      "effect": "A ring expands at 4 tiles/s to 6.5 tiles. From your second level, answer from your new position after 1 s. Each front hits each foe once. A crossing staggers.",
       "stagger": 0
     },
     {
@@ -879,7 +879,17 @@
       "id": "singer",
       "name": "Vaidilutė",
       "starter": "song",
-      "passive": "Learn one part on each level. The third voice marks, the fourth interrupts, the fifth curses, the sixth sings on death and the seventh bursts curses.",
+      "gift": "The seven voices",
+      "passive": "Sutartinė learns a new voice as Vaidilutė rises in level during the run. No other hero has them, even with the same song.",
+      "mark": "Level {0}",
+      "steps": [
+        { "at": 2, "says": "Every call is answered" },
+        { "at": 3, "says": "Rings mark for the bow" },
+        { "at": 4, "says": "A call breaks one blow" },
+        { "at": 5, "says": "Rings curse" },
+        { "at": 6, "says": "The cursed dead burst" },
+        { "at": 7, "says": "Three curses burst at once" }
+      ],
       "masteries": [
         {
           "id": "singer_a",
@@ -902,7 +912,8 @@
       "id": "boatman",
       "name": "Keltininkas",
       "starter": "sweep",
-      "passive": "Add 1 mass to pushed enemies for collision damage. Travel 10% slower on dry ground.",
+      "gift": "A heavy river",
+      "passive": "Push enemies into each other, into trees and into rocks. Whoever Skirgaila pushes takes 40 more damage from such a collision than with any other hero. In return he walks 10% slower on dry ground, though not in water.",
       "masteries": [
         {
           "id": "boatman_a",
@@ -925,7 +936,16 @@
       "id": "priest",
       "name": "Krivis",
       "starter": "altar",
-      "passive": "Real enemy deaths within 4 tiles of your altar give Auka once. The fire grants five escalating miracles.",
+      "gift": "Auka, the offering",
+      "passive": "Light your altar where they will die. Every enemy who falls within 4 tiles of it brings one Auka, whatever killed him. At five amounts the gods answer, once each in a run.",
+      "mark": "{0} Auka",
+      "steps": [
+        { "at": 10, "says": "You heal 10 health" },
+        { "at": 25, "says": "Lightning, 200 damage" },
+        { "at": 50, "says": "Two shades strike for 120" },
+        { "at": 100, "says": "Every altar flares for 64" },
+        { "at": 200, "says": "Fire for 500. Costs 20% health" }
+      ],
       "masteries": [
         {
           "id": "priest_a",
@@ -948,7 +968,8 @@
       "id": "keeper",
       "name": "Bitininkė",
       "starter": "swarm",
-      "passive": "One extra bee per distinct active damage-over-time type on the chosen target, up to three. Respect cap. Your own non-bee hits lose 15%.",
+      "gift": "The smell of a wound",
+      "passive": "A new swarm brings one more bee for each of these on its target: poison, fire and bleeding. So up to three more. In return, everything Birutė does without her bees deals 15% less damage.",
       "masteries": [
         {
           "id": "keeper_a",
@@ -971,7 +992,8 @@
       "id": "rider",
       "name": "Karžygys",
       "starter": "spear",
-      "passive": "Every 6 tiles walked primes a double stagger thrust. Standing still for 1 s clears momentum.",
+      "gift": "Momentum",
+      "passive": "Walk 6 tiles, and the next Spear Thrust staggers twice as hard, so soldiers are stunned much sooner. Standing still for one second loses it. The words Thrust primed under your health show when it is ready.",
       "masteries": [
         {
           "id": "rider_a",
@@ -994,7 +1016,8 @@
       "id": "seer",
       "name": "Žynys",
       "starter": "omen",
-      "passive": "Every fifth primary cast repeats its mark or curse application on one neighbour. The next cast count is visible.",
+      "gift": "Every fifth time",
+      "passive": "Every fifth attack also reaches a second enemy near the target. He is marked for a bow, and cursed as well if the weapon curses. The counter under your health shows how far you are.",
       "masteries": [
         {
           "id": "seer_a",
@@ -1017,7 +1040,8 @@
       "id": "hunt",
       "name": "Medžiotoja",
       "starter": "bow",
-      "passive": "Mark the nearest new foe every 3 s. Arrows against marked targets also bleed.",
+      "gift": "The hunter's mark",
+      "passive": "Every 3 seconds the nearest enemy is marked. The next arrow that hits him deals half as much damage again and makes him bleed for 3 seconds. Then the mark is used up.",
       "masteries": [
         {
           "id": "hunt_a",
@@ -1040,7 +1064,8 @@
       "id": "smith",
       "name": "Kalvis",
       "starter": "hammer",
-      "passive": "Heavy work adds 15 stagger to melee. On first armour break per cast gain a 10 HP shield for 2 s. No stacking.",
+      "gift": "Heavy work",
+      "passive": "Herkus's hammer and every other close weapon stagger harder by 15, so soldiers are stunned sooner. The first armour each attack breaks gives him a shield of 10 for 2 seconds.",
       "masteries": [
         {
           "id": "smith_a",
@@ -1063,7 +1088,8 @@
       "id": "witch",
       "name": "Ragana",
       "starter": "eye",
-      "passive": "First cursed enemy death per cast transfers its longest damage-over-time effect to a fresh target.",
+      "gift": "Nothing goes to waste",
+      "passive": "When a cursed enemy dies, the fire, bleeding or poison that would have lasted longest on him goes on to the nearest enemy. This happens once per attack.",
       "masteries": [
         {
           "id": "witch_a",
@@ -1086,7 +1112,8 @@
       "id": "farmer",
       "name": "Kaimietis",
       "starter": "fork",
-      "passive": "Each empty active slot gives the pitchfork one extra side target, capped at three.",
+      "gift": "Only a pitchfork",
+      "passive": "Every empty weapon place lets the pitchfork hit one more enemy at its sides, up to three. The fewer weapons Butautas carries, the wider he strikes. Every new weapon takes one away.",
       "masteries": [
         {
           "id": "farmer_a",
@@ -1110,27 +1137,42 @@
     {
       "id": "none",
       "name": "No patron",
-      "effect": "Walk into the forest without a bargain."
+      "effect": "Walk into the forest without a bargain.",
+      "domain": "Unbound",
+      "gives": "You walk into the forest without a bargain.",
+      "asks": "Nobody helps you, and nobody asks for anything."
     },
     {
       "id": "thunderer",
       "name": "Perkūnas",
-      "effect": "Every 50th primary hit calls down lightning for 200 damage on everyone within two tiles. Secondary hits do not count."
+      "effect": "Every 50th primary hit calls down lightning for 200 damage on everyone within two tiles. Secondary hits do not count.",
+      "domain": "Thunder",
+      "gives": "Every 50th hit calls down lightning. It deals 200 damage to everyone within two tiles of the one you struck.",
+      "asks": "Nothing. But only the main hit of a weapon counts, not echoes, burning or shards."
     },
     {
       "id": "devil",
       "name": "Velnias",
-      "effect": "A normal run begins with two extra choices. Moving a support out of slot 2 or 3 of your starting weapon costs 5 maximum HP, and never takes you below 25."
+      "effect": "A normal run begins with two extra choices. Moving a support out of slot 2 or 3 of your starting weapon costs 5 maximum HP, and never takes you below 25.",
+      "domain": "Debt",
+      "gives": "Your run begins with two extra gifts to choose, before the first enemy comes.",
+      "asks": "The second and third support of your first weapon belong to him. Moving one to another weapon costs 5 maximum health, but never takes you below 25."
     },
     {
       "id": "earth",
       "name": "Žemyna",
-      "effect": "In each fight, the first three times the call and the answer of a song or drum cross on an enemy, everyone near it is rooted for 2 s. Or eat the bread before the first crossing: it heals 30% once and ends the favour."
+      "effect": "In each fight, the first three times the call and the answer of a song or drum cross on an enemy, everyone near it is rooted for 2 s. Or eat the bread before the first crossing: it heals 30% once and ends the favour.",
+      "domain": "Earth",
+      "gives": "When the call and the answer of a song or a drum cross on an enemy, roots hold everyone near him for 2 seconds. Three times in each fight.",
+      "asks": "Without a song or a drum you only have her bread. Press E before the first crossing: it heals 30% of your health once, and the roots are gone."
     },
     {
       "id": "death",
       "name": "Giltinė",
-      "effect": "Once per run, survive a fatal blow at 1 HP. Kill the marked elite within 30 s to restore 40% of your maximum HP, or die. With no elite near, you are healed at once."
+      "effect": "Once per run, survive a fatal blow at 1 HP. Kill the marked elite within 30 s to restore 40% of your maximum HP, or die. With no elite near, you are healed at once.",
+      "domain": "Death",
+      "gives": "Once in a run, a blow that would kill you leaves you with 1 health instead.",
+      "asks": "Kill the enemy she marks within 30 seconds, and you get 40% of your health back. Fail, and you die after all. If no strong enemy is near, she heals you at once."
     }
   ],
   "builds": [

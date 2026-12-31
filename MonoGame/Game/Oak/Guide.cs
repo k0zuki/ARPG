@@ -32,7 +32,7 @@ public sealed partial class CrossingGame
         var src = new Rectangle(x, top, cuts[n][col + 1] - x, art.Height - top);
         float zoom = Math.Min(365f / src.Width, 450f / src.Height);
         Glow(new(1000, 407), 285, Bronze * .34f);
-        batch.End(); batch.Begin(samplerState: SamplerState.LinearClamp);
+        batch.End(); BeginArt();
         batch.Draw(art, new Vector2(1002, 635), src, Color.White, 0, new Vector2(src.Width / 2, src.Height), zoom, SpriteEffects.None, 0);
         batch.End(); Begin();
         Label(side.Hours + "    /    " + e.Amber + " acorn XP", 60, 202, Gold);
@@ -68,7 +68,7 @@ public sealed partial class CrossingGame
     }
     static string Describe(Art skill) => skill.Id switch
     {
-        "song" => FormattableString.Invariant($"A 7.5 tile front. From your second level, answer after 1 s at {T.Waves.Answer * 100:0}% power. Each front weakens past {T.Waves.FullTargets} victims. Crossing voices stagger."),
+        "song" => FormattableString.Invariant($"A {skill.Reach} tile front. From your second level, answer after 1 s at {T.Waves.Answer * 100:0}% power. Each front weakens past {T.Waves.FullTargets} victims. Crossing voices stagger."),
         "drum" => FormattableString.Invariant($"Two fronts 1 s apart. Each adds {skill.Stagger} stagger. The answer deals {T.Waves.Answer * 100:0}% damage. A crowd weakens both the damage and the stagger past {T.Waves.FullTargets} victims."),
         _ => skill.Effect
     };

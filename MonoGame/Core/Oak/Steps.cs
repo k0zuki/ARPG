@@ -107,7 +107,7 @@ public sealed partial class Run
     void Stride(float way)
     {
         if (still >= 15) stretch = 0;
-        if (Tick >= DashEnd) { afoot += way; stretch += way; }
+        if (Tick >= DashEnd) { afoot += way; stretch += way; Sow(way); }
         else foreach (var b in boons["heels"]) foreach (var e in Near(P, b.Range).ToArray()) if (passed.Add(e.Id)) { Force(e, (int)b.Amount); Show("dust", e.P); }
         if (DashEnd > 0 && Tick == DashEnd) Land();
     }
@@ -120,7 +120,7 @@ public sealed partial class Run
     }));
     void TakeOff()
     {
-        passed.Clear(); endangered = boons.Contains("brisk") && Warned(P);
+        passed.Clear(); dashedFrom = P; endangered = boons.Contains("brisk") && Warned(P);
         // Ordinary soldiers run to where he was, and crossbowmen lose sight of him in the smoke.
         foreach (var b in boons["lure"]) foreach (var e in Near(P, b.Range)) if (!e.Elite) { e.Lured = Tick + Frames(b.Amount); e.Lure = P; }
         foreach (var b in boons["smoke"])

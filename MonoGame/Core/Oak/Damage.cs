@@ -27,11 +27,13 @@ public sealed partial class Run
             e.Poison.RemoveAll(x => x < Tick);
             Steam(e);
             if (Tick % 60 != 1) continue;
-            if (e.Burn >= Tick) Damage(e, 12, "fire", e.Wound);
+            if (e.Burn >= Tick) Damage(e, Lingers(e.Wound, "burn", 12), "fire", e.Wound);
             if (e.Bleed >= Tick) Damage(e, (10 + (Is("farmer", 2) ? 4 - Slots.Count : 0)) * (e.Moving ? 2 : 1), "physical", e.Wound);
-            if (e.Poison.Count > 0) Damage(e, e.Poison.Count * 4, "poison", e.Wound);
+            if (e.Poison.Count > 0) Damage(e, e.Poison.Count * Lingers(e.Wound, "venom", 4), "poison", e.Wound);
         }
     }
+    // Fire and poison of a joined weapon hurt more, where its numbers say so.
+    static double Lingers(Cast? c, string key, double plain) => c != null && Joins.TryGetValue(c.Id, out var e) ? e.Numbers.GetValueOrDefault(key, plain) : plain;
     void Mark(Soldier e) => e.Mark = Tick + (Is("singer", 1) || Is("hunt", 2) ? 120 : 240) + (N("06") ? 60 : 0);
     void Curse(Soldier e)
     {
@@ -111,7 +113,10 @@ public sealed partial class Run
         if (Is("priest") && Areas.Any(a => a.Kind == "altar" && Dist(e.P, a.P) < 4))
         {
             int award = Is("priest", 1) ? (e.Elite ? 2 : ++offerCount % 2 == 0 ? 1 : 0) : 1;
-            for (int j = 0; j < award; j++) switch (++Auka)
+            for (int j = 0; j < award; j++)
+            {
+                if (People["priest"].Steps!.FirstOrDefault(x => x.At == Auka + 1) is { } answer) Notify($"Auka {answer.At}   /   {answer.Says}");
+                switch (++Auka)
                 {
                     case 10: Heal(10); break;
                     case 25: if (Closest(P, 25) is { } z) { Show("lightning", z.P); Cue("lightning-strike"); Damage(z, 200, "lightning", c); } break;
@@ -119,6 +124,7 @@ public sealed partial class Run
                     case 100: foreach (var fire in Areas.Where(a => a.Kind == "altar")) foreach (var w in Near(fire.P, fire.Radius)) Damage(w, 64, "fire", c); break;
                     case 200: Hp = Math.Max(1, Hp - Round(Hp * .2)); Show("wax", P, 45, size: 3); foreach (var w in Near(P, 9)) Damage(w, 500, "fire", c); break;
                 }
+            }
         }
         if (e.News == 1 && e.Doom > Tick && Closest(e.P, T.News.Reach, n => n.Doom <= Tick) is { } next)
         {
@@ -213,7 +219,7 @@ public sealed partial class Run
             if (c.Crit) Show("critical", e.P);
         }
         if (has("rain") || Fact(k, "wet") || N("28") && primary) Wet(e);
-        bool marked = k == "bow" && e.Mark > Tick;
+        bool marked = Born(k, "bow") && e.Mark > Tick;
         bool foretold = e.Doom > Tick && primary;
         // An omen that can move on is a third weaker.
         double told = foretold && e.News > 0 ? T.News.Share : 1;
@@ -239,7 +245,7 @@ public sealed partial class Run
         int guard = k is "spear" or "fork" or "hammer" or "sweep" or "bow" or "jar" && Guards(e, c.Origin) ? e.D.Attack.FrontReductionPct : 0;
         if (guard > 0) { Show("chip", e.P + e.Face * .5f, 18); Cue("iron-hit"); }
         var raw = (slam ? 60 : s.Raw) * c.Power * mult * learned;
-        Damage(e, raw, type, c, guard, direct: primary && (k != "altar" || c.Victims.Add(e.Id)), seam: e.Stunned > Tick ? (int)Best("seam") : 0);
+        Damage(e, raw, type, c, guard, direct: primary && (!Fact(k, "hearth") || c.Victims.Add(e.Id)), seam: e.Stunned > Tick ? (int)Best("seam") : 0);
         if (Fact(k, "curse")) Curse(e);
         if (has("stare") && e.Stare == 0) e.Stare = 1;
         if (primary && e.Impale > 0 && e.Stored != c.Serial)
@@ -269,13 +275,15 @@ public sealed partial class Run
         if (type == "cold" && e.Wet > Tick && e.CoolIce <= Tick) { e.Wet = 0; e.CoolIce = Tick + 180; if (e.Boss) Force(e, 25); else e.Ice = Tick + 60; Show("ice", e.P, 50); Cue("ice"); }
         if (has("slow")) e.Slow = Tick + Frames(c.Of("slow"));
         Steam(e);
-        if (raw > 0) Show("hit-" + (type switch { "fire" => "fire", "lightning" => "bolt", "cold" => "frost", "spirit" => k switch { "song" => "song", "drum" => "drum", "omen" => "bone", _ => "eye" }, _ => k switch { "swarm" => "honey", "bow" => "bow", "jar" => "water", _ => "iron" } }), e.P, 18);
+        if (raw > 0) Show("hit-" + (type switch { "fire" => "fire", "lightning" => "bolt", "cold" => "frost", "poison" => "honey", "spirit" => k switch { "song" => "song", "drum" or "procession" => "drum", "omen" => "bone", _ => "eye" }, _ => k switch { "swarm" => "honey", "bow" => "bow", "jar" or "ferry" => "water", _ => "iron" } }), e.P, 18, size: c.Slot.Joined && type != "physical" ? 1.6f : 1);
+        if (c.Slot.Joined && (type != "physical" || Fact(k, "wet"))) { e.Element = type == "physical" ? "wet" : type; e.Lit = Tick + 180; }
         if (!e.Alive) return;
         if (raw > 0) Disturb(e);
         int points = (slam ? 45 : s.Stagger) + (melee ? (Is("smith") ? 15 : 0) + (N("10") ? 10 : 0) : 0) + (has("heavy") && !repeat ? 60 : 0) + (impact && N("13") ? 30 : 0) + (N("19") && melee && e.Wet > Tick ? 50 : 0) + (open ? (int)Best("stagger", "shield") : 0) + (first && c.Rested ? (int)Best("stagger", "rested") : 0);
-        if (primary && (points >= Heavy || c.Crit || k == "bow" && raw >= e.Max * .3)) Reel(e, c, type == "physical");
+        if (primary && !Fact(k, "hearth") && (points >= Heavy || c.Crit || k == "bow" && raw >= e.Max * .3)) Reel(e, c, type == "physical");
         Force(e, Round(points * force * (repeat ? mult : 1) * (c.Primed && !Is("rider", 1) ? 2 : 1)), ring);
-        if (primary && melee)
+        // Stakes, boat and net move whom they catch in their own way.
+        if (primary && melee && !Fact(k, "carries"))
         {
             float shove = k != "fork" && s.Push > 0 || k == "fork" && !first ? s.Push : c.Primed && Is("rider", 1) ? 4 : 0;
             if (has("ram")) shove += (float)c.Of("ram");

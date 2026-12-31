@@ -55,6 +55,8 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     // Since when he looks back at a spirit, and at which. Meanwhile he hardly walks.
     public int Glance = -1000;
     public Soldier? Ghost;
+    // The spirit he was afraid of last.
+    public int Haunt;
     // Until when he runs to the place the hero has just left, and where that is.
     public int Lured; public Vector2 Lure;
     public float Walk;

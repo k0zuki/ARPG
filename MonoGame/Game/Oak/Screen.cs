@@ -58,14 +58,14 @@ public sealed partial class CrossingGame
         Box(cx, 654, 170, 44, Ink * .88f);
         Text(s.Dash > s.Tick ? $"Dash    {(s.Dash - s.Tick) / 60f:0.0} s" : "Space    Break Away", cx + 85, 670, 0, s.Dash > s.Tick ? Sand : Paper, 1);
         Meter(cx + 10, 684, 150, 8, 1 - (s.Dash - s.Tick) / (float)s.DashWait, Teal);
-        string tip = s.NoticeUntil > s.Tick ? s.Notice : s.Tick < 340 ? "Walk through pots and barrels to break them" : s.Tick < 660 ? "Acorns give XP. Amber buys redraws. What is left pays for the skill smithy." : s.Tick is > 1200 and < 1560 && !s.Showcase ? "Slay the marshal under the large gold mark for a choice of three weapons." : "";
+        string tip = s.NoticeUntil > s.Tick ? s.Notice : s.Tick < 680 ? "Walk through pots and barrels to break them" : s.Tick < 1000 ? "Acorns give XP. Amber buys redraws. What is left pays for the skill smithy." : s.Tick is > 1200 and < 1560 && !s.Showcase ? "Slay the marshal under the large gold mark for a choice of three weapons." : "";
         if (tip != "" && s.Mode == State.Fight)
         {
             int w = Width(tip, 0) + 44;
             Box(640 - w / 2, 589, w, 34, Ink * .85f);
             Text(tip, 640, 606, 0, Paper, 1);
         }
-        FerrySign(s);
+        FerrySign(s); WeaponSign(s);
         // A harder stage of the long fight announces itself for four seconds.
         if (s.Long && s.Mode == State.Fight && s.Stage.From > 0 && s.Tick - s.Stage.From * 60 is >= 0 and < 240 and var shown)
         {
@@ -98,7 +98,7 @@ public sealed partial class CrossingGame
         foreach (var c in s.Caches) if (drawn) Sign(2, Marker(c.P)); else Dot(Marker(c.P), Sand, 3);
         foreach (var e in s.Mobs) if (drawn) Sign(1, Marker(e.P)); else Dot(Marker(e.P), Red, 4);
         foreach (var e in s.Mobs) if (e.Bearer) { if (drawn) Sign(3, Marker(e.P)); else Diamond(Marker(e.P), 6, Gold, 2); }
-        foreach (var d in s.Drops) if (d.Weapon) { if (drawn) Sign(4, Marker(d.P)); else Diamond(Marker(d.P), 5, Green, 2); }
+        foreach (var d in s.Drops) if (d.Weapon) { Ring(Marker(d.P), 11 + 2 * Sin(clock * .1f), Gold, 1, 24, width: 2); if (drawn) Sign(4, Marker(d.P)); else Diamond(Marker(d.P), 5, Green, 2); }
         if (s.Calling) { if (drawn) Sign(5, new(r.Left + 68, r.Top + 154)); else Diamond(Marker(Skuodas.Run.Landing), 8, Ochre, 3); }
         if (drawn) Sign(0, Marker(s.P)); else Diamond(Marker(s.P), 8, Paper, 3);
         if (!drawn) { Box(813, 347, 444, 36, Ink * .9f); Text("Sand dots   Caches     /     Gold   Marshal     /     Green   Weapons", 1035, 365, 0, Sand, 1); return; }

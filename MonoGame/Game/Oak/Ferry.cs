@@ -43,17 +43,35 @@ public sealed partial class CrossingGame
         batch.Draw(Sheet("Signs/pole")!, new Vector2(foot.X, foot.Y), null, tint, Angle(up) + MathF.PI / 2, new Vector2(g.PoleFoot[0], g.PoleFoot[1]), .5f, SpriteEffects.None, 0);
         Binding(Double(foot + up * ((g.PoleFoot[1] - g.PoleTie[1]) * .5f)) / 2, 2 * sway, .5f, tint);
     }
+    // Whether a place lies outside the picture, and then where on its edge the way there begins. Inward leads back to the hero.
+    bool Beyond(Vec place, out Vec edge, out Vec inward)
+    {
+        var at = Screen(place) * 2; Vec mid = new(640, 360), way = at - mid; inward = -Unit(way);
+        float wide = 640 / Math.Max(.01f, Math.Abs(way.X)), high = 360 / Math.Max(.01f, Math.Abs(way.Y));
+        edge = mid + way * Math.Min(wide, high);
+        // Beside the panels in the corners, never under them.
+        if (wide <= high) edge.Y = Math.Clamp(edge.Y, 190, 540); else edge = new(Math.Clamp(edge.X, 370, 910), way.Y < 0 ? 90 : 580);
+        return at.X is not (> 30 and < 1250) || at.Y is not (> 110 and < 690);
+    }
+    // A weapon that was left behind: its picture in a gold frame at the edge of the screen, with a point towards it. Only the nearest one is shown.
+    void WeaponSign(Run s)
+    {
+        if (s.Mode != State.Fight || s.Drops.Where(d => d.Weapon).MinBy(d => Dist(d.P, s.P)) is not { } left || !Beyond(left.P, out var edge, out var inward)) return;
+        var at = edge + inward * 44;
+        // The ferryman's pole keeps its place, the weapon moves aside.
+        if (s.Calling && Beyond(Skuodas.Run.Landing, out var ferry, out var back) && Dist(ferry + back * 62, at) < 84)
+            at += edge.X is < 1 or > 1279 ? new Vec(0, at.Y > 365 ? -96 : 96) : new Vec(at.X > 640 ? -110 : 110, 0);
+        float beat = .5f + .5f * Sin(s.Tick * .1f); var side = Skuodas.Run.Cross(inward); var tip = at - inward * (37 + 3 * beat);
+        Glow(at, 44, Gold * (.2f + .2f * beat));
+        Box((int)at.X - 21, (int)at.Y - 21, 42, 42, Ink * .9f); Border(new((int)at.X - 21, (int)at.Y - 21, 42, 42), Gold);
+        TileIcon(Offered(s), (int)at.X - 16, (int)at.Y - 16, 32);
+        for (int i = -1; i <= 1; i += 2) { Line(tip, tip + inward * 9 + side * (9 * i), Ink, 6); Line(tip, tip + inward * 9 + side * (9 * i), Gold, 3); }
+    }
     // At the edge of the screen while the landing is out of sight: the end of the pole. One tug on the cloth when the bell rings, then it hangs still.
     void FerrySign(Run s)
     {
-        if (!s.Calling) return;
-        var at = Screen(Skuodas.Run.Landing) * 2; if (at.X is > 30 and < 1250 && at.Y is > 110 and < 690) return;
-        Vec mid = new(640, 360), way = at - mid;
-        float wide = 640 / Math.Max(.01f, Math.Abs(way.X)), high = 360 / Math.Max(.01f, Math.Abs(way.Y));
-        var edge = mid + way * Math.Min(wide, high);
-        // Beside the panels in the corners, never under them.
-        if (wide <= high) edge.Y = Math.Clamp(edge.Y, 190, 540); else edge = new(Math.Clamp(edge.X, 370, 910), way.Y < 0 ? 90 : 580);
-        var inward = -Unit(way); var tip = edge + inward * 62; int age = s.Tick - s.Bell;
+        if (!s.Calling || !Beyond(Skuodas.Run.Landing, out var edge, out var inward)) return;
+        var tip = edge + inward * 62; int age = s.Tick - s.Bell;
         float tug = age < 50 ? Sin(age * .45f) * 16 * (1 - age / 50f) : 0;
         if (PoleDrawn)
         {

@@ -18,6 +18,14 @@ Newest first. What was done, how it was checked, what is still open.
 - **Order A-014** for ChatGPT: the wheel burns down to ash. The delivered sheets show it falling and flames around it, but it stays whole.
 - **Not compiled, not run.** The checks and pictures are rewritten for the new way, but have not run either.
 
+## 2026-12-31 · Claude · Spirits frighten, longer texts, a pointer to a left weapon (141 to 143)
+
+- **Spirits (141).** Found by reading: wraith, vėlė, kaukas and žaltys had the same rule, so none was left out. But each frightened a single footman, only if he happened to have the spirit behind him, and he forgot his fear as soon as he raised his weapon. Now up to 8 footmen around any spirit look back at it one after the other, almost stop for 4.5 seconds and do not strike. Spearmen, bowmen and all others are not afraid, because no pose is drawn for them.
+- **Texts (142).** *Empty*, *Velnias' rake* and *Rye bread* stay 4.33 seconds instead of 2.17. The hint about pots and barrels stays 11.3 seconds instead of 5.7, and the hint after it moves back by as much.
+- **Weapon (143).** Out of sight, the nearest dropped weapon shows as a picture in a gold frame at the edge of the screen, with a point towards it. It makes room for the ferryman's pole. Plain shapes by Claude, no drawing was ordered.
+- A rule check for the fear of all four spirits and the pictures 111 to 113 are written.
+- **Not compiled and not run.** Frightened footmen make the nights a little easier.
+
 ## 2026-12-31 · Claude · Playtest 09
 
 - **In it:** the corrected playtest 08 (119 to 129), the twelve joined weapons (130, 132 to 135), the forest watchers (131), the ferry pole, the omen stick and the last six icons. Firelight and linen are always on, without a switch (136).

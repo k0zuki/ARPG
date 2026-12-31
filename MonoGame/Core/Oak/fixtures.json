@@ -4,194 +4,194 @@
   {
    "source": "song",
    "target": "livonian.levy",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 60,
+   "damage": 48,
    "hits": 2
   },
   {
    "source": "song",
    "target": "livonian.spear",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 60,
-   "hits": 2
+   "damage": 48,
+   "hits": 3
   },
   {
    "source": "song",
    "target": "livonian.bow",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 60,
+   "damage": 48,
    "hits": 2
   },
   {
    "source": "song",
    "target": "livonian.shield",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 60,
+   "damage": 48,
    "hits": 3
   },
   {
    "source": "song",
    "target": "livonian.knight",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 57,
-   "hits": 4
+   "damage": 46,
+   "hits": 5
   },
   {
    "source": "song",
    "target": "livonian.banner",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 54,
-   "hits": 6
+   "damage": 43,
+   "hits": 7
   },
   {
    "source": "song",
    "target": "livonian.priest",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 48,
-   "hits": 2
+   "damage": 38,
+   "hits": 3
   },
   {
    "source": "song",
    "target": "livonian.marshal",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 54,
-   "hits": 8
+   "damage": 43,
+   "hits": 9
   },
   {
    "source": "song",
    "target": "livonian.master",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 51,
-   "hits": 17
+   "damage": 41,
+   "hits": 21
   },
   {
    "source": "song",
    "target": "teutonic.levy",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 60,
+   "damage": 48,
    "hits": 2
   },
   {
    "source": "song",
    "target": "teutonic.spear",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 60,
-   "hits": 2
+   "damage": 48,
+   "hits": 3
   },
   {
    "source": "song",
    "target": "teutonic.bow",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 57,
+   "damage": 46,
    "hits": 2
   },
   {
    "source": "song",
    "target": "teutonic.shield",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 57,
-   "hits": 3
+   "damage": 46,
+   "hits": 4
   },
   {
    "source": "song",
    "target": "teutonic.knight",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 57,
-   "hits": 5
-  },
-  {
-   "source": "song",
-   "target": "teutonic.banner",
-   "raw": 60,
-   "type": "spirit",
-   "damage": 54,
+   "damage": 46,
    "hits": 6
   },
   {
    "source": "song",
-   "target": "teutonic.priest",
-   "raw": 60,
+   "target": "teutonic.banner",
+   "raw": 48,
    "type": "spirit",
-   "damage": 45,
-   "hits": 3
+   "damage": 43,
+   "hits": 8
+  },
+  {
+   "source": "song",
+   "target": "teutonic.priest",
+   "raw": 48,
+   "type": "spirit",
+   "damage": 36,
+   "hits": 4
   },
   {
    "source": "song",
    "target": "teutonic.marshal",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 54,
-   "hits": 9
+   "damage": 43,
+   "hits": 11
   },
   {
    "source": "song",
    "target": "teutonic.master",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 51,
-   "hits": 20
+   "damage": 41,
+   "hits": 25
   },
   {
    "source": "song",
    "target": "night.wraith",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 48,
+   "damage": 38,
    "hits": 3
   },
   {
    "source": "song",
    "target": "night.vele",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 51,
+   "damage": 41,
    "hits": 2
   },
   {
    "source": "song",
    "target": "night.kaukas",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 57,
+   "damage": 46,
    "hits": 2
   },
   {
    "source": "song",
    "target": "night.zaltys",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 54,
-   "hits": 2
+   "damage": 43,
+   "hits": 3
   },
   {
    "source": "song",
    "target": "plague.sheet",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 48,
-   "hits": 7
+   "damage": 38,
+   "hits": 9
   },
   {
    "source": "song",
    "target": "plague.grain",
-   "raw": 60,
+   "raw": 48,
    "type": "spirit",
-   "damage": 51,
-   "hits": 6
+   "damage": 41,
+   "hits": 8
   },
   {
    "source": "hammer",

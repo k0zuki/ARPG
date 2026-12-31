@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
 using Skuodas;
 using static Skuodas.Data;
 using Vec = System.Numerics.Vector2;
@@ -47,7 +48,7 @@ public sealed partial class CrossingGame
     {
         var web = Grove.Web; var n = Grove.Steps[step]; var list = memory.Learned; int points = Points, free = points - list.Count; var merit = Merit;
         var road = Grove.Road(memory.Gate, list, step); string against = Grove.Against(memory.Gate, list, step, merit);
-        batch.Draw(Picture("grove"), new Rectangle(0, 0, 1280, 720), Color.White * .24f);
+        Art(Picture("grove"), new Rectangle(0, 0, 1280, 720), Color.White * .24f);
         Text("The sacred grove", 36, 34, 3, Paper);
         // The lasting experience on its way to the next point.
         Label(free > 0 ? $"{free} free    /    {list.Count} learned" : $"{list.Count} of {web.Points} steps", 850, 72, free > 0 ? Green : Gold);
@@ -64,7 +65,7 @@ public sealed partial class CrossingGame
         bool Ahead(string k) => Own(k) || road.Contains(k);
         if (groveBook is { } book && Sheet("Grove/map") is { } ground && Sheet("Grove/roads") is { } ways && Sheet("Grove/medals") is { } medals && Sheet("Grove/emblems") is { } emblems)
         {
-            batch.Draw(ground, new Vector2(0, 0), Color.White);
+            Art(ground, new Rectangle(0, 0, ground.Width, ground.Height), Color.White);
             // Roads lie three times below each other: learned, about to be learned, and as they are. The map shows the last one already, except at the gates.
             void Lane(WebRoad w, int row) => batch.Draw(ways, new Vector2(w.At[0], w.At[1]), new Rectangle(w.From[0], w.From[1] + row * book.Deep, w.From[2], w.From[3]), Color.White);
             foreach (int row in new[] { 2, 1, 0 }) foreach (var w in book.Roads)
@@ -129,7 +130,7 @@ public sealed partial class CrossingGame
         Label("G    Patron    /    " + god.Name, 868, 580, Gold);
         Wrap(points > 0 ? spec?.Effect ?? "Cycle this hero’s three masteries. Each comes at a cost." : "Earn a first point for the grove to unlock masteries.", 868, 506, 345, 0, Paper, 17);
         Wrap(god.Effect, 868, 601, 345, 0, Paper, 17);
-        Text("Arrows   Inspect    ·    Enter   Learn or give back    ·    X   Clear", 1228, 700, 0, Fog, 2);
+        Hints(1228, 700, 2, ("Arrows or mouse   Inspect", Keys.None), ("Enter   Learn or give back", Keys.Enter), (clearing ? "X   Again to clear" : "X   Clear", Keys.X));
     }
     // The same web in plain lines, if the pictures of the grove are missing.
     void PlainWeb(HashSet<string> list, List<string> road, Merits merit, Func<string, Color> Tint)

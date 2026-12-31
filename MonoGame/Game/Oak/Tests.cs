@@ -24,6 +24,10 @@ public sealed partial class CrossingGame
         Mouse(RailLeft + RailLength, RailY(0), true); Mouse(RailLeft + RailLength / 2, 300, true); Test(settings.Music == 50 && title, "The mouse holds a slider");
         Mouse(RailLeft, 300, false); Mouse(RailLeft, 300, false); Test(settings.Music == 50 && grip < 0, "Letting go keeps the value");
         entry = Entries.Length + 2; Press(Keys.Enter); Test(!settings.Look && title, "The switch of the look"); Press(Keys.L); Test(settings.Look, "The look has a key of its own"); Press();
+        // A click on a key named in a line of help does what the key does. The places come from the picture drawn last.
+        void Click(Keys key) { PaintOak(); var at = spots.Last(z => z.Key == key).At.Center; Mouse(at.X, at.Y, false); Test(reaching, "The pointer lights up over " + key); Mouse(at.X, at.Y, true); Mouse(at.X, at.Y, false); }
+        bool quiet = muted; Click(Keys.M); Test(muted != quiet && title, "The sound can be switched with a click"); Click(Keys.M); Test(muted == quiet, "And back again");
+        Mouse(3, 3, false); Test(!reaching && PointerShown, "Nothing to click in an empty corner");
         entry = 0; Press(Keys.Escape); Test(entry == Entries.Length - 1, "Escape points at the way out first"); Press();
         entry = 0; Press(Keys.Enter); Test(!title && oak == null, "Into the hero page"); Press(); Press(Keys.Escape); Test(title, "And back"); Press(); Press(Keys.Enter); Press();
         Press(Keys.T); memory.Xp = Grove.Total(3); Press(Keys.Down); Test(Grove.Steps[step].Kind != "Gate", "Grove navigation");
@@ -35,11 +39,11 @@ public sealed partial class CrossingGame
         step = other; Press(); Press(Keys.Enter); Test(memory.Gate == gate, "A grown tree keeps its gate");
         step = two; Press(); Press(Keys.D3); Test(memory.Roads[two] == "area" && memory.Roads[one] == "power", "A road step changes what it gives");
         Press(); Press(Keys.Enter); Test(!memory.Learned.Contains(two) && !memory.Roads.ContainsKey(two) && Points == 3, "A step given back frees its point");
-        Press(); Press(Keys.X); step = other; Press(); Press(Keys.Enter); Test(memory.Gate == other && memory.Learned.Count == 0, "An empty tree begins anywhere");
+        Press(); Press(Keys.X); Test(memory.Learned.Count == 1, "Clearing the tree asks first"); Press(); Press(Keys.X); step = other; Press(); Press(Keys.Enter); Test(memory.Gate == other && memory.Learned.Count == 0, "An empty tree begins anywhere");
         string locked = Grove.Locks.Values.First().Id; memory.Xp = Grove.Total(Grove.Web.Points);
         step = locked; Press(); Press(Keys.Enter); Test(memory.Learned.Count == 0, "A locked keystone is refused");
         memory.Deeds.Add(Grove.Steps[locked].Deed!.Enemy); Press(); Press(Keys.Enter); Test(memory.Learned.Contains(locked), "A felled enemy opens its keystone");
-        Press(); Press(Keys.X);
+        Press(); Press(Keys.X); Press(); Press(Keys.X);
         // The smithy: a click only looks, Enter buys, and too little amber buys nothing.
         int[] prices = Smithy.Book.Prices; string trade = Smithy.Book.Lines[1].Id; memory.Amber = prices[0] + prices[1] - 1;
         Press(Keys.E); Test(smithy && grove, "The smithy opens from the grove");
@@ -53,10 +57,12 @@ public sealed partial class CrossingGame
         Press(); Press(Keys.Right); for (int i = 0; Bench[craft].Id != "order" && i < 20; i++) { Press(); Press(Keys.Down); }
         string before = memory.Ordered; Press(); Press(Keys.C); Test(bench == 1 && memory.Ordered != before, "Another weapon is ordered");
         Press(); Press(Keys.Q); Test(!smithy && grove, "Back to the grove"); memory.Amber = 0; Press();
-        Press(Keys.H); Press(Keys.G); Press(Keys.D2); Test(memory.Spec[0] == 0 && memory.Patron == 1, "Mastery and patron");
+        Press(Keys.H); Press(Keys.G); Press(Keys.D2); Test(pact && memory.Patron == 0, "A patron is only looked at first"); Press(Keys.Enter); Press(); Test(memory.Spec[0] == 0 && memory.Patron == 1, "Mastery and patron");
         Press(Keys.Escape); Press(Keys.Tab, Keys.D2); Press(Keys.Enter);
         Test(oak!.Route && oak.Hero.Id == "smith", "Road and hero selection");
         Test(oak.Armour == oak.Hero.Armour + Smithy.Body(memory.Smithy)[trade], "Training reaches the hero");
+        Click(Keys.Tab); Test(chart && overview, "A click opens the map"); Click(Keys.Tab); Test(!chart, "Another click closes it");
+        Click(Keys.P); Test(pausedOak, "A click pauses"); Mouse(ResumeButton.Center.X, ResumeButton.Center.Y, true); Test(!pausedOak, "And goes on"); Press();
         Press(Keys.Space, Keys.D); var at = oak.P; Press(Keys.P); Press(Keys.A);
         Test(at == oak.P && pausedOak && oak.Dash > 0, "Dash and pause");
         Press(Keys.Escape); Press(); OakInput(default, default, default, false);
@@ -83,7 +89,7 @@ public sealed partial class CrossingGame
         for (int i = 0; i < B.Enemies.Length; i++)
         {
             var e = s.Spawn(B.Enemies[i], s.P + new Vec(i % 9 * 4 - 16, i / 9 * 5 - 5.6f)); e.Hp = e.Max * 2 / 3;
-            e.Face = i % 9 < 5 ? Vec.UnitX : -Vec.UnitX; e.Moving = true; e.Walk = i * .4f;
+            e.Face = i % 9 < 5 ? Vec.UnitX : -Vec.UnitX; e.Moving = e.Treads = true; e.Walk = i * .4f;
             if (warn) { e.Aim = e.P + e.Face * Skuodas.Run.Reach(e.Role); e.Wind = s.Tick + 12; }
         }
         s.Spawn(B.Enemies[0], s.P + new Vec(3, 7), true);
@@ -140,7 +146,7 @@ public sealed partial class CrossingGame
         Parade(false); var s = oak!; int i = 0;
         foreach (var e in s.Mobs)
         {
-            int until = s.Tick + 40; e.Moving = false;
+            int until = s.Tick + 40; e.Moving = e.Treads = false;
             switch (i++ % 9)
             {
                 case 0: e.Mark = e.Curse = e.Burn = until; break;

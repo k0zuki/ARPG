@@ -45,6 +45,13 @@ public sealed class Soldier(Fighter kind, int id, Vector2 p, int hp, int born)
     public int Reeled = -100, Rime;
     public float Recoil;
     public bool Cut;
+    // So that nobody twitches in the pictures. Drift: how he really gets along, without the pushing of a crowd. Was: where he stood a moment ago.
+    // Treads: whether he is seen walking. Halted: since when he is stunned or frozen, 0 when he is not. Kept: the side he looked to last.
+    public Vector2 Drift, Was = p;
+    public bool Treads, Kept = true;
+    public int Halted;
+    // Who looks almost straight up or down keeps his side.
+    public bool Left => Math.Abs(Face.X) > .12f ? Face.X < 0 : Kept;
     // Since when he looks back at a spirit, and at which. Meanwhile he hardly walks.
     public int Glance = -1000;
     public Soldier? Ghost;
@@ -103,6 +110,8 @@ public sealed class Cast(Slot slot, int id, Vector2 origin, double power)
     public double Boost;
     public bool Rested;
     public HashSet<int>? Met;
+    // Whom the voices of Vaidilutė have cursed in this use.
+    public HashSet<int>? Cursed;
     public Dictionary<int, (int voice, int tick)> Pairs = [];
     public HashSet<int> Victims = [];
 }
@@ -273,7 +282,7 @@ public sealed partial class Run
         ActiveEffects();
         while (deaths.Count > 0) deaths.Dequeue()();
         if (Mode != State.Fight) return;
-        Orders();
+        Orders(); Gait();
         while (deaths.Count > 0) deaths.Dequeue()();
         Mobs.RemoveAll(e => !e.Alive);
         Peak = Math.Max(Peak, Mobs.Count);

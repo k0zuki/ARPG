@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Graphics;
 using Skuodas;
 using static Skuodas.Data;
@@ -43,7 +44,7 @@ public sealed partial class CrossingGame
         Text(bonus.Trim(), 1118, 60, 0, Paper, 1);
         Text(s.Rain ? "Cold and lightning +10%" : $"{s.Kills} slain   ·   " + (s.Long ? $"Wave {s.Wave} / {Skuodas.Run.AllWaves}" : $"Patrol {s.WaveIndex} / {s.Arrivals.Length}"), 1118, 82, 0, Sand, 1);
         string status = s.Quarry != null ? "Giltinė    " + Clock(s.RescueUntil - s.Tick) : s.Sick > s.Tick ? "Sickness" : s.Nightmare > s.Tick ? "Nightmare" : s.Slow > s.Tick ? "Slowed" : s.Shield > 0 ? "Shield  +" + s.Shield :
-            s.Is("rider") && s.Momentum >= (s.Mastery == 0 ? 4 : 6) ? "Thrust primed" : s.Is("priest") ? "Auka   " + s.Auka : s.Is("seer") ? "Omen   " + s.Primary % 5 + " / 5" : s.CanEat ? "E   Eat bread" : "";
+            s.Is("rider") && s.Momentum >= (s.Mastery == 0 ? 4 : 6) ? "Thrust primed" : s.Is("priest") ? "Auka   " + s.Auka + (People["priest"].Steps!.FirstOrDefault(x => x.At > s.Auka) is { } next ? " / " + next.At : "") : s.Is("seer") ? "Omen   " + s.Primary % 5 + " / 5" : s.CanEat ? "E   Eat bread" : "";
         if (status != "") { Box(20, 101, 222, 31, Ink * .83f); Label(status, 34, 117, Gold); }
         for (int i = 0; i < s.Slots.Count; i++)
         {
@@ -73,9 +74,11 @@ public sealed partial class CrossingGame
         }
         if (!overview)
         {
-            Box(972, 656, 288, 40, Ink * .84f); Text("Tab   Map    ·    V   Edges    ·    P   Build", 1116, 676, 0, Sand, 1);
+            Box(972, 656, 288, 40, Ink * .84f);
+            // Under the pause and the choices the same corner belongs to other buttons.
+            if (s.Mode == State.Fight && !pausedOak) Hints(1116, 676, 1, ("Tab   Map", Keys.Tab), ("V   Edges", Keys.V), ("P   Build", Keys.P));
         }
-        else MapPanel(s);
+        else { MapPanel(s); if (chart && s.Mode == State.Fight && !pausedOak) spots.Add((new(803, 347, 464, 350), Keys.Tab)); }
         if (pausedOak) PauseOak(s); else if (s.Mode == State.Draft) Draft(s); else if (s.Mode != State.Fight && !Falling(s)) Debrief(s);
     }
     void MapPanel(Run s)
@@ -164,9 +167,10 @@ public sealed partial class CrossingGame
             Text(item.Name, 64, 488, 3, Paper);
             int rank = s.Slots[v.slot].Rank(v.id);
             Wrap(item.Effect + " " + item.Cost + (rank > 1 ? $" At level {rank}: {item.Grows(1, rank)}" : ""), 64, 522, 890, 1, Sand, 23);
-            var targets = Enumerable.Range(0, s.Slots.Count).Where(i => s.MoveLink(v.slot, v.index, i, false)).Select(i => (i + 1).ToString()).ToArray();
-            Text("Arrows or click   Inspect    ·    " + (targets.Length == 0 ? "No other compatible slot" : "Move with " + string.Join(" / ", targets)) +
-                (s.God == "devil" && v.slot == 0 && v.index is 1 or 2 ? "   ·   Moving costs 5 maximum HP" : ""), 64, 603, 0, Gold);
+            var targets = Enumerable.Range(0, s.Slots.Count).Where(i => s.MoveLink(v.slot, v.index, i, false)).ToArray();
+            (string, Keys)[] help = [("Arrows or click   Inspect", Keys.None), .. targets.Length == 0 ? [("No other compatible slot", Keys.None)] : targets.Select(i => ($"{i + 1}   Move to {s.Slots[i].Skill.Name}", Keys.D1 + i))];
+            if (s.God == "devil" && v.slot == 0 && v.index is 1 or 2) help = [.. help, ("Costs 5 maximum HP", Keys.None)];
+            Hints(64, 603, 0, help);
         }
         else Wrap(Describe(s.Slots[0].Skill) + (s.Slots[0].Full ? " " + s.Slots[0].Skill.Peak?.Text : ""), 64, 510, 900, 2, Sand, 26);
         Button(ResumeButton, "ESC    RESUME", !parting);
@@ -185,7 +189,7 @@ public sealed partial class CrossingGame
         if (picture)
         {
             var r = new Rectangle(64, 172, 540, 360);
-            batch.Draw(scene!, r, Color.White); Border(r, Bronze);
+            Art(scene!, r, Color.White); Border(r, Bronze);
             Text(lost ? "“Same bank?”" : "“And who is that one?”", r.Center.X, 566, 2, Sand, 1);
         }
         Label(Upper(s.Stage.Name) + "   /   " + Clock(s.Tick) + "   /   SEED " + s.Seed, cx, 113, Gold, 1);
@@ -208,7 +212,7 @@ public sealed partial class CrossingGame
         Text(s.Showcase ? "Build trial    ·    Nothing is kept" : rest ? "The road continues." : FormattableString.Invariant($"+{earned:N0} amber") + gap + FormattableString.Invariant($"+{grown:N0} lasting experience") + (ripe == 0 ? "" : gap + (ripe == 1 ? "1 new point for the grove" : $"{ripe} new points for the grove")), cx, Row(507, 527), 1, Gold, 1);
         if (rest) Button(new(444, 546, 392, 59), "ENTER    CONTINUE", true);
         else { Button(EndButton(s, 0), "R    RETRY SEED", true); Button(EndButton(s, 1), "ENTER    NEW SEED", true); }
-        if (rest) Label("Tab   Return to heroes", cx, 650, Sand, 1);
+        if (rest) Hints(cx, 650, 1, ("Tab   Return to heroes", Keys.Tab));
         else { Button(EndButton(s, 2), "TAB    HEROES"); Button(EndButton(s, 3), "ESC    MAIN MENU"); }
     }
 }

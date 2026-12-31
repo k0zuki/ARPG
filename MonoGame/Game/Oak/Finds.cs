@@ -24,14 +24,19 @@ public sealed partial class CrossingGame
         if (Sheet("Finds/" + Boxes[c.Kind]) is { } box)
             batch.Draw(box, P(Feet(c.P)), new Rectangle(0, 0, FindCell, FindCell), Dimmed(s, "box") * Quiet(c.P), 0, new Vector2(32, 56), 1, SpriteEffects.None, 0);
     }
-    void DrawnFinds(Run s)
+    // Acorns, amber and bread, each at its own depth in the forest.
+    IEnumerable<(float Y, Action Draw)> DrawnFinds(Run s)
     {
         foreach (var d in s.Drops) if (d.Kind is "acorn" or "amber" or "bread" && Sheet("Finds/" + d.Kind) is { } sheet)
             {
                 // What was in a box is seen once the box has come apart.
                 if (s.Tick - d.Born < 10 && s.Fx.Any(v => v.Id == "splinters" && v.P == d.P)) continue;
                 var at = Double(Hop(s, d)); if (at.X < -40 || at.Y < -20 || at.X > 1320 || at.Y > 790) continue;
-                batch.Draw(sheet, P(at), new Rectangle((d.Kind == "bread" ? 0 : T.Heaps.Size(d.Kind, d.Amount)) * FindCell, 0, FindCell, FindCell), Dimmed(s, d.Kind == "bread" ? "box" : "find") * Quiet(d.P), 0, new Vector2(32, 56), 1, SpriteEffects.None, 0);
+                yield return (d.P.Y, () =>
+                {
+                    Shine(d.Kind, d.Kind == "bread" ? 0 : T.Heaps.Size(d.Kind, d.Amount), at, Quiet(d.P));
+                    batch.Draw(sheet, P(at), new Rectangle((d.Kind == "bread" ? 0 : T.Heaps.Size(d.Kind, d.Amount)) * FindCell, 0, FindCell, FindCell), Dimmed(s, d.Kind == "bread" ? "box" : "find") * Quiet(d.P), 0, new Vector2(32, 56), 1, SpriteEffects.None, 0);
+                });
             }
     }
     // The small sign for acorns or amber beside a number.
@@ -46,13 +51,19 @@ public sealed partial class CrossingGame
         float age = s.Tick - d.Born, jump = Math.Max(0, 1 - age / 16f);
         return Screen(d.P) - new Vec(0, MathF.Abs(Sin(jump * MathF.PI)) * 7 + 1 + Sin(age * .064f));
     }
+    // The light under a drawn find, in points of the fine frame.
+    void Shine(string kind, int size, Vec at, float alpha)
+    {
+        if (size == 3) { Glow(at - new Vec(0, 16), 40, Gold * (.4f * alpha)); Ring(at, 26, Gold * (.7f * alpha), .4f, 22, width: 2); }
+        else Glow(at - new Vec(0, 8), 18 + 6 * size, (kind == "acorn" ? Green : Gold) * (.29f * alpha));
+    }
     static readonly string[] Crumb = [".oo..", "oyao.", "oaamo", ".ooo."];
     void Heap(string kind, int size, Vec at)
     {
+        if (Sheet("Finds/" + kind) != null) return;
         int zoom = size == 3 ? 2 : 1; bool acorn = kind == "acorn";
         if (size == 3) { Glow(at - new Vec(0, 8), 20, Gold * .4f); Ring(at, 13, Gold * .7f, .4f, 22); }
         else Glow(at - new Vec(0, 4), 9 + 3 * size, (acorn ? Green : Gold) * .29f);
-        if (Sheet("Finds/" + kind) != null) return;
         if (size == 0 && !acorn) { Pattern(Crumb, at); return; }
         // One, a pair, a heap of three, one great piece.
         if (size is 1 or 2 && (acorn || size == 2)) { FindIcon(acorn ? 0 : 1, at + new Vec(-4, -1)); FindIcon(acorn ? 0 : 1, at + new Vec(4, 0)); }
@@ -108,7 +119,7 @@ public sealed partial class CrossingGame
                 Line(p, p - new Vec(0, 42), Gold * .58f); Diamond(p - new Vec(0, 42), 4, Gold, 2);
                 TileIcon(shown[s.Tick / 24 % shown.Length], Round(pos.X) - 16, Round(pos.Y) - 34, 32);
             }
-            else if (d.Kind == "bread") { Glow(pos - new Vec(0, 4), 9, Gold * .29f); if (Sheet("Finds/bread") == null) FindIcon(2, pos); }
+            else if (d.Kind == "bread") { if (Sheet("Finds/bread") == null) { Glow(pos - new Vec(0, 4), 9, Gold * .29f); FindIcon(2, pos); } }
             else Heap(d.Kind, T.Heaps.Size(d.Kind, d.Amount), pos);
         }
         if (s.RakeUntil > s.Tick && !Drawn("velnias-rake"))

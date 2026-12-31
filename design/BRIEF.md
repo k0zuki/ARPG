@@ -22,6 +22,8 @@
 
 All numbers are Claude's guesses.
 
+**Coming in the corrected version of 08:** Sutartinė is weaker, its level 5 is about what its level 1 is now (120). Every hero who found it also got Vaidilutė's own gift by mistake, which is corrected. All enemies are tougher, a little at the start and much more at the end (122). The marshal grows with every visit (123). Velnias' rake is a rare find (124), and the priests' healing can be felt (125). Not built yet. Stopped soldiers no longer jerk, and trees and huts partly cover acorns, amber and weapon effects (128). The page of the patrons is new and every hero page explains what only that hero can do (126). Menu paintings lie on linen, days are brighter, nights darker, and light falls between the trees (127).
+
 ## Questions for you
 
 **Look at in playtest 08:** do the soldiers and the warnings stay clear under the firelight look, and does the game run smoothly with it? Does the first point of the tree come soon enough (after 50 experience), and is amber worth saving? Do the smithy and the tree together make you too strong?

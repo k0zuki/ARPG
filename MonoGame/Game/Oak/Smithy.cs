@@ -23,7 +23,7 @@ public sealed partial class CrossingGame
         string id = Bench[craft].Id; int price = Smithy.Price(memory.Smithy, id);
         if (price == 0 || price > memory.Amber) return;
         memory.Amber -= price; memory.Smithy[id] = Smithy.Level(memory.Smithy, id) + 1; Save();
-        if (!muted) audio.Cue("choose");
+        if (!muted) audio.Cue("menu-choose");
     }
     // Everything that was paid comes back. The first press only asks, because buying it all again takes a while.
     void TakeBack()
@@ -53,7 +53,7 @@ public sealed partial class CrossingGame
     void SmithyScreen()
     {
         var lines = Bench; string amber = FormattableString.Invariant($"{memory.Amber:N0} amber");
-        batch.Draw(Picture("grove"), new Rectangle(0, 0, 1280, 720), Color.White * .24f);
+        Art(Picture("grove"), new Rectangle(0, 0, 1280, 720), Color.White * .24f);
         Text("The skill smithy", 42, 48, 4, Paper);
         Label("Training for all heroes", 42, 82, Gold);
         Button(PageButton, "Q    SACRED GROVE"); Button(new(1050, 38, 190, 49), "ESC   RETURN");

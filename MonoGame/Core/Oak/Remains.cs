@@ -27,7 +27,7 @@ public sealed partial class Run
     void Bury(Soldier e, string type, Cast? c)
     {
         bool bled = e.Bleed > Tick;
-        Dead.Add(new(e.D, e.Id, e.P, Tick, type == "physical" && !bled && Bloodless(c) ? "blunt" : type, e.Face.X < 0, Away(e, c), bled));
+        Dead.Add(new(e.D, e.Id, e.P, Tick, type == "physical" && !bled && Bloodless(c) ? "blunt" : type, e.Left, Away(e, c), bled));
         if (Dead.Count > MostDead) Dead.RemoveAt(0);
     }
     void Reel(Soldier e, Cast c, bool iron)
@@ -35,6 +35,24 @@ public sealed partial class Run
         // Not again before he has caught himself, or a quick weapon would hold him in one pose.
         if (!e.Alive || Tick < e.Reeled + 24) return;
         e.Reeled = Tick; e.Cut = iron && Human(e) && !Bloodless(c); e.Recoil = Away(e, c);
+    }
+    // Whether each soldier is seen walking, standing or held. The rules never read this, so it cannot change a fight.
+    void Gait()
+    {
+        foreach (var e in Mobs)
+        {
+            var step = e.P - e.Was; e.Was = e.P; e.Kept = e.Left;
+            bool stunned = e.Stunned > Tick, frozen = e.Ice > Tick;
+            e.Halted = !stunned && !frozen ? 0 : e.Halted == 0 ? Tick : e.Halted;
+            // Ice keeps him as he was, also in the middle of a stride.
+            if (frozen && !stunned) continue;
+            // A shove or a new place far away is no walk.
+            if (stunned || e.Pin > Tick || e.Spent > Tick || step.LengthSquared() > .25f) { e.Drift = Vector2.Zero; e.Treads = false; continue; }
+            e.Drift = Vector2.Lerp(e.Drift, step, .15f);
+            // In tiles a tick. He sets off at one speed and stops at half of it, so that he does not change his mind at every step.
+            float go = Looking(e) ? .004f : .016f;
+            e.Treads = e.Drift.Length() > (e.Treads ? go / 2 : go);
+        }
     }
     // A spirit has come close to the hero. The nearest footman who has it behind him and is not striking looks back at it and almost stops.
     // Once for each spirit, and each time another man.

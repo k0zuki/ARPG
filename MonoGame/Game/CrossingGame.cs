@@ -213,6 +213,7 @@ public sealed partial class CrossingGame : Game
         }
         GraphicsDevice.SetRenderTarget(null); GraphicsDevice.Clear(Color.Black); Begin();
         batch.Draw(frame, Canvas(), Color.White); batch.End();
+        if (capture == null) DrawPointer();
         if (reelVideo != null) WriteFrame();
         else if (capture != null)
         {

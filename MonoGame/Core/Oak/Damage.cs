@@ -111,7 +111,10 @@ public sealed partial class Run
         if (Is("priest") && Areas.Any(a => a.Kind == "altar" && Dist(e.P, a.P) < 4))
         {
             int award = Is("priest", 1) ? (e.Elite ? 2 : ++offerCount % 2 == 0 ? 1 : 0) : 1;
-            for (int j = 0; j < award; j++) switch (++Auka)
+            for (int j = 0; j < award; j++)
+            {
+                if (People["priest"].Steps!.FirstOrDefault(x => x.At == Auka + 1) is { } answer) Notify($"Auka {answer.At}   /   {answer.Says}");
+                switch (++Auka)
                 {
                     case 10: Heal(10); break;
                     case 25: if (Closest(P, 25) is { } z) { Show("lightning", z.P); Cue("lightning-strike"); Damage(z, 200, "lightning", c); } break;
@@ -119,6 +122,7 @@ public sealed partial class Run
                     case 100: foreach (var fire in Areas.Where(a => a.Kind == "altar")) foreach (var w in Near(fire.P, fire.Radius)) Damage(w, 64, "fire", c); break;
                     case 200: Hp = Math.Max(1, Hp - Round(Hp * .2)); Show("wax", P, 45, size: 3); foreach (var w in Near(P, 9)) Damage(w, 500, "fire", c); break;
                 }
+            }
         }
         if (e.News == 1 && e.Doom > Tick && Closest(e.P, T.News.Reach, n => n.Doom <= Tick) is { } next)
         {
@@ -273,7 +277,7 @@ public sealed partial class Run
         if (!e.Alive) return;
         if (raw > 0) Disturb(e);
         int points = (slam ? 45 : s.Stagger) + (melee ? (Is("smith") ? 15 : 0) + (N("10") ? 10 : 0) : 0) + (has("heavy") && !repeat ? 60 : 0) + (impact && N("13") ? 30 : 0) + (N("19") && melee && e.Wet > Tick ? 50 : 0) + (open ? (int)Best("stagger", "shield") : 0) + (first && c.Rested ? (int)Best("stagger", "rested") : 0);
-        if (primary && (points >= Heavy || c.Crit || k == "bow" && raw >= e.Max * .3)) Reel(e, c, type == "physical");
+        if (primary && k != "altar" && (points >= Heavy || c.Crit || k == "bow" && raw >= e.Max * .3)) Reel(e, c, type == "physical");
         Force(e, Round(points * force * (repeat ? mult : 1) * (c.Primed && !Is("rider", 1) ? 2 : 1)), ring);
         if (primary && melee)
         {

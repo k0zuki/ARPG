@@ -270,7 +270,7 @@ public sealed partial class CrossingGame
     Step? StepUnder()
     {
         float Gap(Step n) => Vec.Distance(new(n.X, n.Y), new(pointerX, pointerY));
-        var n = Grove.Web.Nodes.MinBy(Gap)!; return Gap(n) <= StepSize(n) + 5 ? n : null;
+        var n = Grove.Web.Nodes.MinBy(Gap)!; return Gap(n) <= StepSize(n) + 8 ? n : null;
     }
     (int slot, int index, string id)[] AllLinks() => oak!.Slots.SelectMany((s, i) => s.Links.Select((id, j) => (i, j, id))).ToArray();
     void StepOak(Vec move, bool dash)
@@ -368,11 +368,19 @@ public sealed partial class CrossingGame
             { examples = false; pact = true; vow = memory.Patron; return; }
             if (grove)
             {
-                if (back || tab || Tap(Keys.T) || At(LeaveGrove)) { grove = clearing = false; return; }
+                bool settled = Settled();
+                if (back || tab || Tap(Keys.T) || At(LeaveGrove)) { grove = clearing = false; kept = ""; return; }
                 if (Tap(Keys.Q) || Tap(Keys.E) || Btn(Buttons.LeftShoulder) || At(ToSmithy)) { smithy = true; return; }
-                MoveStep(delta, vert);
-                bool moved = pointerX != hoverX || pointerY != hoverY; hoverX = pointerX; hoverY = pointerY;
-                if (StepUnder() is { } under) { reaching = true; this.under = new(under.X, under.Y, 1, 1); if (click) gesture = 2; if (moved || click) { step = under.Id; ok |= click; } }
+                MoveStep(delta, vert); if (delta != 0 || vert != 0) kept = step;
+                // Pointing at a step shows it, and one click learns the road to it or gives it back.
+                bool moved = Moved();
+                if (StepUnder() is { } under)
+                {
+                    reaching = true; this.under = new(under.X, under.Y, 1, 1); if (click) gesture = 2;
+                    if (moved || click) { step = under.Id; ok |= click && settled; }
+                    if (step == under.Id) Linger(step, click);
+                }
+                else if (moved && pointerX >= MasteryCard.X && Grove.Steps.ContainsKey(kept)) step = kept;
                 if (ok) ToggleStep();
                 for (int j = 0; j < Grove.Choices.Length; j++) if (digit == j || At(RoadCard(j))) ChooseRoad(j);
                 if (Btn(Buttons.RightShoulder)) ChooseRoad((Array.IndexOf(Grove.Choices, memory.Roads.GetValueOrDefault(step, memory.Road)) + 1) % Grove.Choices.Length);

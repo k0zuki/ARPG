@@ -40,11 +40,19 @@ public sealed partial class CrossingGame
         step = two; Press(); Press(Keys.D3); Test(memory.Roads[two] == "area" && memory.Roads[one] == "power", "A road step changes what it gives");
         Press(); Press(Keys.Enter); Test(!memory.Learned.Contains(two) && !memory.Roads.ContainsKey(two) && Points == 3, "A step given back frees its point");
         Press(); Press(Keys.X); Test(memory.Learned.Count == 1, "Clearing the tree asks first"); Press(); Press(Keys.X); step = other; Press(); Press(Keys.Enter); Test(memory.Gate == other && memory.Learned.Count == 0, "An empty tree begins anywhere");
+        // The mouse needs no Enter: pointing shows a step, one click learns it, and it stays shown on the way to the panel.
+        var near = Grove.Steps[Grove.Next[other][0]]; var card = RoadCard(1).Center;
+        for (int i = 0; i < Settles; i++) Mouse(near.X, near.Y, false);
+        Test(step == near.Id && memory.Learned.Count == 0, "Pointing at a step only shows it");
+        Mouse(near.X, near.Y, true); Test(memory.Learned.SetEquals([near.Id]), "One click learns a step");
+        Mouse(Grove.Steps[other].X, Grove.Steps[other].Y, false); Test(step == other, "Another step is shown on the way"); Mouse(card.X, card.Y, false); Test(step == near.Id, "The panel shows the clicked step");
+        Mouse(card.X, card.Y, true); Test(memory.Roads[near.Id] == "speed", "A click changes what a road step gives");
+        Mouse(near.X, near.Y, false); Mouse(near.X, near.Y, true); Test(memory.Learned.Count == 0, "One click gives a step back"); Mouse(3, 3, false);
         string locked = Grove.Locks.Values.First().Id; memory.Xp = Grove.Total(Grove.Web.Points);
         step = locked; Press(); Press(Keys.Enter); Test(memory.Learned.Count == 0, "A locked keystone is refused");
         memory.Deeds.Add(Grove.Steps[locked].Deed!.Enemy); Press(); Press(Keys.Enter); Test(memory.Learned.Contains(locked), "A felled enemy opens its keystone");
         Press(); Press(Keys.X); Press(); Press(Keys.X);
-        // The smithy: a click only looks, Enter buys, and too little amber buys nothing.
+        // The smithy: Enter or one click buys, and too little amber buys nothing.
         int[] prices = Smithy.Book.Prices; string trade = Smithy.Book.Lines[1].Id; memory.Amber = prices[0] + prices[1] - 1;
         Press(Keys.E); Test(smithy && grove, "The smithy opens from the grove");
         Press(); Press(Keys.Down); Press(Keys.Enter); Test(memory.Smithy[trade] == 1 && memory.Amber == prices[1] - 1, "Training costs amber");
@@ -53,6 +61,11 @@ public sealed partial class CrossingGame
         Test(memory.Smithy[trade] == prices.Length && memory.Amber == prices[0] && memory.Smithy.Count == 1, "A complete line takes no more amber");
         int whole = memory.Amber + Smithy.Paid(memory.Smithy);
         Press(); Press(Keys.X); Test(memory.Smithy.Count == 1, "Taking the amber back asks first"); Press(); Press(Keys.X); Test(memory.Smithy.Count == 0 && memory.Amber == whole, "All the amber comes back");
+        var third = CraftRow(2).Center; string line = Bench[2].Id; memory.Amber = prices[0];
+        for (int i = 0; i < Settles; i++) Mouse(third.X, third.Y, false);
+        Test(craft == 2 && memory.Amber == prices[0], "Pointing at a line only shows it");
+        Mouse(third.X, third.Y, true); Test(memory.Smithy[line] == 1 && memory.Amber == 0, "One click trains a line"); Mouse(third.X, third.Y, false);
+        Mouse(third.X, CraftRow(5).Center.Y, false); Test(craft == 5, "Another line is shown on the way"); Mouse(BuyButton.Center.X, BuyButton.Center.Y, false); Test(craft == 2, "The panel shows the clicked line");
         memory.Smithy = new() { [trade] = 5, ["redraw"] = 1, ["burn"] = 2, ["keep"] = 1, ["purse"] = 1 };
         Press(); Press(Keys.Right); for (int i = 0; Bench[craft].Id != "order" && i < 20; i++) { Press(); Press(Keys.Down); }
         string before = memory.Ordered; Press(); Press(Keys.C); Test(bench == 1 && memory.Ordered != before, "Another weapon is ordered");

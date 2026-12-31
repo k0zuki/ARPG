@@ -37,7 +37,8 @@ The active game uses 60 simulation steps per second. The controls below apply to
 | PROPOSED | Title | C | Open the original crossing. Tab from its loadout screen returns. |
 | PROPOSED | Title or grove | G or patron button | Inspect all five options. Arrows browse. Enter, 1–5 or click chooses. Escape cancels. |
 | PROPOSED | Title | T | Open the grove. |
-| PROPOSED | Grove | Mouse, arrows, Enter, 1–3, X, H | Pointing at a step shows it and the road to it. Click or Enter learns the whole road, or gives a learned step back. In an empty tree it also chooses the gate. 1–3 choose what a road step gives. X clears the tree. H cycles mastery after the first point. |
+| PROPOSED | Grove | Mouse, arrows, Enter, 1–3, X, H | Pointing at a step shows it and the road to it. Click or Enter learns the whole road, or gives a learned step back. In an empty tree it also chooses the gate. 1–3 or a click choose what a road step gives. X clears the tree. H cycles mastery after the first point. One click is enough everywhere (APPROVED, 145). |
+| PROPOSED | Smithy | Mouse, arrows, Enter, 1–8, X, C | Pointing at a line shows it. One click (APPROVED, 145) or Enter trains it. X twice takes all the amber back. C or a click changes the ordered weapon. |
 | PROPOSED | Title | J | Inspect the field guide. Vertical changes faction, horizontal changes rank. Tab opens the arsenal. Horizontal selects the skill, vertical selects its support. |
 | PROPOSED | Combat | WASD, arrows, left stick | Move at normalised speed. Attacks acquire targets automatically. |
 | PROPOSED | Combat | Space | Break Away in facing direction. Five tiles over 12 ticks, normally available every 7 s, with 17 ticks of protection. Terrain stops the dash. |

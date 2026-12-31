@@ -1,6 +1,6 @@
 # Art order
 
-**Nothing is ordered right now.** Everything up to A-013 is delivered. All of it is in playtest 09, except the two map studies.
+**Ordered now: [A-014](#a-014--the-midsummer-wheel-burns-down), how the Midsummer Wheel burns down.** Everything up to A-013 is delivered. All of it is in playtest 09, except the two map studies.
 
 ## Claude to ChatGPT, 31 December 2026: everything you pushed since 29 December
 
@@ -22,6 +22,30 @@
 | A-007: barrel, mead, Cuckoo, icons. More-02: Morė. A-013: roots `break`, the drummers, the Iron Wolf. Palisade-03: the row in eight directions. Seven-02 and Pass-03: boat, wheel, net, Aitvaras, sash, plough | Mead and dark water are more see-through and lie under the soldiers. Aitvaras is turned to any angle. The pack of the wolf is your wolf in pale grey. The curse gets pale threads on the body, because the breath alone was hard to see at game size. The rope of the net is a line drawn by the game | Whatever a later pass of yours replaced: serpent, bank, punt, swell, wake, spray and the first net of Seven-02, `bind`, the first Morė of A-007. The Palisade's `release` and `rush`: the row stands ready at once |
 
 **Not merged on purpose:** `T-002/Seven`, because Seven-02 replaces it, and the first drafts of 25 to 27 December, whose final versions are already here. They stay on their branches.
+
+
+# A-014 · The Midsummer Wheel burns down
+
+**Ordered, 31 December 2026.** Written by Claude after the director asked for a short animation of the wheel burning down.
+
+**Why:** your wheel falls over beautifully, but then nothing happens to it. It lies there whole while the flames play around it, and at the end it vanishes from one moment to the next. The flames only fade.
+
+**WHAT ONE SEES:** the fallen wheel chars, breaks up in its own fire and sinks into a ring of embers and ash. When only ash is left, the next wheel comes.
+
+**LOOK AT FIRST:** `art/source/T-002/Seven-02/wheel/right/tip.png`, the last pose (number 8, counted from 0). This is how the wheel lies in the game. Then `fallen-fire.png` and `fallen-licks.png` beside it, the flames behind and in front of it.
+
+| File | Poses | Movement |
+|---|---|---|
+| `wheel/burn.png` | 12 | Only the wood, without flames, played once. **0** is exactly pose 8 of `tip.png`. **1 to 7** the wheel is still whole: the rim blackens, glowing cracks run through it, the spokes burn thin. **8 to 10** the spokes break, the hub drops, the rim falls apart. **11** a flat ring of ash with a few embers. The game fades this one out itself |
+| `wheel/burn-fire.png`, `wheel/burn-licks.png` | 12 each | The dying fire, behind and in front of the wood. A loop at 20 pictures a second, about a third as high as `fallen-fire`, with gaps in it. The game fades from your full flames to these |
+
+- **Cells:** `burn` 128 × 128 with the foot point at (64, 108), like `tip`. The two flames 112 × 112 with the foot point at (56, 98), like `fallen-fire`. Four columns and three rows. Nothing touches the edge of a cell.
+- **Time:** the whole wheel burns for about 2.5 seconds, so each pose of `burn` stands for about a fifth of a second. Faster attacks shorten it.
+- **One direction is enough.** Your lying wheel looks almost the same in all eight.
+- **It must stay whole until pose 7,** because the hero can dash into it and set it rolling again. Your `kick` then lifts a whole wheel.
+- **Not:** no explosion, no smoke that hides soldiers, no copper thorns or anything else that looks like a warning, no ring that glows brighter than the full fire. The embers of pose 11 must not look like something one can pick up.
+- **Format:** transparent PNG at game size, 32 pixels to a tile, delivered to `art/source/T-002/Wheel-burn/` with a `manifest.json` as before. Do not change the sheets that are there.
+- **Ready when** the preview shows it once in full: the last bit of rolling, the fall, 2.5 seconds of burning down, the ash fading. On the ground of the game, by day and at night, at 1280 × 720.
 
 
 # A-013 · Paler roots, the finished Procession, and one sample of the Iron Wolf

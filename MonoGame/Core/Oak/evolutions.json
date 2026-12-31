@@ -25,7 +25,7 @@
     "does": "Before a howl he looks the way you last walked. So you aim the pack.",
     "art": { "id": "wolf", "name": "The Iron Wolf", "raw": 380, "period": 0.8, "type": "physical", "stagger": 35, "reach": 13, "radius": 1.6, "targets": 4, "most": 1,
       "effect": "He is always there and hunts alone, marksmen and priests first. From time to time he howls, and a grey pack runs through the crowd." },
-    "numbers": { "pace": 11, "howl": 8, "least": 3, "pack": 5, "packRaw": 450, "packPace": 14, "packRun": 24, "lane": 1.1 }
+    "numbers": { "pace": 11, "howl": 8, "least": 3, "pack": 5, "packRaw": 450, "packPace": 14, "packRun": 24, "lane": 1.1, "detour": 30 }
   },
   {
     "from": ["spear", "bow"], "tags": ["melee", "sharp", "impact", "area"], "facts": ["physical", "impale", "push", "stun", "carries", "crowd"],
@@ -37,8 +37,8 @@
   {
     "from": ["sweep", "jar"], "tags": ["melee", "area", "impact", "zone"], "facts": ["physical", "push", "wet", "stun", "carries", "crowd"],
     "does": "It keeps its line, even if you turn away. Set it going and leave.",
-    "art": { "id": "ferry", "name": "The Black Ferry", "raw": 480, "period": 5, "type": "physical", "stagger": 30, "reach": 10, "width": 3.4, "flight": 20, "push": 4, "lasts": 4,
-      "effect": "An empty boat rushes once through the crowd and throws soldiers to both sides. The dark water behind it slows everyone for a while." },
+    "art": { "id": "ferry", "name": "The Black Ferry", "raw": 480, "period": 5, "type": "physical", "stagger": 30, "reach": 10, "width": 3.4, "flight": 10, "push": 4, "lasts": 4,
+      "effect": "An empty boat glides once through the crowd and throws soldiers to both sides. The dark water behind it slows everyone for a while." },
     "numbers": { "run": 22 }
   },
   {

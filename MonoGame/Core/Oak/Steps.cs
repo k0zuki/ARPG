@@ -3,8 +3,8 @@ using static Skuodas.Data;
 namespace Skuodas;
 
 // A number that a step of the lasting tree gives under a condition. Gives names the number, When the condition. The meaning of Limit, Range and Count belongs to the condition:
-// seconds, tiles, percent of health, or how many. All numbers stand in tree.json, written by Tools/tree.py.
-public record Boon(string Gives, double Amount, string When = "", double Limit = 0, float Range = 0, int Count = 0);
+// seconds, tiles, percent of health, or how many. Every is the rest between two uses, in seconds. All numbers stand in tree.json, written by Tools/tree.py.
+public record Boon(string Gives, double Amount, string When = "", double Limit = 0, float Range = 0, int Count = 0, double Every = 0);
 
 // The steps that only change numbers, and the dash that grows. What several steps add to one blow is added up first and multiplies the blow once.
 public sealed partial class Run
@@ -35,7 +35,7 @@ public sealed partial class Run
         "hurt" => Hp * 100 < MaxHp * b.Limit,
         "healthy" => Hp * 100 > MaxHp * b.Limit,
         "zone" => Areas.Any(a => a.Kind is "altar" or "coals" or "wet" && a.Includes(P)),
-        "water" => Terrain.Water(P) || Areas.Any(a => a.Kind == "wet" && a.Includes(P)),
+        "water" => Bathing,
         _ => false
     };
     // Judged at most once a tick for each kind of number, because every weapon and every hit asks.
@@ -54,6 +54,7 @@ public sealed partial class Run
     void Hasten()
     {
         double more = Now("speed"); if (more == 0) return;
+        if (Beating) { early += more / Stats.Speed; return; }
         foreach (var s in Slots) for (s.Lead += more / Stats.Speed; s.Lead >= 1; s.Lead--) s.Due--;
     }
     // What the use of a weapon brings along for all its hits.
@@ -87,11 +88,12 @@ public sealed partial class Run
         }) sum += b.Amount;
         return sum;
     }
-    // A strike that meets enough enemies brings the next one closer, once.
+    // Whom a strike meets. Enough enemies bring the next one closer, once, and the fourth of them burns.
     void Count(Soldier e, Cast c)
     {
-        if (Known("sooner") is not { } b) return;
-        if ((c.Met ??= []).Add(e.Id) && c.Met.Count == b.Count && c.Slot.Due > Tick) c.Slot.Due -= Frames(b.Amount);
+        if (!(boons.Contains("sooner") || boons.Contains("broad") || boons.Contains("twice")) || !(c.Met ??= []).Add(e.Id)) return;
+        if (Known("sooner") is { } b && c.Met.Count == b.Count) Hurry(c.Slot, Frames(b.Amount));
+        if (Known("broad") is { } broad && c.Met.Count == broad.Count) Singe(e, c, broad.Amount);
     }
     // A wave cannot know whom it will meet, so those within its reach are counted when it starts.
     double Audience(Vector2 p, float size) => Known("audience") is { } b && Near(p, size).Take(b.Count + 1).Count() <= b.Count ? 1 + b.Amount / 100 : 1;
@@ -112,12 +114,13 @@ public sealed partial class Run
         if (DashEnd > 0 && Tick == DashEnd) Land();
     }
     // Whether a warning on the ground covers this place.
-    bool Warned(Vector2 p) => Mobs.Any(e => e.Alive && e.Wind > Tick && (e.Charging ? Segment(p, e.P, e.Aim) <= 1.15f : e.Role switch
+    bool Warned(Vector2 p) => Mobs.Any(e => Threatens(e, p));
+    bool Threatens(Soldier e, Vector2 p) => e.Alive && e.Wind > Tick && (e.Charging ? Segment(p, e.P, e.Aim) <= 1.15f : e.Role switch
     {
         "grain" => Enumerable.Range(0, e.D.Attack.Patches).Any(i => Dist(p, Patch(e, i)) <= 1.1f),
         "sheet" => Segment(p, e.Aim - Cross(e.Face) * 3.2f, e.Aim + Cross(e.Face) * 3.2f) <= .85f,
         _ => Covers(e, p)
-    }));
+    });
     void TakeOff()
     {
         passed.Clear(); dashedFrom = P; endangered = boons.Contains("brisk") && Warned(P);
@@ -134,7 +137,7 @@ public sealed partial class Run
         if (endangered && Known("brisk") is { } b && !Warned(P)) { Brisk = Tick + Frames(b.Limit); Show("speed", P, 16); }
         endangered = false;
         if (Known("spark") is not { } spark) return;
-        foreach (var s in Slots) if (s.Due > Tick) s.Due = Math.Max(Tick, s.Due - Frames(spark.Amount));
+        if (Beating) early += Frames(spark.Amount); else foreach (var s in Slots) if (s.Due > Tick) s.Due = Math.Max(Tick, s.Due - Frames(spark.Amount));
         Show("speed", P, 16);
     }
 }

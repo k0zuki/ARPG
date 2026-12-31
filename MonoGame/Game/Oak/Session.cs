@@ -68,7 +68,7 @@ public sealed partial class CrossingGame
     static readonly Rectangle ResumeButton = new(61, 628, 250, 56), RetryButton = new(323, 628, 190, 56), LeaveButton = new(525, 628, 240, 56);
     static Rectangle LinkRow(int slot, int i) => new(66 + slot * 293, 238 + i * 39, 268, 34);
     // Two cards alone stand in the middle, and those about joined weapons are taller.
-    Rectangle ChoiceCard(int j) => new(73 + (oak!.Options.Count == 2 ? 192 : 0) + j * 385, 216, 364, oak.Joining || oak.Offering ? 410 : 352);
+    Rectangle ChoiceCard(int j) => oak!.Hailing ? new(340, 236 + j * 56, 600, 46) : new(73 + (oak!.Options.Count == 2 ? 192 : 0) + j * 385, 216, 364, oak.Joining || oak.Offering ? 410 : 352);
     // A build trial counts for nothing. Since decision 140 no button leads to one, only the checks and pictures use them.
     static bool Counts(Run s) => !s.Showcase && !s.Practice;
     // After a fight the same seed and a new one are two equal buttons, 0 and 1. Below them 2 leads to the heroes and 3 to the title page.
@@ -356,6 +356,7 @@ public sealed partial class CrossingGame
                 }
                 return;
             }
+            if (beyond) { PlacesInput(delta + vert, digit, ok, back, tab, Tap, At); return; }
             if (smithy) { SmithyInput(Tap, Btn, At, ok, back || tab, vert, delta, digit); return; }
             if (secret) { SecretInput(delta, digit, ok, back, tab, click, Tap, At); return; }
             if (title && !grove)
@@ -411,7 +412,7 @@ public sealed partial class CrossingGame
         var s = oak;
         if (s.Mode == State.Draft)
         {
-            int count = s.Options.Count; roll = Cycle(roll + delta, count);
+            int count = s.Options.Count; roll = Cycle(roll + delta + (s.Hailing ? vert : 0), count);
             for (int j = 0; j < count; j++) if (digit == j || At(ChoiceCard(j))) { roll = j; ok = !Handed(s, j); }
             if (ChoiceInput(s, Tap, Btn, At, back)) { }
             else if (ok && !Handed(s, roll)) { s.Choose(roll); roll = 0; if (!muted) audio.Cue("menu-choose"); }

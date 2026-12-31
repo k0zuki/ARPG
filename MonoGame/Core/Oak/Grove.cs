@@ -7,9 +7,11 @@ public record Deed(string Enemy, string Text);
 // Needs says what it takes to do anything. Every group must be met, by any one of its entries: a kind of weapon by tag (#melee),
 // a fact that weapons and supports bring (curse), one support (=aidas), another step (@river.dash) or a slow or fast weapon by its seconds (>2.5, <1.5).
 // Stats are numbers for the hero. Boons are numbers that count under a condition, see Steps.cs. Rule names the part of the code that does the rest. Soon: approved, but it does nothing yet.
+// Call: the kinds of weapon it can call for, and Asks the same in words. Pair: the two kinds of One for Each. Both are in Marshals.cs.
 // Of two rivals only one can be learned.
 public record Step(string Id, string Name, string Effect, string Kind, string Branch, string[] Links, int X, int Y, string Wheel = "", string Cost = "",
-    string[][]? Needs = null, Dictionary<string, double>? Stats = null, Boon[]? Boons = null, string? Rule = null, string? Rival = null, Deed? Deed = null, bool Soon = false);
+    string[][]? Needs = null, Dictionary<string, double>? Stats = null, Boon[]? Boons = null, string? Rule = null, string? Rival = null, Deed? Deed = null, bool Soon = false,
+    string[]? Call = null, string? Asks = null, string[][]? Pair = null);
 // A region: where its name stands on the map, by its middle (0), left (-1) or right end (1), its short description in lines, and its colour.
 public record Place(string Name, int X, int Y, int Side, string[] About, int[] Tint);
 // What a step of the older tree cost in amber. Only for giving it back.

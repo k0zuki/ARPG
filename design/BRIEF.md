@@ -2,31 +2,32 @@
 
 *Updated 31 December 2026. One page, always current.*
 
-**Playtest 10 is built and checked (149), but nobody has played it yet.** Open `playtest/win-x64/VelnioNesti.exe`. Your progress comes along.
+**Playtest 11 is ready (162).** To play, open `playtest/win-x64/VelnioNesti.exe`. Your progress comes along.
 
-## The hidden page
-
-On the title page, **click the duck on the knight's helmet**. [This page](../art/screenshots/evolutions/hidden-page.jpg) opens. Click up to four of the twelve joined weapons, choose a hero and the length of the run, and press Enter. The hero starts with exactly those weapons. No amber and no experience come home from such a run, and afterwards the game leads back to the page. Esc goes back to the title (148).
-
-## What is new in playtest 10
+## What is new in playtest 11
 
 | | What | Decision |
 |---|---|---|
-| **Joined weapons** | They come with the next weapon you find after both are at level 5, as one card among three. Nothing in a normal run gives the pairs away any more | 138 |
-| **The Midsummer Wheel** | Only one at a time. Slower, and the next one comes sooner. It [burns down to ash](../art/screenshots/evolutions/midsummer-wheel-burning.jpg), drawn by ChatGPT. A dash lifts it again until it breaks apart | 139 |
-| **The Cuckoo** | She flies slower and calls every 2 seconds, like a real one. Each call reaches much farther, and the blow falls with every third call | 146 |
-| **Sounds** | Seven joined weapons have the sounds you picked | 147 |
-| **Spirits** | Every kind frightens up to 8 footmen around it. They almost stop and do not strike for 4.5 seconds | 141 |
-| **Finds** | The texts stay twice as long. A gold frame at the edge of the screen points to a weapon you left behind | 142, 143 |
-| **Rays of light** | Clouds pass over them, and their brightness changes slowly | 144 |
-| **Tree and smithy** | One mouse click is enough | 145 |
-| **Build trials** | Gone from the menus | 140 |
+| **Laumė's Sash** | It stays in the hand when it snaps, also while you walk away | |
+| **The Iron Wolf** | He and his pack go round trees, huts and water, and stay in the forest | 151 |
+| **The Black Ferry** | Half as fast. Its creaking is longer and a little deeper, to fit | 150 |
+| **All twelve joined weapons** | They [darken at night](../art/showcase/more-at-night.png) and in the rain, while flames stay bright. Trees and huts cover them | 152 |
+| **The lasting tree** | All 150 steps work. Until now 52 of them did nothing | 160 |
+| **Upcoming maps** | [A new page](../art/showcase/upcoming-maps.png) in the main menu, key U. It shows the concept art of Pelkės and Piliakalniai, by day and by night. This settles neither which map comes first nor when | 161 |
 
-All numbers are Claude's guesses. Each wheel hits less hard than before, because the next one comes sooner. Together they do a little more than in playtest 09.
+**Next:** you said yes to one long fight, measured with the automated player and the full tree. It shows whether a hero with many steps has become too strong.
+
+## The hidden page, for trying joined weapons
+
+On the title page, **click the duck on the knight's helmet**. [This page](../art/screenshots/evolutions/hidden-page.jpg) opens. Click up to four of the twelve joined weapons, choose a hero and the length of the run, and press Enter. The hero starts with exactly those weapons. No amber and no experience come home from such a run, and afterwards the game leads back to the page. Esc goes back to the title (148).
 
 ## Questions for you
 
 **The new weapons:** does each one feel worth two weapons at level 5? Is any of them far too strong or hard to see? Against a single commander Morė, the Palisade, the Mead Barrel, Aitvaras and the Cuckoo do less than their two old weapons. Does that bother you? *Claude's guesses:* only one joining in a run, and no levels for a joined weapon.
+
+**The ferry:** does its longer, deeper creaking still sound right with the slower boat?
+
+**The tree:** which of the new steps do you notice in a fight, and which feel like nothing?
 
 **The new sounds:** does the Cuckoo's call now fit what she does? Is any sound too loud when several weapons play at once?
 
@@ -50,7 +51,7 @@ All numbers are Claude's guesses. Each wheel hits less hard than before, because
 
 | Area | Where we are | Waiting for |
 |---|---|---|
-| **Game** | Playtest 10 is the newest build | You: play it |
+| **Game** | Playtest 11 is the newest build | You: play it |
 | **Plan** | [Four stages and an ordered list](../docs/PLAN.md). The campaign comes last | Nobody |
 | **Outline** | [Version 0.2](../docs/GAME_OUTLINE.md) | You: approve it chapter by chapter, when you like |
 | **ChatGPT** | Its instructions are ready. It has no scheduled task for this game yet | You: [set it up once](../AI_WORKFLOW.md#8-setting-up-chatgpt-the-director-once) |

@@ -25,6 +25,8 @@ public sealed class Drop(string kind, Vector2 at, int amount, int tick)
     public readonly int Amount = amount, Born = tick;
     public Vector2 P = at;
     public bool Flying;
+    // Steps of the tree: where it flies by itself, and from how much farther away it comes to the hero.
+    public Vector2? Goal; public float Farther;
     // Since when the rake calls it. Out of sight this moves along with the clock.
     public int Called;
     public bool Weapon => Kind == "weapon";
@@ -155,21 +157,24 @@ public sealed partial class Run
     }
     public void Notify(string msg, int ticks = 130) { Notice = msg; NoticeUntil = Tick + ticks; }
     static int Told => Frames(T.Boxes.Told);
-    void Spoils(Soldier e)
+    // The acorn is what comes back.
+    Drop Spoils(Soldier e)
     {
-        Drops.Add(new("acorn", e.P, e.D.Amber, Tick));
+        var acorn = new Drop("acorn", e.P, e.D.Amber, Tick); Drops.Add(acorn);
         bool spirit = e.D.Faction == "night";
         int value = (spirit ? T.Night.Amber : e.Elite ? 2 : loot.Next(T.AmberOneIn) == 0 ? 1 : 0) + (N("57") && e.Elite && e.Mark > Tick ? 4 : 0);
         if (value > 0) Drops.Add(new("amber", Terrain.Slide(e.P, Dir(e.Id) * .7f, .12f), value, Tick));
         if (spirit && !Showcase) { rollExtra++; Notify(e.D.Name + " is at rest   /   Choose a gift"); }
-        if (!e.Bearer || Showcase) return;
+        if (!e.Bearer || Showcase) return acorn;
         // With four weapons he still leaves his amber, and a choice of levels as long as one is missing.
         if (Wanting > 0) Drops.Add(new("weapon", e.P, 1, Tick));
         if (Slots.Count >= 4) Drops.Add(new("amber", Terrain.Slide(e.P, Dir(e.Id + 3) * .7f, .12f), T.Marshal.Amber + T.Marshal.AmberPerVisit * Bearers, Tick));
+        return acorn;
     }
     void Break(Cache c)
     {
         Broken++; Show("splinters", c.P, 25, size: c.Kind); Cue("box-break");
+        if (Known("wood") is { } wood && Closest(c.P, wood.Range) is { } near) Singe(near, null, wood.Amount);
         switch (c.Prize)
         {
             case "empty":
@@ -205,17 +210,18 @@ public sealed partial class Run
         {
             Drop d = Drops[i];
             if (Tick - d.Born < 10 || d.Kind == "bread" && Hp == MaxHp) continue;
+            if (d.Goal is { } goal && !d.Flying) { var way = goal - d.P; if (way.Length() > .29f) d.P += Unit(way) * .29f; else { d.P = goal; d.Goal = null; } }
             var diff = P - d.P; float len = diff.Length();
             bool raking = d.Kind == "acorn" && Tick < RakeUntil;
             if (raking && d.Called == 0) d.Called = Tick;
-            if (!d.Flying && !raking && len > (d.Weapon ? 1.6f : Stats.Reach)) continue;
+            if (!d.Flying && !raking && len > (d.Weapon ? 1.6f : Stats.Reach + d.Farther)) continue;
             d.Flying = true;
             float pull = d.Called > 0 ? Raked(d, len) : .29f;
             if (len > pull + .35f) { d.P += diff * (pull / len); continue; }
             Drops.RemoveAt(i);
             switch (d.Kind)
             {
-                case "acorn": Gathered += d.Amount; int learned = More(d.Amount, Wisdom, ref wiser); Xp += learned; Collected += learned; if (!Hushed) Cue("acorn"); break;
+                case "acorn": Gathered += d.Amount; int learned = More(d.Amount, Wisdom, ref wiser); Xp += learned; Collected += learned; Nibble(d); if (!Hushed) Cue("acorn"); break;
                 case "bread": Cue("bread"); Heal(d.Amount); Notify("Rye bread", Told); break;
                 case "amber": Amber += More(d.Amount, Fortune, ref richer); Cue("amber"); break;
                 default:

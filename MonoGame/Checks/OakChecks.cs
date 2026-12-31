@@ -55,6 +55,7 @@ static class OakChecks
         Limits();
         Voices();
         EvolutionChecks.Verify();
+        FeatChecks.Verify();
         var gate = new Run(0);
         var sheet = gate.Spawn(Ranks["plague.sheet"], gate.P + Vector2.UnitX);
         gate.Tick = 1; gate.Impact(sheet, 10); int hp = gate.Hp; gate.Impact(sheet, 10); Check(gate.Hp == hp && gate.Sick > 0, "grace");
@@ -333,7 +334,10 @@ static class OakChecks
     // The steps that change a number under a condition: every word is known, and samples of them reach the blow.
     static void Conditions()
     {
-        string[] gives = ["power", "speed", "area", "reach", "tiles", "flight", "stagger", "seam", "audience", "sooner", "grudge", "brisk", "heels", "lure", "smoke", "spark"];
+        string[] gives = ["power", "speed", "area", "reach", "tiles", "flight", "stagger", "seam", "audience", "sooner", "grudge", "brisk", "heels", "lure", "smoke", "spark",
+            // Each of these is a step with an effect of its own, see Feats.cs and Marshals.cs.
+            "undertow", "pressed", "weight", "shake", "fan", "drive", "plates", "landing", "scald", "beat", "lone", "row", "elbow", "twice", "look", "name", "hobble", "pale", "shadow", "brace", "hands",
+            "broad", "belly", "wood", "leave", "jelly", "hum", "banked", "straw", "footing", "firm", "light", "tailwind", "beak", "static", "sky", "splash", "crack", "loose", "coal", "dry", "call", "rivets"];
         string[] when = ["", "still", "walking", "dashed", "crowded", "unwatched", "hurt", "healthy", "zone", "water", "starved", "wave", "melee", "nth", "strode", "rested", "shield", "flown",
             "wet", "unhurt", "dying", "alone", "poised", "wounded", "close", "slow", "fast"];
         var boons = Grove.Web.Nodes.SelectMany(n => n.Boons ?? []).ToArray();

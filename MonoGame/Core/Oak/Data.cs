@@ -231,6 +231,8 @@ public sealed class Terrain
         return Count;
     }
     public int Count { get; private set; }
+    // How many tiles it is on foot from the place of the last Fill. MaxValue where nobody can go.
+    public int Steps(Vector2 p) => Block(I(p.X), I(p.Y)) ? int.MaxValue : cost[I(p.X) + I(p.Y) * W];
     public Vector2 Towards(Vector2 p, Vector2 goal)
     {
         if (Data.Dist(p, goal) < 14 && Sight(p, goal, .37f)) return goal;

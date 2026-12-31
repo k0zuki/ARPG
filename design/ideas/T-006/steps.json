@@ -1049,7 +1049,7 @@
    "kind": "named",
    "wheel": "Embers",
    "name": "What the Fire Leaves",
-   "effect": "Whoever dies burning leaves embers for 1.5 s, 1 tile wide. They set fire to one enemy who steps on them.",
+   "effect": "Whoever dies burning leaves embers for 1.5 s that reach 1 tile. They set fire to one enemy who steps on them.",
    "need": "burn"
   },
   {
@@ -1413,7 +1413,7 @@
    "other": "Hive",
    "kind": "crossing",
    "name": "A Coal Goes Out",
-   "effect": "The first enemy in each use of a weapon who dies burning and not cursed sends out a pulse of 35% damage, 2 tiles wide.",
+   "effect": "The first enemy in each use of a weapon who dies burning and not cursed sends out a pulse of 35% damage that reaches 2 tiles.",
    "need": "burn"
   },
   {

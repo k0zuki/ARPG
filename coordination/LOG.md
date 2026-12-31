@@ -2,6 +2,21 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-31 · Claude · One long fight measured, without the tree and with it
+
+- **How:** the automated player, Vaidilutė, seed 5001, the 15-minute fight of playtest 11. Once with no step, once with the 40 steps of *The full choir* from T-006, without the smithy. Whenever he had less than half his health he was healed in full, so that both fights last to the end. He takes the first card and does not play like a person. `Checks -- --measure`, about 7 seconds.
+
+| Minutes | Slain, no tree | Slain, tree | Health lost, no tree | Health lost, tree | Enemies around, no tree | Enemies around, tree |
+|---|---|---|---|---|---|---|
+| 0 to 3 | 334 | 335 | 49 | 22 | 14 | 15 |
+| 3 to 6 | 583 | 585 | 127 | 120 | 26 | 26 |
+| 6 to 9 | 975 | 964 | 211 | 409 | 41 | 52 |
+| 9 to 12 | 1,507 | 1,427 | 815 | 1,781 | 74 | 101 |
+| 12 to 15 | 2,033 | 1,287 | 1,384 | 2,804 | 136 | 160 |
+
+- **What it shows:** 40 points do not make every hero too strong. **What it does not show:** whether a fitting tree does. *The full choir* is made for holy fire, omens, song and hammer. The hero found the Evil Eye, the bow and the swarm, so many of the steps slept. The run without the tree also found other weapons, so the two fights differ by more than the tree.
+- **Harder nights (113)** stay unbuilt until a fair comparison: the same weapons on both sides, more heroes, more than one seed. That is a new test and needs the director's yes.
+
 ## 2026-12-31 · Claude · Playtest 11
 
 - **In it (162):** the feedback on playtest 10 (150, 151, the sash), light and trees on the joined weapons (152), the last 52 steps of the lasting tree (160) and the page *Upcoming maps* (161). What the entries below call *not compiled* is compiled and in this build.

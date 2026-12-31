@@ -666,7 +666,7 @@ Arrows spend bees. Hot wax bursts, poison spreads, and every third genuine poiso
 
 Ten candidate sites are sampled around each of seven landmarks. Nearby or overlapping placements are skipped. The game shuffles the following bag of 16 separately at each landmark and takes ten. The entries are in `trial.boxes.prizes`. Break a pot, crate or barrel by moving within 1.24 tiles with sight, or two tiles while dashing. Rewards are hidden until the object breaks.
 
-**On trial (PROPOSED):** every 8 s a new object appears out of sight, if fewer than six stand within 35 tiles. Its content is drawn from the same bag. `trial.boxes` in [balance.json](../MonoGame/Core/Oak/balance.json) holds the numbers, and 0 seconds switches it off. Before, a broken object never came back.
+**On trial (PROPOSED):** every 8 s a new object appears out of sight, if fewer than six stand within 35 tiles. Its content is drawn from the same bag. `trial.boxes` in [balance.json](../MonoGame/Core/Oak/balance.json) holds the numbers, and 0 seconds switches it off. Before, a broken object never came back. The text about what was inside stays 4.33 s instead of 2.17 s (APPROVED, 142).
 
 | Status | Contents | Entries per bag | Effect |
 |---|---|---|---|
@@ -937,15 +937,15 @@ They cannot be frozen, pinned, pushed or confused, like the masters.
 
 A spirit fixes its aim at once, so its warning is drawn during the whole wind-up. The blow then fills exactly the ground it strikes. The edges of the screen darken while a spirit is within 16 tiles. When it comes within 9 tiles it silences the acorns until it has struck, for 8 s at most (APPROVED, 76. The numbers are not).
 
-### The footman who looks back · PROPOSED
+### Footmen fear every spirit · PROPOSED
 
-That he slows down and looks for longer is APPROVED (86). The numbers are in `trial.fear`.
+That they slow down and look for longer is APPROVED (86), and that all kinds of spirits frighten soldiers is APPROVED too (141). The numbers are in `trial.fear`.
 
 | Status | Part | Value |
 |---|---|---|
-| PROPOSED | Who | The nearest footman who has the spirit behind him, within 8 tiles of it, and is not striking. One for each spirit |
+| PROPOSED | Who | Footmen within 8 tiles of the spirit who are not striking, one after the other, at most 8 for each spirit and each man once. Until playtest 09 it was one man, and only if he had the spirit behind him |
 | PROPOSED | When | The spirit comes within 11 tiles of the hero |
-| PROPOSED | How long | 4.5 s, or until he strikes. In playtest 06 it was 1.8 s |
+| PROPOSED | How long | 4.5 s, and he does not strike meanwhile. Until playtest 09 a man near the hero could strike at once, which ended it |
 | PROPOSED | Walking speed meanwhile | 10%. In playtest 06 it was 100% |
 
 ### Blows in eight directions · PROPOSED

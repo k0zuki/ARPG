@@ -153,7 +153,8 @@ public sealed partial class Run
         if (len > r.Edge + 1) { d.Called = Tick; return Math.Min(len - r.Edge, Math.Max(.42f, len * .087f)); }
         return Math.Min(r.Top, r.From + r.Gain * (Tick - d.Called) / 60) / 60;
     }
-    public void Notify(string msg) { Notice = msg; NoticeUntil = Tick + 130; }
+    public void Notify(string msg, int ticks = 130) { Notice = msg; NoticeUntil = Tick + ticks; }
+    static int Told => Frames(T.Boxes.Told);
     void Spoils(Soldier e)
     {
         Drops.Add(new("acorn", e.P, e.D.Amber, Tick));
@@ -172,7 +173,7 @@ public sealed partial class Run
         switch (c.Prize)
         {
             case "empty":
-                Notify("Empty.   /   A curse loud enough to wake the dead.");
+                Notify("Empty.   /   A curse loud enough to wake the dead.", Told);
                 Cue("roar");
                 Show("roar", P, 36);
                 foreach (var e in Mobs.Where(e => e.Alive && InView(e.P)))
@@ -181,7 +182,7 @@ public sealed partial class Run
                 }
                 break;
             case "rake":
-                RakeUntil = Tick + Frames(T.Rake.Seconds); Cue("rake"); Notify("Velnias’ rake   /   Every acorn in the forest.");
+                RakeUntil = Tick + Frames(T.Rake.Seconds); Cue("rake"); Notify("Velnias’ rake   /   Every acorn in the forest.", Told);
                 break;
             default:
                 Drops.Add(new(c.Prize, c.P, c.Prize switch { "bread" => 18, "amber" => 5, _ => 4 }, Tick));
@@ -215,7 +216,7 @@ public sealed partial class Run
             switch (d.Kind)
             {
                 case "acorn": Gathered += d.Amount; int learned = More(d.Amount, Wisdom, ref wiser); Xp += learned; Collected += learned; if (!Hushed) Cue("acorn"); break;
-                case "bread": Cue("bread"); Heal(d.Amount); Notify("Rye bread"); break;
+                case "bread": Cue("bread"); Heal(d.Amount); Notify("Rye bread", Told); break;
                 case "amber": Amber += More(d.Amount, Fortune, ref richer); Cue("amber"); break;
                 default:
                     if (Wanting > finds) { finds++; Cue("weapon-found"); }

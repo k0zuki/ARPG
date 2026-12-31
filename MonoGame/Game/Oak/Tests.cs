@@ -174,6 +174,13 @@ public sealed partial class CrossingGame
         s.Areas.Add(new("nightmare", s.P + new Vec(14, 6), 1.45f, s.Tick - 40, 80));
     }
     // A place on the map at an hour of the day.
+    void Frightened()
+    {
+        Visit(0, 130); var s = oak!; s.Mobs.Clear();
+        for (int i = 0; i < 14; i++) s.Spawn(B.Enemies.Single(d => d.Id == (i % 2 == 0 ? "livonian.levy" : "teutonic.levy")), s.P + Dir(i * 2.4f) * (4 + i * .3f)).Ready = s.Tick + 400;
+        s.Spawn(B.Enemies.Single(d => d.Id == "night.vele"), s.P + new Vec(7, 0)).Ready = s.Tick + 400;
+        s.Safe = s.Tick + 400; for (int i = 0; i < 100; i++) StepOak(Vec.Zero, false);
+    }
     void Watched(int who)
     {
         var tree = watching.Places[who * 2]; var w = watching.Figures[who];
@@ -433,6 +440,10 @@ public sealed partial class CrossingGame
             case 105 or 106 or 107 or 108: Joinery(renderCount - 105); break;
             case 109: pausedOak = false; oak = null; pick = 0; future = 8; break;
             case 110: future = -1; Joined(8, 66); break;
+            // Footmen around a spirit, a weapon that was left behind, and the same on the map.
+            case 111: Frightened(); break;
+            case 112: Visit(0, 40); oak!.Drops.Add(new("weapon", oak.P + new Vec(-30, 4), 1, 0)); break;
+            case 113: overview = true; break;
             case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }

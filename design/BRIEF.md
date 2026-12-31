@@ -4,6 +4,8 @@
 
 **Playtest 09 is ready, with everything new in it** (137). It passed the rule checks and the input checks. No person has played it yet, and it was not run on Windows here. Open `playtest/win-x64/VelnioNesti.exe`. Your progress from 08 comes along.
 
+**Written after 09, not built yet:** every night spirit frightens up to 8 footmen (141), the texts about breakable things stay twice as long (142), and a weapon you left behind has a pointer at the edge of the screen (143).
+
 ## What is new
 
 | | What | Decision |

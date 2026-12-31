@@ -542,7 +542,20 @@ static class OakChecks
         d.Advance(default); Check(fed.Until == until + Frames(Links["fed"].At(1)), "a fed fire burns longer, up to its limit");
         var n = new Run(1) { WaveIndex = 26, Tick = 6000 }; var ghost = n.Spawn(Ranks["night.vele"], n.P + Vector2.UnitX * 6); n.Slots[0].Due = 99999; n.Advance(default);
         Check(n.Night && n.Hushed, "a spirit takes the sound of the acorns"); ghost.Released = n.Tick + 1; Check(!n.Hushed, "until it has struck");
-        Console.WriteLine("PASS  four supports for a fire, and silent acorns");
+        foreach (string id in new[] { "night.wraith", "night.vele", "night.kaukas", "night.zaltys" })
+        {
+            var f = new Run(1) { WaveIndex = 26, Tick = 6000 }; f.Slots[0].Due = 99999; f.Mobs.Clear();
+            for (int i = 0; i < 12; i++) f.Spawn(Ranks["teutonic.levy"], f.P + Dir(i * 2.4f) * 4).Ready = f.Tick;
+            // The spirit itself does not strike, so that only its presence counts.
+            f.Spawn(Ranks[id], f.P + Vector2.UnitX * 5).Ready = 99999; HashSet<int> afraid = [];
+            for (int i = 0; i < 400; i++)
+            {
+                f.Hp = f.MaxHp; f.Advance(default);
+                foreach (var e in f.Mobs) if (f.Looking(e)) { afraid.Add(e.Id); Check(e.Wind <= f.Tick, id + ": who is afraid does not strike"); }
+            }
+            Check(afraid.Count > 1 && afraid.Count <= T.Fear.Most, id + " frightens " + afraid.Count);
+        }
+        Console.WriteLine("PASS  four supports for a fire, silent acorns, and all four spirits frighten");
     }
     // What song, drum and Blood Price may no longer do, the example on two cards and the last blows (decisions 91 to 95).
     static void Limits()

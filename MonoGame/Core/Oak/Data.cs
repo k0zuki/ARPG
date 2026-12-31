@@ -78,8 +78,8 @@ public record Tidings(double Share, float Reach);
 // Supports for a standing fire. The number that grows with a level is in each support. Guest: how much sooner the fire ends. Ember: the share of its life the fire keeps, and the small fires.
 // Fed: seconds for each death.
 public record Hearth(double GuestCost, double EmberLife, double EmberSeconds, float EmberRadius, double FedSeconds);
-// A footman looks back at a spirit. Within: how near the spirit must be to the hero, Sees: and to him. Seconds: how long he looks. Pace: what is left of his walking speed meanwhile.
-public record Fright(float Within, float Sees, double Seconds, float Pace);
+// Footmen are afraid of a spirit. Within: how near the spirit must be to the hero, Sees: and to them. Most: how many each spirit frightens. Seconds: how long he looks. Pace: what is left of his walking speed meanwhile.
+public record Fright(float Within, float Sees, double Seconds, float Pace, int Most);
 // A spirit is a small boss of the night and comes alone. In the short fights it takes the place of every so many patrols in the dark. Soldiers' reinforcements hold back at first.
 // HushWithin and HushSeconds: how near the first of them makes the acorns fall silent, and for how long at most.
 // Hp and Hit are shares of their own values in the list of enemies and grow with each minute. Stagger is the share of it that they feel.
@@ -111,8 +111,8 @@ public record Habits(int Strikers, int MinutesPerStriker, double ShieldTurn, flo
 // Acorns the rake calls start slowly and gain speed, in tiles per second. Those farther away than Edge first hurry there, out of sight.
 public record Rake(double Seconds, float Edge, float From, float Gain, float Top);
 // Every so many seconds a new box appears out of sight, if fewer than Near stand within that distance of the hero. Zero seconds switches it off.
-// Prizes: how often each content lies in the bag from which every box is filled.
-public record Boxes(double Seconds, int Near, float Within, Dictionary<string, int> Prizes)
+// Told: how many seconds the text about a broken box stays. Prizes: how often each content lies in the bag from which every box is filled.
+public record Boxes(double Seconds, int Near, float Within, double Told, Dictionary<string, int> Prizes)
 {
     public string[] Bag { get; } = [.. Prizes.SelectMany(p => Enumerable.Repeat(p.Key, p.Value))];
 }

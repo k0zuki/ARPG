@@ -93,6 +93,13 @@ public sealed partial class CrossingGame
                 Box(x + i * zoom, y + j * zoom, zoom, zoom, shade);
             }
     }
+    // The choice is still open, so a dropped weapon shows every weapon the hero does not hold, in turn. With four weapons it shows those that can still improve.
+    static string Offered(Run s)
+    {
+        var shown = s.Slots.Count < 4 ? B.Skills.Where(a => s.Slots.All(z => z.Id != a.Id)).Select(a => a.Id).ToArray() : s.Slots.Where(z => !z.Full).Select(z => z.Id).ToArray();
+        if (shown.Length == 0) shown = [.. s.Slots.Select(z => z.Id)];
+        return shown[s.Tick / 24 % shown.Length];
+    }
     void DrawFinds(Run s)
     {
         LandingPole(s);
@@ -105,9 +112,7 @@ public sealed partial class CrossingGame
             if (Dist(s.P, c.P) < 5) { Ring(p, 11, Gold * .72f, .42f, 20); Diamond(p - new Vec(0, 22), 3, Sand); }
             else if ((s.Tick + (int)c.P.X * 23) % 180 < 20) Dot(p - new Vec(4, 11), Paper, 2);
         }
-        // The choice is still open, so a dropped weapon shows every weapon the hero does not hold, in turn. With four weapons it shows those that can still improve.
-        var shown = s.Slots.Count < 4 ? B.Skills.Where(a => s.Slots.All(z => z.Id != a.Id)).Select(a => a.Id).ToArray() : s.Slots.Where(z => !z.Full).Select(z => z.Id).ToArray();
-        if (shown.Length == 0) shown = [.. s.Slots.Select(z => z.Id)];
+        string shown = Offered(s);
         foreach (var d in s.Drops)
         {
             var p = Screen(d.P);
@@ -117,7 +122,7 @@ public sealed partial class CrossingGame
             {
                 Glow(p, 29, Gold * .43f); Ring(p, 14, Sand, .39f, 22);
                 Line(p, p - new Vec(0, 42), Gold * .58f); Diamond(p - new Vec(0, 42), 4, Gold, 2);
-                TileIcon(shown[s.Tick / 24 % shown.Length], Round(pos.X) - 16, Round(pos.Y) - 34, 32);
+                TileIcon(shown, Round(pos.X) - 16, Round(pos.Y) - 34, 32);
             }
             else if (d.Kind == "bread") { if (Sheet("Finds/bread") == null) { Glow(pos - new Vec(0, 4), 9, Gold * .29f); FindIcon(2, pos); } }
             else Heap(d.Kind, T.Heaps.Size(d.Kind, d.Amount), pos);

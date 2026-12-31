@@ -265,7 +265,7 @@ public sealed partial class Run
                 continue;
             }
             // A shield strikes only where it faces. Everyone else turns with the blow.
-            if (!home && Tick >= e.Ready && d <= range - .1f && Terrain.Sight(e.P, P) && (e.Role != "bow" || Aimed(e)) && (e.Role != "shield" || Vector2.Dot(e.Face, Unit(P - e.P)) > .6f))
+            if (!home && !Looking(e) && Tick >= e.Ready && d <= range - .1f && Terrain.Sight(e.P, P) && (e.Role != "bow" || Aimed(e)) && (e.Role != "shield" || Vector2.Dot(e.Face, Unit(P - e.P)) > .6f))
             {
                 e.Charging = false;
                 // Ranged ranks lead a running hero, then commit. A change of direction beats the shot.
@@ -287,7 +287,7 @@ public sealed partial class Run
                 continue;
             }
             if (e.Pin > Tick || Tick % 2 != 0) continue;
-            if (d < 1.12f) { e.Moving = false; continue; }
+            if (d < 1.12f) { e.Moving = false; if (Looking(e)) e.Face = Past(e); continue; }
             if ((Tick / 2 + e.Id) % 7 == 0 || Dist(e.P, e.Seek) < .22f)
             {
                 var ahead = P + Face * Math.Min(4, d * .6f);

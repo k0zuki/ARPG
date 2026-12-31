@@ -41,7 +41,7 @@ static class OakChecks
         Habits();
         Surges();
         Prices();
-        Rungs();
+        Rungs(); Nights();
         Climbs();
         Rewards();
         Roads();
@@ -214,6 +214,23 @@ static class OakChecks
         Check(mended.HealTotal - before >= 5, "healing over time");
         Check(Trained("keen", 3).Keen == 15 && Trained("speed", 1).Stats.Speed == plain.Stats.Speed + 8 && Trained("health", 1).MaxHp == plain.MaxHp + 10, "values of the upgrades");
         Console.WriteLine($"PASS  {T.Training.Length} upgrades for the hero");
+    }
+    // Harder nights: every enemy has more health and more amber comes home, in equal steps, and nothing else changes (113).
+    static void Nights()
+    {
+        var h = T.Harder; Check(h.Steps > 1 && h.Hp > 0 && h.Amber > 0, "the steps of the harder nights");
+        for (int step = 0; step <= h.Steps; step++)
+        {
+            var plain = new Run(1, 7); var hard = new Run(1, 7, harder: step);
+            foreach (string id in new[] { "teutonic.levy", "teutonic.master", "night.wraith" })
+            {
+                var a = plain.Spawn(Ranks[id], plain.P + new Vector2(9, 0)); var b = hard.Spawn(Ranks[id], hard.P + new Vector2(9, 0));
+                Check(Math.Abs(b.Max - a.Max * (1 + h.Hp * step / 100d)) <= 1.5 && a.Might == b.Might, id + " at step " + step);
+            }
+            hard.Drops.Clear(); hard.Mobs.Clear(); int had = hard.Amber; for (int i = 0; i < 20; i++) hard.Drops.Add(new("amber", hard.P, 5, -20)); hard.Advance(default);
+            Check(hard.Amber - had == 100 + h.Amber * step, "more amber at step " + step);
+        }
+        Check(new Run(1, harder: 99).Harder == h.Steps, "no step beyond the last"); Console.WriteLine($"PASS  {h.Steps} steps of harder nights");
     }
     // A weapon climbs to its peak in one run, and a marshal is worth hunting until every weapon is there (decision 88).
     static void Rungs()

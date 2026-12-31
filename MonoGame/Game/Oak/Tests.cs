@@ -106,6 +106,14 @@ public sealed partial class CrossingGame
         Press(Keys.P); Press(Keys.R); Press(); Test(oak.Practice && oak.Slots.Count == 2, "The same again"); oak.Amber = oak.Purse + 50; oak.Gathered = 80;
         Press(Keys.P); Press(Keys.Tab); Press(); Press(Keys.Tab); Press(); Test(oak == null && secret && memory.Amber == purse && memory.Xp == lasting, "It leads back to the page and brings nothing home");
         Press(Keys.Escape); Press(); Test(title && !secret, "And back to the title page"); Press(Keys.Enter); Press(); Press(Keys.Enter); Press(); Test(!oak!.Practice && oak.Slots.Count == 1, "An ordinary run again");
+        // Harder nights: closed until a long run is survived, then each step opens the next one.
+        Press(Keys.P); Press(Keys.Tab); Press(); Press(Keys.Tab); Press(); memory.Survived = false; memory.Harder = memory.Hardest = 0; span = 0;
+        Press(Keys.N); Press(); Test(memory.Harder == 0 && Nights == 0, "Harder nights are closed at first");
+        void Cross() { Press(Keys.Enter); Press(); oak!.Mode = State.Won; Finish(); }
+        Cross(); Test(Nights == 1 && unlocked == 1, "A survived run opens the first step"); Press(Keys.Tab); Press();
+        Touch(NightCard); Test(memory.Harder == 1, "One click makes the night harder"); Press(Keys.N); Press(); Test(memory.Harder == 0, "And back to an ordinary one"); Press(Keys.N); Press();
+        Cross(); Test(oak!.Harder == 1 && memory.Hardest == 1 && Nights == 2 && unlocked == 2, "Surviving a step opens the next"); Press(Keys.Tab); Press();
+        Cross(); Test(Nights == 2 && unlocked == 0, "The same step opens nothing twice"); Press(Keys.Tab); Press(); memory.Harder = 0; Press(Keys.Enter); Press();
         // A lost run: the hero falls first, any key brings the result at once, and trying again needs neither.
         void Lose() { oak = new Run(0, 5001, god: "death", longFight: true) { Tick = 9000 }; recorded = false; oak.Quarry = oak.Spawn(Ranks["livonian.knight"], oak.P + new Vec(9, 0)); oak.RescueUntil = 9001; Press(); }
         Lose(); var lost = oak; Test(oak.Mode == State.Lost && Falling(oak), "The hero falls before the result");
@@ -502,6 +510,9 @@ public sealed partial class CrossingGame
             // The entry for the upcoming maps, and their six places, every second one by night.
             case 146: oak = null; secret = overview = pausedOak = false; title = true; entry = 4; break;
             case >= 147 and <= 152: beyond = true; sight = renderCount - 147; moonlit = sight % 2 == 1; break;
+            // The hero page with a harder night chosen, and the end of that run, which opens the next step.
+            case 153: beyond = title = false; oak = null; pick = 1; span = 0; memory = new() { Survived = true, Hardest = 1, Harder = 2 }; break;
+            case 154: StartOak(true); oak!.Mode = State.Won; Finish(); break;
             case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }

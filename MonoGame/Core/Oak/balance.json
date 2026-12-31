@@ -330,6 +330,11 @@
       "share": 0.6667,
       "reach": 8
     },
+    "harder": {
+      "steps": 5,
+      "hp": 10,
+      "amber": 20
+    },
     "hearth": {
       "guestCost": 1,
       "emberLife": 0.67,

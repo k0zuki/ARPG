@@ -91,7 +91,7 @@ public sealed partial class Run
     public Soldier Spawn(Fighter d, Vector2 p, bool bearer = false)
     {
         var m = T.Marshal; double minutes = Room * T.Duration / 60d + Tick / 3600d;
-        Soldier e = new(d, ++Spawned, p, Round(d.Hp * Stage.Hp * (bearer ? m.Hp * Math.Pow(m.HpGrowth, Bearers) : d.Faction == "night" ? T.Night.Hp + T.Night.HpPerMinute * minutes : 1)), Tick) { Bearer = bearer };
+        Soldier e = new(d, ++Spawned, p, Round(d.Hp * Stage.Hp * (bearer ? m.Hp * Math.Pow(m.HpGrowth, Bearers) : d.Faction == "night" ? T.Night.Hp + T.Night.HpPerMinute * minutes : 1) * (1 + T.Harder.Hp * Harder / 100d)), Tick) { Bearer = bearer };
         if (d.Faction == "night") e.Might = T.Night.Hit + T.Night.HitPerMinute * minutes;
         if (bearer)
         {

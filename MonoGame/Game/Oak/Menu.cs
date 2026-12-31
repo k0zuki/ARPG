@@ -110,6 +110,12 @@ public sealed partial class CrossingGame
             if (!on && r.Contains(pointerX, pointerY)) Border(r, Sand);
             Text(Spans[j].Name, r.X + 16, r.Center.Y, 1, on ? Gold : Paper); Text(Spans[j].Length, r.Right - 14, r.Center.Y, 0, Fog, 2);
         }
+        if (examples || secret) return;
+        // How hard the run is. Every further step has to be opened by surviving the one before it.
+        int hard = memory.Harder; Label("N   Harder nights", NightCard.X + 4, 624, Fog);
+        Panel(NightCard, hard > 0); if (hard == 0 && Nights > 0 && NightCard.Contains(pointerX, pointerY)) Border(NightCard, Sand);
+        Text(Nights == 0 ? "Still closed" : hard == 0 ? "An ordinary night" : $"Step {hard} of {T.Harder.Steps}", NightCard.X + 14, NightCard.Y + 16, 1, hard > 0 ? Gold : Nights > 0 ? Paper : Fog);
+        Text(Nights == 0 ? "Survive a long run to open them" : hard == 0 ? $"{Nights} of {T.Harder.Steps} steps open" : $"Enemy health +{T.Harder.Hp * hard}%   Amber +{T.Harder.Amber * hard}%", NightCard.X + 14, NightCard.Y + 35, 0, hard > 0 ? Sand : Fog);
     }
     void PatronScreen()
     {

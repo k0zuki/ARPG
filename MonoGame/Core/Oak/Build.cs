@@ -46,6 +46,8 @@ public sealed partial class Run
     readonly IReadOnlyDictionary<string, double> body;
     public readonly string God;
     public readonly int Mastery, Seed;
+    // The step of the harder nights, 0 for an ordinary run.
+    public readonly int Harder;
     public readonly bool Route, Showcase, Long;
     public bool N(string key) => Rules.Contains(key);
     // The tree and the supports ask for a kind of weapon, never for one weapon, so a weapon added later fits in (decision 46).
@@ -64,9 +66,9 @@ public sealed partial class Run
     public List<string> History = [];
     readonly Random draft;
     public Run(int hero, int seed = 1259, bool route = false, IEnumerable<string>? nodes = null, int mastery = -1, string god = "none", Example? example = null, bool longFight = false,
-        IReadOnlyDictionary<string, string>? roads = null, IReadOnlyDictionary<string, double>? body = null, string order = "", string[]? given = null)
+        IReadOnlyDictionary<string, string>? roads = null, IReadOnlyDictionary<string, double>? body = null, string order = "", string[]? given = null, int harder = 0)
     {
-        Seed = seed; Route = route; Long = longFight; Showcase = example != null; Practice = given is { Length: > 0 };
+        Harder = Math.Clamp(harder, 0, T.Harder.Steps); Seed = seed; Route = route; Long = longFight; Showcase = example != null; Practice = given is { Length: > 0 };
         Hero = example == null ? B.Heroes[hero] : B.Heroes.Single(h => h.Id == example.Hero);
         Mastery = example?.Choice ?? mastery; God = example?.God ?? god;
         // A prepared build brings its own rules and takes nothing from the tree.

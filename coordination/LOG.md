@@ -2,6 +2,13 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-31 · Claude · Harder nights
+
+- **Programmed (113):** on the hero page, beside the length of the run, N or a click chooses one of five steps. Each gives every enemy 10% more health and brings 20% more of the amber found. Surviving the 15 minutes or all four fights opens the first step, surviving a step opens the next one. A short fight opens nothing. The pause and the end of a run name the step.
+- **Claude's guesses:** all three numbers (`trial.harder` in `balance.json`), that enemies hit no harder, that the extra health counts for marshals, commanders and spirits too, and that a hidden try-out run always is an ordinary one.
+- **Saved progress:** two new numbers in `oak-v3.json`. An older save simply begins without a step. Whoever has already survived a long run since playtest 08 finds the first one open.
+- **Not compiled, not run, not played.** A rule check for all steps, input checks and two pictures are written and have not run either. How hard the steps are has not been measured.
+
 ## 2026-12-31 · Claude · The tree measured fairly: 60 long fights
 
 - **How, with the director's yes:** the automated player, all ten heroes, seeds 5001 to 5003, each fight without the tree and with it. The same four weapons in the same order on both sides, taken from the hero's path in `balance.json`. For each hero Claude's program picked the 40 steps that suit those weapons. He is healed in full below half his health, so all but one fight last 15 minutes. That one, Vaidilutė with the tree, ended early by a single blow. `Checks -- --compare 5001 3`, three minutes.

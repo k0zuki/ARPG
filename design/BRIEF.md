@@ -15,7 +15,7 @@
 | **The lasting tree** | All 150 steps work. Until now 52 of them did nothing | 160 |
 | **Upcoming maps** | [A new page](../art/showcase/upcoming-maps.png) in the main menu, key U. It shows the concept art of Pelkės and Piliakalniai, by day and by night. This settles neither which map comes first nor when | 161 |
 
-**The tree is measured** in 60 long fights of the automated player, with the same weapons on both sides. A full tree of 40 steps costs him about a quarter less health (27%) and slays 10% more, 20% more in the last three minutes. That helps clearly, but it is not too strong. It helps some heroes much more than others: Ragana and Herkus lose less than half as much health, Birutė and Butautas lose as much as before. **Next, with your yes:** the harder nights as planned (113), five steps with 10% more enemy health and 20% more amber each.
+**The tree is measured** in 60 long fights of the automated player, with the same weapons on both sides. A full tree of 40 steps costs him about a quarter less health (27%) and slays 10% more, 20% more in the last three minutes. That helps clearly, but it is not too strong. It helps some heroes much more than others: Ragana and Herkus lose less than half as much health, Birutė and Butautas lose as much as before. **Programmed for the next build, not compiled yet:** the harder nights you chose (113). Five steps, picked on the hero page before a run, each with 10% more enemy health and 20% more amber. Too much or too little? Say so, the numbers change in a minute.
 
 ## The hidden page, for trying joined weapons
 

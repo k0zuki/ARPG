@@ -2,6 +2,14 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-31 · Claude · The ferry pole, the omen stick and the last six icons (RiverSigns)
+
+- **Used, all nine pictures unchanged:** the pole with its cloth at Alder Ford and at the edge of the screen, the omen stick in flight and at the boots, and the icons of Guest Right, Carried Embers, Warm Hands, Fed Fire, Staring Match and Bad News Travels. No plain shape on ChatGPT's list is left. `MonoGame/Tools/signs.py` converts them.
+- The ring, the lowering of the pole, the 50 ticks of the bell tug and the 32 ticks of the stick are as before.
+- **Claude's choices:** the pole at the ford darkens at night like the boxes, the sign at the edge does not, because it has to be found. While the pole is lowered it turns and no longer becomes shorter. At the edge only its upper part is drawn, as far as the old one reached.
+- **Checked:** checksums and sizes, and that the 42 older icons are unchanged point by point. **Not compiled and not run.** Bad News Travels at 27 points on the pause page is still to be looked at in the game.
+- It is separate from the corrected playtest 08, which comes without this art.
+
 ## 2026-12-31 · Claude · Weaker linen behind all buttons
 
 - The linen of the menus has its own strength now, 20% instead of the 28% of the forest (129). It is `MenuLinen` in `MonoGame/Game/Assets/Oak/Look/look.json`.

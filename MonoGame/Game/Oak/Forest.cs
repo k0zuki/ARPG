@@ -57,10 +57,11 @@ public sealed partial class CrossingGame
         figures = Load<FigureBook>("figures");
         if (File.Exists(Asset("Oak/Grove/grove.json"))) groveBook = Load<GroveBook>("Grove/grove");
         if (File.Exists(Asset("Oak/Symbols/symbols.json"))) symbols = Load<SymbolBook>("Symbols/symbols").Ids;
+        if (File.Exists(Asset("Oak/Signs/signs.json"))) signs = Load<SignBook>("Signs/signs");
         portraitFiles = Directory.GetFiles(Asset("Oak"), "??-*.png").OrderBy(f => f).Select(f => Path.GetFileNameWithoutExtension(f)).ToArray();
         foreach (var k in new[] { "seals", "alder", "timber", "undergrowth", "effects-0" }) Picture(k);
         // Read now, so that no enemy makes the fight stutter when he first appears.
-        foreach (var folder in new[] { "Figures", "Signals", "Icons", "Patrons", "Finds", "Effects", "Map", "Moments", "Title", "Frames", "Symbols", "Chart", "Pointer" }) if (Directory.Exists(Asset("Oak/" + folder)))
+        foreach (var folder in new[] { "Figures", "Signals", "Icons", "Patrons", "Finds", "Effects", "Map", "Moments", "Title", "Frames", "Symbols", "Chart", "Pointer", "Signs" }) if (Directory.Exists(Asset("Oak/" + folder)))
             foreach (var f in Directory.GetFiles(Asset("Oak/" + folder), "*.png")) Picture(folder + "/" + Path.GetFileNameWithoutExtension(f));
         mapTexture = new(GraphicsDevice, Map.Width, Map.Height);
         mapTexture.SetData(Map.Tiles.SelectMany(row => row.Select(c => c switch

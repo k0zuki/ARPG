@@ -1,0 +1,131 @@
+{
+  "order": "A-014",
+  "part": "The Midsummer Wheel burns down",
+  "status": "PROPOSED",
+  "base": "d25fbb20379096634a42eda1042ba24f0b67656b",
+  "screen": [
+    1280,
+    720
+  ],
+  "tilePixels": 32,
+  "method": "Code-drawn pixel art. The first cell copies the original fallen wheel exactly. Later cells use the same projected rim, hub and eight spokes with deepening splits, thinning wood, dropped fragments and a low bed of ash. Small groups of fire flicker independently on two transparent layers.",
+  "layout": "Straight-alpha RGBA PNG at native resolution. Read each sheet left to right, then down. Frames start at zero. Anchors are measured from the top left of each cell. Items are relative to this manifest. References and preview paths start at the repository root.",
+  "references": [
+    "art/ORDER.md",
+    "art/source/T-002/Seven-02/wheel/right/tip.png",
+    "art/source/T-002/Seven-02/wheel/fallen-fire.png",
+    "art/source/T-002/Seven-02/wheel/fallen-licks.png",
+    "art/source/T-002/Pass-03/wheel/kick-lift.png",
+    "MonoGame/Game/Assets/Oak/Map"
+  ],
+  "playback": {
+    "direction": "One fallen view for every heading. Start after the last tip pose and align all three foot points.",
+    "timing": "Spread the 12 wood poses evenly over the actual burn duration, normally 2.5 seconds. Shorten this pass for faster attacks. Keep both flame loops on the same 20 fps clock as the full fire.",
+    "kick": "Keep the existing kick available through pose 7. Stop accepting kicks as pose 8 starts so broken spokes cannot return to whole wood.",
+    "layers": [
+      "fallen-fire to burn-fire",
+      "burn",
+      "fallen-licks to burn-licks"
+    ],
+    "end": "Pose 11 has no baked fade. The game fades this ash separately and can send out the next wheel."
+  },
+  "preview": "art/concepts/T-002/Wheel-burn/Preview.mp4",
+  "media": [
+    {
+      "file": "art/concepts/T-002/Wheel-burn/Preview.mp4",
+      "size": [
+        1280,
+        720
+      ],
+      "fps": 60,
+      "frames": 540,
+      "durationSeconds": 9,
+      "sha256": "92565aa719a4d0294fc567171f64525d0fb55537419cc0b93dea66681cccd961",
+      "notes": "Staged on the Split Oak ground with existing project sprites and simulated lighting. Day starts at 0 s, night at 4.5 s. Each shot has 76 frames of rolling, 18 of tipping, 150 of burning, 24 of ash fading and 2 clear frames. No game run.",
+      "compositing": "Wood at 1× and resting flame sheets at the current 1.25×. In this example the full flames crossfade to the low ones from 8.5% to 73.5% of the burn. The low flames die away from 72% to 91.5%, leaving only ash and scattered embers for pose 11."
+    }
+  ],
+  "items": [
+    {
+      "file": "wheel/burn.png",
+      "subject": "Midsummer Wheel",
+      "view": "Fallen wheel, wood to ash",
+      "status": "PROPOSED",
+      "size": [
+        512,
+        384
+      ],
+      "cell": [
+        128,
+        128
+      ],
+      "anchor": [
+        64,
+        108
+      ],
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 4.8,
+      "durationSeconds": 2.5,
+      "loop": false,
+      "notes": "Pose 0 matches right/tip.png pose 8. The rim chars, cracks brighten and spokes thin through pose 7. In poses 8–10 the spokes snap, the hub sinks and the rim comes apart. Pose 11 is a flat trace of ash with a few dull embers.",
+      "prompt": null,
+      "sha256": "f938e6abaf57b92d72b53b24efc8d2d9d4d59f1011abade56a6e4c7180c5949a"
+    },
+    {
+      "file": "wheel/burn-fire.png",
+      "subject": "Midsummer Wheel",
+      "view": "Dying fire behind the wood",
+      "status": "PROPOSED",
+      "size": [
+        448,
+        336
+      ],
+      "cell": [
+        112,
+        112
+      ],
+      "anchor": [
+        56,
+        98
+      ],
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 20,
+      "durationSeconds": 0.6,
+      "loop": true,
+      "notes": "Short, separated flames about one third the height of the full rear fire. Crossfade from fallen-fire.png.",
+      "prompt": null,
+      "sha256": "b614ca900b606aa00d727704dfaccf611fd599af2878e179d13a3097483b119e"
+    },
+    {
+      "file": "wheel/burn-licks.png",
+      "subject": "Midsummer Wheel",
+      "view": "Dying fire in front of the wood",
+      "status": "PROPOSED",
+      "size": [
+        448,
+        336
+      ],
+      "cell": [
+        112,
+        112
+      ],
+      "anchor": [
+        56,
+        98
+      ],
+      "columns": 4,
+      "rows": 3,
+      "frames": 12,
+      "fps": 20,
+      "durationSeconds": 0.6,
+      "loop": true,
+      "notes": "Sparse tongues at the near edge leave the cracks and falling hub visible. Crossfade from fallen-licks.png.",
+      "prompt": null,
+      "sha256": "9e402e97eba8522265f8875693013b18519038c5c69f5b8857ddd6ec691f02c0"
+    }
+  ]
+}

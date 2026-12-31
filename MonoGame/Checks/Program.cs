@@ -4,6 +4,7 @@ using System.Diagnostics;
 using static Crossing.Balance;
 using static Crossing.Arena;
 if (args.Length==2 && args[0] is "--travel" or "--travel-long") { Traveller.Trials(int.Parse(args[1]),args[0]=="--travel-long"); return; }
+if (args.Length==3 && args[0]=="--compare") { Traveller.Compare(int.Parse(args[1]),int.Parse(args[2])); return; }
 if (args.Length==5 && args[0]=="--measure") { Traveller.Measure(args[1],args[2],int.Parse(args[3]),int.Parse(args[4])); return; }
 if (args.Length==1 && args[0]=="--evolutions") { EvolutionChecks.Verify(); return; }
 int passed=0;

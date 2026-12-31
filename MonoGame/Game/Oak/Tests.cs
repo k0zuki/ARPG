@@ -167,6 +167,12 @@ public sealed partial class CrossingGame
         s.Areas.Add(new("nightmare", s.P + new Vec(14, 6), 1.45f, s.Tick - 40, 80));
     }
     // A place on the map at an hour of the day.
+    void Watched(int who)
+    {
+        var tree = watching.Places[who * 2]; var w = watching.Figures[who];
+        Visit(0, who == 2 ? 130 : 20); oak!.P = oak.Nav.Reachable(new(tree.Tile[0] + 9, tree.Tile[1] + 4)); Jump();
+        hiding = tree; watcher = w.File; entrance = who; watchEnd = oak.Tick + 100;
+    }
     void Visit(int site, int second)
     {
         pick = 1; span = 2; examples = false; seed = 5001; StartOak(true);
@@ -367,6 +373,8 @@ public sealed partial class CrossingGame
             // The same moment with the firelight look and without it.
             case 84: Sim(8, 6000); break;
             case 85: settings.Look = false; break;
+            // The three watchers, each behind a tree of his own and in the middle of another entrance.
+            case 86 or 87 or 88: settings.Look = true; Watched(renderCount - 86); break;
             case 25: Sim(1, 0); oak!.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
         }
     }

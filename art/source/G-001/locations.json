@@ -1,0 +1,151 @@
+{
+  "status": "PROPOSED",
+  "base": "f428822aa6bba1b6fd5d519e96863b9d9103118e",
+  "notes": "Optional placement examples only. Zero-based Skuodas tiles. World pixels from top left, 32 per tile. Draw with the right-facing sheet anchor at anchorPx. The hero positions are for checking the view, never triggers.",
+  "sites": [
+    {
+      "id": 1,
+      "landmark": "Burnt Cottage",
+      "side": "north",
+      "edge": "interior",
+      "tile": [
+        49,
+        22
+      ],
+      "anchorPx": [
+        1552,
+        706
+      ],
+      "exampleHeroTile": [
+        41,
+        27
+      ]
+    },
+    {
+      "id": 2,
+      "landmark": "Burnt Cottage",
+      "side": "south",
+      "edge": "interior",
+      "tile": [
+        46,
+        55
+      ],
+      "anchorPx": [
+        1479,
+        1749
+      ],
+      "exampleHeroTile": [
+        37,
+        51
+      ]
+    },
+    {
+      "id": 3,
+      "landmark": "Split Oak",
+      "side": "north",
+      "edge": "interior",
+      "tile": [
+        105,
+        52
+      ],
+      "anchorPx": [
+        3372,
+        1648
+      ],
+      "exampleHeroTile": [
+        97,
+        57
+      ]
+    },
+    {
+      "id": 4,
+      "landmark": "Watch Platform",
+      "side": "west",
+      "edge": "interior",
+      "tile": [
+        124,
+        36
+      ],
+      "anchorPx": [
+        3963,
+        1137
+      ],
+      "exampleHeroTile": [
+        137,
+        33
+      ]
+    },
+    {
+      "id": 5,
+      "landmark": "Abandoned Cart",
+      "side": "west",
+      "edge": "interior",
+      "tile": [
+        156,
+        66
+      ],
+      "anchorPx": [
+        4986,
+        2106
+      ],
+      "exampleHeroTile": [
+        169,
+        68
+      ]
+    },
+    {
+      "id": 6,
+      "landmark": "Burial Mound",
+      "side": "west",
+      "edge": "interior",
+      "tile": [
+        130,
+        98
+      ],
+      "anchorPx": [
+        4158,
+        3126
+      ],
+      "exampleHeroTile": [
+        143,
+        102
+      ]
+    },
+    {
+      "id": 7,
+      "landmark": "Abandoned Cart",
+      "side": "north-east",
+      "edge": "outer",
+      "tile": [
+        186,
+        62
+      ],
+      "anchorPx": [
+        5957,
+        1987
+      ],
+      "exampleHeroTile": [
+        177,
+        67
+      ]
+    },
+    {
+      "id": 8,
+      "landmark": "Fallen Idol",
+      "side": "south",
+      "edge": "outer",
+      "tile": [
+        59,
+        125
+      ],
+      "anchorPx": [
+        1899,
+        3994
+      ],
+      "exampleHeroTile": [
+        68,
+        121
+      ]
+    }
+  ]
+}

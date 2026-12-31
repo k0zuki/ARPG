@@ -2,6 +2,14 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-31 · Claude · Three watchers at the treeline (G-001, 131)
+
+- **Used, all three sheets unchanged,** with ChatGPT's eight trees, its odds and its three entrances. The same entrance never comes twice in a row. The figures replace the old shadow, the eyes alone stay and may now appear along the inner edges of the forest too. They do nothing, make no sound and lie under night and fog.
+- **How often, by calculation:** about five sightings in a full run of 15 minutes, at most. One of the eight trees is in the picture from about a fifth of all places where the hero can stand, so a figure should show itself about once in two runs. Eyes come more often.
+- More trees or other odds are a change in `MonoGame/Tools/watchers.py`. The drawing is in `MonoGame/Game/Oak/Watchers.cs`.
+- **Checked:** checksums and sizes, and that all eight trees follow the rules of the map and stand on a birch at the right point of its trunk. **Not compiled and not run.** Three pictures for the next allowed test are prepared.
+- **To look at then, as ChatGPT asks:** the hand on a swaying trunk, Crooked Back beside a warning, and the crown against dense leaves at night.
+
 ## 2026-12-31 · Claude · The ferry pole, the omen stick and the last six icons (RiverSigns)
 
 - **Used, all nine pictures unchanged:** the pole with its cloth at Alder Ford and at the edge of the screen, the omen stick in flight and at the boots, and the icons of Guest Right, Carried Embers, Warm Hands, Fed Fire, Staring Match and Bad News Travels. No plain shape on ChatGPT's list is left. `MonoGame/Tools/signs.py` converts them.

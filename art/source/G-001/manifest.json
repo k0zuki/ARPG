@@ -1,0 +1,182 @@
+{
+  "order": "G-001",
+  "title": "At the treeline",
+  "status": "PROPOSED",
+  "direction": "The director selected all three figures. Integration and in-game appearance are pending.",
+  "base": "f428822aa6bba1b6fd5d519e96863b9d9103118e",
+  "format": "RGBA8 PNG, straight alpha. 1 source pixel = 1 screen pixel at 1280 × 720.",
+  "anchorConvention": "Cell top left to the right edge of the trunk near its base. Mirrored edge anchor [72,88].",
+  "playback": "Zero-based, left to right then top to bottom. Pick one four-row clip. Play once at 12 fps, 5 ticks per frame at 60 Hz. The first and last frames are clear. The blink is in frames 23–25 of each clip.",
+  "compositing": "Draw after the trees, before haze and weather. Eyes and blink are included. No second procedural body, glints or global fade. The existing eyes-only appearance stays separate.",
+  "review": "../../concepts/G-001/README.md",
+  "items": [
+    {
+      "file": "listener.png",
+      "subject": "The Listener",
+      "view": "Right side of trunk. Lean, rise and turn.",
+      "size": [
+        1152,
+        1152
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        24,
+        88
+      ],
+      "columns": 12,
+      "rows": 12,
+      "frames": 144,
+      "clips": [
+        {
+          "name": "lean",
+          "firstFrame": 0,
+          "frames": 48,
+          "seconds": 4,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "rise",
+          "firstFrame": 48,
+          "frames": 48,
+          "seconds": 4,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "turn",
+          "firstFrame": 96,
+          "frames": 48,
+          "seconds": 4,
+          "fps": 12,
+          "loop": false
+        }
+      ],
+      "boundsInclusive": [
+        16,
+        20,
+        56,
+        89
+      ],
+      "prompt": null,
+      "method": "Original code-drawn pixel art with articulated poses, exported in straight alpha before the scene lighting pass.",
+      "notes": "Fingers hook the bark before the head leans out. Keep the hand on the trunk.",
+      "sha256": "b2e7cf7e814174dafd9c8d977833f212e41cc27df20692e1d8d261b99b0aeb5a"
+    },
+    {
+      "file": "crooked-back.png",
+      "subject": "Crooked Back",
+      "view": "Right side of trunk. Lean, rise and turn.",
+      "size": [
+        1152,
+        1152
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        24,
+        88
+      ],
+      "columns": 12,
+      "rows": 12,
+      "frames": 144,
+      "clips": [
+        {
+          "name": "lean",
+          "firstFrame": 0,
+          "frames": 48,
+          "seconds": 4,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "rise",
+          "firstFrame": 48,
+          "frames": 48,
+          "seconds": 4,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "turn",
+          "firstFrame": 96,
+          "frames": 48,
+          "seconds": 4,
+          "fps": 12,
+          "loop": false
+        }
+      ],
+      "boundsInclusive": [
+        16,
+        24,
+        61,
+        89
+      ],
+      "prompt": null,
+      "method": "Original code-drawn pixel art with articulated poses, exported in straight alpha before the scene lighting pass.",
+      "notes": "The back unfolds first. Leave room for the hanging arm. Check that the pose reads as scenery during combat.",
+      "sha256": "3baa9095f1677a7d0ab0b2ea34426bc6df06628439918bdc8ee520e9a3ef89e0"
+    },
+    {
+      "file": "thorn-crown.png",
+      "subject": "Thorn Crown",
+      "view": "Right side of trunk. Lean, rise and turn.",
+      "size": [
+        1152,
+        1152
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        24,
+        88
+      ],
+      "columns": 12,
+      "rows": 12,
+      "frames": 144,
+      "clips": [
+        {
+          "name": "lean",
+          "firstFrame": 0,
+          "frames": 48,
+          "seconds": 4,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "rise",
+          "firstFrame": 48,
+          "frames": 48,
+          "seconds": 4,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "turn",
+          "firstFrame": 96,
+          "frames": 48,
+          "seconds": 4,
+          "fps": 12,
+          "loop": false
+        }
+      ],
+      "boundsInclusive": [
+        16,
+        13,
+        71,
+        91
+      ],
+      "prompt": null,
+      "method": "Original code-drawn pixel art with articulated poses, exported in straight alpha before the scene lighting pass.",
+      "notes": "Leave clearance around the forks. Check against the darkest canopy at night.",
+      "sha256": "6d2858314ff3bbb3275b24c6ce35f4a00d68711115551503c0e050d3634e18b8"
+    }
+  ]
+}

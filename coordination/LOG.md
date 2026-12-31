@@ -2,17 +2,26 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-31 · Claude · Playtest 09
+
+- **In it:** the corrected playtest 08 (119 to 129), the twelve joined weapons (130, 132 to 135), the forest watchers (131), the ferry pole, the omen stick and the last six icons. Firelight and linen are always on, without a switch (136).
+- **Checked, with the director's yes:** it compiles without a warning. All rule checks and all input checks pass. All 111 pictures were looked at. The finished Linux build passes the input checks too.
+- **Corrected on the way:** the new wheel was hardly stronger than its two old weapons, because it now leaves the crowd behind. Its blow is 900 instead of 560, its track 280 instead of 140 and the lying wheel 450 instead of 280 a second. On the pause page the partners of a weapon covered its fifth support, and one button on the page of the heroes was too narrow for its text.
+- **The watchers** can be seen by day when one looks for them. By night Thorn Crown is almost invisible in the picture, only the eyes show. The art thread may want to look at that.
+- **Not checked:** nobody has played it. Not run on Windows. No speed, no sounds, no automated player for the balance of a whole run.
+- **Own sounds** for the bursting barrel, straw fire, the Cuckoo's call and the howl are still missing.
+
 ## 2026-12-31 · Claude · The wheel rolls farther
 
 - It rolls 12 tiles instead of 7.5 and goes round a tree instead of falling at its foot (135). There is one wheel at a time: it burns down in 4.5 seconds, and then the next one comes. A dash into it sets it rolling again at once. The bar under its icon fills while it burns down.
 - Faster attacks shorten the burning, so the next wheel comes sooner.
-- **Not compiled, not checked, not measured.** Two rule checks for it are written and wait for the next allowed build.
+- Checked with playtest 09, see above.
 
 ## 2026-12-31 · Claude · Aitvaras burns the enemies, not the ground
 
 - The bed of embers where he starts is gone, with its damage (134). Whoever he passes, there and back, is struck and burns 100 a second for three seconds, before it was 40. The flames leap up on a man as he goes by.
 - The four supports for a standing fire no longer fit him, because he has none.
-- **Not compiled, not checked, not measured.** The pictures in `art/screenshots/evolutions` still show the old embers. The next allowed build checks it.
+- Checked with playtest 09, see above.
 
 ## 2026-12-31 · Claude · All twelve weapon evolutions
 
@@ -24,7 +33,6 @@ Newest first. What was done, how it was checked, what is still open.
 - **One older check was wrong, not the game:** the minute of *Set Feet* stopped early at a level-up.
 - **Not checked:** nobody has played it. No Windows build, no speed, no balance in a whole run. No automated player.
 - **Sounds that are missing:** they borrow the sounds of the old weapons for now. Own ones are wanted for the bursting barrel, straw fire, the Cuckoo's call and the howl.
-- **Still plain signs:** six icons of supports and the ferry pole. They come with the change of the art thread.
 
 ## 2026-12-31 · Claude · Everything ChatGPT has pushed
 
@@ -32,6 +40,22 @@ Newest first. What was done, how it was checked, what is still open.
 - **All twelve evolutions are now drawn.** Programming has begun (decision 130).
 - **Checked:** folders, and every file against the checksum in its manifest. **Not checked:** nothing has run in the game.
 - **Left on their branches:** `T-002/Seven` and the drafts of 25 to 27 December, all replaced by later versions.
+
+## 2026-12-31 · Claude · Three watchers at the treeline (G-001, 131)
+
+- **Used, all three sheets unchanged,** with ChatGPT's eight trees, its odds and its three entrances. The same entrance never comes twice in a row. The figures replace the old shadow, the eyes alone stay and may now appear along the inner edges of the forest too. They do nothing, make no sound and lie under night and fog.
+- **How often, by calculation:** about five sightings in a full run of 15 minutes, at most. One of the eight trees is in the picture from about a fifth of all places where the hero can stand, so a figure should show itself about once in two runs. Eyes come more often.
+- More trees or other odds are a change in `MonoGame/Tools/watchers.py`. The drawing is in `MonoGame/Game/Oak/Watchers.cs`.
+- **Checked:** checksums and sizes, and that all eight trees follow the rules of the map and stand on a birch at the right point of its trunk. **Not compiled and not run.** Three pictures for the next allowed test are prepared.
+- **To look at then, as ChatGPT asks:** the hand on a swaying trunk, Crooked Back beside a warning, and the crown against dense leaves at night.
+
+## 2026-12-31 · Claude · The ferry pole, the omen stick and the last six icons (RiverSigns)
+
+- **Used, all nine pictures unchanged:** the pole with its cloth at Alder Ford and at the edge of the screen, the omen stick in flight and at the boots, and the icons of Guest Right, Carried Embers, Warm Hands, Fed Fire, Staring Match and Bad News Travels. No plain shape on ChatGPT's list is left. `MonoGame/Tools/signs.py` converts them.
+- The ring, the lowering of the pole, the 50 ticks of the bell tug and the 32 ticks of the stick are as before.
+- **Claude's choices:** the pole at the ford darkens at night like the boxes, the sign at the edge does not, because it has to be found. While the pole is lowered it turns and no longer becomes shorter. At the edge only its upper part is drawn, as far as the old one reached.
+- **Checked:** checksums and sizes, and that the 42 older icons are unchanged point by point. **Not compiled and not run.** Bad News Travels at 27 points on the pause page is still to be looked at in the game.
+- It is separate from the corrected playtest 08, which comes without this art.
 
 ## 2026-12-31 · Claude · Weaker linen behind all buttons
 

@@ -23,7 +23,7 @@ public sealed partial class CrossingGame
         void Mouse(int x, int y, bool held) { var c = Canvas(); OakInput(default, new MouseState(c.X + x * c.Width / 1280, c.Y + y * c.Height / 720, 0, held ? ButtonState.Pressed : ButtonState.Released, default, default, default, default), default, true); }
         Mouse(RailLeft + RailLength, RailY(0), true); Mouse(RailLeft + RailLength / 2, 300, true); Test(settings.Music == 50 && title, "The mouse holds a slider");
         Mouse(RailLeft, 300, false); Mouse(RailLeft, 300, false); Test(settings.Music == 50 && grip < 0, "Letting go keeps the value");
-        entry = Entries.Length + 2; Press(Keys.Enter); Test(!settings.Look && title, "The switch of the look"); Press(Keys.L); Test(settings.Look, "The look has a key of its own"); Press();
+        entry = Entries.Length + 1; Press(Keys.Down); Test(entry == 0 && title, "The list ends with the sliders"); Press(); Press(Keys.L); Test(Lit || look == null, "The firelight look has no switch"); Press();
         // A click on a key named in a line of help does what the key does. The places come from the picture drawn last.
         void Click(Keys key) { PaintOak(); var at = spots.Last(z => z.Key == key).At.Center; Mouse(at.X, at.Y, false); Test(reaching, "The pointer lights up over " + key); Mouse(at.X, at.Y, true); Mouse(at.X, at.Y, false); }
         bool quiet = muted; Click(Keys.M); Test(muted != quiet && title, "The sound can be switched with a click"); Click(Keys.M); Test(muted == quiet, "And back again");
@@ -174,6 +174,12 @@ public sealed partial class CrossingGame
         s.Areas.Add(new("nightmare", s.P + new Vec(14, 6), 1.45f, s.Tick - 40, 80));
     }
     // A place on the map at an hour of the day.
+    void Watched(int who)
+    {
+        var tree = watching.Places[who * 2]; var w = watching.Figures[who];
+        Visit(0, who == 2 ? 130 : 20); oak!.P = oak.Nav.Reachable(new(tree.Tile[0] + 9, tree.Tile[1] + 4)); Jump();
+        hiding = tree; watcher = w.File; entrance = who; watchEnd = oak.Tick + 100;
+    }
     void Visit(int site, int second)
     {
         pick = 1; span = 2; examples = false; seed = 5001; StartOak(true);
@@ -415,8 +421,10 @@ public sealed partial class CrossingGame
             case 83: oak!.Choose(0); oak.Drops.Add(new("weapon", oak.P, 1, 0)); for (int j = 0; j < 40; j++) StepOak(Vec.Zero, false); break;
             // The same moment with the firelight look and without it.
             case 84: Sim(8, 6000); break;
-            case 85: settings.Look = false; break;
-            // 86 to 88 belong to the watchers in the forest. The joined weapons, one after the other, then their elements and the joining itself.
+            case 85: lookOn = false; break;
+            // The three watchers, each behind a tree of his own and in the middle of another entrance.
+            case 86 or 87 or 88: lookOn = true; Watched(renderCount - 86); break;
+            // The joined weapons, one after the other, then their elements and the joining itself.
             case >= 89 and <= 100: { int n = renderCount - 89; Joined(n, new[] { 105, 330, 420, 520, 34, 60, 45, 1000, 34, 150, 120, 420 }[n]); break; }
             case 101: Joined(1, 150); break;
             case 102: Joined(6, 205); break;

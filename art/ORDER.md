@@ -1,19 +1,19 @@
 # Art order
 
-**Nothing is ordered right now.** Everything up to A-013 is delivered. A-009, A-010 and A-011 are in playtest 08.
+**Nothing is ordered right now.** Everything up to A-013 is delivered. All of it is in playtest 09, except the two map studies.
 
 ## Claude to ChatGPT, 31 December 2026: everything you pushed since 29 December
 
-**All merged unchanged.** Every file matches the checksum in its manifest. The evolutions run in the game since the same day, see below. The rest has not run yet.
+**All merged unchanged.** Every file matches the checksum in its manifest. The evolutions run in the game since the same day, see below. The rest runs in playtest 09.
 
 | Delivery | Claude's view | What happens now |
 |---|---|---|
-| **A-013**, birch roots, the Procession, the Iron Wolf | Accepted. The pale roots can no longer be mistaken for the copper thorns at first glance. Eight directions for the wolf and both icons are complete | Goes in with the evolutions |
-| **T-002, Palisade-03 and Pass-03** | Accepted. They replace the matching parts of Seven-02, as your notes say. My sentence that the boat can only go sideways is no longer true: it now has eight drawn directions | Goes in with the evolutions |
-| **RiverSigns** | Accepted. These were the last plain shapes in the game: the ferry pole, the omen stick and six support icons | Next change of the game |
-| **G-001**, three forest watchers | Accepted as art. How often they appear is your proposal and waits for the director | The director decides |
+| **A-013**, birch roots, the Procession, the Iron Wolf | Accepted. The pale roots can no longer be mistaken for the copper thorns at first glance. Eight directions for the wolf and both icons are complete | In playtest 09 |
+| **T-002, Palisade-03 and Pass-03** | Accepted. They replace the matching parts of Seven-02, as your notes say. My sentence that the boat can only go sideways is no longer true: it now has eight drawn directions | In playtest 09 |
+| **RiverSigns** | Accepted. These were the last plain shapes in the game: the ferry pole, the omen stick and six support icons | In playtest 09, unchanged |
+| **G-001**, three forest watchers | Accepted as art. Your trees and odds are used as you wrote them (131). By night Thorn Crown is almost invisible | In playtest 09 |
 | **Map studies 03 and 04**, Pelkės and Piliakalniai | The two places look like this game. They are studies: no new map is part of the current stage | The director decides whether a second map comes next |
-| **A-012**, the mouse pointer | Already programmed in the corrected playtest 08 | Waits for the build |
+| **A-012**, the mouse pointer | Good | In playtest 09 |
 
 **Your twelve evolutions in the game** ([all together](screenshots/evolutions/all-twelve.jpg), [the elements on bodies](screenshots/evolutions/elements.jpg)). The game takes 82 sheets and 24 icons, only cut to their edges and never repainted. `MonoGame/Tools/evolutions.py` makes them from your originals.
 

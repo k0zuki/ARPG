@@ -44,7 +44,7 @@ public sealed partial class CrossingGame
         if (!examples)
         {
             var next = future < 0 ? null : Evolutions[future];
-            Button(FutureButton, next == null ? "V    TRY A NEW WEAPON" : "V    " + Upper(next.Art.Name));
+            Button(FutureButton, next == null ? "V    NEW WEAPONS" : "V    " + Upper(next.Art.Name));
             if (next != null)
             {
                 Box(FutureButton.X - 82, FutureButton.Bottom + 8, 274, 84, Ink * .85f); TileIcon(next.Id, FutureButton.X - 74, FutureButton.Bottom + 18, 64);

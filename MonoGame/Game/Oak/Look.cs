@@ -9,7 +9,7 @@ namespace Velnio;
 
 // The look over the whole forest: firelight on woven linen. Everything in the fight is drawn into "plain" first and then passes through it.
 // Texts and bars come afterwards and stay as they are. The paintings of the menus lie on the same linen, see BeginArt.
-// The programs are Tools/look.glsl and Tools/linen.glsl, the switch is settings.Look.
+// The programs are Tools/look.glsl and Tools/linen.glsl, the look is always on (decision 136).
 public sealed partial class CrossingGame
 {
     // Strengths in percent. LightAbove: how many pixels above the hero's feet the middle of the light is.
@@ -18,7 +18,9 @@ public sealed partial class CrossingGame
     LookBook lookBook = new(0, 0, 0, 0);
     Shading? look, weave;
     RenderTarget2D? plain;
-    bool Lit => settings.Look && look != null;
+    // Always on. Only a test picture turns it off, to compare.
+    bool lookOn = true;
+    bool Lit => lookOn && look != null;
     void LoadLook()
     {
         Shading? made = null, cloth = null;
@@ -45,8 +47,7 @@ public sealed partial class CrossingGame
     {
         // One step of the camera is two pixels.
         program.Parameters["Place"].SetValue(new Vector4(2 * scroll.X, 2 * scroll.Y, feet.X, feet.Y - lookBook.LightAbove));
-        // The switch turns off firelight and linen. The day stays as bright as it is.
-        program.Parameters["Strength"].SetValue(settings.Look ? new Vector4(Math.Clamp(lookBook.Firelight / 100, 0, 1), Math.Clamp(lookBook.Linen / 100, 0, 1), 0, 0) : Vector4.Zero);
+        program.Parameters["Strength"].SetValue(lookOn ? new Vector4(Math.Clamp(lookBook.Firelight / 100, 0, 1), Math.Clamp(lookBook.Linen / 100, 0, 1), 0, 0) : Vector4.Zero);
         program.Parameters["Daylight"].SetValue(daylight);
         brush.Begin(SpriteSortMode.Deferred, BlendState.Opaque, SamplerState.LinearClamp, null, null, program);
         brush.Draw(plain, Vector2.Zero, Color.White);
@@ -54,13 +55,13 @@ public sealed partial class CrossingGame
     }
     void PaintForest(Run s)
     {
-        bool pass = look != null && (settings.Look || Bright(s) > 0);
+        bool pass = look != null && (lookOn || Bright(s) > 0);
         GraphicsDevice.SetRenderTarget(pass ? plain : frame); GraphicsDevice.Clear(Ink); Begin();
         batch.Draw(field, Vector2.Zero, Color.White); Fight(s); batch.End();
         if (!pass) return;
         GraphicsDevice.SetRenderTarget(frame); Pass(batch, look!, Screen(s.P) * 2, Daylight(s));
     }
-    // For the paintings and portraits of the menus: whatever is drawn between this and End lies on linen, if the look is on.
+    // For the paintings and portraits of the menus: whatever is drawn between this and End lies on linen.
     void BeginArt(SamplerState? sampler = null) => batch.Begin(samplerState: sampler ?? SamplerState.LinearClamp, effect: Lit ? weave : null);
     // The same for a single picture in the middle of a page.
     void Art(Texture2D art, Rectangle to, Color tint) { batch.End(); BeginArt(SamplerState.PointClamp); batch.Draw(art, to, tint); batch.End(); Begin(); }

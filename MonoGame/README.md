@@ -1,4 +1,4 @@
-# VELNIO NEŠTI  /  Forest near Skuodas · Playtest 08
+# VELNIO NEŠTI  /  Forest near Skuodas · Playtest 09
 
 **PROPOSED** · The numbers and rules below describe this playable experiment.
 
@@ -41,7 +41,7 @@ Choose **Vaidilutė** and press **Enter**. Keep the first wave between yourself 
 | Pause or result | R | Retry this seed from the start. |
 | Result | Tab / Escape | Return to the heroes or to the title page. At the final result R and Enter are two equal buttons: the same seed or a new one. |
 | Rest | Enter | Go on to the next fight. Entering a new clearing ends temporary effects. |
-| General | M / F / L / F11 | Toggle sound, lightning flashes, the firelight look or fullscreen. The look also has a switch below the sliders. Disabling flashes leaves weather and damage rules intact. |
+| General | M / F / F11 | Toggle sound, lightning flashes or fullscreen. Disabling flashes leaves weather and damage rules intact. |
 
 Everything outside the fight can be done with the mouse, and the pointer turns amber over whatever can be clicked. Keys named in a line of help can be clicked too, also map, edges and pause in the fight. Basic gamepad controls are included. Keyboard is the tested path. The forest, heroes, enemies, effects, warnings and the interface are drawn at 1280 × 720. Only rain, fog and a few marks on the ground are still half as fine and doubled. Everything scales with the window.
 
@@ -55,7 +55,7 @@ Move or dash through a barrel, pot or crate. Bread heals, amber pays for redraws
 
 The grove is one web of 150 steps. All heroes share one tree, which begins at one of six gates. Every acorn you pick up counts towards its points, also in a lost run or when you leave through Tab. The first point costs 50 experience, the tenth about 3,000 and the fortieth about 32,000. A step given back frees its point. The tree takes at most 40 steps and two keystones. Of each pair of keystones you can learn one. Six are locked until you fell a certain large enemy for the first time. A third keystone needs 25 points and a survived run. Many steps say *Not in the game yet* and do nothing for now. E opens the skill smithy beside the grove. There the amber left after your runs trains the body of all heroes in eight lines of five levels: health, armour, protection, walking speed, dash recovery, pickup reach, lifesteal and experience. A second page gives more say in what is offered: free redraws, throwing a card away, setting one aside, redrawing the marshal's weapons, ordering a weapon, amber at the start and a first gift. X takes back all the amber you have paid. Patrons are available immediately through G. The first point unlocks mastery. Each hero can use one of three masteries or keep the unmodified passive.
 
-Experience, amber, steps, masteries and the patron live in the local application data folder under **VelnioNesti/oak-v3.json**. The loudness of music and effects, lightning flashes, the firelight look and fullscreen are kept apart in **settings.json** beside it. The save of an older build, **oak-v2.json** or **oak-v1.json**, is read once: every step that was paid for becomes a free point, and its amber comes back for the skill smithy. The old files are never changed, so the older builds keep working. Completed attempts also append a local summary to **oak-v3.runs.ndjson**. No network service is required. There is no mid-run save.
+Experience, amber, steps, masteries and the patron live in the local application data folder under **VelnioNesti/oak-v3.json**. The loudness of music and effects, lightning flashes and fullscreen are kept apart in **settings.json** beside it. The save of an older build, **oak-v2.json** or **oak-v1.json**, is read once: every step that was paid for becomes a free point, and its amber comes back for the skill smithy. The old files are never changed, so the older builds keep working. Completed attempts also append a local summary to **oak-v3.runs.ndjson**. No network service is required. There is no mid-run save.
 
 ## What to watch for
 

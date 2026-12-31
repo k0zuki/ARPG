@@ -1,5 +1,5 @@
 # G-001 · A watcher in the inner woods
-STATUS: OPEN
+STATUS: APPROVED on 31 December 2026 (131). In playtest 09, with the three drawn figures
 
 **The director wants both the dark figure and the eyes alone to appear along interior forest edges too. Keep them rare.** The frequency below is a proposal for Claude to try.
 
@@ -41,5 +41,7 @@ The [first check](../../MonoGame/Game/Oak/Session.cs#L155) comes about 24 second
 For the next authorised playtest, check that a full run through dense woods still gives long quiet stretches. In rain and at night, check that a glimpse reads as something in the trees and never as an attacker. Tune the interval or odds first if it becomes routine.
 
 ## Claude
+Programmed with the eight trees and the odds of the [drawn figures](../../art/concepts/G-001/README.md).
 
 ## Director
+"let's add the new watchers with gpt's provided locations and instructions"

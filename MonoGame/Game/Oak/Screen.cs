@@ -170,7 +170,7 @@ public sealed partial class CrossingGame
         for (int j = 0; j < s.Slots.Count; j++)
         {
             var a = s.Slots[j]; int x = 61 + j * 293;
-            Panel(new(x, 155, 278, 297)); TileIcon(a.Id, x + 9, 171, 47);
+            Panel(new(x, 155, 278, 316)); TileIcon(a.Id, x + 9, 171, 47);
             Text((j + 1) + "   " + a.Skill.Name, x + 62, 186, 2, Paper);
             Text((a.Joined ? "Joined" : $"Level {a.Level}") + $"  ·  {a.Skill.Raw * s.Power(a):0.#}  ·  {s.Interval(a):0.##} s", x + 62, 213, 0, Gold);
             for (int i = 0; i < a.Links.Count; i++)
@@ -186,11 +186,11 @@ public sealed partial class CrossingGame
         string story = "";
         for (int j = 0; j < s.Slots.Count && s.Made == ""; j++)
         {
-            int x = 61 + j * 293 + 15; var own = s.Slots[j]; Text("Joins with", x, 433, 0, Fog); x += 84;
+            int x = 61 + j * 293 + 15; var own = s.Slots[j]; Text("Joins with", x, 450, 0, Fog); x += 84;
             foreach (var e in Skuodas.Run.Futures(own.Id))
             {
-                string mate = e.Partner(own.Id); var held = s.Slots.Find(z => z.Id == mate); var spot = new Rectangle(x, 416, 32, 32);
-                TileIcon(mate, x, 416, 32); if (held == null) Box(x, 416, 32, 32, Ink * .62f); else Border(spot, held.Full && own.Full ? Gold : Bronze);
+                string mate = e.Partner(own.Id); var held = s.Slots.Find(z => z.Id == mate); var spot = new Rectangle(x, 436, 28, 28);
+                TileIcon(mate, x, 436, 28); if (held == null) Box(x, 436, 28, 28, Ink * .62f); else Border(spot, held.Full && own.Full ? Gold : Bronze);
                 if (spot.Contains(pointerX, pointerY)) story = $"{own.Skill.Name} and {Arts[mate].Name}, both at level {B.Weapons.Top}, can become {e.Art.Name}. " + e.Art.Effect;
                 x += 42;
             }

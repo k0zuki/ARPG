@@ -2,6 +2,15 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-31 · Claude · Playtest 11
+
+- **In it (162):** the feedback on playtest 10 (150, 151, the sash), light and trees on the joined weapons (152), the last 52 steps of the lasting tree (160) and the page *Upcoming maps* (161). What the entries below call *not compiled* is compiled and in this build.
+- **Checked, with the director's yes:** it compiles without a warning. All 74 rule checks and all input checks pass. About 150 pictures were taken and looked at, among them all twelve joined weapons at night, and at dusk in the rain among trees. The finished Linux build passes the input checks too, and starts normally.
+- **Corrected on the way:** two of the new checks for the tree were wrong, not the steps. On a card that raises two weapons, the text ran under the second weapon's picture.
+- **Measured again, in the short test of the joined weapons:** the wolf does 1941 a second in a crowd (it was 1810), the slower ferry 1968 (it was 2073). No number was changed.
+- **Not checked:** Windows, speed, the sounds by ear, and how strong a hero with the full tree is over a whole run. Nobody has played it.
+- **README:** new pictures and facts.
+
 ## 2026-12-31 · Claude · The joined weapons in the light and behind the trees (152)
 
 - **Light, found by reading:** all twelve were drawn at full brightness at any hour. Only what lies over the whole picture reached them: falling rain, rays of light and the linen. Now wood, iron, straw, wool, rope, water and the spirits take on night, dusk and rain, each its own share (`air` in `figures.json`). Flames, embers and spirit light stay bright. Morė brightens when she catches fire, and the wheel darkens as it burns down.
@@ -17,6 +26,7 @@ Newest first. What was done, how it was checked, what is still open.
 - **The Black Ferry (150)** glides at 10 tiles a second instead of 20. Its creaking is longer (2.1 seconds instead of 1.8) and about two halftones deeper, from the same recordings, so that it lasts as long as the pass. Nobody has heard it in the game.
 - A rule check for the wolves at twelve places in the forest is written.
 - **Not compiled and not run.**
+
 ## 2026-12-31 · Claude · The last 52 steps of the lasting tree
 
 - **Programmed (160):** every step that said *Not in the game yet*: 29 small steps, four named steps such as *A Choir of One*, five crossings, the keystones *On One Beat* and *Firm Footing*, the six calls and the six *One for Each*. The code is in `Core/Oak/Feats.cs` and `Core/Oak/Marshals.cs`, the numbers are in `tree.json`.

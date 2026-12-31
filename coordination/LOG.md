@@ -2,6 +2,14 @@
 
 Newest first. What was done, how it was checked, what is still open.
 
+## 2026-12-31 · Claude · Clouds pass over the rays of light
+
+- After playtest 09 (144). White clouds drift from west to east. They cover the rays one after the other, for some seconds, and take away up to 80% of a ray.
+- Each ray is now two beams that sway against each other by a few pixels, so the streaks in the light move. All rays together grow and fade over about a minute, and the ground loses up to a third of its extra daylight under a cloud.
+- An uncovered ray is stronger than before (30 instead of 18), because some are always hidden. The strengths are in `MonoGame/Game/Assets/Oak/Look/sky.json`.
+- **Checked:** only a preview of 40 seconds, made with the same numbers on a screenshot.
+- **Not compiled and not run in the game.** Open: does a strong ray disturb in a fight.
+
 ## 2026-12-31 · Claude · Playtest 09
 
 - **In it:** the corrected playtest 08 (119 to 129), the twelve joined weapons (130, 132 to 135), the forest watchers (131), the ferry pole, the omen stick and the last six icons. Firelight and linen are always on, without a switch (136).
